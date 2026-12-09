@@ -175,4 +175,12 @@ iii. তাপীয় সাম্যাবস্থায় বস্তু 
 | তামা | 400 |$t$,
     array['পানি','বরফ','জলীয় বাষ্প','তামা'], 3,
     $t$$\Delta\theta = \frac{Q}{mc}$; আপেক্ষিক তাপ সবচেয়ে কম তামার, তাই তার তাপমাত্রা সবচেয়ে বেশি বাড়বে।$t$);
+
+  -- topics (used by the topic analysis page)
+  update public.questions set topic = case
+      when position in (1,2,3,4,19)                        then 'তাপ ও তাপমাত্রা'
+      when position in (5,6,7,8,9,18,23,24,25,28)          then 'প্রসারণ'
+      when position in (10,11,12,13,14,15,17,20,21)        then 'অবস্থার পরিবর্তন ও সুপ্ততাপ'
+      else 'আপেক্ষিক তাপ ও ক্যালরিমিতি' end
+  where exam_id = e;
 end $do$;

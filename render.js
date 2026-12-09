@@ -38,15 +38,25 @@
   // Photo-answer question (student uploads a photo of the answer):
   //   ধরন: সংক্ষিপ্ত            (teacher gives marks — the default)  or  ধরন: লিখিত  (checked automatically)
   //   নমুনা উত্তর: reference answer / marking guide (may continue on following lines until a blank line)
+  // Creative question (সৃজনশীল / CQ): stem, then the parts, then a reference answer for each part
+  //   ধরন: সৃজনশীল
+  //   ক. part   খ. part   গ. part   ঘ. part
+  //   নম্বর: ১, ২, ৩, ৪          (optional, marks of each part; default 1,2,3,4)
+  //   ক উত্তর: …  খ উত্তর: …     (each may continue on following lines; a blank line ends the question)
+  // Topic (for the topic analysis): a line "টপিক: …" applies to this and all following questions
   const OPT_LABELS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
+  // usual marks of the parts of a creative question, by number of parts
+  const CQ_DEFAULT_MARKS = { 2: [5, 5], 3: [2, 4, 4], 4: [1, 2, 3, 4] };
   const EN_LABELS = ['a', 'b', 'c', 'd', 'e', 'f'];
   const OPT_RE = /^\s*[(\[]?\s*([কখগঘঙচ]|[a-fA-F])\s*[.)\]।:]\s*(.*)$/;
   const ANS_RE = /^\s*(উত্তর|উঃ|Answer|Ans)\s*[:：.\-]?\s*[(\[]?\s*([কখগঘঙচ]|[a-fA-F1-6]|\?)(.*)$/i;
   const EXP_RE = /^\s*(ব্যাখ্যা|Explanation|Exp)\s*[:：.\-]\s*(.*)$/i;
   const MODEL_RE = /^\s*(নমুনা উত্তর|সঠিক উত্তর|রেফারেন্স উত্তর|Reference answer|Model answer)\s*[:：]\s*(.*)$/i;
-  const TYPE_RE = /^\s*(ধরন|Type)\s*[:：]\s*(সংক্ষিপ্ত|লিখিত|short|written)\s*$/i;
+  const TYPE_RE = /^\s*(ধরন|Type)\s*[:：]\s*(সংক্ষিপ্ত|লিখিত|সৃজনশীল|short|written|cq|creative)\s*$/i;
+  const TOPIC_RE = /^\s*(টপিক|Topic)\s*[:：]\s*(.*)$/i;
+  const PART_ANS_RE = /^\s*(?:([কখগঘ])\s*[-–]?\s*(?:এর\s*)?উত্তর|উত্তর\s*[(\[]?\s*([কখগঘ])\s*[)\]]?)\s*[:：]\s*(.*)$/;
   const IMG_RE = /^\s*(ছবি|Image)\s*[:：]\s*(\S+)\s*$/i;
-  const MARKS_RE = /^\s*(নম্বর|মান|Marks)\s*[:：]\s*([০-৯0-9.]+)\s*$/i;
+  const MARKS_RE = /^\s*(নম্বর|মান|Marks)\s*[:：]\s*([০-৯0-9.]+(?:\s*[,，+]\s*[০-৯0-9.]+)*)\s*$/i;
   const NUM_RE = /^\s*([০-৯0-9]+)\s*[।.)]\s*/;
   const toAscii = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
@@ -60,17 +70,37 @@
   function parseBulk(text) {
     const lines = String(text).replace(/\r/g, '').split('\n');
     const out = []; const errors = [];
-    let cur = null, inModel = null;
+    let cur = null, inModel = null, inCq = null, topic = '';
     const fresh = () => ({ type: 'mcq', ptype: null, body: [], options: [], correct: -1, explanation: '', image_url: null,
-                           marks: null, model_answer: '' });
+                           marks: null, part_marks: null, model_answer: '', part_answers: [], topic });
     for (const raw of lines) {
       let m;
+      if ((m = raw.match(TOPIC_RE))) {                 // sticky topic
+        topic = m[2].trim();
+        if (cur) cur.topic = topic;
+        if (inCq) { out.push(inCq); inCq = null; }
+        inModel = null;
+        continue;
+      }
+      if (inCq) {                                      // CQ part answers, end at blank line
+        if (!raw.trim()) { out.push(inCq); inCq = null; continue; }
+        if ((m = raw.match(PART_ANS_RE))) { inCq.part_answers[OPT_LABELS.indexOf(m[1] || m[2])] = m[3]; continue; }
+        if ((m = raw.match(EXP_RE))) { inCq.explanation = m[2].trim(); continue; }
+        const k = inCq.part_answers.length - 1;
+        if (k >= 0) inCq.part_answers[k] = (inCq.part_answers[k] || '') + '\n' + raw;
+        continue;
+      }
       if (inModel) {                                   // multi-line model answer, ends at blank line
         if (!raw.trim()) { inModel = null; continue; }
         if ((m = raw.match(EXP_RE))) { inModel.explanation = m[2].trim(); continue; }
         inModel.model_answer += '\n' + raw; continue;
       }
       if (!cur) { if (!raw.trim()) continue; cur = fresh(); }
+      if (cur.ptype === 'cq' && (m = raw.match(PART_ANS_RE))) {
+        cur.type = 'cq'; cur.part_answers[OPT_LABELS.indexOf(m[1] || m[2])] = m[3];
+        inCq = cur; cur = null;
+        continue;
+      }
       if ((m = raw.match(ANS_RE))) {
         cur.correct = m[2] === '?' ? -1 : labelToIndex(m[2]);
         out.push(cur); cur = null;
@@ -85,8 +115,16 @@
         out[out.length - 1].explanation = m[2].trim(); cur = null; continue;
       }
       if ((m = raw.match(IMG_RE))) { cur.image_url = m[2]; continue; }
-      if ((m = raw.match(TYPE_RE))) { cur.ptype = /লিখিত|written/i.test(m[2]) ? 'written' : 'short'; continue; }
-      if ((m = raw.match(MARKS_RE))) { cur.marks = Number(toAscii(m[2])); continue; }
+      if ((m = raw.match(TYPE_RE))) {
+        cur.ptype = /লিখিত|written/i.test(m[2]) ? 'written' : (/সৃজনশীল|cq|creative/i.test(m[2]) ? 'cq' : 'short');
+        if (cur.ptype === 'cq') cur.type = 'cq';
+        continue;
+      }
+      if ((m = raw.match(MARKS_RE))) {
+        const nums = toAscii(m[2]).split(/[,，+]/).map(x => Number(x.trim()));
+        if (nums.length > 1) cur.part_marks = nums; else cur.marks = nums[0];
+        continue;
+      }
       if ((m = raw.match(OPT_RE)) && (cur.body.length || cur.options.length) &&
           labelToIndex(m[1]) === cur.options.length) {
         cur.options.push(m[2].trim());
@@ -98,19 +136,33 @@
       }
       cur.body.push(cur.body.length ? raw : raw.replace(NUM_RE, ''));
     }
+    if (inCq) out.push(inCq);
     if (cur && (cur.body.length || cur.options.length)) out.push(cur);
     const result = out.map((q, n) => {
       const body = q.body.join('\n').trim();
       const tag = `প্রশ্ন ${String(n + 1).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d])}`;
       if (!body) errors.push(`${tag}: প্রশ্নের লেখা নেই`);
       if (q.type === 'mcq') {
-        if (q.options.length < 2) errors.push(`${tag}: কমপক্ষে ২টি অপশন লাগবে (ছবিতে উত্তরের প্রশ্ন হলে "নমুনা উত্তর:" লিখুন)`);
+        if (q.options.length < 2) errors.push(`${tag}: কমপক্ষে ২টি অপশন লাগবে (ছবিতে উত্তরের প্রশ্ন হলে "নমুনা উত্তর:" লেখো)`);
         if (q.correct < 0 || q.correct >= q.options.length) errors.push(`${tag}: সঠিক উত্তর (উত্তর: ক/খ/গ/ঘ) দেওয়া হয়নি`);
       }
-      if (q.type !== 'mcq' && !q.model_answer.trim()) errors.push(`${tag}: সঠিক/নমুনা উত্তর লিখুন (রেফারেন্সের জন্য)`);
+      if (q.type === 'cq') {
+        const n = q.options.length;
+        if (n < 2 || n > 4) errors.push(`${tag}: সৃজনশীল প্রশ্নে ২–৪টি অংশ (ক, খ, গ, ঘ) লাগবে`);
+        let pm = q.part_marks || (q.marks != null && n === 1 ? [q.marks] : null) || CQ_DEFAULT_MARKS[n] || Array(n).fill(1);
+        if (pm.length !== n || pm.some(x => isNaN(x) || x < 0)) {
+          errors.push(`${tag}: "নম্বর:" লাইনে প্রতিটি অংশের নম্বর দাও, যেমন নম্বর: ১, ২, ৩, ৪`); pm = Array(n).fill(1);
+        }
+        const pa = q.options.map((_, i) => String(q.part_answers[i] || '').trim());
+        pa.forEach((a, i) => { if (!a) errors.push(`${tag}: ${OPT_LABELS[i]} অংশের সঠিক উত্তর লেখো ("${OPT_LABELS[i]} উত্তর: …")`); });
+        return { type: 'cq', body, options: q.options, correct: null, explanation: q.explanation, image_url: q.image_url,
+                 marks: pm.reduce((a, b) => a + b, 0), part_marks: pm, part_answers: pa, model_answer: '', topic: q.topic };
+      }
+      if (q.type !== 'mcq' && !q.model_answer.trim()) errors.push(`${tag}: সঠিক/নমুনা উত্তর লেখো (রেফারেন্সের জন্য)`);
       const marks = q.marks != null && !isNaN(q.marks) ? q.marks : (q.type === 'mcq' ? 1 : (q.type === 'written' ? 5 : 2));
       return { type: q.type, body, options: q.type === 'mcq' ? q.options : [], correct: q.type === 'mcq' ? q.correct : null,
-               explanation: q.explanation, image_url: q.image_url, marks, model_answer: q.model_answer.trim() };
+               explanation: q.explanation, image_url: q.image_url, marks, model_answer: q.model_answer.trim(),
+               part_marks: [], part_answers: [], topic: q.topic };
     });
     return { questions: result, errors };
   }
@@ -122,6 +174,15 @@
     const body = String(q.body || '').replace(/\n{2,}/g, '\n').trim();
     const lines = [`${bnNum}। ${body}`];
     if (imageUrl) lines.push(`ছবি: ${imageUrl}`);
+    if (q.type === 'cq') {
+      lines.push('ধরন: সৃজনশীল');
+      const parts = (q.options || []).slice(0, 4);
+      parts.forEach((o, i) => lines.push(`${OPT_LABELS[i]}. ${oneLine(o)}`));
+      const pm = (q.part_marks || []).length === parts.length ? q.part_marks : CQ_DEFAULT_MARKS[parts.length];
+      if (pm) lines.push(`নম্বর: ${pm.join(', ')}`);
+      parts.forEach((_, i) => lines.push(`${OPT_LABELS[i]} উত্তর: ${String((q.part_answers || [])[i] || '').replace(/\n{2,}/g, '\n').trim()}`));
+      return lines.join('\n');
+    }
     if (q.type === 'written' || q.type === 'short') {
       lines.push(`ধরন: ${q.type === 'written' ? 'লিখিত' : 'সংক্ষিপ্ত'}`);
       if (q.marks) lines.push(`নম্বর: ${q.marks}`);
@@ -135,6 +196,6 @@
     return lines.join('\n');
   }
 
-  window.Rich = { renderRich, escapeHtml, parseBulk, toBulkText, OPT_LABELS };
+  window.Rich = { renderRich, escapeHtml, parseBulk, toBulkText, OPT_LABELS, CQ_DEFAULT_MARKS };
   if (typeof module !== 'undefined') module.exports = window.Rich;
 })();

@@ -1,7 +1,7 @@
 // Supabase Edge Function "checker"
 //   1. reads a question-paper page (photo / PDF page) and turns it into questions   (teachers)
 //   2. checks students' answer photos for "written" questions against the teacher's
-//      reference answer (after submission). "short" questions are marked by the teacher.
+//      reference answer (after submission). "short" and "cq" questions are marked by the teacher.
 //
 // Secrets (Supabase Dashboard → Edge Functions → Secrets):
 //   CHECKER_KEY      required — the service key
@@ -88,9 +88,14 @@ Rules:
 - Tables: write them as a Markdown table inside "body".
 - Graphs, diagrams, circuits, pictures: give "figure_box" = [ymin, xmin, ymax, xmax] on a 0-1000 scale of the page, tightly around the figure (including its labels). Otherwise figure_box = [].
 - type "mcq" for multiple choice; "short" for short-answer questions (জ্ঞানমূলক / অনুধাবনমূলক, one-line answers);
-  "written" for longer written answers (সৃজনশীল parts, math problems, derivations).
+  "cq" for a creative question (সৃজনশীল প্রশ্ন): a stem (উদ্দীপক — paragraph, data, figure) followed by parts ক, খ, গ, ঘ.
+  For "cq": "body" = the stem only; "options" = the text of each part in order (without the ক/খ/গ/ঘ label);
+  "part_marks" = marks printed for each part (usually 1, 2, 3, 4), else [];
+  "part_answers" = answer printed on the page for each part, else "" for that part;
+  "written" for other longer written answers (math problems, derivations).
 - answer_index: 0-based index of the correct option ONLY if the page itself prints the answer (answer key, marked option).
   Do NOT solve questions yourself — if the page does not show the answer, use -1. Non-MCQ questions: -1.
+  Never write an answer for a part of a "cq" yourself either.
 - explanation: copy only an explanation printed on the page, else "".
 - model_answer: copy only a solution/answer printed on the page for a short/written question, else "".
 - marks: marks printed on the paper, else 0.
@@ -105,13 +110,15 @@ const EXTRACT_SCHEMA = {
       items: {
         type: 'OBJECT',
         properties: {
-          type: { type: 'STRING', enum: ['mcq', 'short', 'written'] },
+          type: { type: 'STRING', enum: ['mcq', 'short', 'written', 'cq'] },
           body: { type: 'STRING' },
           options: { type: 'ARRAY', items: { type: 'STRING' } },
           answer_index: { type: 'INTEGER' },
           explanation: { type: 'STRING' },
           model_answer: { type: 'STRING' },
           marks: { type: 'NUMBER' },
+          part_marks: { type: 'ARRAY', items: { type: 'NUMBER' } },
+          part_answers: { type: 'ARRAY', items: { type: 'STRING' } },
           figure_box: { type: 'ARRAY', items: { type: 'INTEGER' } },
         },
         required: ['type', 'body', 'options', 'answer_index', 'figure_box'],

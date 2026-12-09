@@ -118,11 +118,17 @@ alter table public.responses   add column if not exists auto_feedback text;
 alter table public.responses   add column if not exists check_status text;        -- null | grading | done | error
 alter table public.responses   add column if not exists check_started_at timestamptz;
 alter table public.responses   add column if not exists teacher_marks numeric; -- teacher override
+-- v3: topics and creative questions (সৃজনশীল / CQ)
+alter table public.questions   add column if not exists topic text not null default '';      -- for topic analysis
+alter table public.questions   add column if not exists part_marks numeric[] not null default '{}'; -- CQ: marks of ক, খ, গ, ঘ
+alter table public.answer_keys add column if not exists part_answers jsonb not null default '[]'::jsonb; -- CQ: reference answer of each part
+alter table public.responses   add column if not exists part_marks numeric[];                -- CQ: teacher's marks for each part
 -- qtype: mcq     = multiple choice, checked instantly
 --        short   = student uploads a photo of the answer, the teacher gives marks
 --        written = student uploads a photo of the answer, checked automatically (teacher can change marks)
+--        cq      = creative question: stem + parts ক/খ/গ/ঘ (texts in "options"), photo answer, teacher marks each part
 alter table public.questions drop constraint if exists questions_qtype_chk;
-alter table public.questions add constraint questions_qtype_chk check (qtype in ('mcq','short','written'));
+alter table public.questions add constraint questions_qtype_chk check (qtype in ('mcq','short','written','cq'));
 
 -- ---------- Row Level Security ---------------------------------------
 alter table public.profiles    enable row level security;
@@ -202,7 +208,7 @@ begin
             -- photo answers: the teacher's marks win over automatic marks
             + (select coalesce(sum(least(q.marks, greatest(0, coalesce(r.teacher_marks, r.auto_marks, 0)))),0)
                  from responses r join questions q on q.id = r.question_id
-                where r.attempt_id = p_attempt and q.qtype in ('short','written')))
+                where r.attempt_id = p_attempt and q.qtype in ('short','written','cq')))
   where a.id = p_attempt;
 end $$;
 revoke all on function public.grade_attempt(uuid) from public, anon, authenticated;
@@ -278,16 +284,18 @@ end $$;
 -- (into the folder "<attempt id>/..."), then their paths are recorded here.
 create or replace function public.save_written_answer(p_attempt uuid, p_question uuid, p_paths text[])
 returns void language plpgsql security definer set search_path = public as $$
-declare a attempts; p text;
+declare a attempts; p text; v_type text;
 begin
   select * into a from attempts where id = p_attempt and student_id = auth.uid();
   if not found then raise exception 'Attempt not found'; end if;
   if a.submitted_at is not null then raise exception 'Exam already submitted'; end if;
   if now() > a.deadline + interval '15 seconds' then raise exception 'Time is over'; end if;
-  if not exists (select 1 from questions where id = p_question and exam_id = a.exam_id and qtype in ('short','written')) then
-    raise exception 'Bad question';
+  select qtype into v_type from questions
+  where id = p_question and exam_id = a.exam_id and qtype in ('short','written','cq');
+  if v_type is null then raise exception 'Bad question'; end if;
+  if coalesce(array_length(p_paths, 1), 0) > (case when v_type = 'cq' then 10 else 6 end) then
+    raise exception 'Too many images';
   end if;
-  if coalesce(array_length(p_paths, 1), 0) > 6 then raise exception 'Too many images'; end if;
   foreach p in array coalesce(p_paths, '{}') loop
     if p not like p_attempt::text || '/%' then raise exception 'Bad image path'; end if;
   end loop;
@@ -340,11 +348,11 @@ $$;
 revoke all on function public.pending_check_count(uuid) from public, anon, authenticated;
 grant execute on function public.pending_check_count(uuid) to service_role;
 
--- How many short answers still wait for the teacher's marks
+-- How many short / CQ answers still wait for the teacher's marks
 create or replace function public.pending_manual_count(p_attempt uuid)
 returns int language sql stable security definer set search_path = public as $$
   select count(*)::int from responses r join questions q on q.id = r.question_id
-  where r.attempt_id = p_attempt and q.qtype = 'short' and cardinality(r.answer_images) > 0
+  where r.attempt_id = p_attempt and q.qtype in ('short','cq') and cardinality(r.answer_images) > 0
     and r.teacher_marks is null;
 $$;
 revoke all on function public.pending_manual_count(uuid) from public, anon, authenticated;
@@ -371,6 +379,35 @@ begin
   end if;
   insert into responses (attempt_id, question_id, teacher_marks) values (p_attempt, p_question, p_marks)
   on conflict (attempt_id, question_id) do update set teacher_marks = excluded.teacher_marks;
+  perform grade_attempt(p_attempt);
+end $$;
+
+-- Teacher: give marks to each part (ক, খ, গ, ঘ) of a creative question. A null part = not marked yet.
+-- The question's marks count only when every part has marks.
+create or replace function public.set_cq_marks(p_attempt uuid, p_question uuid, p_parts numeric[])
+returns void language plpgsql security definer set search_path = public as $$
+declare v_max numeric[]; i int; v_all boolean := true; v_any boolean := false;
+begin
+  if not is_teacher() then raise exception 'Teachers only'; end if;
+  select q.part_marks into v_max from questions q join attempts a on a.exam_id = q.exam_id
+  where q.id = p_question and a.id = p_attempt and q.qtype = 'cq';
+  if v_max is null then raise exception 'Bad question'; end if;
+  if coalesce(cardinality(p_parts), 0) <> cardinality(v_max) then raise exception 'Wrong number of parts'; end if;
+  for i in 1 .. cardinality(v_max) loop
+    if p_parts[i] is null then v_all := false;
+    else
+      v_any := true;
+      if p_parts[i] < 0 or p_parts[i] > v_max[i] then
+        raise exception 'Marks must be between 0 and %', v_max[i];
+      end if;
+    end if;
+  end loop;
+  insert into responses (attempt_id, question_id, part_marks, teacher_marks)
+  values (p_attempt, p_question,
+          case when v_any then p_parts end,
+          case when v_all then (select sum(x) from unnest(p_parts) x) end)
+  on conflict (attempt_id, question_id)
+  do update set part_marks = excluded.part_marks, teacher_marks = excluded.teacher_marks;
   perform grade_attempt(p_attempt);
 end $$;
 
@@ -416,7 +453,9 @@ begin
                'explanation', case when v_expl then k.explanation else '' end,
                'answer_images', coalesce(r.answer_images, '{}'),
                'auto_marks', r.auto_marks, 'auto_feedback', r.auto_feedback, 'check_status', r.check_status,
-               'teacher_marks', r.teacher_marks)
+               'teacher_marks', r.teacher_marks,
+               'topic', q.topic, 'part_max', q.part_marks, 'part_answers', k.part_answers,
+               'part_given', r.part_marks)
              order by q.position), '[]'::json)
       from questions q
       left join answer_keys k on k.question_id = q.id
@@ -499,44 +538,58 @@ create policy "owner or teacher reads answer photos" on storage.objects for sele
     select 1 from public.attempts a
     where a.id::text = (storage.foldername(name))[1] and a.student_id = auth.uid())));
 
--- ---------- Question analysis (teacher) ------------------------------
--- For every question: how many finished students got it right / wrong / skipped,
--- how many picked each option, and (photo questions) the average marks.
-create or replace function public.question_stats(p_exam uuid)
+-- ---------- Topic analysis (teacher) ---------------------------------
+-- For every topic: marks earned out of marks possible (all finished students together),
+-- MCQ right / wrong / skipped, and each student's percentage in each topic.
+-- Photo answers that are not marked yet are left out until they are marked.
+drop function if exists public.question_stats(uuid);
+create or replace function public.topic_stats(p_exam uuid)
 returns json language plpgsql security definer set search_path = public as $$
-declare v_n int;
 begin
   if not is_teacher() then raise exception 'Teachers only'; end if;
   perform finalize_expired(p_exam);
-  select count(*) into v_n from attempts where exam_id = p_exam and submitted_at is not null;
-  return json_build_object(
-    'finished', v_n,
-    'questions', (
-      select coalesce(json_agg(x order by x.position), '[]'::json) from (
-        select q.id, q.position, q.qtype, q.body, q.image_url, q.options, q.marks, k.correct_index,
-          -- MCQ
-          (select coalesce(json_object_agg(s.sel, s.n), '{}'::json) from (
-             select r.selected_index as sel, count(*) as n
-             from responses r join attempts a on a.id = r.attempt_id
-             where r.question_id = q.id and a.submitted_at is not null and r.selected_index is not null
-             group by r.selected_index) s) as picks,
-          (select count(*) from responses r join attempts a on a.id = r.attempt_id
-            where r.question_id = q.id and a.submitted_at is not null
-              and (r.selected_index is not null or cardinality(r.answer_images) > 0)) as answered,
-          (select count(*) from responses r join attempts a on a.id = r.attempt_id
-            where r.question_id = q.id and a.submitted_at is not null and q.qtype = 'mcq'
-              and r.selected_index = k.correct_index) as correct,
-          -- photo questions
-          (select count(*) from responses r join attempts a on a.id = r.attempt_id
-            where r.question_id = q.id and a.submitted_at is not null
-              and coalesce(r.teacher_marks, r.auto_marks) is not null) as marked,
-          (select avg(coalesce(r.teacher_marks, r.auto_marks)) from responses r join attempts a on a.id = r.attempt_id
-            where r.question_id = q.id and a.submitted_at is not null
-              and coalesce(r.teacher_marks, r.auto_marks) is not null) as avg_marks,
-          (select count(*) from responses r join attempts a on a.id = r.attempt_id
-            where r.question_id = q.id and a.submitted_at is not null
-              and coalesce(r.teacher_marks, r.auto_marks) >= q.marks) as full_marks
-        from questions q left join answer_keys k on k.question_id = q.id
-        where q.exam_id = p_exam
-      ) x));
+  return (
+    with fin as (
+      select a.id, a.student_id from attempts a where a.exam_id = p_exam and a.submitted_at is not null
+    ), cell as (
+      select f.student_id, coalesce(nullif(btrim(q.topic), ''), '') as topic, q.qtype, q.marks,
+        case
+          when q.qtype = 'mcq' then (case when r.selected_index is null then 'skip'
+                                          when r.selected_index = k.correct_index then 'right' else 'wrong' end)
+          when cardinality(coalesce(r.answer_images, '{}')) = 0 then 'skip'
+          when coalesce(r.teacher_marks, r.auto_marks) is null then 'pending'
+          else 'marked' end as st,
+        case
+          when q.qtype = 'mcq' then (case when r.selected_index = k.correct_index then q.marks else 0 end)
+          else least(q.marks, greatest(0, coalesce(r.teacher_marks, r.auto_marks, 0))) end as earned
+      from fin f cross join questions q
+      left join responses r on r.attempt_id = f.id and r.question_id = q.id
+      left join answer_keys k on k.question_id = q.id
+      where q.exam_id = p_exam
+    ), qcount as (
+      select coalesce(nullif(btrim(topic), ''), '') as topic, count(*) as n,
+             count(*) filter (where qtype = 'mcq') as n_mcq, sum(marks) as marks
+      from questions where exam_id = p_exam group by 1
+    )
+    select json_build_object(
+      'finished', (select count(*) from fin),
+      'topics', (select coalesce(json_agg(t order by t.topic), '[]'::json) from (
+        select qc.topic, qc.n as questions, qc.n_mcq as mcq_questions, qc.marks,
+          coalesce(sum(c.earned) filter (where c.st <> 'pending'), 0) as earned,
+          coalesce(sum(c.marks)  filter (where c.st <> 'pending'), 0) as possible,
+          count(*) filter (where c.qtype = 'mcq' and c.st = 'right') as right,
+          count(*) filter (where c.qtype = 'mcq' and c.st = 'wrong') as wrong,
+          count(*) filter (where c.qtype = 'mcq' and c.st = 'skip')  as mcq_skipped,
+          count(*) filter (where c.qtype <> 'mcq' and c.st = 'skip') as photo_skipped,
+          count(*) filter (where c.st = 'pending') as pending
+        from qcount qc left join cell c on c.topic = qc.topic
+        group by qc.topic, qc.n, qc.n_mcq, qc.marks) t),
+      'students', (select coalesce(json_agg(s order by s.roll, s.full_name), '[]'::json) from (
+        select p.id, p.full_name, p.roll,
+          (select json_object_agg(x.topic, json_build_object('earned', x.earned, 'possible', x.possible))
+             from (select c.topic, sum(c.earned) filter (where c.st <> 'pending') as earned,
+                          sum(c.marks) filter (where c.st <> 'pending') as possible
+                   from cell c where c.student_id = p.id group by c.topic) x) as topics
+        from fin f join profiles p on p.id = f.student_id) s)
+    ));
 end $$;
