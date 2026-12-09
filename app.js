@@ -583,6 +583,7 @@
         <div class="actions">
           ${hasPhotoQs ? `<a class="btn accent" href="#/t/mark/${examId}">✍ খাতা দেখে নম্বর দিন${manual ? ` (বাকি ${bn(manual)})` : ''}</a>` : ''}
           ${pending ? `<button class="btn" id="check-all">⟳ বাকি ${bn(pending)}টি লিখিত উত্তর মূল্যায়ন করুন</button>` : ''}
+          <a class="btn" href="#/t/analysis/${examId}">📊 প্রশ্ন বিশ্লেষণ</a>
           <button class="btn" id="csv" ${rows.length ? '' : 'disabled'}>Excel (CSV) ডাউনলোড</button></div></div>
       <div id="check-all-msg"></div>
       <div class="stats">
@@ -989,6 +990,91 @@
     draw();
   }
 
+  // ---- teacher: which questions were answered wrong, and with which option ----
+  async function viewAnalysis(examId) {
+    const [{ data: exam }, st] = await Promise.all([
+      sb.from('exams').select('id, title').eq('id', examId).single(),
+      rpc('question_stats', { p_exam: examId }),
+    ]);
+    const N = st.finished || 0;
+    const pctOf = n => (N ? Math.round((n / N) * 100) : 0);
+    const qs = (st.questions || []).map(q => {
+      const picks = q.picks || {};
+      if (q.qtype !== 'mcq') return { ...q, picks, wrong: 0, skipped: N - q.answered, rate: q.marked ? Number(q.avg_marks) / Number(q.marks) : null };
+      const wrong = q.answered - q.correct;
+      let topWrong = -1, topWrongN = 0;
+      Object.entries(picks).forEach(([k, n]) => { if (+k !== q.correct_index && n > topWrongN) { topWrong = +k; topWrongN = n; } });
+      return { ...q, picks, wrong, skipped: N - q.answered, topWrong, topWrongN, rate: N ? q.correct / N : null };
+    });
+    const mcq = qs.filter(q => q.qtype === 'mcq');
+    const weak = mcq.filter(q => q.rate != null && q.rate < 0.5).sort((a, b) => a.rate - b.rate);
+    const avgCorrect = mcq.length && N ? Math.round(mcq.reduce((s, q) => s + q.rate, 0) / mcq.length * 100) : null;
+    let order = 'worst';
+
+    const bar = (cls, n, label, note) => {
+      const p = pctOf(n);
+      return `<div class="an-row ${cls}" title="${esc(`${n} জন (${p}%)`)}">
+        <div class="an-label">${label}</div>
+        <div class="an-track"><div class="an-fill" style="width:${p}%"></div></div>
+        <div class="an-val">${bn(n)} জন · ${bn(p)}%${note ? `<span class="an-note">${note}</span>` : ''}</div>
+      </div>`;
+    };
+    const card = q => {
+      if (q.qtype !== 'mcq') {
+        return `<div class="card q-card" id="an-${q.id}">
+          <div class="q-head"><strong>${bn(q.position)}। <span class="pill">${TYPE_LABEL[q.qtype]}</span></strong>
+            <span class="muted">${q.marked ? `গড় নম্বর ${fmtNum(Number(q.avg_marks).toFixed(2))} / ${fmtNum(q.marks)}` : 'এখনো নম্বর দেওয়া হয়নি'}</span></div>
+          <div class="rich">${renderRich(q.body)}</div>
+          <p class="muted sm">উত্তর দিয়েছে ${bn(q.answered)} জন · নম্বর দেওয়া হয়েছে ${bn(q.marked)} জনকে · পূর্ণ নম্বর পেয়েছে ${bn(q.full_marks)} জন · উত্তর দেয়নি ${bn(q.skipped)} জন</p>
+        </div>`;
+      }
+      const misconception = q.topWrongN > q.correct;
+      return `<div class="card q-card" id="an-${q.id}">
+        <div class="q-head"><strong>${bn(q.position)}।</strong>
+          <span class="an-score ${q.rate < 0.5 ? 'low' : ''}">সঠিক ${bn(pctOf(q.correct))}% · ভুল ${bn(pctOf(q.wrong))}% · উত্তর দেয়নি ${bn(pctOf(q.skipped))}%</span></div>
+        <div class="rich">${renderRich(q.body)}</div>
+        ${q.image_url ? `<img class="q-img sm-img" src="${esc(q.image_url)}" alt="">` : ''}
+        ${misconception ? `<p class="warn">⚠ সঠিক উত্তরের চেয়ে বেশি শিক্ষার্থী "${OPT_LABELS[q.topWrong]}" বেছে নিয়েছে — এ বিষয়ে ভুল ধারণা থাকতে পারে, আবার পড়ানো দরকার।</p>` : ''}
+        <div class="an-bars">
+          ${q.options.map((o, k) => {
+            const n = q.picks[k] || 0;
+            const isC = k === q.correct_index, isW = k === q.topWrong;
+            return bar(isC ? 'is-correct' : (isW ? 'is-wrong' : ''), n,
+              `<span class="lbl">${OPT_LABELS[k]}.</span> ${renderRich(o, true)}`,
+              isC ? '✓ সঠিক উত্তর' : (isW ? '✕ সবচেয়ে বেশি বাছাই করা ভুল' : ''));
+          }).join('')}
+          ${q.skipped ? bar('is-skip', q.skipped, '<span class="muted">উত্তর দেয়নি</span>', '') : ''}
+        </div>
+      </div>`;
+    };
+
+    const draw = () => {
+      const list = order === 'worst'
+        ? [...qs].sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2) || a.position - b.position)
+        : [...qs].sort((a, b) => a.position - b.position);
+      app.innerHTML = `
+        <p><a href="#/t/results/${examId}">← ফলাফল</a></p>
+        <h1>${esc(exam.title)} — প্রশ্ন বিশ্লেষণ</h1>
+        <div class="stats">
+          <div class="stat"><div class="v">${bn(N)}</div><div class="k">জন পরীক্ষা শেষ করেছে</div></div>
+          <div class="stat"><div class="v">${avgCorrect == null ? '–' : bn(avgCorrect) + '%'}</div><div class="k">MCQ-তে গড় সঠিক</div></div>
+          <div class="stat bad"><div class="v">${bn(weak.length)}</div><div class="k">প্রশ্নে অর্ধেকের বেশি ভুল/বাদ</div></div>
+        </div>
+        ${!N ? '<p class="muted">এখনো কেউ পরীক্ষা শেষ করেনি — শেষ করলে এখানে বিশ্লেষণ দেখা যাবে।</p>' : `
+        ${weak.length ? `<div class="card"><h3>আবার পড়ানো দরকার</h3>
+          <p class="muted sm">এই প্রশ্নগুলোতে অর্ধেকের কম শিক্ষার্থী সঠিক উত্তর দিয়েছে (সবচেয়ে খারাপ আগে):</p>
+          <div class="chips">${weak.map(q => `<a class="chip" href="#an-${q.id}" data-jump="${q.id}">${bn(q.position)} নং · সঠিক ${bn(Math.round(q.rate * 100))}%</a>`).join('')}</div></div>`
+          : '<div class="card"><p>✓ সব প্রশ্নে অর্ধেকের বেশি শিক্ষার্থী সঠিক উত্তর দিয়েছে।</p></div>'}
+        <div class="row-between"><h2>প্রতিটি প্রশ্ন</h2>
+          <div class="seg"><label><input type="radio" name="ord" value="worst" ${order === 'worst' ? 'checked' : ''}> সবচেয়ে বেশি ভুল আগে</label>
+            <label><input type="radio" name="ord" value="pos" ${order === 'pos' ? 'checked' : ''}> প্রশ্নের ক্রমে</label></div></div>
+        ${list.map(card).join('')}`}`;
+      $$('[name=ord]').forEach(r => r.onchange = () => { order = r.value; draw(); });
+      $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('an-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    };
+    draw();
+  }
+
   // ---------- router ----------
   async function route() {
     stopTimer(); window.onbeforeunload = null;
@@ -1004,6 +1090,7 @@
         if (parts[1] === 'exam') return await viewExamEditor(parts[2]);
         if (parts[1] === 'results') return await viewResults(parts[2]);
         if (parts[1] === 'mark') return await viewMarking(parts[2]);
+        if (parts[1] === 'analysis') return await viewAnalysis(parts[2]);
         return await viewTeacherHome();
       }
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();

@@ -10,6 +10,7 @@ A free website for MCQ exams with separate teacher and student logins. It handle
   - *লিখিত (written)*: the student uploads a photo of their answer. It is checked automatically against the teacher's reference answer, and the teacher can change any mark.
 - **Every question has a reference answer from the teacher:** the correct option for MCQ, or **সঠিক উত্তর (রেফারেন্স)** for photo-answer questions.
 - **Scan questions:** the teacher uploads a photo or PDF of a question paper and it is converted into editable questions (Bangla text, formulas, tables, figures). If the page prints the answers they are filled in. Otherwise each answer shows `উত্তর: ?` and the teacher fills it in before saving.
+- **Question analysis (📊 প্রশ্ন বিশ্লেষণ):** for each question, the share of students who got it right, got it wrong or skipped it, and how many picked each option. The most-picked wrong option is highlighted, and questions where more students chose a wrong option than the right one are flagged as likely misconceptions. A **আবার পড়ানো দরকার** (needs re-teaching) list shows questions that fewer than half the students got right, worst first.
 - **Explanations (ব্যাখ্যা)** are hidden from students by default. The teacher turns them on per exam.
 - **Cheat-resistant:** the time limit, the scoring and the answer key all live in the database. Students cannot read the answers during the exam, change their score, or answer after the deadline, even with browser developer tools. Closing the tab does not stop the clock.
 
@@ -47,7 +48,9 @@ The anon key is meant to be public, so it is safe to put it in the website. The 
 3. You get a link such as `https://your-site.netlify.app`. You can rename it under Site settings.
 
 **Or: GitHub Pages**
-Push this folder to a GitHub repository, then open **Settings → Pages → Deploy from branch → main / root**.
+1. Push this folder to a public GitHub repository.
+2. Open the repository's **Settings → Pages**. Under **Source** choose **Deploy from a branch**, set the branch to `main` and the folder to `/ (root)`, then click **Save**.
+3. After 1–2 minutes the site is live at `https://<your-username>.github.io/<repository-name>/`. Every push to `main` updates it automatically.
 
 ### 4. Turn on question scanning and automatic checking (optional)
 Steps 1–3 are enough for MCQ and সংক্ষিপ্ত (teacher-marked) questions. For **📷 ছবি/PDF থেকে প্রশ্ন** (scanning) and automatic checking of **লিখিত** answers:

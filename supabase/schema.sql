@@ -498,3 +498,45 @@ create policy "owner or teacher reads answer photos" on storage.objects for sele
   using (bucket_id = 'answer-images' and (public.is_teacher() or exists (
     select 1 from public.attempts a
     where a.id::text = (storage.foldername(name))[1] and a.student_id = auth.uid())));
+
+-- ---------- Question analysis (teacher) ------------------------------
+-- For every question: how many finished students got it right / wrong / skipped,
+-- how many picked each option, and (photo questions) the average marks.
+create or replace function public.question_stats(p_exam uuid)
+returns json language plpgsql security definer set search_path = public as $$
+declare v_n int;
+begin
+  if not is_teacher() then raise exception 'Teachers only'; end if;
+  perform finalize_expired(p_exam);
+  select count(*) into v_n from attempts where exam_id = p_exam and submitted_at is not null;
+  return json_build_object(
+    'finished', v_n,
+    'questions', (
+      select coalesce(json_agg(x order by x.position), '[]'::json) from (
+        select q.id, q.position, q.qtype, q.body, q.image_url, q.options, q.marks, k.correct_index,
+          -- MCQ
+          (select coalesce(json_object_agg(s.sel, s.n), '{}'::json) from (
+             select r.selected_index as sel, count(*) as n
+             from responses r join attempts a on a.id = r.attempt_id
+             where r.question_id = q.id and a.submitted_at is not null and r.selected_index is not null
+             group by r.selected_index) s) as picks,
+          (select count(*) from responses r join attempts a on a.id = r.attempt_id
+            where r.question_id = q.id and a.submitted_at is not null
+              and (r.selected_index is not null or cardinality(r.answer_images) > 0)) as answered,
+          (select count(*) from responses r join attempts a on a.id = r.attempt_id
+            where r.question_id = q.id and a.submitted_at is not null and q.qtype = 'mcq'
+              and r.selected_index = k.correct_index) as correct,
+          -- photo questions
+          (select count(*) from responses r join attempts a on a.id = r.attempt_id
+            where r.question_id = q.id and a.submitted_at is not null
+              and coalesce(r.teacher_marks, r.auto_marks) is not null) as marked,
+          (select avg(coalesce(r.teacher_marks, r.auto_marks)) from responses r join attempts a on a.id = r.attempt_id
+            where r.question_id = q.id and a.submitted_at is not null
+              and coalesce(r.teacher_marks, r.auto_marks) is not null) as avg_marks,
+          (select count(*) from responses r join attempts a on a.id = r.attempt_id
+            where r.question_id = q.id and a.submitted_at is not null
+              and coalesce(r.teacher_marks, r.auto_marks) >= q.marks) as full_marks
+        from questions q left join answer_keys k on k.question_id = q.id
+        where q.exam_id = p_exam
+      ) x));
+end $$;
