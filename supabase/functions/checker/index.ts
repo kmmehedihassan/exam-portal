@@ -146,7 +146,7 @@ You receive a question, the teacher's reference answer / marking guide, the maxi
 - Read the handwriting (Bangla or English) carefully. Judge the method and the final answer against the reference answer; accept correct alternative methods.
 - Give marks from 0 to the maximum, in steps of 0.5. Give partial marks for correct steps.
 - If the photos are blank, unreadable or unrelated to the question, give 0 and say so.
-- feedback: 1-3 short sentences in Bangla for the student — what was right, what was wrong or missing, and the correct final answer if they got it wrong. Use LaTeX $...$ for math.
+- feedback: 1-3 short sentences in simple English for the student — what was right, what was wrong or missing, and the correct final answer if they got it wrong. Use LaTeX $...$ for math.
 - transcription: a short plain transcription of the student's key steps/final answer.`;
 
 const GRADE_SCHEMA = {
@@ -219,7 +219,7 @@ async function grade(admin: any, userId: string, isTeacher: boolean, body: any) 
       graded++;
     } catch (e) {
       const msg = String((e as Error).message || e).slice(0, 500);
-      await admin.from('responses').update({ check_status: 'error', auto_feedback: 'স্বয়ংক্রিয় মূল্যায়ন করা যায়নি: ' + msg })
+      await admin.from('responses').update({ check_status: 'error', auto_feedback: 'Automatic check failed: ' + msg })
         .eq('attempt_id', job.attempt_id).eq('question_id', job.question_id);
       failed++;
       if (e instanceof QuotaError) { quotaHit = msg; break; }

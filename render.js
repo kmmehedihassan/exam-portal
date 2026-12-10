@@ -54,7 +54,8 @@
   const MODEL_RE = /^\s*(নমুনা উত্তর|সঠিক উত্তর|রেফারেন্স উত্তর|Reference answer|Model answer)\s*[:：]\s*(.*)$/i;
   const TYPE_RE = /^\s*(ধরন|Type)\s*[:：]\s*(সংক্ষিপ্ত|লিখিত|সৃজনশীল|short|written|cq|creative)\s*$/i;
   const TOPIC_RE = /^\s*(টপিক|Topic)\s*[:：]\s*(.*)$/i;
-  const PART_ANS_RE = /^\s*(?:([কখগঘ])\s*[-–]?\s*(?:এর\s*)?উত্তর|উত্তর\s*[(\[]?\s*([কখগঘ])\s*[)\]]?)\s*[:：]\s*(.*)$/;
+  const PART_ANS_RE = /^\s*(?:([কখগঘa-dA-D])\s*[-–]?\s*(?:এর\s*)?(?:উত্তর|answer)|(?:উত্তর|answer)\s*[(\[]?\s*([কখগঘa-dA-D])\s*[)\]]?)\s*[:：]\s*(.*)$/i;
+  const partIdx = l => { const i = OPT_LABELS.indexOf(l); return i >= 0 ? i : 'abcd'.indexOf(String(l).toLowerCase()); };
   const IMG_RE = /^\s*(ছবি|Image)\s*[:：]\s*(\S+)\s*$/i;
   const MARKS_RE = /^\s*(নম্বর|মান|Marks)\s*[:：]\s*([০-৯0-9.]+(?:\s*[,，+]\s*[০-৯0-9.]+)*)\s*$/i;
   const NUM_RE = /^\s*([০-৯0-9]+)\s*[।.)]\s*/;
@@ -84,7 +85,7 @@
       }
       if (inCq) {                                      // CQ part answers, end at blank line
         if (!raw.trim()) { out.push(inCq); inCq = null; continue; }
-        if ((m = raw.match(PART_ANS_RE))) { inCq.part_answers[OPT_LABELS.indexOf(m[1] || m[2])] = m[3]; continue; }
+        if ((m = raw.match(PART_ANS_RE))) { inCq.part_answers[partIdx(m[1] || m[2])] = m[3]; continue; }
         if ((m = raw.match(EXP_RE))) { inCq.explanation = m[2].trim(); continue; }
         const k = inCq.part_answers.length - 1;
         if (k >= 0) inCq.part_answers[k] = (inCq.part_answers[k] || '') + '\n' + raw;
@@ -140,25 +141,25 @@
     if (cur && (cur.body.length || cur.options.length)) out.push(cur);
     const result = out.map((q, n) => {
       const body = q.body.join('\n').trim();
-      const tag = `প্রশ্ন ${String(n + 1).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d])}`;
-      if (!body) errors.push(`${tag}: প্রশ্নের লেখা নেই`);
+      const tag = `Question ${n + 1}`;
+      if (!body) errors.push(`${tag}: the question text is empty`);
       if (q.type === 'mcq') {
-        if (q.options.length < 2) errors.push(`${tag}: কমপক্ষে ২টি অপশন লাগবে (ছবিতে উত্তরের প্রশ্ন হলে "নমুনা উত্তর:" লেখো)`);
-        if (q.correct < 0 || q.correct >= q.options.length) errors.push(`${tag}: সঠিক উত্তর (উত্তর: ক/খ/গ/ঘ) দেওয়া হয়নি`);
+        if (q.options.length < 2) errors.push(`${tag}: needs at least 2 options (for a photo-answer question, add "Reference answer:")`);
+        if (q.correct < 0 || q.correct >= q.options.length) errors.push(`${tag}: correct answer missing (উত্তর: ক/খ/গ/ঘ or Answer: a/b/c/d)`);
       }
       if (q.type === 'cq') {
         const n = q.options.length;
-        if (n < 2 || n > 4) errors.push(`${tag}: সৃজনশীল প্রশ্নে ২–৪টি অংশ (ক, খ, গ, ঘ) লাগবে`);
+        if (n < 2 || n > 4) errors.push(`${tag}: a CQ needs 2–4 parts (ক, খ, গ, ঘ)`);
         let pm = q.part_marks || (q.marks != null && n === 1 ? [q.marks] : null) || CQ_DEFAULT_MARKS[n] || Array(n).fill(1);
         if (pm.length !== n || pm.some(x => isNaN(x) || x < 0)) {
-          errors.push(`${tag}: "নম্বর:" লাইনে প্রতিটি অংশের নম্বর দাও, যেমন নম্বর: ১, ২, ৩, ৪`); pm = Array(n).fill(1);
+          errors.push(`${tag}: give marks for each part on the "Marks:" line, e.g. Marks: 1, 2, 3, 4`); pm = Array(n).fill(1);
         }
         const pa = q.options.map((_, i) => String(q.part_answers[i] || '').trim());
-        pa.forEach((a, i) => { if (!a) errors.push(`${tag}: ${OPT_LABELS[i]} অংশের সঠিক উত্তর লেখো ("${OPT_LABELS[i]} উত্তর: …")`); });
+        pa.forEach((a, i) => { if (!a) errors.push(`${tag}: write the reference answer for part ${OPT_LABELS[i]} ("${OPT_LABELS[i]} উত্তর: …")`); });
         return { type: 'cq', body, options: q.options, correct: null, explanation: q.explanation, image_url: q.image_url,
                  marks: pm.reduce((a, b) => a + b, 0), part_marks: pm, part_answers: pa, model_answer: '', topic: q.topic };
       }
-      if (q.type !== 'mcq' && !q.model_answer.trim()) errors.push(`${tag}: সঠিক/নমুনা উত্তর লেখো (রেফারেন্সের জন্য)`);
+      if (q.type !== 'mcq' && !q.model_answer.trim()) errors.push(`${tag}: write the reference answer`);
       const marks = q.marks != null && !isNaN(q.marks) ? q.marks : (q.type === 'mcq' ? 1 : (q.type === 'written' ? 5 : 2));
       return { type: q.type, body, options: q.type === 'mcq' ? q.options : [], correct: q.type === 'mcq' ? q.correct : null,
                explanation: q.explanation, image_url: q.image_url, marks, model_answer: q.model_answer.trim(),
