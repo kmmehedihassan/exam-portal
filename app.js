@@ -11,11 +11,11 @@
       <p><code>config.js</code> ফাইলে তোমার Supabase URL ও anon key বসাও। বিস্তারিত <code>README.md</code> এ আছে।</p></div>`;
     return;
   }
-  // PKCE: after Google sign-in, Supabase sends the user back with "?code=…" (not "#…", which our page router uses)
-  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true } });
-  // after coming back from Google: remember a sign-in error, then tidy the address bar
-  const urlParams = new URLSearchParams(location.search);
-  const oauthError = urlParams.get('error_description') || urlParams.get('error');
+  // the login stays saved in this browser (persistSession), so people don't have to log in every time
+  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  // the last email used on this device, so the login form is already filled in next time
+  const lastEmail = { get() { try { return localStorage.getItem('lastEmail') || ''; } catch (e) { return ''; } },
+                      set(v) { try { localStorage.setItem('lastEmail', v); } catch (e) { /* private mode */ } } };
 
   let me = null;          // { id, email, full_name, roll, role }
   let timerHandle = null;
@@ -47,7 +47,7 @@
       'Bad username': 'ইউজারনেম ৩–২০ অক্ষরের হবে: ইংরেজি অক্ষর, সংখ্যা, _ বা .',
       'Name required': 'নাম লেখো',
       'Profile already completed': 'তথ্য আগেই দেওয়া হয়েছে',
-      'User already registered': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করো (বা Google দিয়ে চালিয়ে যাও)',
+      'User already registered': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করো',
     };
     for (const k in map) if (m.includes(k)) return map[k];
     return m;
@@ -133,9 +133,7 @@
     me = { id: session.user.id, email: session.user.email, ...(data || { role: 'student', full_name: '' }) };
     if (!me.full_name) { const m = session.user.user_metadata || {}; me.suggested_name = m.full_name || m.name || ''; }
   }
-  function cleanUrl() {
-    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
-  }
+
   function renderUserbox() {
     const box = document.getElementById('userbox');
     if (!me) { box.innerHTML = ''; return; }
@@ -145,20 +143,14 @@
     $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; location.hash = '#/login'; route(); };
   }
 
-  const GOOGLE_SVG = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>`;
-
   function viewLogin() {
     app.innerHTML = `
     <div class="auth card">
       <h2 class="center">স্বাগতম</h2>
-      <p class="muted center sm">প্রথমবার হলে Google দিয়ে ঢুকলেই অ্যাকাউন্ট খুলে যাবে।</p>
-      <button class="btn google block" id="google-btn">${GOOGLE_SVG}<span>Google (Gmail) দিয়ে চালিয়ে যাও</span></button>
-      <p class="muted sm center inapp-tip" id="inapp-tip" hidden>⚠ Messenger/Facebook-এর ভেতর থেকে খুললে Google লগইন কাজ করে না।
-        ওপরের ⋮ মেনু থেকে <b>Chrome-এ খোলো</b>, তারপর আবার চেষ্টা করো।</p>
-      <div class="or"><span>অথবা ইমেইল দিয়ে</span></div>
+      <p class="muted center sm">একবার লগইন করলে এই ফোন/কম্পিউটারে লগইন থেকে যাবে।</p>
       <div class="tabs"><button class="tab active" data-t="in">লগইন</button><button class="tab" data-t="up">নতুন অ্যাকাউন্ট</button></div>
       <form id="f-in">
-        <label>ইমেইল<input type="email" name="email" required autocomplete="email"></label>
+        <label>ইমেইল<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
         <label>পাসওয়ার্ড<input type="password" name="password" required autocomplete="current-password"></label>
         <button class="btn primary block">লগইন</button>
       </form>
@@ -169,14 +161,6 @@
         <button class="btn primary block">অ্যাকাউন্ট খোলো</button>
       </form>
     </div>`;
-    // in-app browsers (Messenger, Facebook, Instagram) are blocked by Google sign-in
-    if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent)) $('#inapp-tip').hidden = false;
-    $('#google-btn').onclick = async () => {
-      $('#google-btn').disabled = true;
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google',
-        options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
-      if (error) { $('#google-btn').disabled = false; toast(errMsg(error), 'err'); }
-    };
     $$('.tab').forEach(b => b.onclick = () => {
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
       $('#f-in').hidden = b.dataset.t !== 'in'; $('#f-up').hidden = b.dataset.t !== 'up';
@@ -185,12 +169,14 @@
       e.preventDefault(); const f = new FormData(e.target);
       const { error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
       if (error) return toast(errMsg(error), 'err');
+      lastEmail.set(f.get('email')); me = null;
       location.hash = '#/'; route();
     };
     $('#f-up').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
       const { data, error } = await sb.auth.signUp({ email: f.get('email'), password: f.get('password') });
       if (error) return toast(errMsg(error), 'err');
+      lastEmail.set(f.get('email'));
       if (!data.session) return toast('অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করে লগইন করো।', 'ok');
       me = null; location.hash = '#/setup'; route();
     };
@@ -202,7 +188,7 @@
     app.innerHTML = `
     <form class="auth card" id="f-setup">
       <h2>প্রথমবার — তোমার তথ্য দাও</h2>
-      <p class="muted sm">${esc(me.email || '')} দিয়ে ঢুকেছ। এই তথ্য একবারই দিতে হবে।</p>
+      <p class="muted sm">${esc(me.email || '')} দিয়ে ঢুকেছ। এই তথ্য শুধু প্রথমবার দিতে হবে — পরের বার আর চাইবে না।</p>
       <label>ইউজারনেম<input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
         value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
       <p class="hint">৩–২০ অক্ষর: ইংরেজি অক্ষর, সংখ্যা, <code>_</code> বা <code>.</code> — যেমন <code>rafi_10</code>। অন্য কেউ নিয়ে থাকলে আরেকটা বেছে নাও।</p>
@@ -1282,8 +1268,6 @@
     if (me === null) await loadMe();
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
-    if (oauthError && !route.shownErr) { route.shownErr = true; toast('Google লগইন হয়নি: ' + oauthError, 'err'); }
-    cleanUrl();
     if (!me) { if (parts[0] !== 'login') location.hash = '#/login'; return viewLogin(); }
     if (!me.username) { if (parts[0] !== 'setup') location.hash = '#/setup'; return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }

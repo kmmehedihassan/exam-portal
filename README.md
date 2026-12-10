@@ -20,7 +20,7 @@ A free website for MCQ, short-answer and creative-question (সৃজনশী�
 - **Explanations (ব্যাখ্যা)** are hidden from students by default. The teacher turns them on per exam.
 - **Cheat-resistant:** the time limit, the scoring and the answer key all live in the database. Students cannot read the answers during the exam, change their score, or answer after the deadline, even with browser developer tools. Closing the tab does not stop the clock.
 
-- **Login with Google (Gmail)** in one click, or with email and password. On the first login everyone chooses a **username** and enters their name (and roll number for students). Teachers tick **আমি শিক্ষক** and enter the teacher code; after 5 wrong codes that account can no longer become a teacher.
+- **Login with email and password.** The login stays saved on that phone or computer. On the first login everyone chooses a **username** and enters their name (and roll number for students). Teachers tick **আমি শিক্ষক** and enter the teacher code; after 5 wrong codes that account can no longer become a teacher.
 
 It costs nothing: **Supabase** (free database, login and picture storage) plus **Netlify / GitHub Pages** (free hosting).
 
@@ -40,18 +40,6 @@ It costs nothing: **Supabase** (free database, login and picture storage) plus *
 5. *(Optional)* To load the sample exam (SSC Physics Chapter 6, 30 questions in 4 topics), paste and run `supabase/sample_chapter6.sql`.
 6. **Authentication → Sign In / Providers → Email:** turn **OFF** "Confirm email".
    Otherwise every student must click a link in an email, and Supabase's free plan sends only a few emails per hour.
-
-### 1b. Turn on "Login with Google"
-1. Open <https://console.cloud.google.com>, create a project (e.g. `exam-portal`).
-2. **Google Auth Platform → Branding** (or *OAuth consent screen*): app name, support email, developer email. Audience: **External**. Leave the logo empty (a logo needs Google's review).
-3. **Clients → Create client → Web application**:
-   - Authorized JavaScript origins: `https://<your-username>.github.io`
-   - Authorized redirect URIs: `https://<project-ref>.supabase.co/auth/v1/callback` (copy it from Supabase: Authentication → Sign In / Providers → Google)
-4. Copy the **Client ID** and **Client secret** into Supabase: **Authentication → Sign In / Providers → Google** → enable → paste → **Save**.
-5. **Audience → Publish app** (otherwise only listed test users can log in).
-6. Supabase **Authentication → URL Configuration**: Site URL `https://<your-username>.github.io/exam-portal/`, and add the redirect URL `https://<your-username>.github.io/exam-portal/**`.
-
-Google login does not work inside Messenger/Facebook's built-in browser; the login page tells students to open the link in Chrome. Email login still works there.
 
 ### 2. Connect the website to the database
 In Supabase go to **Project Settings → API** (or **Connect**). Copy the **Project URL** and the **anon public** key into `config.js`:
@@ -89,7 +77,7 @@ Steps 1–3 are enough for MCQ, সংক্ষিপ্ত and সৃজনশ�
 **Check before you trust it.** Scanning can misread a word or a formula, so review the questions before saving. Automatic marks can be wrong too, so look them over on the **খাতা দেখা** page before publishing results.
 
 ### 5. First login
-1. Open your site and click **Google (Gmail) দিয়ে চালিয়ে যাও** (or use email). On the first-login page choose a username, tick **আমি শিক্ষক** (I am a teacher) and enter your teacher code.
+1. Open your site, choose **নতুন অ্যাকাউন্ট** (new account) and sign up with email and password. On the first-login page choose a username, tick **আমি শিক্ষক** (I am a teacher) and enter your teacher code.
 2. Students do the same, with their name and roll number, and **without** ticking the teacher box.
 
 ---
