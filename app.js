@@ -55,6 +55,7 @@
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
   const TYPE_LABEL = { short: 'সংক্ষিপ্ত · ছবিতে উত্তর · শিক্ষক নম্বর দেবেন', written: 'লিখিত · ছবিতে উত্তর · স্বয়ংক্রিয় মূল্যায়ন',
     cq: 'সৃজনশীল · ছবিতে উত্তর · শিক্ষক নম্বর দেবেন' };
+  const TYPE_NAME = { mcq: 'MCQ', short: 'সংক্ষিপ্ত', cq: 'সৃজনশীল', written: 'লিখিত' };
   const TYPE_SHORT = { short: 'সংক্ষিপ্ত', written: 'লিখিত', cq: 'সৃজনশীল' };
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
   const cqParts = (q, { answers = null, given = null } = {}) => {
@@ -221,6 +222,7 @@
     const topicCount = {};
     qs.forEach(q => { const t = (q.topic || '').trim(); topicCount[t] = (topicCount[t] || 0) + 1; });
     const noTopic = topicCount[''] || 0;
+    const typeCount = {}; qs.forEach(q => { typeCount[q.qtype] = (typeCount[q.qtype] || 0) + 1; });
 
     app.innerHTML = `
       <p><a href="#/t">← সব পরীক্ষা</a></p>
@@ -249,6 +251,14 @@
         <button class="btn primary" id="add-q">+ প্রশ্ন যোগ</button></div></div>
       ${qs.length ? `<p class="muted sm">টপিক: ${Object.entries(topicCount).filter(([t]) => t).map(([t, n]) => `${esc(t)} (${bn(n)})`).join(' · ') || '—'}
         ${noTopic ? ` <span class="warn">${bn(noTopic)}টি প্রশ্নে টপিক নেই — টপিক দিলে বিশ্লেষণে দেখা যাবে</span>` : ''}</p>` : ''}
+      ${qs.length ? `<div class="sel-bar">
+        <span class="muted sm">একসাথে মুছতে বেছে নাও:</span>
+        <button type="button" class="btn sm ghost" data-selall="all">সব (${bn(qs.length)})</button>
+        ${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t =>
+          `<button type="button" class="btn sm ghost" data-selall="${t}">সব ${TYPE_NAME[t]} (${bn(typeCount[t])})</button>`).join('')}
+        <button type="button" class="btn sm ghost" data-selall="none">কোনোটি না</button>
+        <button type="button" class="btn sm danger" id="del-sel" disabled>বাছাই করা প্রশ্ন মুছে ফেলো</button>
+      </div>` : ''}
       <div id="q-editor-slot"></div>
       <div id="q-list">${qs.map((q, i) => questionPreview(q, i, keyMap[q.id])).join('')}</div>`;
 
@@ -289,12 +299,33 @@
       if (e2) return toast(errMsg(e2), 'err');
       toast('প্রশ্নের কপি শেষে যোগ হয়েছে', 'ok'); route();
     });
-    $$('[data-del]').forEach(b => b.onclick = async () => {
-      if (!confirm('প্রশ্নটি মুছে ফেলবে? যারা এই প্রশ্নের উত্তর দিয়েছে, তাদের এই প্রশ্নের নম্বরও বাদ যাবে।')) return;
-      const { error } = await sb.from('questions').delete().eq('id', b.dataset.del);
+    // delete one or many questions (any type). Students' totals are recalculated by the database.
+    const deleteQuestions = async ids => {
+      if (!ids.length) return;
+      const { count } = await sb.from('responses').select('question_id', { count: 'exact', head: true }).in('question_id', ids);
+      const what = ids.length === 1 ? 'প্রশ্নটি' : `${bn(ids.length)}টি প্রশ্ন`;
+      const warn = count ? `\n\nশিক্ষার্থীরা এগুলোর ${bn(count)}টি উত্তর দিয়েছে। সেই উত্তর আর নম্বরও মুছে যাবে, আর সবার মোট নম্বর নতুন করে হিসাব হবে।` : '';
+      if (!confirm(`${what} মুছে ফেলবে?${warn}`)) return;
+      const { error } = await sb.from('questions').delete().in('id', ids);
       if (error) return toast(errMsg(error), 'err');
-      route();
+      toast(`${what} মুছে ফেলা হয়েছে`, 'ok'); route();
+    };
+    $$('[data-del]').forEach(b => b.onclick = () => deleteQuestions([b.dataset.del]));
+    const selBoxes = () => $$('[data-sel]');
+    const refreshSel = () => {
+      const n = selBoxes().filter(c => c.checked).length;
+      const btn = $('#del-sel'); if (!btn) return;
+      btn.disabled = !n; btn.textContent = n ? `বাছাই করা ${bn(n)}টি প্রশ্ন মুছে ফেলো` : 'বাছাই করা প্রশ্ন মুছে ফেলো';
+      selBoxes().forEach(c => c.closest('.q-card').classList.toggle('selected', c.checked));
+    };
+    selBoxes().forEach(c => c.onchange = refreshSel);
+    $$('[data-selall]').forEach(b => b.onclick = () => {
+      const t = b.dataset.selall;
+      selBoxes().forEach(c => { const q = qs.find(x => x.id === c.dataset.sel);
+        c.checked = t === 'all' ? true : t === 'none' ? false : (q.qtype === t ? true : c.checked); });
+      refreshSel();
     });
+    const delSel = $('#del-sel'); if (delSel) delSel.onclick = () => deleteQuestions(selBoxes().filter(c => c.checked).map(c => c.dataset.sel));
     $$('[data-move]').forEach(b => b.onclick = async () => {
       const i = +b.dataset.i, j = i + (+b.dataset.move);
       if (j < 0 || j >= qs.length) return;
@@ -309,8 +340,9 @@
   function questionPreview(q, i, key) {
     const qt = q.qtype || q.type; const photo = qt !== 'mcq';
     return `<div class="card q-card">
-      <div class="row-between"><strong>${bn(i + 1)}।${photo ? ` <span class="pill">${TYPE_LABEL[qt]}</span>` : ''}${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}</strong>
+      <div class="row-between"><strong>${bn(i + 1)}। <span class="pill">${photo ? TYPE_LABEL[qt] : 'বহুনির্বাচনি (MCQ)'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}</strong>
         <div class="actions sm">
+          <label class="check sel-q" title="একসাথে মোছার জন্য বেছে নাও"><input type="checkbox" data-sel="${q.id}"> বাছাই</label>
           <span class="muted">মান: ${fmtNum(q.marks)}</span>
           <button class="btn sm ghost" data-move="-1" data-i="${i}" title="ওপরে">↑</button>
           <button class="btn sm ghost" data-move="1" data-i="${i}" title="নিচে">↓</button>

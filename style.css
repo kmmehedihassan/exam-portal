@@ -213,3 +213,9 @@ ol.cq-parts .explain { margin-top: 6px; background: var(--card); }
 .tp-table td.cell.lv-low { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
 .tp-table td.cell.lv-good { color: var(--ok); }
 .tp-table td.cell.lv-none { color: var(--muted); }
+
+/* select & delete many questions */
+.sel-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.sel-bar #del-sel { margin-left: auto; }
+.sel-q { margin: 0; font-size: .85rem; gap: 4px; }
+.q-card.selected { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 5%, var(--card)); }

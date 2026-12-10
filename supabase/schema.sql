@@ -593,3 +593,54 @@ begin
         from fin f join profiles p on p.id = f.student_id) s)
     ));
 end $$;
+
+-- ---------- Keep finished students' marks correct when questions change ----------
+-- Deleting, adding or re-marking a question (or fixing the answer key) recalculates
+-- the totals of everyone who has already finished that exam.
+create or replace function public.regrade_exams(p_exams uuid[])
+returns void language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  for r in select a.id from attempts a
+           where a.exam_id = any(p_exams) and a.submitted_at is not null
+             and exists (select 1 from exams e where e.id = a.exam_id)   -- skip exams being deleted
+  loop perform grade_attempt(r.id); end loop;
+end $$;
+revoke all on function public.regrade_exams(uuid[]) from public, anon, authenticated;
+
+create or replace function public.trg_questions_regrade()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'INSERT' then
+    perform regrade_exams(array(select distinct exam_id from new_rows));
+  elsif tg_op = 'DELETE' then
+    perform regrade_exams(array(select distinct exam_id from old_rows));
+  else  -- only when marks or type change (not when questions are just reordered)
+    perform regrade_exams(array(select distinct n.exam_id from new_rows n join old_rows o on o.id = n.id
+                                where n.marks is distinct from o.marks or n.qtype is distinct from o.qtype
+                                   or n.exam_id is distinct from o.exam_id));
+  end if;
+  return null;
+end $$;
+drop trigger if exists questions_regrade_ins on public.questions;
+drop trigger if exists questions_regrade_upd on public.questions;
+drop trigger if exists questions_regrade_del on public.questions;
+create trigger questions_regrade_ins after insert on public.questions
+  referencing new table as new_rows for each statement execute function public.trg_questions_regrade();
+create trigger questions_regrade_upd after update on public.questions
+  referencing old table as old_rows new table as new_rows for each statement execute function public.trg_questions_regrade();
+create trigger questions_regrade_del after delete on public.questions
+  referencing old table as old_rows for each statement execute function public.trg_questions_regrade();
+
+create or replace function public.trg_keys_regrade()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform regrade_exams(array(select distinct q.exam_id from new_rows k join questions q on q.id = k.question_id));
+  return null;
+end $$;
+drop trigger if exists answer_keys_regrade_ins on public.answer_keys;
+drop trigger if exists answer_keys_regrade_upd on public.answer_keys;
+create trigger answer_keys_regrade_ins after insert on public.answer_keys
+  referencing new table as new_rows for each statement execute function public.trg_keys_regrade();
+create trigger answer_keys_regrade_upd after update on public.answer_keys
+  referencing new table as new_rows for each statement execute function public.trg_keys_regrade();
