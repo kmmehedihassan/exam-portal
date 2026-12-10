@@ -82,6 +82,23 @@
     if (error) throw error;
     return data;
   }
+  // % per topic for one result (marks still waiting for the teacher are left out)
+  function topicRates(qsList) {
+    const by = {};
+    qsList.forEach(q => {
+      let earned;
+      if (isPhotoQ(q)) {
+        const imgs = q.answer_images || [];
+        if (imgs.length && q.teacher_marks == null && (q.qtype !== 'written' || q.check_status !== 'done')) return;   // pending
+        earned = imgs.length ? Number(q.teacher_marks ?? q.auto_marks ?? 0) : 0;
+      } else earned = q.selected != null && q.selected === q.correct ? Number(q.marks) : 0;
+      const t = (q.topic || '').trim() || 'No topic';
+      by[t] = by[t] || { e: 0, m: 0 }; by[t].e += earned; by[t].m += Number(q.marks);
+    });
+    return Object.entries(by).filter(([, v]) => v.m > 0).map(([t, v]) => ({ label: t, value: v.e / v.m * 100, sub: `${fmtNum(v.e)} / ${fmtNum(v.m)}` }))
+      .sort((a, b) => a.value - b.value);
+  }
+
   function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
 
   // Call the "checker" edge function. Returns data or throws with a readable message.
@@ -910,6 +927,15 @@ Marks: 1, 2, 3, 4
         <div class="stat"><div class="v">${fmtNum(avg)}</div><div class="k">Average</div></div>
         <div class="stat"><div class="v">${fmtNum(hi)}</div><div class="k">Highest</div></div>
       </div>
+      ${done.length ? (() => {
+        const items = done.map(r => ({ label: r.full_name || r.username || '—', sub: r.roll ? 'Roll ' + r.roll : '',
+          value: Number(r.total) ? Number(r.score) / Number(r.total) * 100 : 0 })).sort((a, b) => b.value - a.value);
+        const avgPct = items.reduce((s, x) => s + x.value, 0) / items.length;
+        const bins = Array(10).fill(0); items.forEach(x => bins[Math.min(9, Math.max(0, Math.floor(x.value / 10)))]++);
+        return `<div class="card graph-card"><div class="row-between"><h2>Score graph</h2>
+          <span class="muted sm">${bn(done.length)} finished · class average ${Charts.pct(avgPct)}${manual ? ' · marks still pending are not counted yet' : ''}</span></div>
+          ${items.length > 25 ? `<p class="muted sm">How many students scored in each band:</p>${Charts.histogram(bins)}` : Charts.hbars(items, { avg: avgPct })}</div>`;
+      })() : ''}
       <div class="table-wrap"><table>
         <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Roll</th><th>Score</th><th>Right</th><th>Wrong</th><th>Started</th><th>Submitted</th><th></th></tr></thead>
         <tbody>${rows.map((r, i) => `<tr>
@@ -1051,6 +1077,8 @@ Marks: 1, 2, 3, 4
         <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
       </section>
 
+      ${groups.done.length ? `<section class="card progress-card" id="progress"><h2>Your progress</h2><p class="muted sm">Loading…</p></section>` : ''}
+
       ${section('Continue', groups.running, 'running')}
       ${section('Open now', groups.open, 'open')}
       ${section('Upcoming', groups.soon, 'soon')}
@@ -1064,6 +1092,31 @@ Marks: 1, 2, 3, 4
       if (!(await ask(`Time: ${bn(e.duration_minutes)} minutes.\nThe timer can't be paused once started; the exam submits itself when time runs out.`, { title: `Start "${e.title}"?`, ok: 'Start exam' }))) return;
       location.hash = '#/exam/' + e.id;
     });
+    // progress graph: % in each finished exam, in the order taken, with the class average
+    if ($('#progress')) (async () => {
+      let rows;
+      try { rows = await rpc('my_progress'); }
+      catch (e) {   // older database: use my own scores only
+        rows = groups.done.map(e => ({ ...att[e.id], title: e.title, class_avg_pct: null }))
+          .sort((a, b) => new Date(a.submitted_at) - new Date(b.submitted_at));
+      }
+      const box = $('#progress'); if (!box || !box.isConnected) return;
+      const pts = rows.map((r, i) => ({ label: r.title, short: String(i + 1), date: fmtDate(r.submitted_at),
+        you: Number(r.total) ? Number(r.score) / Number(r.total) * 100 : null,
+        avg: r.class_avg_pct == null || r.class_n < 2 ? null : Number(r.class_avg_pct), score: `${fmtNum(r.score)} / ${fmtNum(r.total)}` }));
+      const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+      const diff = last && prev && last.you != null && prev.you != null ? Math.round(last.you - prev.you) : null;
+      box.innerHTML = `<div class="row-between"><h2>Your progress</h2>
+          ${diff == null ? '' : `<span class="trend ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff > 0 ? '▲ ' + diff : diff < 0 ? '▼ ' + -diff : '● 0'} points since your previous exam</span>`}</div>
+        ${pts.length > 1 ? `<div id="progress-chart"></div><p class="muted sm">Exams in the order you took them. Tap or hover a point for details.</p>`
+          : `<p class="muted">Your first result is in: <b>${Charts.pct(last && last.you)}</b>. Take more exams to see your progress over time.</p>`}
+        <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>Exam</th><th>Date</th><th>Score</th><th>You</th><th>Class avg</th></tr></thead>
+          <tbody>${pts.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.label)}</td><td>${esc(p.date)}</td><td>${esc(p.score)}</td><td><b>${Charts.pct(p.you)}</b></td><td>${Charts.pct(p.avg)}</td></tr>`).join('')}</tbody>
+        </table></div></details>`;
+      if (pts.length > 1) Charts.line($('#progress-chart'), pts);
+    })();
+
     // keep "x min left" on running exams up to date
     if ($('[data-deadline]')) {
       stopTimer();
@@ -1093,41 +1146,92 @@ Marks: 1, 2, 3, 4
     const photoUrls = await signedUrls(Object.values(photos).flat());
     let finished = false;
 
+    const N = qs.length;
+    const flagKey = 'flags-' + attemptId;
+    let flags = {};
+    try { flags = JSON.parse(localStorage.getItem(flagKey) || '{}'); } catch (e) { /* private mode */ }
     app.innerHTML = `
-      <div class="exam-bar">
-        <div class="exam-title">${esc(exam.title)}</div>
-        <div class="timer" id="timer">--:--</div>
-        <div class="progress"><span id="answered">0</span>/${bn(qs.length)} answered</div>
-        <button class="btn primary" id="submit">Submit</button>
-      </div>
-      <div class="nav-grid" id="nav">${qs.map((q, i) => `<a href="#q-${i}" data-nav="${q.id}" onclick="event.preventDefault();document.getElementById('q-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${bn(i + 1)}</a>`).join('')}</div>
-      <div id="questions">${qs.map((q, i) => `
-        <div class="card q-card" id="q-${i}">
-          <div class="q-head"><strong>${bn(i + 1)}.</strong> <span class="muted sm">Marks: ${fmtNum(q.marks)}</span></div>
-          <div class="rich">${renderRich(q.body)}</div>
-          ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
-          ${q.qtype === 'cq' ? cqParts(q) : ''}
-          ${isPhotoQ(q) ? `
-          <div class="upload-box">
-            <div class="thumbs" id="th-${q.id}"></div>
-            <label class="btn upload-btn">📷 Take / upload a photo of your answer
-              <input type="file" accept="image/*" multiple data-up="${q.id}" hidden></label>
-            <div class="muted sm">${q.qtype === 'cq' ? 'Write answers to all parts (ক, খ, গ, ঘ) on paper, then' : 'Write your answer on paper, then'} take a photo in good light. Several pages? Add several photos (up to ${bn(maxPhotos(q))}).</div>
+      <div class="xm">
+        <header class="xm-bar">
+          <div class="xm-titlebox">
+            <div class="xm-title">${esc(exam.title)}</div>
+            <div class="xm-prog"><div class="xm-progbar"><span class="js-fill"></span></div>
+              <span class="sm"><b class="js-answered">0</b><span class="muted"> / ${bn(N)} answered</span></span></div>
           </div>
-          <div class="q-foot"><span></span><span class="saved" id="s-${q.id}"></span></div>` : `
-          <div class="choices">${q.options.map((o, k) => `
-            <label class="choice"><input type="radio" name="q-${q.id}" value="${k}" ${answers[q.id] === k ? 'checked' : ''}>
-              <span class="lbl">${OPT_LABELS[k]}</span><span class="txt">${renderRich(o, true)}</span></label>`).join('')}
+          <div class="timer" id="timer" role="timer">--:--</div>
+          <button class="btn primary" id="submit">Submit</button>
+        </header>
+        <div class="xm-layout">
+          <aside class="xm-side">
+            <div class="xm-panel">
+              <div class="xm-panel-h"><b>Questions</b><span class="muted sm">Tap a number to jump</span></div>
+              <div class="xm-nav" id="nav">${qs.map((q, i) => `<button type="button" data-nav="${q.id}" data-i="${i}" aria-label="Question ${i + 1}">${bn(i + 1)}</button>`).join('')}</div>
+              <div class="xm-legend"><span><i class="lg done"></i>Answered</span><span><i class="lg flag"></i>Flagged</span><span><i class="lg"></i>Not yet</span></div>
+            </div>
+          </aside>
+          <div class="xm-main" id="questions">${qs.map((q, i) => `
+            <article class="card q-card xq" id="q-${i}" data-q="${q.id}">
+              <div class="xq-head">
+                <span class="xq-num">${bn(i + 1)}</span>
+                <span class="xq-of muted sm">Question ${bn(i + 1)} of ${bn(N)}</span>
+                ${q.qtype !== 'mcq' ? `<span class="pill">${TYPE_NAME[q.qtype]}</span>` : ''}
+                <span class="xq-marks">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'}</span>
+                <button type="button" class="xq-flag" data-flag="${q.id}" aria-pressed="${flags[q.id] ? 'true' : 'false'}" title="Flag this question to come back to it">⚑ <span>${flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
+              </div>
+              <div class="rich xq-body">${renderRich(q.body)}</div>
+              ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+              ${q.qtype === 'cq' ? cqParts(q) : ''}
+              ${isPhotoQ(q) ? `
+              <div class="upload-box">
+                <div class="thumbs" id="th-${q.id}"></div>
+                <label class="btn upload-btn">📷 Take / upload a photo of your answer
+                  <input type="file" accept="image/*" multiple data-up="${q.id}" hidden></label>
+                <div class="muted sm">${q.qtype === 'cq' ? 'Write answers to all parts (ক, খ, গ, ঘ) on paper, then' : 'Write your answer on paper, then'} take a photo in good light. Several pages? Add several photos (up to ${bn(maxPhotos(q))}).</div>
+              </div>
+              <div class="q-foot"><span></span><span class="saved" id="s-${q.id}"></span></div>` : `
+              <div class="choices">${q.options.map((o, k) => `
+                <label class="choice"><input type="radio" name="q-${q.id}" value="${k}" ${answers[q.id] === k ? 'checked' : ''}>
+                  <span class="lbl">${OPT_LABELS[k]}</span><span class="txt">${renderRich(o, true)}</span><span class="tick" aria-hidden="true">✓</span></label>`).join('')}
+              </div>
+              <div class="q-foot"><button class="btn sm ghost" data-clear="${q.id}">Clear answer</button><span class="saved" id="s-${q.id}"></span></div>`}
+            </article>`).join('')}
+            <div class="card xm-end">
+              <div class="xm-end-ic" aria-hidden="true">🏁</div>
+              <h3>End of the exam</h3>
+              <p class="muted js-endtxt"></p>
+              <button class="btn primary lg" id="submit2">Submit exam</button>
+            </div>
           </div>
-          <div class="q-foot"><button class="btn sm ghost" data-clear="${q.id}">Clear answer</button><span class="saved" id="s-${q.id}"></span></div>`}
-        </div>`).join('')}</div>
-      <div class="center"><button class="btn primary lg" id="submit2">Submit exam</button></div>`;
+        </div>
+      </div>`;
+    const saveFlags = () => { try { localStorage.setItem(flagKey, JSON.stringify(flags)); } catch (e) { /* private mode */ } };
+    $$('[data-flag]').forEach(b => b.onclick = () => {
+      const id = b.dataset.flag; flags[id] = !flags[id]; if (!flags[id]) delete flags[id]; saveFlags();
+      b.setAttribute('aria-pressed', flags[id] ? 'true' : 'false'); b.querySelector('span').textContent = flags[id] ? 'Flagged' : 'Flag';
+      refreshCount();
+    });
+    $$('[data-nav]').forEach(b => b.onclick = () => $('#q-' + b.dataset.i).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if ('IntersectionObserver' in window) {   // highlight the question on screen in the number list
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting) $$('[data-nav]').forEach(b => b.classList.toggle('here', b.dataset.nav === en.target.dataset.q));
+      }), { rootMargin: '-40% 0px -55% 0px' });
+      $$('.xq').forEach(c => io.observe(c));
+    }
 
     const isAnswered = q => isPhotoQ(q) ? (photos[q.id] || []).length > 0 : answers[q.id] != null;
     const countAnswered = () => qs.filter(isAnswered).length;
     const refreshCount = () => {
-      $('#answered').textContent = bn(countAnswered());
-      $$('[data-nav]').forEach(a => a.classList.toggle('done', isAnswered(qs.find(q => q.id === a.dataset.nav))));
+      const n = countAnswered(), left = N - n, nf = Object.keys(flags).length;
+      $$('.js-answered').forEach(el => (el.textContent = bn(n)));
+      $$('.js-fill').forEach(el => (el.style.width = (N ? n / N * 100 : 0) + '%'));
+      $$('[data-nav]').forEach(a => {
+        a.classList.toggle('done', isAnswered(qs.find(q => q.id === a.dataset.nav)));
+        a.classList.toggle('flag', !!flags[a.dataset.nav]);
+      });
+      $$('.xq').forEach(c => c.classList.toggle('answered', isAnswered(qs.find(q => q.id === c.dataset.q))));
+      const end = $('.js-endtxt');
+      if (end) end.textContent = (left ? `You have answered ${n} of ${N}. ${left} question${left > 1 ? 's are' : ' is'} still empty.` : `All ${N} questions answered.`)
+        + (nf ? ` ${nf} flagged for review.` : '') + ' Check your answers, then submit.';
     };
     const drawThumbs = qid => {
       const box = $('#th-' + qid); if (!box) return;
@@ -1242,7 +1346,7 @@ Marks: 1, 2, 3, 4
       else if (Number(awarded) > 0) { status = 'partial'; tag = `Partial · ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
       else { status = 'wrong'; tag = `✕ 0/${fmtNum(q.marks)}`; }
       return `<div class="card q-card res-${status}">
-        <div class="q-head"><strong>${bn(i + 1)}। <span class="pill">${TYPE_SHORT[q.qtype]}</span></strong> <span class="tag ${status}">${tag}</span></div>
+        <div class="q-head"><strong>${bn(i + 1)}. <span class="pill">${TYPE_SHORT[q.qtype]}</span></strong> <span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
         ${q.qtype === 'cq' ? cqParts(q, { answers: q.part_answers || [], given: q.part_given || (imgs.length ? [] : null) }) : ''}
@@ -1265,7 +1369,7 @@ Marks: 1, 2, 3, 4
       const status = q.selected == null ? 'skip' : (q.selected === q.correct ? 'right' : 'wrong');
       const tag = { right: '✓ Right', wrong: '✕ Wrong', skip: '— Not answered' }[status];
       return `<div class="card q-card res-${status}">
-        <div class="q-head"><strong>${bn(i + 1)}।</strong> <span class="tag ${status}">${tag}</span></div>
+        <div class="q-head"><strong>${bn(i + 1)}.</strong> <span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
         <ol class="opts">${q.options.map((o, k) => {
@@ -1290,10 +1394,30 @@ Marks: 1, 2, 3, 4
           <div class="stat bad"><div class="v">${fmtNum(r.wrong)}</div><div class="k">MCQ wrong</div></div>
           ${r.exam.show_answers ? `<div class="stat"><div class="v">${bn(skipped)}</div><div class="k">Not answered</div></div>` : ''}
         </div>
+        <div id="res-graphs"></div>
       </div>
       ${r.pending_manual ? `<div class="hint">⏳ ${bn(r.pending_manual)} short/CQ answer(s) not marked by the teacher yet — they'll be added to the total once marked.</div>` : ''}
       ${r.exam.show_answers ? qsList.map((q, i) => isPhotoQ(q) ? writtenCard(q, i) : mcqCard(q, i)).join('')
         : '<p class="muted center">The teacher has hidden the answers for this exam.</p>'}`;
+
+    // graphs: this result compared with the class, and marks by topic
+    (async () => {
+      const box = $('#res-graphs'); if (!box) return;
+      let cls = null;
+      try { cls = await rpc('exam_class_summary', { p_exam: examId }); } catch (e) { /* older database: no class numbers */ }
+      const who = isT ? 'This student' : 'You';
+      const topics = r.exam.show_answers ? topicRates(qsList) : [];
+      const showTopics = topics.length > 1 || (topics.length === 1 && topics[0].label !== 'No topic');
+      if (!box.isConnected || (!cls && !showTopics)) return;
+      box.innerHTML = `<div class="res-graphs">
+        ${cls && cls.n ? `<div class="rg-block"><h3>${who} vs the class</h3>
+          ${Charts.hbars([{ label: who, value: pct, you: true }, { label: 'Class average', value: cls.avg_pct }, { label: 'Highest', value: cls.max_pct }])}
+          ${cls.n >= 3 ? `<p class="muted sm rg-note">Scores of all ${bn(cls.n)} students (no names):</p>${Charts.histogram(cls.bins, { mark: pct })}`
+            : `<p class="muted sm rg-note">${bn(cls.n)} student${cls.n > 1 ? 's have' : ' has'} finished so far.</p>`}</div>` : ''}
+        ${showTopics ? `<div class="rg-block"><h3>Marks by topic</h3>${Charts.hbars(topics)}
+          <p class="muted sm rg-note">Weakest topic first${r.pending_manual || r.pending_check ? ' · answers still being marked are left out' : ''}.</p></div>` : ''}
+      </div>`;
+    })();
 
     // teacher override
     $$('[data-ovsave]').forEach(b => b.onclick = async () => {

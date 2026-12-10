@@ -679,3 +679,81 @@ create trigger answer_keys_regrade_ins after insert on public.answer_keys
   referencing new table as new_rows for each statement execute function public.trg_keys_regrade();
 create trigger answer_keys_regrade_upd after update on public.answer_keys
   referencing new table as new_rows for each statement execute function public.trg_keys_regrade();
+
+-- ---------- Score summary for the result graphs ----------
+-- Anonymous class numbers for one exam: how many finished, average / highest / lowest %, how many
+-- scored in each 10% band, and the chosen student's own % and rank. No names are returned.
+-- A student may call it only for an exam they have submitted (and only about themselves);
+-- a teacher may pass any student (or none).
+create or replace function public.exam_score_summary(p_exam uuid, p_student uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare v_teacher boolean := is_teacher(); v_student uuid; v_mine numeric; v_out json;
+begin
+  if auth.uid() is null then raise exception 'Not logged in'; end if;
+  v_student := case when v_teacher then p_student else auth.uid() end;
+  if not v_teacher and not exists (select 1 from attempts
+       where exam_id = p_exam and student_id = auth.uid() and submitted_at is not null) then
+    raise exception 'Not allowed';
+  end if;
+  with t as (
+    select student_id, case when total > 0 then round(score / total * 100, 1) end as pct
+    from attempts where exam_id = p_exam and submitted_at is not null
+  ), b as (
+    select g as band, (select count(*) from t where pct is not null and least(floor(pct / 10), 9) = g) as n
+    from generate_series(0, 9) g
+  )
+  select json_build_object(
+    'n',    (select count(*) from t where pct is not null),
+    'avg',  (select round(avg(pct), 1) from t),
+    'max',  (select max(pct) from t),
+    'min',  (select min(pct) from t),
+    'bins', (select json_agg(n order by band) from b),
+    'mine', (select pct from t where student_id = v_student),
+    'rank', (select 1 + count(*) from t where pct > (select pct from t where student_id = v_student))
+  ) into v_out;
+  return v_out;
+end $$;
+revoke all on function public.exam_score_summary(uuid, uuid) from public, anon;
+grant execute on function public.exam_score_summary(uuid, uuid) to authenticated;
+
+-- ---------- Graphs: class summary and a student's progress ----------
+-- Anonymous class numbers for one exam (count, average %, highest %, how many in each 10% band).
+-- Teachers can always see it; a student only after finishing that exam. No names are returned.
+create or replace function public.exam_class_summary(p_exam uuid)
+returns json language plpgsql stable security definer set search_path = public as $$
+begin
+  if not (is_teacher() or exists (select 1 from attempts
+          where exam_id = p_exam and student_id = auth.uid() and submitted_at is not null)) then
+    raise exception 'Not allowed';
+  end if;
+  return (
+    with p as (
+      select case when total > 0 then score / total * 100 else 0 end as pct
+      from attempts where exam_id = p_exam and submitted_at is not null)
+    select json_build_object(
+      'n', (select count(*) from p),
+      'avg_pct', (select round(avg(pct), 1) from p),
+      'max_pct', (select round(max(pct), 1) from p),
+      'bins', (select json_agg(coalesce(c, 0) order by b)
+               from generate_series(0, 9) b
+               left join (select least(9, greatest(0, floor(pct / 10)))::int as bb, count(*) as c from p group by 1) x
+                 on x.bb = b)));
+end $$;
+revoke all on function public.exam_class_summary(uuid) from public, anon;
+grant execute on function public.exam_class_summary(uuid) to authenticated;
+
+-- A student's finished exams in order, with the class average of each (for the progress graph).
+create or replace function public.my_progress()
+returns table (exam_id uuid, title text, submitted_at timestamptz, score numeric, total numeric,
+               class_avg_pct numeric, class_n int)
+language sql stable security definer set search_path = public as $$
+  select a.exam_id, e.title, a.submitted_at, a.score, a.total,
+         (select round(avg(case when b.total > 0 then b.score / b.total * 100 end), 1)
+            from attempts b where b.exam_id = a.exam_id and b.submitted_at is not null),
+         (select count(*)::int from attempts b where b.exam_id = a.exam_id and b.submitted_at is not null)
+  from attempts a join exams e on e.id = a.exam_id
+  where a.student_id = auth.uid() and a.submitted_at is not null
+  order by a.submitted_at;
+$$;
+revoke all on function public.my_progress() from public, anon;
+grant execute on function public.my_progress() to authenticated;

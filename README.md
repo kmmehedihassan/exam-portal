@@ -20,6 +20,8 @@ A free website for MCQ, short-answer and creative-question (CQ) exams with separ
 - **Explanations** are hidden from students by default. The teacher turns them on per exam.
 - **Cheat-resistant:** the time limit, the scoring and the answer key all live in the database. Students cannot read the answers during the exam, change their score, or answer after the deadline, even with browser developer tools. Closing the tab does not stop the clock.
 
+- **Graphs.** Teachers see a score graph of the whole class on each results page. On a result page, students (and teachers) see that result against the class average, highest score and an anonymous spread of scores, plus marks by topic. Students also get a **Your progress** line graph of all their exams in order, with the class average. *Run the latest `schema.sql` once for the class numbers; without it the graphs show only the student's own scores.*
+- **Exam page:** sticky timer and progress bar, a numbered question list to jump around (green = answered), and a **Flag** button to mark questions to come back to.
 - **Student / Teacher choice on the login page.** Pick the side first; a student account can't log in on the Teacher side and vice versa. Choosing Teacher when creating an account asks for the teacher code on the next page.
 - **Login with email and password.** The login stays saved on that phone or computer. On the first login everyone chooses a **username** and enters their name (and roll number for students). Teachers tick **I'm a teacher** and enter the teacher code; after 5 wrong codes that account can no longer become a teacher.
 
