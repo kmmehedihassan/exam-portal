@@ -965,31 +965,114 @@ Marks: 1, 2, 3, 4
     const att = Object.fromEntries((mine || []).map(a => [a.exam_id, a]));
     const cnt = Object.fromEntries((counts || []).map(c => [c.exam_id, c]));
     const now = Date.now();
-    app.innerHTML = `<h1>Exams</h1>
-      ${exams.length ? '' : '<p class="muted">No exams right now.</p>'}
-      <div class="grid">${exams.map(e => {
-        const a = att[e.id];
-        const notYet = e.starts_at && new Date(e.starts_at) > now;
-        const closed = e.ends_at && new Date(e.ends_at) < now;
-        let action;
-        if (a && a.finished) action = `<div class="score-line">Score: <b>${fmtNum(a.score)} / ${fmtNum(a.total)}</b></div>
-          <a class="btn" href="#/result/${e.id}">View result</a>`;
-        else if (a) action = `<a class="btn primary" href="#/exam/${e.id}">Continue exam</a>`;
-        else if (notYet) action = `<span class="pill">Opens: ${fmtDate(e.starts_at)}</span>`;
-        else if (closed) action = `<span class="pill">Closed</span>`;
-        else action = `<button class="btn primary" data-start="${e.id}">Start exam</button>`;
-        return `<div class="card exam-card">
-          <h3>${esc(e.title)}</h3>
-          ${e.description ? `<div class="muted rich">${renderRich(e.description)}</div>` : ''}
-          <p class="muted">Questions: ${bn(cnt[e.id]?.n || 0)} · Total marks: ${fmtNum(cnt[e.id]?.total || 0)} · Time: ${bn(e.duration_minutes)} min
-            ${Number(e.negative_marks) ? ` · −${fmtNum(e.negative_marks)} per wrong answer` : ''}</p>
-          <div class="actions">${action}</div></div>`;
-      }).join('')}</div>`;
+    const pctOf = a => Number(a.total) ? Number(a.score) / Number(a.total) * 100 : null;
+    const stateOf = e => {
+      const a = att[e.id];
+      if (a && a.finished) return 'done';
+      if (a) return 'running';
+      if (e.starts_at && new Date(e.starts_at) > now) return 'soon';
+      if (e.ends_at && new Date(e.ends_at) < now) return 'missed';
+      return 'open';
+    };
+    const groups = { running: [], open: [], soon: [], done: [], missed: [] };
+    exams.forEach(e => groups[stateOf(e)].push(e));
+    groups.soon.sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at));
+    const scores = groups.done.map(e => pctOf(att[e.id])).filter(v => v != null);
+    const avg = scores.length ? scores.reduce((s, v) => s + v, 0) / scores.length : null;
+    const best = scores.length ? Math.max(...scores) : null;
+    const todo = groups.running.length + groups.open.length;
+    const hour = new Date().getHours();
+    const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    const firstName = String(me.full_name || me.username || '').split(/\s+/)[0];
+    const pctTxt = v => v == null ? '–' : Math.round(v) + '%';
+    const grade = v => v == null ? '' : v >= 80 ? 'g-hi' : v >= 50 ? 'g-mid' : 'g-lo';
+    const leftTxt = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min left` : `${m} min left`; };
+
+    const meta = e => { const c = cnt[e.id] || {};
+      return `<div class="ec-meta"><span><b>${bn(c.n || 0)}</b> questions</span><span><b>${fmtNum(c.total || 0)}</b> marks</span><span><b>${bn(e.duration_minutes)}</b> min</span>
+        ${Number(e.negative_marks) ? `<span class="neg">−${fmtNum(e.negative_marks)} per wrong</span>` : ''}</div>`; };
+    const card = (e, st) => {
+      const a = att[e.id];
+      let badge, body = '', action;
+      if (st === 'running') {
+        badge = `<span class="st-pill st-running"><span class="dot" aria-hidden="true"></span>In progress</span>`;
+        body = `<p class="sx-time" data-deadline="${esc(a.deadline || '')}">⏱ ${a.deadline ? leftTxt(new Date(a.deadline) - now) : 'Running'}</p>`;
+        action = `<a class="btn primary block-sm" href="#/exam/${e.id}">Continue exam →</a>`;
+      } else if (st === 'open') {
+        badge = `<span class="st-pill st-open"><span class="dot" aria-hidden="true"></span>Open now</span>`;
+        body = e.ends_at ? `<p class="muted sm sx-when">Closes ${fmtDate(e.ends_at)}</p>` : '';
+        action = `<button class="btn primary block-sm" data-start="${e.id}">Start exam</button>`;
+      } else if (st === 'soon') {
+        badge = `<span class="st-pill st-soon"><span class="dot" aria-hidden="true"></span>Upcoming</span>`;
+        body = `<p class="muted sm sx-when">Opens ${fmtDate(e.starts_at)}</p>`;
+        action = `<span class="muted sm">You can start it when it opens.</span>`;
+      } else if (st === 'done') {
+        const v = pctOf(a);
+        badge = `<span class="st-pill st-done">✓ Submitted</span>`;
+        body = `<div class="sx-score ${grade(v)}"><div class="ring" style="--p:${v == null ? 0 : Math.max(0, Math.min(100, v)).toFixed(1)}"><span>${pctTxt(v)}</span></div>
+          <div><div class="big">${fmtNum(a.score)} <span class="muted">/ ${fmtNum(a.total)}</span></div>
+          <div class="muted sm">Submitted ${fmtDate(a.submitted_at)}</div></div></div>`;
+        action = `<a class="btn block-sm" href="#/result/${e.id}">View result</a>`;
+      } else {
+        badge = `<span class="st-pill st-closed"><span class="dot" aria-hidden="true"></span>Closed</span>`;
+        body = `<p class="muted sm sx-when">Closed ${fmtDate(e.ends_at)} — not taken</p>`;
+        action = '';
+      }
+      return `<article class="card exam-card sx-card st-${st}">
+        <div class="ec-top">${badge}</div>
+        <h3 class="ec-title">${esc(e.title)}</h3>
+        ${e.description && st !== 'done' && st !== 'missed' ? `<div class="muted sm rich sx-desc">${renderRich(e.description)}</div>` : ''}
+        ${st === 'done' ? '' : meta(e)}
+        ${body}
+        ${action ? `<div class="ec-actions">${action}</div>` : ''}
+      </article>`;
+    };
+    const section = (title, list, st, note = '') => list.length ? `<section class="sx-sec">
+        <div class="dash-bar"><h2>${title} <span class="count">${bn(list.length)}</span></h2>${note}</div>
+        <div class="grid exam-grid">${list.map(e => card(e, st)).join('')}</div></section>` : '';
+
+    app.innerHTML = `
+      <section class="dash-hero">
+        <div>
+          <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
+          <p class="muted">${groups.running.length ? 'You have an exam in progress — the clock is still running.'
+            : todo ? `${bn(todo)} exam${todo > 1 ? 's are' : ' is'} waiting for you. Good luck!`
+            : groups.soon.length ? 'No exams open right now. Check the upcoming ones below.'
+            : exams.length ? 'You\'re all caught up.' : 'No exams yet. Your teacher will publish them here.'}</p>
+        </div>
+        ${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
+      </section>
+
+      <section class="dash-stats">
+        <div class="tile ${todo ? 'tile-accent' : ''}"><div class="ic" aria-hidden="true">📝</div><div><div class="v">${bn(todo)}</div><div class="k">To do</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">📅</div><div><div class="v">${bn(groups.soon.length)}</div><div class="k">Upcoming</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">✅</div><div><div class="v">${bn(groups.done.length)}</div><div class="k">Completed</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
+      </section>
+
+      ${section('Continue', groups.running, 'running')}
+      ${section('Open now', groups.open, 'open')}
+      ${section('Upcoming', groups.soon, 'soon')}
+      ${section('Completed', groups.done, 'done')}
+      ${section('Missed', groups.missed, 'missed')}
+      ${exams.length ? '' : `<div class="card empty"><div class="big" aria-hidden="true">📚</div><h3>No exams yet</h3>
+        <p class="muted">When your teacher publishes an exam, it will show up here.</p></div>`}`;
+
     $$('[data-start]').forEach(b => b.onclick = async () => {
       const e = exams.find(x => x.id === b.dataset.start);
       if (!(await ask(`Time: ${bn(e.duration_minutes)} minutes.\nThe timer can't be paused once started; the exam submits itself when time runs out.`, { title: `Start "${e.title}"?`, ok: 'Start exam' }))) return;
       location.hash = '#/exam/' + e.id;
     });
+    // keep "x min left" on running exams up to date
+    if ($('[data-deadline]')) {
+      stopTimer();
+      timerHandle = setInterval(() => $$('[data-deadline]').forEach(el => {
+        if (!el.dataset.deadline) return;
+        const ms = new Date(el.dataset.deadline) - Date.now();
+        el.textContent = ms > 0 ? '⏱ ' + leftTxt(ms) : '⏱ Time is up — open it to see your result';
+      }), 15000);
+    }
   }
 
   async function viewTakeExam(examId) {

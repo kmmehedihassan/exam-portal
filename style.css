@@ -309,3 +309,31 @@ dialog.ask .actions { justify-content: flex-end; }
   .who .muted { display: none; }          /* hide @username, keep the name */
   #userbox .badge { display: none; }      /* the dashboard already says who you are */
 }
+
+/* ---------- Student dashboard ---------- */
+.roll-chip { display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); line-height: 1.2; }
+.roll-chip b { font-size: 1.3rem; }
+.tile.tile-accent { border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+  background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+.sx-sec h2 .count { font-size: .8rem; font-weight: 600; color: var(--muted); background: var(--card);
+  border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; vertical-align: middle; }
+.exam-card.st-running::before { background: var(--warn); }
+.exam-card.st-done::before { background: var(--ok); }
+.exam-card.st-missed { opacity: .75; }
+.st-pill.st-running { background: var(--warn-bg); color: var(--warn); }
+.st-pill.st-done { background: var(--ok-bg); color: var(--ok); }
+.sx-desc { margin: 0; }
+.sx-desc p { margin: 0; }
+.sx-when { margin: 0; }
+.sx-time { margin: 4px 0 0; font-weight: 600; color: var(--warn); }
+.ec-meta .neg { color: var(--bad); }
+.btn.block-sm { width: 100%; text-align: center; font-weight: 600; padding: 9px 14px; }
+.sx-score { display: flex; align-items: center; gap: 14px; padding: 6px 0; }
+.sx-score .big { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sx-score .big .muted { font-weight: 500; font-size: 1rem; }
+.ring { --c: var(--primary); width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--bg) 0); }
+.ring span { width: 46px; height: 46px; border-radius: 50%; background: var(--card); display: grid; place-items: center;
+  font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.g-hi .ring { --c: var(--ok); } .g-mid .ring { --c: var(--primary); } .g-lo .ring { --c: var(--bad); }
