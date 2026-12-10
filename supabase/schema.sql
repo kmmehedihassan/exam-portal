@@ -757,3 +757,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.my_progress() from public, anon;
 grant execute on function public.my_progress() to authenticated;
+
+-- ---------- Question source (board / school / year) for the question bank ----------
+alter table public.questions add column if not exists source text not null default '';
+create index if not exists questions_source_idx on public.questions (source);
+create index if not exists questions_topic_idx on public.questions (topic);

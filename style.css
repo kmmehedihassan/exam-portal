@@ -463,3 +463,23 @@ dialog.ask .actions { justify-content: flex-end; }
 .lc-tip .sw.avg { border-top: 2px dashed var(--muted); }
 .table-view { margin-top: 8px; }
 .table-view summary { cursor: pointer; color: var(--primary); font-size: .88rem; }
+
+/* ---------- Question bank and filters ---------- */
+.pill.source { background: color-mix(in srgb, #7c3aed 12%, var(--card)); color: color-mix(in srgb, #7c3aed 80%, var(--text)); border-color: transparent; }
+.q-filter { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.q-filter select, .q-filter input { width: auto; margin: 0; padding: 5px 8px; font-size: .9rem; background: var(--card); }
+.q-filter input { min-width: 160px; flex: 1; max-width: 260px; }
+.bank-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 12px; }
+.bank-filters label { margin: 4px 0; font-size: .9rem; }
+.bank-filters select, .bank-filters input { margin-top: 2px; padding: 6px 8px; }
+.bank-bar { position: sticky; top: 60px; z-index: 8; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; }
+.bank-copy { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bank-copy select { width: auto; max-width: 260px; margin: 0; padding: 5px 8px; }
+.bank-q .check { font-weight: 500; flex-wrap: wrap; }
+.bank-q.selected-ok { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 5%, var(--card)); }
+ol.opts.one { grid-template-columns: 1fr; }
+@media (max-width: 520px) { .bank-copy { margin-left: 0; } }
+@media (max-width: 520px) {
+  .bank-filters { grid-template-columns: 1fr 1fr; }
+  .bank-filters .bf-search { grid-column: 1 / -1; }
+}

@@ -54,6 +54,7 @@
   const MODEL_RE = /^\s*(নমুনা উত্তর|সঠিক উত্তর|রেফারেন্স উত্তর|Reference answer|Model answer)\s*[:：]\s*(.*)$/i;
   const TYPE_RE = /^\s*(ধরন|Type)\s*[:：]\s*(সংক্ষিপ্ত|লিখিত|সৃজনশীল|short|written|cq|creative)\s*$/i;
   const TOPIC_RE = /^\s*(টপিক|Topic)\s*[:：]\s*(.*)$/i;
+  const SOURCE_RE = /^\s*(Source|উৎস|Board|বোর্ড)\s*[:：]\s*(.*)$/i;
   const PART_ANS_RE = /^\s*(?:([কখগঘa-dA-D])\s*[-–]?\s*(?:এর\s*)?(?:উত্তর|answer)|(?:উত্তর|answer)\s*[(\[]?\s*([কখগঘa-dA-D])\s*[)\]]?)\s*[:：]\s*(.*)$/i;
   const partIdx = l => { const i = OPT_LABELS.indexOf(l); return i >= 0 ? i : 'abcd'.indexOf(String(l).toLowerCase()); };
   const IMG_RE = /^\s*(ছবি|Image)\s*[:：]\s*(\S+)\s*$/i;
@@ -71,11 +72,18 @@
   function parseBulk(text) {
     const lines = String(text).replace(/\r/g, '').split('\n');
     const out = []; const errors = [];
-    let cur = null, inModel = null, inCq = null, topic = '';
+    let cur = null, inModel = null, inCq = null, topic = '', source = '';
     const fresh = () => ({ type: 'mcq', ptype: null, body: [], options: [], correct: -1, explanation: '', image_url: null,
-                           marks: null, part_marks: null, model_answer: '', part_answers: [], topic });
+                           marks: null, part_marks: null, model_answer: '', part_answers: [], topic, source });
     for (const raw of lines) {
       let m;
+      if ((m = raw.match(SOURCE_RE))) {                // sticky source (board / school / year)
+        source = m[2].trim();
+        if (cur) cur.source = source;
+        if (inCq) { out.push(inCq); inCq = null; }
+        inModel = null;
+        continue;
+      }
       if ((m = raw.match(TOPIC_RE))) {                 // sticky topic
         topic = m[2].trim();
         if (cur) cur.topic = topic;
@@ -157,13 +165,13 @@
         const pa = q.options.map((_, i) => String(q.part_answers[i] || '').trim());
         pa.forEach((a, i) => { if (!a) errors.push(`${tag}: write the reference answer for part ${OPT_LABELS[i]} ("${OPT_LABELS[i]} answer: …")`); });
         return { type: 'cq', body, options: q.options, correct: null, explanation: q.explanation, image_url: q.image_url,
-                 marks: pm.reduce((a, b) => a + b, 0), part_marks: pm, part_answers: pa, model_answer: '', topic: q.topic };
+                 marks: pm.reduce((a, b) => a + b, 0), part_marks: pm, part_answers: pa, model_answer: '', topic: q.topic, source: q.source || '' };
       }
       if (q.type !== 'mcq' && !q.model_answer.trim()) errors.push(`${tag}: write the reference answer`);
       const marks = q.marks != null && !isNaN(q.marks) ? q.marks : (q.type === 'mcq' ? 1 : (q.type === 'written' ? 5 : 2));
       return { type: q.type, body, options: q.type === 'mcq' ? q.options : [], correct: q.type === 'mcq' ? q.correct : null,
                explanation: q.explanation, image_url: q.image_url, marks, model_answer: q.model_answer.trim(),
-               part_marks: [], part_answers: [], topic: q.topic };
+               part_marks: [], part_answers: [], topic: q.topic, source: q.source || '' };
     });
     return { questions: result, errors };
   }

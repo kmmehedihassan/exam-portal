@@ -349,7 +349,7 @@
           <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
           <p class="muted">${exams.length ? (toMarkAll ? `You have ${bn(toMarkAll)} answer script${toMarkAll > 1 ? 's' : ''} waiting for marks.` : 'Everything is marked. Nice work!') : 'Create your first exam to get started.'}</p>
         </div>
-        <button class="btn primary lg-ish" id="new-exam">+ New exam</button>
+        <div class="actions"><a class="btn" href="#/t/bank">📚 Question bank</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
       </section>
 
       <section class="dash-stats">
@@ -422,6 +422,8 @@
     // topics already used (in any exam) — offered as suggestions in the question editor
     const { data: tRows } = await sb.from('questions').select('topic').neq('topic', '').limit(5000);
     const topics = [...new Set((tRows || []).map(r => (r.topic || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'bn'));
+    const { data: sRows } = await sb.from('questions').select('source').neq('source', '').limit(5000);
+    const sources = [...new Set((sRows || []).map(r => (r.source || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     const topicCount = {};
     qs.forEach(q => { const t = (q.topic || '').trim(); topicCount[t] = (topicCount[t] || 0) + 1; });
     const noTopic = topicCount[''] || 0;
@@ -450,6 +452,7 @@
 
       <div class="row-between"><h2>Questions (${bn(qs.length)} · total marks ${fmtNum(total)})</h2>
         <div class="actions"><button class="btn accent" id="scan-btn">📷 Questions from photo/PDF</button>
+        <a class="btn" href="#/t/bank/${examId}">📚 Add from bank</a>
         <button class="btn" id="bulk-btn">Bulk add</button>
         <button class="btn primary" id="add-q">+ Add question</button></div></div>
       ${qs.length ? `<p class="muted sm">Topics: ${Object.entries(topicCount).filter(([t]) => t).map(([t, n]) => `${esc(t)} (${bn(n)})`).join(' · ') || '—'}
@@ -462,6 +465,13 @@
         <button type="button" class="btn sm ghost" data-selall="none">None</button>
         <button type="button" class="btn sm danger" id="del-sel" disabled>Delete selected questions</button>
       </div>` : ''}
+      ${qs.length > 3 ? `<div class="q-filter">
+        <span class="muted sm">Show:</span>
+        <select id="qf-topic" aria-label="Filter by topic"><option value="">All topics</option>${[...new Set(qs.map(q => (q.topic || '').trim()))].sort().map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select>
+        <select id="qf-source" aria-label="Filter by source"><option value="">All sources</option>${[...new Set(qs.map(q => (q.source || '').trim()))].sort().map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no source)'}</option>`).join('')}</select>
+        <select id="qf-type" aria-label="Filter by type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select>
+        <input type="search" id="qf-q" placeholder="Search text…" aria-label="Search questions">
+        <span class="muted sm" id="qf-n"></span></div>` : ''}
       <div id="q-editor-slot"></div>
       <div id="q-list">${qs.map((q, i) => questionPreview(q, i, keyMap[q.id])).join('')}</div>`;
 
@@ -485,12 +495,12 @@
       location.hash = '#/t';
     };
     const nextPos = qs.length ? Math.max(...qs.map(q => q.position)) + 1 : 0;
-    $('#add-q').onclick = () => openQuestionEditor(examId, null, null, nextPos, topics);
+    $('#add-q').onclick = () => openQuestionEditor(examId, null, null, nextPos, topics, sources);
     $('#bulk-btn').onclick = () => openBulk(examId, nextPos);
-    $('#scan-btn').onclick = () => openScanImport(examId, nextPos, topics);
+    $('#scan-btn').onclick = () => openScanImport(examId, nextPos, topics, sources);
     $$('[data-edit]').forEach(b => b.onclick = () => {
       const q = qs.find(x => x.id === b.dataset.edit);
-      openQuestionEditor(examId, q, keyMap[q.id], q.position, topics);
+      openQuestionEditor(examId, q, keyMap[q.id], q.position, topics, sources);
     });
     $$('[data-dup]').forEach(b => b.onclick = async () => {
       const q = qs.find(x => x.id === b.dataset.dup); const k = keyMap[q.id] || {};
@@ -522,9 +532,21 @@
       selBoxes().forEach(c => c.closest('.q-card').classList.toggle('selected', c.checked));
     };
     selBoxes().forEach(c => c.onchange = refreshSel);
+    // filter the list (select-all buttons only touch questions that are shown)
+    const applyQf = () => {
+      if (!$('#qf-topic')) return;
+      const ft = $('#qf-topic').value, fs = $('#qf-source').value, fy = $('#qf-type').value, fq = $('#qf-q').value.trim().toLowerCase();
+      let n = 0;
+      $$('#q-list > .q-card').forEach((card, i) => { const q = qs[i];
+        const ok = (!$('#qf-topic').selectedIndex || (q.topic || '').trim() === ft) && (!$('#qf-source').selectedIndex || (q.source || '').trim() === fs)
+          && (!fy || q.qtype === fy) && (!fq || [q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq));
+        card.hidden = !ok; if (ok) n++; });
+      $('#qf-n').textContent = n === qs.length ? '' : `Showing ${n} of ${qs.length}`;
+    };
+    ['#qf-topic', '#qf-source', '#qf-type', '#qf-q'].forEach(id => { const el = $(id); if (el) el[id === '#qf-q' ? 'oninput' : 'onchange'] = applyQf; });
     $$('[data-selall]').forEach(b => b.onclick = () => {
       const t = b.dataset.selall;
-      selBoxes().forEach(c => { const q = qs.find(x => x.id === c.dataset.sel);
+      selBoxes().filter(c => !c.closest('.q-card').hidden).forEach(c => { const q = qs.find(x => x.id === c.dataset.sel);
         c.checked = t === 'all' ? true : t === 'none' ? false : (q.qtype === t ? true : c.checked); });
       refreshSel();
     });
@@ -543,7 +565,7 @@
   function questionPreview(q, i, key) {
     const qt = q.qtype || q.type; const photo = qt !== 'mcq';
     return `<div class="card q-card">
-      <div class="row-between"><strong>${bn(i + 1)}. <span class="pill">${photo ? TYPE_LABEL[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}</strong>
+      <div class="row-between"><strong>${bn(i + 1)}. <span class="pill">${photo ? TYPE_LABEL[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</strong>
         <div class="actions sm">
           <label class="check sel-q" title="Select to delete several at once"><input type="checkbox" data-sel="${q.id}"> Select</label>
           <span class="muted">Marks: ${fmtNum(q.marks)}</span>
@@ -564,7 +586,7 @@
     </div>`;
   }
 
-  function openQuestionEditor(examId, q, key, position, topics = []) {
+  function openQuestionEditor(examId, q, key, position, topics = [], sources = []) {
     const slot = $('#q-editor-slot');
     let qtype = q?.qtype || 'mcq';
     const opts = qtype === 'mcq' && q && q.options.length ? [...q.options] : ['', '', '', ''];
@@ -612,6 +634,8 @@
           <label>Topic (for analysis)<input name="topic" list="topic-list" value="${esc(q?.topic || '')}" placeholder="e.g. Latent heat" autocomplete="off"></label>
           <label id="marks-field">Marks<input type="number" name="marks" min="0" step="0.25" value="${q ? q.marks : 1}"></label>
         </div>
+        <label>Source (board / school / year)<input name="source" list="source-list" value="${esc(q?.source || '')}" placeholder="e.g. Dhaka Board 2023" autocomplete="off"></label>
+        <datalist id="source-list">${sources.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
         <datalist id="topic-list">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
         <label>Explanation (optional — shown in results if turned on)<input name="explanation" value="${esc(key?.explanation || '')}"></label>
         <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn ghost" id="cancel-q">Cancel</button></div>
@@ -703,7 +727,7 @@
         if (parts.some(p => !(Number(p.marks) >= 0) || String(p.marks) === '')) return toast('Enter marks for every part', 'err');
       }
       const partMarks = qtype === 'cq' ? parts.map(p => Number(p.marks)) : [];
-      const row = { exam_id: examId, body: f.get('body'), qtype, topic: String(f.get('topic') || '').trim(),
+      const row = { exam_id: examId, body: f.get('body'), qtype, topic: String(f.get('topic') || '').trim(), source: String(f.get('source') || '').trim(),
         options: qtype === 'mcq' ? opts.map(s => s.trim()) : qtype === 'cq' ? parts.map(p => p.text.trim()) : [],
         part_marks: partMarks,
         image_url: imageUrl || null,
@@ -735,7 +759,7 @@
           end each MCQ with <code>Answer: খ</code>.
           For a photo-answer question add <code>Type: short</code> (teacher marks) or <code>Type: written</code> (auto-marked), and end with <code>Reference answer: …</code>.
           For a CQ add <code>Type: cq</code>, then parts ক/খ/গ/ঘ, <code>Marks: 1, 2, 3, 4</code> and each part's <code>ক answer: …</code>.
-          A <code>Topic: …</code> line applies to all following questions until the next topic line.
+          A <code>Topic: …</code> line applies to all following questions until the next topic line; <code>Source: Dhaka Board 2023</code> works the same way.
           Optional lines: <code>Image: link</code>, <code>Marks: 5</code>, <code>Explanation: …</code>. Leave a blank line between questions.
           <b>${initialText ? 'Fix the text below, then press "Check & preview".' : ''}</b></p>
         <details ${initialText ? '' : 'open'}><summary>Show example</summary>
@@ -805,7 +829,7 @@ Marks: 1, 2, 3, 4
       if (!parsed) return;
       $('#bulk-save').disabled = true;
       const rows = parsed.questions.map((q, i) => ({ exam_id: examId, position: startPos + i, body: q.body, qtype: q.type,
-        options: q.options, marks: q.marks, image_url: q.image_url || null, topic: q.topic || '', part_marks: q.part_marks || [] }));
+        options: q.options, marks: q.marks, image_url: q.image_url || null, topic: q.topic || '', source: q.source || '', part_marks: q.part_marks || [] }));
       const { data, error } = await sb.from('questions').insert(rows).select('id, position');
       if (error) { $('#bulk-save').disabled = false; return toast(errMsg(error), 'err'); }
       const byPos = Object.fromEntries(data.map(d => [d.position, d.id]));
@@ -819,7 +843,7 @@ Marks: 1, 2, 3, 4
   }
 
   // ---- photo / PDF of a question paper → questions ----
-  function openScanImport(examId, startPos, topics = []) {
+  function openScanImport(examId, startPos, topics = [], sources = []) {
     const slot = $('#q-editor-slot');
     slot.innerHTML = `
       <div class="card editor">
@@ -829,6 +853,8 @@ Marks: 1, 2, 3, 4
           The free quota is limited: each page uses 1 request.</p>
         <label>Photo or PDF files<input type="file" id="scan-files" accept="image/*,application/pdf" multiple></label>
         <label>Topic (optional — applied to every question found; can be changed later)<input id="scan-topic" list="scan-topic-list" autocomplete="off" placeholder="e.g. Expansion"></label>
+        <label>Source (optional — e.g. Dhaka Board 2023, or your school and year)<input id="scan-source" list="scan-source-list" autocomplete="off" placeholder="e.g. Rajshahi Board 2022"></label>
+        <datalist id="scan-source-list">${sources.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
         <datalist id="scan-topic-list">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
         <div class="actions"><button class="btn primary" id="scan-go">Read</button>
           <button class="btn ghost" id="scan-cancel">Cancel</button></div>
@@ -892,8 +918,8 @@ Marks: 1, 2, 3, 4
           log(`✓ ${esc(name)}: ${bn((res.questions || []).length)} question(s)`);
         }
         if (!blocks.length) { $('#scan-go').disabled = false; return toast('No questions found', 'err'); }
-        const scanTopic = $('#scan-topic').value.trim();
-        openBulk(examId, startPos, (scanTopic ? `Topic: ${scanTopic}\n\n` : '') + blocks.join('\n\n'));
+        const scanTopic = $('#scan-topic').value.trim(), scanSource = $('#scan-source').value.trim();
+        openBulk(examId, startPos, (scanSource ? `Source: ${scanSource}\n` : '') + (scanTopic ? `Topic: ${scanTopic}\n\n` : (scanSource ? '\n' : '')) + blocks.join('\n\n'));
       } catch (e) {
         console.error(e); toast(e.message || String(e), 'err'); $('#scan-go').disabled = false;
       }
@@ -1547,6 +1573,112 @@ Marks: 1, 2, 3, 4
     draw();
   }
 
+  // ---- teacher: question bank — every question from every exam, filter it, copy questions into an exam ----
+  async function viewBank(targetId) {
+    const [{ data: exams, error }, { data: allQs, error: e2 }] = await Promise.all([
+      sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }),
+      sb.from('questions').select('id, exam_id, position, qtype, body, image_url, options, marks, part_marks, topic, source').order('exam_id').order('position').limit(10000),
+    ]);
+    if (error) throw error; if (e2) throw e2;
+    const examName = Object.fromEntries(exams.map(e => [e.id, e.title]));
+    // the same question copied into several exams is shown once
+    const seen = {}; const qs = [];
+    (allQs || []).forEach(q => { const k = q.qtype + '|' + q.body.trim();
+      if (seen[k]) { seen[k].inExams.push(q.exam_id); return; }
+      seen[k] = { ...q, inExams: [q.exam_id] }; qs.push(seen[k]); });
+    const uniq = k => [...new Set(qs.map(q => (q[k] || '').trim()))].sort((a, b) => a.localeCompare(b));
+    const target = exams.find(e => e.id === targetId);
+    const PAGE = 60; let shown = PAGE;
+    const picked = new Set();
+    app.innerHTML = `
+      <p><a href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
+      <div class="row-between"><h1>📚 Question bank</h1><span class="muted">${bn(qs.length)} question${qs.length === 1 ? '' : 's'} · ${bn(exams.length)} exam${exams.length === 1 ? '' : 's'}</span></div>
+      <p class="muted sm">Every question you have added, from all your exams. Filter by topic (chapter), source (board / school / year) or type, tick the ones you want and copy them into an exam.</p>
+      <div class="card bank-filters">
+        <label>Topic<select id="bf-topic"><option value="*">All topics</option>${uniq('topic').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select></label>
+        <label>Source<select id="bf-source"><option value="*">All sources</option>${uniq('source').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no source)'}</option>`).join('')}</select></label>
+        <label>Type<select id="bf-type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select></label>
+        <label>From exam<select id="bf-exam"><option value="">All exams</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select></label>
+        <label class="bf-search">Search<input type="search" id="bf-q" placeholder="Words in the question…"></label>
+      </div>
+      <div class="bank-bar card">
+        <span><b id="bk-n">0</b> selected</span>
+        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
+        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
+        <span class="bank-copy">Copy to
+          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}" ${e.id === targetId ? 'selected' : ''}>${esc(e.title)}</option>`).join('')}</select>
+          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
+      </div>
+      <p class="muted sm" id="bk-count"></p>
+      <div id="bk-list"></div>
+      <div class="center"><button class="btn" id="bk-more" hidden>Show more</button></div>`;
+
+    const matches = () => {
+      const ft = $('#bf-topic').value, fs = $('#bf-source').value, fy = $('#bf-type').value, fe = $('#bf-exam').value, fq = $('#bf-q').value.trim().toLowerCase();
+      return qs.filter(q => (ft === '*' || (q.topic || '').trim() === ft) && (fs === '*' || (q.source || '').trim() === fs)
+        && (!fy || q.qtype === fy) && (!fe || q.inExams.includes(fe))
+        && (!fq || [q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq)));
+    };
+    const item = q => `<div class="card q-card bank-q ${picked.has(q.id) ? 'selected-ok' : ''}">
+      <div class="row-between"><label class="check"><input type="checkbox" data-pick="${q.id}" ${picked.has(q.id) ? 'checked' : ''}>
+          <span class="pill">${TYPE_NAME[q.qtype]}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</label>
+        <span class="muted sm">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'} · ${esc(examName[q.exam_id] || '')}${q.inExams.length > 1 ? ` +${q.inExams.length - 1} more` : ''}</span></div>
+      <div class="rich">${renderRich(q.body)}</div>
+      ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+      ${q.qtype === 'mcq' ? `<ol class="opts">${(q.options || []).map((o, k) => `<li><b>${OPT_LABELS[k]}.</b> ${renderRich(o, true)}</li>`).join('')}</ol>`
+        : q.qtype === 'cq' ? `<ol class="opts one">${(q.options || []).map((o, k) => `<li><b>${OPT_LABELS[k]}.</b> ${renderRich(o, true)}</li>`).join('')}</ol>` : ''}
+    </div>`;
+    const draw = () => {
+      const list = matches();
+      $('#bk-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'} match.`;
+      $('#bk-list').innerHTML = list.length ? list.slice(0, shown).map(item).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
+      $('#bk-more').hidden = list.length <= shown;
+      $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick);
+        c.closest('.bank-q').classList.toggle('selected-ok', c.checked); count(); });
+    };
+    const count = () => { $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
+    ['#bf-topic', '#bf-source', '#bf-type', '#bf-exam'].forEach(id => ($(id).onchange = () => { shown = PAGE; draw(); }));
+    $('#bf-q').oninput = () => { shown = PAGE; draw(); };
+    $('#bk-more').onclick = () => { shown += PAGE; draw(); };
+    $('#bk-all').onclick = () => { matches().forEach(q => picked.add(q.id)); draw(); count(); };
+    $('#bk-none').onclick = () => { picked.clear(); draw(); count(); };
+    $('#bk-target').onchange = count;
+    $('#bk-copy').onclick = async () => {
+      let tid = $('#bk-target').value; if (!tid || !picked.size) return;
+      const chosen = qs.filter(q => picked.has(q.id));
+      const btn = $('#bk-copy'); btn.disabled = true;
+      try {
+        let tTitle;
+        if (tid === '__new') {
+          const { data, error } = await sb.from('exams').insert({ title: 'New exam', duration_minutes: 30 }).select().single();
+          if (error) throw error; tid = data.id; tTitle = data.title;
+        } else tTitle = examName[tid];
+        const { data: have } = await sb.from('questions').select('body, position').eq('exam_id', tid);
+        const haveBodies = new Set((have || []).map(h => h.body.trim()));
+        const toCopy = chosen.filter(q => !haveBodies.has(q.body.trim()));
+        const skipped = chosen.length - toCopy.length;
+        if (!toCopy.length) { btn.disabled = false; return toast('Those questions are already in that exam', 'err'); }
+        const start = Math.max(0, ...(have || []).map(h => h.position)) + 1;
+        const { data: keys, error: ek } = await sb.from('answer_keys').select('*').in('question_id', toCopy.map(q => q.id));
+        if (ek) throw ek;
+        const keyOf = Object.fromEntries((keys || []).map(k => [k.question_id, k]));
+        const rows = toCopy.map((q, i) => ({ exam_id: tid, position: start + i, body: q.body, qtype: q.qtype, options: q.options, marks: q.marks,
+          image_url: q.image_url || null, topic: q.topic || '', source: q.source || '', part_marks: q.part_marks || [] }));
+        const { data: ins, error: ei } = await sb.from('questions').insert(rows).select('id, position');
+        if (ei) throw ei;
+        const byPos = Object.fromEntries(ins.map(d => [d.position, d.id]));
+        const keyRows = toCopy.map((q, i) => { const k = keyOf[q.id] || {};
+          return { question_id: byPos[start + i], correct_index: k.correct_index ?? null, explanation: k.explanation || '',
+                   model_answer: k.model_answer || '', part_answers: k.part_answers || [] }; });
+        const { error: ek2 } = await sb.from('answer_keys').insert(keyRows);
+        if (ek2) throw ek2;
+        toast(`Copied ${toCopy.length} question${toCopy.length > 1 ? 's' : ''} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
+        location.hash = '#/t/exam/' + tid;
+      } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
+    };
+    draw(); count();
+  }
+
   // ---- teacher: which topics the class is weak in ----
   async function viewAnalysis(examId) {
     const [{ data: exam }, st] = await Promise.all([
@@ -1638,6 +1770,7 @@ Marks: 1, 2, 3, 4
         if (parts[1] === 'results') return await viewResults(parts[2]);
         if (parts[1] === 'mark') return await viewMarking(parts[2]);
         if (parts[1] === 'analysis') return await viewAnalysis(parts[2]);
+        if (parts[1] === 'bank') return await viewBank(parts[2]);
         return await viewTeacherHome();
       }
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();
