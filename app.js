@@ -16,6 +16,9 @@
   // the last email used on this device, so the login form is already filled in next time
   const lastEmail = { get() { try { return localStorage.getItem('lastEmail') || ''; } catch (e) { return ''; } },
                       set(v) { try { localStorage.setItem('lastEmail', v); } catch (e) { /* private mode */ } } };
+  // "I am a student / teacher" choice on the login page (remembered on this device)
+  const wantRole = { get() { try { return localStorage.getItem('wantRole') === 'teacher' ? 'teacher' : 'student'; } catch (e) { return 'student'; } },
+                     set(v) { try { localStorage.setItem('wantRole', v); } catch (e) { /* private mode */ } } };
 
   let me = null;          // { id, email, full_name, roll, role }
   let timerHandle = null;
@@ -148,6 +151,9 @@
     <div class="auth card">
       <h2 class="center">Welcome</h2>
       <p class="muted center sm">Once you log in, you stay logged in on this phone/computer.</p>
+      <div class="role-pick" role="radiogroup" aria-label="I am a">
+        <button type="button" data-role="student" role="radio">🎓 Student</button>
+        <button type="button" data-role="teacher" role="radio">🧑‍🏫 Teacher</button></div>
       <div class="tabs"><button class="tab active" data-t="in">Log in</button><button class="tab" data-t="up">New account</button></div>
       <form id="f-in">
         <label>Email<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
@@ -157,19 +163,35 @@
       <form id="f-up" hidden>
         <label>Email<input type="email" name="email" required autocomplete="email"></label>
         <label>Password (at least 6 characters)<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
-        <p class="muted sm">Next you'll choose a username and enter your name and roll.</p>
+        <p class="muted sm" id="up-next"></p>
         <button class="btn primary block">Create account</button>
       </form>
     </div>`;
+    const setRole = r => {
+      wantRole.set(r);
+      $$('.role-pick button').forEach(b => { const on = b.dataset.role === r; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
+      $('#up-next').textContent = r === 'teacher' ? "Next you'll choose a username, enter your name and the teacher code."
+                                                  : "Next you'll choose a username and enter your name and roll.";
+    };
+    $$('.role-pick button').forEach(b => b.onclick = () => setRole(b.dataset.role));
+    setRole(wantRole.get());
     $$('.tab').forEach(b => b.onclick = () => {
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
       $('#f-in').hidden = b.dataset.t !== 'in'; $('#f-up').hidden = b.dataset.t !== 'up';
     });
     $('#f-in').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
-      const { error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
+      const { data, error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
       if (error) return toast(errMsg(error), 'err');
-      lastEmail.set(f.get('email')); me = null;
+      lastEmail.set(f.get('email'));
+      // a finished account must match the chosen side (Student / Teacher)
+      const { data: pr } = await sb.from('profiles').select('role, username').eq('id', data.user.id).maybeSingle();
+      if (pr && pr.username && pr.role !== wantRole.get()) {
+        await sb.auth.signOut();
+        return toast(pr.role === 'teacher' ? 'This is a teacher account — choose Teacher above.'
+                                           : 'This is a student account — choose Student above.', 'err');
+      }
+      me = null;
       location.hash = '#/'; route();
     };
     $('#f-up').onsubmit = async e => {
@@ -193,9 +215,9 @@
         value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
       <p class="hint">3–20 characters: letters, numbers, <code>_</code> or <code>.</code> — e.g. <code>rafi_10</code>. If it's taken, choose another.</p>
       <label>Full name<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
-      <label id="roll-wrap">Roll number<input name="roll" placeholder="For students"></label>
-      <label class="check"><input type="checkbox" id="is-teacher"> I'm a teacher</label>
-      <label id="tc-wrap" hidden>Teacher code<input name="teacher_code" autocomplete="off" placeholder="Get it from the admin"></label>
+      <label id="roll-wrap" ${wantRole.get() === 'teacher' ? 'hidden' : ''}>Roll number<input name="roll" placeholder="For students"></label>
+      <label class="check"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> I'm a teacher</label>
+      <label id="tc-wrap" ${wantRole.get() === 'teacher' ? '' : 'hidden'}>Teacher code<input name="teacher_code" autocomplete="off" placeholder="Get it from the admin"></label>
       <button class="btn primary block">Save and start</button>
       <button type="button" class="btn ghost block" id="setup-out">Use another account (log out)</button>
     </form>`;
@@ -212,7 +234,7 @@
           p_roll: teacher ? '' : String(f.get('roll') || '').trim(), p_teacher_code: code || null });
         if (res && res.error === 'wrong_code') { btn.disabled = false; return toast(`Wrong teacher code — ${res.tries_left} tries left`, 'err'); }
         if (res && res.error === 'too_many_tries') { btn.disabled = false; return toast('Too many wrong codes. Untick "I\'m a teacher" to continue as a student.', 'err'); }
-        me = null; toast('Welcome!', 'ok'); location.hash = '#/'; route();
+        wantRole.set(teacher ? 'teacher' : 'student'); me = null; toast('Welcome!', 'ok'); location.hash = '#/'; route();
       } catch (err) { btn.disabled = false; toast(errMsg(err), 'err'); }
     };
   }

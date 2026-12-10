@@ -220,3 +220,11 @@ ol.cq-parts .explain { margin-top: 6px; background: var(--card); }
 .sel-q { margin: 0; font-size: .85rem; gap: 4px; }
 .q-card.selected { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 5%, var(--card)); }
 
+
+/* Student / Teacher choice on the login page */
+.role-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 4px 0 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.role-pick button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600;
+  padding: 10px 8px; border-radius: 9px; cursor: pointer; }
+.role-pick button.active { background: var(--primary); color: var(--primary-ink); }
+.role-pick button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
