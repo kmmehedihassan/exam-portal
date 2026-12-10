@@ -165,7 +165,7 @@
     box.innerHTML = `<span class="who">${esc(me.full_name || me.email)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}
       <span class="badge ${me.role}">${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></span>
       <button class="btn ghost sm" id="logout">Log out</button>`;
-    $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; location.hash = '#/login'; route(); };
+    $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
   }
 
   function viewLogin() {
@@ -214,7 +214,7 @@
                                            : 'This is a student account — choose Student above.', 'err');
       }
       me = null;
-      location.hash = '#/'; route();
+      go('#/');
     };
     $('#f-up').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
@@ -222,7 +222,7 @@
       if (error) return toast(errMsg(error), 'err');
       lastEmail.set(f.get('email'));
       if (!data.session) return toast('Account created. Confirm your email, then log in.', 'ok');
-      me = null; location.hash = '#/setup'; route();
+      me = null; go('#/setup');
     };
   }
 
@@ -244,7 +244,7 @@
       <button type="button" class="btn ghost block" id="setup-out">Use another account (log out)</button>
     </form>`;
     $('#is-teacher').onchange = e => { $('#tc-wrap').hidden = !e.target.checked; $('#roll-wrap').hidden = e.target.checked; };
-    $('#setup-out').onclick = async () => { await sb.auth.signOut(); me = null; location.hash = '#/login'; route(); };
+    $('#setup-out').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
     $('#f-setup').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
       const teacher = $('#is-teacher').checked;
@@ -256,39 +256,139 @@
           p_roll: teacher ? '' : String(f.get('roll') || '').trim(), p_teacher_code: code || null });
         if (res && res.error === 'wrong_code') { btn.disabled = false; return toast(`Wrong teacher code — ${res.tries_left} tries left`, 'err'); }
         if (res && res.error === 'too_many_tries') { btn.disabled = false; return toast('Too many wrong codes. Untick "I\'m a teacher" to continue as a student.', 'err'); }
-        wantRole.set(teacher ? 'teacher' : 'student'); me = null; toast('Welcome!', 'ok'); location.hash = '#/'; route();
+        wantRole.set(teacher ? 'teacher' : 'student'); me = null; toast('Welcome!', 'ok'); go('#/');
       } catch (err) { btn.disabled = false; toast(errMsg(err), 'err'); }
     };
   }
 
   // ======================= TEACHER =======================
   async function viewTeacherHome() {
-    const [{ data: exams, error }, counts] = await Promise.all([
+    const [{ data: exams, error }, counts, studentsRes] = await Promise.all([
       sb.from('exams').select('*').order('created_at', { ascending: false }),
       rpc('exam_question_counts'),
+      sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
     ]);
     if (error) throw error;
     const cnt = Object.fromEntries((counts || []).map(c => [c.exam_id, c]));
+    // results of every exam (who finished, scores, scripts still to mark)
+    const resList = await Promise.all(exams.map(e => rpc('exam_results', { p_exam: e.id }).catch(() => [])));
+    const res = Object.fromEntries(exams.map((e, i) => [e.id, resList[i] || []]));
+    const now = Date.now();
+    const info = e => {
+      const rows = res[e.id], done = rows.filter(r => r.status === 'finished');
+      const pct = done.length ? done.reduce((s, r) => s + (Number(r.total) ? Number(r.score) / Number(r.total) : 0), 0) / done.length * 100 : null;
+      const toMark = rows.reduce((s, r) => s + (r.pending_manual || 0), 0);
+      const toCheck = rows.reduce((s, r) => s + (r.pending_check || 0), 0);
+      let when;
+      if (!e.is_published) when = { k: 'draft', t: 'Draft — students can\'t see it' };
+      else if (e.starts_at && new Date(e.starts_at) > now) when = { k: 'soon', t: `Opens ${fmtDate(e.starts_at)}` };
+      else if (e.ends_at && new Date(e.ends_at) < now) when = { k: 'closed', t: `Closed ${fmtDate(e.ends_at)}` };
+      else when = { k: 'open', t: e.ends_at ? `Open until ${fmtDate(e.ends_at)}` : 'Open now' };
+      return { rows, done, running: rows.length - done.length, pct, toMark, toCheck, when };
+    };
+    const I = Object.fromEntries(exams.map(e => [e.id, info(e)]));
+    const pub = exams.filter(e => e.is_published).length;
+    const finishedAll = exams.reduce((s, e) => s + I[e.id].done.length, 0);
+    const toMarkAll = exams.reduce((s, e) => s + I[e.id].toMark, 0);
+    const attention = exams.filter(e => I[e.id].toMark || I[e.id].toCheck);
+    const hour = new Date().getHours();
+    const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    const firstName = String(me.full_name || me.username || '').split(/\s+/)[0];
+    const pctTxt = v => v == null ? '–' : Math.round(v) + '%';
+    const LABEL = { draft: 'Draft', soon: 'Scheduled', open: 'Live', closed: 'Closed' };
+
+    const card = e => {
+      const x = I[e.id], c = cnt[e.id] || {};
+      return `
+      <article class="card exam-card st-${x.when.k}" data-status="${e.is_published ? 'published' : 'draft'}" data-title="${esc((e.title || '').toLowerCase())}">
+        <div class="ec-top">
+          <span class="st-pill st-${x.when.k}"><span class="dot" aria-hidden="true"></span>${LABEL[x.when.k]}</span>
+          ${x.toMark ? `<span class="pill warn-pill">✍ ${bn(x.toMark)} to mark</span>` : ''}
+        </div>
+        <h3 class="ec-title"><a href="#/t/exam/${e.id}">${esc(e.title)}</a></h3>
+        <p class="ec-when muted sm">${esc(x.when.t)}</p>
+        <div class="ec-meta">
+          <span><b>${bn(c.n || 0)}</b> questions</span><span><b>${fmtNum(c.total || 0)}</b> marks</span><span><b>${bn(e.duration_minutes)}</b> min</span>
+        </div>
+        <div class="ec-stats">
+          <div><div class="v">${bn(x.done.length)}</div><div class="k">submitted</div></div>
+          <div><div class="v">${bn(x.running)}</div><div class="k">in progress</div></div>
+          <div><div class="v">${pctTxt(x.pct)}</div><div class="k">average</div></div>
+        </div>
+        ${x.pct != null ? `<div class="meter" role="img" aria-label="Average score ${pctTxt(x.pct)}"><span style="width:${Math.max(2, Math.min(100, x.pct)).toFixed(1)}%"></span></div>` : ''}
+        <div class="ec-actions">
+          <a class="btn sm" href="#/t/exam/${e.id}">✎ Edit</a>
+          <a class="btn sm" href="#/t/results/${e.id}">Results</a>
+          ${x.toMark ? `<a class="btn sm accent" href="#/t/mark/${e.id}">Mark</a>` : ''}
+          ${x.done.length ? `<a class="btn sm ghost" href="#/t/analysis/${e.id}">📊 Analysis</a>` : ''}
+        </div>
+      </article>`;
+    };
+
     app.innerHTML = `
-      <div class="row-between"><h1>My exams</h1>
-        <button class="btn primary" id="new-exam">+ New exam</button></div>
-      ${exams.length ? '' : '<p class="muted">No exams yet.</p>'}
-      <div class="grid">${exams.map(e => `
-        <div class="card exam-card">
-          <div class="row-between"><h3>${esc(e.title)}</h3>
-            <span class="pill ${e.is_published ? 'ok' : ''}">${e.is_published ? 'Published' : 'Draft'}</span></div>
-          <p class="muted">Questions: ${bn(cnt[e.id]?.n || 0)} · Total marks: ${fmtNum(cnt[e.id]?.total || 0)} · Time: ${bn(e.duration_minutes)} min</p>
-          ${e.starts_at || e.ends_at ? `<p class="muted sm">Open: ${fmtDate(e.starts_at)} → ${fmtDate(e.ends_at)}</p>` : ''}
-          <div class="actions">
-            <a class="btn" href="#/t/exam/${e.id}">Edit</a>
-            <a class="btn" href="#/t/results/${e.id}">Results</a>
-          </div>
-        </div>`).join('')}</div>`;
-    $('#new-exam').onclick = async () => {
+      <section class="dash-hero">
+        <div>
+          <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
+          <p class="muted">${exams.length ? (toMarkAll ? `You have ${bn(toMarkAll)} answer script${toMarkAll > 1 ? 's' : ''} waiting for marks.` : 'Everything is marked. Nice work!') : 'Create your first exam to get started.'}</p>
+        </div>
+        <button class="btn primary lg-ish" id="new-exam">+ New exam</button>
+      </section>
+
+      <section class="dash-stats">
+        <div class="tile"><div class="ic" aria-hidden="true">📝</div><div><div class="v">${bn(exams.length)}</div><div class="k">Exams · ${bn(pub)} published</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">🎓</div><div><div class="v">${studentsRes.count == null ? '–' : bn(studentsRes.count)}</div><div class="k">Students</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">✅</div><div><div class="v">${bn(finishedAll)}</div><div class="k">Exams submitted</div></div></div>
+        <div class="tile ${toMarkAll ? 'tile-warn' : ''}"><div class="ic" aria-hidden="true">✍</div><div><div class="v">${bn(toMarkAll)}</div><div class="k">Scripts to mark</div></div></div>
+      </section>
+
+      ${attention.length ? `<section class="card attention">
+        <h2>Needs your attention</h2>
+        <ul>${attention.map(e => `<li>
+          <span><b>${esc(e.title)}</b><span class="muted sm"> · ${[I[e.id].toMark ? `${bn(I[e.id].toMark)} script(s) to mark` : '', I[e.id].toCheck ? `${bn(I[e.id].toCheck)} being checked` : ''].filter(Boolean).join(' · ')}</span></span>
+          <a class="btn sm ${I[e.id].toMark ? 'accent' : ''}" href="${I[e.id].toMark ? '#/t/mark/' : '#/t/results/'}${e.id}">${I[e.id].toMark ? 'Mark now' : 'Open results'}</a></li>`).join('')}</ul>
+      </section>` : ''}
+
+      <section>
+        <div class="dash-bar">
+          <h2>My exams</h2>
+          ${exams.length ? `<div class="dash-tools">
+            <div class="seg" role="tablist" aria-label="Filter exams">
+              <button class="active" data-f="all">All <span>${bn(exams.length)}</span></button>
+              <button data-f="published">Published <span>${bn(pub)}</span></button>
+              <button data-f="draft">Drafts <span>${bn(exams.length - pub)}</span></button>
+            </div>
+            <input type="search" id="exam-search" placeholder="Search exams…" aria-label="Search exams">
+          </div>` : ''}
+        </div>
+        ${exams.length ? `<div class="grid exam-grid">${exams.map(card).join('')}</div>
+          <p class="muted center" id="no-match" hidden>No exams match.</p>`
+        : `<div class="card empty"><div class="big" aria-hidden="true">📝</div><h3>No exams yet</h3>
+            <p class="muted">Make an exam, add questions in Bangla, then publish it for your students.</p>
+            <button class="btn primary" id="new-exam-2">+ Create your first exam</button></div>`}
+      </section>`;
+
+    const create = async () => {
       const { data, error } = await sb.from('exams').insert({ title: 'New exam', duration_minutes: 30 }).select().single();
       if (error) return toast(errMsg(error), 'err');
       location.hash = '#/t/exam/' + data.id;
     };
+    $('#new-exam').onclick = create;
+    if ($('#new-exam-2')) $('#new-exam-2').onclick = create;
+    let filter = 'all';
+    const apply = () => {
+      const q = ($('#exam-search')?.value || '').trim().toLowerCase();
+      let shown = 0;
+      $$('.exam-grid .exam-card').forEach(c => {
+        const ok = (filter === 'all' || c.dataset.status === filter) && (!q || c.dataset.title.includes(q));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      if ($('#no-match')) $('#no-match').hidden = shown > 0;
+    };
+    $$('.seg button').forEach(b => b.onclick = () => {
+      filter = b.dataset.f; $$('.seg button').forEach(x => x.classList.toggle('active', x === b)); apply();
+    });
+    if ($('#exam-search')) $('#exam-search').oninput = apply;
   }
 
   async function viewExamEditor(examId) {
@@ -1310,13 +1410,17 @@ Marks: 1, 2, 3, 4
   }
 
   // ---------- router ----------
+  // change the address without drawing the page twice (route() runs once, either here or on hashchange)
+  let quietHash = null;
+  const go = h => { if (location.hash === h) route(); else location.hash = h; };
+  const setHashQuiet = h => { if (location.hash !== h) { quietHash = h; location.hash = h; } };
   async function route() {
     stopTimer(); window.onbeforeunload = null;
     if (me === null) await loadMe();
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
-    if (!me) { if (parts[0] !== 'login') location.hash = '#/login'; return viewLogin(); }
-    if (!me.username) { if (parts[0] !== 'setup') location.hash = '#/setup'; return viewSetup(); }
+    if (!me) { if (parts[0] !== 'login') setHashQuiet('#/login'); return viewLogin(); }
+    if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
     app.innerHTML = '<div class="loading">Loading…</div>';
     try {
@@ -1339,7 +1443,7 @@ Marks: 1, 2, 3, 4
     }
   }
 
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { if (quietHash && location.hash === quietHash) { quietHash = null; return; } quietHash = null; route(); });
   sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { me = null; } });
   route();
 })();
