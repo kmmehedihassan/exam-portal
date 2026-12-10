@@ -99,6 +99,9 @@
       .sort((a, b) => a.value - b.value);
   }
 
+  let noSourceCol = false;   // true until the latest schema.sql has been run (adds questions.source)
+  const fitRow = r => { if (noSourceCol) { const { source, ...rest } = r; return rest; } return r; };
+
   function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
 
   // Call the "checker" edge function. Returns data or throws with a readable message.
@@ -422,7 +425,8 @@
     // topics already used (in any exam) — offered as suggestions in the question editor
     const { data: tRows } = await sb.from('questions').select('topic').neq('topic', '').limit(5000);
     const topics = [...new Set((tRows || []).map(r => (r.topic || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'bn'));
-    const { data: sRows } = await sb.from('questions').select('source').neq('source', '').limit(5000);
+    const { data: sRows, error: sErr } = await sb.from('questions').select('source').neq('source', '').limit(5000);
+    noSourceCol = !!(sErr && /source/i.test(sErr.message || ''));   // database not updated yet: don't send "source"
     const sources = [...new Set((sRows || []).map(r => (r.source || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     const topicCount = {};
     qs.forEach(q => { const t = (q.topic || '').trim(); topicCount[t] = (topicCount[t] || 0) + 1; });
@@ -734,10 +738,10 @@
         marks: qtype === 'cq' ? partMarks.reduce((a, b) => a + b, 0) : (+f.get('marks') || 0), position };
       let qid = q?.id;
       if (qid) {
-        const { error } = await sb.from('questions').update(row).eq('id', qid);
+        const { error } = await sb.from('questions').update(fitRow(row)).eq('id', qid);
         if (error) return toast(errMsg(error), 'err');
       } else {
-        const { data, error } = await sb.from('questions').insert(row).select('id').single();
+        const { data, error } = await sb.from('questions').insert(fitRow(row)).select('id').single();
         if (error) return toast(errMsg(error), 'err');
         qid = data.id;
       }
@@ -830,7 +834,7 @@ Marks: 1, 2, 3, 4
       $('#bulk-save').disabled = true;
       const rows = parsed.questions.map((q, i) => ({ exam_id: examId, position: startPos + i, body: q.body, qtype: q.type,
         options: q.options, marks: q.marks, image_url: q.image_url || null, topic: q.topic || '', source: q.source || '', part_marks: q.part_marks || [] }));
-      const { data, error } = await sb.from('questions').insert(rows).select('id, position');
+      const { data, error } = await sb.from('questions').insert(rows.map(fitRow)).select('id, position');
       if (error) { $('#bulk-save').disabled = false; return toast(errMsg(error), 'err'); }
       const byPos = Object.fromEntries(data.map(d => [d.position, d.id]));
       const keys = parsed.questions.map((q, i) => ({ question_id: byPos[startPos + i], correct_index: q.correct,
