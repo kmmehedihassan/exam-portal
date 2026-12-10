@@ -11,7 +11,11 @@
       <p><code>config.js</code> ফাইলে তোমার Supabase URL ও anon key বসাও। বিস্তারিত <code>README.md</code> এ আছে।</p></div>`;
     return;
   }
-  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  // PKCE: after Google sign-in, Supabase sends the user back with "?code=…" (not "#…", which our page router uses)
+  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true } });
+  // after coming back from Google: remember a sign-in error, then tidy the address bar
+  const urlParams = new URLSearchParams(location.search);
+  const oauthError = urlParams.get('error_description') || urlParams.get('error');
 
   let me = null;          // { id, email, full_name, roll, role }
   let timerHandle = null;
@@ -39,6 +43,11 @@
       'Exam still running': 'পরীক্ষা এখনো চলছে',
       'Time is over': 'সময় শেষ!',
       'Exam already submitted': 'পরীক্ষা আগেই জমা হয়েছে',
+      'Username taken': 'এই ইউজারনেম আগেই কেউ নিয়েছে — আরেকটা বেছে নাও',
+      'Bad username': 'ইউজারনেম ৩–২০ অক্ষরের হবে: ইংরেজি অক্ষর, সংখ্যা, _ বা .',
+      'Name required': 'নাম লেখো',
+      'Profile already completed': 'তথ্য আগেই দেওয়া হয়েছে',
+      'User already registered': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করো (বা Google দিয়ে চালিয়ে যাও)',
     };
     for (const k in map) if (m.includes(k)) return map[k];
     return m;
@@ -122,19 +131,31 @@
     if (!session) { me = null; return; }
     const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
     me = { id: session.user.id, email: session.user.email, ...(data || { role: 'student', full_name: '' }) };
+    if (!me.full_name) { const m = session.user.user_metadata || {}; me.suggested_name = m.full_name || m.name || ''; }
+  }
+  function cleanUrl() {
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   }
   function renderUserbox() {
     const box = document.getElementById('userbox');
     if (!me) { box.innerHTML = ''; return; }
-    box.innerHTML = `<span class="who">${esc(me.full_name || me.email)}
+    box.innerHTML = `<span class="who">${esc(me.full_name || me.email)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}
       <span class="badge ${me.role}">${me.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}</span></span>
       <button class="btn ghost sm" id="logout">লগআউট</button>`;
     $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; location.hash = '#/login'; route(); };
   }
 
+  const GOOGLE_SVG = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>`;
+
   function viewLogin() {
     app.innerHTML = `
     <div class="auth card">
+      <h2 class="center">স্বাগতম</h2>
+      <p class="muted center sm">প্রথমবার হলে Google দিয়ে ঢুকলেই অ্যাকাউন্ট খুলে যাবে।</p>
+      <button class="btn google block" id="google-btn">${GOOGLE_SVG}<span>Google (Gmail) দিয়ে চালিয়ে যাও</span></button>
+      <p class="muted sm center inapp-tip" id="inapp-tip" hidden>⚠ Messenger/Facebook-এর ভেতর থেকে খুললে Google লগইন কাজ করে না।
+        ওপরের ⋮ মেনু থেকে <b>Chrome-এ খোলো</b>, তারপর আবার চেষ্টা করো।</p>
+      <div class="or"><span>অথবা ইমেইল দিয়ে</span></div>
       <div class="tabs"><button class="tab active" data-t="in">লগইন</button><button class="tab" data-t="up">নতুন অ্যাকাউন্ট</button></div>
       <form id="f-in">
         <label>ইমেইল<input type="email" name="email" required autocomplete="email"></label>
@@ -142,20 +163,24 @@
         <button class="btn primary block">লগইন</button>
       </form>
       <form id="f-up" hidden>
-        <label>পূর্ণ নাম<input name="full_name" required></label>
-        <label>রোল নম্বর<input name="roll" placeholder="শিক্ষার্থীদের জন্য"></label>
         <label>ইমেইল<input type="email" name="email" required autocomplete="email"></label>
         <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
-        <label class="check"><input type="checkbox" id="is-teacher"> আমি শিক্ষক</label>
-        <label id="tc-wrap" hidden>শিক্ষক কোড<input name="teacher_code" placeholder="অ্যাডমিনের কাছ থেকে নাও"></label>
+        <p class="muted sm">পরের ধাপে ইউজারনেম, নাম আর রোল দেবে।</p>
         <button class="btn primary block">অ্যাকাউন্ট খোলো</button>
       </form>
     </div>`;
+    // in-app browsers (Messenger, Facebook, Instagram) are blocked by Google sign-in
+    if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent)) $('#inapp-tip').hidden = false;
+    $('#google-btn').onclick = async () => {
+      $('#google-btn').disabled = true;
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google',
+        options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+      if (error) { $('#google-btn').disabled = false; toast(errMsg(error), 'err'); }
+    };
     $$('.tab').forEach(b => b.onclick = () => {
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
       $('#f-in').hidden = b.dataset.t !== 'in'; $('#f-up').hidden = b.dataset.t !== 'up';
     });
-    $('#is-teacher').onchange = e => { $('#tc-wrap').hidden = !e.target.checked; };
     $('#f-in').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
       const { error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
@@ -164,14 +189,45 @@
     };
     $('#f-up').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
-      const meta = { full_name: f.get('full_name').trim(), roll: (f.get('roll') || '').trim() };
-      if ($('#is-teacher').checked) meta.teacher_code = (f.get('teacher_code') || '').trim();
-      const { data, error } = await sb.auth.signUp({ email: f.get('email'), password: f.get('password'), options: { data: meta } });
+      const { data, error } = await sb.auth.signUp({ email: f.get('email'), password: f.get('password') });
       if (error) return toast(errMsg(error), 'err');
       if (!data.session) return toast('অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করে লগইন করো।', 'ok');
-      await loadMe();
-      if (meta.teacher_code && me.role !== 'teacher') toast('শিক্ষক কোড ভুল — শিক্ষার্থী হিসেবে অ্যাকাউন্ট খোলা হয়েছে', 'err');
-      location.hash = '#/'; route();
+      me = null; location.hash = '#/setup'; route();
+    };
+  }
+
+  // ---- first login: choose a username, give name / roll; teachers enter the teacher code ----
+  function viewSetup() {
+    const suggest = (me.email || '').split('@')[0].toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+    app.innerHTML = `
+    <form class="auth card" id="f-setup">
+      <h2>প্রথমবার — তোমার তথ্য দাও</h2>
+      <p class="muted sm">${esc(me.email || '')} দিয়ে ঢুকেছ। এই তথ্য একবারই দিতে হবে।</p>
+      <label>ইউজারনেম<input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
+        value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <p class="hint">৩–২০ অক্ষর: ইংরেজি অক্ষর, সংখ্যা, <code>_</code> বা <code>.</code> — যেমন <code>rafi_10</code>। অন্য কেউ নিয়ে থাকলে আরেকটা বেছে নাও।</p>
+      <label>পূর্ণ নাম<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
+      <label id="roll-wrap">রোল নম্বর<input name="roll" placeholder="শিক্ষার্থীদের জন্য"></label>
+      <label class="check"><input type="checkbox" id="is-teacher"> আমি শিক্ষক</label>
+      <label id="tc-wrap" hidden>শিক্ষক কোড<input name="teacher_code" autocomplete="off" placeholder="অ্যাডমিনের কাছ থেকে নাও"></label>
+      <button class="btn primary block">সংরক্ষণ করে শুরু করো</button>
+      <button type="button" class="btn ghost block" id="setup-out">অন্য অ্যাকাউন্টে ঢুকব (লগআউট)</button>
+    </form>`;
+    $('#is-teacher').onchange = e => { $('#tc-wrap').hidden = !e.target.checked; $('#roll-wrap').hidden = e.target.checked; };
+    $('#setup-out').onclick = async () => { await sb.auth.signOut(); me = null; location.hash = '#/login'; route(); };
+    $('#f-setup').onsubmit = async e => {
+      e.preventDefault(); const f = new FormData(e.target);
+      const teacher = $('#is-teacher').checked;
+      const code = teacher ? String(f.get('teacher_code') || '').trim() : '';
+      if (teacher && !code) return toast('শিক্ষক কোড লেখো', 'err');
+      const btn = e.target.querySelector('button.primary'); btn.disabled = true;
+      try {
+        const res = await rpc('complete_profile', { p_username: String(f.get('username')).trim(), p_full_name: String(f.get('full_name')).trim(),
+          p_roll: teacher ? '' : String(f.get('roll') || '').trim(), p_teacher_code: code || null });
+        if (res && res.error === 'wrong_code') { btn.disabled = false; return toast(`শিক্ষক কোড ভুল — আর ${bn(res.tries_left)} বার চেষ্টা করা যাবে`, 'err'); }
+        if (res && res.error === 'too_many_tries') { btn.disabled = false; return toast('অনেকবার ভুল কোড দেওয়া হয়েছে। শিক্ষার্থী হিসেবে চালিয়ে যেতে "আমি শিক্ষক" টিক তুলে দাও।', 'err'); }
+        me = null; toast('স্বাগতম!', 'ok'); location.hash = '#/'; route();
+      } catch (err) { btn.disabled = false; toast(errMsg(err), 'err'); }
     };
   }
 
@@ -724,9 +780,9 @@
         <div class="stat"><div class="v">${fmtNum(hi)}</div><div class="k">সর্বোচ্চ</div></div>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>নাম</th><th>রোল</th><th>প্রাপ্ত নম্বর</th><th>সঠিক</th><th>ভুল</th><th>শুরু</th><th>জমা</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>নাম</th><th>ইউজারনেম</th><th>রোল</th><th>প্রাপ্ত নম্বর</th><th>সঠিক</th><th>ভুল</th><th>শুরু</th><th>জমা</th><th></th></tr></thead>
         <tbody>${rows.map((r, i) => `<tr>
-          <td>${bn(i + 1)}</td><td>${esc(r.full_name)}</td><td>${esc(r.roll)}</td>
+          <td>${bn(i + 1)}</td><td>${esc(r.full_name)}</td><td class="muted">${r.username ? '@' + esc(r.username) : ''}</td><td>${esc(r.roll)}</td>
           <td><b>${r.status === 'finished' ? `${fmtNum(r.score)} / ${fmtNum(r.total)}` : '<span class="pill">চলছে</span>'}</b>
             ${r.pending_manual ? `<br><span class="pill warn-pill" title="শিক্ষকের নম্বর দেওয়া বাকি">নম্বর বাকি: ${bn(r.pending_manual)}</span>` : ''}
             ${r.pending_check ? `<br><span class="pill warn-pill" title="স্বয়ংক্রিয় মূল্যায়ন বাকি">মূল্যায়ন বাকি: ${bn(r.pending_check)}</span>` : ''}</td>
@@ -734,7 +790,7 @@
           <td class="sm">${fmtDate(r.started_at)}</td><td class="sm">${fmtDate(r.submitted_at)}</td>
           <td>${r.status === 'finished' ? `<a class="btn sm" href="#/result/${examId}/${r.student_id}">খাতা দেখো</a>
               <button class="btn sm ghost" data-reset="${r.student_id}" title="শিক্ষার্থীকে আবার পরীক্ষা দিতে দাও">রিসেট</button>` : ''}</td>
-        </tr>`).join('') || '<tr><td colspan="9" class="muted">এখনো কেউ পরীক্ষা দেয়নি</td></tr>'}</tbody>
+        </tr>`).join('') || '<tr><td colspan="10" class="muted">এখনো কেউ পরীক্ষা দেয়নি</td></tr>'}</tbody>
       </table></div>`;
     const aiBtn = $('#check-all');
     if (aiBtn) aiBtn.onclick = async () => {
@@ -753,8 +809,8 @@
       toast(`${bn(total)}টি উত্তর মূল্যায়ন হয়েছে`, 'ok'); route();
     };
     $('#csv').onclick = () => {
-      const head = ['Name', 'Roll', 'Score', 'Total', 'Correct', 'Wrong', 'Started', 'Submitted'];
-      const lines = [head, ...rows.map(r => [r.full_name, r.roll, r.score, r.total, r.correct_count, r.wrong_count, r.started_at, r.submitted_at])]
+      const head = ['Name', 'Username', 'Roll', 'Score', 'Total', 'Correct', 'Wrong', 'Started', 'Submitted'];
+      const lines = [head, ...rows.map(r => [r.full_name, r.username, r.roll, r.score, r.total, r.correct_count, r.wrong_count, r.started_at, r.submitted_at])]
         .map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','));
       const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -1226,7 +1282,11 @@
     if (me === null) await loadMe();
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+    if (oauthError && !route.shownErr) { route.shownErr = true; toast('Google লগইন হয়নি: ' + oauthError, 'err'); }
+    cleanUrl();
     if (!me) { if (parts[0] !== 'login') location.hash = '#/login'; return viewLogin(); }
+    if (!me.username) { if (parts[0] !== 'setup') location.hash = '#/setup'; return viewSetup(); }
+    if (parts[0] === 'setup') { location.hash = '#/'; return; }
     app.innerHTML = '<div class="loading">লোড হচ্ছে…</div>';
     try {
       const t = me.role === 'teacher';

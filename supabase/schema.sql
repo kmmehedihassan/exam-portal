@@ -21,6 +21,10 @@ create table if not exists public.profiles (
   role       text not null default 'student' check (role in ('student','teacher')),
   created_at timestamptz not null default now()
 );
+-- username: chosen on the first login (Google or email). Unique, case-insensitive.
+alter table public.profiles add column if not exists username text;
+alter table public.profiles add column if not exists code_tries int not null default 0;  -- wrong teacher-code guesses
+create unique index if not exists profiles_username_key on public.profiles (lower(username));
 
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
@@ -33,7 +37,7 @@ begin
   end if;
   insert into public.profiles (id, full_name, roll, role)
   values (new.id,
-          coalesce(new.raw_user_meta_data->>'full_name',''),
+          coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''),   -- Google gives "name"
           coalesce(new.raw_user_meta_data->>'roll',''),
           v_role);
   return new;
@@ -42,6 +46,37 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- First login: choose a username and fill in name / roll. A teacher also enters the teacher code.
+-- Can be done only once. After 5 wrong teacher codes the account can no longer become a teacher.
+create or replace function public.complete_profile(p_username text, p_full_name text, p_roll text default '',
+                                                   p_teacher_code text default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare v_u text := lower(btrim(coalesce(p_username, ''))); pr profiles; v_role text;
+begin
+  if auth.uid() is null then raise exception 'Not logged in'; end if;
+  if v_u !~ '^[a-z0-9_.]{3,20}$' then raise exception 'Bad username'; end if;
+  if btrim(coalesce(p_full_name, '')) = '' then raise exception 'Name required'; end if;
+  insert into profiles (id) values (auth.uid()) on conflict (id) do nothing;   -- just in case
+  select * into pr from profiles where id = auth.uid() for update;
+  if pr.username is not null then raise exception 'Profile already completed'; end if;
+  if exists (select 1 from profiles where lower(username) = v_u) then raise exception 'Username taken'; end if;
+  v_role := pr.role;
+  if btrim(coalesce(p_teacher_code, '')) <> '' then
+    if pr.code_tries >= 5 then return json_build_object('error', 'too_many_tries'); end if;
+    if btrim(p_teacher_code) <> (select teacher_code from app_settings limit 1) then
+      update profiles set code_tries = code_tries + 1 where id = auth.uid();   -- saved, not rolled back
+      return json_build_object('error', 'wrong_code', 'tries_left', 4 - pr.code_tries);
+    end if;
+    v_role := 'teacher';
+  end if;
+  update profiles set username = v_u, full_name = btrim(p_full_name), roll = btrim(coalesce(p_roll, '')), role = v_role
+  where id = auth.uid();
+  return json_build_object('role', v_role, 'username', v_u);
+exception when unique_violation then raise exception 'Username taken';
+end $$;
+revoke all on function public.complete_profile(text, text, text, text) from public, anon;
+grant execute on function public.complete_profile(text, text, text, text) to authenticated;
 
 create or replace function public.is_teacher()
 returns boolean language sql stable security definer set search_path = public as $$
@@ -466,7 +501,7 @@ end $$;
 -- Teacher: marks sheet for one exam
 drop function if exists public.exam_results(uuid);
 create or replace function public.exam_results(p_exam uuid)
-returns table (student_id uuid, attempt_id uuid, full_name text, roll text, score numeric, total numeric,
+returns table (student_id uuid, attempt_id uuid, full_name text, username text, roll text, score numeric, total numeric,
                correct_count int, wrong_count int, started_at timestamptz,
                submitted_at timestamptz, status text, pending_check int, pending_manual int)
 language plpgsql security definer set search_path = public as $$
@@ -474,7 +509,7 @@ begin
   if not is_teacher() then raise exception 'Teachers only'; end if;
   perform finalize_expired(p_exam);
   return query
-    select a.student_id, a.id, p.full_name, p.roll, a.score, a.total, a.correct_count, a.wrong_count,
+    select a.student_id, a.id, p.full_name, p.username, p.roll, a.score, a.total, a.correct_count, a.wrong_count,
            a.started_at, a.submitted_at,
            case when a.submitted_at is null then 'running' else 'finished' end,
            pending_check_count(a.id), pending_manual_count(a.id)
