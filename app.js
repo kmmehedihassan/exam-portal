@@ -592,51 +592,52 @@
     slot.innerHTML = `
       <div class="card editor">
         <h3>${initialText ? 'Questions from photo/PDF — check, then add' : 'Bulk add questions'}</h3>
-        <p class="hint">End each MCQ with <code>উত্তর: খ</code> (or <code>Answer: b</code>). For photo-answer questions add <code>ধরন: সংক্ষিপ্ত</code> / <code>Type: short</code> (teacher marks)
-          or <code>ধরন: লিখিত</code> / <code>Type: written</code> (auto-marked), and end with <code>নমুনা উত্তর: …</code> / <code>Reference answer: …</code>.
-          For a CQ: <code>ধরন: সৃজনশীল</code> / <code>Type: cq</code>, then parts ক/খ/গ/ঘ, <code>Marks: 1, 2, 3, 4</code> and each part's <code>ক উত্তর: …</code> (or <code>a answer: …</code>).
+        <p class="hint">Write the questions in Bangla, with English keywords:
+          end each MCQ with <code>Answer: খ</code>.
+          For a photo-answer question add <code>Type: short</code> (teacher marks) or <code>Type: written</code> (auto-marked), and end with <code>Reference answer: …</code>.
+          For a CQ add <code>Type: cq</code>, then parts ক/খ/গ/ঘ, <code>Marks: 1, 2, 3, 4</code> and each part's <code>ক answer: …</code>.
           A <code>Topic: …</code> line applies to all following questions until the next topic line.
           Optional lines: <code>Image: link</code>, <code>Marks: 5</code>, <code>Explanation: …</code>. Leave a blank line between questions.
           <b>${initialText ? 'Fix the text below, then press "Check & preview".' : ''}</b></p>
         <details ${initialText ? '' : 'open'}><summary>Show example</summary>
-        <pre class="example">টপিক: তাপ ও তাপমাত্রা
-১। পারদ থার্মোমিটারের ক্ষেত্রে তাপমাত্রিক পদার্থ কোনটি?
+        <pre class="example">Topic: Heat and temperature
+1. পারদ থার্মোমিটারের ক্ষেত্রে তাপমাত্রিক পদার্থ কোনটি?
 ক. কাচ
 খ. পারদ
 গ. পানি
 ঘ. বায়ু
-উত্তর: খ
-ব্যাখ্যা: পারদের দৈর্ঘ্য তাপমাত্রার সাথে বদলায়।
+Answer: খ
+Explanation: পারদের দৈর্ঘ্য তাপমাত্রার সাথে বদলায়।
 
-২। $\\Delta L = \\alpha L \\Delta\\theta$ সূত্রে $\\alpha$ কী?
+2. $\\Delta L = \\alpha L \\Delta\\theta$ সূত্রে $\\alpha$ কী?
 ক. দৈর্ঘ্য প্রসারণ সহগ
 খ. আয়তন প্রসারণ সহগ
 গ. আপেক্ষিক তাপ
 ঘ. সুপ্ততাপ
-উত্তর: ক
+Answer: ক
 
-৩। আপেক্ষিক তাপ কাকে বলে?
-ধরন: সংক্ষিপ্ত
-নম্বর: ২
-নমুনা উত্তর: একক ভরের কোনো বস্তুর তাপমাত্রা এক কেলভিন বাড়াতে যে তাপ লাগে।
+3. আপেক্ষিক তাপ কাকে বলে?
+Type: short
+Marks: 2
+Reference answer: একক ভরের কোনো বস্তুর তাপমাত্রা এক কেলভিন বাড়াতে যে তাপ লাগে।
 
-৪। $5\\text{ kg}$ পানির তাপমাত্রা $10^\\circ\\text{C}$ বাড়াতে কত তাপ লাগবে? ($c = 4200\\text{ J kg}^{-1}\\text{K}^{-1}$)
-ধরন: লিখিত
-নম্বর: ৩
-নমুনা উত্তর: $Q = mc\\Delta\\theta = 5 \\times 4200 \\times 10 = 210000\\text{ J}$। সূত্রে ১, মান বসানোয় ১, সঠিক উত্তরে ১ নম্বর।
+4. $5\\text{ kg}$ পানির তাপমাত্রা $10^\\circ\\text{C}$ বাড়াতে কত তাপ লাগবে? ($c = 4200\\text{ J kg}^{-1}\\text{K}^{-1}$)
+Type: written
+Marks: 3
+Reference answer: $Q = mc\\Delta\\theta = 5 \\times 4200 \\times 10 = 210000\\text{ J}$। সূত্রে ১, মান বসানোয় ১, সঠিক উত্তরে ১ নম্বর।
 
-টপিক: সুপ্ততাপ
-৫। রিনা $0^\\circ\\text{C}$ তাপমাত্রার $2\\text{ kg}$ বরফ একটি পাত্রে নিয়ে তাপ দিতে লাগল।
-ধরন: সৃজনশীল
+Topic: Latent heat
+5. রিনা $0^\\circ\\text{C}$ তাপমাত্রার $2\\text{ kg}$ বরফ একটি পাত্রে নিয়ে তাপ দিতে লাগল।
+Type: cq
 ক. গলনের সুপ্ততাপ কাকে বলে?
 খ. বরফ গলার সময় তাপমাত্রা বাড়ে না কেন?
 গ. সব বরফ গলাতে কত তাপ লাগবে?
 ঘ. বরফ গলে পানি হওয়ার পর একই হারে তাপ দিলে তাপমাত্রা কীভাবে বদলাবে — বিশ্লেষণ করো।
-নম্বর: ১, ২, ৩, ৪
-ক উত্তর: স্থির তাপমাত্রায় একক ভরের কঠিনকে তরলে পরিণত করতে যে তাপ লাগে।
-খ উত্তর: দেওয়া তাপ অণুগুলোর বন্ধন ভাঙতে খরচ হয়, তাই তাপমাত্রা বাড়ে না।
-গ উত্তর: $Q = mL = 2 \\times 336000 = 672000\\text{ J}$
-ঘ উত্তর: পানির তাপমাত্রা সমহারে বাড়বে; $\\Delta\\theta = Q/mc$ যুক্তিসহ।</pre></details>
+Marks: 1, 2, 3, 4
+ক answer: স্থির তাপমাত্রায় একক ভরের কঠিনকে তরলে পরিণত করতে যে তাপ লাগে।
+খ answer: দেওয়া তাপ অণুগুলোর বন্ধন ভাঙতে খরচ হয়, তাই তাপমাত্রা বাড়ে না।
+গ answer: $Q = mL = 2 \\times 336000 = 672000\\text{ J}$
+ঘ answer: পানির তাপমাত্রা সমহারে বাড়বে; $\\Delta\\theta = Q/mc$ যুক্তিসহ।</pre></details>
         <textarea id="bulk-text" rows="${initialText ? 18 : 12}" placeholder="Paste questions here…"></textarea>
         <div class="actions"><button class="btn" id="bulk-check">Check & preview</button>
           <button class="btn primary" id="bulk-save" disabled>Add all</button>
@@ -654,7 +655,7 @@
       const missing = questions.filter(q => q.type === 'mcq' && q.correct < 0).length;
       $('#bulk-out').innerHTML = `
         <p><b>${bn(questions.length)} question(s) found.</b>
-          ${missing ? `<span class="warn">${bn(missing)} question(s) need a correct answer — replace "উত্তর: ?" with ক/খ/গ/ঘ</span>` : ''}</p>
+          ${missing ? `<span class="warn">${bn(missing)} question(s) need a correct answer — replace "Answer: ?" with ক/খ/গ/ঘ</span>` : ''}</p>
         ${errors.length ? `<div class="warn">${errors.map(esc).join('<br>')}</div>` : ''}
         ${questions.map((q, i) => questionPreview({ ...q, qtype: q.type }, startPos + i,
           (q.correct != null && q.correct >= 0) || q.type !== 'mcq'
@@ -685,7 +686,7 @@
       <div class="card editor">
         <h3>📷 Make questions from a photo or PDF</h3>
         <p class="hint">Upload photos of a question paper (phone photos are fine) or a PDF. Bangla text, formulas, tables and figures are turned into questions.
-          If the page has an answer key, answers are filled in; otherwise you'll see <code>উত্তর: ?</code> — write the correct answer there.
+          If the page has an answer key, answers are filled in; otherwise you'll see <code>Answer: ?</code> — write the correct answer there.
           The free quota is limited: each page uses 1 request.</p>
         <label>Photo or PDF files<input type="file" id="scan-files" accept="image/*,application/pdf" multiple></label>
         <label>Topic (optional — applied to every question found; can be changed later)<input id="scan-topic" list="scan-topic-list" autocomplete="off" placeholder="e.g. Expansion"></label>

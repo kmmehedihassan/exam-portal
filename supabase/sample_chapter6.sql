@@ -17,8 +17,8 @@ do $do$
 declare e uuid;
 begin
   insert into public.exams (title, description, duration_minutes, is_published, show_answers, created_by)
-  values ('এসএসসি পদার্থবিজ্ঞান — অধ্যায় ৬: বস্তুর ওপর তাপের প্রভাব',
-          'ধারণা ও যুক্তিভিত্তিক বহুনির্বাচনি মডেল টেস্ট। প্রতিটি প্রশ্নের মান ১।',
+  values ('SSC Physics — Chapter 6: Effect of Heat on Matter',
+          'Concept and reasoning based MCQ model test. Each question carries 1 mark.',
           30, true, true, null)
   returning id into e;
 
@@ -178,9 +178,9 @@ iii. তাপীয় সাম্যাবস্থায় বস্তু 
 
   -- topics (used by the topic analysis page)
   update public.questions set topic = case
-      when position in (1,2,3,4,19)                        then 'তাপ ও তাপমাত্রা'
-      when position in (5,6,7,8,9,18,23,24,25,28)          then 'প্রসারণ'
-      when position in (10,11,12,13,14,15,17,20,21)        then 'অবস্থার পরিবর্তন ও সুপ্ততাপ'
-      else 'আপেক্ষিক তাপ ও ক্যালরিমিতি' end
+      when position in (1,2,3,4,19)                        then 'Heat and temperature'
+      when position in (5,6,7,8,9,18,23,24,25,28)          then 'Expansion'
+      when position in (10,11,12,13,14,15,17,20,21)        then 'Change of state and latent heat'
+      else 'Specific heat and calorimetry' end
   where exam_id = e;
 end $do$;

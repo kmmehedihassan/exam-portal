@@ -12,7 +12,7 @@ A free website for MCQ, short-answer and creative-question (CQ) exams with separ
 - **Every question has a reference answer from the teacher:** the correct option for MCQ, a **Reference answer** for short and written questions, and a reference answer for each part of a creative question.
 - **Deleting questions:** any question of any type can be deleted with its **Delete** button. To delete many at once, tick **Select** on each one, or use **All MCQ / All Short / All CQ / All Written**, then click **Delete selected questions**. If students have already answered, their totals are recalculated automatically. Changing a question's marks or fixing an answer key also recalculates everyone's marks.
 - **Topics:** every question can have a **Topic**, such as "Latent heat". The editor suggests topics you have used before.
-- **Scan questions:** the teacher uploads a photo or PDF of a question paper and it is converted into editable questions (Bangla text, formulas, tables, figures). If the page prints the answers they are filled in. Otherwise each answer shows `উত্তর: ?` and the teacher fills it in before saving.
+- **Scan questions:** the teacher uploads a photo or PDF of a question paper and it is converted into editable questions (Bangla text, formulas, tables, figures). If the page prints the answers they are filled in. Otherwise each answer shows `Answer: ?` and the teacher fills it in before saving.
 - **Topic analysis (📊 Topic analysis):** results grouped by topic, not by single question.
   - For each topic: the class's average marks (%), weakest topic first, marked **⚠ Re-teach** below 50%, **Fair** from 50% to 74%, and **✓ Good** from 75%. It also shows how many MCQ answers were right, wrong or skipped in that topic.
   - A **Students × topics** table shows each student's % in each topic, with cells under 50% in red, and each student's weakest topic.
@@ -107,45 +107,45 @@ The editor shows a live preview while you type.
 
 **Adding many questions at once:** click **Bulk add** and paste text in this format:
 ```
-১। প্রশ্নের লেখা...
+1. প্রশ্নের লেখা...
 ক. অপশন
 খ. অপশন
 গ. অপশন
 ঘ. অপশন
-উত্তর: খ
-ব্যাখ্যা: (optional)
+Answer: খ
+Explanation: (optional)
 ```
 A photo-answer question has no options. Add a type line and end it with the reference answer:
 ```
-২। আপেক্ষিক তাপ কাকে বলে?
-ধরন: সংক্ষিপ্ত
-নম্বর: ২
-নমুনা উত্তর: একক ভরের বস্তুর তাপমাত্রা এক কেলভিন বাড়াতে প্রয়োজনীয় তাপ।
+2. আপেক্ষিক তাপ কাকে বলে?
+Type: short
+Marks: 2
+Reference answer: একক ভরের বস্তুর তাপমাত্রা এক কেলভিন বাড়াতে প্রয়োজনীয় তাপ।
 ```
-- `ধরন: সংক্ষিপ্ত` means the teacher marks it. This is the default.
-- `ধরন: লিখিত` means it is checked automatically.
-- Optional line: `ছবি: <link>`.
+- `Type: short` means the teacher marks it. This is the default.
+- `Type: written` means it is checked automatically.
+- Optional line: `Image: <link>`.
 
 A creative question (CQ) has the stem, then the parts, then a reference answer for each part:
 ```
-৩। রিনা ০°C তাপমাত্রার ২ kg বরফ নিয়ে তাপ দিতে লাগল।
-ধরন: সৃজনশীল
+3. রিনা ০°C তাপমাত্রার ২ kg বরফ নিয়ে তাপ দিতে লাগল।
+Type: cq
 ক. গলনের সুপ্ততাপ কাকে বলে?
 খ. বরফ গলার সময় তাপমাত্রা বাড়ে না কেন?
 গ. সব বরফ গলাতে কত তাপ লাগবে?
 ঘ. তাপমাত্রা কীভাবে বদলাবে — বিশ্লেষণ করো।
-নম্বর: ১, ২, ৩, ৪
-ক উত্তর: …
-খ উত্তর: …
-গ উত্তর: …
-ঘ উত্তর: …
+Marks: 1, 2, 3, 4
+ক answer: …
+খ answer: …
+গ answer: …
+ঘ answer: …
 ```
-- `নম্বর:` is optional. Without it, 4 parts get 1, 2, 3, 4 marks and 3 parts get 2, 4, 4.
+- `Marks:` is optional. Without it, 4 parts get 1, 2, 3, 4 marks and 3 parts get 2, 4, 4.
 - A part's answer can run over several lines. A blank line ends the question.
 
-**Topics:** put a line `টপিক: সুপ্ততাপ` above a group of questions. It applies to every question after it until the next `টপিক:` line.
-- `উত্তর: ?` means the answer has not been filled in yet. You must fill it in before saving.
-- English labels also work: `a. b. c. d.`, `Answer: b`, `Type: short` / `written` / `cq`, `Reference answer: …`, `Marks: 5`, `Topic: …`, `Image: <link>`, and for CQ parts `a answer: …`. Click **Check & preview** to review the questions before adding them.
+**Topics:** put a line `Topic: Latent heat` above a group of questions. It applies to every question after it until the next `Topic:` line.
+- `Answer: ?` means the answer has not been filled in yet. You must fill it in before saving.
+- The questions themselves are written in Bangla; the keywords are English. The older Bangla keywords (`উত্তর:`, `ধরন:`, `নমুনা উত্তর:`, `টপিক:`, `নম্বর:`) still work too. Other accepted forms: `a. b. c. d.`, `Answer: b`, `Type: short` / `written` / `cq`, `Reference answer: …`, `Marks: 5`, `Topic: …`, `Image: <link>`, and for CQ parts `a answer: …`. Click **Check & preview** to review the questions before adding them.
 
 ---
 

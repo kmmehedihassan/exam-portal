@@ -145,7 +145,7 @@
       if (!body) errors.push(`${tag}: the question text is empty`);
       if (q.type === 'mcq') {
         if (q.options.length < 2) errors.push(`${tag}: needs at least 2 options (for a photo-answer question, add "Reference answer:")`);
-        if (q.correct < 0 || q.correct >= q.options.length) errors.push(`${tag}: correct answer missing (উত্তর: ক/খ/গ/ঘ or Answer: a/b/c/d)`);
+        if (q.correct < 0 || q.correct >= q.options.length) errors.push(`${tag}: correct answer missing (Answer: ক/খ/গ/ঘ)`);
       }
       if (q.type === 'cq') {
         const n = q.options.length;
@@ -155,7 +155,7 @@
           errors.push(`${tag}: give marks for each part on the "Marks:" line, e.g. Marks: 1, 2, 3, 4`); pm = Array(n).fill(1);
         }
         const pa = q.options.map((_, i) => String(q.part_answers[i] || '').trim());
-        pa.forEach((a, i) => { if (!a) errors.push(`${tag}: write the reference answer for part ${OPT_LABELS[i]} ("${OPT_LABELS[i]} উত্তর: …")`); });
+        pa.forEach((a, i) => { if (!a) errors.push(`${tag}: write the reference answer for part ${OPT_LABELS[i]} ("${OPT_LABELS[i]} answer: …")`); });
         return { type: 'cq', body, options: q.options, correct: null, explanation: q.explanation, image_url: q.image_url,
                  marks: pm.reduce((a, b) => a + b, 0), part_marks: pm, part_answers: pa, model_answer: '', topic: q.topic };
       }
@@ -171,29 +171,28 @@
   // Turn one scanned question back into the bulk text format (so the teacher can edit it)
   function toBulkText(q, n, imageUrl) {
     const oneLine = s => String(s || '').replace(/\s*\n\s*/g, ' ').trim();
-    const bnNum = String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
     const body = String(q.body || '').replace(/\n{2,}/g, '\n').trim();
-    const lines = [`${bnNum}। ${body}`];
-    if (imageUrl) lines.push(`ছবি: ${imageUrl}`);
+    const lines = [`${n}. ${body}`];
+    if (imageUrl) lines.push(`Image: ${imageUrl}`);
     if (q.type === 'cq') {
-      lines.push('ধরন: সৃজনশীল');
+      lines.push('Type: cq');
       const parts = (q.options || []).slice(0, 4);
       parts.forEach((o, i) => lines.push(`${OPT_LABELS[i]}. ${oneLine(o)}`));
       const pm = (q.part_marks || []).length === parts.length ? q.part_marks : CQ_DEFAULT_MARKS[parts.length];
-      if (pm) lines.push(`নম্বর: ${pm.join(', ')}`);
-      parts.forEach((_, i) => lines.push(`${OPT_LABELS[i]} উত্তর: ${String((q.part_answers || [])[i] || '').replace(/\n{2,}/g, '\n').trim()}`));
+      if (pm) lines.push(`Marks: ${pm.join(', ')}`);
+      parts.forEach((_, i) => lines.push(`${OPT_LABELS[i]} answer: ${String((q.part_answers || [])[i] || '').replace(/\n{2,}/g, '\n').trim()}`));
       return lines.join('\n');
     }
     if (q.type === 'written' || q.type === 'short') {
-      lines.push(`ধরন: ${q.type === 'written' ? 'লিখিত' : 'সংক্ষিপ্ত'}`);
-      if (q.marks) lines.push(`নম্বর: ${q.marks}`);
-      lines.push(`নমুনা উত্তর: ${String(q.model_answer || '').replace(/\n{2,}/g, '\n').trim()}`);
+      lines.push(`Type: ${q.type === 'written' ? 'written' : 'short'}`);
+      if (q.marks) lines.push(`Marks: ${q.marks}`);
+      lines.push(`Reference answer: ${String(q.model_answer || '').replace(/\n{2,}/g, '\n').trim()}`);
     } else {
       (q.options || []).forEach((o, i) => lines.push(`${OPT_LABELS[i]}. ${oneLine(o)}`));
       const a = q.answer_index;
-      lines.push(`উত্তর: ${a >= 0 && a < (q.options || []).length ? OPT_LABELS[a] : '?'}`);
+      lines.push(`Answer: ${a >= 0 && a < (q.options || []).length ? OPT_LABELS[a] : '?'}`);
     }
-    if (q.explanation) lines.push(`ব্যাখ্যা: ${oneLine(q.explanation)}`);
+    if (q.explanation) lines.push(`Explanation: ${oneLine(q.explanation)}`);
     return lines.join('\n');
   }
 
