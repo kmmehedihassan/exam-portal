@@ -32,6 +32,28 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  // In-page confirm box (instead of the browser's own pop-up at the top of the screen).
+  // Resolves true for the main button, false for Cancel / Esc / clicking outside.
+  let askDone = null;
+  function ask(message, { title = 'Are you sure?', ok = 'OK', danger = false } = {}) {
+    closeAsk(false);
+    const d = document.createElement('dialog');
+    d.className = 'ask';
+    d.innerHTML = `<form method="dialog">
+      <h3>${esc(title)}</h3>
+      <div class="ask-msg">${esc(message).replace(/\n/g, '<br>')}</div>
+      <div class="actions"><button value="no" class="btn ghost">Cancel</button>
+        <button value="yes" class="btn ${danger ? 'danger-solid' : 'primary'}" autofocus>${esc(ok)}</button></div></form>`;
+    document.body.appendChild(d);
+    return new Promise(res => {
+      askDone = v => { askDone = null; if (d.open) d.close(); d.remove(); res(v); };
+      d.addEventListener('close', () => askDone && askDone(d.returnValue === 'yes'));
+      d.addEventListener('click', e => { if (e.target === d) d.close('no'); });   // click on the dark backdrop
+      d.showModal();
+    });
+  }
+  function closeAsk(v) { if (askDone) askDone(v); }
+
   function toast(msg, kind = 'info') {
     const t = document.getElementById('toast');
     t.textContent = msg; t.className = 'toast ' + kind; t.hidden = false;
@@ -340,7 +362,7 @@
       toast('Saved', 'ok');
     };
     $('#del-exam').onclick = async () => {
-      if (!confirm('This exam, all its questions and all student results will be deleted. Are you sure?')) return;
+      if (!(await ask('This exam, all its questions and all student results will be deleted.', { title: 'Delete this exam?', ok: 'Delete exam', danger: true }))) return;
       const { error } = await sb.from('exams').delete().eq('id', examId);
       if (error) return toast(errMsg(error), 'err');
       location.hash = '#/t';
@@ -369,7 +391,7 @@
       const { count } = await sb.from('responses').select('question_id', { count: 'exact', head: true }).in('question_id', ids);
       const what = ids.length === 1 ? 'this question' : `${bn(ids.length)} questions`;
       const warn = count ? `\n\nStudents have given ${bn(count)} answer(s) to these. Those answers and marks will be deleted too, and everyone's totals will be recalculated.` : '';
-      if (!confirm(`Delete ${what}?${warn}`)) return;
+      if (!(await ask(`This can't be undone.${warn}`, { title: `Delete ${what}?`, ok: 'Delete', danger: true }))) return;
       const { error } = await sb.from('questions').delete().in('id', ids);
       if (error) return toast(errMsg(error), 'err');
       toast(`Deleted ${what}`, 'ok'); route();
@@ -724,7 +746,7 @@ Marks: 1, 2, 3, 4
             pages.push({ name: f.name, canvas: await loadImageToCanvas(f, 1800) });
           }
         }
-        if (pages.length > 10 && !confirm(`${bn(pages.length)} pages. The free quota may not cover all of them today. Continue?`)) { $('#scan-go').disabled = false; return; }
+        if (pages.length > 10 && !(await ask(`The free quota may not cover all ${bn(pages.length)} pages today.`, { title: `Read ${bn(pages.length)} pages?`, ok: 'Continue' }))) { $('#scan-go').disabled = false; return; }
 
         // 2) each page → checker service → questions (+ crop figures)
         const blocks = []; let n = startPos;
@@ -826,7 +848,7 @@ Marks: 1, 2, 3, 4
       a.download = (exam.title || 'results').replace(/[\\/:*?"<>|]/g, '_') + '.csv'; a.click();
     };
     $$('[data-reset]').forEach(b => b.onclick = async () => {
-      if (!confirm('This student\'s answers and marks will be deleted and they can take the exam again. Are you sure?')) return;
+      if (!(await ask('This student\'s answers and marks will be deleted and they can take the exam again.', { title: 'Reset this student?', ok: 'Reset', danger: true }))) return;
       const { error } = await sb.from('attempts').delete().eq('exam_id', examId).eq('student_id', b.dataset.reset);
       if (error) return toast(errMsg(error), 'err');
       route();
@@ -863,9 +885,9 @@ Marks: 1, 2, 3, 4
             ${Number(e.negative_marks) ? ` · −${fmtNum(e.negative_marks)} per wrong answer` : ''}</p>
           <div class="actions">${action}</div></div>`;
       }).join('')}</div>`;
-    $$('[data-start]').forEach(b => b.onclick = () => {
+    $$('[data-start]').forEach(b => b.onclick = async () => {
       const e = exams.find(x => x.id === b.dataset.start);
-      if (!confirm(`Start "${e.title}"?\nTime: ${bn(e.duration_minutes)} minutes. The timer can't be paused once started; the exam submits itself when time runs out.`)) return;
+      if (!(await ask(`Time: ${bn(e.duration_minutes)} minutes.\nThe timer can't be paused once started; the exam submits itself when time runs out.`, { title: `Start "${e.title}"?`, ok: 'Start exam' }))) return;
       location.hash = '#/exam/' + e.id;
     });
   }
@@ -990,6 +1012,7 @@ Marks: 1, 2, 3, 4
     });
 
     async function finish(auto) {
+      if (auto) closeAsk(false);   // time is up: close an open "Submit?" box
       if (finished) return; finished = true; stopTimer();
       window.onbeforeunload = null;
       $$('.choice input, [data-up]').forEach(i => (i.disabled = true));
@@ -997,9 +1020,10 @@ Marks: 1, 2, 3, 4
       try { await rpc('submit_attempt', { p_attempt: attemptId }); } catch (e) { /* server will auto-finalize */ }
       location.hash = '#/result/' + examId;
     }
-    const askSubmit = () => {
+    const askSubmit = async () => {
       const left = qs.length - countAnswered();
-      if (confirm(left ? `${bn(left)} question(s) not answered. Submit anyway?` : 'Submit the exam?')) finish(false);
+      if (await ask(left ? `${bn(left)} question(s) not answered yet.` : 'You can\'t change your answers after submitting.',
+                    { title: left ? 'Submit anyway?' : 'Submit the exam?', ok: 'Submit' })) finish(false);
     };
     $('#submit').onclick = askSubmit; $('#submit2').onclick = askSubmit;
     window.onbeforeunload = () => 'Exam in progress';
