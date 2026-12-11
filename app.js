@@ -352,7 +352,7 @@
           <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
           <p class="muted">${exams.length ? (toMarkAll ? `You have ${bn(toMarkAll)} answer script${toMarkAll > 1 ? 's' : ''} waiting for marks.` : 'Everything is marked. Nice work!') : 'Create your first exam to get started.'}</p>
         </div>
-        <div class="actions"><a class="btn" href="#/t/bank">📚 Question bank</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
+        <div class="actions"><a class="btn" href="#/bank">📚 Question bank</a><a class="btn ghost" href="#/t/bank">My questions</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
       </section>
 
       <section class="dash-stats">
@@ -1097,7 +1097,8 @@ Marks: 1, 2, 3, 4
             : groups.soon.length ? 'No exams open right now. Check the upcoming ones below.'
             : exams.length ? 'You\'re all caught up.' : 'No exams yet. Your teacher will publish them here.'}</p>
         </div>
-        ${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
+        <div class="sx-hero-side">${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
+          <a class="btn" href="#/bank">📚 Question bank</a></div>
       </section>
 
       <section class="dash-stats">
@@ -1596,7 +1597,7 @@ Marks: 1, 2, 3, 4
     const picked = new Set();
     app.innerHTML = `
       <p><a href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
-      <div class="row-between"><h1>📚 Question bank</h1><span class="muted">${bn(qs.length)} question${qs.length === 1 ? '' : 's'} · ${bn(exams.length)} exam${exams.length === 1 ? '' : 's'}</span></div>
+      <div class="row-between"><h1>📝 My questions</h1><span class="muted">${bn(qs.length)} question${qs.length === 1 ? '' : 's'} · ${bn(exams.length)} exam${exams.length === 1 ? '' : 's'}</span></div>
       <p class="muted sm">Every question you have added, from all your exams. Filter by topic (chapter), source (board / school / year) or type, tick the ones you want and copy them into an exam.</p>
       <div class="card bank-filters">
         <label>Topic<select id="bf-topic"><option value="*">All topics</option>${uniq('topic').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select></label>
@@ -1680,6 +1681,234 @@ Marks: 1, 2, 3, 4
         location.hash = '#/t/exam/' + tid;
       } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
     };
+    draw(); count();
+  }
+
+  // ---- question bank by chapter: practise with instant answers, filter by topic / board / year / school ----
+  const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong', right: 'Got right', saved: 'Bookmarked' };
+  const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
+  async function viewQBank(subject, chapter) {
+    const teacher = me.role === 'teacher';
+    if (!subject) {
+      const [{ data: rows, error }, { data: prog }] = await Promise.all([
+        sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name').order('subject').order('chapter_no').limit(20000),
+        sb.from('bank_progress').select('item_id, is_correct, picked'),
+      ]);
+      if (error) throw error;
+      const done = Object.fromEntries((prog || []).filter(p => p.picked != null).map(p => [p.item_id, p.is_correct]));
+      const chs = {};
+      (rows || []).forEach(r => { const k = r.subject + '/' + r.chapter_no;
+        const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0 };
+        c.n++; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
+      const list = Object.values(chs);
+      app.innerHTML = `
+        <p><a href="#/">← Dashboard</a></p>
+        <h1>📚 Question bank</h1>
+        <p class="muted">Practise chapter by chapter with board and school exam questions. Tap an option to see the answer at once.</p>
+        ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
+          return `<a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
+            <span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
+            <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b>
+            <span class="muted sm">${c.n} questions · ${c.tried} practised${c.tried ? ` · ${Math.round(c.right / c.tried * 100)}% correct` : ''}</span>
+            <span class="meter"><span style="width:${pct}%"></span></span></a>`; }).join('')}</div>`
+          : `<div class="card empty"><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
+      return;
+    }
+
+    const chNo = Number(chapter);
+    const [{ data: items, error }, { data: prog, error: ep }] = await Promise.all([
+      sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').limit(5000),
+      sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked'),
+    ]);
+    if (error) throw error; if (ep) throw ep;
+    if (!items.length) { app.innerHTML = `<p><a href="#/bank">← Question bank</a></p><div class="card empty"><p class="muted">No questions in this chapter yet.</p></div>`; return; }
+    const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
+    const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
+    const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(y)));
+    const topics = uniq(items.map(q => q.topic).filter(Boolean));
+    const boards = uniq(items.flatMap(q => (q.boards || []).map(b => b.b)));
+    const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
+    const schools = uniq(items.flatMap(q => q.schools || []));
+    const sets = uniq(items.flatMap(q => q.sets || []));
+    const first = items[0];
+    const PAGE = 20; let shown = PAGE, order = null, showAll = false;
+    const picked = new Set();
+    let exams = [];
+    if (teacher) { const { data } = await sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }); exams = data || []; }
+
+    app.innerHTML = `
+      <p><a href="#/bank">← Question bank</a></p>
+      <section class="qb-head card">
+        <div><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
+          <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
+          <p class="muted sm" id="qb-stats"></p></div>
+        <div class="qb-ring" id="qb-ring"></div>
+      </section>
+      <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
+        <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+      </div>
+      <div class="card bank-filters qb-filters">
+        <label>Board<select id="qf-board"><option value="">All boards</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? 'Common paper (all boards)' : esc(b)}</option>`).join('')}</select></label>
+        <label>Year<select id="qf-year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
+        <label>School<select id="qf-school"><option value="">All schools</option><option value="*">Any school question</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
+        ${sets.length > 1 ? `<label>Set<select id="qf-set"><option value="">All sets</option>${sets.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
+        <label>Show<select id="qf-status">${Object.entries(BANK_STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="bf-search">Search<input type="search" id="qf-q" placeholder="Words in the question…"></label>
+      </div>
+      <div class="qb-tools">
+        <span class="muted sm" id="qb-count"></span>
+        <span class="qb-tool-btns">
+          <button type="button" class="btn sm ghost" id="qb-shuffle">🔀 Shuffle</button>
+          <button type="button" class="btn sm ghost" id="qb-reveal">👁 Show answers</button>
+          <button type="button" class="btn sm ghost" id="qb-reset" hidden>↺ Reset shown</button>
+        </span>
+      </div>
+      ${teacher ? `<div class="bank-bar card">
+        <span><b id="bk-n">0</b> selected</span>
+        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
+        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
+        <span class="bank-copy">Copy to
+          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
+      </div>` : ''}
+      <div id="qb-list"></div>
+      <div class="center"><button class="btn" id="qb-more" hidden>Show more</button></div>`;
+
+    let topic = '';
+    const stats = () => {
+      const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
+      const saved = items.filter(q => P[q.id]?.bookmarked).length;
+      $('#qb-stats').textContent = `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`;
+      const pct = Math.round(tried.length / items.length * 100);
+      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><small class="muted">practised</small>`;
+    };
+    const matches = () => {
+      const fb = $('#qf-board').value, fy = $('#qf-year').value, fs = $('#qf-school').value, fst = $('#qf-status').value;
+      const fset = $('#qf-set')?.value || '', fq = $('#qf-q').value.trim().toLowerCase();
+      const list = items.filter(q => {
+        const p = P[q.id] || {};
+        if (topic && q.topic !== topic) return false;
+        if ((fb || fy) && !(q.boards || []).some(b => (!fb || b.b === fb) && (!fy || String(b.y) === fy))) return false;
+        if (fs === '*' ? !(q.schools || []).length : fs && !(q.schools || []).includes(fs)) return false;
+        if (fset && !(q.sets || []).includes(fset)) return false;
+        if (fst === 'new' && p.picked != null) return false;
+        if (fst === 'wrong' && !(p.picked != null && !p.is_correct)) return false;
+        if (fst === 'right' && !p.is_correct) return false;
+        if (fst === 'saved' && !p.bookmarked) return false;
+        if (fq && ![q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq)) return false;
+        return true;
+      });
+      return order ? list.sort((a, b) => order[a.id] - order[b.id]) : list;
+    };
+    const card = q => {
+      const p = P[q.id] || {}, answered = p.picked != null || showAll;
+      const tags = [q.topic && `<span class="pill topic">${esc(q.topic)}</span>`,
+        ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
+        ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
+      const opt = (o, k) => {
+        let cls = '';
+        if (answered) { if (k === q.correct_index) cls = 'right'; else if (k === p.picked) cls = 'wrong'; else cls = 'dim'; }
+        return `<button type="button" class="qb-opt ${cls}" data-opt="${k}" data-id="${esc(q.id)}" ${answered ? 'disabled' : ''}>
+          <span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}</span>
+          ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="your answer, wrong">✕</span>' : ''}</button>`;
+      };
+      const verdict = p.picked != null ? (p.is_correct ? '<span class="qb-verdict ok">✓ Correct</span>' : `<span class="qb-verdict bad">✕ Wrong — answer: ${OPT_LABELS[q.correct_index]}</span>`) : '';
+      return `<article class="card qb-q ${p.picked != null ? (p.is_correct ? 'is-right' : 'is-wrong') : ''}" id="qb-${esc(q.id)}">
+        <div class="qb-q-top">
+          ${teacher ? `<label class="check"><input type="checkbox" data-pick="${esc(q.id)}" ${picked.has(q.id) ? 'checked' : ''}><span class="sr-only">Select</span></label>` : ''}
+          <span class="qb-num">${num[q.id]}</span>
+          <div class="qb-tags">${tags}</div>
+          <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="Bookmark">${p.bookmarked ? '★' : '☆'}</button>
+        </div>
+        <div class="rich">${renderRich(q.body)}</div>
+        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="Diagram for question ${num[q.id]}" loading="lazy">` : ''}
+        <div class="qb-opts">${(q.options || []).map(opt).join('')}</div>
+        ${answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
+          ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button>` : ''}</div>` : ''}
+      </article>`;
+    };
+    const draw = () => {
+      const list = matches();
+      $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== items.length ? ` of ${items.length}` : ''}`;
+      $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
+      $('#qb-more').hidden = list.length <= shown;
+      $('#qb-reset').hidden = !list.some(q => P[q.id]?.picked != null);
+      bindCards(); stats();
+    };
+    const redrawOne = id => { const el = document.getElementById('qb-' + id); const q = items.find(x => x.id === id);
+      if (el && q) { el.outerHTML = card(q); bindCards(); stats(); } };
+    const save = async (id, patch) => {
+      const prev = { ...(P[id] || {}) };
+      P[id] = { ...prev, item_id: id, ...patch };
+      const row = { item_id: id, picked: P[id].picked ?? null, is_correct: P[id].is_correct ?? null, bookmarked: !!P[id].bookmarked, updated_at: new Date().toISOString() };
+      const { error } = await sb.from('bank_progress').upsert(row, { onConflict: 'user_id,item_id' });
+      if (error) { P[id] = prev; toast(errMsg(error), 'err'); return false; }
+      return true;
+    };
+    function bindCards() {
+      $$('[data-opt]').forEach(b => b.onclick = async () => {
+        const id = b.dataset.id, k = Number(b.dataset.opt), q = items.find(x => x.id === id);
+        if (P[id]?.picked != null) return;
+        P[id] = { ...(P[id] || {}), picked: k, is_correct: k === q.correct_index }; redrawOne(id);
+        if (!(await save(id, { picked: k, is_correct: k === q.correct_index }))) redrawOne(id);
+      });
+      $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
+        await save(id, { picked: null, is_correct: null }); redrawOne(id); });
+      $$('[data-save]').forEach(b => b.onclick = async () => { const id = b.dataset.save;
+        if (await save(id, { bookmarked: !P[id]?.bookmarked })) redrawOne(id); });
+      if (teacher) $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick); count(); });
+    }
+    const count = () => { if (!teacher) return; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
+
+    $$('#qb-topic [data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t;
+      $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
+    ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].forEach(id => { const el = $(id); if (el) el.onchange = () => { shown = PAGE; draw(); }; });
+    $('#qf-q').oninput = () => { shown = PAGE; draw(); };
+    $('#qb-more').onclick = () => { shown += PAGE; draw(); };
+    $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast('Questions shuffled', 'ok'); };
+    $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? '🙈 Hide answers' : '👁 Show answers'; draw(); };
+    $('#qb-reset').onclick = async () => {
+      const ids = matches().filter(q => P[q.id]?.picked != null).map(q => q.id);
+      if (!ids.length || !(await ask(`Clear your answers to ${ids.length} question${ids.length > 1 ? 's' : ''} shown, so you can practise them again? Bookmarks are kept.`, { title: 'Reset practice', ok: 'Reset' }))) return;
+      const rows = ids.map(id => ({ item_id: id, picked: null, is_correct: null, bookmarked: !!P[id].bookmarked, updated_at: new Date().toISOString() }));
+      const { error } = await sb.from('bank_progress').upsert(rows, { onConflict: 'user_id,item_id' });
+      if (error) return toast(errMsg(error), 'err');
+      ids.forEach(id => { P[id].picked = null; P[id].is_correct = null; }); draw();
+    };
+    if (teacher) {
+      $('#bk-all').onclick = () => { matches().forEach(q => picked.add(q.id)); draw(); count(); };
+      $('#bk-none').onclick = () => { picked.clear(); draw(); count(); };
+      $('#bk-target').onchange = count;
+      $('#bk-copy').onclick = async () => {
+        let tid = $('#bk-target').value; if (!tid || !picked.size) return;
+        const chosen = items.filter(q => picked.has(q.id));
+        const btn = $('#bk-copy'); btn.disabled = true;
+        try {
+          let tTitle;
+          if (tid === '__new') {
+            const { data, error } = await sb.from('exams').insert({ title: `${subject} Chapter ${chNo} test`, duration_minutes: Math.max(10, chosen.length) }).select().single();
+            if (error) throw error; tid = data.id; tTitle = data.title;
+          } else tTitle = exams.find(e => e.id === tid)?.title || '';
+          const { data: have } = await sb.from('questions').select('body, position').eq('exam_id', tid);
+          const haveBodies = new Set((have || []).map(h => h.body.trim()));
+          const toCopy = chosen.filter(q => !haveBodies.has(q.body.trim()));
+          const skipped = chosen.length - toCopy.length;
+          if (!toCopy.length) { btn.disabled = false; return toast('Those questions are already in that exam', 'err'); }
+          const start = Math.max(0, ...(have || []).map(h => h.position)) + 1;
+          const srcOf = q => [...(q.boards || []).map(boardLabel), ...(q.schools || [])].join('; ');
+          const rows = toCopy.map((q, i) => fitRow({ exam_id: tid, position: start + i, body: q.body, qtype: 'mcq', options: q.options, marks: 1,
+            image_url: q.image_url || null, topic: q.topic || '', source: srcOf(q), part_marks: [] }));
+          const { data: ins, error: ei } = await sb.from('questions').insert(rows).select('id, position');
+          if (ei) throw ei;
+          const byPos = Object.fromEntries(ins.map(d => [d.position, d.id]));
+          const { error: ek } = await sb.from('answer_keys').insert(toCopy.map((q, i) => ({ question_id: byPos[start + i],
+            correct_index: q.correct_index, explanation: q.explanation || '' })));
+          if (ek) throw ek;
+          toast(`Copied ${toCopy.length} question${toCopy.length > 1 ? 's' : ''} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
+          location.hash = '#/t/exam/' + tid;
+        } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
+      };
+    }
     draw(); count();
   }
 
@@ -1769,6 +1998,7 @@ Marks: 1, 2, 3, 4
     try {
       const t = me.role === 'teacher';
       if (parts[0] === 'login' || !parts.length) { location.hash = t ? '#/t' : '#/s'; return; }
+      if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2]);
       if (parts[0] === 't' && t) {
         if (parts[1] === 'exam') return await viewExamEditor(parts[2]);
         if (parts[1] === 'results') return await viewResults(parts[2]);

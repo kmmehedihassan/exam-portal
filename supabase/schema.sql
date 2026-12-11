@@ -762,3 +762,50 @@ grant execute on function public.my_progress() to authenticated;
 alter table public.questions add column if not exists source text not null default '';
 create index if not exists questions_source_idx on public.questions (source);
 create index if not exists questions_topic_idx on public.questions (topic);
+
+-- ---------- Chapter question bank (practice, like a question book) ----------
+-- Questions with their answers that every logged-in user can practise. Teachers add and edit them.
+create table if not exists public.bank_items (
+  id            text primary key,                  -- e.g. SSC-PHY-06-G019
+  level         text not null default 'SSC',
+  subject       text not null,
+  chapter_no    int  not null,
+  chapter_name  text not null default '',
+  topic         text not null default '',
+  sets          jsonb not null default '[]',       -- e.g. ["Board & school", "Model test"]
+  position      int  not null default 0,
+  body          text not null,                     -- Markdown + LaTeX, Bangla
+  options       jsonb not null,                    -- 4 options, ক খ গ ঘ
+  correct_index int  not null check (correct_index between 0 and 3),
+  explanation   text not null default '',
+  image_url     text,
+  boards        jsonb not null default '[]',       -- [{"b":"Dhaka","y":2024}, ...]
+  schools       jsonb not null default '[]',       -- ["school name", ...]
+  created_at    timestamptz not null default now()
+);
+create index if not exists bank_items_chapter_idx on public.bank_items (subject, chapter_no, position);
+alter table public.bank_items enable row level security;
+drop policy if exists bank_items_read on public.bank_items;
+create policy bank_items_read on public.bank_items for select to authenticated using (auth.uid() is not null);
+drop policy if exists bank_items_teacher on public.bank_items;
+create policy bank_items_teacher on public.bank_items for all to authenticated
+  using (public.is_teacher()) with check (public.is_teacher());
+revoke all on public.bank_items from anon;
+grant select, insert, update, delete on public.bank_items to authenticated;
+
+-- Each user's own practice: last answer picked, right/wrong, bookmark.
+create table if not exists public.bank_progress (
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  item_id    text not null references public.bank_items(id) on delete cascade,
+  picked     int,
+  is_correct boolean,
+  bookmarked boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, item_id)
+);
+alter table public.bank_progress enable row level security;
+drop policy if exists bank_progress_own on public.bank_progress;
+create policy bank_progress_own on public.bank_progress for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+revoke all on public.bank_progress from anon;
+grant select, insert, update, delete on public.bank_progress to authenticated;

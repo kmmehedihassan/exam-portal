@@ -483,3 +483,52 @@ ol.opts.one { grid-template-columns: 1fr; }
   .bank-filters { grid-template-columns: 1fr 1fr; }
   .bank-filters .bf-search { grid-column: 1 / -1; }
 }
+
+/* ---------- Question bank (practice by chapter) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.linkish { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; cursor: pointer; text-decoration: underline; }
+.sx-hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.qb-chapters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.qb-ch { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; border-top: 3px solid var(--primary); }
+.qb-ch:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgb(0 0 0 / .06); }
+.qb-ch-no { font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--primary); text-transform: uppercase; }
+.qb-ch-name { font-size: 1.1rem; }
+.qb-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.qb-head h1 { margin: 4px 0; }
+.qb-ring { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.qb-ring .ring { width: 72px; height: 72px; } .qb-ring .ring span { width: 58px; height: 58px; font-weight: 700; }
+.qb-topics { display: flex; flex-wrap: wrap; max-width: 100%; margin: 4px 0 10px; }
+.qb-filters { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.qb-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.qb-tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.qb-q { border-left: 4px solid transparent; }
+.qb-q.is-right { border-left-color: var(--ok); } .qb-q.is-wrong { border-left-color: var(--bad); }
+.qb-q-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.qb-num { flex: none; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card)); color: var(--primary); font-weight: 700; font-size: .9rem; }
+.qb-tags { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.qb-tags .pill { white-space: normal; }
+.pill.board { background: color-mix(in srgb, #0891b2 12%, var(--card)); color: color-mix(in srgb, #0891b2 80%, var(--text)); border-color: transparent; }
+.qb-save { flex: none; border: 0; background: none; font-size: 1.35rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 4px; }
+.qb-save.on { color: #d97706; }
+.qb-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.qb-opt { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; min-height: 48px; }
+.qb-opt:hover:not(:disabled) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 5%, var(--card)); }
+.qb-opt:disabled { cursor: default; }
+.qb-lbl { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); font-weight: 600; }
+.qb-otext { flex: 1; min-width: 0; }
+.qb-mark { flex: none; font-weight: 700; }
+.qb-opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--card)); }
+.qb-opt.right .qb-lbl { background: var(--ok); border-color: var(--ok); color: #fff; } .qb-opt.right .qb-mark { color: var(--ok); }
+.qb-opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
+.qb-opt.wrong .qb-lbl { background: var(--bad); border-color: var(--bad); color: #fff; } .qb-opt.wrong .qb-mark { color: var(--bad); }
+.qb-opt.dim { opacity: .6; }
+.qb-after { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.qb-verdict { font-weight: 600; } .qb-verdict.ok { color: var(--ok); } .qb-verdict.bad { color: var(--bad); }
+.qb-expl { flex-basis: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg); font-size: .95rem; }
+@media (max-width: 600px) {
+  .qb-opts { grid-template-columns: 1fr; }
+  .qb-head { align-items: flex-start; }
+  .sx-hero-side { align-items: stretch; }
+}
