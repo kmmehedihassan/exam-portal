@@ -1,7 +1,7 @@
 # SSC Physics Chapter 6 bank — questions to check
 
 These were flagged when the questions were typed, or had no answer key. They are in the bank as they are
-(except the two keys noted). Search the ID's question text on the Question bank page to find them.
+(fixes are noted). Search the ID's question text on the Question bank page to find them.
 
 | ID | Question | Key | Note |
 |---|---|---|---|
@@ -38,5 +38,14 @@ These were flagged when the questions were typed, or had no answer key. They are
 | G222 | বস্তুটির তাপধারণ ক্ষমতা কত? | ক | Diagram appears to state 3000 J, 10 kg, 10°C→14°C, which gives 750 J/K; none of options match. Printed key retained. |
 | G223 | বস্তুটির আপেক্ষিক তাপ কত? | খ | Same diagram gives 75 J/(kg K), absent in options. Printed key retained. |
 | G224 | 332°C তাপমাত্রায় গলাতে প্রয়োজনীয় তাপের পরিমাণ কত? | গ | Wording about melting tin versus sensible heating is inconsistent; key retained. |
-| M03 | লেখচিত্র অনুযায়ী— i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান; ii. AB অংশে প্রয়োজনীয় তাপ  | খ | Printed key excludes iii. Timing wording ambiguous (melting interval 6 min, total from A 8 min). |
 | M04 | পদার্থের তাপমাত্রিক ধর্ম কোনটি? | খ | Option গ reading may be uncertain. |
+| TP25-P042-Q15 | নিচের কোনটি গলনাঙ্ক নির্ণায়ক নয়? | খ | প্রশ্নের ঘনত্ব ও তাপ অপশনগুলোও অস্পষ্ট; অফিসিয়াল উত্তর যাচাই করুন। |
+| TP25-P179-Q05 | দৈর্ঘ্য প্রসারণ সহগের মাত্রা কোনটি? | ঘ | শেষ অপশনে T/Θ মুদ্রণ অস্পষ্ট। মূল উত্তরপত্র যাচাই করা দরকার। Last option printed unclearly as [T⁻¹]; set to [Θ⁻¹] (temperature) and key ঘ. |
+| TP25-P183-Q11 | পাহাড়ের চূড়ায় রান্না করা কষ্টকর, কারণ— / i. বায়ুচাপ কম / ii. পাহাড়ে পানির আপেক্ষিক তা | ঘ | iii-এর ভাষা অস্পষ্ট; মূল উত্তরপত্র পাওয়া যায়নি। |
+
+## Left out (no correct option)
+
+| ID | Question | Why |
+|---|---|---|
+| TP25-P036-Q10 | লেখচিত্র অনুযায়ী— / i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান / ii. AB অংশে প্রয়োজনীয় ত | No option is correct (all three statements are true); its twin from Faujdarhat Cadet College is in the bank. |
+| TP25-P179-Q12 | 10 g পানির তাপমাত্রা 1 K বাড়াতে কত তাপের প্রয়োজন হবে? | No option equals the right answer (42 J); left out. |
