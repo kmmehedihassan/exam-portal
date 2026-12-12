@@ -6,6 +6,28 @@
   document.getElementById('brand').textContent = cfg.SITE_NAME || 'Online Exam';
   document.title = cfg.SITE_NAME || 'Online Exam';
 
+  // ---- light / dark mode: Auto follows the phone or computer; Light and Dark are fixed and remembered ----
+  (function themeSwitch() {
+    const btn = document.getElementById('theme-btn'); if (!btn) return;
+    const modes = ['auto', 'light', 'dark'];
+    const label = { auto: ['🌗', 'Auto'], light: ['☀️', 'Light'], dark: ['🌙', 'Dark'] };
+    let mode = 'auto';
+    try { mode = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+    if (!modes.includes(mode)) mode = 'auto';
+    const apply = () => {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', mode);
+      btn.innerHTML = `<span aria-hidden="true">${label[mode][0]}</span><span class="theme-txt">${label[mode][1]}</span>`;
+      btn.setAttribute('aria-label', `Theme: ${label[mode][1]}. Click to change`);
+      btn.title = mode === 'auto' ? 'Theme: Auto (follows your device). Click for Light' : `Theme: ${label[mode][1]}. Click to change`;
+    };
+    btn.onclick = () => {
+      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      try { if (mode === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', mode); } catch (e) {}
+      apply();
+    };
+    apply();
+  })();
+
   if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes('YOUR-PROJECT')) {
     app.innerHTML = `<div class="card"><h2>Setup not finished</h2>
       <p><code>config.js</code> needs your Supabase URL and anon key. See <code>README.md</code> for details.</p></div>`;
@@ -112,12 +134,12 @@
   const TYPE_NAME = { mcq: 'MCQ', short: 'Short', cq: 'CQ', written: 'Written' };
   const TYPE_SHORT = { short: 'Short', written: 'Written', cq: 'CQ' };
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
-  const cqParts = (q, { answers = null, given = null } = {}) => {
+  const cqParts = (q, { answers = null, given = null, open = false } = {}) => {
     const max = q.part_marks || q.part_max || [];
     return `<ol class="cq-parts">${(q.options || []).map((t, k) => `
       <li><div class="cq-q"><span class="lbl">${OPT_LABELS[k]}.</span><span class="rich">${renderRich(t, true)}</span>
         <span class="cq-m">${given ? `<b>${given[k] == null ? '–' : fmtNum(given[k])}</b>/` : ''}${fmtNum(max[k])}</span></div>
-        ${answers && answers[k] ? `<details class="explain"><summary><b>Reference answer</b></summary><div class="rich">${renderRich(answers[k])}</div></details>` : ''}
+        ${answers && answers[k] ? `<details class="explain"${open ? ' open' : ''}><summary><b>Reference answer</b></summary><div class="rich">${renderRich(answers[k])}</div></details>` : ''}
       </li>`).join('')}</ol>`;
   };
   async function callChecker(body) {
@@ -1650,45 +1672,101 @@ Marks: 1, 2, 3, 4
     const qById = Object.fromEntries((qs || []).map(q => [q.id, q]));
     const needsTeacher = r => r.teacher_marks == null && (qById[r.question_id].qtype !== 'written' || r.check_status !== 'done');
     let onlyPending = true;
+    const teacherRows = () => answered.filter(r => qById[r.question_id].qtype !== 'written');
+    const qLeft = q => answered.filter(r => r.question_id === q.id && needsTeacher(r)).length;
+    const initials = n => (n || '?').trim().split(/\s+/).map(w => Array.from(w)[0] || '').slice(0, 2).join('').toUpperCase();
+    const progressHtml = () => {
+      const all = teacherRows(), n = all.length, done = all.filter(r => r.teacher_marks != null).length;
+      const pct = n ? Math.round(done / n * 100) : 100;
+      return `<div class="mk-prog-top"><span class="mk-prog-num">${bn(pct)}%</span>
+          <span><b>${bn(done)}</b> of ${bn(n)} answers marked<br><span class="muted sm">${n - done ? `${bn(n - done)} still to mark` : 'All done ✓'}</span></span></div>
+        <div class="mk-bar"><span style="width:${pct}%"></span></div>`;
+    };
+    const statusPill = (r, q) => r.teacher_marks != null ? '<span class="tag right">✓ Marked</span>'
+      : q.qtype === 'written' && r.check_status === 'done' ? '<span class="tag pending">Checked automatically</span>'
+      : '<span class="tag partial">To mark</span>';
+    const quickVals = mx => [...new Set([0, mx / 2, mx].map(v => Math.round(v * 2) / 2))].sort((x, y) => x - y);
+    const zoom = src => {
+      let d = document.getElementById('lightbox');
+      if (!d) {
+        d = document.createElement('dialog'); d.id = 'lightbox'; d.className = 'lightbox';
+        d.innerHTML = '<img alt="Answer photo"><div class="lb-bar"><a target="_blank" rel="noopener" class="btn sm">Open full size ↗</a><button class="btn sm" type="button">✕ Close</button></div>';
+        document.body.appendChild(d);
+        d.addEventListener('click', e => { if (!e.target.closest('a')) d.close(); });
+      }
+      d.querySelector('img').src = src; d.querySelector('a').href = src; d.showModal();
+    };
+    const refreshCounts = () => {
+      const pr = $('#mk-prog'); if (pr) pr.innerHTML = progressHtml();
+      (qs || []).forEach(q => {
+        const l = qLeft(q);
+        const chip = $(`[data-jump="${q.id}"]`); if (chip) { chip.classList.toggle('done', !l); chip.innerHTML = `Q${bn(q.position)} ${l ? `<b>${bn(l)}</b>` : '✓'}`; }
+        const ql = $(`[data-qleft="${q.id}"]`); if (ql) { ql.className = 'mk-q-left' + (l ? '' : ' done'); ql.textContent = l ? `${bn(l)} to mark` : '✓ All marked'; }
+      });
+    };
 
     const draw = () => {
-      const left = answered.filter(r => r.teacher_marks == null && qById[r.question_id].qtype !== 'written').length;
       app.innerHTML = `
-        <p><a href="#/t/results/${examId}">← Results</a></p>
-        <div class="row-between"><h1>${esc(exam.title)} — Marking</h1>
-          <label class="check"><input type="checkbox" id="only-pending" ${onlyPending ? 'checked' : ''}> Only unmarked answers</label></div>
-        <p class="muted">Short and CQ answers still to mark: <b>${bn(left)}</b>. You can also change automatic marks on written questions here. Type marks and press Enter to save and move to the next box.</p>
-        ${!(qs || []).length ? '<p class="muted">This exam has no photo-answer questions.</p>' : ''}
+        <a class="rs-back" href="#/t/results/${examId}">← Results</a>
+        <section class="card mk-hero">
+          <div class="mk-hero-main">
+            <div class="mk-kicker">✍ Marking</div>
+            <h1>${esc(exam.title)}</h1>
+            <p class="muted sm">Type marks and press <kbd>Enter</kbd> — it saves and jumps to the next box. Tap a photo to see it large.
+              You can also change automatic marks on written questions here.</p>
+          </div>
+          <div class="mk-prog" id="mk-prog">${progressHtml()}</div>
+        </section>
+        ${(qs || []).length ? `<div class="mk-toolbar">
+          <div class="seg" id="mk-filter"><button data-f="1" class="${onlyPending ? 'active' : ''}">To mark</button><button data-f="0" class="${onlyPending ? '' : 'active'}">All answers</button></div>
+          <nav class="mk-jump" aria-label="Questions">${qs.map(q => { const l = qLeft(q); return `<button type="button" data-jump="${q.id}" class="${l ? '' : 'done'}">Q${bn(q.position)} ${l ? `<b>${bn(l)}</b>` : '✓'}</button>`; }).join('')}</nav>
+        </div>` : '<div class="card empty"><p class="muted">This exam has no photo-answer questions (short, CQ or written), so there is nothing to mark by hand.</p></div>'}
         ${(qs || []).map(q => {
           const rows = answered.filter(r => r.question_id === q.id)
             .filter(r => !onlyPending || needsTeacher(r))
             .sort((a, b) => String(prof[attStudent[a.attempt_id]]?.roll || '').localeCompare(String(prof[attStudent[b.attempt_id]]?.roll || ''), 'bn', { numeric: true }));
-          return `<div class="card q-card">
-            <div class="q-head"><strong>${bn(q.position)}. <span class="pill">${TYPE_LABEL[q.qtype]}</span></strong><span class="muted">Full marks: ${fmtNum(q.marks)}</span></div>
+          const l = qLeft(q);
+          const ref = q.qtype === 'cq' ? cqParts(q, { answers: (keyMap[q.id] || {}).part_answers || [], open: true })
+            : `<div class="rich">${renderRich((keyMap[q.id] || {}).model_answer || '—')}</div>`;
+          return `<section class="card mk-q q-card" id="mkq-${q.id}">
+            <div class="mk-q-head"><span class="rv-num">${bn(q.position)}</span><span class="pill">${TYPE_LABEL[q.qtype]}</span>
+              <span class="muted sm">Full marks ${fmtNum(q.marks)}</span><span class="mk-q-left${l ? '' : ' done'}" data-qleft="${q.id}">${l ? `${bn(l)} to mark` : '✓ All marked'}</span></div>
             <div class="rich">${renderRich(q.body)}</div>
             ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
-            ${q.qtype === 'cq' ? cqParts(q, { answers: (keyMap[q.id] || {}).part_answers || [] })
-              : `<div class="explain"><b>Reference answer:</b><div class="rich">${renderRich((keyMap[q.id] || {}).model_answer || '—')}</div></div>`}
-            ${rows.length ? '' : `<p class="muted">${onlyPending ? 'All answers to this question are marked ✓' : 'Nobody answered'}</p>`}
+            <details class="mk-ref" open><summary>📘 ${q.qtype === 'cq' ? 'Parts and reference answers' : 'Reference answer'}</summary>${ref}</details>
+            ${rows.length ? '' : `<p class="mk-none">${onlyPending ? '🎉 Every answer to this question is marked.' : 'Nobody answered this question.'}</p>`}
             ${rows.map(r => {
               const p = prof[attStudent[r.attempt_id]] || {};
               const k = `${r.attempt_id}|${q.id}`;
-              return `<div class="mark-row ${r.teacher_marks != null ? 'done' : ''}" data-row="${k}">
-                <div class="who-line"><b>${esc(p.full_name || '')}</b> <span class="muted">Roll: ${esc(p.roll || '–')}</span></div>
-                <div class="thumbs big">${r.answer_images.map(path => `<a href="${esc(urls[path] || '#')}" target="_blank"><img src="${esc(urls[path] || '')}" alt=""></a>`).join('')}</div>
+              const cqTotal = (q.part_marks || []).reduce((x, y) => x + Number(y), 0);
+              const filled = (r.part_marks || []).filter(v => v != null);
+              return `<div class="mk-row mark-row ${r.teacher_marks != null ? 'done' : ''}" data-row="${k}">
+                <div class="mk-who"><span class="mk-av">${esc(initials(p.full_name))}</span>
+                  <div class="mk-name"><b>${esc(p.full_name || 'Student')}</b><span class="muted sm">Roll ${esc(p.roll || '–')}</span></div>
+                  <span data-mst="${k}">${statusPill(r, q)}</span></div>
+                <div class="mk-photos">${r.answer_images.map((path, i) => `<button type="button" class="mk-photo" data-zoom="${esc(urls[path] || '')}" aria-label="Photo ${i + 1}"><img src="${esc(urls[path] || '')}" alt="" loading="lazy"><span>${bn(i + 1)}</span></button>`).join('')}</div>
                 ${q.qtype === 'written' && r.auto_feedback ? `<div class="explain check-fb"><b>Check${r.auto_marks != null ? ` (${fmtNum(r.auto_marks)}/${fmtNum(q.marks)})` : ''}:</b> ${renderRich(r.auto_feedback, true)}</div>` : ''}
-                <div class="override">Marks:
+                <div class="mk-marks override">
                   ${q.qtype === 'cq'
-                    ? (q.part_marks || []).map((mx, j) => `<span class="part-in-wrap">${OPT_LABELS[j]} <input type="number" min="0" max="${mx}" step="0.5" value="${(r.part_marks || [])[j] ?? ''}" data-mark="${k}"> /${fmtNum(mx)}</span>`).join('')
-                    : `<input type="number" min="0" max="${q.marks}" step="0.5" value="${r.teacher_marks ?? ''}" placeholder="${r.auto_marks ?? ''}" data-mark="${k}">
-                  / ${fmtNum(q.marks)}`}
-                  <button class="btn sm primary" data-msave="${k}">Save</button>
+                    ? `${(q.part_marks || []).map((mx, j) => `<label class="mk-part part-in-wrap"><span class="mk-part-l">${OPT_LABELS[j]}</span><input type="number" inputmode="decimal" min="0" max="${mx}" step="0.5" value="${(r.part_marks || [])[j] ?? ''}" data-mark="${k}"><small>/ ${fmtNum(mx)}</small></label>`).join('')}
+                       <span class="mk-total" data-mtotal="${k}">= <b>${filled.length ? fmtNum(filled.reduce((x, y) => x + Number(y), 0)) : '–'}</b> / ${fmtNum(cqTotal)}</span>`
+                    : `<label class="mk-part one"><input type="number" inputmode="decimal" min="0" max="${q.marks}" step="0.5" value="${r.teacher_marks ?? ''}" placeholder="${r.auto_marks ?? ''}" data-mark="${k}"><small>/ ${fmtNum(q.marks)}</small></label>
+                       <span class="mk-quick">${quickVals(Number(q.marks)).map(v => `<button type="button" data-quick="${k}" data-v="${v}">${v === Number(q.marks) ? `Full ${fmtNum(v)}` : fmtNum(v)}</button>`).join('')}</span>`}
+                  <button class="btn primary" data-msave="${k}">Save</button>
                   <span class="saved" data-mstatus="${k}">${r.teacher_marks != null ? `✓ Marked${q.qtype === 'cq' ? ` · total ${fmtNum(r.teacher_marks)}` : ''}` : ''}</span></div>
               </div>`;
             }).join('')}
-          </div>`;
+          </section>`;
         }).join('')}`;
-      $('#only-pending').onchange = e => { onlyPending = e.target.checked; draw(); };
+      $$('#mk-filter button').forEach(b => b.onclick = () => { onlyPending = b.dataset.f === '1'; draw(); });
+      $$('[data-jump]').forEach(b => b.onclick = () => document.getElementById('mkq-' + b.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      $$('[data-zoom]').forEach(b => b.onclick = () => b.dataset.zoom && zoom(b.dataset.zoom));
+      $$('[data-mtotal]').forEach(t => {
+        const k = t.dataset.mtotal, ins = $$(`[data-mark="${k}"]`);
+        const upd = () => { const v = ins.filter(i => i.value !== '').map(i => Number(i.value)); t.querySelector('b').textContent = v.length ? fmtNum(v.reduce((x, y) => x + y, 0)) : '–'; };
+        ins.forEach(i => i.addEventListener('input', upd));
+      });
+      $$('[data-quick]').forEach(b => b.onclick = () => { const i = $(`[data-mark="${b.dataset.quick}"]`); i.value = b.dataset.v; save(b.dataset.quick, i); });
       const save = async (k, from) => {
         const [aid, qid] = k.split('|'); const q = qById[qid];
         const inputs = $$(`[data-mark="${k}"]`);
@@ -1714,6 +1792,8 @@ Marks: 1, 2, 3, 4
           st.textContent = full ? `✓ Saved${q.qtype === 'cq' ? ` · total ${fmtNum(rec.teacher_marks)}` : ''}` : '✓ Saved · mark the remaining parts';
           st.className = 'saved ok';
           $(`[data-row="${k}"]`).classList.toggle('done', full);
+          const pill = $(`[data-mst="${k}"]`); if (pill) pill.innerHTML = statusPill(rec, q);
+          refreshCounts();
           const all = $$('[data-mark]'); const idx = all.indexOf(from || inputs[inputs.length - 1]);
           const next = all.slice(idx + 1).find(i => i.value === ''); if (next) next.focus();
         } catch (e) { fail('✕ ' + errMsg(e)); }

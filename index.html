@@ -8,11 +8,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="style.css">
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 </head>
 <body>
   <header class="topbar">
     <a href="#/" class="brand" id="brand">Online Exam</a>
-    <div id="userbox"></div>
+    <div class="top-right">
+      <button type="button" id="theme-btn" class="btn theme-btn" title="Light / dark mode"></button>
+      <div id="userbox"></div>
+    </div>
   </header>
   <main id="app"><div class="loading">Loading…</div></main>
   <div id="toast" class="toast" hidden></div>
