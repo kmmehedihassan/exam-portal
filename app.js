@@ -414,6 +414,53 @@
     fillBankDash();
   }
 
+  // student dashboard: my question bank practice, per chapter (fills in after the page shows)
+  async function fillStudentPractice() {
+    const [it, pr] = await Promise.all([
+      sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic').limit(20000),
+      sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked, updated_at'),
+    ]);
+    const el = $('#practice');
+    if (!el || it.error || !(it.data || []).length) return;
+    const P = Object.fromEntries((pr.data || []).map(p => [p.item_id, p]));
+    const chs = {}, today = new Date().toDateString();
+    let todayN = 0;
+    (it.data || []).forEach(q => {
+      const k = q.subject + '/' + q.chapter_no, c = chs[k] ||= { subject: q.subject, no: q.chapter_no, name: q.chapter_name, n: 0, done: 0, right: 0, saved: 0, topics: {} };
+      c.n++; const p = P[q.id]; if (!p) return;
+      if (p.bookmarked) c.saved++;
+      if (p.picked == null) return;
+      c.done++; if (p.is_correct) c.right++;
+      const t = c.topics[q.topic] ||= [0, 0]; t[0]++; if (p.is_correct) t[1]++;
+      if (new Date(p.updated_at).toDateString() === today) todayN++;
+    });
+    const list = Object.values(chs);
+    const done = list.reduce((s, c) => s + c.done, 0), right = list.reduce((s, c) => s + c.right, 0), all = list.reduce((s, c) => s + c.n, 0);
+    const link = (c, q = '') => `#/bank/${encodeURIComponent(c.subject)}/${c.no}${q ? '?' + q : ''}`;
+    const weak = c => { const t = Object.entries(c.topics).filter(([, [n]]) => n >= 3).map(([k, [n, r]]) => [k, r / n]).sort((a, b) => a[1] - b[1])[0];
+      return t && t[1] < 0.75 ? t : null; };
+    el.className = 'card practice-card'; el.hidden = false;
+    el.innerHTML = `
+      <div class="row-between pc-head"><div><h2>📚 Question bank practice</h2>
+        <p class="muted sm">${done ? `You have answered <b>${done}</b> of ${all} questions · <b>${Math.round(right / done * 100)}%</b> correct${todayN ? ` · <b>${todayN}</b> today 🔥` : ''}`
+          : 'Board and school exam questions with instant answers. A few a day adds up!'}</p></div>
+        <a class="btn sm" href="#/bank">All chapters</a></div>
+      <div class="pc-list">${list.map(c => { const wrong = c.done - c.right, w = weak(c);
+        const pr = c.n ? c.right / c.n * 100 : 0, pw = c.n ? wrong / c.n * 100 : 0;
+        return `<div class="pc-ch">
+          <div class="pc-ch-top"><div><span class="qb-ch-no">${esc(c.subject)} · Chapter ${c.no}</span><b class="pc-name">${esc(c.name || 'Chapter ' + c.no)}</b></div>
+            <span class="pc-count"><b>${c.done}</b><span class="muted"> / ${c.n}</span></span></div>
+          <div class="pc-bar" role="img" aria-label="${c.right} right, ${wrong} wrong, ${c.n - c.done} not tried">
+            <span class="r" style="width:${pr}%"></span><span class="w" style="width:${pw}%"></span></div>
+          <div class="pc-legend sm"><span><i class="r"></i>${c.right} right</span><span><i class="w"></i>${wrong} wrong</span><span><i></i>${c.n - c.done} not tried</span>${c.saved ? `<span>★ ${c.saved} saved</span>` : ''}</div>
+          ${w ? `<p class="pc-weak sm">Needs work: <b>${esc(w[0])}</b> (${Math.round(w[1] * 100)}% correct) — <a href="${link(c, 'topic=' + encodeURIComponent(w[0]))}">practise this topic</a></p>` : ''}
+          <div class="pc-actions">
+            <a class="btn sm primary" href="${link(c, c.done < c.n ? 'show=new' : '')}">${c.done ? (c.done < c.n ? 'Continue practising' : 'Practise again') : 'Start practising'} →</a>
+            ${wrong ? `<a class="btn sm" href="${link(c, 'show=wrong')}">Review ${wrong} wrong</a>` : ''}
+            ${c.saved ? `<a class="btn sm ghost" href="${link(c, 'show=saved')}">★ Bookmarked</a>` : ''}
+          </div></div>`; }).join('')}</div>`;
+  }
+
   // teacher dashboard: students' question bank practice (fills in after the page shows)
   async function fillBankDash() {
     const [st, act, ch] = await Promise.all([
@@ -1139,7 +1186,7 @@ Marks: 1, 2, 3, 4
             : exams.length ? 'You\'re all caught up.' : 'No exams yet. Your teacher will publish them here.'}</p>
         </div>
         <div class="sx-hero-side">${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
-          <a class="btn" href="#/bank">📚 Question bank</a></div>
+          <a class="btn primary" href="#/bank">📚 Practise questions</a></div>
       </section>
 
       <section class="dash-stats">
@@ -1148,6 +1195,8 @@ Marks: 1, 2, 3, 4
         <div class="tile"><div class="ic" aria-hidden="true">✅</div><div><div class="v">${bn(groups.done.length)}</div><div class="k">Completed</div></div></div>
         <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
       </section>
+
+      <section id="practice" hidden></section>
 
       ${groups.done.length ? `<section class="card progress-card" id="progress"><h2>Your progress</h2><p class="muted sm">Loading…</p></section>` : ''}
 
@@ -1188,6 +1237,8 @@ Marks: 1, 2, 3, 4
         </table></div></details>`;
       if (pts.length > 1) Charts.line($('#progress-chart'), pts);
     })();
+
+    fillStudentPractice();
 
     // keep "x min left" on running exams up to date
     if ($('[data-deadline]')) {
@@ -1796,7 +1847,8 @@ Marks: 1, 2, 3, 4
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
         <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
       </div>
-      <div class="card bank-filters qb-filters">
+      <button type="button" class="btn sm ghost qb-ftoggle" id="qb-ftoggle" aria-expanded="false" aria-controls="qb-filters">⚙ Filters <span id="qb-fn"></span></button>
+      <div class="card bank-filters qb-filters" id="qb-filters">
         <label>Board<select id="qf-board"><option value="">All boards</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? 'Common paper (all boards)' : esc(b)}</option>`).join('')}</select></label>
         <label>Year<select id="qf-year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
         <label>School<select id="qf-school"><option value="">All schools</option><option value="*">Any school question</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
@@ -1825,6 +1877,11 @@ Marks: 1, 2, 3, 4
       </div>`;
 
     let topic = '';
+    const qp = new URLSearchParams(location.hash.split('?')[1] || '');
+    if (qp.get('topic') && topics.includes(qp.get('topic'))) { topic = qp.get('topic'); $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x.dataset.t === topic)); }
+    if (qp.get('show') in BANK_STATUS) $('#qf-status').value = qp.get('show');
+    if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
+    if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
     const stats = () => {
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
@@ -1879,6 +1936,8 @@ Marks: 1, 2, 3, 4
     };
     const draw = () => {
       const list = matches();
+      const on = ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].filter(id => $(id) && $(id).value).length + ($('#qf-q').value.trim() ? 1 : 0);
+      $('#qb-fn').textContent = on ? `· ${on} on` : '';
       $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== items.length ? ` of ${items.length}` : ''}`;
       $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
       $('#qb-more').hidden = list.length <= shown;
@@ -1914,6 +1973,8 @@ Marks: 1, 2, 3, 4
       $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
     ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].forEach(id => { const el = $(id); if (el) el.onchange = () => { shown = PAGE; draw(); }; });
     $('#qf-q').oninput = () => { shown = PAGE; draw(); };
+    $('#qb-ftoggle').onclick = () => { const f = $('#qb-filters'), open = !f.classList.contains('open'); f.classList.toggle('open', open); $('#qb-ftoggle').setAttribute('aria-expanded', open); };
+    if ([...qp.keys()].some(k => k !== 'topic')) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
     $('#qb-more').onclick = () => { shown += PAGE; draw(); };
     $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast('Questions shuffled', 'ok'); };
     $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? '🙈 Hide answers' : '👁 Show answers'; draw(); };
@@ -2113,7 +2174,7 @@ Marks: 1, 2, 3, 4
     stopTimer(); window.onbeforeunload = null;
     if (me === null) await loadMe();
     renderUserbox();
-    const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+    const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
     if (!me) { if (parts[0] !== 'login') setHashQuiet('#/login'); return viewLogin(); }
     if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
