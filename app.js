@@ -369,6 +369,8 @@
           <a class="btn sm ${I[e.id].toMark ? 'accent' : ''}" href="${I[e.id].toMark ? '#/t/mark/' : '#/t/results/'}${e.id}">${I[e.id].toMark ? 'Mark now' : 'Open results'}</a></li>`).join('')}</ul>
       </section>` : ''}
 
+      <section id="bank-dash" hidden></section>
+
       <section>
         <div class="dash-bar">
           <h2>My exams</h2>
@@ -409,6 +411,45 @@
       filter = b.dataset.f; $$('.seg button').forEach(x => x.classList.toggle('active', x === b)); apply();
     });
     if ($('#exam-search')) $('#exam-search').oninput = apply;
+    fillBankDash();
+  }
+
+  // teacher dashboard: students' question bank practice (fills in after the page shows)
+  async function fillBankDash() {
+    const [st, act, ch] = await Promise.all([
+      sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
+      sb.from('bank_items').select('subject, chapter_no, chapter_name').limit(20000),
+    ]);
+    const el = $('#bank-dash');
+    if (!el || st.error || act.error || ch.error || !(ch.data || []).length) return;   // no bank yet, or schema not updated
+    const rows = st.data || [], chapters = {};
+    (ch.data || []).forEach(c => { const k = c.subject + '/' + c.chapter_no; (chapters[k] ||= { ...c, n: 0 }).n++; });
+    const total = Object.values(chapters).reduce((s, c) => s + c.n, 0);
+    const active = rows.filter(r => r.practised > 0), answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
+    const week = rows.filter(r => r.last_active && Date.now() - new Date(r.last_active) < 7 * 864e5).length;
+    const idle = rows.filter(r => !r.practised);
+    const top = [...active].sort((a, b) => b.practised - a.practised).slice(0, 5);
+    const acc = r => r.practised ? Math.round(r.correct / r.practised * 100) : null;
+    const accCls = p => p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
+    const acts = (act.data || []).map(a => ({ ...a, ...(chapters[a.subject + '/' + a.chapter_no] || {}) })).sort((a, b) => b.answers - a.answers);
+    const chLink = c => `#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students`;
+    el.className = 'card bank-dash'; el.hidden = false;
+    el.innerHTML = `
+      <div class="row-between"><h2>📚 Question bank practice</h2><a class="btn sm" href="#/bank">Open question bank</a></div>
+      <div class="bd-stats">
+        <div><b>${active.length}<small> / ${rows.length}</small></b><span>students practising</span></div>
+        <div><b>${answers}</b><span>questions answered</span></div>
+        <div><b>${answers ? Math.round(right / answers * 100) + '%' : '–'}</b><span>class accuracy</span></div>
+        <div><b>${week}</b><span>active this week</span></div>
+      </div>
+      ${top.length ? `<h3>Most practised</h3><ol class="bd-top">${top.map(r => { const p = acc(r);
+          return `<li><span class="bd-name"><b>${esc(r.full_name || r.username || 'Student')}</b>${r.roll ? `<span class="muted sm"> · Roll ${esc(r.roll)}</span>` : ''}</span>
+            <span class="meter" title="${r.practised} of ${total}"><span style="width:${Math.max(2, Math.round(r.practised / total * 100))}%"></span></span>
+            <span class="sm"><b>${r.practised}</b><span class="muted"> / ${total}</span> · <span class="sp-acc ${accCls(p)}">${p}%</span></span></li>`; }).join('')}</ol>`
+        : `<p class="muted">No student has practised yet. Share the 📚 Question bank button on their dashboard with them.</p>`}
+      ${idle.length && active.length ? `<p class="sm bd-idle"><b>${idle.length}</b> student${idle.length > 1 ? 's have' : ' has'} not started: ${idle.slice(0, 6).map(r => esc(r.full_name || r.username || 'Student')).join(', ')}${idle.length > 6 ? ` and ${idle.length - 6} more` : ''}.</p>` : ''}
+      ${acts.length ? `<div class="bd-ch">${acts.map(a => `<a class="pill" href="${chLink(a)}">${esc(a.subject)} Ch ${a.chapter_no}: ${a.students} student${a.students === 1 ? '' : 's'} · ${a.answers} answers</a>`).join('')}</div>` : ''}
+      ${active.length ? `<p class="sm"><a href="${chLink(Object.values(chapters)[0])}">See each student →</a></p>` : ''}`;
   }
 
   async function viewExamEditor(examId) {

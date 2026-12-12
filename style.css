@@ -559,3 +559,25 @@ ol.opts.one { grid-template-columns: 1fr; }
 .sp-topic .meter span.hi { background: var(--ok); } .sp-topic .meter span.mid { background: var(--primary); } .sp-topic .meter span.lo { background: var(--bad); }
 @media (max-width: 600px) { .sp-topic { grid-template-columns: 1fr; gap: 2px; } }
 .sp-detail .meter { background: var(--line); height: 8px; }
+
+/* ---------- Teacher dashboard: question bank practice ---------- */
+.bank-dash { border-left: 4px solid var(--primary); }
+.bank-dash h2 { font-size: 1.05rem; margin: 0; }
+.bank-dash h3 { font-size: .9rem; margin: 14px 0 6px; color: var(--muted); font-weight: 600; }
+.bd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.bd-stats > div { background: var(--bg); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.bd-stats b { font-size: 1.35rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.bd-stats small { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.bd-stats span { font-size: .8rem; color: var(--muted); }
+.bd-top { list-style: none; margin: 0; padding: 0; }
+.bd-top li { display: grid; grid-template-columns: minmax(0, 1.3fr) 1.5fr auto; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.bd-top li:first-child { border-top: 0; }
+.bd-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-idle { margin: 10px 0 0; color: var(--muted); }
+.bd-ch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bd-ch .pill { text-decoration: none; }
+@media (max-width: 600px) {
+  .bd-stats { grid-template-columns: repeat(2, 1fr); }
+  .bd-top li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bd-top li .meter { grid-column: 1 / -1; grid-row: 2; }
+}
