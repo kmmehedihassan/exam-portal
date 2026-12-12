@@ -628,3 +628,57 @@ ol.opts.one { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .qb-ch, .qb-opt, .qb-q, .exam-card { transition: none; } .qb-ch:hover, .exam-card:hover { transform: none; } }
 .pc-list:has(> .pc-ch:only-child) { grid-template-columns: 1fr; }
+
+/* ---------- Exam page: time bar and quick jumps ---------- */
+.xm-bar { position: sticky; overflow: hidden; }
+.xm-timebar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.xm-timebar span { display: block; height: 100%; width: 100%; background: var(--ok); transition: width .5s linear, background-color .3s; }
+.xm-timebar span.mid { background: var(--warn); } .xm-timebar span.low { background: var(--bad); }
+.xm-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.xm-jump .btn { flex: 1 1 auto; }
+@media (max-width: 860px) { .xm-jump { display: none; } }
+
+/* ---------- Result page ---------- */
+.rs-back { margin: 4px 0 8px; }
+.rs-hero { display: flex; gap: 22px; align-items: center; padding: 22px; margin-top: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c, var(--primary)) 12%, var(--card)), var(--card) 60%); }
+.rs-hero.g-hi { --c: var(--ok); } .rs-hero.g-mid { --c: var(--primary); } .rs-hero.g-lo { --c: var(--bad); }
+.rs-ring .ring { width: 128px; height: 128px; --c: inherit; background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--bg) 0); }
+.rs-hero.g-hi .rs-ring .ring { --c: var(--ok); } .rs-hero.g-mid .rs-ring .ring { --c: var(--primary); } .rs-hero.g-lo .rs-ring .ring { --c: var(--bad); }
+.rs-ring .ring span { width: 104px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.rs-ring .ring b { font-size: 1.9rem; line-height: 1.1; }
+.rs-ring .ring small { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.rs-info { min-width: 0; flex: 1; }
+.rs-info h1 { margin: 2px 0; font-size: 1.45rem; }
+.rs-info > p { margin: 0; }
+.rs-msg { font-weight: 700; color: var(--c, var(--primary)); text-transform: uppercase; letter-spacing: .05em; font-size: .82rem !important; }
+.rs-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.result-head { margin: 0; }
+.rs-stats { margin-top: 12px; }
+.rs-ok .ic { background: var(--ok-bg); color: var(--ok); font-weight: 700; } .rs-ok .v { color: var(--ok); }
+.rs-bad .ic { background: var(--bad-bg); color: var(--bad); font-weight: 700; } .rs-bad .v { color: var(--bad); }
+.rs-graphs .res-graphs { border-top: 0; margin-top: 0; padding-top: 0; }
+.rs-review-bar { margin-top: 22px; }
+.rs-review-bar .seg { flex-wrap: wrap; }
+.rv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rv-head .tag { margin-left: auto; }
+.rv-num { min-width: 32px; height: 32px; padding: 0 6px; border-radius: 9px; display: grid; place-items: center; font-weight: 700;
+  background: var(--bg); color: var(--text); }
+.res-right .rv-num { background: var(--ok-bg); color: var(--ok); } .res-wrong .rv-num { background: var(--bad-bg); color: var(--bad); }
+.rv-opts .qb-opt { cursor: default; }
+.rv-opts .qb-opt.dim { opacity: .75; }
+.rv-note { display: block; font-size: .78rem; font-weight: 600; margin-top: 2px; }
+.qb-opt.right .rv-note { color: var(--ok); } .qb-opt.wrong .rv-note { color: var(--bad); }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 10px; }
+@media (max-width: 600px) {
+  .rs-hero { flex-direction: column; text-align: center; padding: 18px 14px; }
+  .rs-meta { justify-content: center; }
+  .rs-review-bar { align-items: flex-start; flex-direction: column; }
+  .rs-review-bar .seg { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .rs-review-bar .seg button { flex: none; white-space: nowrap; }
+}
+@media print {
+  .topbar, .rs-back, .rs-actions, #rv-filter, .override, #check-now, .toast { display: none !important; }
+  body { background: #fff; } .card { box-shadow: none; break-inside: avoid; }
+  .rv[hidden] { display: block !important; }
+}

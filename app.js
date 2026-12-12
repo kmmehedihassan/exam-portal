@@ -1283,6 +1283,7 @@ Marks: 1, 2, 3, 4
           </div>
           <div class="timer" id="timer" role="timer">--:--</div>
           <button class="btn primary" id="submit">Submit</button>
+          <div class="xm-timebar" aria-hidden="true"><span id="timefill"></span></div>
         </header>
         <div class="xm-layout">
           <aside class="xm-side">
@@ -1290,6 +1291,10 @@ Marks: 1, 2, 3, 4
               <div class="xm-panel-h"><b>Questions</b><span class="muted sm">Tap a number to jump</span></div>
               <div class="xm-nav" id="nav">${qs.map((q, i) => `<button type="button" data-nav="${q.id}" data-i="${i}" aria-label="Question ${i + 1}">${bn(i + 1)}</button>`).join('')}</div>
               <div class="xm-legend"><span><i class="lg done"></i>Answered</span><span><i class="lg flag"></i>Flagged</span><span><i class="lg"></i>Not yet</span></div>
+              <div class="xm-jump">
+                <button type="button" class="btn sm" id="next-empty">Next unanswered ↓ <span class="js-left muted"></span></button>
+                <button type="button" class="btn sm ghost" id="next-flag" hidden>Next flagged ⚑</button>
+              </div>
             </div>
           </aside>
           <div class="xm-main" id="questions">${qs.map((q, i) => `
@@ -1334,6 +1339,13 @@ Marks: 1, 2, 3, 4
       refreshCount();
     });
     $$('[data-nav]').forEach(b => b.onclick = () => $('#q-' + b.dataset.i).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    const jumpNext = test => {   // the next matching question after the one on screen, wrapping round
+      const here = Math.max(0, $$('[data-nav]').findIndex(b => b.classList.contains('here')));
+      for (let k = 1; k <= N; k++) { const i = (here + k) % N; if (test(qs[i])) { $('#q-' + i).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
+      toast('None left', 'ok');
+    };
+    $('#next-empty').onclick = () => jumpNext(q => !isAnswered(q));
+    $('#next-flag').onclick = () => jumpNext(q => !!flags[q.id]);
     if ('IntersectionObserver' in window) {   // highlight the question on screen in the number list
       const io = new IntersectionObserver(es => es.forEach(en => {
         if (en.isIntersecting) $$('[data-nav]').forEach(b => b.classList.toggle('here', b.dataset.nav === en.target.dataset.q));
@@ -1346,6 +1358,9 @@ Marks: 1, 2, 3, 4
     const refreshCount = () => {
       const n = countAnswered(), left = N - n, nf = Object.keys(flags).length;
       $$('.js-answered').forEach(el => (el.textContent = bn(n)));
+      $$('.js-left').forEach(el => (el.textContent = left ? `· ${left} left` : ''));
+      if ($('#next-empty')) $('#next-empty').disabled = !left;
+      if ($('#next-flag')) $('#next-flag').hidden = !nf;
       $$('.js-fill').forEach(el => (el.style.width = (N ? n / N * 100 : 0) + '%'));
       $$('[data-nav]').forEach(a => {
         a.classList.toggle('done', isAnswered(qs.find(q => q.id === a.dataset.nav)));
@@ -1445,6 +1460,8 @@ Marks: 1, 2, 3, 4
       $('#timer').textContent = bn((h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0'));
       $('#timer').classList.toggle('low', ms < 60000);
       $('#timer').classList.toggle('mid', ms >= 60000 && ms < 300000);
+      const tf = $('#timefill'), full = Number(exam.duration_minutes) * 60000;
+      if (tf && full) { tf.style.width = Math.max(0, Math.min(100, ms / full * 100)) + '%'; tf.className = ms < 60000 ? 'low' : ms < 300000 ? 'mid' : ''; }
     };
     tick(); timerHandle = setInterval(tick, 500);
   }
@@ -1468,8 +1485,8 @@ Marks: 1, 2, 3, 4
       else if (Number(awarded) >= Number(q.marks)) { status = 'right'; tag = `✓ ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
       else if (Number(awarded) > 0) { status = 'partial'; tag = `Partial · ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
       else { status = 'wrong'; tag = `✕ 0/${fmtNum(q.marks)}`; }
-      return `<div class="card q-card res-${status}">
-        <div class="q-head"><strong>${bn(i + 1)}. <span class="pill">${TYPE_SHORT[q.qtype]}</span></strong> <span class="tag ${status}">${tag}</span></div>
+      return `<div class="card q-card rv res-${status}" data-st="${status}">
+        <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span><span class="pill">${TYPE_SHORT[q.qtype]}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
         ${q.qtype === 'cq' ? cqParts(q, { answers: q.part_answers || [], given: q.part_given || (imgs.length ? [] : null) }) : ''}
@@ -1491,37 +1508,73 @@ Marks: 1, 2, 3, 4
     const mcqCard = (q, i) => {
       const status = q.selected == null ? 'skip' : (q.selected === q.correct ? 'right' : 'wrong');
       const tag = { right: '✓ Right', wrong: '✕ Wrong', skip: '— Not answered' }[status];
-      return `<div class="card q-card res-${status}">
-        <div class="q-head"><strong>${bn(i + 1)}.</strong> <span class="tag ${status}">${tag}</span></div>
+      return `<article class="card q-card rv res-${status}" data-st="${status}">
+        <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
-        <ol class="opts">${q.options.map((o, k) => {
-          const cls = k === q.correct ? 'correct' : (k === q.selected ? 'chosen-wrong' : '');
-          const note = k === q.correct ? (k === q.selected ? `<em>${you} ✓</em>` : '<em>Correct answer</em>') : (k === q.selected ? `<em>${you}</em>` : '');
-          return `<li class="${cls}"><span class="lbl">${OPT_LABELS[k]}.</span> <span>${renderRich(o, true)}</span> ${note}</li>`;
-        }).join('')}</ol>
+        <div class="qb-opts rv-opts">${q.options.map((o, k) => {
+          const cls = k === q.correct ? 'right' : (k === q.selected ? 'wrong' : 'dim');
+          const note = k === q.correct ? (k === q.selected ? `${you} ✓` : 'Correct answer') : (k === q.selected ? you : '');
+          return `<div class="qb-opt ${cls}"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}${note ? `<small class="rv-note">${note}</small>` : ''}</span>
+            ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="wrong">✕</span>' : ''}</div>`;
+        }).join('')}</div>
         ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
-      </div>`;
+      </article>`;
     };
 
+    const gr = pct >= 80 ? ['hi', 'Excellent! 🌟'] : pct >= 60 ? ['mid', 'Good work 👍'] : pct >= 40 ? ['mid', 'Keep going 💪'] : ['lo', 'Keep practising 📚'];
+    const mins = r.started_at && r.submitted_at ? Math.max(0, Math.round((new Date(r.submitted_at) - new Date(r.started_at)) / 60000)) : null;
+    const taken = mins == null ? '' : mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
+    const tried = Number(r.correct || 0) + Number(r.wrong || 0);
+    const statusOf = q => (q.qtype === 'mcq' || !isPhotoQ(q)) ? (q.selected == null ? 'skip' : q.selected === q.correct ? 'right' : 'wrong')
+      : (/res-(\w+)/.exec(writtenCard(q, 0)) || [])[1];
+    const sts = r.exam.show_answers ? qsList.map(statusOf) : [];
+    const nOf = (...k) => sts.filter(x => k.includes(x)).length;
+    const filters = [['all', 'All', sts.length], ['wrong', 'Wrong', nOf('wrong', 'partial')], ['right', 'Right', nOf('right')],
+      ['skip', 'Not answered', nOf('skip')], ['pending', 'To be marked', nOf('pending')]].filter(([k, , n]) => k === 'all' || n);
+
     app.innerHTML = `
-      <p><a href="${isT ? '#/t/results/' + examId : '#/'}">← Back</a></p>
-      <div class="card result-head">
-        <h1>${esc(r.exam.title)}</h1>
-        <p class="muted">${esc(r.student?.full_name || '')}${r.student?.roll ? ' · Roll: ' + esc(r.student.roll) : ''} · Submitted: ${fmtDate(r.submitted_at)}</p>
-        <div class="big-score"><span>${fmtNum(r.score)}</span> / ${fmtNum(r.total)} <small>(${bn(pct)}%)</small></div>
+      <p class="rs-back"><a href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : 'Dashboard'}</a></p>
+      <section class="card rs-hero g-${gr[0]}">
+        <div class="rs-ring"><div class="ring" style="--p:${Math.max(0, Math.min(100, pct))}"><span><b>${bn(pct)}%</b><small>${fmtNum(r.score)} / ${fmtNum(r.total)}</small></span></div></div>
+        <div class="rs-info">
+          <p class="rs-msg">${isT ? 'Result' : gr[1]}</p>
+          <h1>${esc(r.exam.title)}</h1>
+          <p class="muted">${esc(r.student?.full_name || '')}${r.student?.roll ? ' · Roll ' + esc(r.student.roll) : ''}</p>
+          <div class="rs-meta"><span>📅 ${fmtDate(r.submitted_at)}</span>${taken ? `<span>⏱ ${taken}</span>` : ''}<span>🧮 ${fmtNum(r.score)} of ${fmtNum(r.total)} marks</span></div>
+        </div>
+      </section>
+      <div class="result-head">
         ${r.pending_check ? `<div class="hint" id="check-pending">⏳ ${bn(r.pending_check)} written answer(s) still being checked — marks will be added when done.
           <button class="btn sm accent" id="check-now">Check now</button></div>` : ''}
-        <div class="stats">
-          <div class="stat ok"><div class="v">${fmtNum(r.correct)}</div><div class="k">MCQ right</div></div>
-          <div class="stat bad"><div class="v">${fmtNum(r.wrong)}</div><div class="k">MCQ wrong</div></div>
-          ${r.exam.show_answers ? `<div class="stat"><div class="v">${bn(skipped)}</div><div class="k">Not answered</div></div>` : ''}
+        <div class="dash-stats rs-stats">
+          <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${fmtNum(r.correct)}</div><div class="k">MCQ right</div></div></div>
+          <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${fmtNum(r.wrong)}</div><div class="k">MCQ wrong</div></div></div>
+          <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${r.exam.show_answers ? bn(skipped) : '–'}</div><div class="k">Not answered</div></div></div>
+          <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${tried ? Math.round(r.correct / tried * 100) + '%' : '–'}</div><div class="k">MCQ accuracy</div></div></div>
         </div>
-        <div id="res-graphs"></div>
       </div>
       ${r.pending_manual ? `<div class="hint">⏳ ${bn(r.pending_manual)} short/CQ answer(s) not marked by the teacher yet — they'll be added to the total once marked.</div>` : ''}
-      ${r.exam.show_answers ? qsList.map((q, i) => isPhotoQ(q) ? writtenCard(q, i) : mcqCard(q, i)).join('')
-        : '<p class="muted center">The teacher has hidden the answers for this exam.</p>'}`;
+      <section class="card rs-graphs" id="res-graphs" hidden></section>
+      ${r.exam.show_answers ? `<div class="dash-bar rs-review-bar"><h2>Answer review</h2>
+          ${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
+            `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
+        <div id="rv-list">${qsList.map((q, i) => isPhotoQ(q) ? writtenCard(q, i) : mcqCard(q, i)).join('')}</div>
+        <p class="muted center" id="rv-none" hidden>No questions here.</p>`
+        : '<div class="card empty"><p class="muted">The teacher has hidden the answers for this exam.</p></div>'}
+      <div class="rs-actions">
+        ${isT ? `<a class="btn" href="#/t/results/${examId}">← All results</a>`
+          : `<a class="btn primary" href="#/bank">📚 Practise in the question bank</a><a class="btn" href="#/">Back to dashboard</a>`}
+        <button type="button" class="btn ghost" id="rs-print">🖨 Print</button>
+      </div>`;
+
+    $$('#rv-filter [data-f]').forEach(b => b.onclick = () => {
+      const f = b.dataset.f, want = f === 'wrong' ? ['wrong', 'partial'] : [f];
+      $$('#rv-filter [data-f]').forEach(x => x.classList.toggle('active', x === b));
+      let shown = 0; $$('#rv-list > .rv').forEach(c => { const ok = f === 'all' || want.includes(c.dataset.st); c.hidden = !ok; if (ok) shown++; });
+      $('#rv-none').hidden = shown > 0;
+    });
+    $('#rs-print').onclick = () => window.print();
 
     // graphs: this result compared with the class, and marks by topic
     (async () => {
@@ -1532,6 +1585,7 @@ Marks: 1, 2, 3, 4
       const topics = r.exam.show_answers ? topicRates(qsList) : [];
       const showTopics = topics.length > 1 || (topics.length === 1 && topics[0].label !== 'No topic');
       if (!box.isConnected || (!cls && !showTopics)) return;
+      box.hidden = false;
       box.innerHTML = `<div class="res-graphs">
         ${cls && cls.n ? `<div class="rg-block"><h3>${who} vs the class</h3>
           ${Charts.hbars([{ label: who, value: pct, you: true }, { label: 'Class average', value: cls.avg_pct }, { label: 'Highest', value: cls.max_pct }])}
