@@ -809,3 +809,42 @@ create policy bank_progress_own on public.bank_progress for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 revoke all on public.bank_progress from anon;
 grant select, insert, update, delete on public.bank_progress to authenticated;
+
+-- ---------- Teachers: how much each student practises in the question bank ----------
+-- One row per student (also those who have not started), for one chapter or for the whole bank.
+-- topics = {"topic": [answered, correct], ...}. Returns nothing for non-teachers.
+create or replace function public.bank_student_stats(p_subject text default null, p_chapter int default null)
+returns table (student_id uuid, full_name text, username text, roll text, practised int, correct int,
+               bookmarked int, last_active timestamptz, topics jsonb)
+language sql stable security definer set search_path = public as $$
+  with pr as (
+    select bp.*, bi.topic from bank_progress bp join bank_items bi on bi.id = bp.item_id
+    where (p_subject is null or bi.subject = p_subject) and (p_chapter is null or bi.chapter_no = p_chapter)
+  )
+  select p.id, p.full_name, coalesce(p.username, ''), p.roll,
+         (select count(*) from pr where pr.user_id = p.id and pr.picked is not null)::int,
+         (select count(*) from pr where pr.user_id = p.id and pr.is_correct)::int,
+         (select count(*) from pr where pr.user_id = p.id and pr.bookmarked)::int,
+         (select max(pr.updated_at) from pr where pr.user_id = p.id),
+         coalesce((select jsonb_object_agg(t.topic, jsonb_build_array(t.n, t.c)) from (
+             select pr.topic, count(*) as n, count(*) filter (where pr.is_correct) as c
+             from pr where pr.user_id = p.id and pr.picked is not null group by pr.topic) t), '{}'::jsonb)
+  from profiles p
+  where p.role = 'student' and public.is_teacher()
+  order by 5 desc, p.full_name;
+$$;
+revoke all on function public.bank_student_stats(text, int) from public, anon;
+grant execute on function public.bank_student_stats(text, int) to authenticated;
+
+-- Teachers: per chapter, how many students practise and how many answers they gave.
+create or replace function public.bank_chapter_activity()
+returns table (subject text, chapter_no int, students int, answers int)
+language sql stable security definer set search_path = public as $$
+  select bi.subject, bi.chapter_no, count(distinct bp.user_id)::int, count(*)::int
+  from bank_progress bp join bank_items bi on bi.id = bp.item_id
+  join profiles p on p.id = bp.user_id and p.role = 'student'
+  where bp.picked is not null and public.is_teacher()
+  group by 1, 2;
+$$;
+revoke all on function public.bank_chapter_activity() from public, anon;
+grant execute on function public.bank_chapter_activity() to authenticated;

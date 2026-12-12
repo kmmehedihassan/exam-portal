@@ -532,3 +532,30 @@ ol.opts.one { grid-template-columns: 1fr; }
   .qb-head { align-items: flex-start; }
   .sx-hero-side { align-items: stretch; }
 }
+
+/* ---------- Question bank: teacher view of students' practice ---------- */
+.qb-ch-wrap { display: flex; flex-direction: column; gap: 6px; }
+.qb-ch-wrap .qb-ch { flex: 1; }
+.qb-ch-act { color: var(--text); }
+.qb-ch-link { align-self: flex-end; }
+.qb-view { margin: 0 0 12px; }
+.sp-stats .tile small { font-size: .9rem; font-weight: 500; }
+.sp-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+.sp-tools input[type=search] { flex: 1 1 240px; max-width: 360px; }
+.sp-tools label { display: flex; gap: 6px; align-items: center; margin: 0; }
+.sp-table { padding: 0; }
+.sp-table table { width: 100%; }
+.sp-table th { white-space: nowrap; }
+.sp-row { cursor: pointer; }
+.sp-row:hover td, .sp-row:focus-visible td { background: color-mix(in srgb, var(--primary) 5%, var(--card)); }
+.sp-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.sp-zero td { color: var(--muted); }
+.sp-prog { min-width: 110px; }
+.sp-prog .meter { margin-top: 4px; }
+.sp-acc { font-weight: 700; } .sp-acc.hi { color: var(--ok); } .sp-acc.mid { color: var(--primary); } .sp-acc.lo { color: var(--bad); }
+.sp-detail td { background: var(--bg); }
+.sp-topics { display: grid; gap: 8px; max-width: 560px; }
+.sp-topic { display: grid; grid-template-columns: minmax(120px, 1.2fr) 2fr auto; gap: 10px; align-items: center; }
+.sp-topic .meter span.hi { background: var(--ok); } .sp-topic .meter span.mid { background: var(--primary); } .sp-topic .meter span.lo { background: var(--bad); }
+@media (max-width: 600px) { .sp-topic { grid-template-columns: 1fr; gap: 2px; } }
+.sp-detail .meter { background: var(--line); height: 8px; }

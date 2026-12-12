@@ -1687,13 +1687,15 @@ Marks: 1, 2, 3, 4
   // ---- question bank by chapter: practise with instant answers, filter by topic / board / year / school ----
   const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong', right: 'Got right', saved: 'Bookmarked' };
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
-  async function viewQBank(subject, chapter) {
+  async function viewQBank(subject, chapter, view) {
     const teacher = me.role === 'teacher';
     if (!subject) {
-      const [{ data: rows, error }, { data: prog }] = await Promise.all([
+      const [{ data: rows, error }, { data: prog }, { data: act }] = await Promise.all([
         sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name').order('subject').order('chapter_no').limit(20000),
         sb.from('bank_progress').select('item_id, is_correct, picked'),
+        teacher ? sb.rpc('bank_chapter_activity') : Promise.resolve({ data: [] }),
       ]);
+      const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
       if (error) throw error;
       const done = Object.fromEntries((prog || []).filter(p => p.picked != null).map(p => [p.item_id, p.is_correct]));
       const chs = {};
@@ -1706,11 +1708,13 @@ Marks: 1, 2, 3, 4
         <h1>📚 Question bank</h1>
         <p class="muted">Practise chapter by chapter with board and school exam questions. Tap an option to see the answer at once.</p>
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
-          return `<a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
+          return `<div class="qb-ch-wrap"><a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
             <span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
             <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b>
             <span class="muted sm">${c.n} questions · ${c.tried} practised${c.tried ? ` · ${Math.round(c.right / c.tried * 100)}% correct` : ''}</span>
-            <span class="meter"><span style="width:${pct}%"></span></span></a>`; }).join('')}</div>`
+            ${teacher ? (a => `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`)(actOf[c.subject + '/' + c.chapter_no])
+              : `<span class="meter"><span style="width:${pct}%"></span></span>`}</a>
+            ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
           : `<div class="card empty"><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
       return;
     }
@@ -1744,6 +1748,10 @@ Marks: 1, 2, 3, 4
           <p class="muted sm" id="qb-stats"></p></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
+      ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
+        <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
+      <div id="qb-sview" hidden></div>` : ''}
+      <div id="qb-qview">
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
         <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
       </div>
@@ -1772,7 +1780,8 @@ Marks: 1, 2, 3, 4
           <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
       </div>` : ''}
       <div id="qb-list"></div>
-      <div class="center"><button class="btn" id="qb-more" hidden>Show more</button></div>`;
+      <div class="center"><button class="btn" id="qb-more" hidden>Show more</button></div>
+      </div>`;
 
     let topic = '';
     const stats = () => {
@@ -1909,6 +1918,79 @@ Marks: 1, 2, 3, 4
         } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
       };
     }
+    // ---- teacher: how much each student practises in this chapter ----
+    if (teacher) {
+      const ago = d => { if (!d) return 'Never'; const m = (Date.now() - new Date(d)) / 60000;
+        return m < 1 ? 'Just now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago`
+          : m < 2880 ? 'Yesterday' : m < 43200 ? `${Math.floor(m / 1440)} days ago` : new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+      const pctOf = (c, n) => n ? Math.round(c / n * 100) : null;
+      let rows = null, sortBy = 'most', who = '', open = new Set();
+      const showView = v => {
+        $$('#qb-view [data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+        $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's';
+        setHashQuiet(`#/bank/${encodeURIComponent(subject)}/${chNo}${v === 's' ? '/students' : ''}`);
+        if (v === 's') loadStudents();
+      };
+      const loadStudents = async () => {
+        const el = $('#qb-sview');
+        if (!rows) {
+          el.innerHTML = '<div class="loading">Loading…</div>';
+          const { data, error } = await sb.rpc('bank_student_stats', { p_subject: subject, p_chapter: chNo });
+          if (error) { el.innerHTML = `<div class="card"><p>${esc(/function|schema cache/i.test(error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(error))}</p></div>`; return; }
+          rows = data || [];
+        }
+        drawStudents();
+      };
+      const weakest = r => { const t = Object.entries(r.topics || {}).filter(([, [n]]) => n >= 3).map(([k, [n, c]]) => [k, c / n]).sort((a, b) => a[1] - b[1])[0];
+        return t && t[1] < 0.75 ? `${t[0]} (${Math.round(t[1] * 100)}%)` : ''; };
+      const drawStudents = () => {
+        const el = $('#qb-sview'), total = items.length;
+        const active = rows.filter(r => r.practised > 0), answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
+        const week = rows.filter(r => r.last_active && Date.now() - new Date(r.last_active) < 7 * 864e5).length;
+        const sorters = { most: (a, b) => b.practised - a.practised, least: (a, b) => a.practised - b.practised,
+          best: (a, b) => (pctOf(b.correct, b.practised) ?? -1) - (pctOf(a.correct, a.practised) ?? -1),
+          worst: (a, b) => (pctOf(a.correct, a.practised) ?? 101) - (pctOf(b.correct, b.practised) ?? 101),
+          recent: (a, b) => new Date(b.last_active || 0) - new Date(a.last_active || 0),
+          name: (a, b) => (a.full_name || '').localeCompare(b.full_name || '') };
+        const q = who.trim().toLowerCase();
+        const list = rows.filter(r => !q || [r.full_name, r.username, r.roll].join(' ').toLowerCase().includes(q)).sort((a, b) => sorters[sortBy](a, b) || (a.full_name || '').localeCompare(b.full_name || ''));
+        const row = r => { const p = pctOf(r.correct, r.practised), done = pctOf(r.practised, total) || 0, isOpen = open.has(r.student_id);
+          const topics = Object.entries(r.topics || {}).sort((a, b) => b[1][0] - a[1][0]);
+          return `<tr class="sp-row ${r.practised ? '' : 'sp-zero'}" data-sid="${r.student_id}" tabindex="0" aria-expanded="${isOpen}">
+            <td><b>${esc(r.full_name || '(no name yet)')}</b><div class="muted sm">${r.username ? '@' + esc(r.username) : ''}${r.roll ? ` · Roll ${esc(r.roll)}` : ''}</div></td>
+            <td class="sp-prog"><b>${r.practised}</b><span class="muted sm"> / ${total}</span><span class="meter"><span style="width:${done}%"></span></span></td>
+            <td>${r.practised ? `${r.correct} <span class="muted sm">✓</span> · ${r.practised - r.correct} <span class="muted sm">✕</span>` : '–'}</td>
+            <td>${p == null ? '–' : `<span class="sp-acc ${p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}">${p}%</span>`}</td>
+            <td class="sm">${esc(weakest(r)) || '<span class="muted">–</span>'}</td>
+            <td class="sm">${esc(ago(r.last_active))}${r.bookmarked ? `<div class="muted sm">★ ${r.bookmarked}</div>` : ''}</td></tr>
+            ${isOpen ? `<tr class="sp-detail"><td colspan="6">${topics.length ? `<div class="sp-topics">${topics.map(([t, [n, c]]) => { const tp = Math.round(c / n * 100);
+              return `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${tp >= 80 ? 'hi' : tp >= 50 ? 'mid' : 'lo'}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`; }).join('')}</div>`
+              : '<p class="muted sm">Has not answered any question in this chapter yet.</p>'}</td></tr>` : ''}`; };
+        el.innerHTML = `
+          <div class="dash-stats sp-stats">
+            <div class="tile"><div class="ic" aria-hidden="true">🎓</div><div><div class="v">${active.length}<small class="muted"> / ${rows.length}</small></div><div class="k">Students practising</div></div></div>
+            <div class="tile"><div class="ic" aria-hidden="true">✍️</div><div><div class="v">${answers}</div><div class="k">Questions answered</div></div></div>
+            <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${answers ? Math.round(right / answers * 100) + '%' : '–'}</div><div class="k">Class accuracy</div></div></div>
+            <div class="tile"><div class="ic" aria-hidden="true">📅</div><div><div class="v">${week}</div><div class="k">Active this week</div></div></div>
+          </div>
+          <div class="sp-tools">
+            <input type="search" id="sp-q" placeholder="Search name, username or roll…" value="${esc(who)}" aria-label="Search students">
+            <label class="sm">Sort <select id="sp-sort">${Object.entries({ most: 'Most practised', least: 'Least practised', best: 'Best accuracy', worst: 'Lowest accuracy', recent: 'Recently active', name: 'Name' })
+              .map(([k, v]) => `<option value="${k}" ${k === sortBy ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+          </div>
+          ${rows.length ? `<div class="card table-wrap sp-table"><table>
+            <thead><tr><th>Student</th><th>Practised</th><th>Right · wrong</th><th>Accuracy</th><th>Weakest topic</th><th>Last active</th></tr></thead>
+            <tbody>${list.map(row).join('') || '<tr><td colspan="6" class="muted">No student matches.</td></tr>'}</tbody></table></div>
+            <p class="muted sm">Tap a student to see each topic. Counts show the questions a student has answered now — "Try again" and "Reset" in practice clear an answer.</p>`
+            : '<div class="card empty"><p class="muted">No students have joined yet.</p></div>'}`;
+        $('#sp-q').oninput = e => { who = e.target.value; const pos = e.target.selectionStart; drawStudents(); const i = $('#sp-q'); i.focus(); i.setSelectionRange(pos, pos); };
+        $('#sp-sort').onchange = e => { sortBy = e.target.value; drawStudents(); };
+        $$('.sp-row').forEach(tr => { const t = () => { const id = tr.dataset.sid; open.has(id) ? open.delete(id) : open.add(id); drawStudents(); };
+          tr.onclick = t; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; });
+      };
+      $$('#qb-view [data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
+      if (view === 'students') showView('s');
+    }
     draw(); count();
   }
 
@@ -1998,7 +2080,7 @@ Marks: 1, 2, 3, 4
     try {
       const t = me.role === 'teacher';
       if (parts[0] === 'login' || !parts.length) { location.hash = t ? '#/t' : '#/s'; return; }
-      if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2]);
+      if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2], parts[3]);
       if (parts[0] === 't' && t) {
         if (parts[1] === 'exam') return await viewExamEditor(parts[2]);
         if (parts[1] === 'results') return await viewResults(parts[2]);
