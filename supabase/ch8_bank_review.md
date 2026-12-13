@@ -1,0 +1,145 @@
+# Chapter 8 bank — questions to check
+
+103 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
+
+## Merged repeats
+
+- MCQ 45 is the same question as SSC-PHY-08-MCQ-010; shown once with both sources.
+- SQ 42 is the same question as SSC-PHY-08-SQ-040; shown once with both sources.
+- CQ 80 is the same question as SSC-PHY-08-CQ-011; shown once with both sources.
+- CQ 105 is the same question as SSC-PHY-08-CQ-024; shown once with both sources.
+- CQ 129 is the same question as SSC-PHY-08-CQ-022; shown once with both sources.
+
+## Notes on the answers
+
+- **SSC-PHY-08-MCQ-033**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-034**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-035**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-036**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-037**
+  - উত্তরের চিহ্ন স্ক্যানে কাটা পড়েছে; প্রধান ফোকাসে (C) বস্তু রাখলে বিম্ব অসীমে — বইয়ের প্রচলিত উত্তর গ ধরা হয়েছে।
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-038**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-073**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-074**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-075**
+  - উত্তরের চিহ্ন স্ক্যানে কাটা পড়েছে; প্রতিফলন মাধ্যমের প্রকৃতি ও আপতন কোণের উপর নির্ভর করে ধরে খ দেওয়া হয়েছে।
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-076**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-077**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-078**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-079**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-086**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-087**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-088**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-093**
+  - প্রশ্নে 'লক্ষ্যবস্তু থেকে' লেখা থাকলেও বইয়ের উত্তর দর্পণ থেকে দূরত্ব (2 cm পিছনে) দেখায়।
+- **SSC-PHY-08-MCQ-097**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-098**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-099**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-100**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-101**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-102**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-103**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-MCQ-104**
+  - The book printed no answer key here; the key was worked out: check it.
+- **SSC-PHY-08-SQ-053**
+  - বইয়ে 'বক্রতার কেন্দ্র থেকে ফোকাস পর্যন্ত দূরত্ব' লেখা আছে; সংজ্ঞা অনুযায়ী মেরু থেকে দূরত্ব করা হয়েছে।
+- **SSC-PHY-08-SQ-059**
+  - বইয়ের উত্তরে এক জায়গায় l/l' = 1.5 লেখা; সঠিক অনুপাত l'/l = 1.5 করা হয়েছে।
+- **SSC-PHY-08-CQ-001**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-002**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-003**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-004**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-006**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-010**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-012**
+  - Board/school tag and the lens figure (চিত্র-২) are hidden by a finger in the scan; only চিত্র-১ is shown. Part ঘ is about the lens (chapter 9).
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-013**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-020**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-029**
+  - The stem's m = 0.7 does not match the figure (object at f/2 gives m = 2, as part ঘ shows); kept as printed.
+- **SSC-PHY-08-CQ-032**
+  - Book part খ first says red, then 'black' in its explanation; red is correct (a yellow flower reflects red and green, red glass passes red).
+- **SSC-PHY-08-CQ-034**
+  - The stem's '0.5 magnification' does not match the figure; the book's own note says magnification depends on the object position, and part গ gets m = 4.
+- **SSC-PHY-08-CQ-040**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-041**
+  - Stem says m = −2, but an object at f/2 gives a virtual, upright image with m = +2; kept as printed.
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-056**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-060**
+  - ঘ: বইয়ের উত্তর 16.67 cm (৯ নং প্রশ্নের অনুপাত থেকে নেওয়া); এই দর্পণের জন্য সঠিক মান 20 cm।
+- **SSC-PHY-08-CQ-068**
+  - গ: প্রশ্নে বাস্তব/অবাস্তব বলা নেই; বই বাস্তব বিম্ব ধরে u = 30 cm দিয়েছে (অবাস্তব হলে u = 10 cm)।
+- **SSC-PHY-08-CQ-081**
+  - উদ্দীপকে 'ব্যাস 120 cm' বলতে গোলকের ব্যাস ধরা হয়েছে (r = 60 cm, f = 30 cm); বইয়ের উত্তর 20 cm এর সাথে মেলে।
+- **SSC-PHY-08-CQ-085**
+  - চিত্রে F দর্পণের সামনের দিকে আঁকা, তবে বইয়ের উত্তর (u = 20 cm, অর্ধেক বিবর্ধনে 20 cm) উত্তল দর্পণ ধরে করা।
+- **SSC-PHY-08-CQ-090**
+  - গ: বইয়ের উত্তর 'দর্পণের 40 cm পেছনে' (v = −0.4 m)।
+- **SSC-PHY-08-CQ-092**
+  - The stem's '0.5 magnification' does not match the figure; the book's own note says magnification depends on the object position, and part গ gets m = 4.
+- **SSC-PHY-08-CQ-095**
+  - ৯৫(ঘ): বই ১৬(ঘ) দেখতে বলেছে, যা অবাস্তব বিম্ব নিয়ে; প্রশ্নটি F ও C এর মাঝে বস্তু — উত্তর নিজে লেখা হয়েছে।
+- **SSC-PHY-08-CQ-099**
+  - ৯৯: চিত্রে দর্পণ-১ এর PO = 20 cm (O = বক্রতার কেন্দ্র), তাই f = 10 cm; বইয়ের উত্তর −8.571 cm এর সাথে মিলে।
+- **SSC-PHY-08-CQ-104**
+  - ১০৪(খ): চোখের সংবেদনশীলতা অধ্যায় ১ ও ৮ এর সমন্বয়ে প্রশ্ন।
+- **SSC-PHY-08-CQ-106**
+  - ১০৬(ক): বইয়ে উত্তর 'সমতল দর্পণ' লেখা — এটি ভুল; পাহাড়ি রাস্তার বাঁকে উত্তল দর্পণ ব্যবহার করা হয়। সংশোধন করা হয়েছে।
+- **SSC-PHY-08-CQ-107**
+  - ১০৭(ক, খ): কুলম্বের সূত্র ও তড়িৎগ্রস্ততা অধ্যায় ১০ এর বিষয় (সমন্বিত প্রশ্ন)।
+- **SSC-PHY-08-CQ-108**
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-113**
+  - ১১৩(খ): বইয়ে পাহাড়ি রাস্তার বাঁকে সমতল দর্পণের কথা বলা হয়েছে — প্রশ্নেই সমতল দর্পণ উল্লেখ থাকায় উত্তর অপরিবর্তিত রাখা হয়েছে; বাস্তবে সাধারণত উত্তল দর্পণ ব্যবহৃত হয়।
+- **SSC-PHY-08-CQ-117**
+  - ১১৭(ক, খ): ধারক ও অভিকর্ষজ ত্বরণ অন্য অধ্যায়ের বিষয় (সমন্বিত প্রশ্ন)।
+- **SSC-PHY-08-CQ-120**
+  - ১২০(ক, খ): নিউটনের সূত্র ও মাত্রা সমীকরণ অন্য অধ্যায়ের বিষয় (সমন্বিত প্রশ্ন)।
+- **SSC-PHY-08-CQ-124**
+  - ১২৪: উদ্দীপকে বিম্ব 'দৃশ্যমান' বলা হয়েছে, কিন্তু বই ২১(গ) (অদৃশ্যমান/অবাস্তব বিম্ব, u = 20 cm) দেখতে বলেছে; বাস্তব বিম্ব ধরলে u = 40 cm। দুটিই দেওয়া হয়েছে। ঘ-অংশেও বই ২১(গ) লিখেছে, সম্ভবত ২১(ঘ)।
+- **SSC-PHY-08-CQ-127**
+  - ১২৭(ঘ): বইয়ে অবতল দর্পণের জন্য f₂ = −12 cm লেখা হয়েছে কিন্তু হিসাবে +12 ব্যবহার করা হয়েছে; এখানে f₂ = +12 cm লেখা হয়েছে।
+- **SSC-PHY-08-CQ-128**
+  - ১২৮(ঘ): বস্তু 0.3 m দূরে নিলে বিম্ব অবাস্তব হয় (m = +4), বইয়ের হিসাবে চিহ্ন ঠিক রাখা হয়েছে; দৈর্ঘ্য 0.4 m অপরিবর্তিত।
+  - One part is outside the revised syllabus (marked so in the question).
+- **SSC-PHY-08-CQ-130**
+  - ১৩০: উদ্দীপকের 'ব্যাস 12 cm' কে বক্রতার ব্যাসার্ধ 6 cm (f = 3 cm) ধরে বইয়ে সমাধান করা হয়েছে।
+
+## Diagrams
+
+261 diagrams are cropped from the scanned pages (samples/ch8/). They are photos of the book, so a few are faint: compare important ones with the book.
