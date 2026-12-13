@@ -784,6 +784,18 @@ create table if not exists public.bank_items (
   created_at    timestamptz not null default now()
 );
 create index if not exists bank_items_chapter_idx on public.bank_items (subject, chapter_no, position);
+-- Short questions and creative questions (CQ) in the bank too, not only MCQs:
+--   qtype 'mcq'   -> options + correct_index (+ explanation)
+--   qtype 'short' -> answer (model answer)
+--   qtype 'cq'    -> body is the stem (উদ্দীপক), parts = [{"q": "...", "a": "...", "marks": 1}, ...]
+alter table public.bank_items add column if not exists qtype  text  not null default 'mcq';
+alter table public.bank_items add column if not exists answer text  not null default '';
+alter table public.bank_items add column if not exists parts  jsonb not null default '[]';
+alter table public.bank_items alter column correct_index drop not null;
+alter table public.bank_items alter column options set default '[]';
+do $$ begin
+  alter table public.bank_items add constraint bank_items_qtype_check check (qtype in ('mcq', 'short', 'cq'));
+exception when duplicate_object then null; end $$;
 alter table public.bank_items enable row level security;
 drop policy if exists bank_items_read on public.bank_items;
 create policy bank_items_read on public.bank_items for select to authenticated using (auth.uid() is not null);

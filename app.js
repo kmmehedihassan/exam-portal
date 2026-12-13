@@ -1911,13 +1911,15 @@ Marks: 1, 2, 3, 4
   }
 
   // ---- question bank by chapter: practise with instant answers, filter by topic / board / year / school ----
-  const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong', right: 'Got right', saved: 'Bookmarked' };
+  const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong / to revise', right: 'Got right / knew it', saved: 'Bookmarked' };
+  const BANK_TYPES = [['mcq', 'MCQ'], ['short', 'Short'], ['cq', 'CQ']];
+  const bankType = q => q.qtype || 'mcq';
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
   async function viewQBank(subject, chapter, view) {
     const teacher = me.role === 'teacher';
     if (!subject) {
       const [{ data: rows, error }, { data: prog }, { data: act }] = await Promise.all([
-        sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name').order('subject').order('chapter_no').limit(20000),
+        sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').limit(20000),
         sb.from('bank_progress').select('item_id, is_correct, picked'),
         teacher ? sb.rpc('bank_chapter_activity') : Promise.resolve({ data: [] }),
       ]);
@@ -1926,18 +1928,18 @@ Marks: 1, 2, 3, 4
       const done = Object.fromEntries((prog || []).filter(p => p.picked != null).map(p => [p.item_id, p.is_correct]));
       const chs = {};
       (rows || []).forEach(r => { const k = r.subject + '/' + r.chapter_no;
-        const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0 };
-        c.n++; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
+        const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0, types: {} };
+        c.n++; c.types[bankType(r)] = (c.types[bankType(r)] || 0) + 1; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
       const list = Object.values(chs);
       app.innerHTML = `
         <p><a href="#/">← Dashboard</a></p>
         <h1>📚 Question bank</h1>
-        <p class="muted">Practise chapter by chapter with board and school exam questions. Tap an option to see the answer at once.</p>
+        <p class="muted">Practise chapter by chapter with board and school exam questions: MCQs show the answer as soon as you tap, short questions and CQs let you check your own answer.</p>
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
           return `<div class="qb-ch-wrap"><a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
             <span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
             <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b>
-            <span class="muted sm">${c.n} questions · ${c.tried} practised${c.tried ? ` · ${Math.round(c.right / c.tried * 100)}% correct` : ''}</span>
+            <span class="muted sm">${Object.keys(c.types).length > 1 ? BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `${c.types[t]} ${l}`).join(' · ') : `${c.n} questions`} · ${c.tried} practised${c.tried ? ` · ${Math.round(c.right / c.tried * 100)}% correct` : ''}</span>
             ${teacher ? (a => `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`)(actOf[c.subject + '/' + c.chapter_no])
               : `<span class="meter"><span style="width:${pct}%"></span></span>`}</a>
             ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
@@ -1960,6 +1962,9 @@ Marks: 1, 2, 3, 4
     const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
     const schools = uniq(items.flatMap(q => q.schools || []));
     const sets = uniq(items.flatMap(q => q.sets || []));
+    const TYPES = BANK_TYPES.filter(([t]) => items.some(q => bankType(q) === t));
+    const numIn = {}; TYPES.forEach(([t]) => items.filter(q => bankType(q) === t).forEach((q, i) => { numIn[q.id] = i + 1; }));
+    const revealed = new Set();
     const first = items[0];
     const PAGE = 20; let shown = PAGE, order = null, showAll = false;
     const picked = new Set();
@@ -1978,6 +1983,8 @@ Marks: 1, 2, 3, 4
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
       <div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
+      ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
+        <button type="button" data-qt="">All <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
         <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
       </div>
@@ -2012,6 +2019,10 @@ Marks: 1, 2, 3, 4
 
     let topic = '';
     const qp = new URLSearchParams(location.hash.split('?')[1] || '');
+    // links from the dashboard (wrong answers, a weak topic, bookmarks) open all types; otherwise start with the first type
+    let qtype = TYPES.length < 2 ? '' : qp.has('type') ? (TYPES.some(([t]) => t === qp.get('type')) ? qp.get('type') : '')
+      : (qp.has('show') || qp.has('topic') ? '' : TYPES[0][0]);
+    $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x.dataset.qt === qtype));
     if (qp.get('topic') && topics.includes(qp.get('topic'))) { topic = qp.get('topic'); $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x.dataset.t === topic)); }
     if (qp.get('show') in BANK_STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
@@ -2028,6 +2039,7 @@ Marks: 1, 2, 3, 4
       const fset = $('#qf-set')?.value || '', fq = $('#qf-q').value.trim().toLowerCase();
       const list = items.filter(q => {
         const p = P[q.id] || {};
+        if (qtype && bankType(q) !== qtype) return false;
         if (topic && q.topic !== topic) return false;
         if ((fb || fy) && !(q.boards || []).some(b => (!fb || b.b === fb) && (!fy || String(b.y) === fy))) return false;
         if (fs === '*' ? !(q.schools || []).length : fs && !(q.schools || []).includes(fs)) return false;
@@ -2036,7 +2048,7 @@ Marks: 1, 2, 3, 4
         if (fst === 'wrong' && !(p.picked != null && !p.is_correct)) return false;
         if (fst === 'right' && !p.is_correct) return false;
         if (fst === 'saved' && !p.bookmarked) return false;
-        if (fq && ![q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq)) return false;
+        if (fq && ![q.body, ...(q.options || []), q.answer || '', ...(q.parts || []).map(x => x.q + ' ' + x.a)].join(' ').toLowerCase().includes(fq)) return false;
         return true;
       });
       return order ? list.sort((a, b) => order[a.id] - order[b.id]) : list;
@@ -2053,18 +2065,41 @@ Marks: 1, 2, 3, 4
           <span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}</span>
           ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="your answer, wrong">✕</span>' : ''}</button>`;
       };
+      const t = bankType(q);
+      const selfCheck = () => p.picked != null
+        ? `<div class="qb-after">${p.is_correct ? '<span class="qb-verdict ok">✓ You knew this</span>' : '<span class="qb-verdict bad">↺ Marked to revise</span>'}
+            <button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button></div>`
+        : `<div class="qb-self"><span class="sm">${t === 'cq' ? 'Compare with your own answer. Could you answer it?' : 'Compare with your own answer. Did you know it?'}</span>
+            <span class="qb-self-btns"><button type="button" class="btn sm qb-yes" data-self="${esc(q.id)}" data-v="1">✓ Yes, I knew it</button>
+            <button type="button" class="btn sm qb-no" data-self="${esc(q.id)}" data-v="0">↺ Not yet</button></span></div>`;
+      let inner = '';
+      if (t === 'short') {
+        const open = showAll || revealed.has(q.id) || p.picked != null;
+        inner = open ? `<div class="qb-answer"><b>Answer</b><div class="rich">${renderRich(q.answer || '—')}</div></div>${selfCheck()}`
+          : `<p class="muted sm qb-think">Think of your answer first, or write it down.</p><button type="button" class="btn sm qb-show" data-show="${esc(q.id)}">👁 Show answer</button>`;
+      } else if (t === 'cq') {
+        const parts = q.parts || [];
+        const isOpen = k => showAll || p.picked != null || revealed.has(q.id + ':' + k);
+        const nOpen = parts.filter((x, k) => isOpen(k)).length;
+        inner = `<ol class="qb-parts">${parts.map((x, k) => `<li class="qb-part">
+            <div class="qb-part-q"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="rich">${renderRich(x.q, true)}</span><span class="qb-pm" title="Marks">${fmtNum(x.marks)}</span></div>
+            ${isOpen(k) ? `<div class="qb-answer"><div class="rich">${renderRich(x.a || '—')}</div></div>`
+              : `<button type="button" class="linkish sm qb-part-show" data-show="${esc(q.id)}:${k}">Show answer to ${OPT_LABELS[k]}</button>`}</li>`).join('')}</ol>
+          ${nOpen < parts.length ? `<button type="button" class="btn sm ghost" data-showcq="${esc(q.id)}">👁 Show all answers</button>` : ''}
+          ${nOpen ? selfCheck() : ''}`;
+      }
       const verdict = p.picked != null ? (p.is_correct ? '<span class="qb-verdict ok">✓ Correct</span>' : `<span class="qb-verdict bad">✕ Wrong — answer: ${OPT_LABELS[q.correct_index]}</span>`) : '';
-      return `<article class="card qb-q ${p.picked != null ? (p.is_correct ? 'is-right' : 'is-wrong') : ''}" id="qb-${esc(q.id)}">
+      return `<article class="card qb-q qb-${t} ${p.picked != null ? (p.is_correct ? 'is-right' : 'is-wrong') : ''}" id="qb-${esc(q.id)}">
         <div class="qb-q-top">
           ${teacher ? `<label class="check"><input type="checkbox" data-pick="${esc(q.id)}" ${picked.has(q.id) ? 'checked' : ''}><span class="sr-only">Select</span></label>` : ''}
-          <span class="qb-num">${num[q.id]}</span>
+          <span class="qb-num">${t === 'mcq' ? '' : t === 'cq' ? 'CQ ' : 'S '}${numIn[q.id]}</span>
           <div class="qb-tags">${tags}</div>
           <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="Bookmark">${p.bookmarked ? '★' : '☆'}</button>
         </div>
         <div class="rich">${renderRich(q.body)}</div>
-        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="Diagram for question ${num[q.id]}" loading="lazy">` : ''}
-        <div class="qb-opts">${(q.options || []).map(opt).join('')}</div>
-        ${answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
+        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
+        ${t !== 'mcq' ? inner : `<div class="qb-opts">${(q.options || []).map(opt).join('')}</div>`}
+        ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
           ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button>` : ''}</div>` : ''}
       </article>`;
     };
@@ -2072,10 +2107,13 @@ Marks: 1, 2, 3, 4
       const list = matches();
       const on = ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].filter(id => $(id) && $(id).value).length + ($('#qf-q').value.trim() ? 1 : 0);
       $('#qb-fn').textContent = on ? `· ${on} on` : '';
-      $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== items.length ? ` of ${items.length}` : ''}`;
+      const inType = items.filter(q => !qtype || bankType(q) === qtype);
+      $$('#qb-topic [data-t]').forEach(b => { b.hidden = !!b.dataset.t && !inType.some(q => q.topic === b.dataset.t); });
+      $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== inType.length ? ` of ${inType.length}` : ''}`;
       $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
       $('#qb-more').hidden = list.length <= shown;
       $('#qb-reset').hidden = !list.some(q => P[q.id]?.picked != null);
+      $('#qb-reveal').hidden = false;
       bindCards(); stats();
     };
     const redrawOne = id => { const el = document.getElementById('qb-' + id); const q = items.find(x => x.id === id);
@@ -2095,7 +2133,13 @@ Marks: 1, 2, 3, 4
         P[id] = { ...(P[id] || {}), picked: k, is_correct: k === q.correct_index }; redrawOne(id);
         if (!(await save(id, { picked: k, is_correct: k === q.correct_index }))) redrawOne(id);
       });
+      $$('[data-show]').forEach(b => b.onclick = () => { revealed.add(b.dataset.show); redrawOne(b.dataset.show.split(':')[0]); });
+      $$('[data-showcq]').forEach(b => b.onclick = () => { const id = b.dataset.showcq, q = items.find(x => x.id === id);
+        (q.parts || []).forEach((x, k) => revealed.add(id + ':' + k)); redrawOne(id); });
+      $$('[data-self]').forEach(b => b.onclick = async () => { const id = b.dataset.self, ok = b.dataset.v === '1';
+        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); } });
       $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
+        [...revealed].filter(k => k === id || k.startsWith(id + ':')).forEach(k => revealed.delete(k));
         await save(id, { picked: null, is_correct: null }); redrawOne(id); });
       $$('[data-save]').forEach(b => b.onclick = async () => { const id = b.dataset.save;
         if (await save(id, { bookmarked: !P[id]?.bookmarked })) redrawOne(id); });
@@ -2103,6 +2147,8 @@ Marks: 1, 2, 3, 4
     }
     const count = () => { if (!teacher) return; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
 
+    $$('#qb-type [data-qt]').forEach(b => b.onclick = () => { qtype = b.dataset.qt;
+      $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
     $$('#qb-topic [data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t;
       $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
     ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].forEach(id => { const el = $(id); if (el) el.onchange = () => { shown = PAGE; draw(); }; });
@@ -2131,7 +2177,8 @@ Marks: 1, 2, 3, 4
         try {
           let tTitle;
           if (tid === '__new') {
-            const { data, error } = await sb.from('exams').insert({ title: `${subject} Chapter ${chNo} test`, duration_minutes: Math.max(10, chosen.length) }).select().single();
+            const mins = chosen.reduce((m, q) => m + ({ mcq: 1, short: 3, cq: 25 })[bankType(q)], 0);
+            const { data, error } = await sb.from('exams').insert({ title: `${subject} Chapter ${chNo} test`, duration_minutes: Math.max(10, mins) }).select().single();
             if (error) throw error; tid = data.id; tTitle = data.title;
           } else tTitle = exams.find(e => e.id === tid)?.title || '';
           const { data: have } = await sb.from('questions').select('body, position').eq('exam_id', tid);
@@ -2141,13 +2188,17 @@ Marks: 1, 2, 3, 4
           if (!toCopy.length) { btn.disabled = false; return toast('Those questions are already in that exam', 'err'); }
           const start = Math.max(0, ...(have || []).map(h => h.position)) + 1;
           const srcOf = q => [...(q.boards || []).map(boardLabel), ...(q.schools || [])].join('; ');
-          const rows = toCopy.map((q, i) => fitRow({ exam_id: tid, position: start + i, body: q.body, qtype: 'mcq', options: q.options, marks: 1,
-            image_url: q.image_url || null, topic: q.topic || '', source: srcOf(q), part_marks: [] }));
+          const rows = toCopy.map((q, i) => { const t = bankType(q), pm = t === 'cq' ? (q.parts || []).map(x => Number(x.marks) || 0) : [];
+            return fitRow({ exam_id: tid, position: start + i, body: q.body, qtype: t,
+              options: t === 'mcq' ? q.options : t === 'cq' ? (q.parts || []).map(x => x.q) : [],
+              marks: t === 'mcq' ? 1 : t === 'short' ? 2 : pm.reduce((a, b) => a + b, 0),
+              image_url: q.image_url || null, topic: q.topic || '', source: srcOf(q), part_marks: pm }); });
           const { data: ins, error: ei } = await sb.from('questions').insert(rows).select('id, position');
           if (ei) throw ei;
           const byPos = Object.fromEntries(ins.map(d => [d.position, d.id]));
-          const { error: ek } = await sb.from('answer_keys').insert(toCopy.map((q, i) => ({ question_id: byPos[start + i],
-            correct_index: q.correct_index, explanation: q.explanation || '' })));
+          const { error: ek } = await sb.from('answer_keys').insert(toCopy.map((q, i) => { const t = bankType(q);
+            return { question_id: byPos[start + i], correct_index: t === 'mcq' ? q.correct_index : null, explanation: t === 'mcq' ? q.explanation || '' : '',
+              model_answer: t === 'short' ? q.answer || '' : '', part_answers: t === 'cq' ? (q.parts || []).map(x => x.a || '') : [] }; }));
           if (ek) throw ek;
           toast(`Copied ${toCopy.length} question${toCopy.length > 1 ? 's' : ''} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
           location.hash = '#/t/exam/' + tid;
