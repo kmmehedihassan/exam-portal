@@ -54,7 +54,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["কমে যাবে", "বেড়ে যাবে", "শূন্য হবে", "অপরিবর্তিত থাকবে"]$q$::jsonb, 0, $q$f = 1/T।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-016$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Other topics in the paper$q$, $q$["Test papers 2026"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$চিত্রে A বিন্দুতে শক্তি 100 J হলে D বিন্দুতে শক্তি কত?$q$, 
-  $q$["50 J", "200 J", "300 J", "400 J"]$q$::jsonb, 3, $q$E ∝ A²; বিস্তার 100 cm ও 50 cm, শক্তির অনুপাত 4।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D001.png$q$, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
+  $q$["50 J", "200 J", "300 J", "400 J"]$q$::jsonb, 3, $q$E ∝ A²; বিস্তার 100 cm ও 50 cm, শক্তির অনুপাত 4।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D001.png$q$, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-017$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$অনুদৈর্ঘ্য তরঙ্গ কম্পনের দিকের সাথে কীভাবে অগ্রসর হয়?$q$, 
   $q$["লম্বভাবে", "সমান্তরালভাবে", "আড়াআড়িভাবে", "তরঙ্গ শীর্ষ সৃষ্টি করে"]$q$::jsonb, 1, $q$অনুদৈর্ঘ্য তরঙ্গের ক্ষেত্রে তরঙ্গস্থিত কণাগুলো কম্পনের দিকের সাথে সমান্তরালে অগ্রসর হয়। তাই এদের মধ্যবর্তী কোণ 0°। শব্দ তরঙ্গ অনুদৈর্ঘ্য তরঙ্গের উদাহরণ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}, {"b": "Cumilla", "y": 2016}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$["সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
@@ -71,16 +71,16 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ![Diagram for the answer](samples/ch7/D002.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-021$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$চিত্রানুসারে তরঙ্গটির কম্পাঙ্ক কত?$q$, 
-  $q$["5 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$চিত্রে পর্যায়কাল 2 s; f=0.5 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D003.png$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  $q$["5 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$চিত্রে পর্যায়কাল 2 s; f=0.5 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D003.png$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-022$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$চিত্রে 24°C তাপমাত্রায় A বিন্দুতে শব্দ ফিরে আসতে কত সময় লাগবে?$q$, 
-  $q$["0.145 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$v = 330√(297/273) = 344.2 m/s; t=50/v ≈ 0.145 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D004.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.145 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$v = 330√(297/273) = 344.2 m/s; t=50/v ≈ 0.145 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D004.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-023$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$বাতাসে শব্দের বেগ 350 m/s। তরঙ্গদৈর্ঘ্য 1250 cm হলে পর্যায়কাল কত?$q$, 
   $q$["28 s", "3.571 s", "0.28 s", "0.0357 s"]$q$::jsonb, 3, $q$T=λ/v=12.5/350।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$["বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-024$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$চিত্রের কোন কণাগুলো সমদশায় আছে?$q$, 
-  $q$["A,E,I", "B,C,D", "D,F,H", "C,E,G"]$q$::jsonb, 0, $q$সমদশার বিন্দু এক বা একাধিক পূর্ণ তরঙ্গদৈর্ঘ্য দূরে থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D005.png$q$, $q$[{"b": "Mymensingh", "y": 2025}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
+  $q$["A,E,I", "B,C,D", "D,F,H", "C,E,G"]$q$::jsonb, 0, $q$সমদশার বিন্দু এক বা একাধিক পূর্ণ তরঙ্গদৈর্ঘ্য দূরে থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D005.png$q$, $q$[{"b": "Mymensingh", "y": 2025}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-025$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$স্পন্দনরত কণার গতির সামগ্রিক অবস্থাকে কী বলে?$q$, 
   $q$["দশা", "বিস্তার", "পর্যায়কাল", "কম্পাঙ্ক"]$q$::jsonb, 0, $q$কোনো মুহূর্তে স্পন্দনরত কণার গতির সামগ্রিক অবস্থাকে (অবস্থান ও গতির দিক) দশা বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}, {"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -207,7 +207,7 @@ iii. পর্যায়কাল বৃদ্ধি পায়।$q$,
 i. তরঙ্গদৈর্ঘ্য 4.44 m
 ii. B ও N সমদশাসম্পন্ন
 iii. প্রকৃতি অনুপ্রস্থ তরঙ্গ।$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$2.25λ=10 m; λ≈4.44 m। B ও N শীর্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D067.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$2.25λ=10 m; λ≈4.44 m। B ও N শীর্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D067.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-063$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$শব্দ তরঙ্গের তীব্রতা নির্ভর করে—
 i. বিস্তারের বর্গের উপর
@@ -246,49 +246,49 @@ iii. দিয়ে শব্দের পার্থক্য বোঝা �
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$তীক্ষ্ণতা মূলত কম্পাঙ্কনির্ভর; বই i ও ii নির্বাচন করেছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-069$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$চিত্রে 2.5টি তরঙ্গের দৈর্ঘ্য 10 cm; A, B, C শীর্ষ, M, N খাদ। তরঙ্গটির তরঙ্গদৈর্ঘ্য কত সেমি?$q$, 
-  $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$λ=10/2.5=4 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D068.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$λ=10/2.5=4 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D068.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-070$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$চিত্রে 2.5টি তরঙ্গের দৈর্ঘ্য 10 cm; A, B, C শীর্ষ, M, N খাদ। চিত্রের কোন বিন্দুতে তরঙ্গ সৃষ্টিকারী কণার শক্তি সর্বাধিক?
 i. A,Q
 ii. P,R
 iii. M,C।$q$, 
-  $q$["i", "ii", "iii", "i ও iii"]$q$::jsonb, 2, $q$বই চরম সরণের বিন্দু M,C নির্বাচন করেছে। আদর্শ সরল ছন্দিত স্পন্দনে মোট শক্তি ধ্রুব; চরম সরণে বিভবশক্তি সর্বোচ্চ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D068-link1.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["i", "ii", "iii", "i ও iii"]$q$::jsonb, 2, $q$বই চরম সরণের বিন্দু M,C নির্বাচন করেছে। আদর্শ সরল ছন্দিত স্পন্দনে মোট শক্তি ধ্রুব; চরম সরণে বিভবশক্তি সর্বোচ্চ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D068.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-071$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 71, $q$mcq$q$, 
   $q$চিত্রে 1.5টি পূর্ণ তরঙ্গের দৈর্ঘ্য 15 cm; কম্পাঙ্ক 100 Hz। তরঙ্গটির বেগ কত?$q$, 
-  $q$["1000 m/s", "150 m/s", "15 m/s", "10 m/s"]$q$::jsonb, 3, $q$λ=0.15/1.5=0.1 m; v=100×0.1=10 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D069.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["দি. বো.", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  $q$["1000 m/s", "150 m/s", "15 m/s", "10 m/s"]$q$::jsonb, 3, $q$λ=0.15/1.5=0.1 m; v=100×0.1=10 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D069.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["দি. বো.", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-072$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026"]$q$::jsonb, 72, $q$mcq$q$, 
   $q$চিত্রে 1.5টি পূর্ণ তরঙ্গের দৈর্ঘ্য 15 cm; কম্পাঙ্ক 100 Hz। উল্লিখিত তরঙ্গের ক্ষেত্রে—
 i. কণাগুলোর কম্পনের দিকের সাথে তরঙ্গ প্রবাহের দিকের কোণ 90°
 ii. 500টি পূর্ণ স্পন্দন করতে 5 s লাগে
 iii. সংকোচন-প্রসারণের মাধ্যমে শক্তি স্থানান্তর করে।$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$অনুপ্রস্থ তরঙ্গ; t=500/100=5 s। iii অনুদৈর্ঘ্য তরঙ্গের বৈশিষ্ট্য।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D069-link1.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["দি. বো.", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$অনুপ্রস্থ তরঙ্গ; t=500/100=5 s। iii অনুদৈর্ঘ্য তরঙ্গের বৈশিষ্ট্য।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D069.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["দি. বো.", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-073$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$চিত্রে AB = 200 cm, MN = NH = 0.5 m এবং তরঙ্গটি A থেকে D-তে যেতে 0.025 s সময় নেয়। তরঙ্গটির কম্পাঙ্ক কত হার্জ?$q$, 
-  $q$["40", "80", "160", "240"]$q$::jsonb, 1, $q$AD=2λ; T=0.025/2=0.0125 s; f=80 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D070.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["40", "80", "160", "240"]$q$::jsonb, 1, $q$AD=2λ; T=0.025/2=0.0125 s; f=80 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D070.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-074$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$চিত্রে AB = 200 cm, MN = NH = 0.5 m এবং তরঙ্গটি A থেকে D-তে যেতে 0.025 s সময় নেয়। তরঙ্গটির—
 i. E ও H-এর দশা একই
 ii. বিস্তার 1 m
 iii. বেগ 160 m/s।$q$, 
-  $q$["i", "ii", "iii", "ii ও iii"]$q$::jsonb, 1, $q$MH=1 m। E,H বিপরীত দশা; λ=4 m এবং v=320 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D070-link1.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
+  $q$["i", "ii", "iii", "ii ও iii"]$q$::jsonb, 1, $q$MH=1 m। E,H বিপরীত দশা; λ=4 m এবং v=320 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D070.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-075$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$চিত্রে দুইটি পূর্ণ তরঙ্গের সময় 0.02 s; P ও P₁ শীর্ষ, Q ও Q₁ খাদ। উপরের তরঙ্গটির কম্পাঙ্ক কত হবে?$q$, 
-  $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$T=0.02/2=0.01 s; f=100 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D071.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$T=0.02/2=0.01 s; f=100 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D071.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-076$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$চিত্রে দুইটি পূর্ণ তরঙ্গের সময় 0.02 s; P ও P₁ শীর্ষ, Q ও Q₁ খাদ। উদ্দীপকের ক্ষেত্রে—
 i. R,N-এর মধ্যকার দূরত্ব λ/2 হবে
 ii. তরঙ্গটি অনুপ্রস্থ তরঙ্গ
 iii. P,P₁ কণা সম্পূর্ণ বিপরীত দশাসম্পন্ন।$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$R,N অর্ধ তরঙ্গদৈর্ঘ্য ব্যবধানে; P,P₁ সমদশায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D071-link1.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$R,N অর্ধ তরঙ্গদৈর্ঘ্য ব্যবধানে; P,P₁ সমদশায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D071.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-077$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$S উৎস থেকে প্রতিফলক 30 m দূরে। A, B, C ক্রমানুসারে অবস্থিত; AB=3 m, BC=0.5 m, C থেকে প্রতিফলক 16.5 m। বায়ুর তাপমাত্রা 20°C এবং 0°C-তে শব্দের বেগ 330 m/s। উৎস হতে প্রতিফলক পৃষ্ঠে যেতে শব্দের কত সময় লাগবে?$q$, 
-  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$v=330√(293/273)≈341.87 m/s; t=30/v≈0.08775 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D072.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$v=330√(293/273)≈341.87 m/s; t=30/v≈0.08775 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D072.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-078$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$S উৎস থেকে প্রতিফলক 30 m দূরে। A, B, C ক্রমানুসারে অবস্থিত; AB=3 m, BC=0.5 m, C থেকে প্রতিফলক 16.5 m। বায়ুর তাপমাত্রা 20°C এবং 0°C-তে শব্দের বেগ 330 m/s। চিত্রের আলোকে শব্দের প্রতিধ্বনি—
 i. C বিন্দু থেকে শোনা যাবে না
 ii. B বিন্দু থেকে শোনা যাবে
 iii. A বিন্দুতে শুনতে 0.117 s সময় লাগে।$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বই i ও iii বলেছে। স্বাধীন হিসাব: C=33/341.87≈0.0965 s, B=34/341.87≈0.0995 s, A=40/341.87≈0.1170 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/D072-link1.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বই i ও iii বলেছে। স্বাধীন হিসাব: C=33/341.87≈0.0965 s, B=34/341.87≈0.0995 s, A=40/341.87≈0.1170 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D072.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-080$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$একজন বালক 18 m গভীরতাবিশিষ্ট একটি কূপের কাছে দাঁড়িয়ে শব্দ করল। 20°C তাপমাত্রায় প্রতিধ্বনি শুনতে তার কত সময় লাগবে?$q$, 
   $q$["0.1 s", "0.105 s", "0.108 s", "1.8 s"]$q$::jsonb, 1, $q$v≈341.87 m/s; t=36/v≈0.1053 s।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
@@ -868,7 +868,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["গ্রাভিটি ওয়েব", "শব্দ তরঙ্গ", "বিদ্যুৎ চৌম্বকীয় তরঙ্গ", "ওয়েভ ফাংশন"]$q$::jsonb, 3, $q$পদার্থবিজ্ঞানের চমকপ্রদ শাখা কোয়ান্টাম মেকানিক্সে ওয়েভ ফাংশন বলে এক ধরনের তরঙ্গের কথা বলা হয় যেটি দেখা যায় না, শুধু অনুভব করা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G017$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 317, $q$mcq$q$, 
   $q$চিত্রের কোন কণাগুলো একই দশাসম্পন্ন?$q$, 
-  $q$["B, C, D", "C, E, G", "D, F, H", "A, E, I"]$q$::jsonb, 3, $q$A, E, I একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G017.png$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["B, C, D", "C, E, G", "D, F, H", "A, E, I"]$q$::jsonb, 3, $q$A, E, I একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G017.png$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G018$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 318, $q$mcq$q$, 
   $q$তরঙ্গ কী?$q$, 
   $q$["পর্যাবৃত্ত আন্দোলন", "সরলরৈখিক আন্দোলন", "বৈদ্যুতিক আন্দোলন", "ভূ-কেন্দ্রিক আন্দোলন"]$q$::jsonb, 0, $q$তরঙ্গ শক্তি সঞ্চালন করে, তরঙ্গের মাধ্যমে তথ্যের আদান-প্রদান করে। আমাদের দেখা ও শোনা নির্ভর করে যথাক্রমে আলোক তরঙ্গ এবং শব্দ তরঙ্গের উপর।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়, মৌলভীবাজার"]$q$::jsonb),
@@ -901,7 +901,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["শব্দ তরঙ্গ", "পানি তরঙ্গ", "আলোক তরঙ্গ", "উপরের সবগুলো"]$q$::jsonb, 1, $q$পানি তরঙ্গ একটি অনুপ্রস্থ তরঙ্গ যা চোখে দেখা যায়। শব্দ তরঙ্গ অনুদৈর্ঘ্য তরঙ্গ ও আলোক তরঙ্গ তড়িৎ চৌম্বকীয় তরঙ্গ; এদের চোখে দেখা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এ. কে. স্কুল এন্ড কলেজ, দনিয়া, ঢাকা", "বি. এ. এফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G031$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 331, $q$mcq$q$, 
   $q$চিত্রে (i) নং তরঙ্গ P হতে O তে পৌঁছাতে সময় লাগে 0.6 sec এবং (ii) নং তরঙ্গ M হতে N তে পৌঁছাতে সময় লাগে 1.2 sec। (i) ও (ii) নং তরঙ্গের কম্পাঙ্কের অনুপাত নিচের কোনটি?$q$, 
-  $q$["1 : 2", "2 : 3", "3 : 2", "3 : 4"]$q$::jsonb, 2, $q$চিত্র হতে, (i) নং এর ক্ষেত্রে $1.5T_1=0.6$ sec বা, $T_1=0.4$ sec এবং (ii) নং এর ক্ষেত্রে $2T_2=1.2$ sec বা, $T_2=0.6$ sec। $f_1:f_2=\dfrac{1}{T_1}:\dfrac{1}{T_2}=\dfrac{1}{0.4}:\dfrac{1}{0.6}=3:2$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G031.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["1 : 2", "2 : 3", "3 : 2", "3 : 4"]$q$::jsonb, 2, $q$চিত্র হতে, (i) নং এর ক্ষেত্রে $1.5T_1=0.6$ sec বা, $T_1=0.4$ sec এবং (ii) নং এর ক্ষেত্রে $2T_2=1.2$ sec বা, $T_2=0.6$ sec। $f_1:f_2=\dfrac{1}{T_1}:\dfrac{1}{T_2}=\dfrac{1}{0.4}:\dfrac{1}{0.6}=3:2$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G031.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G032$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Model test"]$q$::jsonb, 332, $q$mcq$q$, 
   $q$বাদুড় প্রায় কত কম্পাঙ্কের শব্দ তৈরি করতে পারে?$q$, 
   $q$["100 Hz", "200 Hz", "100 kHz", "200 kHz"]$q$::jsonb, 2, $q$বাদুড় প্রায় 100 kHz কম্পাঙ্কের শব্দ তৈরি করতে পারে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -934,7 +934,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["তরঙ্গদৈর্ঘ্য", "তরঙ্গ বেগ", "বিস্তার", "কম্পাঙ্ক"]$q$::jsonb, 3, $q$তরঙ্গ সঞ্চালনকারী কোনো কণা এক সেকেন্ডে যতগুলো স্পন্দন সম্পন্ন করে তাকে কম্পাঙ্ক বলে। একে f দ্বারা সূচিত করা হয়। কম্পাঙ্কের এস. আই. একক হার্জ (Hz)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G045$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 345, $q$mcq$q$, 
   $q$চিত্রে প্রদর্শিত দূরত্ব (A থেকে B) অতিক্রম করতে তরঙ্গের 6 সেকেন্ড সময় লাগে। তরঙ্গটির কম্পাঙ্ক কত?$q$, 
-  $q$["0.166 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$A থেকে B পর্যন্ত 3টি পূর্ণ তরঙ্গ। $f=\dfrac{N}{t}=\dfrac{3}{6}=0.5$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G045.png$q$, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.166 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$A থেকে B পর্যন্ত 3টি পূর্ণ তরঙ্গ। $f=\dfrac{N}{t}=\dfrac{3}{6}=0.5$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G045.png$q$, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G046$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 346, $q$mcq$q$, 
   $q$তরঙ্গের কোনো কণার পর্যায়কাল বেশি হলে কী ঘটবে?$q$, 
   $q$["কম্পাঙ্ক কমে যাবে", "কম্পাঙ্ক বেড়ে যাবে", "কম্পাঙ্ক থেমে যাবে", "কম্পাঙ্ক সমান থাকবে"]$q$::jsonb, 0, $q$$f=\dfrac{1}{T}$ ব্যস্তানুপাতিক অর্থাৎ পর্যায়কাল বাড়লে কম্পাঙ্ক কমে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -951,7 +951,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$পরপর দুটি তরঙ্গশীর্ষ বা দুটি তরঙ্গ পাদের মধ্যবর্তী দূরত্ব কত?$q$, 
   $q$["$\\lambda$", "$2\\lambda$", "$\\dfrac{\\lambda}{2}$", "$\\dfrac{2\\lambda}{3}$"]$q$::jsonb, 0, $q$পরপর দুটি তরঙ্গশীর্ষ বা দুটি তরঙ্গপাদের মধ্যবর্তী দূরত্বই তরঙ্গদৈর্ঘ্য λ।
 
-![Diagram for the answer](samples/ch7/G050-x.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+![Diagram for the answer](samples/ch7/mcq/G050-x.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G051$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 351, $q$mcq$q$, 
   $q$20 Hz কম্পাঙ্কের সুরশলাকা হতে নিঃসৃত শব্দ বাতাসে 3 s এ 1050 m অতিক্রম করে। বাতাসে শব্দের তরঙ্গদৈর্ঘ্য কত?$q$, 
   $q$["1.4 m", "1.36 m", "17.5 m", "38.9 m"]$q$::jsonb, 2, $q$$v=\dfrac{1050}{3}=350$ m s⁻¹; $\lambda=\dfrac{v}{f}=\dfrac{350}{20}=17.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়, সিলেট"]$q$::jsonb),
@@ -975,7 +975,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["তরঙ্গ বেগ", "বিস্তার", "পর্যায়কাল", "দশা"]$q$::jsonb, 2, $q$কম্পাঙ্ক ও পর্যায়কালের মধ্যে ব্যস্তানুপাতিক সম্পর্ক বিদ্যমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}, {"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G060$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 360, $q$mcq$q$, 
   $q$নিচের কোনটি তরঙ্গদৈর্ঘ্য নির্দেশ করছে?$q$, 
-  $q$["PR", "PQ", "P'Q'", "PP'"]$q$::jsonb, 3, $q$একটি পূর্ণ কম্পন সম্পন্ন করতে তরঙ্গ যে দূরত্ব অতিক্রম করে তাকে তরঙ্গদৈর্ঘ্য বলে। চিত্রে PP', QQ', RR' তরঙ্গদৈর্ঘ্য নির্দেশ করে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G060.png$q$, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["PR", "PQ", "P'Q'", "PP'"]$q$::jsonb, 3, $q$একটি পূর্ণ কম্পন সম্পন্ন করতে তরঙ্গ যে দূরত্ব অতিক্রম করে তাকে তরঙ্গদৈর্ঘ্য বলে। চিত্রে PP', QQ', RR' তরঙ্গদৈর্ঘ্য নির্দেশ করে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G060.png$q$, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G061$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 361, $q$mcq$q$, 
   $q$20 Hz কম্পাঙ্ক ও 20 cm তরঙ্গদৈর্ঘ্য বিশিষ্ট শব্দ প্রতি সেকেন্ডে কত দূরত্ব অতিক্রম করবে?$q$, 
   $q$["2 m", "4 m", "20 m", "40 m"]$q$::jsonb, 1, $q$$v=f\lambda=20\times0.2=4$ m s⁻¹; $s=vt=4\times1=4$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা জেলা স্কুল, পাবনা"]$q$::jsonb),
@@ -990,10 +990,10 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["কম্পাঙ্ক বাড়বে", "কম্পাঙ্ক কমবে", "কম্পাঙ্ক সমান থাকবে", "কম্পাঙ্ক থেমে যাবে"]$q$::jsonb, 1, $q$$f=\dfrac{1}{T}$; তাই f বাড়লে T কমে, T বাড়লে f কমে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G067$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Board & school"]$q$::jsonb, 367, $q$mcq$q$, 
   $q$চিত্রে পূর্ণ স্পন্দন কোনটি?$q$, 
-  $q$["R থেকে R'", "P থেকে R", "P থেকে Q", "O থেকে P"]$q$::jsonb, 0, $q$R থেকে R' পর্যন্ত কণাটি একটি পূর্ণ স্পন্দন সম্পন্ন করে (দূরত্ব একটি তরঙ্গদৈর্ঘ্য)।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G067.png$q$, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["R থেকে R'", "P থেকে R", "P থেকে Q", "O থেকে P"]$q$::jsonb, 0, $q$R থেকে R' পর্যন্ত কণাটি একটি পূর্ণ স্পন্দন সম্পন্ন করে (দূরত্ব একটি তরঙ্গদৈর্ঘ্য)।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G067.png$q$, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G068$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 368, $q$mcq$q$, 
   $q$চিত্রে বিপরীত দশায় আছে কোনটি?$q$, 
-  $q$["P এবং P'", "S এবং S'", "R এবং R'", "P এবং R"]$q$::jsonb, 3, $q$অনুপ্রস্থ তরঙ্গের ঊর্ধ্বচূড়াসমূহ বা নিম্নচূড়াসমূহ সর্বদা একই দশায় থাকে। একটি ঊর্ধ্বচূড়ার সাথে অপর একটি নিম্নচূড়া বিপরীত দশায় থাকে। চিত্রে P এবং R বা P' এবং R' বিপরীত দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G068.png$q$, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["P এবং P'", "S এবং S'", "R এবং R'", "P এবং R"]$q$::jsonb, 3, $q$অনুপ্রস্থ তরঙ্গের ঊর্ধ্বচূড়াসমূহ বা নিম্নচূড়াসমূহ সর্বদা একই দশায় থাকে। একটি ঊর্ধ্বচূড়ার সাথে অপর একটি নিম্নচূড়া বিপরীত দশায় থাকে। চিত্রে P এবং R বা P' এবং R' বিপরীত দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G068.png$q$, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G069$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Practice", "Model test"]$q$::jsonb, 369, $q$mcq$q$, 
   $q$নির্দিষ্ট দিকে তরঙ্গের 5 সেকেন্ডে 50 m সরণ হলে বেগ কত হবে?$q$, 
   $q$["5 m s⁻¹", "10 m s⁻¹", "50 m s⁻¹", "250 m s⁻¹"]$q$::jsonb, 1, $q$$v=\dfrac{s}{t}=\dfrac{50}{5}=10$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1020,7 +1020,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["3.35 m", "30.03 m", "33.5 m", "3.05 m"]$q$::jsonb, 0, $q$$\lambda=\dfrac{v}{f}=\dfrac{335}{100}=3.35$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G077$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Practice"]$q$::jsonb, 377, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গের কম্পাঙ্ক কত? (শব্দের বেগ = 330 m s⁻¹)$q$, 
-  $q$["132 Hz", "66.4 Hz", "33.2 Hz", "কোনটিই নয়"]$q$::jsonb, 0, $q$চিত্রে 5 m এ দুটি পূর্ণ তরঙ্গ: $2\lambda=5$ m, $\lambda=2.5$ m। কম্পাঙ্ক $=\dfrac{v}{\lambda}=\dfrac{330}{2.5}=132$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G077.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["132 Hz", "66.4 Hz", "33.2 Hz", "কোনটিই নয়"]$q$::jsonb, 0, $q$চিত্রে 5 m এ দুটি পূর্ণ তরঙ্গ: $2\lambda=5$ m, $\lambda=2.5$ m। কম্পাঙ্ক $=\dfrac{v}{\lambda}=\dfrac{330}{2.5}=132$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G077.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G078$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Practice"]$q$::jsonb, 378, $q$mcq$q$, 
   $q$300 Hz কম্পাঙ্কে স্পন্দিত কোনো রেডিও স্পিকার থেকে উৎপন্ন শব্দ তরঙ্গের তরঙ্গদৈর্ঘ্য বায়ুতে 1.13 m হলে বায়ুতে শব্দ তরঙ্গের দ্রুতি কত?$q$, 
   $q$["345 m s⁻¹", "349 m s⁻¹", "339 m s⁻¹", "336 m s⁻¹"]$q$::jsonb, 2, $q$$v=f\lambda=300\times1.13=339$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1080,7 +1080,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["16.7 m", "16.5 m", "17.5 m", "17.6 m"]$q$::jsonb, 1, $q$$d=\dfrac{vt}{2}=\dfrac{330\times0.1}{2}=16.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G104$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 404, $q$mcq$q$, 
   $q$চিত্রে শব্দের উৎস A থেকে 25 m দূরে একটি ভবন আছে (তাপমাত্রা 24°C)। A বিন্দুতে শব্দ ফিরে আসতে কত সময় লাগবে?$q$, 
-  $q$["0.144 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$24 °C তাপমাত্রায় $v\approx344.2$ m s⁻¹। $2d=vt$ বা, $t=\dfrac{2d}{v}=\dfrac{2\times25}{344.2}=0.145$ s। শব্দের বেগ 0 °C তাপমাত্রায় 332 m s⁻¹ ধরলে সঠিক উত্তর হবে 0.144 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G104.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.144 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$24 °C তাপমাত্রায় $v\approx344.2$ m s⁻¹। $2d=vt$ বা, $t=\dfrac{2d}{v}=\dfrac{2\times25}{344.2}=0.145$ s। শব্দের বেগ 0 °C তাপমাত্রায় 332 m s⁻¹ ধরলে সঠিক উত্তর হবে 0.144 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G104.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G106$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Practice"]$q$::jsonb, 406, $q$mcq$q$, 
   $q$বাদুড়ের শ্রাব্যতার ঊর্ধ্বসীমা কত?$q$, 
   $q$["প্রায় 3,500 Hz", "প্রায় 45,000 Hz", "প্রায় 1,00,000 Hz", "প্রায় 10,000 Hz"]$q$::jsonb, 2, $q$কুকুরের শ্রাব্যতার ঊর্ধ্বসীমা প্রায় 35,000 Hz এবং বাদুড়ের প্রায় 1,00,000 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1089,7 +1089,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["347.66 m", "166 m", "175 m", "700 m"]$q$::jsonb, 0, $q$$v=330\sqrt{\dfrac{273+30}{273}}=347.66$ m s⁻¹; $h=\dfrac{vt}{2}=\dfrac{347.66\times2}{2}=347.66$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G108$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Practice"]$q$::jsonb, 408, $q$mcq$q$, 
   $q$বায়ুতে শব্দের বেগ 330 m s⁻¹। চিত্রের কূপটির গভীরতা 50 m। প্রতিধ্বনি শোনার জন্য h এর মান সর্বোচ্চ কত হতে হবে?$q$, 
-  $q$["33.5 m", "16.7 m", "16.6 m", "26.6 m"]$q$::jsonb, 0, $q$$d=\dfrac{vt}{2}=\dfrac{330\times0.1}{2}=16.5$ m; $\therefore h=50-16.5=33.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G108.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["33.5 m", "16.7 m", "16.6 m", "26.6 m"]$q$::jsonb, 0, $q$$d=\dfrac{vt}{2}=\dfrac{330\times0.1}{2}=16.5$ m; $\therefore h=50-16.5=33.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G108.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G109$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Practice", "Model test"]$q$::jsonb, 409, $q$mcq$q$, 
   $q$0° C তাপমাত্রায় বায়ুতে শব্দ 33 m দূরত্ব অতিক্রম করে কত সময়ে–$q$, 
   $q$["1 সেকেন্ডে", "0.1 সেকেন্ডে", "0.001 সেকেন্ডে", "60 সেকেন্ডে"]$q$::jsonb, 1, $q$$t=\dfrac{d}{v}=\dfrac{33}{330}=0.1$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1262,7 +1262,7 @@ i. তরঙ্গ দৈর্ঘ্য 4.44 m
 ii. B ও N সমদশাসম্পন্ন
 iii. প্রকৃতি অনুপ্রস্থ তরঙ্গ
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$চিত্রে 10 m এ $2\lambda+\dfrac{\lambda}{4}$: $\dfrac{9\lambda}{4}=10$ বা, $\lambda=\dfrac{40}{9}=4.44$ m। B ও N দুটিই তরঙ্গশীর্ষ, তাই সমদশাসম্পন্ন; তরঙ্গটি অনুপ্রস্থ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G168.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$চিত্রে 10 m এ $2\lambda+\dfrac{\lambda}{4}$: $\dfrac{9\lambda}{4}=10$ বা, $\lambda=\dfrac{40}{9}=4.44$ m। B ও N দুটিই তরঙ্গশীর্ষ, তাই সমদশাসম্পন্ন; তরঙ্গটি অনুপ্রস্থ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G168.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G169$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 469, $q$mcq$q$, 
   $q$শব্দ তরঙ্গের বিস্তার–
 i. বেশি হলে তীব্রতা বেশি হবে
@@ -1295,7 +1295,7 @@ iii. তরঙ্গশীর্ষ ও তরঙ্গপাদ সৃষ্ট
   $q$চিত্রে উৎস S থেকে প্রতিফলক পৃষ্ঠের দূরত্ব 30 m, বায়ুর তাপমাত্রা θ = 20° C এবং 0° C তাপমাত্রায় শব্দের বেগ 330 m s⁻¹।
 
 উৎস হতে প্রতিফলক পৃষ্ঠে যেতে শব্দের কত সময় লাগবে?$q$, 
-  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$20 °C তাপমাত্রায় $v=330\sqrt{\dfrac{273+20}{273}}=341.87$ m s⁻¹; $t=\dfrac{s}{v}=\dfrac{30}{341.87}=0.088$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$20 °C তাপমাত্রায় $v=330\sqrt{\dfrac{273+20}{273}}=341.87$ m s⁻¹; $t=\dfrac{s}{v}=\dfrac{30}{341.87}=0.088$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G174$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 474, $q$mcq$q$, 
   $q$চিত্রে উৎস S থেকে প্রতিফলক পৃষ্ঠের দূরত্ব 30 m, বায়ুর তাপমাত্রা θ = 20° C এবং 0° C তাপমাত্রায় শব্দের বেগ 330 m s⁻¹।
 
@@ -1304,12 +1304,12 @@ i. C বিন্দু থেকে শোনা যাবে না
 ii. B বিন্দু থেকে শোনা যাবে
 iii. A বিন্দুতে শুনতে 0.117 s সময় লাগে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) C বিন্দুতে $t=\dfrac{2\times16.5}{341.87}=0.0965<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (ii) B বিন্দুতে $t=\dfrac{2\times17}{341.87}=0.0995<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (iii) A বিন্দুতে $t=\dfrac{2\times20}{341.87}=0.117$ s। অতএব (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) C বিন্দুতে $t=\dfrac{2\times16.5}{341.87}=0.0965<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (ii) B বিন্দুতে $t=\dfrac{2\times17}{341.87}=0.0995<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (iii) A বিন্দুতে $t=\dfrac{2\times20}{341.87}=0.117$ s। অতএব (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G175$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 475, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির কম্পাঙ্ক f = 100 Hz।
 
 তরঙ্গটির পর্যায়কাল কত?$q$, 
-  $q$["0.001 s", "0.01 s", "0.1 s", "250 s"]$q$::jsonb, 1, $q$$T=\dfrac{1}{f}=\dfrac{1}{100}=0.01$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G175.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.001 s", "0.01 s", "0.1 s", "250 s"]$q$::jsonb, 1, $q$$T=\dfrac{1}{f}=\dfrac{1}{100}=0.01$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G175.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G176$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 476, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির কম্পাঙ্ক f = 100 Hz।
 
@@ -1318,52 +1318,52 @@ i. তরঙ্গদৈর্ঘ্য 4 m
 ii. বেগ 4000 m s⁻¹
 iii. A, B ও C বিন্দুতে তরঙ্গটির দশা ভিন্ন
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(i) $\lambda=\dfrac{8}{2}=4$ m। (ii) $v=f\lambda=100\times4=400$ m s⁻¹। (iii) A, B ও C বিন্দুতে তরঙ্গটির দশা ভিন্ন।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G175.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(i) $\lambda=\dfrac{8}{2}=4$ m। (ii) $v=f\lambda=100\times4=400$ m s⁻¹। (iii) A, B ও C বিন্দুতে তরঙ্গটির দশা ভিন্ন।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G175.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G177$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 477, $q$mcq$q$, 
   $q$উপরের তরঙ্গটির কম্পাঙ্ক কত হবে?$q$, 
-  $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$পূর্ণ স্পন্দন সংখ্যা N = 2, t = 0.02 s; $f=\dfrac{N}{t}=\dfrac{2}{0.02}=100$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G177.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$পূর্ণ স্পন্দন সংখ্যা N = 2, t = 0.02 s; $f=\dfrac{N}{t}=\dfrac{2}{0.02}=100$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G177.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G178$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 478, $q$mcq$q$, 
   $q$উদ্দীপকের ক্ষেত্রে–
 i. R, N এর মধ্যকার দূরত্ব $\dfrac{\lambda}{2}$ হবে
 ii. তরঙ্গটি অনুপ্রস্থ তরঙ্গ
 iii. P, P₁ কণাটি সম্পূর্ণ বিপরীত দশা সম্পন্ন
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$(i) RN অর্ধতরঙ্গ নির্দেশ করে, এর দৈর্ঘ্য $\dfrac{\lambda}{2}$। (ii) তরঙ্গে মাধ্যমের কণাগুলো স্পন্দনের দিকের সাথে সমকোণে অগ্রসর হয়েছে। (iii) P ও P₁ সমদশায় অবস্থিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G177.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$(i) RN অর্ধতরঙ্গ নির্দেশ করে, এর দৈর্ঘ্য $\dfrac{\lambda}{2}$। (ii) তরঙ্গে মাধ্যমের কণাগুলো স্পন্দনের দিকের সাথে সমকোণে অগ্রসর হয়েছে। (iii) P ও P₁ সমদশায় অবস্থিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G177.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G179$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 479, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির ক্ষেত্রে–
 
 তরঙ্গটির কম্পাঙ্ক কত?$q$, 
-  $q$["0.25 Hz", "0.5 Hz", "0.625 Hz", "1.6 Hz"]$q$::jsonb, 2, $q$4 s এ 2.5টি পূর্ণ তরঙ্গ। $f=\dfrac{N}{t}=\dfrac{2.5}{4}=0.625$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G179.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.25 Hz", "0.5 Hz", "0.625 Hz", "1.6 Hz"]$q$::jsonb, 2, $q$4 s এ 2.5টি পূর্ণ তরঙ্গ। $f=\dfrac{N}{t}=\dfrac{2.5}{4}=0.625$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G179.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G180$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 480, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির ক্ষেত্রে–
 
 উদ্দীপকে উল্লিখিত তরঙ্গটির বেগ কত?$q$, 
-  $q$["1 m s⁻¹", "1.28 m s⁻¹", "2 m s⁻¹", "16 m s⁻¹"]$q$::jsonb, 2, $q$$\lambda+\dfrac{\lambda}{4}=4$ বা, $\dfrac{5\lambda}{4}=4$ $\therefore\lambda=\dfrac{16}{5}$ m; $v=f\lambda=\dfrac{5}{8}\times\dfrac{16}{5}=2$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G179.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["1 m s⁻¹", "1.28 m s⁻¹", "2 m s⁻¹", "16 m s⁻¹"]$q$::jsonb, 2, $q$$\lambda+\dfrac{\lambda}{4}=4$ বা, $\dfrac{5\lambda}{4}=4$ $\therefore\lambda=\dfrac{16}{5}$ m; $v=f\lambda=\dfrac{5}{8}\times\dfrac{16}{5}=2$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G179.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G181$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 481, $q$mcq$q$, 
   $q$উদ্দীপকের তরঙ্গটির তরঙ্গদৈর্ঘ্য কত সে. মি.?$q$, 
-  $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$10 cm এ 2.5টি তরঙ্গ। $\lambda=\dfrac{10}{5}\times2=4$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$10 cm এ 2.5টি তরঙ্গ। $\lambda=\dfrac{10}{5}\times2=4$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G182$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 482, $q$mcq$q$, 
   $q$চিত্রের কোন বিন্দুতে তরঙ্গ সৃষ্টিকারী কণার শক্তি সর্বাধিক?
 i. A, Q
 ii. P, R
 iii. M, C
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i", "ii", "iii", "i, iii"]$q$::jsonb, 2, $q$শক্তি বিস্তারের বর্গের সমানুপাতিক। M এবং C বিন্দুতে বিস্তার সর্বাধিক তাই শক্তি সর্বাধিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i", "ii", "iii", "i, iii"]$q$::jsonb, 2, $q$শক্তি বিস্তারের বর্গের সমানুপাতিক। M এবং C বিন্দুতে বিস্তার সর্বাধিক তাই শক্তি সর্বাধিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G183$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 483, $q$mcq$q$, 
   $q$চিত্রে S শব্দের উৎস থেকে বায়ুতে 340 m/s বেগে শব্দ তরঙ্গ চলছে; পাশাপাশি দুটি সংকোচনের দূরত্ব 0.8 m।
 
 S উৎসের কম্পাঙ্ক কত হার্জ?$q$, 
-  $q$["850", "425", "273", "136"]$q$::jsonb, 1, $q$$f=\dfrac{v}{\lambda}=\dfrac{340}{0.8}=425$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G183.png$q$, $q$[{"b": "Rajshahi", "y": 2022}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["850", "425", "273", "136"]$q$::jsonb, 1, $q$$f=\dfrac{v}{\lambda}=\dfrac{340}{0.8}=425$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G183.png$q$, $q$[{"b": "Rajshahi", "y": 2022}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G185$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Model test"]$q$::jsonb, 485, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির A থেকে D তে পৌঁছাতে 0.1 s সময় লাগে।
 
 নিচের কোনটি সঠিক?$q$, 
-  $q$["উক্ত তরঙ্গটি অনুপ্রস্থ তরঙ্গ", "তরঙ্গটির তরঙ্গদৈর্ঘ্য 36 m", "AD দূরত্ব তরঙ্গদৈর্ঘ্য λ এর তিনগুণ", "B ও C বিন্দু সমদশা সম্পন্ন"]$q$::jsonb, 2, $q$চিত্রে তিনটি পূর্ণ স্পন্দন আছে। তরঙ্গটি একটি অনুদৈর্ঘ্য তরঙ্গ। $3\lambda=36$ m $\therefore\lambda=12$ m। A ও B সমদশা সম্পন্ন।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G185.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["উক্ত তরঙ্গটি অনুপ্রস্থ তরঙ্গ", "তরঙ্গটির তরঙ্গদৈর্ঘ্য 36 m", "AD দূরত্ব তরঙ্গদৈর্ঘ্য λ এর তিনগুণ", "B ও C বিন্দু সমদশা সম্পন্ন"]$q$::jsonb, 2, $q$চিত্রে তিনটি পূর্ণ স্পন্দন আছে। তরঙ্গটি একটি অনুদৈর্ঘ্য তরঙ্গ। $3\lambda=36$ m $\therefore\lambda=12$ m। A ও B সমদশা সম্পন্ন।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G185.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G186$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Model test"]$q$::jsonb, 486, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির A থেকে D তে পৌঁছাতে 0.1 s সময় লাগে।
 
 তরঙ্গটির কম্পাঙ্ক কত?$q$, 
-  $q$["10 Hz", "27.5 Hz", "27.66 Hz", "30 Hz"]$q$::jsonb, 3, $q$$f=\dfrac{N}{t}=\dfrac{3}{0.1}=30$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G185.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["10 Hz", "27.5 Hz", "27.66 Hz", "30 Hz"]$q$::jsonb, 3, $q$$f=\dfrac{N}{t}=\dfrac{3}{0.1}=30$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G185.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G187$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 487, $q$mcq$q$, 
   $q$একজন বালক 18 m গভীরতাবিশিষ্ট একটি কূপের কাছে দাঁড়িয়ে শব্দ উৎপন্ন করলো।
 
@@ -1378,17 +1378,17 @@ S উৎসের কম্পাঙ্ক কত হার্জ?$q$,
   $q$চিত্রের তরঙ্গটি (6 sec এ 12 m) এর ক্ষেত্রে–
 
 কম্পাঙ্ক কত?$q$, 
-  $q$["0.25 Hz", "0.5 Hz", "2 Hz", "4 Hz"]$q$::jsonb, 0, $q$$\dfrac{3T}{2}=6$ s বা, $T=4$ s; $f=\dfrac{1}{T}=0.25$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G189.png$q$, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল, খুলনা"]$q$::jsonb),
+  $q$["0.25 Hz", "0.5 Hz", "2 Hz", "4 Hz"]$q$::jsonb, 0, $q$$\dfrac{3T}{2}=6$ s বা, $T=4$ s; $f=\dfrac{1}{T}=0.25$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G189.png$q$, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল, খুলনা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G190$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 490, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটি (6 sec এ 12 m) এর ক্ষেত্রে–
 
 এক মিনিটে তরঙ্গটি কত দূরত্ব অতিক্রম করবে?$q$, 
-  $q$["60 m", "120 m", "180 m", "240 m"]$q$::jsonb, 1, $q$$\dfrac{3\lambda}{2}=12$ m বা, $\lambda=8$ m; $v=f\lambda=0.25\times8=2$ m s⁻¹; $s=vt=2\times60=120$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G189.png$q$, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল, খুলনা"]$q$::jsonb),
+  $q$["60 m", "120 m", "180 m", "240 m"]$q$::jsonb, 1, $q$$\dfrac{3\lambda}{2}=12$ m বা, $\lambda=8$ m; $v=f\lambda=0.25\times8=2$ m s⁻¹; $s=vt=2\times60=120$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G189.png$q$, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল, খুলনা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G191$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 491, $q$mcq$q$, 
   $q$লেখচিত্রটি লক্ষ কর (তরঙ্গের বেগ 300 m/s)।
 
 তরঙ্গটির কম্পাঙ্ক কত হার্জ?$q$, 
-  $q$["40", "60", "120", "140"]$q$::jsonb, 1, $q$$\dfrac{3\lambda}{2}=7.5$ m বা, $\lambda=5$ m; $f=\dfrac{v}{\lambda}=\dfrac{300}{5}=60$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G191.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["40", "60", "120", "140"]$q$::jsonb, 1, $q$$\dfrac{3\lambda}{2}=7.5$ m বা, $\lambda=5$ m; $f=\dfrac{v}{\lambda}=\dfrac{300}{5}=60$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G191.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G192$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 492, $q$mcq$q$, 
   $q$লেখচিত্রটি লক্ষ কর (তরঙ্গের বেগ 300 m/s)।
 
@@ -1397,17 +1397,17 @@ i. মাধ্যমের কণাগুলোর দিক ও তরঙ্�
 ii. P, Q, R কণাগুলোর দশা একই
 iii. D, E, F কণাগুলোর বেগ একই
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$তরঙ্গটি অনুপ্রস্থ, তাই কণাগুলোর কম্পনের দিক ও তরঙ্গ প্রবাহের দিক লম্ব। P, Q, R একই দশায় এবং D, E, F (তরঙ্গপাদ) কণাগুলোর বেগ একই।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G191.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$তরঙ্গটি অনুপ্রস্থ, তাই কণাগুলোর কম্পনের দিক ও তরঙ্গ প্রবাহের দিক লম্ব। P, Q, R একই দশায় এবং D, E, F (তরঙ্গপাদ) কণাগুলোর বেগ একই।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G191.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G193$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 493, $q$mcq$q$, 
   $q$নিচের চিত্রটি দেখ (3 s এ তরঙ্গটি 6 m যায়)।
 
 পর্যায়কাল কত?$q$, 
-  $q$["0.5 s", "1 s", "1.5 s", "2 s"]$q$::jsonb, 3, $q$N = 1.5, t = 3 s; $T=\dfrac{t}{N}=\dfrac{3}{1.5}=2$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G193.png$q$, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
+  $q$["0.5 s", "1 s", "1.5 s", "2 s"]$q$::jsonb, 3, $q$N = 1.5, t = 3 s; $T=\dfrac{t}{N}=\dfrac{3}{1.5}=2$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G193.png$q$, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G194$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 494, $q$mcq$q$, 
   $q$নিচের চিত্রটি দেখ (3 s এ তরঙ্গটি 6 m যায়)।
 
 1 মিনিটে তরঙ্গটি কত দূরত্ব অতিক্রম করবে?$q$, 
-  $q$["60 m", "90 m", "120 m", "150 m"]$q$::jsonb, 2, $q$$\lambda+\dfrac{\lambda}{2}=6$ m $\therefore\lambda=4$ m; $v=\dfrac{\lambda}{T}=\dfrac{4}{2}=2$ m s⁻¹; $s=vt=2\times60=120$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G193.png$q$, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
+  $q$["60 m", "90 m", "120 m", "150 m"]$q$::jsonb, 2, $q$$\lambda+\dfrac{\lambda}{2}=6$ m $\therefore\lambda=4$ m; $v=\dfrac{\lambda}{T}=\dfrac{4}{2}=2$ m s⁻¹; $s=vt=2\times60=120$ m$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G193.png$q$, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G195$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 495, $q$mcq$q$, 
   $q$পানিতে 1 kHz কম্পাঙ্কের একটি শব্দের বেগ 1493 m s⁻¹ এবং লোহায় বেগ 5130 m/s।
 
@@ -1426,52 +1426,52 @@ iii. বিস্তার 0.06 m
   $q$চিত্রে S শব্দ উৎস, A, B এবং C বিন্দুতে তিনজন শ্রোতার অবস্থান এবং R প্রতিফলক পৃষ্ঠ নির্দেশ করে। বায়ুর তাপমাত্রা 30 °C।
 
 A শ্রোতার প্রতিধ্বনি শুনতে কত সময় লাগবে?$q$, 
-  $q$["0.10 s", "0.13 s", "0.14 s", "0.15 s"]$q$::jsonb, 2, $q$$v_2=\sqrt{\dfrac{303}{273}}\times330=347.66$ m s⁻¹; A থেকে R এর দূরত্ব 25 m; $t=\dfrac{2d}{v}=\dfrac{2\times25}{347.66}=0.14$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G197.png$q$, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+  $q$["0.10 s", "0.13 s", "0.14 s", "0.15 s"]$q$::jsonb, 2, $q$$v_2=\sqrt{\dfrac{303}{273}}\times330=347.66$ m s⁻¹; A থেকে R এর দূরত্ব 25 m; $t=\dfrac{2d}{v}=\dfrac{2\times25}{347.66}=0.14$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G197.png$q$, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G198$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 498, $q$mcq$q$, 
   $q$চিত্রে S শব্দ উৎস, A, B এবং C বিন্দুতে তিনজন শ্রোতার অবস্থান এবং R প্রতিফলক পৃষ্ঠ নির্দেশ করে। বায়ুর তাপমাত্রা 30 °C।
 
 কোন কোন অবস্থানে শ্রোতা প্রতিধ্বনি শুনতে পাবে?$q$, 
-  $q$["A, B", "B, C", "A, C", "A, B, C"]$q$::jsonb, 0, $q$প্রতিধ্বনি শোনার ন্যূনতম দূরত্ব প্রায় 16.5–17.4 m। A (25 m) ও B (20 m) এর দূরত্ব এর বেশি, C (9 m) এর কম। $\therefore$ A ও B অবস্থান থেকে প্রতিধ্বনি শুনতে পাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G197.png$q$, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+  $q$["A, B", "B, C", "A, C", "A, B, C"]$q$::jsonb, 0, $q$প্রতিধ্বনি শোনার ন্যূনতম দূরত্ব প্রায় 16.5–17.4 m। A (25 m) ও B (20 m) এর দূরত্ব এর বেশি, C (9 m) এর কম। $\therefore$ A ও B অবস্থান থেকে প্রতিধ্বনি শুনতে পাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G197.png$q$, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G199$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 499, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গে AB = 50 cm, f = 525 Hz।
 
 তরঙ্গটির তরঙ্গদৈর্ঘ্য কত?$q$, 
-  $q$["50 cm", "75 cm", "100 cm", "150 cm"]$q$::jsonb, 2, $q$$\dfrac{\lambda}{2}=50$ cm $\therefore\lambda=100$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G199.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["50 cm", "75 cm", "100 cm", "150 cm"]$q$::jsonb, 2, $q$$\dfrac{\lambda}{2}=50$ cm $\therefore\lambda=100$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G199.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G200$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 500, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গে AB = 50 cm, f = 525 Hz।
 
 তরঙ্গটির তরঙ্গবেগ কত?$q$, 
-  $q$["262.5 m s⁻¹", "189 m s⁻¹", "555.2 m s⁻¹", "525 m s⁻¹"]$q$::jsonb, 3, $q$$v=f\lambda=525\times1=525$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G199.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["262.5 m s⁻¹", "189 m s⁻¹", "555.2 m s⁻¹", "525 m s⁻¹"]$q$::jsonb, 3, $q$$v=f\lambda=525\times1=525$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G199.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G201$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 501, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গের কম্পাঙ্ক f = 300 Hz।
 
 চিত্রে তরঙ্গটির বেগ কত?$q$, 
-  $q$["180 m s⁻¹", "332 m s⁻¹", "350 m s⁻¹", "360 m s⁻¹"]$q$::jsonb, 3, $q$$\dfrac{\lambda}{2}=60$ cm বা, $\lambda=1.2$ m; $v=f\lambda=300\times1.2=360$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G201.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  $q$["180 m s⁻¹", "332 m s⁻¹", "350 m s⁻¹", "360 m s⁻¹"]$q$::jsonb, 3, $q$$\dfrac{\lambda}{2}=60$ cm বা, $\lambda=1.2$ m; $v=f\lambda=300\times1.2=360$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G201.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G202$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 502, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গের কম্পাঙ্ক f = 300 Hz।
 
 তরঙ্গটির কণাগুলো তরঙ্গ দিকের সাথে কীভাবে স্পন্দিত হয়?$q$, 
-  $q$["30° কোণে", "45° কোণে", "সমকোণে", "সমান্তরাল কোণে"]$q$::jsonb, 2, $q$তরঙ্গটি একটি অনুপ্রস্থ তরঙ্গ যার কণাগুলো তরঙ্গ দিকের সাথে লম্বভাবে অর্থাৎ সমকোণে স্পন্দিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G201.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  $q$["30° কোণে", "45° কোণে", "সমকোণে", "সমান্তরাল কোণে"]$q$::jsonb, 2, $q$তরঙ্গটি একটি অনুপ্রস্থ তরঙ্গ যার কণাগুলো তরঙ্গ দিকের সাথে লম্বভাবে অর্থাৎ সমকোণে স্পন্দিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G201.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G203$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 503, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গের বেগ 500 m/s।
 
 চিত্রে প্রদর্শিত তরঙ্গের তরঙ্গ দৈর্ঘ্য কত?$q$, 
-  $q$["5 cm", "4 cm", "3 cm", "2 cm"]$q$::jsonb, 1, $q$$\dfrac{5\lambda}{4}=5$ cm বা, $\lambda=4$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G203.png$q$, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+  $q$["5 cm", "4 cm", "3 cm", "2 cm"]$q$::jsonb, 1, $q$$\dfrac{5\lambda}{4}=5$ cm বা, $\lambda=4$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G203.png$q$, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G204$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 504, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গের বেগ 500 m/s।
 
 তরঙ্গটির কম্পাঙ্ক কত?$q$, 
-  $q$["125000 Hz", "10000 Hz", "12500 Hz", "15015 Hz"]$q$::jsonb, 2, $q$$f=\dfrac{v}{\lambda}=\dfrac{500}{0.04}=12500$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G203.png$q$, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+  $q$["125000 Hz", "10000 Hz", "12500 Hz", "15015 Hz"]$q$::jsonb, 2, $q$$f=\dfrac{v}{\lambda}=\dfrac{500}{0.04}=12500$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G203.png$q$, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G205$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 505, $q$mcq$q$, 
   $q$চিত্রে A হতে B তে পৌঁছাতে তরঙ্গটির 0.06 s সময় লাগে।
 
 তরঙ্গটির তরঙ্গ দৈর্ঘ্য কত?$q$, 
-  $q$["12 cm", "15 cm", "18 cm", "20 cm"]$q$::jsonb, 0, $q$$\dfrac{3\lambda}{4}=9$ cm বা, $3\lambda=36$ cm $\therefore\lambda=12$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G205.png$q$, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+  $q$["12 cm", "15 cm", "18 cm", "20 cm"]$q$::jsonb, 0, $q$$\dfrac{3\lambda}{4}=9$ cm বা, $3\lambda=36$ cm $\therefore\lambda=12$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G205.png$q$, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G206$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Board & school"]$q$::jsonb, 506, $q$mcq$q$, 
   $q$চিত্রে A হতে B তে পৌঁছাতে তরঙ্গটির 0.06 s সময় লাগে।
 
 তরঙ্গটির 35 টি পূর্ণ স্পন্দনে কত সময় লাগবে?$q$, 
-  $q$["10 sec", "12 sec", "0.012 sec", "1.4 sec"]$q$::jsonb, 3, $q$$T=\dfrac{t}{N}=\dfrac{0.06}{1.5}=0.04$ s; সময় $=T\times N'=0.04\times35=1.4$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G205.png$q$, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+  $q$["10 sec", "12 sec", "0.012 sec", "1.4 sec"]$q$::jsonb, 3, $q$$T=\dfrac{t}{N}=\dfrac{0.06}{1.5}=0.04$ s; সময় $=T\times N'=0.04\times35=1.4$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G205.png$q$, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G207$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Practice"]$q$::jsonb, 507, $q$mcq$q$, 
   $q$ঢাকা বেতার কেন্দ্রে মিডিয়াম ওয়েভে 630 kHz এ অনুষ্ঠান সম্প্রচার করে।
 
@@ -1503,7 +1503,7 @@ A শ্রোতার প্রতিধ্বনি শুনতে কত �
   $q$["45°", "90°", "0°", "30°"]$q$::jsonb, 1, $q$রেডিও তরঙ্গ তড়িৎ চৌম্বক তরঙ্গ, যা অনুপ্রস্থ; তাই কম্পনের দিক সঞ্চালনের দিকের সাথে 90° কোণ তৈরি করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G215$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 515, $q$mcq$q$, 
   $q$একই দশা সম্পন্ন বিন্দুগুলোর ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
-  $q$["A, B, D", "A, A', A''", "A', B', C'", "A'', B'', D''"]$q$::jsonb, 1, $q$A, A' ও A'' তিনটিই তরঙ্গশীর্ষ, তাই এরা একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G215.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["A, B, D", "A, A', A''", "A', B', C'", "A'', B'', D''"]$q$::jsonb, 1, $q$A, A' ও A'' তিনটিই তরঙ্গশীর্ষ, তাই এরা একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G215.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G216$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 516, $q$mcq$q$, 
   $q$দুটি সুরশলাকার কম্পাঙ্ক 200 Hz ও 600 Hz শলাকা দুটি হতে প্রাপ্ত তরঙ্গ দৈর্ঘ্যের অনুপাত কত?$q$, 
   $q$["2 : 1", "1 : 3", "3 : 1", "4 : 2"]$q$::jsonb, 2, $q$$\dfrac{\lambda_1}{\lambda_2}=\dfrac{f_2}{f_1}=\dfrac{600}{200}=3:1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বি. এ. এফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
@@ -1732,7 +1732,7 @@ i. তাপমাত্রা বৃদ্ধি পাবে
 ii. বায়ুর আর্দ্রতা বৃদ্ধি পাবে
 iii. বায়ুর চাপ বৃদ্ধি পাবে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["ii ও iii", "i ও iii", "ii", "i ও ii"]$q$::jsonb, 3, $q$তাপমাত্রা ও আর্দ্রতা বাড়লে বায়ুতে শব্দের বেগ বাড়ে; চাপের উপর শব্দের বেগ নির্ভর করে না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/G270.png$q$, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["ii ও iii", "i ও iii", "ii", "i ও ii"]$q$::jsonb, 3, $q$তাপমাত্রা ও আর্দ্রতা বাড়লে বায়ুতে শব্দের বেগ বাড়ে; চাপের উপর শব্দের বেগ নির্ভর করে না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G270.png$q$, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G271$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Practice"]$q$::jsonb, 571, $q$mcq$q$, 
   $q$পানিতে সৃষ্ট একটি শব্দের তরঙ্গ দৈর্ঘ্য 8.75 cm এবং বায়ু ও পানিতে শব্দ তরঙ্গের দ্রুতি যথাক্রমে 330 m s⁻¹ এবং 1452.5 m s⁻¹।
 

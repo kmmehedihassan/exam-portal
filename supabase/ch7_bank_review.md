@@ -96,4 +96,8 @@
 
 ## Diagrams
 
-101 diagrams are redrawn from the book (samples/ch7/). Several redraws are marked as drafts in the source: compare them with the book before an important exam.
+86 diagrams for short questions and CQs are redrawn from the book (samples/ch7/). Several redraws are marked as drafts in the source: compare them with the book before an important exam.
+
+## MCQ figures
+
+All 38 MCQ figures are drawn fresh (samples/ch7/mcq/) from the numbers in each question. The book's figure for guide questions 179–180 mixes a distance scale (4 m over 1¼ waves) with a time axis (2.5 waves in 4 s); the redraw keeps both, as in the book. Book questions 77–78: the label "Q = 20°C" is corrected to θ = 20°C.
