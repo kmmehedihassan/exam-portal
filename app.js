@@ -2385,7 +2385,7 @@ Marks: 1, 2, 3, 4
       const lv = level(t.rate);
       const mcqN = t.right + t.wrong + t.mcq_skipped;
       return `<div class="tp-item" id="tp-${i}">
-        <div class="tp-row lv-${lv}" title="${esc(`${name(t.topic)}: ${fmtNum(t.earned)} / ${fmtNum(t.possible)} marks`)}">
+        <div class="tp-row lv-${lv}" data-rank="${bn(i + 1)}" title="${esc(`${name(t.topic)}: ${fmtNum(t.earned)} / ${fmtNum(t.possible)} marks`)}">
           <div class="tp-name"><b>${esc(name(t.topic))}</b><span class="muted sm">${bn(t.questions)} question(s) · ${fmtNum(t.marks)} marks</span></div>
           <div class="an-track"><div class="an-fill" style="width:${t.rate == null ? 0 : Math.round(t.rate * 100)}%"></div></div>
           <div class="tp-val">${pct(t.rate)}<span class="tp-lv">${LEVEL_TXT[lv]}</span></div>
@@ -2399,7 +2399,7 @@ Marks: 1, 2, 3, 4
     const studentTable = () => {
       if (onlyUntagged || !students.length) return '';
       const cols = topics;
-      return `<div class="row-between"><h2>Students × topics</h2><span class="muted sm">Red cell = below 50%</span></div>
+      return `<div class="card an-table-card"><div class="row-between"><h2>Students × topics</h2><span class="an-legend"><i class="lv-low"></i>below 50% <i class="lv-mid"></i>50–74% <i class="lv-good"></i>75%+</span></div>
         <div class="table-wrap"><table class="tp-table">
           <thead><tr><th>Name</th><th>Roll</th>${cols.map(t => `<th>${esc(name(t.topic))}</th>`).join('')}<th>Weakest</th></tr></thead>
           <tbody>${students.map(s => {
@@ -2408,24 +2408,31 @@ Marks: 1, 2, 3, 4
             return `<tr><td>${esc(s.full_name)}</td><td>${esc(s.roll)}</td>
               ${cells.map(x => `<td class="cell lv-${level(x.r)}" title="${esc(`${name(x.t.topic)}: ${x.c.possible == null ? 'Marks pending' : `${fmtNum(x.c.earned)} / ${fmtNum(x.c.possible)}`}`)}">${pct(x.r)}</td>`).join('')}
               <td>${worst && worst.r < 0.75 ? esc(name(worst.t.topic)) : '—'}</td></tr>`;
-          }).join('')}</tbody></table></div>`;
+          }).join('')}</tbody></table></div></div>`;
     };
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/t/results/${examId}">← Results</a></p>
-      <h1>${esc(exam.title)} <span class="h-tag">Topic analysis</span></h1>
-      <div class="stats">
+      <section class="an-hero">
+        <div class="an-hero-main">
+          <span class="an-kicker">📊 Topic analysis</span>
+          <h1>${esc(exam.title)}</h1>
+          <p>See which topics the class understood and which need re-teaching.</p>
+        </div>
+        <div class="an-ring-wrap"><div class="ring an-ring" style="--p:${Math.round((rateOf(sumE, sumP) || 0) * 100)}"><span><b>${pct(rateOf(sumE, sumP))}</b><small>class average</small></span></div></div>
+      </section>
+      <div class="stats an-stats">
         <div class="stat"><div class="v">${bn(N)}</div><div class="k">Students finished</div></div>
-        <div class="stat"><div class="v">${pct(rateOf(sumE, sumP))}</div><div class="k">Average across all topics</div></div>
-        <div class="stat bad"><div class="v">${bn(weak.length)}</div><div class="k">Topics below 50%</div></div>
+        <div class="stat"><div class="v">${bn(topics.length)}</div><div class="k">Topics in this exam</div></div>
+        <div class="stat ${weak.length ? 'bad' : 'ok'}"><div class="v">${bn(weak.length)}</div><div class="k">Topics below 50%</div></div>
       </div>
       ${onlyUntagged ? `<p class="warn">No question in this exam has a topic. Edit the questions and give each one a topic to see results by topic here.</p>` : ''}
       ${!N ? '<p class="muted">Nobody has finished the exam yet — the analysis appears here once they do.</p>' : `
-      ${weak.length ? `<div class="card"><h3>Needs re-teaching</h3>
-        <p class="muted sm">The class averaged below 50% on these topics (weakest first):</p>
-        <div class="chips">${weak.map(t => `<a class="chip" href="#" data-jump="${topics.indexOf(t)}">${esc(name(t.topic))} · ${pct(t.rate)}</a>`).join('')}</div></div>`
-        : '<div class="card"><p>✓ No topic has a class average below 50%.</p></div>'}
-      <div class="card"><div class="row-between"><h2>Results by topic</h2><span class="muted sm">Weakest first · unmarked scripts are left out</span></div>
+      ${weak.length ? `<div class="card an-alert"><div class="an-alert-ic" aria-hidden="true">⚠️</div><div><h3>Needs re-teaching</h3>
+        <p class="muted sm">The class averaged below 50% on these topics (weakest first). Tap one to see its details.</p>
+        <div class="chips">${weak.map(t => `<a class="chip" href="#" data-jump="${topics.indexOf(t)}">${esc(name(t.topic))} <b>${pct(t.rate)}</b></a>`).join('')}</div></div></div>`
+        : '<div class="card an-alert an-good"><div class="an-alert-ic" aria-hidden="true">🎉</div><div><h3>Looking good</h3><p class="muted sm">No topic has a class average below 50%.</p></div></div>'}
+      <div class="card an-topics"><div class="row-between"><h2>Results by topic</h2><span class="muted sm">Weakest first · unmarked scripts are left out</span></div>
         <div class="tp-list">${topics.map(topicRow).join('')}</div></div>
       ${studentTable()}`}`;
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('tp-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'center' }); });
