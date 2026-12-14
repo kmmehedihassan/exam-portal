@@ -247,22 +247,27 @@
         <li><span class="fi">📚</span><div><b>Question bank</b><span>Board and school questions, chapter by chapter.</span></div></li>
         <li><span class="fi">📈</span><div><b>Progress graphs</b><span>See your weak topics and how you improve.</span></div></li>
       </ul>
+      <div class="auth-float" aria-hidden="true">
+        <div class="af-card af-score"><div class="ring" style="--p:86"><span><b>86%</b></span></div><div><b>Great result!</b><small>Chapter 6 · 32 questions</small></div></div>
+        <div class="af-card af-streak"><span>🔥</span><div><b>12 answered today</b><small>Keep the streak going</small></div></div>
+      </div>
     </section>
     <div class="auth card">
+      <div class="auth-logo" aria-hidden="true">🎓</div>
       <h2 class="center">Welcome</h2>
       <p class="muted center sm">Once you log in, you stay logged in on this phone/computer.</p>
       <div class="role-pick" role="radiogroup" aria-label="I am a">
-        <button type="button" data-role="student" role="radio">🎓 Student</button>
-        <button type="button" data-role="teacher" role="radio">🧑‍🏫 Teacher</button></div>
+        <button type="button" data-role="student" role="radio"><span class="rp-ic">🎓</span><span><b>Student</b><small>Take exams &amp; practise</small></span></button>
+        <button type="button" data-role="teacher" role="radio"><span class="rp-ic">🧑‍🏫</span><span><b>Teacher</b><small>Create &amp; mark exams</small></span></button></div>
       <div class="tabs"><button class="tab active" data-t="in">Log in</button><button class="tab" data-t="up">New account</button></div>
       <form id="f-in">
         <label>Email<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
-        <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
-        <button class="btn primary block">Log in</button>
+        <label>Password<span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-eye" aria-label="Show password">👁</button></span></label>
+        <button class="btn primary block">Log in →</button>
       </form>
       <form id="f-up" hidden>
         <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label>Password (at least 6 characters)<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
+        <label>Password (at least 6 characters)<span class="pw-wrap"><input type="password" name="password" minlength="6" required autocomplete="new-password"><button type="button" class="pw-eye" aria-label="Show password">👁</button></span></label>
         <p class="muted sm" id="up-next"></p>
         <button class="btn primary block">Create account</button>
       </form>
@@ -275,6 +280,8 @@
                                                   : "Next you'll choose a username and enter your name and roll.";
     };
     $$('.role-pick button').forEach(b => b.onclick = () => setRole(b.dataset.role));
+    $$('.pw-eye').forEach(b => b.onclick = () => { const i = b.previousElementSibling, show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); i.focus(); });
     setRole(wantRole.get());
     $$('.tab').forEach(b => b.onclick = () => {
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
