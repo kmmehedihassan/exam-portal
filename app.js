@@ -1968,17 +1968,31 @@ Marks: 1, 2, 3, 4
         const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0, types: {} };
         c.n++; c.types[bankType(r)] = (c.types[bankType(r)] || 0) + 1; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
       const list = Object.values(chs);
+      const tot = list.reduce((x, c) => x + c.n, 0), tried = list.reduce((x, c) => x + c.tried, 0), right = list.reduce((x, c) => x + c.right, 0);
       app.innerHTML = `
         <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
-        <h1>📚 Question bank</h1>
-        <p class="muted">Practise chapter by chapter with board and school exam questions: MCQs show the answer as soon as you tap, short questions and CQs let you check your own answer.</p>
+        <section class="dash-hero qb-hero">
+          <div class="qb-hero-txt"><span class="dash-date">Practice</span>
+            <h1>📚 Question bank</h1>
+            <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div>
+          <div class="qb-hero-stats">
+            <div><b>${list.length}</b><span>chapter${list.length === 1 ? '' : 's'}</span></div>
+            <div><b>${tot}</b><span>questions</span></div>
+            ${teacher ? '' : `<div><b>${tried}</b><span>practised</span></div><div><b>${tried ? Math.round(right / tried * 100) + '%' : '–'}</b><span>correct</span></div>`}
+          </div>
+        </section>
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
+          const a = actOf[c.subject + '/' + c.chapter_no];
           return `<div class="qb-ch-wrap"><a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
-            <span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
-            <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b>
-            <span class="muted sm">${Object.keys(c.types).length > 1 ? BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `${c.types[t]} ${l}`).join(' · ') : `${c.n} questions`} · ${c.tried} practised${c.tried ? ` · ${Math.round(c.right / c.tried * 100)}% correct` : ''}</span>
-            ${teacher ? (a => `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`)(actOf[c.subject + '/' + c.chapter_no])
-              : `<span class="meter"><span style="width:${pct}%"></span></span>`}</a>
+            <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.chapter_no}</span>
+              <div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
+              <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b></div></div>
+            <div class="qb-ch-types">${BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `<span class="qb-type-chip qt-${t}"><b>${c.types[t]}</b> ${l}</span>`).join('')}</div>
+            ${teacher ? `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`
+              : `<div class="qb-ch-prog"><div class="row-between sm"><span class="muted"><b>${c.tried}</b> / ${c.n} practised</span><span class="qb-ch-pct">${pct}%</span></div>
+                 <span class="meter"><span style="width:${pct}%"></span></span>
+                 ${c.tried ? `<span class="muted sm">${Math.round(c.right / c.tried * 100)}% correct so far</span>` : ''}</div>`}
+            <span class="qb-ch-cta">${teacher ? 'Open chapter' : c.tried ? 'Continue practising' : 'Start practising'} <span aria-hidden="true">→</span></span></a>
             ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
           : `<div class="card empty"><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
       return;
@@ -2010,7 +2024,7 @@ Marks: 1, 2, 3, 4
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
-      <section class="qb-head card">
+      <section class="qb-head card qb-hero-ch">
         <div><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
           <p class="muted sm" id="qb-stats"></p></div>
@@ -2121,7 +2135,7 @@ Marks: 1, 2, 3, 4
         inner = `<ol class="qb-parts">${parts.map((x, k) => `<li class="qb-part">
             <div class="qb-part-q"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="rich">${renderRich(x.q, true)}</span><span class="qb-pm" title="Marks">${fmtNum(x.marks)}</span></div>
             ${isOpen(k) ? `<div class="qb-answer"><div class="rich">${renderRich(x.a || '—')}</div></div>`
-              : `<button type="button" class="linkish sm qb-part-show" data-show="${esc(q.id)}:${k}">Show answer to ${OPT_LABELS[k]}</button>`}</li>`).join('')}</ol>
+              : `<button type="button" class="btn sm qb-part-show" data-show="${esc(q.id)}:${k}">Show answer to ${OPT_LABELS[k]}</button>`}</li>`).join('')}</ol>
           ${nOpen < parts.length ? `<button type="button" class="btn sm ghost" data-showcq="${esc(q.id)}">👁 Show all answers</button>` : ''}
           ${nOpen ? selfCheck() : ''}`;
       }
