@@ -201,17 +201,53 @@
     if (!me.full_name) { const m = session.user.user_metadata || {}; me.suggested_name = m.full_name || m.name || ''; }
   }
 
+  const ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  };
+  const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+
   function renderUserbox() {
     const box = document.getElementById('userbox');
-    if (!me) { box.innerHTML = ''; return; }
-    box.innerHTML = `<span class="who">${esc(me.full_name || me.email)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}
+    const side = document.getElementById('side'), tabbar = document.getElementById('tabbar');
+    const ready = !!(me && me.username);
+    document.body.classList.toggle('authed', ready);
+    if (!me) { box.innerHTML = ''; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
+    const name = me.full_name || me.email || '';
+    box.innerHTML = `<span class="who"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span>
+      <span class="who-name">${esc(name)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}</span>
       <span class="badge ${me.role}">${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></span>
-      <button class="btn ghost sm" id="logout">Log out</button>`;
+      <button class="btn ghost sm" id="logout" title="Log out">${icon('out')}<span class="lo-txt">Log out</span></button>`;
     $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
+    if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
+    const t = me.role === 'teacher', h = location.hash || '#/';
+    const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank'], ['#/t/bank', 'layers', 'My questions']]
+                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice']];
+    const on = href => href === '#/bank' ? h.startsWith('#/bank')
+      : href === '#/t/bank' ? h.startsWith('#/t/bank')
+      : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis)/.test(h) || h.startsWith('#/result'))
+      : (h === '#/' || h === '#/s' || h.startsWith('#/exam') || h.startsWith('#/result'));
+    const links = items.map(([href, ic, label]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></a>`).join('');
+    side.innerHTML = `<div class="nav-h">Menu</div>${links}
+      <div class="side-tip"><b>${t ? 'Tip' : 'Keep going! 🔥'}</b>${t ? 'Copy questions from the question bank straight into a new exam.' : 'A few questions every day builds a streak and makes exams easier.'}</div>`;
+    tabbar.innerHTML = links;
   }
 
   function viewLogin() {
     app.innerHTML = `
+    <div class="auth-wrap">
+    <section class="auth-art">
+      <span class="eyebrow">SSC preparation</span>
+      <h1>Practise smarter.<br>Score higher.</h1>
+      <p>Timed exams, a board-question bank and progress you can see — all in one place.</p>
+      <ul class="auth-feats">
+        <li><span class="fi">⏱️</span><div><b>Timed exams</b><span>Auto-submit, instant marks and answers.</span></div></li>
+        <li><span class="fi">📚</span><div><b>Question bank</b><span>Board and school questions, chapter by chapter.</span></div></li>
+        <li><span class="fi">📈</span><div><b>Progress graphs</b><span>See your weak topics and how you improve.</span></div></li>
+      </ul>
+    </section>
     <div class="auth card">
       <h2 class="center">Welcome</h2>
       <p class="muted center sm">Once you log in, you stay logged in on this phone/computer.</p>
@@ -230,6 +266,7 @@
         <p class="muted sm" id="up-next"></p>
         <button class="btn primary block">Create account</button>
       </form>
+    </div>
     </div>`;
     const setRole = r => {
       wantRole.set(r);
@@ -2360,6 +2397,7 @@ Marks: 1, 2, 3, 4
     if (me === null) await loadMe();
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
+    document.body.classList.toggle('focus', parts[0] === 'exam');
     if (!me) { if (parts[0] !== 'login') setHashQuiet('#/login'); return viewLogin(); }
     if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
