@@ -1,6 +1,6 @@
 # Chapter 7 bank — questions to check
 
-79 MCQs, 54 short questions and 125 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
+309 MCQs, 54 short questions and 125 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
 
 ## Left out
 
@@ -66,6 +66,33 @@
   - The answer text itself says something needs checking: প্রথম ব্যাখ্যায় কামালের দূরত্ব 16.825 m। v_max=2×16.825/0.1≈336.503 m/s। θ_max=273(v_max/330)²−273≈10.87°C। v₀ ও সময়ের ব্যাখ্যা যাচাই প্রয়োজন।
 - **SSC-PHY-07-CQ-107** (pan26-c7-cq-107)
   - The answer text itself says something needs checking: পরিমাপ হলো নির্দিষ্ট এককের সঙ্গে তুলনা; একক ছাড়া সংখ্যার ভৌত অর্থ অস্পষ্ট।
+
+## Guide-book MCQs
+
+230 new MCQs were added from the guide book (IDs ending in G + the guide number). 34 guide questions were the same as a question already in the bank (or repeated inside the guide) and were merged, adding their board/school tags. Guide questions 1–6 and 11 are not in the recording. Guide question 184 is left out: the guide itself says only statement ii is correct, and no option says that. The 25-question chapter model test repeats guide questions; those are tagged with the set "Model test".
+
+- **SSC-PHY-07-MCQ-G025** (guide Q25)
+  - The book's key is ক (sea waves), but sunlight (খ) and radio waves (ঘ) are electromagnetic waves, which are also transverse. Only গ (sound) is wrong, so the question has more than one correct option.
+- **SSC-PHY-07-MCQ-049** (guide Q100)
+  - The key (ক, 17.8 m) uses the old textbook formula v = 332 + 0.6θ. With the current textbook formula the answer is 17.67 m, which is closest to খ (17.6 m).
+- **SSC-PHY-07-MCQ-G121** (guide Q121)
+  - The key (গ, 338 m/s) uses the old textbook formula v = 332 + 0.6θ. With the current textbook formula the answer is about 336 m/s, which is not among the options.
+- **SSC-PHY-07-MCQ-051** (guide Q129)
+  - The book's working divides by 1450 m/s, which is the speed in mercury. With water (1493 m/s) the ratio is 5130/1493 = 3.44. The key ক (3.54) is still the nearest option.
+- **SSC-PHY-07-MCQ-G136** (guide Q136)
+  - The book prints the distance as 20 m in the question but uses 25 m in its working; the question here says 25 m so that the key (ক, 0.148 s) is right. Options গ and ঘ are both printed as 0.129 s.
+- **SSC-PHY-07-MCQ-G187** (guide Q187)
+  - The key (ঘ, 1.4 m) uses the old value 332 m/s. With the current textbook value (330 m/s) the answer is 1.5 m, which is not among the options.
+- **SSC-PHY-07-MCQ-G188** (guide Q188)
+  - The key (খ, 0.104 s) uses the old value 332 m/s. With the current textbook value the answer is 0.105 s; খ is still the nearest option.
+- **SSC-PHY-07-MCQ-G234** (guide Q234)
+  - The book's key is ঘ (vacuum). A vacuum is not really a medium and sound does not travel there at all; among the media, the slowest is খ (gas). Check which answer your class expects.
+- **SSC-PHY-07-MCQ-G244** (guide Q244)
+  - The book's key is ক (regular), but a musical sound's vibration is also periodic (খ), so ঘ (all of the above) can be argued too.
+- **SSC-PHY-07-MCQ-G252** (guide Q252)
+  - Options খ and গ are both printed as 'ii ও iii'.
+- **SSC-PHY-07-MCQ-G254** (guide Q254)
+  - The book's key is গ (ii ও iii), but statement ii is wrong at 30 °C (the minimum distance is 17.38 m; 16.5 m is the value at 0 °C) and statement i is right. The key here is খ (i ও iii).
 
 ## Diagrams
 
