@@ -317,7 +317,7 @@
       <p class="hint">3–20 characters: letters, numbers, <code>_</code> or <code>.</code> — e.g. <code>rafi_10</code>. If it's taken, choose another.</p>
       <label>Full name<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
       <label id="roll-wrap" ${wantRole.get() === 'teacher' ? 'hidden' : ''}>Roll number<input name="roll" placeholder="For students"></label>
-      <label class="check"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> I'm a teacher</label>
+      <label class="check switch"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> I'm a teacher</label>
       <label id="tc-wrap" ${wantRole.get() === 'teacher' ? '' : 'hidden'}>Teacher code<input name="teacher_code" autocomplete="off" placeholder="Get it from the admin"></label>
       <button class="btn primary block">Save and start</button>
       <button type="button" class="btn ghost block" id="setup-out">Use another account (log out)</button>
@@ -581,7 +581,7 @@
     const typeCount = {}; qs.forEach(q => { typeCount[q.qtype] = (typeCount[q.qtype] || 0) + 1; });
 
     app.innerHTML = `
-      <p><a href="#/t">← All exams</a></p>
+      <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
       <form class="card" id="exam-form">
         <h2>Exam details</h2>
         <label>Title<input name="title" value="${esc(exam.title)}" required></label>
@@ -594,9 +594,9 @@
           <label>Opens at (optional)<input type="datetime-local" name="starts_at" value="${toLocalInput(exam.starts_at)}"></label>
           <label>Closes at (optional)<input type="datetime-local" name="ends_at" value="${toLocalInput(exam.ends_at)}"></label>
         </div>
-        <label class="check"><input type="checkbox" name="is_published" ${exam.is_published ? 'checked' : ''}> Published (students can see it)</label>
-        <label class="check"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> Show right/wrong answers after the exam</label>
-        <label class="check"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> Show explanations to students</label>
+        <label class="check switch"><input type="checkbox" name="is_published" ${exam.is_published ? 'checked' : ''}> Published (students can see it)</label>
+        <label class="check switch"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> Show right/wrong answers after the exam</label>
+        <label class="check switch"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> Show explanations to students</label>
         <div class="actions"><button class="btn primary">Save</button>
           <button type="button" class="btn danger" id="del-exam">Delete exam</button></div>
       </form>
@@ -1090,8 +1090,8 @@ Marks: 1, 2, 3, 4
     const { data: photoQs } = await sb.from('questions').select('id').eq('exam_id', examId).in('qtype', ['short', 'written', 'cq']).limit(1);
     const hasPhotoQs = (photoQs || []).length > 0;
     app.innerHTML = `
-      <p><a href="#/t">← All exams</a></p>
-      <div class="row-between"><h1>${esc(exam.title)} — Results</h1>
+      <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
+      <div class="row-between"><h1>${esc(exam.title)} <span class="h-tag">Results</span></h1>
         <div class="actions">
           ${hasPhotoQs ? `<a class="btn accent" href="#/t/mark/${examId}">✍ Mark answer scripts${manual ? ` (${bn(manual)} left)` : ''}</a>` : ''}
           ${pending ? `<button class="btn" id="check-all">⟳ Check ${bn(pending)} remaining written answer(s)</button>` : ''}
@@ -1593,7 +1593,7 @@ Marks: 1, 2, 3, 4
       ['skip', 'Not answered', nOf('skip')], ['pending', 'To be marked', nOf('pending')]].filter(([k, , n]) => k === 'all' || n);
 
     app.innerHTML = `
-      <p class="rs-back"><a href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : 'Dashboard'}</a></p>
+      <p class="rs-back back-row"><a class="back" href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : 'Dashboard'}</a></p>
       <section class="card rs-hero g-${gr[0]}">
         <div class="rs-ring"><div class="ring" style="--p:${Math.max(0, Math.min(100, pct))}"><span><b>${bn(pct)}%</b><small>${fmtNum(r.score)} / ${fmtNum(r.total)}</small></span></div></div>
         <div class="rs-info">
@@ -1744,7 +1744,7 @@ Marks: 1, 2, 3, 4
 
     const draw = () => {
       app.innerHTML = `
-        <a class="rs-back" href="#/t/results/${examId}">← Results</a>
+        <a class="rs-back back" href="#/t/results/${examId}">← Results</a>
         <section class="card mk-hero">
           <div class="mk-hero-main">
             <div class="mk-kicker">✍ Marking</div>
@@ -1859,7 +1859,7 @@ Marks: 1, 2, 3, 4
     const PAGE = 60; let shown = PAGE;
     const picked = new Set();
     app.innerHTML = `
-      <p><a href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
+      <p class="back-row"><a class="back" href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
       <div class="row-between"><h1>📝 My questions</h1><span class="muted">${bn(qs.length)} question${qs.length === 1 ? '' : 's'} · ${bn(exams.length)} exam${exams.length === 1 ? '' : 's'}</span></div>
       <p class="muted sm">Every question you have added, from all your exams. Filter by topic (chapter), source (board / school / year) or type, tick the ones you want and copy them into an exam.</p>
       <div class="card bank-filters">
@@ -1969,7 +1969,7 @@ Marks: 1, 2, 3, 4
         c.n++; c.types[bankType(r)] = (c.types[bankType(r)] || 0) + 1; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
       const list = Object.values(chs);
       app.innerHTML = `
-        <p><a href="#/">← Dashboard</a></p>
+        <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
         <h1>📚 Question bank</h1>
         <p class="muted">Practise chapter by chapter with board and school exam questions: MCQs show the answer as soon as you tap, short questions and CQs let you check your own answer.</p>
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
@@ -1990,7 +1990,7 @@ Marks: 1, 2, 3, 4
       sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked'),
     ]);
     if (error) throw error; if (ep) throw ep;
-    if (!items.length) { app.innerHTML = `<p><a href="#/bank">← Question bank</a></p><div class="card empty"><p class="muted">No questions in this chapter yet.</p></div>`; return; }
+    if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><p class="muted">No questions in this chapter yet.</p></div>`; return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
     const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(y)));
@@ -2009,7 +2009,7 @@ Marks: 1, 2, 3, 4
     if (teacher) { const { data } = await sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }); exams = data || []; }
 
     app.innerHTML = `
-      <p><a href="#/bank">← Question bank</a></p>
+      <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
       <section class="qb-head card">
         <div><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
@@ -2368,8 +2368,8 @@ Marks: 1, 2, 3, 4
     };
 
     app.innerHTML = `
-      <p><a href="#/t/results/${examId}">← Results</a></p>
-      <h1>${esc(exam.title)} — Topic analysis</h1>
+      <p class="back-row"><a class="back" href="#/t/results/${examId}">← Results</a></p>
+      <h1>${esc(exam.title)} <span class="h-tag">Topic analysis</span></h1>
       <div class="stats">
         <div class="stat"><div class="v">${bn(N)}</div><div class="k">Students finished</div></div>
         <div class="stat"><div class="v">${pct(rateOf(sumE, sumP))}</div><div class="k">Average across all topics</div></div>
