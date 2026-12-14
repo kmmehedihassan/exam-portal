@@ -612,32 +612,53 @@
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
-      <form class="card" id="exam-form">
-        <h2>Exam details</h2>
-        <label>Title<input name="title" value="${esc(exam.title)}" required></label>
-        <label>Description / instructions<textarea name="description" rows="2">${esc(exam.description)}</textarea></label>
-        <div class="cols">
-          <label>Duration (minutes)<input type="number" name="duration_minutes" min="1" value="${exam.duration_minutes}" required></label>
-          <label>Negative marks per wrong answer<input type="number" name="negative_marks" min="0" step="0.05" value="${exam.negative_marks}"></label>
+      <section class="ed-hero">
+        <div class="ed-hero-main">
+          <span class="ed-kicker">✏️ Exam editor</span>
+          <span class="ed-status ${exam.is_published ? 'on' : ''}">${exam.is_published ? '● Published' : '○ Draft'}</span>
+          <h1>${esc(exam.title)}</h1>
+          <div class="ed-hero-stats">
+            <span><b>${bn(qs.length)}</b> questions</span><span><b>${fmtNum(total)}</b> marks</span><span><b>${bn(exam.duration_minutes)}</b> min</span>
+            ${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<span><b>${bn(typeCount[t])}</b> ${TYPE_NAME[t]}</span>`).join('')}
+          </div>
         </div>
-        <div class="cols">
-          <label>Opens at (optional)<input type="datetime-local" name="starts_at" value="${toLocalInput(exam.starts_at)}"></label>
-          <label>Closes at (optional)<input type="datetime-local" name="ends_at" value="${toLocalInput(exam.ends_at)}"></label>
+        <div class="ed-hero-links">
+          <a class="btn" href="#/t/results/${examId}">📋 Results</a>
+          <a class="btn" href="#/t/mark/${examId}">✍ Mark</a>
+          <a class="btn" href="#/t/analysis/${examId}">📊 Analysis</a>
         </div>
-        <label class="check switch"><input type="checkbox" name="is_published" ${exam.is_published ? 'checked' : ''}> Published (students can see it)</label>
-        <label class="check switch"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> Show right/wrong answers after the exam</label>
-        <label class="check switch"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> Show explanations to students</label>
-        <div class="actions"><button class="btn primary">Save</button>
+      </section>
+      <form class="card ed-form" id="exam-form">
+        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">📝</span><div><h2>Exam details</h2><p class="muted sm">What students see before they start.</p></div></div>
+          <label>Title<input name="title" value="${esc(exam.title)}" required></label>
+          <label>Description / instructions<textarea name="description" rows="2">${esc(exam.description)}</textarea></label></div>
+        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">⏱</span><div><h3>Time &amp; marking</h3><p class="muted sm">Leave the dates empty to keep the exam open.</p></div></div>
+          <div class="cols">
+            <label>Duration (minutes)<input type="number" name="duration_minutes" min="1" value="${exam.duration_minutes}" required></label>
+            <label>Negative marks per wrong answer<input type="number" name="negative_marks" min="0" step="0.05" value="${exam.negative_marks}"></label>
+          </div>
+          <div class="cols">
+            <label>Opens at (optional)<input type="datetime-local" name="starts_at" value="${toLocalInput(exam.starts_at)}"></label>
+            <label>Closes at (optional)<input type="datetime-local" name="ends_at" value="${toLocalInput(exam.ends_at)}"></label>
+          </div></div>
+        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">👁</span><div><h3>What students can see</h3></div></div>
+          <div class="ed-switches">
+            <label class="check switch"><input type="checkbox" name="is_published" ${exam.is_published ? 'checked' : ''}> <span><b>Published</b><small>Students can see and take it</small></span></label>
+            <label class="check switch"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> <span><b>Show right/wrong answers</b><small>After the exam ends</small></span></label>
+            <label class="check switch"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> <span><b>Show explanations</b><small>Under each answer in the result</small></span></label>
+          </div></div>
+        <div class="actions ed-save"><button class="btn primary">💾 Save changes</button>
           <button type="button" class="btn danger" id="del-exam">Delete exam</button></div>
       </form>
 
-      <div class="row-between"><h2>Questions (${bn(qs.length)} · total marks ${fmtNum(total)})</h2>
-        <div class="actions"><button class="btn accent" id="scan-btn">📷 Questions from photo/PDF</button>
-        <a class="btn" href="#/t/bank/${examId}">📚 Add from bank</a>
-        <button class="btn" id="bulk-btn">Bulk add</button>
-        <button class="btn primary" id="add-q">+ Add question</button></div></div>
-      ${qs.length ? `<p class="muted sm">Topics: ${Object.entries(topicCount).filter(([t]) => t).map(([t, n]) => `${esc(t)} (${bn(n)})`).join(' · ') || '—'}
-        ${noTopic ? ` <span class="warn">${bn(noTopic)} question(s) have no topic — add one to include them in the analysis</span>` : ''}</p>` : ''}
+      <section class="ed-qhead">
+        <div class="row-between"><div><h2>Questions <span class="ed-count">${bn(qs.length)}</span></h2><p class="muted sm">Total marks ${fmtNum(total)}</p></div>
+          <div class="actions"><button class="btn accent" id="scan-btn">📷 Questions from photo/PDF</button>
+          <a class="btn" href="#/t/bank/${examId}">📚 Add from bank</a>
+          <button class="btn" id="bulk-btn">📋 Bulk add</button>
+          <button class="btn primary" id="add-q">+ Add question</button></div></div>
+        ${qs.length ? `<div class="ed-topics"><span class="muted sm">Topics:</span> ${Object.entries(topicCount).filter(([t]) => t).map(([t, n]) => `<span class="ed-topic">${esc(t)} <b>${bn(n)}</b></span>`).join('') || '<span class="muted sm">—</span>'}
+          ${noTopic ? ` <span class="warn">${bn(noTopic)} question(s) have no topic — add one to include them in the analysis</span>` : ''}</div>` : ''}
       ${qs.length ? `<div class="sel-bar">
         <span class="muted sm">Select to delete:</span>
         <button type="button" class="btn sm ghost" data-selall="all">All (${bn(qs.length)})</button>
@@ -653,6 +674,7 @@
         <select id="qf-type" aria-label="Filter by type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select>
         <input type="search" id="qf-q" placeholder="Search text…" aria-label="Search questions">
         <span class="muted sm" id="qf-n"></span></div>` : ''}
+      </section>
       <div id="q-editor-slot"></div>
       <div id="q-list">${qs.map((q, i) => questionPreview(q, i, keyMap[q.id])).join('')}</div>`;
 
@@ -668,6 +690,8 @@
       const { error } = await sb.from('exams').update(upd).eq('id', examId);
       if (error) return toast(errMsg(error), 'err');
       toast('Saved', 'ok');
+      $('.ed-hero h1').textContent = upd.title;
+      const stEl = $('.ed-status'); stEl.classList.toggle('on', upd.is_published); stEl.textContent = upd.is_published ? '● Published' : '○ Draft';
     };
     $('#del-exam').onclick = async () => {
       if (!(await ask('This exam, all its questions and all student results will be deleted.', { title: 'Delete this exam?', ok: 'Delete exam', danger: true }))) return;
@@ -745,8 +769,8 @@
 
   function questionPreview(q, i, key) {
     const qt = q.qtype || q.type; const photo = qt !== 'mcq';
-    return `<div class="card q-card">
-      <div class="row-between"><strong>${bn(i + 1)}. <span class="pill">${photo ? TYPE_LABEL[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</strong>
+    return `<div class="card q-card qp qp-${qt}">
+      <div class="row-between"><strong class="qp-title"><span class="qp-num">${bn(i + 1)}</span><span class="pill qp-type">${photo ? TYPE_LABEL[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</strong>
         <div class="actions sm">
           <label class="check sel-q" title="Select to delete several at once"><input type="checkbox" data-sel="${q.id}"> Select</label>
           <span class="muted">Marks: ${fmtNum(q.marks)}</span>
