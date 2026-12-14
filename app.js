@@ -1914,17 +1914,30 @@ Marks: 1, 2, 3, 4
     const picked = new Set();
     app.innerHTML = `
       <p class="back-row"><a class="back" href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
-      <div class="row-between"><h1>📝 My questions</h1><span class="muted">${bn(qs.length)} question${qs.length === 1 ? '' : 's'} · ${bn(exams.length)} exam${exams.length === 1 ? '' : 's'}</span></div>
-      <p class="muted sm">Every question you have added, from all your exams. Filter by topic (chapter), source (board / school / year) or type, tick the ones you want and copy them into an exam.</p>
-      <div class="card bank-filters">
+      <section class="mq-hero">
+        <div class="mq-hero-main">
+          <span class="mq-kicker">📝 My questions</span>
+          <h1>Your question library</h1>
+          <p>Every question from all your exams. Filter, tick the ones you want and copy them into an exam.</p>
+        </div>
+        <div class="mq-stats">
+          <div><b>${bn(qs.length)}</b><span>questions</span></div>
+          <div><b>${bn(exams.length)}</b><span>exams</span></div>
+          <div><b>${bn(uniq('topic').filter(Boolean).length)}</b><span>topics</span></div>
+          <div><b>${bn(uniq('source').filter(Boolean).length)}</b><span>sources</span></div>
+        </div>
+        <div class="mq-types">${['mcq', 'short', 'cq', 'written'].map(t => [t, qs.filter(q => q.qtype === t).length]).filter(([, n]) => n)
+          .map(([t, n]) => `<span class="mq-type t-${t}">${TYPE_NAME[t]} <b>${bn(n)}</b></span>`).join('')}</div>
+      </section>
+      <div class="card bank-filters mq-filters">
         <label>Topic<select id="bf-topic"><option value="*">All topics</option>${uniq('topic').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select></label>
         <label>Source<select id="bf-source"><option value="*">All sources</option>${uniq('source').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no source)'}</option>`).join('')}</select></label>
         <label>Type<select id="bf-type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select></label>
         <label>From exam<select id="bf-exam"><option value="">All exams</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select></label>
         <label class="bf-search">Search<input type="search" id="bf-q" placeholder="Words in the question…"></label>
       </div>
-      <div class="bank-bar card">
-        <span><b id="bk-n">0</b> selected</span>
+      <div class="bank-bar card mq-bar">
+        <span class="mq-sel"><b id="bk-n">0</b> selected</span>
         <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
         <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
         <span class="bank-copy">Copy to
@@ -1941,8 +1954,8 @@ Marks: 1, 2, 3, 4
         && (!fy || q.qtype === fy) && (!fe || q.inExams.includes(fe))
         && (!fq || [q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq)));
     };
-    const item = q => `<div class="card q-card bank-q ${picked.has(q.id) ? 'selected-ok' : ''}">
-      <div class="row-between"><label class="check"><input type="checkbox" data-pick="${q.id}" ${picked.has(q.id) ? 'checked' : ''}>
+    const item = q => `<div class="card q-card bank-q mq-q t-${q.qtype} ${picked.has(q.id) ? 'selected-ok' : ''}">
+      <div class="row-between"><label class="check mq-pick"><input type="checkbox" data-pick="${q.id}" ${picked.has(q.id) ? 'checked' : ''}>
           <span class="pill">${TYPE_NAME[q.qtype]}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</label>
         <span class="muted sm">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'} · ${esc(examName[q.exam_id] || '')}${q.inExams.length > 1 ? ` +${q.inExams.length - 1} more` : ''}</span></div>
       <div class="rich">${renderRich(q.body)}</div>
