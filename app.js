@@ -316,20 +316,43 @@
   function viewSetup() {
     const suggest = (me.email || '').split('@')[0].toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
     app.innerHTML = `
-    <form class="auth card" id="f-setup">
-      <h2>First time — your details</h2>
-      <p class="muted sm">${esc(me.email || '')} is logged in. You only fill this in once — it won't be asked again.</p>
-      <label>Username<input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
-        value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <div class="setup-wrap">
+    <section class="setup-side">
+      <span class="eyebrow">Step 2 of 2 · Almost done</span>
+      <h1>Set up your profile</h1>
+      <p>You only do this once. This is how teachers and classmates will see you.</p>
+      <div class="su-steps" aria-hidden="true"><span class="done">✓ Account</span><i></i><span class="now">Profile</span></div>
+      <div class="su-preview" aria-live="polite">
+        <div class="su-av" id="su-av">?</div>
+        <div class="su-who"><b id="su-name">Your name</b><span id="su-user">@username</span></div>
+        <span class="su-badge" id="su-role">Student</span>
+      </div>
+    </section>
+    <form class="auth card setup-form" id="f-setup">
+      <h2>Your details</h2>
+      <p class="muted sm su-email">Logged in as <b>${esc(me.email || '')}</b></p>
+      <label>Username<span class="at-wrap"><span class="at" aria-hidden="true">@</span><input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
+        value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="at-ok" aria-hidden="true">✓</span></span></label>
       <p class="hint">3–20 characters: letters, numbers, <code>_</code> or <code>.</code> — e.g. <code>rafi_10</code>. If it's taken, choose another.</p>
       <label>Full name<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
       <label id="roll-wrap" ${wantRole.get() === 'teacher' ? 'hidden' : ''}>Roll number<input name="roll" placeholder="For students"></label>
-      <label class="check switch"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> I'm a teacher</label>
+      <label class="check switch su-teacher"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> <span><b>I'm a teacher</b><small>Needs the teacher code from the admin</small></span></label>
       <label id="tc-wrap" ${wantRole.get() === 'teacher' ? '' : 'hidden'}>Teacher code<input name="teacher_code" autocomplete="off" placeholder="Get it from the admin"></label>
       <button class="btn primary block">Save and start</button>
       <button type="button" class="btn ghost block" id="setup-out">Use another account (log out)</button>
-    </form>`;
-    $('#is-teacher').onchange = e => { $('#tc-wrap').hidden = !e.target.checked; $('#roll-wrap').hidden = e.target.checked; };
+    </form>
+    </div>`;
+    const preview = () => {
+      const f = $('#f-setup'), name = f.full_name.value.trim(), user = f.username.value.trim(), t = $('#is-teacher').checked;
+      $('#su-av').textContent = (name || user || '?').charAt(0).toUpperCase();
+      $('#su-name').textContent = name || 'Your name';
+      $('#su-user').textContent = '@' + (user || 'username') + (!t && f.roll.value.trim() ? ' · Roll ' + f.roll.value.trim() : '');
+      $('#su-role').textContent = t ? 'Teacher' : 'Student'; $('#su-role').classList.toggle('t', t);
+      $('.at-wrap').classList.toggle('ok', f.username.checkValidity() && !!user);
+    };
+    $('#f-setup').addEventListener('input', preview);
+    $('#is-teacher').onchange = e => { $('#tc-wrap').hidden = !e.target.checked; $('#roll-wrap').hidden = e.target.checked; preview(); };
+    preview();
     $('#setup-out').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
     $('#f-setup').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
