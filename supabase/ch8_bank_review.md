@@ -229,4 +229,4 @@
 
 ## Diagrams
 
-310 diagrams are cropped from the scanned pages (samples/ch8/). They are photos of the book, so a few are faint: compare important ones with the book.
+310 diagram files in samples/ch8/. The MCQ diagrams are clean redraws made from the book figures (same labels and numbers); the periscope figure for guide questions 294–295 is still a crop because the scan is too blurry to redraw safely. Short-question and CQ diagrams are cropped from the scanned pages, so a few are faint: compare important ones with the book.
