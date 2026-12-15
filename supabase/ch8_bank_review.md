@@ -1,6 +1,6 @@
 # Chapter 8 bank — questions to check
 
-103 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
+327 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
 
 ## Merged repeats
 
@@ -140,6 +140,93 @@
 - **SSC-PHY-08-CQ-130**
   - ১৩০: উদ্দীপকের 'ব্যাস 12 cm' কে বক্রতার ব্যাসার্ধ 6 cm (f = 3 cm) ধরে বইয়ে সমাধান করা হয়েছে।
 
+## Guide-book MCQs
+
+224 MCQs were added from the guide book's Chapter 8 pages (typed from the screen recording; questions 1–16 are not in the recording). Repeats were merged and gained the extra board/school tags.
+
+- guide Q17 is the same question as SSC-PHY-08-MCQ-009.
+- guide Q23 is the same question as SSC-PHY-08-MCQ-017.
+- guide Q30 is the same question as SSC-PHY-08-MCQ-024.
+- guide Q35 is the same question as SSC-PHY-08-MCQ-015.
+- guide Q36 is the same question as SSC-PHY-08-MCQ-018.
+- guide Q40 is the same question as SSC-PHY-08-MCQ-G033.
+- guide Q41 is the same question as SSC-PHY-08-MCQ-019.
+- guide Q42 is the same question as SSC-PHY-08-MCQ-011.
+- guide Q51 is the same question as SSC-PHY-08-MCQ-026.
+- guide Q53 is the same question as SSC-PHY-08-MCQ-025.
+- guide Q54 is the same question as SSC-PHY-08-MCQ-030.
+- guide Q56 is the same question as SSC-PHY-08-MCQ-060.
+- guide Q58 is the same question as SSC-PHY-08-MCQ-020.
+- guide Q59 is the same question as SSC-PHY-08-MCQ-023.
+- guide Q68 is the same question as SSC-PHY-08-MCQ-028.
+- guide Q69 is the same question as SSC-PHY-08-MCQ-046.
+- guide Q73 is the same question as SSC-PHY-08-MCQ-031.
+- guide Q77 is the same question as SSC-PHY-08-MCQ-041.
+- guide Q78 is the same question as SSC-PHY-08-MCQ-042.
+- guide Q80 is the same question as SSC-PHY-08-MCQ-037.
+- guide Q83 is the same question as SSC-PHY-08-MCQ-040.
+- guide Q89 is the same question as SSC-PHY-08-MCQ-043.
+- guide Q90 is the same question as SSC-PHY-08-MCQ-051.
+- guide Q92 is the same question as SSC-PHY-08-MCQ-032.
+- guide Q93 is the same question as SSC-PHY-08-MCQ-035.
+- guide Q94 is the same question as SSC-PHY-08-MCQ-047.
+- guide Q98 is the same question as SSC-PHY-08-MCQ-050.
+- guide Q101 is the same question as SSC-PHY-08-MCQ-036.
+- guide Q104 is the same question as SSC-PHY-08-MCQ-044.
+- guide Q107 is the same question as SSC-PHY-08-MCQ-049.
+- guide Q108 is the same question as SSC-PHY-08-MCQ-048.
+- guide Q120 is the same question as SSC-PHY-08-MCQ-058.
+- guide Q122 is the same question as SSC-PHY-08-MCQ-057.
+- guide Q130 is the same question as SSC-PHY-08-MCQ-064.
+- guide Q133 is the same question as SSC-PHY-08-MCQ-061.
+- guide Q136 is the same question as SSC-PHY-08-MCQ-063.
+- guide Q137 is the same question as SSC-PHY-08-MCQ-062.
+- guide Q142 is the same question as SSC-PHY-08-MCQ-066.
+- guide Q143 is the same question as SSC-PHY-08-MCQ-068.
+- guide Q154 is the same question as SSC-PHY-08-MCQ-075.
+- guide Q159 is the same question as SSC-PHY-08-MCQ-080.
+- guide Q165 is the same question as SSC-PHY-08-MCQ-074.
+- guide Q169 is the same question as SSC-PHY-08-MCQ-076.
+- guide Q171 is the same question as SSC-PHY-08-MCQ-078.
+- guide Q172 is the same question as SSC-PHY-08-MCQ-077.
+- guide Q173 is the same question as SSC-PHY-08-MCQ-081.
+- guide Q177 is the same question as SSC-PHY-08-MCQ-082.
+- guide Q191 is the same question as SSC-PHY-08-MCQ-097.
+- guide Q192 is the same question as SSC-PHY-08-MCQ-098.
+- guide Q193 is the same question as SSC-PHY-08-MCQ-089.
+- guide Q194 is the same question as SSC-PHY-08-MCQ-090.
+- guide Q200 is the same question as SSC-PHY-08-MCQ-088.
+- guide Q203 is the same question as SSC-PHY-08-MCQ-095.
+- guide Q204 is the same question as SSC-PHY-08-MCQ-096.
+- guide Q207 is the same question as SSC-PHY-08-MCQ-085.
+- guide Q237 is the same question as SSC-PHY-08-MCQ-101.
+- guide Q238 is the same question as SSC-PHY-08-MCQ-102.
+- guide Q247 is the same question as SSC-PHY-08-MCQ-006.
+- guide Q263 is the same question as SSC-PHY-08-MCQ-029.
+- guide Q302 is the same question as SSC-PHY-08-MCQ-009.
+- guide Q303 is the same question as SSC-PHY-08-MCQ-G031.
+- guide Q304 is the same question as SSC-PHY-08-MCQ-011.
+
+### Left out (no correct option)
+
+- guide Q156: বইয়ে লেখা আছে "সঠিক উত্তর শুধু i" — কোনো অপশনই সঠিক নয়, তাই বাদ দেওয়া হয়েছে।
+- guide Q282: শুধু ii সঠিক (উত্তল দর্পণ অপসারী, অবতল দর্পণ অভিসারী); কোনো অপশনে শুধু ii নেই, তাই বাদ দেওয়া হয়েছে। বইয়ের উত্তর গ।
+
+### Notes on guide answers
+
+- **SSC-PHY-08-MCQ-G126**: guide Q126: বইয়ের অপশন গ-তে ছাপা ছিল "0.05 cm"; ব্যাখ্যার সাথে মিলিয়ে 0.05 m করা হয়েছে।
+- **SSC-PHY-08-MCQ-G128**: guide Q128: বইয়ের উত্তর খ। 0.95 m ঠিক ন্যূনতম দৈর্ঘ্য, তাই প্রশ্নটি বিতর্কিত।
+- **SSC-PHY-08-MCQ-G139**: guide Q139: বইয়ের উত্তর ক (ওভারহেড প্রজেক্টর); অন্য তিনটি অবতল দর্পণের ব্যবহার বলে এটিই বাদ দেওয়ার উত্তর।
+- **SSC-PHY-08-MCQ-G176**: guide Q176: বইয়ের উত্তর-চিহ্ন গ (iii) দেখায়, কিন্তু বইয়ের নিজের ব্যাখ্যা অনুযায়ী সঠিক হলো ii; তাই উত্তর খ করা হয়েছে।
+- **SSC-PHY-08-MCQ-G223**: guide Q223: বইয়ে ফোকাস দূরত্ব "100 cm" ছাপা; বইয়ের নিজের সমাধানে 10 cm ব্যবহৃত, তাই 10 cm করা হয়েছে।
+- **SSC-PHY-08-MCQ-G224**: guide Q224: বইয়ে ফোকাস দূরত্ব "100 cm" ছাপা; বইয়ের নিজের সমাধানে 10 cm ব্যবহৃত, তাই 10 cm করা হয়েছে।
+- **SSC-PHY-08-MCQ-G227**: guide Q227: বইয়ের উত্তর ঘ। চিত্রে AO ফোকাসের ঠিক কোন পাশে তা অস্পষ্ট, তাই উত্তরটি বিতর্কিত।
+- **SSC-PHY-08-MCQ-101**: guide Q237: উদ্দীপকের তথ্য পরস্পর-বিরোধী: f = 10 cm ও u = 15 cm হলে v = 30 cm এবং m = 2 হওয়ার কথা। বইয়ের উত্তর দৈর্ঘ্যের অনুপাত থেকে 1.6।
+- **SSC-PHY-08-MCQ-G241**: guide Q241: বইয়ে গ ও ঘ দুটি অপশনই "বাস্তব ও উল্টো" ছাপা।
+- **SSC-PHY-08-MCQ-G278**: guide Q278: বইয়ের উত্তর ঘ। অনেক বইয়ে শুধু iii (সমান্তরাল) ধরা হয়, তাই প্রশ্নটি বিতর্কিত।
+- **SSC-PHY-08-MCQ-G281**: guide Q281: বইয়ের উত্তর-চিহ্ন ক (i ও ii), কিন্তু iii-ও সত্য (প্রধান ফোকাস ফোকাস তলে থাকে), তাই উত্তর ঘ করা হয়েছে।
+- **SSC-PHY-08-MCQ-G294**: guide Q294: বইয়ের উত্তর ঘ; চিত্র থেকে মানটি যাচাই করা যায়নি।
+
 ## Diagrams
 
-261 diagrams are cropped from the scanned pages (samples/ch8/). They are photos of the book, so a few are faint: compare important ones with the book.
+310 diagrams are cropped from the scanned pages (samples/ch8/). They are photos of the book, so a few are faint: compare important ones with the book.

@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 8 — আলোর প্রতিফলন (Reflection of light)
---  103 MCQs, 60 short questions and 127 creative questions (CQ), with answers.
+--  327 MCQs, 60 short questions and 127 creative questions (CQ), with answers.
 --  Run in the Supabase SQL Editor AFTER the latest schema.sql. Safe to run again:
 --  existing questions are updated, nothing is duplicated.
 --  Diagrams are served from samples/ch8/ on the website.
@@ -22,24 +22,24 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-08-MCQ-005$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$আলো হচ্ছে —$q$, 
   $q$["অনুদৈর্ঘ্য তরঙ্গ", "বিদ্যুৎ চুম্বকীয় তরঙ্গ", "অনুপ্রস্থ তরঙ্গ", "যান্ত্রিক তরঙ্গ"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-006$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-006$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Practice"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$কোন রং এর তরঙ্গদৈর্ঘ্য সবচেয়ে কম?$q$, 
-  $q$["বেগুনি", "নীল", "সবুজ", "লাল"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}, {"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["বেগুনি", "নীল", "সবুজ", "লাল"]$q$::jsonb, 0, $q$দৃশ্যমান আলোর মধ্যে বেগুনি আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে কম এবং লাল আলোর সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}, {"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-007$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$কোন রং এর আলোর তরঙ্গদৈর্ঘ্য ছোট?$q$, 
   $q$["লাল", "সবুজ", "হলুদ", "নীল"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-008$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$নিচের কোনটি দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্যের সীমা নির্দেশ করে?$q$, 
   $q$["300 nm – 700 nm", "400 nm – 700 nm", "300 μm – 700 μm", "400 μm – 700 μm"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর", "লায়ন্স স্কুল এন্ড কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-009$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 9, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-009$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Board & school", "Practice", "Model test"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$রিমোট কন্ট্রোলার থেকে কোন ধরনের আলো বের হয়?$q$, 
-  $q$["আল্ট্রা ভায়োলেট", "মাইক্রোওয়েভ", "এক্স-রে", "ইনফ্রারেড"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["আল্ট্রা ভায়োলেট", "মাইক্রোওয়েভ", "এক্স-রে", "ইনফ্রারেড"]$q$::jsonb, 3, $q$মোবাইল ফোনের ক্যামেরায় সিসিডি নামক আলোক সংবেদী আইসির মাধ্যমে রিমোট কন্ট্রোল থেকে নির্গত ইনফ্রারেড রশ্মি দেখা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-010$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$একটি বস্তুকে C বিন্দুতে রাখলে প্রতিবিম্ব হবে—$q$, 
   $q$["বাস্তব ও উল্টা", "বাস্তব ও সোজা", "অবাস্তব ও উল্টা", "অবাস্তব ও সোজা"]$q$::jsonb, 0, $q$অবতল দর্পণে লক্ষ্যবস্তু বক্রতার কেন্দ্রে রাখলে প্রতিবিম্ব বাস্তব, উল্টো ও লক্ষ্যবস্তুর সমান।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-010.png$q$, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-011$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-011$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026", "Board & school", "Practice", "Model test"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$অভিলম্ব ও প্রতিফলকের মধ্যবর্তী কোণ কত ডিগ্রী?$q$, 
-  $q$["180", "120", "90", "45"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["180", "120", "90", "45"]$q$::jsonb, 2, $q$অভিলম্ব প্রতিফলক পৃষ্ঠের ওপর লম্ব। অর্থাৎ প্রতিফলক পৃষ্ঠ ও অভিলম্বের মধ্যবর্তী কোণ 90°। চিত্রে MM' প্রতিফলক পৃষ্ঠের ওপর ON অভিলম্ব।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-012$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$চিত্রটি আলোর কোন সূত্রকে সমর্থন করে?$q$, 
   $q$["প্রতিফলনের প্রথম সূত্র", "প্রতিফলনের দ্বিতীয় সূত্র", "প্রতিসরণের প্রথম সূত্র", "প্রতিসরণের দ্বিতীয় সূত্র"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-012.png$q$, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -49,22 +49,22 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-08-MCQ-014$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$এক টুকরা কাচে শতকরা কত ভাগ আলোর প্রতিফলন হয়?$q$, 
   $q$["4 থেকে 5 ভাগ", "40 থেকে 50 ভাগ", "80 থেকে 90 ভাগ", "95 থেকে 96 ভাগ"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}, {"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-015$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-015$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$একটি লাল গোলাপকে কোন দর্পণের সামনে কত ডিগ্রী কোণে স্থাপন করলে সবচেয়ে বেশি উজ্জ্বল দেখাবে?$q$, 
-  $q$["30°", "45°", "60°", "75°"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["30°", "45°", "60°", "75°"]$q$::jsonb, 3, $q$প্রতিফলন কোণের মান বেশি হলে প্রতিফলিত আলোর মান অনেক বেশি বেড়ে যায়। ফলে বস্তুকে অনেক বেশি উজ্জ্বল দেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-016$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$কাচে কী পরিমাণ আলো প্রতিসরিত হয়?$q$, 
   $q$["4%", "5%", "96%", "100%"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-017$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 17, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-017$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$এক টুকরো সাধারণ কাচে প্রতিফলন হয়—$q$, 
-  $q$["2% – 3%", "3% – 4%", "4% – 5%", "5% – 6%"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সামসুল হক খান স্কুল অ্যান্ড কলেজ, ঢাকা", "লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-018$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 18, $q$mcq$q$, 
+  $q$["2% – 3%", "3% – 4%", "4% – 5%", "5% – 6%"]$q$::jsonb, 2, $q$সাধারণ এক টুকরো কাচের প্রতিফলন কম হয়। মাত্র (4 – 5)% প্রতিফলিত হয় বাকিটা ভেতর দিয়ে প্রতিসরিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}, {"b": "Dinajpur", "y": 2021}, {"b": "Mymensingh", "y": 2021}, {"b": "Barishal", "y": 2024}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["সামসুল হক খান স্কুল অ্যান্ড কলেজ, ঢাকা", "লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-018$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$লাল বর্ণের আলোতে সবুজ ফুল কেমন দেখায়?$q$, 
   $q$["কালো", "হলুদ", "লাল", "বর্ণহীন"]$q$::jsonb, 0, $q$সবুজ ফুল শুধু সবুজ আলো প্রতিফলিত করে, বাকিগুলো শোষণ করে। লাল আলোতে সবুজ আলো না থাকায় ফুলটি কোনো আলোই প্রতিফলিত করে না, তাই কালো দেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-019$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-019$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$সম্পূর্ণ ঘর আলোকিত হয় নিচের কোনটির কারণে?$q$, 
   $q$["নিয়মিত প্রতিফলন", "পূর্ণ অভ্যন্তরীণ প্রতিফলন", "ব্যাপ্ত প্রতিফলন", "প্রতিসরণ"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-020$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 20, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-020$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$EXAMINATION লেখাটির বিম্ব সমতল দর্পণে দেখলে কয়টি বর্ণের কোনো পরিবর্তন হবে না?$q$, 
   $q$["5", "7", "8", "9"]$q$::jsonb, 2, $q$1টি X, 2টি A, 1টি M, 2টি I, 1টি T এবং 1টি O — এই 8টি বর্ণ দর্পণ অক্ষের সাপেক্ষে প্রতিসম, তাই প্রতিফলনের পর এদের পার্শ্ব পরিবর্তন বোঝা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-021$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 21, $q$mcq$q$, 
@@ -73,16 +73,16 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-08-MCQ-022$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$নিচের কোনটির ফোকাস দূরত্ব অসীম?$q$, 
   $q$["উত্তল লেন্স", "অবতল লেন্স", "সমতল দর্পণ", "অবতল দর্পণ"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-022.png$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-023$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-023$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$সমতল দর্পণের ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
-  $q$["প্রতিবিম্ব অবাস্তব ও উল্টো", "প্রতিবিম্ব বাস্তব ও সোজা", "প্রতিবিম্ব অবাস্তব ও খর্বিত", "প্রতিবিম্ব অবাস্তব ও বিবর্ধনের মান এক"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-024$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 24, $q$mcq$q$, 
+  $q$["প্রতিবিম্ব অবাস্তব ও উল্টো", "প্রতিবিম্ব বাস্তব ও সোজা", "প্রতিবিম্ব অবাস্তব ও খর্বিত", "প্রতিবিম্ব অবাস্তব ও বিবর্ধনের মান এক"]$q$::jsonb, 3, $q$সমতল দর্পণে প্রতিবিম্ব অবাস্তব, সোজা এবং বস্তুর সমান আকারের, তাই বিবর্ধন 1।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-024$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$একটি সমতল দর্পণের 10 সে.মি. সামনে লক্ষ্যবস্তু স্থাপন করলে প্রতিবিম্বটি লক্ষ্যবস্তু থেকে কত সে.মি. দূরে গঠিত হবে?$q$, 
   $q$["0", "5", "10", "20"]$q$::jsonb, 3, $q$সমতল দর্পণে দর্পণ থেকে লক্ষ্যবস্তুর দূরত্ব = দর্পণ থেকে প্রতিবিম্বের দূরত্ব = 10 cm। ∴ লক্ষ্যবস্তু থেকে প্রতিবিম্বের দূরত্ব = 10 + 10 = 20 cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-025$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-025$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$সমতল দর্পণে সৃষ্ট প্রতিবিম্বের ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
-  $q$["দর্পণ হতে বস্তুর সমদূরত্বে অবস্থান", "বস্তুর আকার অসমান হবে", "বাস্তব হবে", "উল্টো হবে"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-026$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 26, $q$mcq$q$, 
+  $q$["দর্পণ হতে বস্তুর সমদূরত্বে অবস্থান", "বস্তুর আকার অসমান হবে", "বাস্তব হবে", "উল্টো হবে"]$q$::jsonb, 0, $q$সমতল দর্পণের প্রতিবিম্বের বৈশিষ্ট্য: (i) দর্পণ থেকে বস্তুর দূরত্ব = দর্পণ থেকে প্রতিবিম্বের দূরত্ব; (ii) বস্তু ও প্রতিবিম্বের আকার সমান; (iii) প্রতিবিম্বের পার্শ্বীয় পরিবর্তন ঘটে; (iv) অবাস্তব ও সোজা প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-026$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$একজন ব্যক্তির উচ্চতা 168 cm। পূর্ণবিম্ব দেখার জন্য তার কমপক্ষে কত দৈর্ঘ্যের সমতল দর্পণের প্রয়োজন?$q$, 
   $q$["84 cm", "112 cm", "168 cm", "336 cm"]$q$::jsonb, 0, $q$নিজের পূর্ণ প্রতিবিম্ব দেখতে দর্পণের দৈর্ঘ্য = $\frac{1}{2}$ × লক্ষ্যবস্তুর দৈর্ঘ্য = $\frac{1}{2}$ × 168 = 84 cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-027$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 27, $q$mcq$q$, 
@@ -90,36 +90,36 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["30°", "60°", "90°", "0°"]$q$::jsonb, 3, $q$প্রতিফলিত রশ্মিটি দ্বিতীয় আয়নার P বিন্দুতে অভিলম্ব বরাবর আপতিত হয়, তাই আপতন কোণ = 0°।
 
 ![Diagram for the answer](samples/ch8/SSC-PHY-08-MCQ-027-x.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-028$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-028$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$সিলভারিং করা থাকে—$q$, 
-  $q$["গোলীয় দর্পণের উভয় পৃষ্ঠে", "উত্তল দর্পণের অবতল অংশে", "অবতল দর্পণের অবতল অংশে", "অপসারী দর্পণের উত্তল অংশে"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-029$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 29, $q$mcq$q$, 
+  $q$["গোলীয় দর্পণের উভয় পৃষ্ঠে", "উত্তল দর্পণের অবতল অংশে", "অবতল দর্পণের অবতল অংশে", "অপসারী দর্পণের উত্তল অংশে"]$q$::jsonb, 1, $q$সমতল দর্পণের পিছনে, অবতল দর্পণের উত্তল অংশে এবং উত্তল দর্পণের অবতল অংশে সিলভারিং করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-029$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$গোলীয় দর্পণের প্রতিফলক পৃষ্ঠের মধ্যবিন্দুকে কী বলে?$q$, 
-  $q$["আপতন বিন্দু", "বক্রতার কেন্দ্র", "প্রধান ফোকাস", "মেরু"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-030$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 30, $q$mcq$q$, 
+  $q$["আপতন বিন্দু", "বক্রতার কেন্দ্র", "প্রধান ফোকাস", "মেরু"]$q$::jsonb, 3, $q$গোলীয় দর্পণের প্রতিফলক পৃষ্ঠের মধ্যবিন্দুকে মেরু বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dinajpur", "y": 2016}, {"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-030$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$সমতল দর্পণের বক্রতার কেন্দ্র কোথায় অবস্থিত?$q$, 
-  $q$["প্রধান ফোকাসে", "ফোকাস তলে", "গৌণ ফোকাসে", "অসীমে"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-031$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 31, $q$mcq$q$, 
+  $q$["প্রধান ফোকাসে", "ফোকাস তলে", "গৌণ ফোকাসে", "অসীমে"]$q$::jsonb, 3, $q$সমতল দর্পণে প্রধান ফোকাস অসীমে অবস্থিত। তাই বক্রতার কেন্দ্রও অসীমে অবস্থিত।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-031$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$একটি উত্তল দর্পণের বক্রতার ব্যাসার্ধ 10 cm হলে ফোকাস দূরত্ব কত সে.মি. (cm) হবে?$q$, 
-  $q$["+20", "+5", "−5", "−20"]$q$::jsonb, 2, $q$উত্তল দর্পণে ফোকাস দূরত্ব ঋণাত্মক। ∴ $f=\frac{r}{2}=\frac{-10}{2}=-5$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-032$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 32, $q$mcq$q$, 
+  $q$["+20", "+5", "−5", "−20"]$q$::jsonb, 2, $q$উত্তল দর্পণে ফোকাস দূরত্ব ঋণাত্মক। ∴ $f=\frac{r}{2}=\frac{-10}{2}=-5$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-032$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$একটি অবতল দর্পণের ফোকাস দূরত্ব 10 সে.মি.। দর্পণটির বক্রতার কেন্দ্রে লক্ষ্যবস্তু স্থাপন করলে প্রতিবিম্বের দূরত্ব কত হবে?$q$, 
-  $q$["0.08 সে.মি.", "12 সে.মি.", "12.5 সে.মি.", "20 সে.মি."]$q$::jsonb, 3, $q$বক্রতার ব্যাসার্ধ r = 2f = 2 × 10 = 20 cm। বক্রতার কেন্দ্রে বস্তু রাখলে বিম্বও বক্রতার কেন্দ্রে, অর্থাৎ মেরু থেকে 20 cm দূরে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.08 সে.মি.", "12 সে.মি.", "12.5 সে.মি.", "20 সে.মি."]$q$::jsonb, 3, $q$বক্রতার ব্যাসার্ধ r = 2f = 2 × 10 = 20 cm। বক্রতার কেন্দ্রে বস্তু রাখলে বিম্বও বক্রতার কেন্দ্রে, অর্থাৎ মেরু থেকে 20 cm দূরে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}, {"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-033$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$গোলীয় দর্পণের গৌণ অক্ষ কয়টি?$q$, 
   $q$["1", "2", "3", "অসংখ্য"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-034$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$আপতিত আলোকরশ্মি বক্রতার কেন্দ্রগামী হলে প্রতিফলন কোণ হবে—$q$, 
   $q$["0°", "90°", "90° এর কম", "90° এর বেশি"]$q$::jsonb, 0, $q$আপতিত রশ্মি বক্রতার কেন্দ্রগামী হলে একই পথে ফিরে আসে। তাই প্রতিফলন কোণ = আপতন কোণ = 0°।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-035$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-035$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$অবতল দর্পণে ফোকাস তল ও প্রধান অক্ষের মধ্যবর্তী কোণের মান কত?$q$, 
-  $q$["90°", "180°", "270°", "360°"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-036$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 36, $q$mcq$q$, 
+  $q$["90°", "180°", "270°", "360°"]$q$::jsonb, 0, $q$প্রধান ফোকাসের মধ্যদিয়ে দর্পণের প্রধান অক্ষের সাথে লম্বভাবে অবস্থিত কল্পিত সমতলই হলো ফোকাস তল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-036$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$কোনটিতে বাস্তব প্রতিবিম্ব গঠিত হয়?$q$, 
-  $q$["সমতল দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ", "অবতল লেন্স"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-037$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 37, $q$mcq$q$, 
+  $q$["সমতল দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ", "অবতল লেন্স"]$q$::jsonb, 1, $q$অবতল দর্পণে বস্তু প্রধান ফোকাসের বাইরে থাকলে বাস্তব প্রতিবিম্ব গঠিত হয়। সমতল দর্পণ, উত্তল দর্পণ ও অবতল লেন্সে সর্বদা অবাস্তব প্রতিবিম্ব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-037$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$চিত্রে OC → ফোকাস দূরত্ব, OB → বক্রতার ব্যাসার্ধ। নিম্নের কোন বিন্দুতে বস্তু স্থাপন করলে বাস্তব ও অবাস্তব উভয় প্রকার বিম্ব পাওয়া যাবে?$q$, 
-  $q$["A", "B", "C", "D"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-037.png$q$, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["A", "B", "C", "D"]$q$::jsonb, 2, $q$প্রধান ফোকাসে লক্ষ্যবস্তু থাকলে প্রতিবিম্ব অসীমে গঠিত হয় এবং প্রতিবিম্বের প্রকৃতি বাস্তব ও অবাস্তব দুইটিই হতে পারে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-037.png$q$, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-038$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$কান পরীক্ষার জন্য 20 cm ফোকাস দূরত্বের অবতল দর্পণ হতে কানের দূরত্ব নিচের কোনটি গ্রহণযোগ্য?$q$, 
   $q$["10 cm", "20 cm", "25 cm", "50 cm"]$q$::jsonb, 0, $q$কান পরীক্ষায় সোজা ও বিবর্ধিত বিম্ব দরকার, তাই কানকে ফোকাস দূরত্বের (20 cm) ভেতরে রাখতে হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সৃষ্টি একাডেমিক স্কুল, টাঙ্গাইল"]$q$::jsonb),
@@ -130,39 +130,39 @@ ii. AB এর আকারের সমান প্রতিবিম্ব গ
 iii. অবাস্তব ও সোজা প্রতিবিম্ব গঠন করে
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$\frac{1}{f}=\frac{1}{u}+\frac{1}{v} \Rightarrow \frac{1}{10}=\frac{1}{20}+\frac{1}{v} \Rightarrow v=+20$ cm (বাস্তব)। $m=-\frac{v}{u}=-\frac{20}{20}=-1$, অর্থাৎ উল্টা ও সমান আকারের।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-039.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-040$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 40, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-040$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$কোন দর্পণে বাস্তব ও অবাস্তব উভয় প্রকার প্রতিবিম্ব গঠিত হয়?$q$, 
-  $q$["সমতল", "অবতল", "উত্তল", "সমতল-উত্তল"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-041$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 41, $q$mcq$q$, 
+  $q$["সমতল", "অবতল", "উত্তল", "সমতল-উত্তল"]$q$::jsonb, 1, $q$অবতল দর্পণে বস্তু অসীম থেকে প্রধান ফোকাস পর্যন্ত যেকোনো অবস্থানে থাকলে বাস্তব ও উল্টো প্রতিবিম্ব হয়; প্রধান ফোকাস ও মেরুর মধ্যে থাকলে দর্পণের পিছনে অবাস্তব, সোজা ও বিবর্ধিত প্রতিবিম্ব হয়। উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও খর্বিত ($m<1$) প্রতিবিম্ব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "কুমিল্লা জিলা স্কুল, কুমিল্লা", "শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-041$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$চিত্রে CP = 20 cm, OP = 8 cm। লক্ষ্যবস্তুর প্রতিবিম্বের ক্ষেত্রে কোনটি সঠিক?$q$, 
-  $q$["বাস্তব, সোজা ও বিবর্ধিত", "অবাস্তব, সোজা ও বিবর্ধিত", "অবাস্তব, সোজা ও খর্বিত", "বাস্তব, উল্টো ও খর্বিত"]$q$::jsonb, 1, $q$লক্ষ্যবস্তুর অবস্থান মেরু ও প্রধান ফোকাসের মাঝে (f = 10 cm, u = 8 cm)। তাই বিম্ব দর্পণের পিছনে, বিবর্ধিত, অবাস্তব ও সোজা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-041.png$q$, $q$[{"b": "Barishal", "y": 2024}, {"b": "Rajshahi", "y": 2022}, {"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-042$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 42, $q$mcq$q$, 
+  $q$["বাস্তব, সোজা ও বিবর্ধিত", "অবাস্তব, সোজা ও বিবর্ধিত", "অবাস্তব, সোজা ও খর্বিত", "বাস্তব, উল্টো ও খর্বিত"]$q$::jsonb, 1, $q$লক্ষ্যবস্তুর অবস্থান মেরু ও প্রধান ফোকাসের মাঝে (f = 10 cm, u = 8 cm)। তাই বিম্ব দর্পণের পিছনে, বিবর্ধিত, অবাস্তব ও সোজা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-041.png$q$, $q$[{"b": "Barishal", "y": 2024}, {"b": "Rajshahi", "y": 2022}, {"b": "Sylhet", "y": 2023}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-042$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$অবতল দর্পণে অবাস্তব প্রতিবিম্ব পেতে হলে লক্ষ্যবস্তুকে কোথায় রাখতে হবে?$q$, 
-  $q$["2F এ", "F ও 2F এর মাঝে", "P ও F এর মাঝে", "2F ও অসীমের মাঝে"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-043$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 43, $q$mcq$q$, 
+  $q$["2F এ", "F ও 2F এর মাঝে", "P ও F এর মাঝে", "2F ও অসীমের মাঝে"]$q$::jsonb, 2, $q$অবতল দর্পণে লক্ষ্যবস্তু মেরু ও প্রধান ফোকাসের মাঝামাঝি থাকলে প্রতিবিম্ব অবাস্তব, সোজা ও বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-043$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$অবতল দর্পণে প্রধান ফোকাস ও মেরুর মধ্যে লক্ষ্যবস্তু রাখলে বিম্বটি কেমন হবে?$q$, 
-  $q$["বাস্তব ও উল্টো", "অবাস্তব ও সোজা", "অবাস্তব ও খর্বিত", "বাস্তব ও বিবর্ধিত"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-044$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 44, $q$mcq$q$, 
+  $q$["বাস্তব ও উল্টো", "অবাস্তব ও সোজা", "অবাস্তব ও খর্বিত", "বাস্তব ও বিবর্ধিত"]$q$::jsonb, 1, $q$অবতল দর্পণের প্রধান ফোকাস ও মেরুর মধ্যে লক্ষ্যবস্তু রাখলে দর্পণের পিছনে অবাস্তব, সোজা ও বিবর্ধিত প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-044$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$অবতল দর্পণের মেরুবিন্দু ও প্রধান ফোকাসের মাঝে লক্ষ্যবস্তু স্থাপন করলে এর বিম্ব কোথায় পাওয়া যায়?$q$, 
-  $q$["বক্রতার কেন্দ্রে", "প্রধান ফোকাস", "দর্পণের সামনে", "দর্পণের পিছনে"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-046$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 46, $q$mcq$q$, 
+  $q$["বক্রতার কেন্দ্রে", "প্রধান ফোকাস", "দর্পণের সামনে", "দর্পণের পিছনে"]$q$::jsonb, 3, $q$লক্ষ্যবস্তু অবতল দর্পণের মেরু ও প্রধান ফোকাসের মাঝে থাকলে দর্পণের পিছনে অবাস্তব, সোজা ও বিবর্ধিত বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Jashore", "y": 2017}, {"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-046$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$একটি উত্তল দর্পণে সৃষ্ট প্রতিবিম্বের ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
-  $q$["বাস্তব ও উল্টো", "অত্যন্ত বিবর্ধিত", "লক্ষ্যবস্তুর সমান", "ফোকাসের ভিতরে অবস্থিত"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-047$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 47, $q$mcq$q$, 
+  $q$["বাস্তব ও উল্টো", "অত্যন্ত বিবর্ধিত", "লক্ষ্যবস্তুর সমান", "ফোকাসের ভিতরে অবস্থিত"]$q$::jsonb, 3, $q$উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব সৃষ্টি হয়। এ প্রতিবিম্ব মেরু থেকে ফোকাসের মধ্যে অবস্থান করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-047$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$একটি অবতল দর্পণের ফোকাস দূরত্ব 10 cm এবং দর্পণ থেকে বস্তুর দূরত্ব 5 cm হলে, প্রতিবিম্বটি হবে—$q$, 
-  $q$["অবাস্তব ও সোজা", "অবাস্তব ও উল্টো", "বাস্তব ও সোজা", "বাস্তব ও উল্টো"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-048$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 48, $q$mcq$q$, 
+  $q$["অবাস্তব ও সোজা", "অবাস্তব ও উল্টো", "বাস্তব ও সোজা", "বাস্তব ও উল্টো"]$q$::jsonb, 0, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{5}=\frac{1-2}{10}=-\frac{1}{10}$ $\therefore v=-10$ cm। ঋণাত্মক চিহ্ন অবাস্তব প্রতিবিম্ব নির্দেশ করে। অবাস্তব প্রতিবিম্ব সর্বদা সোজা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-048$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$20 cm বক্রতার ব্যাসার্ধবিশিষ্ট একটি অবতল দর্পণ থেকে 20 cm দূরে একটি বস্তু রাখা আছে। প্রতিবিম্বের দূরত্ব কত?$q$, 
-  $q$["0", "0.05 cm", "20 cm", "∞"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-049$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 49, $q$mcq$q$, 
+  $q$["0", "0.05 cm", "20 cm", "∞"]$q$::jsonb, 2, $q$বস্তু বক্রতার কেন্দ্রে (20 cm) আছে, তাই প্রতিবিম্বও বক্রতার কেন্দ্রে, অর্থাৎ 20 cm দূরে গঠিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-049$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$প্রদত্ত চিত্রে প্রতিবিম্বের অবস্থান কোথায়?$q$, 
-  $q$["প্রধান ফোকাসে", "বক্রতার কেন্দ্রে", "প্রধান ফোকাস ও বক্রতার কেন্দ্রের মাঝে", "মেরু ও প্রধান ফোকাসের মধ্যে"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-049.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-050$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 50, $q$mcq$q$, 
+  $q$["প্রধান ফোকাসে", "বক্রতার কেন্দ্রে", "প্রধান ফোকাস ও বক্রতার কেন্দ্রের মাঝে", "মেরু ও প্রধান ফোকাসের মধ্যে"]$q$::jsonb, 2, $q$অবতল দর্পণে লক্ষ্যবস্তু বক্রতার কেন্দ্র ও অসীমের মাঝে অবস্থিত হলে প্রতিবিম্ব বক্রতার কেন্দ্র ও প্রধান ফোকাসের মাঝে অবস্থিত হবে। এ প্রতিবিম্ব বাস্তব, উল্টো এবং খর্বিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-049.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-050$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$AB বস্তুটির প্রতিবিম্বের ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
-  $q$["উল্টো", "অবাস্তব", "খর্বিত", "অসীম দূরত্বে"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-050.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-051$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 51, $q$mcq$q$, 
+  $q$["উল্টো", "অবাস্তব", "খর্বিত", "অসীম দূরত্বে"]$q$::jsonb, 0, $q$অবতল দর্পণের ক্ষেত্রে লক্ষ্যবস্তু প্রধান ফোকাস এবং বক্রতার কেন্দ্রের মাঝে অবস্থান করলে প্রতিবিম্ব বাস্তব, উল্টো এবং বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-050.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-051$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$লক্ষ্যবস্তু অসীম ও বক্রতার কেন্দ্রের মধ্যে থাকলে অবতল দর্পণে সৃষ্ট বিম্বের প্রকৃতি কীরূপ হবে?$q$, 
-  $q$["সদ ও উল্টো", "অসদ ও সোজা", "সদ ও সোজা", "অসদ ও উল্টো"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+  $q$["সদ ও উল্টো", "অসদ ও সোজা", "সদ ও সোজা", "অসদ ও উল্টো"]$q$::jsonb, 0, $q$লক্ষ্যবস্তু অসীম ও বক্রতার কেন্দ্রের মধ্যে থাকলে অবতল দর্পণে সদ (বাস্তব), উল্টো ও খর্বিত প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা", "নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-052$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$একটি অবতল দর্পণের ফোকাস থেকে 5 cm দূরে একটি বস্তু স্থাপন করা হলো। দর্পণের বক্রতার ব্যাসার্ধ 20 cm হলে প্রতিবিম্বের দূরত্ব কত?$q$, 
   $q$["50 cm", "40 cm", "30 cm", "10 cm"]$q$::jsonb, 2, $q$$f=\frac{r}{2}=\frac{20}{2}=10$ cm, u = 10 + 5 = 15 cm। $\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{15}=\frac{1}{30} \Rightarrow v=30$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
@@ -178,42 +178,42 @@ iii. অবাস্তব ও সোজা প্রতিবিম্ব গ�
 ($q$SSC-PHY-08-MCQ-056$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$একটি লক্ষ্যবস্তুর দৈর্ঘ্য 0.1 m এবং একটি গোলীয় দর্পণের রৈখিক বিবর্ধন 0.5। প্রতিবিম্বের দৈর্ঘ্য কত?$q$, 
   $q$["0.5 m", "0.05 m", "50 m", "5 m"]$q$::jsonb, 1, $q$$m=\frac{l'}{l} \Rightarrow l'=ml=0.5\times0.1=0.05$ m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-057$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 57, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-057$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$এক ব্যক্তি দর্পণের সামনে দাঁড়িয়ে নিজ দৈর্ঘ্যের চেয়ে দ্বিগুণ দৈর্ঘ্যের প্রতিবিম্ব দেখতে পান। বিম্বের রৈখিক বিবর্ধনের মান কত?$q$, 
-  $q$["0.5", "1", "2", "4"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-058$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 58, $q$mcq$q$, 
+  $q$["0.5", "1", "2", "4"]$q$::jsonb, 2, $q$$m=\frac{l'}{l}=\frac{2l}{l}=2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-058$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$একটি দর্পণের রৈখিক বিবর্ধন সর্বদা এক অপেক্ষা ছোট। উক্ত দর্পণে বিম্ব হয়—$q$, 
-  $q$["সদ", "সোজা", "উল্টো", "বিবর্ধিত"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["সদ", "সোজা", "উল্টো", "বিবর্ধিত"]$q$::jsonb, 1, $q$উত্তল দর্পণে সর্বদা খর্বিত বা ছোট প্রতিবিম্ব সৃষ্টি হয় বলে বিবর্ধন 1 এর চেয়ে কম হয়; এ বিম্ব অবাস্তব ও সোজা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}, {"b": "Mymensingh", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-059$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 59, $q$mcq$q$, 
   $q$একটি অবতল দর্পণের ফোকাস দূরত্ব 10 cm। মেরু হতে বক্রতার কেন্দ্রের দিকে প্রধান অক্ষের উপর 20 cm দূরত্বে একটি লক্ষ্যবস্তু রাখা হলে তার বিবর্ধন কত হবে?$q$, 
   $q$["2", "1.5", "1", "0.5"]$q$::jsonb, 2, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{20}=\frac{1}{20} \Rightarrow v=20$ cm। ∴ $|m|=\left|\frac{v}{u}\right|=\frac{20}{20}=1$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-060$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 60, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-060$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 60, $q$mcq$q$, 
   $q$সাধারণ আয়নায় প্রতিবিম্ব ডান-বাম অবিকৃত রাখতে হলে দুটি আয়নাকে কত কোণে রাখতে হবে?$q$, 
-  $q$["30°", "45°", "60°", "90°"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}, {"b": "Jashore", "y": 2021}, {"b": "Sylhet", "y": 2021}, {"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-061$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 61, $q$mcq$q$, 
+  $q$["30°", "45°", "60°", "90°"]$q$::jsonb, 3, $q$দুটি সাধারণ আয়নাকে 90° কোণে রাখলে ১ম প্রতিফলনে ডান, বাম হয়ে যায় কিন্তু দুইবার প্রতিফলনে ডান-বাম অবিকৃত থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}, {"b": "Jashore", "y": 2021}, {"b": "Sylhet", "y": 2021}, {"b": "Cumilla", "y": 2021}, {"b": "Dinajpur", "y": 2021}, {"b": "Mymensingh", "y": 2021}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-061$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$টর্চলাইটে ব্যবহৃত বাল্বটি অবতল আয়নার কোথায় বসানো থাকে?$q$, 
-  $q$["ফোকাস ও মেরুর মধ্যে", "ফোকাস বিন্দুর বাহিরে", "বক্রতার কেন্দ্রে", "ফোকাস বিন্দুতে"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মণিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-062$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 62, $q$mcq$q$, 
+  $q$["ফোকাস ও মেরুর মধ্যে", "ফোকাস বিন্দুর বাহিরে", "বক্রতার কেন্দ্রে", "ফোকাস বিন্দুতে"]$q$::jsonb, 3, $q$টর্চলাইটে ব্যবহৃত বাল্বটি অবতল আয়নার ফোকাস বিন্দুতে স্থাপন করলে আলো প্রধান অক্ষের সমান্তরালে প্রতিফলিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মণিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-062$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 62, $q$mcq$q$, 
   $q$টেলিস্কোপে অবতল দর্পণ ব্যবহার করা হয় কেন?$q$, 
-  $q$["স্পষ্ট প্রতিবিম্ব তৈরি করা", "প্রতিবিম্ব বিবর্ধিত করা", "প্রতিবিম্ব খর্বিত করা", "প্রতিবিম্ব সোজা করা"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-063$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 63, $q$mcq$q$, 
+  $q$["স্পষ্ট প্রতিবিম্ব তৈরি করা", "প্রতিবিম্ব বিবর্ধিত করা", "প্রতিবিম্ব খর্বিত করা", "প্রতিবিম্ব সোজা করা"]$q$::jsonb, 0, $q$অবতল দর্পণের সবচেয়ে বড় ব্যবহার হচ্ছে টেলিস্কোপে। টেলিস্কোপ অনেক কম আলোতে স্পষ্ট প্রতিবিম্ব তৈরি করতে পারে। টেলিস্কোপে ব্যবহৃত অবতল দর্পণের আকার যত বড় হবে, সেটি তত বেশি আলো সংগ্রহ করে তত স্পষ্ট প্রতিবিম্ব তৈরি করতে পারবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-063$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$নিখুঁত ও নিরাপদ গাড়ি চালানোর জন্য কোনটি সর্বাপেক্ষা প্রয়োজনীয়?$q$, 
-  $q$["গাড়ির কাচ পরিষ্কার করা", "জ্বালানী হিসেবে পেট্রোল ব্যবহার করা", "দর্পণগুলো ঠিকমত উপযোজন করা", "সবসময় বাতি জ্বালিয়ে রাখা"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-064$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 64, $q$mcq$q$, 
+  $q$["গাড়ির কাচ পরিষ্কার করা", "জ্বালানী হিসেবে পেট্রোল ব্যবহার করা", "দর্পণগুলো ঠিকমত উপযোজন করা", "সবসময় বাতি জ্বালিয়ে রাখা"]$q$::jsonb, 2, $q$একজন ড্রাইভার নিখুঁত ও নিরাপদ গাড়ি চালানোর জন্য দর্পণগুলো ঠিকমতো উপযোজন করা প্রয়োজন। গাড়ির সামনে রিয়ার ভিউ মিরর এবং দুই পাশে সাইড ভিউ মিরর হিসাবে উত্তল আয়না ব্যবহার করা হয় যেন ড্রাইভার পেছনের বড় একটা জায়গা দেখতে পারেন।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-064$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$রিয়ার ভিউ মিররের ক্ষেত্রে নিচের কোন বাক্যটি সঠিক?$q$, 
-  $q$["এতে সোজা ও বিবর্ধিত বিম্ব তৈরি হয়", "সৃষ্ট বিম্বের অবস্থান ফোকাস ও মেরুর মাঝে", "বস্তু যত কাছে আসবে প্রতিবিম্ব তত ছোট হবে", "বস্তু যত এর কাছে থাকবে প্রতিবিম্ব ফোকাস বিন্দুর তত কাছে হবে"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["এতে সোজা ও বিবর্ধিত বিম্ব তৈরি হয়", "সৃষ্ট বিম্বের অবস্থান ফোকাস ও মেরুর মাঝে", "বস্তু যত কাছে আসবে প্রতিবিম্ব তত ছোট হবে", "বস্তু যত এর কাছে থাকবে প্রতিবিম্ব ফোকাস বিন্দুর তত কাছে হবে"]$q$::jsonb, 1, $q$রিয়ার ভিউ মিররে উত্তল দর্পণ ব্যবহৃত হয়। উত্তল দর্পণে বিম্ব ফোকাস ও মেরুর মাঝে তৈরি হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-065$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$কোনটিতে উত্তল দর্পণ ব্যবহৃত হয়?$q$, 
   $q$["সৌরচুল্লি", "টর্চলাইট", "রাডার", "গাড়ির ভিউ মিরর"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Rajshahi", "y": 2021}, {"b": "Sylhet", "y": 2021}, {"b": "Cumilla", "y": 2017}, {"b": "Cumilla", "y": 2015}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-066$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 66, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-066$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$দন্ত চিকিৎসকগণ কোন আলোকীয় যন্ত্র ব্যবহার করেন?$q$, 
   $q$["অবতল দর্পণ", "উত্তল দর্পণ", "উত্তল লেন্স", "অবতল লেন্স"]$q$::jsonb, 0, $q$দাঁত পরীক্ষায় অবতল দর্পণকে দাঁতের খুব কাছে রাখা হয়, ফলে দাঁত ফোকাস দূরত্বের মধ্যে থাকে এবং সোজা ও বিবর্ধিত বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}, {"b": "Barishal", "y": 2016}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-067$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 67, $q$mcq$q$, 
   $q$দাঁতের চিকিৎসায় ব্যবহৃত দর্পণ কিরূপ বিম্ব গঠন করে?$q$, 
   $q$["বাস্তব ও বিবর্ধিত", "অবাস্তব ও বিবর্ধিত", "বাস্তব ও খর্বিত", "অবাস্তব ও খর্বিত"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-068$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 68, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-068$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 68, $q$mcq$q$, 
   $q$বড় বড় টেলিস্কোপে কোনটি ব্যবহার করা হয়?$q$, 
-  $q$["উত্তল আয়না", "অবতল আয়না", "সমতল আয়না", "উত্তল লেন্স"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["উত্তল আয়না", "অবতল আয়না", "সমতল আয়না", "উত্তল লেন্স"]$q$::jsonb, 1, $q$অবতল আয়না স্পষ্ট প্রতিবিম্ব সৃষ্টি করে। এজন্য বড় বড় টেলিস্কোপে অবতল আয়না ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-069$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$সরল পেরিস্কোপে সমতল দর্পণ নলের অক্ষের সাথে কত কোণে অবস্থান করে?$q$, 
   $q$["180°", "90°", "45°", "0°"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -229,41 +229,41 @@ iii. অবাস্তব ও সোজা প্রতিবিম্ব গ�
 ($q$SSC-PHY-08-MCQ-073$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Test papers 2026"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$পাহাড়ি রাস্তার বাঁকে কত ডিগ্রি কোণে সমতল দর্পণ লাগানো হয়?$q$, 
   $q$["0°", "30°", "45°", "90°"]$q$::jsonb, 2, $q$পাহাড়ি রাস্তায় অনেক ক্ষেত্রে 90° কোণে বাঁক নিতে হয়। অদৃশ্য বাঁকে বিপরীত দিকের গাড়ির চালক পরস্পরকে দেখতে পান না, তাই দুর্ঘটনা এড়াতে বিপজ্জনক বাঁকে 45° কোণে বড় সমতল দর্পণ বসানো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-074$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-074$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$লাল গোলাপ ফুল লাল দেখার কারণ—
 i. কেবল লাল রং প্রতিফলন করে
 ii. লাল রং ছাড়া সব রং শোষণ করে
 iii. লাল আলোর তরঙ্গদৈর্ঘ্য বেশি
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$গোলাপ ফুল লাল ছাড়া সব রঙের আলো শোষণ করে এবং কেবল লাল আলো প্রতিফলিত করে, তাই লাল দেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Chattogram", "y": 2022}, {"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-075$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026"]$q$::jsonb, 75, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-075$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$আলোর প্রতিফলন নির্ভর করে—
 i. মাধ্যমের প্রকৃতির উপর
 ii. দূরত্বের উপর
 iii. আপতন কোণের উপর
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-076$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 76, $q$mcq$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$আলোর প্রতিফলন নির্ভর করে দুটি বিষয়ের উপর: (১) আলোর আপতন কোণ ও (২) মাধ্যমগুলোর প্রকৃতি। অর্থাৎ (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}, {"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-076$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$P দর্পণে AB লক্ষ্যবস্তুর বিম্ব হবে—
 i. খর্বিত ও সোজা
 ii. বিবর্ধিত ও সোজা
 iii. অবাস্তব ও সোজা
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$P একটি উত্তল দর্পণ। উত্তল দর্পণ সর্বদা দর্পণের পিছনে অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব গঠন করে, যার বিবর্ধন 1 অপেক্ষা ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-076.png$q$, $q$[{"b": "Dhaka", "y": 2024}, {"b": "Cumilla", "y": 2023}, {"b": "Jashore", "y": 2022}, {"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-077$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 77, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-077$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$অবতল দর্পণের ফোকাস দূরত্বের দ্বিগুণ দূরত্বে একটি বস্তু রাখলে এর প্রতিবিম্ব হবে —
 i. বক্রতার কেন্দ্রে
 ii. উল্টো
 iii. বস্তুর আকারের সমান
 নিচের কোনটি সঠিক?$q$, 
   $q$["i", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$\frac{1}{2f}+\frac{1}{v}=\frac{1}{f} \Rightarrow v=2f$, অর্থাৎ বিম্ব বক্রতার কেন্দ্রে, বাস্তব ও উল্টো। $m=-\frac{v}{u}=-\frac{2f}{2f}=-1$, অর্থাৎ বিম্ব বস্তুর আকারের সমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-078$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 78, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-078$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$একটি অবতল দর্পণের বক্রতার কেন্দ্রে 5 cm দৈর্ঘ্যের একটি লক্ষ্যবস্তু রাখা হলে—
 i. এর রৈখিক বিবর্ধন 1
 ii. বিম্বের আকৃতি খর্বিত
 iii. প্রতিবিম্বের প্রকৃতি সদ ও উল্টা
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবতল দর্পণের বক্রতার কেন্দ্রে লক্ষ্যবস্তু রাখলে প্রতিবিম্ব বক্রতার কেন্দ্রেই গঠিত হয় এবং এর আকৃতি লক্ষ্যবস্তুর সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-079$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$একটি উত্তল আয়নার বক্রতার ব্যাসার্ধ 6 cm। আয়নাটির 2 cm সামনে একটি লক্ষ্যবস্তু রাখলে এর প্রতিবিম্ব হবে—
 i. অবাস্তব ও সোজা
@@ -271,27 +271,27 @@ ii. বাস্তব ও উল্টা
 iii. তিনগুণ বিবর্ধিত
 নিচের কোনটি সঠিক?$q$, 
   $q$["i", "iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$উত্তল দর্পণে ফোকাস দূরত্ব ঋণাত্মক: $f=-\frac{r}{2}=-3$ cm। $\frac{1}{v}=-\frac{1}{3}-\frac{1}{2} \Rightarrow v=-1.2$ cm, তাই বিম্ব অবাস্তব ও সোজা। $m=-\frac{v}{u}=\frac{1.2}{2}=0.6$, অর্থাৎ খর্বিত (তিনগুণ বিবর্ধিত নয়)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-080$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 80, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-080$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$অবতল আয়নার—
 i. ফোকাস দূরত্ব, বক্রতার ব্যাসার্ধের অর্ধেক
 ii. ফোকাস দূরত্ব অসীম হলে, সেটি সমতল আয়না হবে
 iii. মেরু ও প্রধান ফোকাসের মাঝে কোনো বস্তু রাখলে তার প্রতিবিম্ব অবাস্তব হবে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-081$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026"]$q$::jsonb, 81, $q$mcq$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$(i) ফোকাস দূরত্ব, $f=\frac{r}{2}$। (ii) অবতল বা উত্তল দর্পণের ফোকাস দূরত্ব অসীম হলে তা সমতল দর্পণ হয়ে যায়। (iii) অবতল দর্পণে মেরু ও প্রধান ফোকাসের মধ্যে বস্তু রাখলে অবাস্তব, সোজা ও বিবর্ধিত আকারের প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-081$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 81, $q$mcq$q$, 
   $q$বিবর্ধনের মান 1 পাওয়া যায়—
 i. সমতল দর্পণে
 ii. অবতল দর্পণে
 iii. উত্তল দর্পণে
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$উত্তল দর্পণে গঠিত বিম্বের ক্ষেত্রে সর্বদা বিবর্ধন m < 1।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-082$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 82, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-082$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 82, $q$mcq$q$, 
   $q$অবতল আয়না ব্যবহৃত হয়—
 i. ডাক্তারী কাজে
 ii. টেলিস্কোপে
 iii. দৈনন্দিন জীবনে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$(i) অবতল দর্পণ দাঁতের ডাক্তারী কাজে লাগে। (ii) টেলিস্কোপে ব্যবহার করা হয়। (iii) দৈনন্দিন জীবনে আমরা যে টর্চ লাইট ব্যবহার করি সেখানে অবতল দর্পণ ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-083$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 83, $q$mcq$q$, 
   $q$চিত্রে 2PC = 3PM, PM = 20 cm।
 চিত্রে 15 cm দূরে প্রতিবিম্ব পেতে হলে বস্তুকে কত cm দূরত্বে রাখতে হবে?$q$, 
@@ -304,10 +304,10 @@ ii. M বিন্দুতে বস্তু রাখলে প্রতি�
 iii. 30 cm দূরে লক্ষ্যবস্তু রাখলে সমান আকারের প্রতিবিম্ব তৈরি করে
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$আয়নাটি অবতল, তাই বাস্তব ও অবাস্তব দুই ধরনের বিম্বই গঠন করে (i ভুল)। f = 15 cm, u = 20 cm হলে v = 60 cm, m = 3 > 1 (ii সঠিক)। u = 30 cm হলে v = 30 cm, m = 1 (iii সঠিক)।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-084.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-085$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 85, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-085$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$চিত্রে PM = MF = 4 cm।
 দর্পণটির বক্রতার ব্যাসার্ধ কত cm?$q$, 
-  $q$["8", "12", "16", "20"]$q$::jsonb, 2, $q$PF = 4 + 4 = 8 cm ∴ PC = 2 × PF = 16 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-085.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["8", "12", "16", "20"]$q$::jsonb, 2, $q$PF = 4 + 4 = 8 cm ∴ PC = 2 × PF = 16 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-085.png$q$, $q$[{"b": "Barishal", "y": 2025}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-086$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 86, $q$mcq$q$, 
   $q$চিত্রে PM = MF = 4 cm।
 BO বস্তুর প্রতিবিম্বের অবস্থান কোথায় হবে?$q$, 
@@ -319,21 +319,21 @@ ii. C ও F এর মাঝে
 iii. অত্যন্ত বিবর্ধিত
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-087.png$q$, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-088$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 88, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-088$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 88, $q$mcq$q$, 
   $q$লক্ষ্যবস্তু C ও F এর মাঝে অবস্থান করলে, বিম্ব হবে—$q$, 
-  $q$["বাস্তব, সোজা ও বিবর্ধিত", "বাস্তব, সোজা ও খর্বিত", "বাস্তব, উল্টো ও বিবর্ধিত", "অবাস্তব, সোজা ও খর্বিত"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-088.png$q$, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-089$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 89, $q$mcq$q$, 
+  $q$["বাস্তব, সোজা ও বিবর্ধিত", "বাস্তব, সোজা ও খর্বিত", "বাস্তব, উল্টো ও বিবর্ধিত", "অবাস্তব, সোজা ও খর্বিত"]$q$::jsonb, 2, $q$লক্ষ্যবস্তু C ও F এর মাঝে হলে বিম্ব বক্রতার কেন্দ্র ও অসীম দূরত্বের মাঝে গঠিত হয়। বিম্বের প্রকৃতি: বাস্তব ও উল্টা; আকৃতি: বিবর্ধিত বা বড়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-088.png$q$, $q$[{"b": "Sylhet", "y": 2022}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-089$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 89, $q$mcq$q$, 
   $q$কোনো দর্পণ হতে 5 m দূরে বস্তু রাখলে 3 m দূরে অবাস্তব বিম্ব পাওয়া যায়।
 দর্পণটির ফোকাস দূরত্ব কত?$q$, 
   $q$["7.5 m", "1.875 m", "0.533 m", "0.133 m"]$q$::jsonb, 0, $q$$\frac{1}{u}+\frac{1}{v}=\frac{1}{f} \Rightarrow \frac{1}{5}+\frac{1}{(-3)}=\frac{1}{f} \Rightarrow f=-7.5$ m; ঋণাত্মক চিহ্ন উত্তল দর্পণ নির্দেশ করে। ∴ |f| = 7.5 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-090$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 90, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-090$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 90, $q$mcq$q$, 
   $q$কোনো দর্পণ হতে 5 m দূরে বস্তু রাখলে 3 m দূরে অবাস্তব বিম্ব পাওয়া যায়।
 উদ্দীপকের—
 i. দর্পণটি অবতল
 ii. বস্তুটি অসীমে থাকলে প্রতিবিম্বের দূরত্ব হবে 7.5 m
 iii. দর্পণটি বিপরীত প্রকৃতির হলে উক্ত ক্ষেত্রে বাস্তব ও বিবর্ধিত বিম্ব পাওয়া যাবে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["ii", "iii", "i ও ii", "i ও iii"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["ii", "iii", "i ও ii", "i ও iii"]$q$::jsonb, 0, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{-1}{7.5}-\frac{1}{\infty}=-\frac{1}{7.5}$ $\therefore v=-7.5$ m। ঋণাত্মক চিহ্ন অবাস্তব প্রতিবিম্ব নির্দেশ করে। অবতল দর্পণের মেরু এবং প্রধান ফোকাসের মাঝে লক্ষ্যবস্তু রাখলে অবাস্তব ও বিবর্ধিত প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-091$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 91, $q$mcq$q$, 
   $q$চিত্রে CP = 24 cm; OA লক্ষ্যবস্তু C বিন্দুতে রাখা।
 OA লক্ষ্যবস্তুর প্রতিবিম্বের আকৃতি কীরূপ হবে?$q$, 
@@ -358,11 +358,11 @@ ii. লক্ষ্যবস্তু থেকে বড়
 iii. প্রধান ফোকাসে গঠিত হবে
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-094.png$q$, $q$[{"b": "Rajshahi", "y": 2024}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-095$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 95, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-095$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 95, $q$mcq$q$, 
   $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব PF = 16 cm, লক্ষ্যবস্তু AB দর্পণ থেকে 20 cm দূরে।
 দর্পণের মেরু হতে কত দূরে বিম্ব গঠন করে?$q$, 
   $q$["80 cm", "40 cm", "16 cm", "10 cm"]$q$::jsonb, 0, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{16}-\frac{1}{20}=\frac{1}{80} \Rightarrow v=80$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-095.png$q$, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$["মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর", "সরকারি মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-096$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 96, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-096$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 96, $q$mcq$q$, 
   $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব PF = 16 cm, লক্ষ্যবস্তু AB দর্পণ থেকে 20 cm দূরে।
 AB কে দর্পণের দিকে 10 cm সরালে—
 i. অবাস্তব বিম্ব গঠন করে
@@ -370,11 +370,11 @@ ii. লক্ষ্য বস্তুর দ্বিগুণ আকারে 
 iii. সোজা বিম্ব গঠন করে
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$u = 20 − 10 = 10 cm। $\frac{1}{v}=\frac{1}{16}-\frac{1}{10} \Rightarrow v=-\frac{80}{3}$ cm, ঋণাত্মক অর্থাৎ বিম্ব অবাস্তব। $m=-\frac{v}{u}=\frac{80}{30}=\frac{8}{3}\neq 2$; m ধনাত্মক অর্থাৎ বিম্ব সোজা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-096.png$q$, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$["মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর", "সরকারি মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-097$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026"]$q$::jsonb, 97, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-097$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 97, $q$mcq$q$, 
   $q$40 সে.মি. ব্যাসের একটি ফাঁপা কাচের গোলককে কেটে বাহিরের পৃষ্ঠে রূপার প্রলেপ লাগিয়ে গোলীয় আয়না তৈরি করে এর প্রতিফলক পৃষ্ঠের কেন্দ্রবিন্দু থেকে 15 সে.মি. দূরে বস্তু রাখা হলো।
 গোলীয় আয়নার ফোকাস দূরত্ব কত?$q$, 
   $q$["40 সে.মি.", "20 সে.মি.", "15 সে.মি.", "10 সে.মি."]$q$::jsonb, 3, $q$ব্যাস d = 40 cm, তাই $r=\frac{d}{2}=20$ cm ∴ $f=\frac{r}{2}=10$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-098$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 98, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-098$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 98, $q$mcq$q$, 
   $q$40 সে.মি. ব্যাসের একটি ফাঁপা কাচের গোলককে কেটে বাহিরের পৃষ্ঠে রূপার প্রলেপ লাগিয়ে গোলীয় আয়না তৈরি করে এর প্রতিফলক পৃষ্ঠের কেন্দ্রবিন্দু থেকে 15 সে.মি. দূরে বস্তু রাখা হলো।
 আয়নায় গঠিত প্রতিবিম্বটি হবে—
 i. বাস্তব
@@ -390,14 +390,14 @@ iii. 30 সে.মি. দূরে
   $q$চিত্রে অবতল দর্পণের সামনে বক্রতার কেন্দ্র O-তে 5 cm দৈর্ঘ্যের একটি বস্তু রাখা আছে।
 চিত্রের আলোকে কোনটি সঠিক?$q$, 
   $q$["$r=\\frac{f}{2}$", "$f=\\frac{r}{2}$", "$m=\\frac{l}{l'}$", "$\\frac{1}{u}-\\frac{1}{v}=\\frac{1}{f}$"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/SSC-PHY-08-MCQ-100.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-101$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 101, $q$mcq$q$, 
+($q$SSC-PHY-08-MCQ-101$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 101, $q$mcq$q$, 
   $q$10 cm ফোকাস দূরত্বের একটি অবতল দর্পণ থেকে 15 cm দূরে 5 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে 8 cm দৈর্ঘ্যের প্রতিবিম্ব তৈরি হয়।
 রৈখিক বিবর্ধন কত হবে?$q$, 
-  $q$["0.5", "1.6", "0.625", "2"]$q$::jsonb, 1, $q$$m=\frac{l'}{l}=\frac{8}{5}=1.6$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ", "কুমিল্লা ক্যান্টনমেন্ট স্কুল"]$q$::jsonb),
-($q$SSC-PHY-08-MCQ-102$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026"]$q$::jsonb, 102, $q$mcq$q$, 
+  $q$["0.5", "1.6", "0.625", "2"]$q$::jsonb, 1, $q$$m=\frac{l'}{l}=\frac{8}{5}=1.6$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ", "কুমিল্লা ক্যান্টনমেন্ট স্কুল", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-102$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 102, $q$mcq$q$, 
   $q$10 cm ফোকাস দূরত্বের একটি অবতল দর্পণ থেকে 15 cm দূরে 5 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে 8 cm দৈর্ঘ্যের প্রতিবিম্ব তৈরি হয়।
 প্রতিবিম্বের দূরত্ব কত হবে?$q$, 
-  $q$["6 cm", "30 cm", "25 cm", "150 cm"]$q$::jsonb, 1, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{15}=\frac{1}{30} \Rightarrow v=30$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ", "কুমিল্লা ক্যান্টনমেন্ট স্কুল"]$q$::jsonb),
+  $q$["6 cm", "30 cm", "25 cm", "150 cm"]$q$::jsonb, 1, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{15}=\frac{1}{30} \Rightarrow v=30$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, মোমেনশাহী, ময়মনসিংহ", "কুমিল্লা ক্যান্টনমেন্ট স্কুল", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-08-MCQ-103$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 103, $q$mcq$q$, 
   $q$চিত্রে অবতল দর্পণের সামনে CB = BF = 5 m, AB লক্ষ্যবস্তু B বিন্দুতে।
 গঠিত প্রতিবিম্বের প্রকৃতি কীরূপ হবে?$q$, 
@@ -1027,7 +1027,873 @@ ii) একটি সমতল দর্পণের সামনে x দৈর�
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "প্রতিবিম্ব কাকে বলে?", "a": "কোনো বিন্দু হতে নিঃসৃত আলোক রশ্মিগুচ্ছ কোনো তলে প্রতিফলিত বা প্রতিসরিত হওয়ার পর যদি দ্বিতীয় কোনো বিন্দুতে মিলিত হয় বা দ্বিতীয় কোনো বিন্দু হতে অপসারিত হচ্ছে বলে মনে হয়, তখন ঐ দ্বিতীয় বিন্দুটিকে প্রথম বিন্দুর প্রতিবিম্ব বলে।", "marks": 1}, {"q": "'আলোর প্রতিফলন ও বিচ্ছুরণ পৃষ্ঠের কারণে হয়' চিত্রের সাহায্যে ব্যাখ্যা করো। (সিলেবাস বহির্ভূত)", "a": "প্রশ্নটি পুনর্বিন্যাসকৃত সিলেবাস বহির্ভূত।", "marks": 2}, {"q": "সৃষ্ট বিম্বের ক্ষেত্রফল নির্ণয় করো।", "a": "এখানে, r = 0.8 m, ∴ $f=\\frac{r}{2}=0.4$ m; u = 0.5 m; বস্তুর দৈর্ঘ্য l = 0.1 m, প্রস্থ b = 0.05 m।\n$\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{1}{0.4}-\\frac{1}{0.5}=2.5-2.0=0.5$ ∴ v = 2.0 m\n∴ বিবর্ধন, $m=-\\frac{v}{u}=-\\frac{2.0}{0.5}=-4$\nবিম্বের দৈর্ঘ্য, l′ = |m| × l = 4 × 0.1 = 0.4 m এবং প্রস্থ, b′ = |m| × b = 4 × 0.05 = 0.2 m\nসৃষ্ট বিম্বের ক্ষেত্রফল, A′ = l′ × b′ = 0.4 × 0.2 ∴ A′ = 0.08 m² (Ans.)", "marks": 3}, {"q": "যদি লক্ষ্যবস্তুকে পূর্বাপেক্ষা 20 cm নিকটতর বা দূরত্বের অবস্থানে নেওয়া হয় তবে বিম্বের দৈর্ঘ্যের কী পরিবর্তন হবে, গাণিতিক বিশ্লেষণ করো।", "a": "এখানে, f = 0.4 m, l = 0.1 m, প্রাথমিক বস্তুর দূরত্ব u = 0.5 m, প্রাথমিক বিম্বের দৈর্ঘ্য l′ = 0.4 m ('গ' হতে), দূরত্ব পরিবর্তন Δu = 20 cm = 0.2 m।\nলক্ষ্যবস্তুকে 0.2 m নিকটতর অবস্থানে নেওয়া হলে, u₁ = 0.5 − 0.2 = 0.3 m\n$\\frac{1}{v_1}=\\frac{1}{0.4}-\\frac{1}{0.3}=2.5-3.333=-0.833$ ∴ v₁ = −1.2 m\n∴ বিবর্ধন, $m_1=-\\frac{v_1}{u_1}=-\\frac{(-1.2)}{0.3}=4$\n১ম ক্ষেত্রে বিম্বের দৈর্ঘ্য, l′₁ = |m₁| × l = 4 × 0.1 = 0.4 m\nবিম্বের দৈর্ঘ্যের পরিবর্তন = 0.4 − 0.4 = 0 m। অর্থাৎ লক্ষ্যবস্তুকে 20 cm নিকটতর অবস্থানে নিলে বিম্বের দৈর্ঘ্যের কোনো পরিবর্তন হবে না (তবে বিম্বটি অবাস্তব ও সোজা হবে)।\nলক্ষ্যবস্তুকে 0.2 m দূরের অবস্থানে নেওয়া হলে, u₂ = 0.5 + 0.2 = 0.7 m\n$\\frac{1}{v_2}=\\frac{1}{0.4}-\\frac{1}{0.7}=2.5-1.429=1.071$ ∴ v₂ = 0.93 m\nবিবর্ধন, $m_2=-\\frac{0.93}{0.7}=-1.33$\n২য় ক্ষেত্রে বিম্বের দৈর্ঘ্য, l′₂ = 1.33 × 0.1 ≈ 0.133 m\nবিম্বের দৈর্ঘ্যের পরিবর্তন = 0.4 − 0.133 = 0.267 m। অর্থাৎ লক্ষ্যবস্তুকে 20 cm দূরে নিলে বিম্বের দৈর্ঘ্য প্রায় 0.27 m কমে যাবে।\nসুতরাং লক্ষ্যবস্তুকে 20 cm নিকটতর অবস্থানে নিলে বিম্বের দৈর্ঘ্যের কোনো পরিবর্তন হবে না, কিন্তু 20 cm দূরে নিলে বিম্বের দৈর্ঘ্য প্রায় 0.27 m কমে যাবে।", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-08-CQ-130$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Test papers 2026"]$q$::jsonb, 2130, $q$cq$q$, 
   $q$গোলক থেকে কেটে নেওয়া একটি অবতল দর্পণের ব্যাস 12 cm।$q$, 
-  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "দর্পণের প্রধান অক্ষ কাকে বলে?", "a": "গোলীয় দর্পণের মেরু ও বক্রতার কেন্দ্রের মধ্য দিয়ে অতিক্রমকারী সরলরেখাকে দর্পণের প্রধান অক্ষ বলে।", "marks": 1}, {"q": "সমতল দর্পণে সৃষ্ট বিম্বের বৈশিষ্ট্যগুলো লেখো।", "a": "সমতল দর্পণে সৃষ্ট বিম্বের বৈশিষ্ট্যগুলো হলো:\ni. বিম্বটি অবাস্তব ও সোজা হয়।\nii. বিম্বের আকার বস্তুর আকারের সমান হয়।\niii. বিম্বের দূরত্ব দর্পণ থেকে বস্তুর দূরত্বের সমান হয়।\niv. বিম্বটি পার্শ্বীয়ভাবে উল্টানো হয়।", "marks": 2}, {"q": "উদ্দীপকের দর্পণটির F ও P এর মধ্যবিন্দুতে 2 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে বস্তুটির বিম্বের দূরত্ব ও দৈর্ঘ্য নির্ণয় করো।", "a": "গোলকের ব্যাস 12 cm, ∴ বক্রতার ব্যাসার্ধ r = 6 cm, f = 3 cm। বস্তু F ও P এর মধ্যবিন্দুতে, তাই u = 1.5 cm; l = 2 cm।\n$\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{1}{3}-\\frac{1}{1.5}=-\\frac{1}{3}$ ∴ v = −3 cm\n$m=-\\frac{v}{u}=\\frac{3}{1.5}=2$; বিম্বের দৈর্ঘ্য l′ = 2 × 2 = 4 cm\nউত্তর: বিম্বের দূরত্ব দর্পণের 3 cm পেছনে ও বিম্বের দৈর্ঘ্য 4 cm।\n(বইয়ে ৯(গ) নং প্রশ্নোত্তর দেখতে বলা হয়েছে।)", "marks": 3}, {"q": "দর্পণটির F ও C এর মধ্যবিন্দুতে 1.5 cm দৈর্ঘ্যের একটি বস্তু রাখা হলো। দেখাও যে, \"গাণিতিকভাবে নির্ণীত বিম্বের অবস্থান, প্রকৃতি ও আকৃতি এবং রশ্মি চিত্রের সাহায্যে অংকিত বিম্বের অবস্থান, প্রকৃতি ও আকৃতি অভিন্ন\"।", "a": "বস্তুর অবস্থান F ও C এর মধ্যবিন্দুতে। এখানে, f = 3 cm, r = 2f = 6 cm, বস্তুর দৈর্ঘ্য l = 1.5 cm; বস্তুর দূরত্ব $u=3+\\frac{3}{2}=4.5$ cm।\n$\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{1}{3}-\\frac{1}{4.5}=\\frac{1}{9}$ ∴ v = 9 cm\nবিম্বের অবস্থান: v = 9 cm (ধনাত্মক হওয়ায় বিম্বটি বাস্তব এবং বক্রতার কেন্দ্র C = 6 cm এর বাইরে গঠিত হবে)।\nবিবর্ধন, $|m|=\\frac{l'}{l}=\\left|-\\frac{v}{u}\\right|$ বা, $\\frac{l'}{1.5}=\\frac{9}{4.5}=2$ ∴ l′ = 3 cm\nবিম্বের আকৃতি: l′ = 3 cm, যা বস্তুর দৈর্ঘ্য 1.5 cm এর চেয়ে বড়, সুতরাং বিম্বটি বিবর্ধিত।\nবিম্বের প্রকৃতি: v ধনাত্মক হওয়ায় বিম্ব বাস্তব ও উল্টো।\nরশ্মি চিত্রের সাহায্যে বিশ্লেষণ: যখন কোনো বস্তু অবতল দর্পণের প্রধান ফোকাস (F) ও বক্রতার কেন্দ্র (C) এর মধ্যবর্তী স্থানে রাখা হয়, তখন বিম্ব বক্রতার কেন্দ্র (C) এর বাইরে গঠিত হয়। OA লক্ষ্যবস্তুকে C ও F এর মাঝে রাখা হলে O হতে নির্গত OP ও OQ রশ্মি প্রতিফলনের পর PR ও QS বরাবর চলে যায় যারা পরস্পর O' বিন্দুতে ছেদ করে। A বিন্দু হতে নির্গত রশ্মি প্রধান অক্ষ বরাবর যেয়ে প্রতিফলিত হয়ে একই পথে ফিরে আসে। O' হতে প্রধান অক্ষের উপর O'A' লম্ব টানা হয় যা OA লক্ষ্যবস্তুর প্রতিবিম্ব নির্দেশ করে।\nপ্রতিবিম্বের অবস্থান: বক্রতার কেন্দ্র ও অসীমের মাঝে; প্রকৃতি: বাস্তব ও উল্টো; আকৃতি: বিবর্ধিত।\nসুতরাং, গাণিতিকভাবে নির্ণীত বিম্বের অবস্থান (বক্রতার কেন্দ্রের বাইরে), প্রকৃতি (বাস্তব ও উল্টো) এবং আকৃতি (বিবর্ধিত); রশ্মি চিত্রের সাহায্যে অংকিত বিম্বের অবস্থান, প্রকৃতি ও আকৃতির সাথে অভিন্ন।\n\n![Diagram for the answer](samples/ch8/SSC-PHY-08-CQ-130-d.png)", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb)
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "দর্পণের প্রধান অক্ষ কাকে বলে?", "a": "গোলীয় দর্পণের মেরু ও বক্রতার কেন্দ্রের মধ্য দিয়ে অতিক্রমকারী সরলরেখাকে দর্পণের প্রধান অক্ষ বলে।", "marks": 1}, {"q": "সমতল দর্পণে সৃষ্ট বিম্বের বৈশিষ্ট্যগুলো লেখো।", "a": "সমতল দর্পণে সৃষ্ট বিম্বের বৈশিষ্ট্যগুলো হলো:\ni. বিম্বটি অবাস্তব ও সোজা হয়।\nii. বিম্বের আকার বস্তুর আকারের সমান হয়।\niii. বিম্বের দূরত্ব দর্পণ থেকে বস্তুর দূরত্বের সমান হয়।\niv. বিম্বটি পার্শ্বীয়ভাবে উল্টানো হয়।", "marks": 2}, {"q": "উদ্দীপকের দর্পণটির F ও P এর মধ্যবিন্দুতে 2 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে বস্তুটির বিম্বের দূরত্ব ও দৈর্ঘ্য নির্ণয় করো।", "a": "গোলকের ব্যাস 12 cm, ∴ বক্রতার ব্যাসার্ধ r = 6 cm, f = 3 cm। বস্তু F ও P এর মধ্যবিন্দুতে, তাই u = 1.5 cm; l = 2 cm।\n$\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{1}{3}-\\frac{1}{1.5}=-\\frac{1}{3}$ ∴ v = −3 cm\n$m=-\\frac{v}{u}=\\frac{3}{1.5}=2$; বিম্বের দৈর্ঘ্য l′ = 2 × 2 = 4 cm\nউত্তর: বিম্বের দূরত্ব দর্পণের 3 cm পেছনে ও বিম্বের দৈর্ঘ্য 4 cm।\n(বইয়ে ৯(গ) নং প্রশ্নোত্তর দেখতে বলা হয়েছে।)", "marks": 3}, {"q": "দর্পণটির F ও C এর মধ্যবিন্দুতে 1.5 cm দৈর্ঘ্যের একটি বস্তু রাখা হলো। দেখাও যে, \"গাণিতিকভাবে নির্ণীত বিম্বের অবস্থান, প্রকৃতি ও আকৃতি এবং রশ্মি চিত্রের সাহায্যে অংকিত বিম্বের অবস্থান, প্রকৃতি ও আকৃতি অভিন্ন\"।", "a": "বস্তুর অবস্থান F ও C এর মধ্যবিন্দুতে। এখানে, f = 3 cm, r = 2f = 6 cm, বস্তুর দৈর্ঘ্য l = 1.5 cm; বস্তুর দূরত্ব $u=3+\\frac{3}{2}=4.5$ cm।\n$\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{1}{3}-\\frac{1}{4.5}=\\frac{1}{9}$ ∴ v = 9 cm\nবিম্বের অবস্থান: v = 9 cm (ধনাত্মক হওয়ায় বিম্বটি বাস্তব এবং বক্রতার কেন্দ্র C = 6 cm এর বাইরে গঠিত হবে)।\nবিবর্ধন, $|m|=\\frac{l'}{l}=\\left|-\\frac{v}{u}\\right|$ বা, $\\frac{l'}{1.5}=\\frac{9}{4.5}=2$ ∴ l′ = 3 cm\nবিম্বের আকৃতি: l′ = 3 cm, যা বস্তুর দৈর্ঘ্য 1.5 cm এর চেয়ে বড়, সুতরাং বিম্বটি বিবর্ধিত।\nবিম্বের প্রকৃতি: v ধনাত্মক হওয়ায় বিম্ব বাস্তব ও উল্টো।\nরশ্মি চিত্রের সাহায্যে বিশ্লেষণ: যখন কোনো বস্তু অবতল দর্পণের প্রধান ফোকাস (F) ও বক্রতার কেন্দ্র (C) এর মধ্যবর্তী স্থানে রাখা হয়, তখন বিম্ব বক্রতার কেন্দ্র (C) এর বাইরে গঠিত হয়। OA লক্ষ্যবস্তুকে C ও F এর মাঝে রাখা হলে O হতে নির্গত OP ও OQ রশ্মি প্রতিফলনের পর PR ও QS বরাবর চলে যায় যারা পরস্পর O' বিন্দুতে ছেদ করে। A বিন্দু হতে নির্গত রশ্মি প্রধান অক্ষ বরাবর যেয়ে প্রতিফলিত হয়ে একই পথে ফিরে আসে। O' হতে প্রধান অক্ষের উপর O'A' লম্ব টানা হয় যা OA লক্ষ্যবস্তুর প্রতিবিম্ব নির্দেশ করে।\nপ্রতিবিম্বের অবস্থান: বক্রতার কেন্দ্র ও অসীমের মাঝে; প্রকৃতি: বাস্তব ও উল্টো; আকৃতি: বিবর্ধিত।\nসুতরাং, গাণিতিকভাবে নির্ণীত বিম্বের অবস্থান (বক্রতার কেন্দ্রের বাইরে), প্রকৃতি (বাস্তব ও উল্টো) এবং আকৃতি (বিবর্ধিত); রশ্মি চিত্রের সাহায্যে অংকিত বিম্বের অবস্থান, প্রকৃতি ও আকৃতির সাথে অভিন্ন।\n\n![Diagram for the answer](samples/ch8/SSC-PHY-08-CQ-130-d.png)", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G018$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 318, $q$mcq$q$, 
+  $q$সবচেয়ে ছোট তরঙ্গ দৈর্ঘ্যের আলো কোনটি?$q$, 
+  $q$["গামা রে", "এক্স-রে", "ইনফ্রারেড", "রেডিও ওয়েভ"]$q$::jsonb, 0, $q$গামা-রে < এক্স-রে < ইনফ্রারেড < রেডিও ওয়েভ$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G019$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 319, $q$mcq$q$, 
+  $q$কোন সংবেদনশীল আইসি ব্যবহার করার জন্য মোবাইল ক্যামেরা দিয়ে ইনফ্রারেড আলো দেখা যায়?$q$, 
+  $q$["সিডিসি", "সিসিসি", "সিসিডি", "সিডিডি"]$q$::jsonb, 2, $q$মোবাইলের ক্যামেরায় ছবি তোলার জন্য সিসিডি নামে যে আলোক সংবেদনশীল আইসি ব্যবহার করা হয় সেগুলো দৃশ্যমান আলোর সাথে সাথে খানিকটা ইনফ্রারেড আলো দেখতে পায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল স্কুল এন্ড কলেজ, উত্তরা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G020$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 320, $q$mcq$q$, 
+  $q$তেজস্ক্রিয় নিউক্লিয়াস থেকে কোন আলো বের হয়?$q$, 
+  $q$["এক্স-রে", "ইনফ্রারেড", "আল্ট্রাভায়োলেট", "গামা-রে"]$q$::jsonb, 3, $q$তেজস্ক্রিয় নিউক্লিয়াস থেকে আলফা, বিটা ও গামা-রে বের হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল, নোয়াখালী"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G021$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 321, $q$mcq$q$, 
+  $q$আলোর তরঙ্গদৈর্ঘ্য 500 nm হলে চোখের সংবেদনশীলতা কত?$q$, 
+  $q$["0", "0.2", "0.4", "0.8"]$q$::jsonb, 2, $q$চিত্র: আলোর স্পেকট্রাম এবং ভিন্ন ভিন্ন রঙে চোখের সংবেদনশীলতা। উপরের চিত্র থেকে ভিন্ন ভিন্ন তরঙ্গদৈর্ঘ্যের জন্য চোখের সংবেদনশীলতা নির্ণয় করা যায়।
+
+![Diagram for the answer](samples/ch8/G021-x.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G022$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 322, $q$mcq$q$, 
+  $q$এক্স-রে এর তরঙ্গদৈর্ঘ্য কত মিটার?$q$, 
+  $q$["$10^{-14}$", "$10^{-6}$", "$10^{-10}$", "$10^{6}$"]$q$::jsonb, 2, $q$তড়িৎচৌম্বক বর্ণালির গ্রাফ থেকে বিভিন্ন রশ্মির তরঙ্গদৈর্ঘ্য বের করা যায়; এক্স-রের তরঙ্গদৈর্ঘ্য প্রায় $10^{-10}$ m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G024$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 324, $q$mcq$q$, 
+  $q$প্রধান অক্ষ ফোকাস তলের সাথে কত কোণ উৎপন্ন করে?$q$, 
+  $q$["0°", "45°", "90°", "180°"]$q$::jsonb, 2, $q$প্রধান ফোকাসের মধ্যদিয়ে দর্পণের প্রধান অক্ষের সাথে লম্বভাবে (90° কোণে) অবস্থিত কল্পিত সমতলই হলো ফোকাস তল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G025$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 325, $q$mcq$q$, 
+  $q$দর্পণে কোনটি ঘটে?$q$, 
+  $q$["প্রতিসরণ", "প্রতিফলন", "ব্যতিচার", "সমবর্তন"]$q$::jsonb, 1, $q$যে মসৃণ তলে আলোর নিয়মিত প্রতিফলন ঘটে তাকে দর্পণ বলে। অর্থাৎ দর্পণে আলোর প্রতিফলন ঘটে থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G026$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 326, $q$mcq$q$, 
+  $q$কাগজে আলোর কোন ধরনের প্রতিফলন হয়?$q$, 
+  $q$["নিয়মিত", "ব্যাপ্ত", "উভয়টি", "কোনোটিই নয়"]$q$::jsonb, 1, $q$যদি এক গুচ্ছ সমান্তরাল আলোক রশ্মি কোনো পৃষ্ঠে আপতিত হয়ে প্রতিফলনের পর আর সমান্তরাল থাকে না বা অভিসারীগুচ্ছে পরিণত হয় না তখন আলোর সেই প্রতিফলনকে ব্যাপ্ত প্রতিফলন বলে। কাগজের পৃষ্ঠ মসৃণ নয় বলে এতে ব্যাপ্ত প্রতিফলন ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G027$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 327, $q$mcq$q$, 
+  $q$সাদা তলে সব রঙের আলোই–$q$, 
+  $q$["প্রতিফলিত হয়", "প্রতিসরিত হয়", "প্রতিসরণ ঘটে", "সাদা হয়"]$q$::jsonb, 0, $q$যেকোনো নির্দিষ্ট রঙয়ের তল তার উপর আপতিত ঐ নির্দিষ্ট রঙকে প্রতিফলিত করে। সাদা কোনো একক রং নয় যৌগিক রং। সাদা তলে সব রঙের আলোর উপস্থিতির কারণে এর উপর আপতিত সব রঙের আলোই প্রতিফলিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G028$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 328, $q$mcq$q$, 
+  $q$আলোর প্রতিফলনের সূত্র কয়টি?$q$, 
+  $q$["১টি", "২টি", "৩টি", "৪টি"]$q$::jsonb, 1, $q$আলোর প্রতিফলনের ২টি সূত্র– ১. আপতিত রশ্মি, আপতন বিন্দুতে প্রতিফলকের উপর অঙ্কিত অভিলম্ব এবং প্রতিফলিত রশ্মি একই সমতলে থাকে। ২. আপতন কোণ ও প্রতিফলন কোণ সর্বদা সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G029$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Board & school"]$q$::jsonb, 329, $q$mcq$q$, 
+  $q$উপরের চিত্রে $\angle i=\angle r$ হলে কোন ঘটনা নির্দেশ করবে?$q$, 
+  $q$["সমবর্তন", "অপবর্তন", "প্রতিফলন", "প্রতিসরণ"]$q$::jsonb, 2, $q$আলোর প্রতিফলনের ক্ষেত্রে আপতন কোণ ও প্রতিফলন কোণের মান সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G029.png$q$, $q$[{"b": "Jashore", "y": 2020}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G031$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school", "Practice", "Model test"]$q$::jsonb, 331, $q$mcq$q$, 
+  $q$লাল আলোতে লাল গোলাপ ফুল কোন বর্ণের দেখায়?$q$, 
+  $q$["লাল", "গোলাপী", "সবুজ", "নীল"]$q$::jsonb, 0, $q$লাল আলোতে লাল গোলাপ ফুল লাল ব্যতীত অন্য সকল রংকে শোষণ করে কিন্তু লাল রংকে শোষণ করতে পারে না। ফলে প্রতিফলিত হয়ে লাল রং আমাদের চোখে আসে তাই লাল দেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G032$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 332, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণে প্রতিফলক পৃষ্ঠের সাথে 60° কোণে আলোক রশ্মি আপতিত হলে প্রতিফলন কোণের মান কত হবে?$q$, 
+  $q$["60°", "90°", "0°", "30°"]$q$::jsonb, 3, $q$আলোক রশ্মি প্রতিফলক পৃষ্ঠের সাথে 60° কোণ উৎপন্ন করলে অভিলম্বের সাথে 30° কোণ উৎপন্ন করবে। ∴ আপতন কোণ $\theta_i=30°$; যেহেতু $\theta_r=\theta_i$ সেহেতু প্রতিফলন কোণ $\theta_r=30°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G033$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 333, $q$mcq$q$, 
+  $q$আপতিত রশ্মির দিক পরিবর্তন না করে যদি একটি সমতল দর্পণ 30° কোণে ঘুরানো হয় তাহলে প্রতিফলিত রশ্মি কত কোণে ঘুরবে?$q$, 
+  $q$["30°", "45°", "60°", "90°"]$q$::jsonb, 2, $q$সমতল দর্পণকে যদি θ কোণ ঘুরানো হয় তবে প্রতিফলিত রশ্মি 2θ কোণে ঘুরে যায়। দেওয়া আছে, θ = 30°; ∴ 2θ = 2 × 30° = 60°$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এ. কে. স্কুল এন্ড কলেজ, দনিয়া, ঢাকা", "কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G034$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Board & school"]$q$::jsonb, 334, $q$mcq$q$, 
+  $q$চিত্রে আলোর প্রতিফলনের জন্য θ এর মান কত?$q$, 
+  $q$["30°", "40°", "150°", "60°"]$q$::jsonb, 3, $q$আপতন কোণ θ = 90° − 30° = 60°; তাই প্রতিফলন কোণ $\theta_r=\theta=60°$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G034.png$q$, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেন্সিয়াল মডেল কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G037$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 337, $q$mcq$q$, 
+  $q$নীল কাচের মধ্য দিয়ে হলুদ ফুল কেমন দেখাবে?$q$, 
+  $q$["সাদা", "নীল", "হলুদ", "কালো"]$q$::jsonb, 3, $q$হলুদ ফুল হলুদ বর্ণকে প্রতিফলিত করে এবং অন্য সকল বর্ণকে শোষণ করে। এজন্য নীল কাচের মধ্যদিয়ে হলুদ ফুল কালো দেখাবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G038$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Board & school"]$q$::jsonb, 338, $q$mcq$q$, 
+  $q$উদ্দীপকে প্রতিফলন কোণের মান কত?$q$, 
+  $q$["৬০°", "৯০°", "১১০°", "১২০°"]$q$::jsonb, 0, $q$আপতন কোণ প্রতিফলন কোণ পরস্পর সমান। তাই প্রতিফলন কোণ, $\theta_r=\dfrac{120°}{2}=60°$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G038.png$q$, $q$[]$q$::jsonb, $q$["শামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G039$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 339, $q$mcq$q$, 
+  $q$চিত্রে θ এর মান কত?$q$, 
+  $q$["35°", "55°", "70°", "125°"]$q$::jsonb, 1, $q$আলোর প্রতিফলনের ২য় সূত্রানুসারে, $\theta_i=\theta_r=35°$; আবার, $\theta_r+\theta=90°$ বা, $\theta=90°-\theta_r=90°-35°=55°$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G039.png$q$, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G043$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 343, $q$mcq$q$, 
+  $q$আপতন কোণ 30° হলে প্রতিফলন কোণ হবে?$q$, 
+  $q$["60°", "30°", "15°", "কোনোটিই নয়"]$q$::jsonb, 1, $q$প্রতিফলনের ২য় সূত্র: প্রতিফলন কোণ আপতন কোণের সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G044$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 344, $q$mcq$q$, 
+  $q$কোন্ রঙের তল সব রঙের আলো প্রতিফলিত করে?$q$, 
+  $q$["সাদা", "লাল", "সবুজ", "হলুদ"]$q$::jsonb, 0, $q$কোনো কালো বস্তুর উপর আলো পড়লে তা প্রকৃতপক্ষে প্রতিফলিত হয় না এবং ঐ তল কর্তৃক শোষিত হয়। সাদা তল সব রঙের আলোই প্রতিফলিত করে। তাই সিনেমায় সাদা রঙের পর্দা ব্যবহার করা হয়। এতে বিম্বের উজ্জ্বলতা বেড়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G045$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 345, $q$mcq$q$, 
+  $q$চিত্রে অঙ্কিত রশ্মির নাম কী?$q$, 
+  $q$["প্রতিফলিত রশ্মি", "আপতিত রশ্মি", "প্রতিসরিত রশ্মি", "অভিলম্ব"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G045.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G046$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Practice"]$q$::jsonb, 346, $q$mcq$q$, 
+  $q$উপরের চিত্র অনুযায়ী কোন রশ্মিটি PO এর প্রতিফলিত রশ্মি।$q$, 
+  $q$["OQ", "OR", "OS", "OT"]$q$::jsonb, 0, $q$প্রতিফলনের সূত্রানুযায়ী আপতন কোণ ও প্রতিফলন কোণ সমান হয়। অর্থাৎ $\angle\theta_i=\angle\theta_r$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G046.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G047$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 347, $q$mcq$q$, 
+  $q$চিত্রে কিরূপ প্রতিফলন দেখানো হয়েছে–$q$, 
+  $q$["সুষম প্রতিফলন", "নিয়মিত প্রতিফলন", "ব্যাপ্ত প্রতিফলন", "অভিসারী প্রতিফলন"]$q$::jsonb, 2, $q$এখানে, সমান্তরাল আলোকরশ্মি পৃষ্ঠে আপতিত হয়ে প্রতিফলনের পর সমান্তরাল নেই কারণ প্রতিফলক পৃষ্ঠ মসৃণ নয় তাই বলা যায় এর ব্যাপ্ত প্রতিফলন হয়েছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G047.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G048$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 348, $q$mcq$q$, 
+  $q$কোনো একটি দর্পণের সামনে রাখা বস্তুর প্রতিবিম্ব যদি বস্তুর সমান আকারের হয়, তবে দর্পণটি—$q$, 
+  $q$["উত্তল", "অবতল", "সমতল", "গোলীয়"]$q$::jsonb, 2, $q$সমতল দর্পণে সর্বদা লক্ষ্যবস্তুর সমান, অবাস্তব এবং সোজা প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G049$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school", "Model test"]$q$::jsonb, 349, $q$mcq$q$, 
+  $q$সাধারণ এক টুকরা কাচে আলো পড়লে কতটুকু প্রতিফলিত হয়?$q$, 
+  $q$["0.4% – 0.5%", "4% – 5%", "14% – 15%", "24% – 25%"]$q$::jsonb, 1, $q$সাধারণ কাচে আলো পড়লে তার 4% থেকে 5% প্রতিফলিত হয় এবং বাকি আলো প্রতিসরিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}, {"b": "Mymensingh", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G050$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 350, $q$mcq$q$, 
+  $q$সমতল দর্পণে 10 cm উচ্চতাবিশিষ্ট লক্ষ্যবস্তুর পূর্ণ বিম্ব দেখতে হলে দর্পণের দৈর্ঘ্য কমপক্ষে কত হওয়া প্রয়োজন?$q$, 
+  $q$["20 cm", "15 cm", "10 cm", "5 cm"]$q$::jsonb, 3, $q$সমতল দর্পণে পূর্ণ বিম্ব দেখতে হলে দর্পণের দৈর্ঘ্য দর্শকের উচ্চতার কমপক্ষে অর্ধেক হওয়া প্রয়োজন। তাই 10 cm এর পূর্ণ বিম্ব দেখতে দর্পণের দৈর্ঘ্য কমপক্ষে 5 cm হতে হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G052$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 352, $q$mcq$q$, 
+  $q$পিনহোল ক্যামেরায় প্রতিবিম্বটি হয়—$q$, 
+  $q$["বাস্তব", "সোজা", "অস্পষ্ট", "অবাস্তব"]$q$::jsonb, 0, $q$পিনহোল ক্যামেরায় প্রতিবিম্ব বাস্তব ও উল্টো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G055$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 355, $q$mcq$q$, 
+  $q$সমতল দর্পণে কোন ধরনের প্রতিবিম্ব গঠিত হয়?$q$, 
+  $q$["বাস্তব ও উল্টো", "বাস্তব ও সোজা", "অবাস্তব ও সোজা", "অবাস্তব ও উল্টো"]$q$::jsonb, 2, $q$সমতল দর্পণ: অবাস্তব ও সোজা; উত্তল দর্পণ: অবাস্তব ও সোজা; অবতল দর্পণ: অবাস্তব ও সোজা এবং বাস্তব ও উল্টো।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G057$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 357, $q$mcq$q$, 
+  $q$$f=\frac{r}{2}$ সূত্রটি কোন ক্ষেত্রে প্রযোজ্য নয়?$q$, 
+  $q$["সমতল দর্পণ", "গোলীয় দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ"]$q$::jsonb, 0, $q$সমতল দর্পণে প্রধান ফোকাস অসীমে অবস্থিত, তাই বক্রতার কেন্দ্রও অসীমে অবস্থিত। এ জন্য ফোকাস দূরত্ব নির্ণয় করা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল, যশোর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G060$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 360, $q$mcq$q$, 
+  $q$নিচের কোনটির ফোকাস দূরত্ব অসীম?$q$, 
+  $q$["উত্তল লেন্স (চিত্র ক)", "অবতল লেন্স (চিত্র খ)", "সমতল দর্পণ (চিত্র গ)", "গোলীয় দর্পণ (চিত্র ঘ)"]$q$::jsonb, 2, $q$সমতল দর্পণকে যদি গোলীয় উত্তল বা অবতল দর্পণ হিসেবে কল্পনা করি তাহলে তার ফোকাস দূরত্ব অসীম হবে। অর্থাৎ ফোকাস দূরত্ব বাড়তে বাড়তে অসীম হয়ে গেলে উত্তল এবং অবতল উভয় দর্পণই সমতল দর্পণ হয়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G060.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G061$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school", "Model test"]$q$::jsonb, 361, $q$mcq$q$, 
+  $q$গোলীয় দর্পণের প্রতিফলক পৃষ্ঠের মধ্যবিন্দুকে কী বলে?$q$, 
+  $q$["মেরু", "ফোকাস", "বক্রতার কেন্দ্র", "আলোক কেন্দ্র"]$q$::jsonb, 0, $q$গোলীয় দর্পণের প্রতিফলক পৃষ্ঠের সবচেয়ে উঁচু (উত্তল দর্পণে) অথবা সবচেয়ে নিচু (অবতল দর্পণে) বিন্দুকে মেরু বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G062$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 362, $q$mcq$q$, 
+  $q$25 cm ব্যাসবিশিষ্ট একটি স্বচ্ছ ফাঁপা গোলক কেটে এর বাইরের পৃষ্ঠে পারা লাগানো দর্পণটির বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["12.5 cm", "25 cm", "50 cm", "20 cm"]$q$::jsonb, 0, $q$দর্পণের বক্রতার ব্যাসার্ধ $=\frac{\text{গোলকের ব্যাস}}{2}=\frac{25\text{ cm}}{2}=12.5\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G063$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 363, $q$mcq$q$, 
+  $q$একটি গোলীয় দর্পণের ফোকাস দূরত্ব 30 cm। এর বক্রতার ব্যাস কত?$q$, 
+  $q$["30 cm", "40 cm", "60 cm", "120 cm"]$q$::jsonb, 3, $q$বক্রতার ব্যাসার্ধ $=2\times$ ফোকাস দূরত্ব $=2\times30=60$ cm। অর্থাৎ ব্যাস $d=2\times60=120$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দাউদ পাবলিক স্কুল, যশোর সেনানিবাস, যশোর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G064$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 364, $q$mcq$q$, 
+  $q$একটি গোলীয় দর্পণের ফোকাস দূরত্ব 30 cm। এর বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["30 cm", "40 cm", "60 cm", "70 cm"]$q$::jsonb, 2, $q$ফোকাস দূরত্ব $f=30$ cm; বক্রতার ব্যাসার্ধ $r=2f=2\times30\text{ cm}=60\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G065$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice", "Model test"]$q$::jsonb, 365, $q$mcq$q$, 
+  $q$একটি দর্পণের বক্রতার ব্যাসার্ধ 20 সে.মি. হলে এর ফোকাস দূরত্ব কত হবে?$q$, 
+  $q$["2 সে. মি.", "10 সে. মি.", "20 সে. মি.", "40 সে. মি."]$q$::jsonb, 1, $q$দর্পণের ফোকাস দূরত্ব $=\frac{\text{বক্রতার ব্যাসার্ধ}}{2}=\frac{20}{2}=10$ সে. মি.।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G066$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 366, $q$mcq$q$, 
+  $q$চিত্রে প্রদর্শিত প্রতিবিম্বের আকৃতি কেমন হবে?$q$, 
+  $q$["বাস্তব ও সোজা", "বাস্তব ও উল্টো", "অবাস্তব ও উল্টো", "অবাস্তব ও সোজা"]$q$::jsonb, 1, $q$এখানে লক্ষ্যবস্তু অসীম এবং বক্রতার কেন্দ্রের মধ্যে অবস্থিত। ফলে বিম্ব বাস্তব ও উল্টো। এর অবস্থান বক্রতার কেন্দ্র ও প্রধান ফোকাসের মধ্যে এবং আকৃতি হবে খর্বিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G066.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G067$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 367, $q$mcq$q$, 
+  $q$উত্তল দর্পণের প্রতিবিম্বের ক্ষেত্রে কোনটি সঠিক?$q$, 
+  $q$["অবাস্তব ও উল্টা", "বাস্তব ও সোজা", "বাস্তব ও উল্টা", "অবাস্তব ও সোজা"]$q$::jsonb, 3, $q$উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব সৃষ্টি হয়। এ প্রতিবিম্ব দর্পণের মেরু থেকে ফোকাসের মধ্যে অবস্থান করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G070$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 370, $q$mcq$q$, 
+  $q$উত্তল দর্পণে কোন প্রতিবিম্ব উৎপন্ন হয় না?$q$, 
+  $q$["অসদ", "সোজা", "বাস্তব", "আকারে ছোট"]$q$::jsonb, 2, $q$উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব গঠিত হয় অর্থাৎ বাস্তব, উল্টা ও বিবর্ধিত বিম্ব গঠিত হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G071$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 371, $q$mcq$q$, 
+  $q$উত্তল দর্পণের বক্রতার ব্যাসার্ধ 14 cm হলে ফোকাস দূরত্ব কত?$q$, 
+  $q$["3.5 cm", "7 cm", "7.5 cm", "14 cm"]$q$::jsonb, 1, $q$বক্রতার ব্যাসার্ধ $r=14$ cm; $f=\frac{r}{2}=\frac{14\text{ cm}}{2}=7\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আল-আমিন একাডেমী স্কুল এন্ড কলেজ, চাঁদপুর", "দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G072$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 372, $q$mcq$q$, 
+  $q$কোনো উত্তল দর্পণের ফোকাস দূরত্ব 11 cm হলে বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["5.5 cm", "22 cm", "11 cm", "32 cm"]$q$::jsonb, 1, $q$$f=11$ cm; $f=\frac{r}{2}$ বা, $r=2f=2\times11\text{ cm}=22\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভঃ ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G074$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 374, $q$mcq$q$, 
+  $q$উত্তল দর্পণে লক্ষ্যবস্তুকে দর্পণের নিকট আনা হলে প্রতিবিম্ব—$q$, 
+  $q$["বস্তুর আকারের চেয়ে বড় হয়", "বস্তুর আকারের চেয়ে ছোট হয়", "বস্তুর আকারের সমান হয়", "উপরের সবগুলো"]$q$::jsonb, 1, $q$উত্তল দর্পণে বস্তু যেখানেই থাকুক, প্রতিবিম্ব সর্বদা অবাস্তব, সোজা ও খর্বিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G075$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 375, $q$mcq$q$, 
+  $q$উত্তল দর্পণে সৃষ্ট প্রতিবিম্ব অবাস্তব এবং আকার লক্ষ্যবস্তুর—$q$, 
+  $q$["সমান", "বিবর্ধিত", "খর্বিত", "উপরের সব কয়টি"]$q$::jsonb, 2, $q$উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব সৃষ্টি হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G076$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 376, $q$mcq$q$, 
+  $q$5 cm এর একটি বস্তুকে একটি অবতল আয়নার সামনে রাখলে এর প্রতিবিম্ব 2 cm হলে, বস্তুটির বিবর্ধন কত?$q$, 
+  $q$["0.1", "0.2", "0.3", "0.4"]$q$::jsonb, 3, $q$বস্তুর দৈর্ঘ্য $l=5$ cm, প্রতিবিম্বের দৈর্ঘ্য $l'=2$ cm; $\therefore$ বিবর্ধন $m=\frac{l'}{l}=\frac{2}{5}=0.4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G079$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 379, $q$mcq$q$, 
+  $q$অবতল আয়নায় লক্ষ্যবস্তুকে কোথায় রাখলে রৈখিক বিবর্ধনের মান $m=1$ হবে?$q$, 
+  $q$["বক্রতার কেন্দ্রে", "ফোকাস ও বক্রতার কেন্দ্রের মাঝে", "ফোকাসে", "মেরু ও ফোকাসের মাঝে"]$q$::jsonb, 0, $q$অবতল দর্পণে লক্ষ্যবস্তু বক্রতার কেন্দ্রে রাখলে বিবর্ধনের মান 1 হয়। বক্রতার কেন্দ্র ও প্রধান ফোকাসের মাঝে এবং মেরু ও প্রধান ফোকাসের মাঝে রাখলে বিবর্ধনের মান 1 অপেক্ষা বড় হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G081$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 381, $q$mcq$q$, 
+  $q$উদ্দীপকের বস্তুটির মেরু থেকে প্রতিবিম্বের দূরত্ব কত?$q$, 
+  $q$["80 cm", "40 cm", "20 cm", "16 cm"]$q$::jsonb, 2, $q$$\frac{1}{u}+\frac{1}{v}=\frac{1}{f}$ বা, $\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{16\text{ cm}}-\frac{1}{80\text{ cm}}=\frac{5-1}{80\text{ cm}}=\frac{4}{80\text{ cm}}$ $\therefore v=20$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G081.png$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G082$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 382, $q$mcq$q$, 
+  $q$অবতল দর্পণে প্রধান অক্ষের সমান্তরালে আপতিত রশ্মির প্রতিফলনের পর কী ঘটে?$q$, 
+  $q$["বক্রতার কেন্দ্র দিয়ে যায়", "প্রধান অক্ষের সমান্তরাল হয়ে যায়", "প্রধান ফোকাস দিয়ে যায়", "প্রধান ফোকাস থেকে আসছে বলে মনে হয়"]$q$::jsonb, 2, $q$গোলীয় দর্পণের প্রধান অক্ষের সমান্তরালে আপতিত আলোক রশ্মি প্রতিফলনের পর প্রধান ফোকাস দিয়ে যায় (অবতল দর্পণে) বা প্রধান ফোকাস থেকে আসছে বলে মনে হয় (উত্তল দর্পণে)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G084$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice", "Model test"]$q$::jsonb, 384, $q$mcq$q$, 
+  $q$অবতল আয়নায় ফোকাস দূরত্ব 5 cm হলে বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["5 cm", "10 cm", "15 cm", "2.5 cm"]$q$::jsonb, 1, $q$$f=\frac{r}{2}$ বা, $r=2\times f=2\times5\text{ cm}=10\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G085$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 385, $q$mcq$q$, 
+  $q$অবতল দর্পণের প্রধান অক্ষের উপর একটি লক্ষ্যবস্তু প্রধান ফোকাস ও মেরুর মধ্যে অবস্থিত। বিম্বের অবস্থান কোথায় হবে?$q$, 
+  $q$["দর্পণের পিছনে", "বক্রতার কেন্দ্র ও অসীমের মধ্যে", "বক্রতার কেন্দ্রে", "বক্রতার কেন্দ্র ও প্রধান ফোকাসের মধ্যে"]$q$::jsonb, 0, $q$লক্ষ্যবস্তু অবতল দর্পণের প্রধান ফোকাস ও মেরুর মধ্যে থাকলে প্রতিফলিত রশ্মি অপসারী হয়। এর ফলে বিম্বের অবস্থান হয় দর্পণের পিছনে। প্রকৃতি হয় অসদ ও সোজা এবং আকৃতি বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G086$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 386, $q$mcq$q$, 
+  $q$অবতল দর্পণের ক্ষেত্রে লক্ষ্যবস্তুকে কোথায় স্থাপন করলে সৃষ্ট বিম্ব বক্রতার কেন্দ্রে অবস্থিত হবে?$q$, 
+  $q$["অসীমে", "অসীম ও বক্রতার কেন্দ্রের মধ্যে", "বক্রতার কেন্দ্রে", "প্রধান ফোকাসে"]$q$::jsonb, 2, $q$অবতল দর্পণের ক্ষেত্রে লক্ষ্যবস্তুকে বক্রতার কেন্দ্রে রাখলে বিম্বের অবস্থান বক্রতার কেন্দ্রে, প্রকৃতি সদ ও উল্টা এবং আকার লক্ষ্যবস্তুর সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G087$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school", "Model test"]$q$::jsonb, 387, $q$mcq$q$, 
+  $q$অবতল দর্পণ হতে 30 cm দূরে বস্তু রাখলে 30 cm দূরে প্রতিবিম্ব গঠিত হয়। দর্পণটির ফোকাস দূরত্ব কত?$q$, 
+  $q$["0.30 m", "0.15 m", "1.00 m", "1.5 m"]$q$::jsonb, 1, $q$$\frac{1}{v}+\frac{1}{u}=\frac{1}{f}$ বা, $f=\frac{uv}{u+v}=\frac{30\text{ cm}\times30\text{ cm}}{30\text{ cm}+30\text{ cm}}=15\text{ cm}=0.15\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G088$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 388, $q$mcq$q$, 
+  $q$চিত্রের আলোকে বিম্বের অবস্থান ও প্রকৃতি—$q$, 
+  $q$["সোজা ও দর্পণের সামনে", "উল্টো ও দর্পণের পিছনে", "অবাস্তব ও বিবর্ধিত", "বাস্তব ও বিবর্ধিত"]$q$::jsonb, 2, $q$অবতল দর্পণে লক্ষ্যবস্তুর প্রধান ফোকাস (F) ও মেরুর (P) মাঝে অবস্থান করলে— (i) বিম্বের অবস্থান দর্পণের পিছনে, (ii) অবাস্তব ও সোজা, (iii) বিবর্ধিত বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G088.png$q$, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G091$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 391, $q$mcq$q$, 
+  $q$চিত্রে AB বস্তুর প্রতিবিম্বের অবস্থান কোথায় হবে?$q$, 
+  $q$["অসীম দূরত্বে", "C এর বাইরে", "O ও F এর মধ্যে", "C ও F এর মধ্যে"]$q$::jsonb, 1, $q$লক্ষ্যবস্তুর অবস্থান প্রধান ফোকাস এবং বক্রতার কেন্দ্রের মাঝে হলে প্রতিবিম্ব বক্রতার কেন্দ্রের বাইরে গঠিত হয়। প্রতিবিম্ব বাস্তব, উল্টো ও বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G091.png$q$, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G095$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 395, $q$mcq$q$, 
+  $q$অবতল দর্পণে দ্বিগুণ ফোকাস দূরত্বের বাইরে লক্ষ্যবস্তু স্থাপন করা হলে বিম্বের প্রকৃতি কেমন হবে?$q$, 
+  $q$["বাস্তব ও উল্টা", "বাস্তব ও সোজা", "অবাস্তব ও উল্টা", "অবাস্তব ও সোজা"]$q$::jsonb, 0, $q$অবতল দর্পণে দ্বিগুণ ফোকাস দূরত্বের বাইরে লক্ষ্যবস্তু রাখা হলে প্রধান ফোকাস ও বক্রতার কেন্দ্রের মাঝে প্রতিবিম্ব সৃষ্টি হয়। এ প্রতিবিম্ব বাস্তব, উল্টো ও আকারে ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G096$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school", "Model test"]$q$::jsonb, 396, $q$mcq$q$, 
+  $q$একটি অবতল দর্পণের বক্রতার ব্যাসার্ধ 100 cm হলে এর ফোকাস দূরত্ব কত?$q$, 
+  $q$["−2 m", "−0.5 m", "+0.5 m", "+2 m"]$q$::jsonb, 2, $q$$f=\frac{r}{2}=\frac{100}{2}\text{ cm}=50\text{ cm}$। অবতল দর্পণের ফোকাস দূরত্ব ধনাত্মক, অর্থাৎ $+0.5$ m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G097$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 397, $q$mcq$q$, 
+  $q$উদ্দীপকের দর্পণের সামনে 10 cm দূরে একটি বস্তু রাখলে প্রতিবিম্ব কোথায় দেখা যাবে?$q$, 
+  $q$["বক্রতার কেন্দ্রে", "ফোকাসে", "মেরু ও ফোকাসের মাঝে", "বক্রতার কেন্দ্র ও ফোকাসের মাঝে"]$q$::jsonb, 0, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{5}-\frac{1}{10}=\frac{2-1}{10}=\frac{1}{10}$ $\therefore v=10$ cm। অর্থাৎ প্রতিবিম্ব বক্রতার কেন্দ্রে গঠিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G097.png$q$, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G099$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 399, $q$mcq$q$, 
+  $q$প্রদত্ত চিত্র অনুসারে বিম্বের অবস্থান ও প্রকৃতি—$q$, 
+  $q$["সোজা ও দর্পণের সামনে", "উল্টো ও দর্পণের পিছনে", "অবাস্তব ও বিবর্ধিত", "বাস্তব ও বিবর্ধিত"]$q$::jsonb, 2, $q$অবতল দর্পণে লক্ষ্যবস্তু প্রধান ফোকাস ও মেরুর মাঝে থাকলে বিম্ব দর্পণের পিছনে গঠিত হয় এবং তা অবাস্তব, সোজা ও বিবর্ধিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G099.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G100$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 400, $q$mcq$q$, 
+  $q$একটি অবতল দর্পণের বক্রতার ব্যাসার্ধ 12 cm হলে ফোকাস দূরত্ব কত?$q$, 
+  $q$["24 cm", "1.2 cm", "0.12 cm", "0.06 m"]$q$::jsonb, 3, $q$$f=\frac{r}{2}=\frac{12\text{ cm}}{2}=6\text{ cm}=0.06\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী সরকারি বালিকা উচ্চ বিদ্যালয়, রাজশাহী"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G102$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 402, $q$mcq$q$, 
+  $q$একটি অবতল দর্পণের সামনে বক্রতার কেন্দ্রে দাঁড়ালে, তোমার প্রতিবিম্ব কীরূপ হবে?$q$, 
+  $q$["আকারে বড় হবে", "প্রতিবিম্ব অবাস্তব হবে", "প্রতিবিম্ব দর্পণের আরও নিকটে হবে", "প্রতিবিম্ব উল্টো দেখা যাবে"]$q$::jsonb, 3, $q$বক্রতার কেন্দ্রে বস্তু থাকলে প্রতিবিম্বও বক্রতার কেন্দ্রে গঠিত হয় এবং তা বাস্তব, উল্টো ও বস্তুর সমান আকারের হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G103$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 403, $q$mcq$q$, 
+  $q$বস্তুর কোন অবস্থানের জন্য অবতল দর্পণে সৃষ্ট বিম্ব পর্দায় ফেলা যায় না?$q$, 
+  $q$["P ও F এর মাঝে", "F ও C এর মাঝে", "C ও অসীমের মাঝে", "অসীমে"]$q$::jsonb, 0, $q$বস্তু মেরু (P) ও প্রধান ফোকাসের (F) মাঝে থাকলে প্রতিবিম্ব দর্পণের পিছনে, অবাস্তব ও সোজা হয়; অবাস্তব বিম্ব পর্দায় ফেলা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G105$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 405, $q$mcq$q$, 
+  $q$চিত্রে $PF=10$ cm। দর্পণটির বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["20 m", "10 m", "20 cm", "10 cm"]$q$::jsonb, 2, $q$$f=10$ cm; আবার, $f=\frac{r}{2}$ বা, $r=2f=2\times10\text{ cm}=20\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G105.png$q$, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G106$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 406, $q$mcq$q$, 
+  $q$বস্তুটির বিম্বের দৈর্ঘ্য কত হবে?$q$, 
+  $q$["2 cm", "4 cm", "5 cm", "10 cm"]$q$::jsonb, 2, $q$লক্ষ্যবস্তু বক্রতার কেন্দ্রে থাকলে বাস্তব, উল্টো ও লক্ষ্যবস্তুর সমান প্রতিবিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G106.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G109$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 409, $q$mcq$q$, 
+  $q$6 সে. মি. ফোকাস দূরত্ব বিশিষ্ট একটি অবতল দর্পণে বস্তুর সমান আকারের বাস্তব ও উল্টো বিম্ব পাওয়ার জন্য বস্তুটিকে দর্পণের সম্মুখে কত সেমি দূরত্বে রাখতে হবে?$q$, 
+  $q$["3", "6", "12", "18"]$q$::jsonb, 2, $q$$f=6$ cm; $f=\frac{r}{2}$ বা, $r=2f=2\times6\text{ cm}=12\text{ cm}$। অবতল দর্পণে লক্ষ্যবস্তুকে বক্রতার কেন্দ্রে রাখলে প্রতিবিম্ব লক্ষ্যবস্তুর সমান এবং বাস্তব ও উল্টো হয়। $\therefore$ দর্পণ হতে লক্ষ্যবস্তুর দূরত্ব = 12 cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["লায়ন্স স্কুল এন্ড কলেজ, সৈয়দপুর, নীলফামারী"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G110$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 410, $q$mcq$q$, 
+  $q$নিচে প্রদর্শিত দর্পণের ক্ষেত্রে PC এর মান কত?$q$, 
+  $q$["5 cm", "2.5 cm", "10 m", "20 m"]$q$::jsonb, 2, $q$এখানে, PC = বক্রতার ব্যাসার্ধ = r; PF = ফোকাস দূরত্ব = f = 5 m এবং $f=\frac{r}{2}$, তাই $r=2\times5=10$ m।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G110.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G111$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 411, $q$mcq$q$, 
+  $q$লক্ষ্যবস্তু অবতল দর্পণের মেরুতে থাকলে বিম্বের প্রকৃতি কীরূপ হবে?$q$, 
+  $q$["সদ ও সোজা", "অসদ ও সোজা", "সদ ও উল্টা", "অসদ ও উল্টা"]$q$::jsonb, 1, $q$লক্ষ্যবস্তু অবতল দর্পণের মেরুতে থাকলে বিম্ব দর্পণের মেরুতে গঠিত হয়। এক্ষেত্রে বিম্ব অসদ, সোজা এবং আকারে লক্ষ্যবস্তুর সমান হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G112$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school", "Model test"]$q$::jsonb, 412, $q$mcq$q$, 
+  $q$অবতল দর্পণের ফোকাসে একটি বস্তু স্থাপন করলে এর বিবর্ধন কী হবে?$q$, 
+  $q$["সমান", "বিবর্ধিত", "খর্বিত", "অত্যন্ত বিবর্ধিত"]$q$::jsonb, 3, $q$অবতল দর্পণের ফোকাসে একটি বস্তু স্থাপন করলে এর প্রতিবিম্ব অসীমে গঠিত হবে। প্রতিবিম্বের প্রকৃতি বাস্তব ও উল্টো অথবা অবাস্তব ও সোজা হবে এবং প্রতিবিম্বটি অত্যন্ত বিবর্ধিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G113$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 413, $q$mcq$q$, 
+  $q$রৈখিক বিবর্ধনের মান এক এর চেয়ে বেশি হলে বিম্বটি—$q$, 
+  $q$["ছোট হবে", "বড় হবে", "খর্বিত হবে", "সমান হবে"]$q$::jsonb, 1, $q$বিম্ব লক্ষ্যবস্তুর তুলনায় কত গুণ বড় বা ছোট রৈখিক বিবর্ধন দ্বারা তা বুঝা যায়। বিবর্ধনের মান 1-এর চেয়ে বড় হলে বিম্ব লক্ষ্যবস্তুর তুলনায় বড়। বিবর্ধনের মান 1 এর সমান হলে লক্ষ্যবস্তুর সমান এবং 1-এর চেয়ে ছোট হলে ছোট হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G114$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 414, $q$mcq$q$, 
+  $q$বিম্বের আকৃতি নির্ভর করে কিসের উপর?$q$, 
+  $q$["দর্পণের উপর", "লেন্সের উপর", "বস্তুর উপর", "উপরের সবগুলো"]$q$::jsonb, 3, $q$উত্তল ও অবতল এ দুই প্রকার লেন্স ও দর্পণের কারণে বিম্বের অবস্থান, প্রকৃতি ও আকৃতির তারতম্য ঘটে। আর লক্ষ্যবস্তু ছোট বা বড় হলে বিম্বেরও আকারের পরিবর্তন ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G115$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 415, $q$mcq$q$, 
+  $q$রৈখিক বিবর্ধনের মান এক এর চেয়ে ছোট হলে বিম্বটি লক্ষ্যবস্তুর তুলনায় কেমন হবে?$q$, 
+  $q$["বড় হবে", "খর্বিত হবে", "সমান হবে", "বক্র হবে"]$q$::jsonb, 1, $q$রৈখিক বিবর্ধনের মান 1 এর চেয়ে ছোট হলে বিম্বটি লক্ষ্যবস্তুর তুলনায় ছোট বা খর্বিত, 1 এর বড় হলে বিবর্ধিত বা বড় এবং 1 এর সমান হলে লক্ষ্যবস্তুর সমান হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G116$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 416, $q$mcq$q$, 
+  $q$একটি বস্তু F বিন্দুতে রাখা হলে বস্তুটির বিম্বের বিবর্ধন হবে—$q$, 
+  $q$["1 এর চেয়ে কম", "1 এর চেয়ে বেশি", "1 এর সমান", "অসীম (∞)"]$q$::jsonb, 3, $q$লক্ষ্যবস্তু F প্রধান ফোকাসে থাকলে বিম্ব অসীম দূরত্বে ও অত্যন্ত বিবর্ধিত হয় অর্থাৎ বিবর্ধন অসীম (∞) হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G116.png$q$, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G117$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 417, $q$mcq$q$, 
+  $q$উত্তল দর্পণের জন্য কোনটি সত্য?$q$, 
+  $q$["$m=1$", "$m>1$", "$m<1$", "$m\\ge1$"]$q$::jsonb, 2, $q$উত্তল দর্পণে সর্বদা খর্বিত বা ছোট প্রতিবিম্ব সৃষ্টি হয় বলে বিবর্ধন 1 এর চেয়ে কম হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G118$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 418, $q$mcq$q$, 
+  $q$কোনো গোলীয় দর্পণে রৈখিক বিবর্ধন 0.5 এবং বস্তুর দৈর্ঘ্য 2 m হলে বিম্বের দৈর্ঘ্য কত হবে?$q$, 
+  $q$["0.5 m", "1 m", "2 m", "4 m"]$q$::jsonb, 1, $q$$m=\frac{l'}{l}$ বা, $l'=ml=0.5\times2\text{ m}=1\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G119$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school", "Model test"]$q$::jsonb, 419, $q$mcq$q$, 
+  $q$সমতল দর্পণে রৈখিক বিবর্ধন কত?$q$, 
+  $q$["0", "1 এর বেশি", "1 এর কম", "1 এর সমান"]$q$::jsonb, 3, $q$সমতল দর্পণ লক্ষ্যবস্তুর সমান বিম্ব তৈরি করে অর্থাৎ $l'=l$, তাই বিবর্ধন $m=\frac{l'}{l}=\frac{l}{l}=1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G121$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 421, $q$mcq$q$, 
+  $q$একটি বস্তুর দৈর্ঘ্য এবং একটি উত্তল দর্পণের বিবর্ধন যথাক্রমে 0.8 m এবং 0.5 হলে, প্রতিবিম্বের দৈর্ঘ্য কত?$q$, 
+  $q$["0.40 cm", "40 cm", "160 cm", "400 cm"]$q$::jsonb, 1, $q$$m=\frac{l'}{l}$; $l'=ml=0.5\times0.8\text{ m}=0.4\text{ m}=40\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G123$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 423, $q$mcq$q$, 
+  $q$12 cm ফোকাস দূরত্ববিশিষ্ট একটি অবতল দর্পণের মেরু হতে প্রধান অক্ষের উপর বস্তুকে কত দূরে স্থাপন করলে প্রতিবিম্বের আকৃতি বস্তুর সমান হবে?$q$, 
+  $q$["6 cm", "12 cm", "24 cm", "48 cm"]$q$::jsonb, 2, $q$$m=-\frac{v}{u}$ বা, $-1=-\frac{v}{u}$ $\therefore v=u$; $\frac{1}{v}+\frac{1}{u}=\frac{1}{f}$ বা, $\frac{2}{u}=\frac{1}{12}$ $\therefore u=24$ cm$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G124$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 424, $q$mcq$q$, 
+  $q$একটি বস্তুর দৈর্ঘ্য এবং একটি উত্তল দর্পণের বিবর্ধন যথাক্রমে 0.5 m এবং 0.2 হলে প্রতিবিম্বের দৈর্ঘ্য কত মিটার?$q$, 
+  $q$["0.1", "0.4", "0.7", "2.5"]$q$::jsonb, 0, $q$$m=\frac{l'}{l}$ বা, $l'=ml=0.2\times0.5\text{ m}=0.1\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G125$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 425, $q$mcq$q$, 
+  $q$কোনো বস্তুর প্রতিবিম্বের দৈর্ঘ্য 5 সে.মি. এবং বিবর্ধন 0.5 হলে ঐ বস্তুর দৈর্ঘ্য কত?$q$, 
+  $q$["10 সে.মি.", "5 সে.মি.", "2.5 সে.মি.", "1 সে.মি."]$q$::jsonb, 0, $q$বিবর্ধন $=\frac{\text{প্রতিবিম্বের দৈর্ঘ্য}}{\text{বস্তুর দৈর্ঘ্য}}$ বা, বস্তুর দৈর্ঘ্য $=\frac{5}{0.5}=10$ সে.মি.।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G126$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 426, $q$mcq$q$, 
+  $q$একটি বস্তুর দৈর্ঘ্য 0.1 m এবং গোলীয় দর্পণের রৈখিক বিবর্ধন 0.5 হলে বিম্বের দৈর্ঘ্য কত হবে?$q$, 
+  $q$["5 cm", "0.5 m", "0.05 m", "0.005 m"]$q$::jsonb, 2, $q$$m=\frac{l'}{l}$ বা, $l'=ml=0.5\times0.1=0.05$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ", "কুমিল্লা জিলা স্কুল, কুমিল্লা", "মাইলস্টোন কলেজ, ঢাকা", "মতিঝিল মডেল হাই স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G127$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school", "Model test"]$q$::jsonb, 427, $q$mcq$q$, 
+  $q$একটি বস্তুর দৈর্ঘ্য 0.3 m এবং গোলীয় দর্পণের বিবর্ধন 0.2। বিম্বের দৈর্ঘ্য কত মিটার?$q$, 
+  $q$["0.06", "6", "60 m", "120 m"]$q$::jsonb, 0, $q$বিবর্ধন $=\frac{\text{বিম্বের দৈর্ঘ্য}}{\text{বস্তুর দৈর্ঘ্য}}$ $\therefore$ বিম্বের দৈর্ঘ্য $=0.3\times0.2=0.06$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কে. কে. গভ. ইনস্টিটিউশন, মুন্সিগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G128$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 428, $q$mcq$q$, 
+  $q$1.90 m লম্বা একজন মানুষ কোন দর্পণে নিজের পূর্ণ প্রতিবিম্ব দেখতে পারে না?$q$, 
+  $q$["2 m উঁচু দর্পণে", "0.95 m উঁচু দর্পণে", "3.2 m উঁচু দর্পণে", "2.95 উঁচু দর্পণে"]$q$::jsonb, 1, $q$দর্পণের ন্যূনতম উচ্চতা $=\frac{1}{2}\times$ দর্শকের উচ্চতা $=\frac{1}{2}\times1.90\text{ m}=0.95$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বি. এ. এফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G129$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 429, $q$mcq$q$, 
+  $q$বস্তুর দৈর্ঘ্য 50 cm এবং গোলীয় দর্পণে বিম্বের দৈর্ঘ্য 25 cm হলে বিবর্ধন কত হবে?$q$, 
+  $q$["0.5", "0.005", "2", "0.02"]$q$::jsonb, 0, $q$$l=50$ cm, $l'=25$ cm; $m=\frac{l'}{l}=\frac{25\text{ cm}}{50\text{ cm}}=0.5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G131$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school", "Model test"]$q$::jsonb, 431, $q$mcq$q$, 
+  $q$চকচকে চামচের উত্তল অংশে তাকালে নিজের প্রতিবিম্বটি কেমন দেখাবে?$q$, 
+  $q$["সোজা ও ছোট", "সোজা ও বড়", "উল্টো ও বিবর্ধিত", "উল্টো ও ছোট"]$q$::jsonb, 0, $q$উত্তল দর্পণে সর্বদা সোজা ও ছোট বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G132$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 432, $q$mcq$q$, 
+  $q$পিছনের গাড়ির ড্রাইভার সামনের গাড়ির গতি কমছে তা কোনটির আলো দেখে বুঝবে?$q$, 
+  $q$["ব্রেক লাইট", "টার্ন লাইট", "ব্যাক লাইট", "গাড়ির রুম লাইট"]$q$::jsonb, 0, $q$ব্রেক লাইট: সামনের ড্রাইভার গতি কমাচ্ছে কি-না বুঝা যায়। টার্ন লাইট: গাড়ি কোনদিকে যাবে বা লেন পরিবর্তন করবে তা বুঝায়। হেড লাইট: অন্ধকার রাস্তা আলোকিত করা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G134$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school", "Model test"]$q$::jsonb, 434, $q$mcq$q$, 
+  $q$উত্তল দর্পণ কোথায় ব্যবহৃত হয়?$q$, 
+  $q$["গাড়িতে", "টর্চলাইটে", "সৌরচুল্লিতে", "রাডারে"]$q$::jsonb, 0, $q$১. উত্তল দর্পণ সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব গঠন করে বিধায় পেছনের যানবাহন বা পথচারী দেখার জন্য গাড়িতে এ দর্পণ ব্যবহার করা হয়। ২. বিস্তৃত এলাকা দেখা যায় বলে দোকান বা শপিং মলে নিরাপত্তার কাজে উত্তল দর্পণ ব্যবহার করা হয়। ৩. এ দর্পণ বিস্তৃত এলাকায় আলোকরশ্মি ছড়িয়ে দেয় বলে রাস্তার বাতিতে প্রতিফলক রূপে ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G135$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 435, $q$mcq$q$, 
+  $q$নিচের কোনটির সাথে অবতল দর্পণের অসম্পৃক্ততা আছে?$q$, 
+  $q$["ভিউ মিরর", "দাঁত পরীক্ষায়", "টর্চ লাইটে", "টেলিস্কোপ"]$q$::jsonb, 0, $q$উত্তল দর্পণ ভিউ মিরর হিসেবে এবং অবতল দর্পণ দাঁত পরীক্ষায়, টর্চলাইট ও টেলিস্কোপে ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G138$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 438, $q$mcq$q$, 
+  $q$গাড়ির রিয়ারভিউ মিরর হিসেবে কোন ধরনের দর্পণ ব্যবহৃত হয়?$q$, 
+  $q$["অবতল", "উত্তল", "সমতল", "অভিসারী"]$q$::jsonb, 1, $q$উত্তল দর্পণে অবাস্তব, সোজা ও ছোট আকারের প্রতিবিম্ব গঠিত হয়। এছাড়া এ দর্পণের সাহায্যে গাড়ির পেছনের বড় একটা জায়গা দেখা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G139$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 439, $q$mcq$q$, 
+  $q$নিচের কোন ক্ষেত্রে উত্তল দর্পণ ব্যবহার করা হয়?$q$, 
+  $q$["ওভারহেড প্রজেক্টরে", "প্রতিফলক টেলিস্কোপে", "কান ও গলার পরীক্ষায়", "স্টিমারের সার্চলাইটে"]$q$::jsonb, 0, $q$প্রতিফলক টেলিস্কোপ, কান ও গলার পরীক্ষা এবং সার্চলাইটে অবতল দর্পণ ব্যবহৃত হয়; বাকি বিকল্পটি ওভারহেড প্রজেক্টর।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G140$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 440, $q$mcq$q$, 
+  $q$একটি সরল পেরিস্কোপে আলোক রশ্মির দিকের পরিবর্তন ঘটে কত?$q$, 
+  $q$["0°", "45°", "90°", "180°"]$q$::jsonb, 0, $q$সরল পেরিস্কোপে দুটি সমতল দর্পণ ব্যবহার করা হয়। দূরের বস্তু থেকে সমান্তরাল আলোকরশ্মি প্রথম দর্পণে অভিলম্বের সাথে 45° কোণে আপতিত হয়ে নলের অক্ষ বরাবর এসে ২য় দর্পণে আপতিত হয়। ২য় দর্পণে পুনরায় প্রতিফলিত হয়ে অনুভূমিকভাবে চোখে পড়ে, ফলে রশ্মির মোট দিক পরিবর্তন শূন্য।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G141$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 441, $q$mcq$q$, 
+  $q$রাস্তার বাঁক দেখার জন্য সমতল দর্পণ কত ডিগ্রি কোণে স্থাপন করতে হয়?$q$, 
+  $q$["30°", "45°", "60°", "90°"]$q$::jsonb, 1, $q$রাস্তার বাঁকে 45° কোণে সমতল দর্পণ স্থাপন করা হয় যেন উভয় পাশের পথচারী বা ড্রাইভাররা পরস্পরকে দেখতে পায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G144$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 444, $q$mcq$q$, 
+  $q$দাঁতের চিকিৎসায় ব্যবহৃত দর্পণে কিরূপ প্রতিবিম্ব গঠিত হয়?$q$, 
+  $q$["বাস্তব ও বিবর্ধিত", "অবাস্তব ও বিবর্ধিত", "বাস্তব ও খর্বিত", "অবাস্তব ও খর্বিত"]$q$::jsonb, 1, $q$দাঁতের চিকিৎসায় অবতল দর্পণ ব্যবহৃত হয়। অবতল দর্পণে ফোকাস দূরত্বের ভেতরে কোনো বস্তু রাখা হলে প্রতিবিম্বটি হবে অবাস্তব, সোজা ও বিবর্ধিত।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G145$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 445, $q$mcq$q$, 
+  $q$সরল পেরিস্কোপে ব্যবহৃত দুটি সমতল দর্পণের মধ্যবর্তী কোণ কত?$q$, 
+  $q$["90°", "270°", "360°", "180°"]$q$::jsonb, 3, $q$পেরিস্কোপে আলোকে সমতল দর্পণে দু'বার পর্যায়ক্রমিকভাবে প্রতিফলিত করে দেখা হয়। সমতল দর্পণ দুটি পরস্পর সমান্তরাল, অর্থাৎ মধ্যবর্তী কোণ 180°।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G146$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 446, $q$mcq$q$, 
+  $q$গাড়িতে দর্পণ ব্যবহার করা হয় কয়টি?$q$, 
+  $q$["একটি", "দুইটি", "তিনটি", "চারটি"]$q$::jsonb, 2, $q$নিরাপদে গাড়ি ড্রাইভিং করার জন্য গাড়ির সামনের দরজার সম্মুখদিকে দুপাশে দুটি এবং গাড়ির ভিতর সামনের দিকের মাঝখানে একটি দর্পণ ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G147$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 447, $q$mcq$q$, 
+  $q$কোন স্টীমারের সার্চ লাইটে প্রতিফলক হিসেবে কোন দর্পণ ব্যবহার করা হয়?$q$, 
+  $q$["সমতল দর্পণ", "উত্তল দর্পণ", "অবতল দর্পণ", "গোলীয় দর্পণ"]$q$::jsonb, 2, $q$অবতল দর্পণ অভিসারী রশ্মিগুচ্ছ সৃষ্টি করতে বা কোনো বস্তুর বিবর্ধিত বিম্ব সৃষ্টি করতে ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G148$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 448, $q$mcq$q$, 
+  $q$ভীড়ের মধ্যে খেলা দেখার জন্য ব্যবহৃত যন্ত্রে কোন দর্পণ ব্যবহার করা হয়?$q$, 
+  $q$["উত্তল দর্পণ", "অবতল দর্পণ", "সমতল দর্পণ", "উত্তলাবতল দর্পণ"]$q$::jsonb, 2, $q$সমতল দর্পণের ব্যবহার কাজে লাগিয়ে পেরিস্কোপের মাধ্যমে ভীড়ের মধ্যে খেলা দেখা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G149$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice", "Model test"]$q$::jsonb, 449, $q$mcq$q$, 
+  $q$টর্চ লাইটে নিচের কোনটি ব্যবহার করা হয়?$q$, 
+  $q$["সমতল দর্পণ", "অবতলোত্তল দর্পণ", "উত্তল দর্পণ", "অবতল দর্পণ"]$q$::jsonb, 3, $q$টর্চের আলোকে সম্ভাব্য দূরত্বে নিক্ষেপের জন্য অবতল দর্পণ ব্যবহার করা হয়। টর্চের বাল্বটি অবতল দর্পণের ফোকাসে স্থাপন করা হয়, ফলে দর্পণ সমস্ত আলোকে প্রতিফলিত করে সমান্তরাল রশ্মি তৈরি করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G150$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 450, $q$mcq$q$, 
+  $q$ড্রেসিং টেবিলে কি ধরনের দর্পণ ব্যবহার করা হয়?$q$, 
+  $q$["সমতল দর্পণ", "উত্তল দর্পণ", "অবতলোত্তল দর্পণ", "অবতল দর্পণ"]$q$::jsonb, 0, $q$কোনো সমতল এবং মসৃণ পৃষ্ঠে আলোর নিয়মিত প্রতিফলন ঘটলে তাকে সমতল দর্পণ বলা হয়। সমতল দর্পণ ব্যবহৃত হয় চেহারা দেখার জন্য ড্রেসিং টেবিলে, চুল কাটানোর জন্য সেলুনে, সরল পেরিস্কোপে, পাহাড়ি রাস্তার বাঁকে দুর্ঘটনা এড়াতে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G151$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 451, $q$mcq$q$, 
+  $q$পাহাড়ি রাস্তার অদৃশ্য বাঁকগুলোতে কত ডিগ্রি কোণে বড় আকারের সমতল আয়না বসানো হয়?$q$, 
+  $q$["30°", "40°", "45°", "50°"]$q$::jsonb, 2, $q$পাহাড়ি রাস্তায় গাড়ি চালনার জন্য অনেক সময় 90° কোণে বাঁক নিতে হয়। অদৃশ্য বাঁকে বিপরীত দিক থেকে আসা গাড়ির চালক পরস্পরকে দেখতে পান না। এ সমস্যা সমাধানের জন্য বিপজ্জনক বাঁকে 45° কোণে বৃহৎ আকৃতির সমতল দর্পণ বসানো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G152$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 452, $q$mcq$q$, 
+  $q$পাহাড়ি রাস্তার বাঁকে নিচের কোনটি ব্যবহার করা হয়?$q$, 
+  $q$["সমতল দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ", "অবতল লেন্স"]$q$::jsonb, 0, $q$অদৃশ্য বাঁকে বিপরীত দিক থেকে আসা গাড়ির চালক পরস্পরকে দেখতে পান না। এ সমস্যা সমাধানের জন্য বিপজ্জনক বাঁকে 45° কোণে বৃহৎ আকৃতির সমতল দর্পণ বসানো হয়, ফলে চালকগণ বাঁকের আশেপাশে সবকিছু দেখতে পান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G153$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 453, $q$mcq$q$, 
+  $q$পাহাড়ি রাস্তায় ড্রাইভিং করা—$q$, 
+  $q$["সম্মানজনক", "সহজ", "বিপজ্জনক", "অসম্ভব"]$q$::jsonb, 2, $q$পাহাড়ি রাস্তা সাধারণত আঁকা-বাঁকা এবং উঁচু-নিচু হয়। অনেক সময় 90° বাঁক নিতে হয়। ফলে পাহাড়ি রাস্তায় গাড়ি চালানো বেশ ঝুঁকিপূর্ণ বা বিপজ্জনক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G155$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school", "Model test"]$q$::jsonb, 455, $q$mcq$q$, 
+  $q$উত্তল আয়নায় সর্বদা—
+i. অবাস্তব প্রতিবিম্ব গঠিত হয়
+ii. উল্টা প্রতিবিম্ব গঠিত হয়
+iii. বিবর্ধন 1 অপেক্ষা ছোট হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$উত্তল আয়নায় সর্বদা (i) অবাস্তব প্রতিবিম্ব গঠিত হয়, (ii) সোজা প্রতিবিম্ব গঠিত হয়, (iii) লক্ষ্যবস্তুর আকারের থেকে ছোট বিম্ব গঠিত হয় ফলে বিবর্ধন 1 অপেক্ষা ছোট হয়। অতএব, i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G157$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 457, $q$mcq$q$, 
+  $q$উত্তল দর্পণে গঠিত বিম্ব—
+i. সবসময় বস্তুর আকারের চেয়ে ছোট হয়
+ii. সবসময় অবাস্তব ও সোজা হয়
+iii. সবসময় দর্পণের পিছনে গঠিত হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$উত্তল দর্পণে সর্বদা অবাস্তব, সোজা ও ছোট আকারের প্রতিবিম্ব গঠিত হয়। এ প্রতিবিম্বের অবস্থান দর্পণের পিছনে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G158$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 458, $q$mcq$q$, 
+  $q$অবতল দর্পণে গঠিত বিম্ব—
+i. বস্তু অপেক্ষা ছোট ও সোজা
+ii. বস্তুর সমান ও উল্টো
+iii. বস্তু অপেক্ষা বড় ও সোজা
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(i) অবতল দর্পণে প্রতিবিম্ব অবাস্তব হলে সোজা ও বিবর্ধিত হবে। (ii) লক্ষ্যবস্তু বক্রতার কেন্দ্রে থাকলে সমান ও উল্টো বিম্ব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G160$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 460, $q$mcq$q$, 
+  $q$আলো—
+i. এক প্রকার শক্তি
+ii. এক ধরনের তাড়িত চৌম্বক তরঙ্গ
+iii. কোন মাধ্যমে সরল পথে চলে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 3, $q$আলোর প্রধান বৈশিষ্ট্য: ১. কোনো স্বচ্ছ সমসত্ত্ব মাধ্যমে আলো সরলপথে চলে। ২. শূন্যস্থানে আলোর বেগ $c=3\times10^8\text{ m s}^{-1}$। ৩. আলোর প্রতিফলন, প্রতিসরণ, ব্যতিচার, অপবর্তন, বিচ্ছুরণ এবং সমবর্তন ঘটে। ৪. আলো এক প্রকার শক্তি। ৫. আলো এক ধরনের তাড়িতচৌম্বক তরঙ্গ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল এন্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G161$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 461, $q$mcq$q$, 
+  $q$আলো কণার ন্যায় আচরণ করে কোন আলোকীয় ঘটনায়—
+i. ঋজুগতি
+ii. প্রতিফলন
+iii. সমবর্তন
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$নিউটনের কণাতত্ত্বের মতে আলোর ঋজুগতি, প্রতিফলন, প্রতিসরণ ইত্যাদির আলোকীয় ঘটনা ব্যাখ্যা করা যায়। কিন্তু ব্যতিচার, সমবর্তন ইত্যাদির ক্ষেত্রে ব্যাখ্যা করা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G162$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 462, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণের প্রতিবিম্ব—
+i. বাস্তব
+ii. সোজা
+iii. সমান দৈর্ঘ্যের
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$সমতল দর্পণে সর্বদা অবাস্তব, সোজা ও লক্ষ্যবস্তুর সমান বিম্ব গঠিত হয়। বাস্তব, উল্টা বিম্ব গঠিত হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G163$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Board & school"]$q$::jsonb, 463, $q$mcq$q$, 
+  $q$সম্পূর্ণ ঘর আলোকিত হওয়ার কারণ—
+i. নিয়মিত প্রতিফলন
+ii. পূর্ণ অভ্যন্তরীণ প্রতিফলন
+iii. ব্যাপ্ত প্রতিফলন
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i, ii ও iii"]$q$::jsonb, 2, $q$ব্যাপ্ত প্রতিফলনের মাধ্যমে সম্পূর্ণ ঘর আলোকিত হয়। নিয়মিত প্রতিফলনে আলো নির্দিষ্ট দিকে যায়। পূর্ণ অভ্যন্তরীণ প্রতিফলন আলোর প্রতিসরণের ক্ষেত্রে ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G164$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 464, $q$mcq$q$, 
+  $q$সমতল দর্পণে সৃষ্ট প্রতিবিম্বের বৈশিষ্ট্য—
+i. বিম্ব অবাস্তব ও সোজা
+ii. বিম্ব অবাস্তব ও সমান দৈর্ঘ্যের
+iii. দর্পণ থেকে বস্তুর দূরত্ব যত, দর্পণ থেকে বিম্বের দূরত্ব তার অর্ধেক
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সমতল দর্পণের ক্ষেত্রে, লক্ষ্যবস্তু থেকে দর্পণের দূরত্ব যত প্রতিবিম্ব হতে দর্পণের দূরত্বও তত।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}, {"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G166$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 466, $q$mcq$q$, 
+  $q$একটি দর্পণে অসদ বিম্ব হলে দর্পণটি হচ্ছে—
+i. সমতল
+ii. অবতল
+iii. উত্তল
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$সমতল, অবতল, উত্তল সকল দর্পণেই অসদ বিম্ব গঠিত হয় তাই সঠিক উত্তর i, ii ও iii সবগুলোই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G167$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 467, $q$mcq$q$, 
+  $q$গোলীয় দর্পণের ক্ষেত্রে—
+i. গোলকের উত্তল পৃষ্ঠে পারা লাগিয়ে অবতল দর্পণ তৈরি করা হয়
+ii. অবতল দর্পণ একটি অপসারী দর্পণ
+iii. অবতল দর্পণে আলোক রশ্মি প্রতিফলিত হয়ে এক বিন্দুতে অভিসারিত হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i, ii ও iii", "i ও ii", "i ও iii", "ii ও iii"]$q$::jsonb, 2, $q$গোলকের উত্তল পৃষ্ঠে পারা লাগিয়ে অবতল দর্পণ তৈরি করা হয়। আবার, এ দর্পণে আলোক রশ্মি প্রতিফলিত হয়ে এক বিন্দুতে অভিসারিত হয় কিন্তু এটি অপসারী নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G168$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 468, $q$mcq$q$, 
+  $q$চিত্রের আলোকে গঠিত বিম্বের ক্ষেত্রে—
+i. প্রতিফলিত রশ্মিগুলোর প্রকৃত মিলন হয় না
+ii. চোখে দেখা যায় কিন্তু পর্দায় ফেলা যায় না
+iii. চোখে দেখা যায় না কিন্তু পর্দায় ফেলা যায়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "i ও iii"]$q$::jsonb, 2, $q$O থেকে একটি রশ্মি বক্রতার ব্যাসার্ধ বরাবর ও একটি রশ্মি প্রধান অক্ষের সমান্তরাল বিবেচনা করলে প্রতিফলনের পর পরস্পর অপসারী হয়। এগুলোকে পেছন দিকে বাড়ালে I বিন্দু থেকে অপসৃত হচ্ছে বলে মনে হয়। তাই বিম্ব অবাস্তব — চোখে দেখা যায় কিন্তু পর্দায় ফেলা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G168.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G170$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 470, $q$mcq$q$, 
+  $q$অবতল দর্পণের প্রধান ফোকাস দিয়ে আগত আলোক রশ্মি দর্পণে আপতিত হয়ে প্রতিফলনের পর—
+i. বক্রতার কেন্দ্র দিয়ে যায়
+ii. প্রধান অক্ষের সমান্তরালে চলে যায়
+iii. প্রধান ফোকাস হতে আসছে বলে মনে হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও ii", "ii", "ii ও iii"]$q$::jsonb, 2, $q$গোলীয় দর্পণের প্রধান ফোকাসের মধ্যদিয়ে (অবতল দর্পণ) বা প্রধান ফোকাস অভিমুখে (উত্তল দর্পণ) আপতিত রশ্মি প্রতিফলনের পর প্রধান অক্ষের সমান্তরাল হয়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G174$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 474, $q$mcq$q$, 
+  $q$25 cm ফোকাস দূরত্বের একটি অবতল দর্পণের 35 cm সামনে বস্তু রাখলে সৃষ্ট বিম্ব—
+i. সদ ও উল্টো হবে
+ii. উল্টো ও বিবর্ধিত হবে
+iii. লক্ষ্যবস্তুর চেয়ে খর্বিত হবে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$f=25$ cm, $u=35$ cm; $\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{25}-\frac{1}{35}=\frac{7-5}{175}=\frac{2}{175}$ $\therefore v=87.5$ cm। আবার, $m=-\frac{v}{u}=-\frac{87.5}{35}=-2.5$। ঋণাত্মক বিবর্ধন প্রতিবিম্ব বাস্তব ও উল্টো নির্দেশ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G175$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 475, $q$mcq$q$, 
+  $q$কোনো বস্তুর রৈখিক বিবর্ধন 1 অপেক্ষা ছোট হলে দর্পণটি—
+i. সমতল
+ii. উত্তল
+iii. অবতল
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(i) সমতল দর্পণ সর্বদা লক্ষ্যবস্তুর সমান প্রতিবিম্ব গঠন করে। (ii) উত্তল দর্পণ সর্বদা অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব গঠন করে। (iii) অবতল দর্পণে বস্তু বক্রতার কেন্দ্রের বাইরে থাকলে খর্বিত বিম্ব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G176$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 476, $q$mcq$q$, 
+  $q$বস্তুর বিবর্ধন—
+i. $m=\frac{l}{l'}$
+ii. $m=\frac{l'}{l}$
+iii. $m=ll'$
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বস্তুর বিবর্ধন, $m=\frac{\text{বিম্বের দৈর্ঘ্য }(l')}{\text{লক্ষ্যবস্তুর দৈর্ঘ্য }(l)}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G178$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 478, $q$mcq$q$, 
+  $q$পেরিস্কোপ ব্যবহার করা হয়—
+i. ভিড়ের মধ্যে খেলা দেখা
+ii. রাস্তার বাতিতে
+iii. শত্রু সৈন্যের গতিবিধি পর্যবেক্ষণ
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$পেরিস্কোপে সমতল দর্পণের পর্যায়ক্রমিকভাবে দু'বার প্রতিফলন হয় ফলে আলোকরশ্মি দিক পরিবর্তনের সুযোগ পায়। তাই ভিড়ের মধ্যে খেলা দেখা ও শত্রু সৈন্যের গতিবিধি পর্যবেক্ষণে এ যন্ত্র ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G179$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 479, $q$mcq$q$, 
+  $q$উত্তল দর্পণ ব্যবহৃত হয়—
+i. গাড়িতে
+ii. দন্ত পরীক্ষায়
+iii. শপিংমলে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$উত্তল দর্পণ আলোক রশ্মি চারদিকে ছড়িয়ে দেয় এবং বিস্তৃত এলাকা দেখায় বলে গাড়ির ভিউ মিরর ও শপিংমলের নিরাপত্তায় উত্তল দর্পণ ব্যবহার করা হয়। দন্ত পরীক্ষায় অবতল দর্পণ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G180$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 480, $q$mcq$q$, 
+  $q$অবতল দর্পণ ব্যবহার করা হয়—
+i. নভোদূরবীক্ষণ যন্ত্রে
+ii. রাস্তার লাইটে
+iii. স্টিমারের সার্চ লাইটে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i, ii ও iii", "i ও iii"]$q$::jsonb, 3, $q$অবতল দর্পণের সাহায্যে আলোক রশ্মিগুচ্ছকে একত্রিত করে একটি নির্দিষ্ট বিন্দুতে ফেলা যায়। আবার, উত্তল দর্পণ আলোক রশ্মি চারদিকে ছড়িয়ে দেয় তাই রাস্তার লাইটে উত্তল দর্পণ ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G181$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 481, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব 2 cm এবং লক্ষ্যবস্তু OA দর্পণ থেকে 1 cm দূরে। লক্ষ্যবস্তু থেকে বিম্বের দূরত্ব কত?$q$, 
+  $q$["2 cm দর্পণের সামনে", "2 cm দর্পণের পিছনে", "1 cm দর্পণের সামনে", "1 cm দর্পণের পিছনে"]$q$::jsonb, 1, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{2}-\frac{1}{1}=\frac{1-2}{2}=-\frac{1}{2}$ $\therefore v=-2$ cm। সুতরাং, প্রতিবিম্ব দর্পণের 2 cm পিছনে গঠিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G181.png$q$, $q$[{"b": "Rajshahi", "y": 2024}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G182$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 482, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব 2 cm এবং লক্ষ্যবস্তু OA দর্পণ থেকে 1 cm দূরে। বিম্বের ক্ষেত্রে—
+i. অবাস্তব ও সোজা
+ii. বাস্তব ও উল্টা
+iii. লক্ষ্যবস্তু থেকে বড়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$প্রতিবিম্ব দর্পণের পিছনে গঠিত হয় ফলে এটি অবাস্তব। আবার, বিবর্ধন $m=-\frac{v}{u}=-\frac{(-2)}{1}=2$। m এর মান 1 অপেক্ষা বড় এবং ধনাত্মক, অর্থাৎ প্রতিবিম্বটি বিবর্ধিত এবং সোজা। অতএব, (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G181.png$q$, $q$[{"b": "Rajshahi", "y": 2024}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G183$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 483, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের মেরু P ও প্রধান ফোকাস F-এর মাঝে লক্ষ্যবস্তু AB রাখা আছে। প্রতিবিম্বের অবস্থান হবে—$q$, 
+  $q$["ফোকাস বিন্দুতে", "বক্রতার কেন্দ্রে", "দর্পণের সামনে", "দর্পণের পেছনে"]$q$::jsonb, 3, $q$অবতল দর্পণে লক্ষ্যবস্তু মেরু এবং প্রধান ফোকাসের মাঝে থাকলে প্রতিবিম্ব দর্পণের পিছনে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G183.png$q$, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G184$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 484, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের মেরু P ও প্রধান ফোকাস F-এর মাঝে লক্ষ্যবস্তু AB রাখা আছে। সৃষ্ট প্রতিবিম্বটি হবে—$q$, 
+  $q$["বিবর্ধিত, উল্টো", "বিবর্ধিত, সোজা", "খর্বিত, সোজা", "খর্বিত, উল্টো"]$q$::jsonb, 1, $q$লক্ষ্যবস্তু মেরু এবং প্রধান ফোকাসের মাঝে থাকলে প্রতিবিম্ব অবাস্তব ও সোজা এবং বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G183.png$q$, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G185$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 485, $q$mcq$q$, 
+  $q$পিন P থেকে দুটি আলোক রশ্মি আঁকা হয়েছে। এগুলো MM' সমতল দর্পণে গিয়ে পড়েছে। P পিনটির বিম্ব (I) দেখানো হয়েছে। OQ রশ্মিটির নাম কী?$q$, 
+  $q$["আপতিত রশ্মি", "প্রতিফলিত রশ্মি", "প্রতিসরিত রশ্মি", "বিচ্ছুরিত রশ্মি"]$q$::jsonb, 1, $q$প্রতিফলককে বাধা পেয়ে যে রশ্মি আগের মাধ্যমে ফিরে আসে তাকে প্রতিফলিত রশ্মি বলে। চিত্রে MOM' দর্পণে প্রতিফলিত হয়ে OQ রশ্মি ফিরে আসে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G185.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G186$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 486, $q$mcq$q$, 
+  $q$পিন P থেকে দুটি আলোক রশ্মি আঁকা হয়েছে। এগুলো MM' সমতল দর্পণে গিয়ে পড়েছে। P পিনটির বিম্ব (I) দেখানো হয়েছে। বিম্ব I এর ক্ষেত্রে—
+i. MI > MP
+ii. MI < MP
+iii. MI = MP
+কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i ও ii"]$q$::jsonb, 2, $q$MM' সমতল দর্পণ। সমতল দর্পণের ক্ষেত্রে দর্পণ হতে বিম্ব দূরত্ব ও বস্তু দূরত্ব সমান থাকে। সুতরাং MI = MP।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G185.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G187$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice", "Model test"]$q$::jsonb, 487, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণের সামনে 1.44 মিটার লম্বা একজন ব্যক্তি নিজ অবস্থান স্থির রেখে দেখল তার ডান হাতের ঘড়ি বাম দিকে অবস্থান করছে। দর্পণের ন্যূনতম দৈর্ঘ্য কত?$q$, 
+  $q$["0.72 মিটার", "1.44 মিটার", "2.88 মিটার", "14.4 মিটার"]$q$::jsonb, 0, $q$দর্শকের সম্পূর্ণ প্রতিবিম্ব দেখতে হলে দর্পণের দৈর্ঘ্য দর্শকের উচ্চতার (1.44 মি.) কমপক্ষে অর্ধেক হওয়া প্রয়োজন, অর্থাৎ 0.72 মি.।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G188$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice", "Model test"]$q$::jsonb, 488, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণের সামনে 1.44 মিটার লম্বা একজন ব্যক্তি নিজ অবস্থান স্থির রেখে দেখল তার ডান হাতের ঘড়ি বাম দিকে অবস্থান করছে। ডানহাতের ঘড়ি বাম হাতে দেখানোকে বলে—
+i. পার্শ্ব পরিবর্তন
+ii. প্রতিসরণ বস্তু
+iii. অরীয় পরিবর্তন
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i ও ii"]$q$::jsonb, 0, $q$সমতল দর্পণে পার্শ্ব পরিবর্তন ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G189$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 489, $q$mcq$q$, 
+  $q$চিত্রে সমতল দর্পণ MM' থেকে লক্ষ্যবস্তু O-এর দূরত্ব 30 cm। O লক্ষ্যবস্তুর বিম্ব দর্পণ হতে কত সে.মি. দূরে গঠিত হবে?$q$, 
+  $q$["15", "30", "60", "90"]$q$::jsonb, 1, $q$সমতল দর্পণের যতটুকু সামনে লক্ষ্যবস্তু থাকে প্রতিবিম্ব দর্পণ থেকে ততটুকু পিছনে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G189.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G190$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 490, $q$mcq$q$, 
+  $q$চিত্রে সমতল দর্পণ MM' এ আপতিত রশ্মি OQ। প্রতিফলন কোণ 'r' এর মান কত ডিগ্রি হবে?$q$, 
+  $q$["30", "45", "90", "180"]$q$::jsonb, 0, $q$আপতন কোণ, $i=$ প্রতিফলন কোণ, $r=30°$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G189.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G195$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 495, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণ থেকে লক্ষ্যবস্তু AB-এর দূরত্ব 26 cm এবং ফোকাস দূরত্ব 16 cm। দর্পণটির বক্রতার ব্যাসার্ধ কত সে. মি.?$q$, 
+  $q$["8 cm", "16 cm", "26 cm", "32 cm"]$q$::jsonb, 3, $q$বক্রতার ব্যাসার্ধ $r=2f=2\times16\text{ cm}=32\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G195.png$q$, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G196$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 496, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণ থেকে লক্ষ্যবস্তু AB-এর দূরত্ব 26 cm এবং ফোকাস দূরত্ব 16 cm। AB কে দর্পণ থেকে 6 cm পিছনে আনা হলে—
+i. অবাস্তব ও সোজা বিম্ব গঠন করে
+ii. বাস্তব ও উল্টো বিম্ব গঠন করে
+iii. বক্রতার কেন্দ্রে ও লক্ষ্যবস্তুর সমান
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বস্তুর দূরত্ব, $u=(26+6)\text{ cm}=32$ cm; $\therefore$ বিম্বের দূরত্ব $v=\frac{uf}{u-f}=\frac{32\times16}{32-16}=32$ cm। $m=\frac{-v}{u}=\frac{-32}{32}=-1$, অর্থাৎ বিম্ব উল্টা ও সমান। লক্ষ্যবস্তু বক্রতার কেন্দ্রে তাই বক্রতার কেন্দ্রে সমান আকারের বাস্তব ও উল্টা বিম্ব গঠিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G195.png$q$, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G197$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 497, $q$mcq$q$, 
+  $q$চিত্রে দর্পণের ব্যাসার্ধ PC = 40 cm এবং দর্পণ হতে বস্তুর দূরত্ব 10 cm হলে, প্রতিবিম্বের দূরত্ব কত হবে?$q$, 
+  $q$["50 cm", "40 cm", "20 cm", "10 cm"]$q$::jsonb, 2, $q$$f=\frac{40\text{ cm}}{2}=20$ cm; $\therefore v=\frac{uf}{u-f}=\frac{10\times20}{10-20}=-20$ cm। $\therefore$ বিম্বের দূরত্ব 20 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G197.png$q$, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G198$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 498, $q$mcq$q$, 
+  $q$চিত্রে AB লক্ষ্যবস্তু অবতল দর্পণের মেরু P ও প্রধান ফোকাস F-এর মাঝে আছে। AB বস্তুর প্রতিবিম্বের—
+i. আকার বিবর্ধিত
+ii. অবস্থান দর্পণের পেছনে
+iii. প্রকৃতি বাস্তব
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "iii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 2, $q$AB লক্ষ্যবস্তু দর্পণের মেরু ও প্রধান ফোকাসের মাঝে অবস্থিত তাই বিম্ব দর্পণের পিছনে অবাস্তব, সোজা ও বিবর্ধিত হবে। বাস্তব ও উল্টা হবে না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G197.png$q$, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G199$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 499, $q$mcq$q$, 
+  $q$চিত্রে লক্ষ্যবস্তু O অবতল দর্পণের প্রধান ফোকাস F-এ রাখা আছে। 'O' এর প্রতিবিম্ব হবে—
+i. অসীমে
+ii. C ও F এর মাঝে
+iii. অত্যন্ত বিবর্ধিত
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) অবতল দর্পণে লক্ষ্যবস্তু প্রধান ফোকাসে থাকলে বিম্ব অসীমে গঠিত হয়। (ii) লক্ষ্যবস্তু C এর বাইরে হলে C ও F-এর মাঝে বিম্ব গঠিত হয়। (iii) প্রধান ফোকাসের লক্ষ্যবস্তুর জন্য অসীম দূরত্বে অত্যন্ত বিবর্ধিত বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G199.png$q$, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G201$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 501, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের বক্রতার কেন্দ্র C-তে লক্ষ্যবস্তু OA রাখা আছে (PC = 24 cm)। OA লক্ষ্যবস্তুর প্রতিবিম্বের আকৃতি কীরূপ হবে?$q$, 
+  $q$["বিবর্ধিত", "খর্বিত", "লক্ষ্যবস্তুর সমান", "অত্যন্ত বিবর্ধিত"]$q$::jsonb, 2, $q$যেহেতু লক্ষ্যবস্তু বক্রতার কেন্দ্রে, তাই বিম্ব বক্রতার কেন্দ্রে এবং লক্ষ্যবস্তুর সমান বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G201.png$q$, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G202$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 502, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের বক্রতার কেন্দ্র C-তে লক্ষ্যবস্তু OA রাখা আছে (PC = 24 cm)। OA লক্ষ্যবস্তুর বিম্বের ক্ষেত্রে—
+i. অবস্থান ফোকাস ও বক্রতার কেন্দ্রের মাঝে
+ii. রৈখিক বিবর্ধন 1
+iii. অবস্থান বক্রতার কেন্দ্রে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(iii) বিম্ব বক্রতার কেন্দ্রে গঠিত হয়। (ii) বিম্বের দূরত্ব ও লক্ষ্যবস্তুর দূরত্ব সমান তাই বিবর্ধন m এর মান 1 হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G201.png$q$, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G205$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 505, $q$mcq$q$, 
+  $q$চিত্রে AB লক্ষ্যবস্তুটি অবতল দর্পণের প্রধান ফোকাস ও বক্রতার কেন্দ্রের ঠিক মাঝখানে রাখা আছে (FA = 5 cm)। দর্পণের মেরু হতে কত দূরে বিম্ব গঠন হবে?$q$, 
+  $q$["−10 cm", "7.5 cm", "30 cm", "60 cm"]$q$::jsonb, 2, $q$AF = 5 cm $\therefore$ OF = f = 5×2 cm = 10 cm; OA = u = 10 cm + 5 cm = 15 cm; $\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{15}=\frac{1}{30}$ $\therefore v=30$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G205.png$q$, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G206$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 506, $q$mcq$q$, 
+  $q$চিত্রে AB লক্ষ্যবস্তুটি অবতল দর্পণের প্রধান ফোকাস ও বক্রতার কেন্দ্রের ঠিক মাঝখানে রাখা আছে (FA = 5 cm)। AB কে দর্পণের দিকে 10 cm সরালে—
+i. অবাস্তব বিম্ব গঠন হবে
+ii. লক্ষ্যবস্তুর দ্বিগুণ আকারের বিম্ব গঠন হবে
+iii. উল্টা বিম্ব গঠন হবে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "ii ও iii"]$q$::jsonb, 2, $q$AB কে দর্পণের দিকে 10 cm সরালে তা প্রধান ফোকাস ও মেরুর মাঝে অবস্থান করবে। $\frac{1}{v_1}=\frac{1}{10}-\frac{1}{5}=\frac{-1}{10}$ $\therefore v_1=-10$, অর্থাৎ বিম্ব অবাস্তব হবে। $m=\frac{-v}{u}=\frac{-(-10)}{5}=2$, অর্থাৎ বিম্ব সোজা ও দ্বিগুণ হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G205.png$q$, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G208$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 508, $q$mcq$q$, 
+  $q$চিত্রে PM = MF = 4 cm এবং লক্ষ্যবস্তু BO, F ও C-এর মাঝে রাখা। BO বস্তুর প্রতিবিম্বের অবস্থান কোথায় হবে?$q$, 
+  $q$["ফোকাস ও মেরুর মাঝে", "প্রধান ফোকাসে", "বক্রতার কেন্দ্রে", "বক্রতার কেন্দ্র ও অসীমের মাঝে"]$q$::jsonb, 3, $q$অবতল দর্পণের ক্ষেত্রে লক্ষ্যবস্তু বক্রতার কেন্দ্র ও প্রধান ফোকাসের মাঝে অবস্থিত হলে প্রতিবিম্ব বাস্তব, উল্টো ও বিবর্ধিত হয় এবং বক্রতার কেন্দ্র ও অসীমের মাঝে অবস্থান করে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G208.png$q$, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G209$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 509, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণ থেকে 1 cm উঁচু লক্ষ্যবস্তু OA-এর দূরত্ব AP = 2 cm এবং A বিন্দু F ও P-এর মাঝে। OA লক্ষ্যবস্তুর প্রতিবিম্বের প্রকৃতি কিরূপ?$q$, 
+  $q$["বাস্তব ও উল্টো", "অবাস্তব ও খর্বিত", "অবাস্তব ও বিবর্ধিত", "অবাস্তব ও উল্টো"]$q$::jsonb, 2, $q$অবতল আয়নায় ফোকাস দূরত্বের ভেতরে কোনো লক্ষ্যবস্তু রাখা হলে প্রতিবিম্ব হবে অবাস্তব ও বিবর্ধিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G209.png$q$, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G210$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 510, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণ থেকে 1 cm উঁচু লক্ষ্যবস্তু OA-এর দূরত্ব AP = 2 cm। OA বস্তুটি দর্পণ থেকে AP এর দ্বিগুণ দূরত্বে প্রতিবিম্ব সৃষ্টি করলে বিবর্ধনের মান কত?$q$, 
+  $q$["$\\frac{1}{4}$", "$\\frac{1}{2}$", "1", "2"]$q$::jsonb, 3, $q$বিবর্ধন $m=\frac{v}{u}=\frac{2\times AP}{AP}=2$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G209.png$q$, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G211$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 511, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের বক্রতার কেন্দ্র C-তে 10 cm উঁচু লক্ষ্যবস্তু OA রাখা আছে এবং CP = 30 cm। OA লক্ষ্যবস্তুর বিবর্ধন কত?$q$, 
+  $q$["10", "5", "1", "0.1"]$q$::jsonb, 2, $q$$u=r=2f$; $\frac{1}{u}+\frac{1}{v}=\frac{1}{f}$ থেকে $m=\frac{f}{u-f}=\frac{f}{2f-f}=1$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G211.png$q$, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G212$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 512, $q$mcq$q$, 
+  $q$চিত্রের অবতল দর্পণে OA লক্ষ্যবস্তু F ও C এর মধ্যে রাখলে প্রতিবিম্ব কিরূপ হবে?$q$, 
+  $q$["অবাস্তব, সোজা এবং বিবর্ধিত", "বাস্তব, উল্টো এবং বিবর্ধিত", "বাস্তব, উল্টো এবং খর্বিত", "অবাস্তব, সোজা এবং খর্বিত"]$q$::jsonb, 1, $q$অবতল দর্পণে লক্ষ্যবস্তু প্রধান ফোকাস ও বক্রতার কেন্দ্রের মধ্যে থাকলে প্রতিবিম্ব বক্রতার কেন্দ্রের বাইরে গঠিত হয় এবং তা বাস্তব, উল্টো ও বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G211.png$q$, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G213$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 513, $q$mcq$q$, 
+  $q$চিত্রে A বিন্দু থেকে প্রধান অক্ষের সমান্তরালে একটি রশ্মি অবতল দর্পণ MP-তে আপতিত হয়েছে। প্রতিফলিত রশ্মিটি কোনদিক দিয়ে যাবে?$q$, 
+  $q$["F বিন্দু", "C বিন্দু", "A বিন্দু", "P ও F এর মধ্যবিন্দু"]$q$::jsonb, 0, $q$প্রধান অক্ষের সমান্তরালে আপতিত রশ্মি প্রতিফলনের পর প্রধান ফোকাস দিয়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G213.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G214$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 514, $q$mcq$q$, 
+  $q$চিত্রে A বিন্দুটি অবতল দর্পণের বক্রতার কেন্দ্র C-এর বাইরে। এখানে রাখা লক্ষ্যবস্তুর বিম্বের প্রকৃতি হবে—
+i. বাস্তব
+ii. অবাস্তব
+iii. উল্টো
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবতল দর্পণে বক্রতার কেন্দ্রের বাইরে লক্ষ্যবস্তু থাকলে প্রতিবিম্ব বাস্তব ও উল্টো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G214.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G215$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 515, $q$mcq$q$, 
+  $q$চিত্রের অবতল দর্পণে OE = OX। OE = 5 cm হলে দর্পণের বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["20 cm", "10 cm", "5 cm", "2.5 cm"]$q$::jsonb, 1, $q$$r=2f=2\times5\text{ cm}=10\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G215.png$q$, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G216$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 516, $q$mcq$q$, 
+  $q$চিত্রের অবতল দর্পণে OE = OX। প্রধান অক্ষের কোন অবস্থানে লক্ষ্যবস্তু রাখলে 1 বিবর্ধনের প্রতিবিম্ব পাওয়া যাবে?$q$, 
+  $q$["O বিন্দুতে", "OX এর মাঝে", "OE এর মাঝে", "X বিন্দুতে"]$q$::jsonb, 3, $q$O হলো প্রধান ফোকাস এবং EX = 2 × OE, তাই X বিন্দু বক্রতার কেন্দ্র। বক্রতার কেন্দ্রে লক্ষ্যবস্তু রাখলে বিবর্ধন 1 হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G215.png$q$, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G217$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 517, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের PF = 15 cm। দর্পণটির বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["30 m", "30 cm", "15 m", "15 cm"]$q$::jsonb, 1, $q$$r=2f=2\times PF=2\times15\text{ cm}=30\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G217.png$q$, $q$[]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G218$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 518, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের PF = 15 cm এবং লক্ষ্যবস্তু OA, F ও P-এর মাঝে। OA লক্ষ্যবস্তুর প্রতিবিম্বের ক্ষেত্রে কোনটি সঠিক?$q$, 
+  $q$["অবাস্তব, সোজা ও বিবর্ধিত", "বাস্তব, উল্টো ও বিবর্ধিত", "অবাস্তব, সোজা ও খর্বিত", "বাস্তব, উল্টো ও খর্বিত"]$q$::jsonb, 0, $q$অবতল দর্পণে মেরু এবং প্রধান ফোকাসের মাঝে লক্ষ্যবস্তু রাখলে অবাস্তব, সোজা ও বিবর্ধিত প্রতিবিম্ব গঠিত হয়। এ প্রতিবিম্ব দর্পণের পিছনে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G217.png$q$, $q$[]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G219$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 519, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব 10 cm এবং 5 cm উঁচু লক্ষ্যবস্তু AO বক্রতার কেন্দ্র C-তে আছে। দর্পণটির বক্রতার ব্যাসার্ধ কত সে.মি.?$q$, 
+  $q$["10 সে.মি.", "15 সে.মি.", "20 সে.মি.", "50 সে.মি."]$q$::jsonb, 2, $q$$r=2f=2\times10\text{ cm}=20\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G219.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G220$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 520, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের ফোকাস দূরত্ব 10 cm এবং 5 cm উঁচু লক্ষ্যবস্তু AO বক্রতার কেন্দ্র C-তে আছে। AO লক্ষ্যবস্তুর বিম্ব—
+i. অবাস্তব ও সোজা
+ii. বাস্তব ও উল্টা
+iii. রৈখিক বিবর্ধনের মান 1
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$লক্ষ্যবস্তু বক্রতার কেন্দ্রে অবস্থান করলে প্রতিবিম্বও বক্রতার কেন্দ্রে অবস্থান করে। এই প্রতিবিম্বের প্রকৃতি হয় বাস্তব ও উল্টো এবং বিবর্ধনের মান $|m|=\frac{v}{u}=\frac{u}{u}=1$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G219.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G221$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 521, $q$mcq$q$, 
+  $q$দর্পণ হতে 50 cm দূরে বস্তু রাখলে 50 cm দূরেই বাস্তব বিম্ব পাওয়া যায়। দর্পণটির ফোকাস দূরত্ব কত?$q$, 
+  $q$["0.25 m", "0.50 m", "1.00 m", "2.50 m"]$q$::jsonb, 0, $q$বস্তু ও বিম্ব একই দূরত্বে, তাই বস্তু বক্রতার কেন্দ্রে; $f=\frac{r}{2}=\frac{50\text{ cm}}{2}=25\text{ cm}=0.25\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়, নোয়াখালী"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G222$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 522, $q$mcq$q$, 
+  $q$দর্পণ হতে 50 cm দূরে বস্তু রাখলে 50 cm দূরেই বাস্তব বিম্ব পাওয়া যায়। বস্তুটি দর্পণ হতে আরও 10 cm দূরে রাখলে সৃষ্ট প্রতিবিম্বের ক্ষেত্রে—
+i. বিবর্ধন < 1 এবং ঋণাত্মক
+ii. অবস্থান C ও F এর মাঝে
+iii. প্রকৃতি বাস্তব ও উল্টো
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "iii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 3, $q$বস্তুটিকে আরো 10 cm দূরে রাখলে তা অসীম ও বক্রতার কেন্দ্রের মাঝে অবস্থান করে। এক্ষেত্রে বিম্বের আকৃতি খর্বিত, অবস্থান বক্রতার কেন্দ্র ও প্রধান ফোকাসের মাঝে, প্রকৃতি বাস্তব ও উল্টো।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়, নোয়াখালী"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G223$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 523, $q$mcq$q$, 
+  $q$10 cm ফোকাস দূরত্বের একটি অবতল দর্পণ থেকে 15 cm দূরে 9 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে 18 cm দৈর্ঘ্যের প্রতিবিম্ব তৈরি হয়। রৈখিক বিবর্ধন কত?$q$, 
+  $q$["$\\frac{1}{2}$", "1.6", "0.625", "2"]$q$::jsonb, 3, $q$$m=\frac{l'}{l}=\frac{18\text{ cm}}{9\text{ cm}}=2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G224$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 524, $q$mcq$q$, 
+  $q$10 cm ফোকাস দূরত্বের একটি অবতল দর্পণ থেকে 15 cm দূরে 9 cm দৈর্ঘ্যের একটি বস্তু রাখা হলে 18 cm দৈর্ঘ্যের প্রতিবিম্ব তৈরি হয়। প্রতিবিম্বের দূরত্ব কত হবে?$q$, 
+  $q$["6 cm", "25 cm", "30 cm", "150 cm"]$q$::jsonb, 2, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{10}-\frac{1}{15}=\frac{3-2}{30}=\frac{1}{30}$ $\therefore v=30$ cm$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G225$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 525, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে লক্ষ্যবস্তু AB, C ও F-এর ঠিক মাঝখানে (CB = BF = 5 m)। গঠিত প্রতিবিম্বের প্রকৃতি কীরূপ হবে?$q$, 
+  $q$["বাস্তব ও উল্টো", "অবাস্তব ও উল্টো", "বাস্তব ও সোজা", "অবাস্তব ও সোজা"]$q$::jsonb, 0, $q$লক্ষ্যবস্তু প্রধান ফোকাস এবং বক্রতার কেন্দ্রের মাঝে থাকলে প্রতিবিম্ব অসীম এবং বক্রতার কেন্দ্রের মাঝে হয়। এ প্রতিবিম্ব বাস্তব ও উল্টো এবং বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G225.png$q$, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G226$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 526, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে লক্ষ্যবস্তু AB, C ও F-এর ঠিক মাঝখানে (CB = BF = 5 m)। AB বস্তুটির বিবর্ধন কীরূপ হবে?$q$, 
+  $q$["$m<1$", "$m\\le1$", "$m=1$", "$m>1$"]$q$::jsonb, 3, $q$F ও C এর মাঝে বস্তু থাকলে বিম্ব বিবর্ধিত হয়। যেমন $f=10$, $u=15$ হলে $\frac{1}{v}=\frac{1}{10}-\frac{1}{15}=\frac{1}{30}$, $v=30$, $m=-\frac{30}{15}=-2$ $\therefore |m|=2>1$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G225.png$q$, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G227$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 527, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে দুটি লক্ষ্যবস্তু BO ও AO রাখা আছে; AO বস্তুটির দৈর্ঘ্য 4 cm। AO বস্তুটির বিম্বের ক্ষেত্রে লক্ষণীয়—
+i. অবাস্তব ও সোজা
+ii. বাস্তব ও উল্টো
+iii. আকৃতি অত্যন্ত বিবর্ধিত
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$লক্ষ্যবস্তু প্রধান ফোকাসের খুব কাছে থাকলে বিম্ব অনেক দূরে ও অত্যন্ত বিবর্ধিত হয়; ফোকাসের বাইরে থাকলে বাস্তব ও উল্টো এবং ভিতরে থাকলে অবাস্তব ও সোজা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G227.png$q$, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G228$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 528, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে লক্ষ্যবস্তু BO রাখা আছে। BO বস্তুটির দূরত্ব 0.06 m এবং বিবর্ধন 0.8 হলে প্রতিবিম্বের দূরত্ব কত হবে?$q$, 
+  $q$["6.8 cm", "4.8 cm", "0.48 cm", "5.8 cm"]$q$::jsonb, 1, $q$$m=\frac{v}{u}$ বা, $v=mu=0.8\times0.06\text{ m}=0.048\text{ m}=4.8\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G227.png$q$, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G229$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 529, $q$mcq$q$, 
+  $q$চিত্রে 5 cm উঁচু একটি বস্তু অবতল দর্পণের বক্রতার কেন্দ্র O-তে রাখা আছে। বস্তুটির বিম্বের দৈর্ঘ্য কত?$q$, 
+  $q$["2 cm", "4 cm", "5 cm", "10 cm"]$q$::jsonb, 2, $q$লক্ষ্যবস্তু বক্রতার কেন্দ্রে থাকলে বক্রতার কেন্দ্রেই লক্ষ্যবস্তুর সমান বিম্ব গঠিত হয়। যেহেতু বিবর্ধন $m=1$, তাই $l'=ml=1\times5\text{ cm}=5$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G229.png$q$, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G230$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 530, $q$mcq$q$, 
+  $q$চিত্রের আলোকে কোনটি সঠিক?$q$, 
+  $q$["$r=\\frac{f}{2}$", "$f=\\frac{r}{2}$", "$m=\\frac{l}{l'}$", "$\\frac{1}{u}-\\frac{1}{v}=\\frac{1}{f}$"]$q$::jsonb, 1, $q$ফোকাস দূরত্ব $=\frac{\text{বক্রতার ব্যাসার্ধ}}{2}$ বা, $f=\frac{r}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G229.png$q$, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G231$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 531, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে লক্ষ্যবস্তু AB রাখা আছে; রৈখিক বিবর্ধন $m=2$ এবং AB লক্ষ্যবস্তুর দৈর্ঘ্য = 20 cm। AB লক্ষ্যবস্তুর প্রতিবিম্বের আকৃতি কেমন হবে?$q$, 
+  $q$["খর্বিত", "বিবর্ধিত", "লক্ষ্যবস্তুর সমান", "অত্যন্ত বিবর্ধিত"]$q$::jsonb, 1, $q$অবতল দর্পণে লক্ষ্যবস্তু বক্রতার কেন্দ্র ও প্রধান ফোকাসের মাঝে রাখলে বিম্ব বক্রতার কেন্দ্র ও অসীমের মাঝে গঠিত হবে। প্রকৃতি বাস্তব ও উল্টা এবং আকৃতি বিবর্ধিত।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G231.png$q$, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G232$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 532, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে লক্ষ্যবস্তু AB রাখা আছে; রৈখিক বিবর্ধন $m=2$ এবং AB লক্ষ্যবস্তুর দৈর্ঘ্য = 20 cm। AB লক্ষ্যবস্তুর প্রতিবিম্বের দৈর্ঘ্য কত হবে?$q$, 
+  $q$["10 cm", "20 cm", "30 cm", "40 cm"]$q$::jsonb, 3, $q$$m=\frac{l'}{l}$ বা, $l'=ml=2\times20\text{ cm}=40\text{ cm}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G231.png$q$, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G233$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 533, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে বস্তু AB রাখা আছে; বস্তুর দৈর্ঘ্য AB = 50 cm, বিবর্ধন = 3। উপরোক্ত চিত্রে বিম্বের দৈর্ঘ্য কত?$q$, 
+  $q$["0.1667 cm", "1.5 m", "15 cm", "16.67 m"]$q$::jsonb, 1, $q$$m=\frac{l'}{l}$ $\therefore l'=ml=3\times50\text{ cm}=150\text{ cm}=1.5\text{ m}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G233.png$q$, $q$[{"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G234$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 534, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের সামনে বস্তু AB, মেরু ও প্রধান ফোকাসের মাঝে রাখা আছে; বিবর্ধন = 3। AB বস্তুটির প্রতিবিম্বের ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
+  $q$["বাস্তব ও উল্টো", "বাস্তব ও খর্বিত", "অবাস্তব ও বিবর্ধিত", "বাস্তব ও সোজা"]$q$::jsonb, 2, $q$অবতল দর্পণে লক্ষ্যবস্তু মেরু এবং প্রধান ফোকাসের মাঝে রাখলে প্রতিবিম্ব অবাস্তব, সোজা ও বিবর্ধিত হয়। এসময় প্রতিবিম্ব দর্পণের পেছনে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G233.png$q$, $q$[{"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G235$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 535, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের বক্রতার ব্যাসার্ধ 24 cm (CP) এবং লক্ষ্যবস্তু AB দর্পণ থেকে 8 cm দূরে। AB বস্তুটির বিম্বের বিবর্ধন কত হবে?$q$, 
+  $q$["0.33", "1.5", "3", "24"]$q$::jsonb, 2, $q$$\frac{1}{v}=\frac{1}{f}-\frac{1}{u}=\frac{1}{12}-\frac{1}{8}=\frac{2-3}{24}=-\frac{1}{24}$ $\therefore v=-24$; $m=-\frac{v}{u}=\frac{24}{8}=3$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G235.png$q$, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G236$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 536, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের বক্রতার ব্যাসার্ধ 24 cm (CP) এবং লক্ষ্যবস্তু AB দর্পণ থেকে 8 cm দূরে। চিত্রে—
+i. AB লক্ষ্যবস্তুর প্রতিবিম্ব অসদ ও সোজা হবে
+ii. AB লক্ষ্যবস্তুর দৈর্ঘ্য 2 cm হলে প্রতিবিম্বের দৈর্ঘ্য 6 cm হবে
+iii. AB বস্তুটিকে বামে 16 cm সরালে বিবর্ধন 1 হবে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$m=\frac{l'}{l}$ বা, $l'=ml=3\times2\text{ cm}=6$ cm। লক্ষ্যবস্তুকে 16 cm পেছনে সরালে তা বক্রতার কেন্দ্রে অবস্থান করবে। বক্রতার কেন্দ্রে লক্ষ্যবস্তু রাখলে বিবর্ধন 1 হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G235.png$q$, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G239$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 539, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের মেরু ও প্রধান ফোকাস F-এর মাঝে একটি লক্ষ্যবস্তু রাখা আছে। কোন ক্ষেত্রে দর্পণটি ব্যবহৃত হয়?$q$, 
+  $q$["পার্লারে চুল কাটার জন্য", "পেছনের যানবাহন দেখতে", "দাঁতের চিকিৎসায়", "টেলিস্কোপ তৈরিতে"]$q$::jsonb, 2, $q$অবতল দর্পণে বস্তু মেরু ও প্রধান ফোকাসের মধ্যে থাকলে বিম্ব অবাস্তব, সোজা ও বিবর্ধিত হয়; তাই দাঁতের চিকিৎসায় এটি ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G239.png$q$, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G240$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 540, $q$mcq$q$, 
+  $q$চিত্রে অবতল দর্পণের মেরু ও প্রধান ফোকাস F-এর মাঝে একটি লক্ষ্যবস্তু রাখা আছে। উদ্দীপকের ক্ষেত্রে—
+i. বিম্ব বাস্তব
+ii. বিবর্ধন > 1
+iii. দর্পণটি টিভি সংকেত সংগ্রহে ব্যবহৃত হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$অবতল দর্পণে বস্তু মেরু ও প্রধান ফোকাসের মধ্যে থাকলে বিম্ব অবাস্তব, সোজা ও বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G239.png$q$, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G241$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 541, $q$mcq$q$, 
+  $q$MM' সমতল দর্পণের সামনে OA একটি লক্ষ্যবস্তু। এ লক্ষ্যবস্তুটির বিম্ব IB। IB এর প্রকৃতি কীরূপ হবে?$q$, 
+  $q$["অবাস্তব ও উল্টো", "অবাস্তব ও সোজা", "বাস্তব ও উল্টো", "বাস্তব ও উল্টো"]$q$::jsonb, 1, $q$সমতল দর্পণে সর্বদা অবাস্তব ও সোজা বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G241.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G242$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 542, $q$mcq$q$, 
+  $q$MM' সমতল দর্পণের সামনে OA একটি লক্ষ্যবস্তু। এ লক্ষ্যবস্তুটির বিম্ব IB। IB এর আকার কীরূপ হবে?
+i. OA এর চেয়ে বড়
+ii. OA এর চেয়ে ছোট
+iii. OA এর সমান
+কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i ও ii"]$q$::jsonb, 2, $q$MM' একটি সমতল দর্পণ সুতরাং, এটির লক্ষ্যবস্তু এবং বিম্বের দৈর্ঘ্য সমান হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G241.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G243$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 543, $q$mcq$q$, 
+  $q$একটি 20 cm ব্যাসবিশিষ্ট স্বচ্ছ ফাঁপা গোলককে কেটে এর বাইরের পৃষ্ঠে পারা লাগানো হলো। যে দর্পণটি তৈরি হলো সেটি কীরূপ?$q$, 
+  $q$["অবতল", "উত্তল", "উত্তলাবতল", "সমতল"]$q$::jsonb, 0, $q$কোনো স্বচ্ছ ফাঁপা গোলকের খানিকটা কেটে এর বাইরের পৃষ্ঠে অর্থাৎ উত্তল পৃষ্ঠে পারা লাগানো হলে দর্পণটি অবতল দর্পণ, কারণ এর অবতল পৃষ্ঠ প্রতিফলক রূপে কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G244$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 544, $q$mcq$q$, 
+  $q$একটি 20 cm ব্যাসবিশিষ্ট স্বচ্ছ ফাঁপা গোলককে কেটে এর বাইরের পৃষ্ঠে পারা লাগানো হলো। দর্পণটির বক্রতার ব্যাসার্ধ কত?$q$, 
+  $q$["20 cm", "10 cm", "5 cm", "15 cm"]$q$::jsonb, 1, $q$গোলীয় দর্পণ যে গোলকের অংশ, সেই গোলকের ব্যাসার্ধকে ঐ গোলীয় দর্পণের বক্রতার ব্যাসার্ধ বলে। যেহেতু গোলকের ব্যাস 20 সে. মি. সুতরাং এর ব্যাসার্ধ হবে 10 সে.মি.।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G245$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 545, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণের সামনে একটি 10 মিটার দৈর্ঘ্যের লক্ষ্যবস্তু রাখা হলো। তাতে বস্তুটির পূর্ণ বিম্ব গঠিত হল। দর্পণের ন্যূনতম দৈর্ঘ্য—$q$, 
+  $q$["5m", "10m", "20m", "40m"]$q$::jsonb, 0, $q$সমতল দর্পণে নিজের পূর্ণ বিম্ব দেখতে হলে দর্পণের দৈর্ঘ্য দর্শকের উচ্চতার কমপক্ষে অর্ধেক হওয়া প্রয়োজন। অর্থাৎ দর্পণের দৈর্ঘ্য $=\frac{1}{2}\times$ দর্শকের উচ্চতা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G246$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 546, $q$mcq$q$, 
+  $q$একটি সমতল দর্পণের সামনে একটি 10 মিটার দৈর্ঘ্যের লক্ষ্যবস্তু রাখা হলো। তাতে বস্তুটির পূর্ণ বিম্ব গঠিত হল। বস্তুটির বিবর্ধন—$q$, 
+  $q$["0.2", "0.5", "1", "2"]$q$::jsonb, 2, $q$বিবর্ধন $|m|=\frac{v}{u}$; এখানে $u=10$ এবং $v=10$ $\therefore |m|=\frac{10}{10}=1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G248$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 548, $q$mcq$q$, 
+  $q$কোনটির তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি?$q$, 
+  $q$["দৃশ্যমান আলো", "এক্স-রে", "আল্ট্রা-ভায়োলেট", "গামা-রে"]$q$::jsonb, 0, $q$এখানে দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি; এরপর আল্ট্রা-ভায়োলেট, এক্স-রে ও গামা-রে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G249$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 549, $q$mcq$q$, 
+  $q$নিচের কোনটি আলোর ধর্ম?$q$, 
+  $q$["আলো এক প্রকার পদার্থ", "অসমসত্ত্ব মাধ্যম সরলপথে চলে", "আলোর প্রতিফলন ও প্রতিসরণ ঘটে না", "আলো এক ধরনের তাড়িত চৌম্বক তরঙ্গ"]$q$::jsonb, 3, $q$আলো এক প্রকার শক্তি এবং এক ধরনের তাড়িতচৌম্বক তরঙ্গ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G250$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 550, $q$mcq$q$, 
+  $q$আমরা কখন একটি বস্তুকে দেখতে পাই?$q$, 
+  $q$["যখন বস্তু থেকে আলো আমাদের চোখে আসে", "যখন চোখ হতে আলো বস্তুর উপর পড়ে", "দিনের বেলায়", "উপরের সবগুলো"]$q$::jsonb, 0, $q$কোনো বস্তু থেকে আলো আমাদের চোখে এলে আমরা বস্তুটিকে দেখতে পাই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G251$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 551, $q$mcq$q$, 
+  $q$সুটিং এর সময় কী দর্পণ দিয়ে আলো প্রতিফলিত করে কোন স্থানের ঔজ্জ্বল্য বৃদ্ধি করা হয়?$q$, 
+  $q$["অবতল দর্পণ", "উত্তল দর্পণ", "সমতল দর্পণ", "পরস্পর সমান্তরাল দুটি সমতল দর্পণ"]$q$::jsonb, 2, $q$নাটক চলচ্চিত্রের সুটিং-এর সময় কোনো স্থানের ঔজ্জ্বল্য বৃদ্ধিতে সমতল দর্পণ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G252$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 552, $q$mcq$q$, 
+  $q$সমতল দর্পণ থেকে কোনো বস্তুর দূরত্ব 2 m হলে বস্তু থেকে প্রতিবিম্বের দূরত্ব কত?$q$, 
+  $q$["1 m", "2 m", "3 m", "4 m"]$q$::jsonb, 3, $q$সমতল দর্পণে প্রতিবিম্ব দর্পণের পিছনে বস্তুর সমান দূরত্বে (2 m) গঠিত হয়, তাই বস্তু থেকে প্রতিবিম্বের দূরত্ব 2 + 2 = 4 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G253$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 553, $q$mcq$q$, 
+  $q$মুখোমুখি অবস্থিত দুটি দর্পণের মাঝে একটি বস্তু রাখলে কতগুলো বিম্ব গঠিত হয়?$q$, 
+  $q$["দুটি", "চারটি", "ছয়টি", "অসংখ্য"]$q$::jsonb, 3, $q$দুটি সমান্তরাল দর্পণের মাঝে বস্তু রাখলে বারবার প্রতিফলনে অসংখ্য বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G254$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 554, $q$mcq$q$, 
+  $q$কোন বস্তুর ক্ষেত্রে পার্শ্ব পরিবর্তন বোঝা যায় না?$q$, 
+  $q$["প্রতিসম বস্তু", "ঘন বস্তু", "অপ্রতিসম বস্তু", "মানুষ"]$q$::jsonb, 0, $q$প্রতিসম বস্তুর ডান ও বাম অংশ একই রকম, তাই সমতল দর্পণে এর পার্শ্ব পরিবর্তন বোঝা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি বালিকা উচ্চ বিদ্যালয়, যশোর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G255$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 555, $q$mcq$q$, 
+  $q$আকাশ নীল দেখায় কারণ, আলোর—$q$, 
+  $q$["বিচ্ছুরণ", "প্রতিফলন", "অপবর্তন", "বিক্ষেপণ"]$q$::jsonb, 3, $q$বায়ুমণ্ডলের কণায় নীল আলোর বিক্ষেপণ বেশি হয়, তাই আকাশ নীল দেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G256$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 556, $q$mcq$q$, 
+  $q$নিচের কোনটি দীপ্তিমান বস্তু নয়?$q$, 
+  $q$["সূর্য", "তারা", "নক্ষত্র", "পৃথিবী"]$q$::jsonb, 3, $q$পৃথিবীর নিজস্ব আলো নেই, তাই এটি দীপ্তিমান বস্তু নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল এন্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G257$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 557, $q$mcq$q$, 
+  $q$দর্পণে আলোর কী ধরনের প্রতিফলন ঘটে?$q$, 
+  $q$["ব্যাপ্ত প্রতিফলন", "অনিয়মিত প্রতিফলন", "নিয়মিত প্রতিফলন", "সমান্তরাল প্রতিফলন"]$q$::jsonb, 2, $q$দর্পণের মসৃণ পৃষ্ঠে আলোর নিয়মিত প্রতিফলন ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G258$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Practice"]$q$::jsonb, 558, $q$mcq$q$, 
+  $q$চিত্রে আলোর কিরূপ প্রতিফলন দেখানো হয়েছে?$q$, 
+  $q$["নিয়মিত প্রতিফলন", "ব্যাপ্ত প্রতিফলন", "নিয়মিত ও ব্যাপ্ত প্রতিফলন", "অভিসারী প্রতিফলন"]$q$::jsonb, 0, $q$মসৃণ পৃষ্ঠে সমান্তরাল আলোকরশ্মি প্রতিফলনের পর সমান্তরাল থাকলে তাকে নিয়মিত প্রতিফলন বলে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G258.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G259$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 559, $q$mcq$q$, 
+  $q$সমতল দর্পণের কোথায় বিম্ব গঠিত হয়?$q$, 
+  $q$["দর্পণের সামনে", "দর্পণের পেছনে", "দর্পণের বাহিরে", "কোনটিই নয়"]$q$::jsonb, 1, $q$সমতল দর্পণে বিম্ব দর্পণের পেছনে, বস্তুর সমান দূরত্বে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G260$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Practice"]$q$::jsonb, 560, $q$mcq$q$, 
+  $q$পারা লাগানো কী?$q$, 
+  $q$["কাচের উপর প্রলেপ লাগানো", "টিনের উপর প্রলেপ লাগানো", "রূপার উপর প্রলেপ লাগানো", "লোহার উপর প্রলেপ লাগানো"]$q$::jsonb, 0, $q$কাচের এক পৃষ্ঠে পারা বা রূপার প্রলেপ লাগিয়ে দর্পণ তৈরি করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G261$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Practice"]$q$::jsonb, 561, $q$mcq$q$, 
+  $q$প্রতিফলক পৃষ্ঠের উঁচু বিন্দুকে কী বলে?$q$, 
+  $q$["উত্তল দর্পণের মেরু", "অবতল দর্পণের মেরু", "সমতল দর্পণের মেরু", "প্রধান ফোকাস"]$q$::jsonb, 0, $q$গোলীয় দর্পণের প্রতিফলক পৃষ্ঠের সবচেয়ে উঁচু বিন্দু (উত্তল দর্পণে) বা সবচেয়ে নিচু বিন্দু (অবতল দর্পণে) হলো মেরু।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G262$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 562, $q$mcq$q$, 
+  $q$পূর্ণদৈর্ঘ্য প্রতিবিম্ব দেখার জন্য আয়না লক্ষ্যবস্তুর কত অংশ হতে হবে?$q$, 
+  $q$["এক-তৃতীয়াংশ", "দুই-তৃতীয়াংশ", "অর্ধেক", "কোনোটিই নয়"]$q$::jsonb, 2, $q$সমতল দর্পণে পূর্ণ বিম্ব দেখতে দর্পণের দৈর্ঘ্য লক্ষ্যবস্তুর উচ্চতার কমপক্ষে অর্ধেক হতে হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G264$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 564, $q$mcq$q$, 
+  $q$গোলীয় দর্পণ যে গোলকের অংশ বিশেষ সেই গোলকের কেন্দ্রকে কী বলে?$q$, 
+  $q$["মেরু", "বক্রতার কেন্দ্র", "প্রধান ফোকাস", "ফোকাস তল"]$q$::jsonb, 1, $q$গোলীয় দর্পণ যে গোলকের অংশ, সেই গোলকের কেন্দ্রকে দর্পণের বক্রতার কেন্দ্র বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সৈয়দপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G265$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 565, $q$mcq$q$, 
+  $q$0.4 m ব্যাসবিশিষ্ট একটি স্বচ্ছ ফাঁপা গোলকের অংশবিশেষ দিয়ে এর বাইরের পৃষ্ঠে Silvering করা হলে দর্পণটির ফোকাস দূরত্ব কী হবে?$q$, 
+  $q$["উত্তল 20 cm", "অবতল 20 cm", "উত্তল 21 cm", "অবতল 10 cm"]$q$::jsonb, 3, $q$বাইরের পৃষ্ঠে প্রলেপ দিলে অবতল দর্পণ হয়। বক্রতার ব্যাসার্ধ $r=\frac{0.4}{2}=0.2$ m = 20 cm, তাই $f=\frac{r}{2}=10$ cm।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G266$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 566, $q$mcq$q$, 
+  $q$গোলীয় দর্পণের ফোকাস দূরত্ব বক্রতার ব্যাসার্ধের—$q$, 
+  $q$["$\\frac{1}{2}$ গুণ", "1 গুণ", "2 গুণ", "4 গুণ"]$q$::jsonb, 0, $q$$f=\frac{r}{2}$, অর্থাৎ ফোকাস দূরত্ব বক্রতার ব্যাসার্ধের অর্ধেক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G267$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 567, $q$mcq$q$, 
+  $q$সর্বদা অবাস্তব বিম্ব গঠন হয়—$q$, 
+  $q$["উত্তল দর্পণ ও উত্তল লেন্সে", "অবতল দর্পণ ও অবতল লেন্সে", "উত্তল দর্পণ ও অবতল লেন্সে", "অবতল দর্পণ ও উত্তল লেন্সে"]$q$::jsonb, 2, $q$উত্তল দর্পণ ও অবতল লেন্স সর্বদা অবাস্তব, সোজা ও খর্বিত বিম্ব গঠন করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G268$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 568, $q$mcq$q$, 
+  $q$চিত্রে X ও Y প্রধান অক্ষের প্রান্ত, B একটি বিন্দু লক্ষ্যবস্তু। উপরের চিত্রের তথ্যের আলোকে কোনটি সঠিক?$q$, 
+  $q$["প্রতিফলিত রশ্মি অপসারী রশ্মিতে পরিণত করে", "B-এর বিম্বের জন্য কমপক্ষে দুটি রশ্মি লাগবে", "PC-কে ফোকাস দূরত্ব বলা হয়", "XY-কে গৌণ অক্ষ বলা হয়"]$q$::jsonb, 1, $q$কোনো বিন্দুর বিম্ব নির্ণয়ে কমপক্ষে দুটি রশ্মি প্রয়োজন, যাদের প্রতিফলিত রশ্মির ছেদবিন্দুতে বিম্ব গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G268.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G269$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 569, $q$mcq$q$, 
+  $q$অবতল আয়নায় একটি বস্তু ফোকাস দূরত্বের বাইরে রাখলে প্রতিবিম্বটি কেমন হবে?$q$, 
+  $q$["উল্টো", "অবাস্তব", "ছোট", "কোনোটিই নয়"]$q$::jsonb, 0, $q$অবতল দর্পণে বস্তু ফোকাস দূরত্বের বাইরে থাকলে প্রতিবিম্ব বাস্তব ও উল্টো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G270$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 570, $q$mcq$q$, 
+  $q$বিম্বের আকার বস্তুর তুলনায় বড় হলে বিবর্ধনের মান হবে?$q$, 
+  $q$["1 এর সমান", "1 এর চেয়ে বড়", "1 এর চেয়ে ছোট", "1 এর বড় বা সমান"]$q$::jsonb, 1, $q$বিম্ব বস্তুর চেয়ে বড় হলে বিবর্ধন 1 এর চেয়ে বড় হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G271$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 571, $q$mcq$q$, 
+  $q$$m=-\frac{v}{u}$ সমীকরণে m ঋণাত্মক হলে প্রতিবিম্ব কিরূপ হবে?$q$, 
+  $q$["সোজা", "উল্টা", "ছোট", "বড়"]$q$::jsonb, 1, $q$বিবর্ধন ঋণাত্মক হলে প্রতিবিম্ব বাস্তব ও উল্টা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G272$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 572, $q$mcq$q$, 
+  $q$অবতল দর্পণের সামনে কোন অবস্থানে বস্তু রাখলে বিবর্ধন $m=1$ হবে?$q$, 
+  $q$["F বিন্দুতে", "C বিন্দুতে", "C ও F এর মাঝে", "F ও P এর মাঝে"]$q$::jsonb, 1, $q$বক্রতার কেন্দ্রে (C) বস্তু রাখলে বিম্বও C-তে বস্তুর সমান আকারে গঠিত হয়, তাই বিবর্ধন 1।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G273$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Practice"]$q$::jsonb, 573, $q$mcq$q$, 
+  $q$বিম্বের দৈর্ঘ্য ও লক্ষ্যবস্তুর দৈর্ঘ্যের অনুপাতকে কী বলে?$q$, 
+  $q$["গোলীয় অপেরণ", "অভিলম্ব আপতন", "কৌণিক বিবর্ধন", "রৈখিক বিবর্ধন"]$q$::jsonb, 3, $q$রৈখিক বিবর্ধন $m=\frac{\text{বিম্বের দৈর্ঘ্য}}{\text{লক্ষ্যবস্তুর দৈর্ঘ্য}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G274$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 574, $q$mcq$q$, 
+  $q$টর্চ লাইটের বাল্বটি অবতল আয়নার কোথায় রাখা হয়?$q$, 
+  $q$["ফোকাস বিন্দুতে", "ফোকাস বিন্দুর বাইরে", "ফোকাস বিন্দুর ভেতরে", "কোনোটিই নয়"]$q$::jsonb, 0, $q$বাল্বটি ফোকাসে রাখলে প্রতিফলিত আলো প্রধান অক্ষের সমান্তরালে দূরে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G275$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 575, $q$mcq$q$, 
+  $q$নিচের কোনটি ডুবোজাহাজের পেরিস্কোপে ব্যবহার করা হয়?$q$, 
+  $q$["অবতল দর্পণ", "সমতল দর্পণ", "উত্তল দর্পণ", "প্রিজম"]$q$::jsonb, 3, $q$ডুবোজাহাজের পেরিস্কোপে আলোর দিক পরিবর্তনের জন্য প্রিজম ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G276$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 576, $q$mcq$q$, 
+  $q$পাহাড়ি রাস্তার বাঁকগুলোতে সমতল আয়না কত কোণে বসানো থাকে?$q$, 
+  $q$["90°", "45°", "30°", "50°"]$q$::jsonb, 1, $q$বিপজ্জনক বাঁকে 45° কোণে বৃহৎ আকৃতির সমতল দর্পণ বসানো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G277$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Practice"]$q$::jsonb, 577, $q$mcq$q$, 
+  $q$গাড়ির লেন পরিবর্তন করার সময় ড্রাইভারকে কয়টি দর্পণের দিকে খেয়াল রাখতে হবে?$q$, 
+  $q$["দুইটি", "তিনটি", "একটি", "চারটি"]$q$::jsonb, 1, $q$গাড়ির দুপাশের দুটি সাইড মিরর এবং ভিতরের একটি রিয়ার ভিউ মিরর — মোট তিনটি দর্পণের দিকে খেয়াল রাখতে হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G278$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Laws of reflection$q$, $q$["Board & school"]$q$::jsonb, 578, $q$mcq$q$, 
+  $q$নিয়মিত প্রতিফলনে আলোক রশ্মি—
+i. অভিসারী হয়
+ii. অপসারী হয়
+iii. সমান্তরাল হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["iii", "i ও ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$নিয়মিত প্রতিফলনে আপতিত রশ্মিগুচ্ছ সমান্তরাল হলে প্রতিফলিত রশ্মিও সমান্তরাল, অভিসারী হলে অভিসারী এবং অপসারী হলে অপসারী থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G279$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 579, $q$mcq$q$, 
+  $q$আপতিত আলোর কতটুকু প্রতিফলিত হবে তা নির্ভর করে—
+i. কত কোণে রশ্মি আপতিত হচ্ছে তার উপর
+ii. প্রথম মাধ্যমের প্রকৃতির উপর
+iii. দ্বিতীয় মাধ্যমের প্রকৃতির উপর
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$আপতিত আলোর কতটুকু প্রতিফলিত হবে তা আপতন কোণ এবং দুই মাধ্যমের প্রকৃতির উপর নির্ভর করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সৈয়দপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G280$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Board & school"]$q$::jsonb, 580, $q$mcq$q$, 
+  $q$রঙিন তলে তথা কাপড় বা দেয়ালে আলো আপতিত হলে—
+i. আলো আংশিক শোষিত হয়
+ii. আলোর নিয়মিত প্রতিফলন ঘটে
+iii. আলোর অনিয়মিত প্রতিফলন ঘটে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$রঙিন অমসৃণ তলে আলো আংশিক শোষিত হয় এবং অনিয়মিত (ব্যাপ্ত) প্রতিফলন ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এস.ভি. সরকারি বালিকা উচ্চ বিদ্যালয়, কিশোরগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G281$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Board & school"]$q$::jsonb, 581, $q$mcq$q$, 
+  $q$ফোকাস তলের বৈশিষ্ট্য হচ্ছে—
+i. এটি প্রধান অক্ষের সাথে লম্ব
+ii. এটি প্রধান ফোকাস গামী
+iii. প্রধান ফোকাস ফোকাস তলের একটি বিন্দু
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$প্রধান ফোকাসের মধ্য দিয়ে প্রধান অক্ষের সাথে লম্বভাবে অবস্থিত কল্পিত সমতলই ফোকাস তল; তাই তিনটি বাক্যই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G283$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 583, $q$mcq$q$, 
+  $q$অবতল দর্পণে সৃষ্ট প্রতিবিম্ব নিম্নরূপ হতে পারে—
+i. বাস্তব ও উল্টো
+ii. অবাস্তব ও সোজা
+iii. লক্ষ্যবস্তুর সমান
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$অবতল দর্পণে বস্তুর অবস্থান অনুযায়ী বাস্তব ও উল্টো, অবাস্তব ও সোজা এবং (বক্রতার কেন্দ্রে) লক্ষ্যবস্তুর সমান প্রতিবিম্ব গঠিত হতে পারে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G284$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Plane mirror$q$, $q$["Board & school"]$q$::jsonb, 584, $q$mcq$q$, 
+  $q$বাস্তব বিম্ব তৈরি হয়—
+i. সিনেমার পর্দায়
+ii. ডিজিটাল ক্যামেরায়
+iii. সমতল দর্পণে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সিনেমার পর্দায় ও ক্যামেরার সেন্সরে বাস্তব বিম্ব গঠিত হয়; সমতল দর্পণে সর্বদা অবাস্তব বিম্ব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G285$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 585, $q$mcq$q$, 
+  $q$অবতল দর্পণের ক্ষেত্রে—
+i. বস্তু প্রধান ফোকাসে থাকলে প্রতিবিম্ব অত্যন্ত বিবর্ধিত হবে।
+ii. বস্তু প্রধান ফোকাস ও মেরুর মধ্যে থাকলে প্রতিবিম্ব বিবর্ধিত হবে।
+iii. বস্তু বক্রতার কেন্দ্রে থাকলে প্রতিবিম্ব লক্ষ্যবস্তুর সমান হবে।
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$তিনটি বাক্যই অবতল দর্পণের প্রতিবিম্বের সঠিক বৈশিষ্ট্য।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G286$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 586, $q$mcq$q$, 
+  $q$30 cm ফোকাস দূরত্ব বিশিষ্ট অবতল দর্পণের 40 cm সামনে বস্তু রাখলে সৃষ্ট বিম্ব—
+i. সদ ও উল্টো
+ii. সদ ও বিবর্ধিত
+iii. সদ ও খর্বিত
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i ও ii"]$q$::jsonb, 3, $q$বস্তু F (30 cm) ও C (60 cm) এর মাঝে, তাই বিম্ব সদ, উল্টো ও বিবর্ধিত। $\frac{1}{v}=\frac{1}{30}-\frac{1}{40}=\frac{1}{120}$, $v=120$ cm, $|m|=3$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G287$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Magnification$q$, $q$["Board & school"]$q$::jsonb, 587, $q$mcq$q$, 
+  $q$অবতল দর্পণের বিবর্ধন—
+i. $m>1$
+ii. $m<1$
+iii. $m=1$
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$অবতল দর্পণে বস্তুর অবস্থান অনুযায়ী বিবর্ধন 1 এর বেশি, কম বা সমান হতে পারে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল জিলা স্কুল, বরিশাল"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G288$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 588, $q$mcq$q$, 
+  $q$সমতল দর্পণ ব্যবহার করে তৈরি করা হয়—
+i. টেলিস্কোপ
+ii. ওভারহেড প্রজেক্টর
+iii. লেজার
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$টেলিস্কোপ, ওভারহেড প্রজেক্টর ও লেজার — তিনটিতেই আলোর দিক পরিবর্তনের জন্য সমতল দর্পণ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G289$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 589, $q$mcq$q$, 
+  $q$উত্তল দর্পণের ব্যবহার হলো—
+i. রাস্তার বাতিতে
+ii. নিরাপত্তার কাজে
+iii. প্রতিফলক টেলিস্কোপ তৈরিতে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$উত্তল দর্পণ রাস্তার বাতিতে প্রতিফলক হিসেবে, দোকান-শপিং মলে নিরাপত্তার কাজে এবং কিছু প্রতিফলক টেলিস্কোপে গৌণ দর্পণ হিসেবে ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G290$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 590, $q$mcq$q$, 
+  $q$আলোর প্রতিফলন নির্ভর করে—
+i. প্রতিফলকের মসৃণতা ও স্বচ্ছতা
+ii. আপতন কোণ
+iii. আলোর বর্ণ
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "ii ও iii"]$q$::jsonb, 2, $q$আলোর প্রতিফলন প্রতিফলকের প্রকৃতি (মসৃণতা, স্বচ্ছতা) ও আপতন কোণের উপর নির্ভর করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G291$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Spherical mirrors: focus and radius$q$, $q$["Practice"]$q$::jsonb, 591, $q$mcq$q$, 
+  $q$গোলীয় দর্পণ হওয়ার শর্ত—
+i. দর্পণের পৃষ্ঠ মসৃণ হবে
+ii. আলোকরশ্মির নিয়মিত প্রতিফলন হবে
+iii. দর্পণ বেশ পুরু হবে
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$দর্পণের পৃষ্ঠ মসৃণ হতে হবে যাতে আলোর নিয়মিত প্রতিফলন ঘটে; দর্পণ পুরু হওয়া শর্ত নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G292$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice"]$q$::jsonb, 592, $q$mcq$q$, 
+  $q$অবাস্তব বিম্ব—
+i. চোখে দেখা যায়
+ii. পর্দায় ফেলা যায়
+iii. অবতল ও উত্তল দর্পণে উৎপন্ন হয়
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবাস্তব বিম্ব চোখে দেখা যায় কিন্তু পর্দায় ফেলা যায় না; অবতল ও উত্তল উভয় দর্পণেই অবাস্তব বিম্ব গঠিত হতে পারে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G293$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Practice"]$q$::jsonb, 593, $q$mcq$q$, 
+  $q$বিম্বের আকার নির্ভর করে—
+i. দর্পণের উপর
+ii. বস্তুর অবস্থানের উপর
+iii. লেন্সের ধরনের উপর
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i", "ii", "i, ii ও iii"]$q$::jsonb, 3, $q$দর্পণ বা লেন্সের ধরন এবং বস্তুর অবস্থান অনুযায়ী বিম্বের আকার পরিবর্তিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G294$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 594, $q$mcq$q$, 
+  $q$চিত্রের পেরিস্কোপে দুটি সমতল দর্পণ PQ ও PR আছে। চিত্রে A কোণের মান কত?$q$, 
+  $q$["30°", "60°", "90°", "120°"]$q$::jsonb, 3, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G294.png$q$, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G295$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 595, $q$mcq$q$, 
+  $q$চিত্রের পেরিস্কোপে দুটি সমতল দর্পণ PQ ও PR আছে। উক্ত পেরিস্কোপে দর্শক কখন বিম্বটি দেখতে পাবে না?$q$, 
+  $q$["$\\theta_1=40°$ হলে", "$\\theta_2=40°$ হলে", "$\\theta_3=30°$ হলে", "PQ = PR হলে"]$q$::jsonb, 0, $q$পেরিস্কোপে দর্পণগুলো 45° কোণে না থাকলে প্রতিফলিত রশ্মি নলের অক্ষ বরাবর চোখে পৌঁছায় না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G294.png$q$, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G296$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 596, $q$mcq$q$, 
+  $q$চিত্রে লক্ষ্যবস্তু OA অবতল দর্পণের প্রধান ফোকাস F-এ রাখা আছে। OA লক্ষ্যবস্তুর প্রতিবিম্বের আকৃতি কীরূপ হবে?$q$, 
+  $q$["বিবর্ধিত", "খর্বিত", "অত্যন্ত বিবর্ধিত", "অত্যন্ত খর্বিত"]$q$::jsonb, 2, $q$প্রধান ফোকাসে বস্তু থাকলে প্রতিবিম্ব অসীমে গঠিত হয় এবং অত্যন্ত বিবর্ধিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G296.png$q$, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G297$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Image formation and ray diagrams$q$, $q$["Board & school"]$q$::jsonb, 597, $q$mcq$q$, 
+  $q$চিত্রে লক্ষ্যবস্তু OA অবতল দর্পণের প্রধান ফোকাস F-এ রাখা আছে। OA লক্ষ্যবস্তুর বিম্বের অবস্থান কোথায় হবে?$q$, 
+  $q$["অসীমে", "ফোকাস ও মেরুর মাঝে", "প্রধান ফোকাসে", "বক্রতার কেন্দ্রে"]$q$::jsonb, 0, $q$প্রধান ফোকাসে বস্তু থাকলে প্রতিবিম্ব অসীমে গঠিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch8/G296.png$q$, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G298$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 598, $q$mcq$q$, 
+  $q$গাড়ির পিছনে দেখার জন্য ব্যবহৃত দর্পণে অবাস্তব বিম্ব দেখা যায়। এ ধরনের একটি দর্পণের বক্রতার ব্যাসার্ধ 1.0 m। উদ্দীপকে ব্যবহৃত দর্পণ কি ধরনের?$q$, 
+  $q$["সমতল", "উত্তল", "অবতল", "উত্তলাবতল"]$q$::jsonb, 1, $q$গাড়ির পিছনে দেখার জন্য উত্তল দর্পণ ব্যবহৃত হয়, যা সর্বদা অবাস্তব, সোজা ও খর্বিত বিম্ব গঠন করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G299$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 599, $q$mcq$q$, 
+  $q$গাড়ির পিছনে দেখার জন্য ব্যবহৃত দর্পণে অবাস্তব বিম্ব দেখা যায়। এ ধরনের একটি দর্পণের বক্রতার ব্যাসার্ধ 1.0 m। দর্পণ থেকে 0.35 m দূরে দর্পণের প্রধান অক্ষের উপর বস্তু রাখলে কি ধরনের প্রতিবিম্ব গঠিত হবে?$q$, 
+  $q$["অবাস্তব ও খাড়া", "অবাস্তব ও উল্টো", "বাস্তব ও সোজা", "বাস্তব ও উল্টো"]$q$::jsonb, 0, $q$উত্তল দর্পণে বস্তু যেখানেই থাকুক, প্রতিবিম্ব অবাস্তব ও সোজা (খাড়া) হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G300$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Uses of mirrors$q$, $q$["Board & school"]$q$::jsonb, 600, $q$mcq$q$, 
+  $q$গাড়ির পিছনে দেখার জন্য ব্যবহৃত দর্পণে অবাস্তব বিম্ব দেখা যায়। এ ধরনের একটি দর্পণের বক্রতার ব্যাসার্ধ 1.0 m। দর্পণটির ফোকাস দূরত্ব কত?$q$, 
+  $q$["0.75 m", "0.35 m", "1.0 m", "0.5 m"]$q$::jsonb, 3, $q$$f=\frac{r}{2}=\frac{1.0}{2}=0.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-08-MCQ-G301$q$, 'SSC', 'Physics', 8, $q$আলোর প্রতিফলন$q$, $q$Light and colour$q$, $q$["Practice", "Model test"]$q$::jsonb, 601, $q$mcq$q$, 
+  $q$নিচের কোনটির তরঙ্গদৈর্ঘ্য বেশি?$q$, 
+  $q$["ইনফ্রারেড", "লাল", "অতিবেগুনি", "বেগুনি"]$q$::jsonb, 0, $q$ইনফ্রারেডের তরঙ্গদৈর্ঘ্য দৃশ্যমান লাল আলোর চেয়েও বেশি; অতিবেগুনির তরঙ্গদৈর্ঘ্য সবচেয়ে কম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
@@ -1035,4 +1901,4 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
   boards = excluded.boards, schools = excluded.schools;
 
 -- remove Chapter 8 questions that are no longer in this file
-delete from public.bank_items where subject = 'Physics' and chapter_no = 8 and id not in ($q$SSC-PHY-08-MCQ-001$q$, $q$SSC-PHY-08-MCQ-002$q$, $q$SSC-PHY-08-MCQ-003$q$, $q$SSC-PHY-08-MCQ-004$q$, $q$SSC-PHY-08-MCQ-005$q$, $q$SSC-PHY-08-MCQ-006$q$, $q$SSC-PHY-08-MCQ-007$q$, $q$SSC-PHY-08-MCQ-008$q$, $q$SSC-PHY-08-MCQ-009$q$, $q$SSC-PHY-08-MCQ-010$q$, $q$SSC-PHY-08-MCQ-011$q$, $q$SSC-PHY-08-MCQ-012$q$, $q$SSC-PHY-08-MCQ-013$q$, $q$SSC-PHY-08-MCQ-014$q$, $q$SSC-PHY-08-MCQ-015$q$, $q$SSC-PHY-08-MCQ-016$q$, $q$SSC-PHY-08-MCQ-017$q$, $q$SSC-PHY-08-MCQ-018$q$, $q$SSC-PHY-08-MCQ-019$q$, $q$SSC-PHY-08-MCQ-020$q$, $q$SSC-PHY-08-MCQ-021$q$, $q$SSC-PHY-08-MCQ-022$q$, $q$SSC-PHY-08-MCQ-023$q$, $q$SSC-PHY-08-MCQ-024$q$, $q$SSC-PHY-08-MCQ-025$q$, $q$SSC-PHY-08-MCQ-026$q$, $q$SSC-PHY-08-MCQ-027$q$, $q$SSC-PHY-08-MCQ-028$q$, $q$SSC-PHY-08-MCQ-029$q$, $q$SSC-PHY-08-MCQ-030$q$, $q$SSC-PHY-08-MCQ-031$q$, $q$SSC-PHY-08-MCQ-032$q$, $q$SSC-PHY-08-MCQ-033$q$, $q$SSC-PHY-08-MCQ-034$q$, $q$SSC-PHY-08-MCQ-035$q$, $q$SSC-PHY-08-MCQ-036$q$, $q$SSC-PHY-08-MCQ-037$q$, $q$SSC-PHY-08-MCQ-038$q$, $q$SSC-PHY-08-MCQ-039$q$, $q$SSC-PHY-08-MCQ-040$q$, $q$SSC-PHY-08-MCQ-041$q$, $q$SSC-PHY-08-MCQ-042$q$, $q$SSC-PHY-08-MCQ-043$q$, $q$SSC-PHY-08-MCQ-044$q$, $q$SSC-PHY-08-MCQ-046$q$, $q$SSC-PHY-08-MCQ-047$q$, $q$SSC-PHY-08-MCQ-048$q$, $q$SSC-PHY-08-MCQ-049$q$, $q$SSC-PHY-08-MCQ-050$q$, $q$SSC-PHY-08-MCQ-051$q$, $q$SSC-PHY-08-MCQ-052$q$, $q$SSC-PHY-08-MCQ-053$q$, $q$SSC-PHY-08-MCQ-054$q$, $q$SSC-PHY-08-MCQ-055$q$, $q$SSC-PHY-08-MCQ-056$q$, $q$SSC-PHY-08-MCQ-057$q$, $q$SSC-PHY-08-MCQ-058$q$, $q$SSC-PHY-08-MCQ-059$q$, $q$SSC-PHY-08-MCQ-060$q$, $q$SSC-PHY-08-MCQ-061$q$, $q$SSC-PHY-08-MCQ-062$q$, $q$SSC-PHY-08-MCQ-063$q$, $q$SSC-PHY-08-MCQ-064$q$, $q$SSC-PHY-08-MCQ-065$q$, $q$SSC-PHY-08-MCQ-066$q$, $q$SSC-PHY-08-MCQ-067$q$, $q$SSC-PHY-08-MCQ-068$q$, $q$SSC-PHY-08-MCQ-069$q$, $q$SSC-PHY-08-MCQ-070$q$, $q$SSC-PHY-08-MCQ-071$q$, $q$SSC-PHY-08-MCQ-072$q$, $q$SSC-PHY-08-MCQ-073$q$, $q$SSC-PHY-08-MCQ-074$q$, $q$SSC-PHY-08-MCQ-075$q$, $q$SSC-PHY-08-MCQ-076$q$, $q$SSC-PHY-08-MCQ-077$q$, $q$SSC-PHY-08-MCQ-078$q$, $q$SSC-PHY-08-MCQ-079$q$, $q$SSC-PHY-08-MCQ-080$q$, $q$SSC-PHY-08-MCQ-081$q$, $q$SSC-PHY-08-MCQ-082$q$, $q$SSC-PHY-08-MCQ-083$q$, $q$SSC-PHY-08-MCQ-084$q$, $q$SSC-PHY-08-MCQ-085$q$, $q$SSC-PHY-08-MCQ-086$q$, $q$SSC-PHY-08-MCQ-087$q$, $q$SSC-PHY-08-MCQ-088$q$, $q$SSC-PHY-08-MCQ-089$q$, $q$SSC-PHY-08-MCQ-090$q$, $q$SSC-PHY-08-MCQ-091$q$, $q$SSC-PHY-08-MCQ-092$q$, $q$SSC-PHY-08-MCQ-093$q$, $q$SSC-PHY-08-MCQ-094$q$, $q$SSC-PHY-08-MCQ-095$q$, $q$SSC-PHY-08-MCQ-096$q$, $q$SSC-PHY-08-MCQ-097$q$, $q$SSC-PHY-08-MCQ-098$q$, $q$SSC-PHY-08-MCQ-099$q$, $q$SSC-PHY-08-MCQ-100$q$, $q$SSC-PHY-08-MCQ-101$q$, $q$SSC-PHY-08-MCQ-102$q$, $q$SSC-PHY-08-MCQ-103$q$, $q$SSC-PHY-08-MCQ-104$q$, $q$SSC-PHY-08-SQ-001$q$, $q$SSC-PHY-08-SQ-002$q$, $q$SSC-PHY-08-SQ-003$q$, $q$SSC-PHY-08-SQ-004$q$, $q$SSC-PHY-08-SQ-005$q$, $q$SSC-PHY-08-SQ-006$q$, $q$SSC-PHY-08-SQ-007$q$, $q$SSC-PHY-08-SQ-008$q$, $q$SSC-PHY-08-SQ-009$q$, $q$SSC-PHY-08-SQ-010$q$, $q$SSC-PHY-08-SQ-011$q$, $q$SSC-PHY-08-SQ-012$q$, $q$SSC-PHY-08-SQ-013$q$, $q$SSC-PHY-08-SQ-014$q$, $q$SSC-PHY-08-SQ-015$q$, $q$SSC-PHY-08-SQ-016$q$, $q$SSC-PHY-08-SQ-017$q$, $q$SSC-PHY-08-SQ-018$q$, $q$SSC-PHY-08-SQ-019$q$, $q$SSC-PHY-08-SQ-020$q$, $q$SSC-PHY-08-SQ-021$q$, $q$SSC-PHY-08-SQ-022$q$, $q$SSC-PHY-08-SQ-023$q$, $q$SSC-PHY-08-SQ-024$q$, $q$SSC-PHY-08-SQ-025$q$, $q$SSC-PHY-08-SQ-026$q$, $q$SSC-PHY-08-SQ-027$q$, $q$SSC-PHY-08-SQ-028$q$, $q$SSC-PHY-08-SQ-029$q$, $q$SSC-PHY-08-SQ-030$q$, $q$SSC-PHY-08-SQ-031$q$, $q$SSC-PHY-08-SQ-032$q$, $q$SSC-PHY-08-SQ-033$q$, $q$SSC-PHY-08-SQ-034$q$, $q$SSC-PHY-08-SQ-035$q$, $q$SSC-PHY-08-SQ-036$q$, $q$SSC-PHY-08-SQ-037$q$, $q$SSC-PHY-08-SQ-038$q$, $q$SSC-PHY-08-SQ-039$q$, $q$SSC-PHY-08-SQ-040$q$, $q$SSC-PHY-08-SQ-041$q$, $q$SSC-PHY-08-SQ-043$q$, $q$SSC-PHY-08-SQ-044$q$, $q$SSC-PHY-08-SQ-045$q$, $q$SSC-PHY-08-SQ-046$q$, $q$SSC-PHY-08-SQ-047$q$, $q$SSC-PHY-08-SQ-048$q$, $q$SSC-PHY-08-SQ-049$q$, $q$SSC-PHY-08-SQ-050$q$, $q$SSC-PHY-08-SQ-051$q$, $q$SSC-PHY-08-SQ-052$q$, $q$SSC-PHY-08-SQ-053$q$, $q$SSC-PHY-08-SQ-054$q$, $q$SSC-PHY-08-SQ-055$q$, $q$SSC-PHY-08-SQ-056$q$, $q$SSC-PHY-08-SQ-057$q$, $q$SSC-PHY-08-SQ-058$q$, $q$SSC-PHY-08-SQ-059$q$, $q$SSC-PHY-08-SQ-060$q$, $q$SSC-PHY-08-SQ-061$q$, $q$SSC-PHY-08-CQ-001$q$, $q$SSC-PHY-08-CQ-002$q$, $q$SSC-PHY-08-CQ-003$q$, $q$SSC-PHY-08-CQ-004$q$, $q$SSC-PHY-08-CQ-005$q$, $q$SSC-PHY-08-CQ-006$q$, $q$SSC-PHY-08-CQ-007$q$, $q$SSC-PHY-08-CQ-008$q$, $q$SSC-PHY-08-CQ-009$q$, $q$SSC-PHY-08-CQ-010$q$, $q$SSC-PHY-08-CQ-011$q$, $q$SSC-PHY-08-CQ-012$q$, $q$SSC-PHY-08-CQ-013$q$, $q$SSC-PHY-08-CQ-014$q$, $q$SSC-PHY-08-CQ-015$q$, $q$SSC-PHY-08-CQ-016$q$, $q$SSC-PHY-08-CQ-017$q$, $q$SSC-PHY-08-CQ-018$q$, $q$SSC-PHY-08-CQ-019$q$, $q$SSC-PHY-08-CQ-020$q$, $q$SSC-PHY-08-CQ-021$q$, $q$SSC-PHY-08-CQ-022$q$, $q$SSC-PHY-08-CQ-023$q$, $q$SSC-PHY-08-CQ-024$q$, $q$SSC-PHY-08-CQ-025$q$, $q$SSC-PHY-08-CQ-026$q$, $q$SSC-PHY-08-CQ-027$q$, $q$SSC-PHY-08-CQ-028$q$, $q$SSC-PHY-08-CQ-029$q$, $q$SSC-PHY-08-CQ-030$q$, $q$SSC-PHY-08-CQ-031$q$, $q$SSC-PHY-08-CQ-032$q$, $q$SSC-PHY-08-CQ-033$q$, $q$SSC-PHY-08-CQ-034$q$, $q$SSC-PHY-08-CQ-035$q$, $q$SSC-PHY-08-CQ-036$q$, $q$SSC-PHY-08-CQ-037$q$, $q$SSC-PHY-08-CQ-038$q$, $q$SSC-PHY-08-CQ-039$q$, $q$SSC-PHY-08-CQ-040$q$, $q$SSC-PHY-08-CQ-041$q$, $q$SSC-PHY-08-CQ-042$q$, $q$SSC-PHY-08-CQ-043$q$, $q$SSC-PHY-08-CQ-044$q$, $q$SSC-PHY-08-CQ-045$q$, $q$SSC-PHY-08-CQ-046$q$, $q$SSC-PHY-08-CQ-047$q$, $q$SSC-PHY-08-CQ-048$q$, $q$SSC-PHY-08-CQ-049$q$, $q$SSC-PHY-08-CQ-050$q$, $q$SSC-PHY-08-CQ-051$q$, $q$SSC-PHY-08-CQ-052$q$, $q$SSC-PHY-08-CQ-053$q$, $q$SSC-PHY-08-CQ-054$q$, $q$SSC-PHY-08-CQ-055$q$, $q$SSC-PHY-08-CQ-056$q$, $q$SSC-PHY-08-CQ-057$q$, $q$SSC-PHY-08-CQ-058$q$, $q$SSC-PHY-08-CQ-059$q$, $q$SSC-PHY-08-CQ-060$q$, $q$SSC-PHY-08-CQ-061$q$, $q$SSC-PHY-08-CQ-062$q$, $q$SSC-PHY-08-CQ-063$q$, $q$SSC-PHY-08-CQ-064$q$, $q$SSC-PHY-08-CQ-065$q$, $q$SSC-PHY-08-CQ-066$q$, $q$SSC-PHY-08-CQ-067$q$, $q$SSC-PHY-08-CQ-068$q$, $q$SSC-PHY-08-CQ-069$q$, $q$SSC-PHY-08-CQ-070$q$, $q$SSC-PHY-08-CQ-071$q$, $q$SSC-PHY-08-CQ-072$q$, $q$SSC-PHY-08-CQ-073$q$, $q$SSC-PHY-08-CQ-074$q$, $q$SSC-PHY-08-CQ-075$q$, $q$SSC-PHY-08-CQ-076$q$, $q$SSC-PHY-08-CQ-077$q$, $q$SSC-PHY-08-CQ-078$q$, $q$SSC-PHY-08-CQ-079$q$, $q$SSC-PHY-08-CQ-081$q$, $q$SSC-PHY-08-CQ-082$q$, $q$SSC-PHY-08-CQ-083$q$, $q$SSC-PHY-08-CQ-084$q$, $q$SSC-PHY-08-CQ-085$q$, $q$SSC-PHY-08-CQ-086$q$, $q$SSC-PHY-08-CQ-087$q$, $q$SSC-PHY-08-CQ-088$q$, $q$SSC-PHY-08-CQ-089$q$, $q$SSC-PHY-08-CQ-090$q$, $q$SSC-PHY-08-CQ-091$q$, $q$SSC-PHY-08-CQ-092$q$, $q$SSC-PHY-08-CQ-093$q$, $q$SSC-PHY-08-CQ-094$q$, $q$SSC-PHY-08-CQ-095$q$, $q$SSC-PHY-08-CQ-096$q$, $q$SSC-PHY-08-CQ-097$q$, $q$SSC-PHY-08-CQ-098$q$, $q$SSC-PHY-08-CQ-099$q$, $q$SSC-PHY-08-CQ-100$q$, $q$SSC-PHY-08-CQ-101$q$, $q$SSC-PHY-08-CQ-102$q$, $q$SSC-PHY-08-CQ-103$q$, $q$SSC-PHY-08-CQ-104$q$, $q$SSC-PHY-08-CQ-106$q$, $q$SSC-PHY-08-CQ-107$q$, $q$SSC-PHY-08-CQ-108$q$, $q$SSC-PHY-08-CQ-109$q$, $q$SSC-PHY-08-CQ-110$q$, $q$SSC-PHY-08-CQ-111$q$, $q$SSC-PHY-08-CQ-112$q$, $q$SSC-PHY-08-CQ-113$q$, $q$SSC-PHY-08-CQ-114$q$, $q$SSC-PHY-08-CQ-115$q$, $q$SSC-PHY-08-CQ-116$q$, $q$SSC-PHY-08-CQ-117$q$, $q$SSC-PHY-08-CQ-118$q$, $q$SSC-PHY-08-CQ-119$q$, $q$SSC-PHY-08-CQ-120$q$, $q$SSC-PHY-08-CQ-121$q$, $q$SSC-PHY-08-CQ-122$q$, $q$SSC-PHY-08-CQ-123$q$, $q$SSC-PHY-08-CQ-124$q$, $q$SSC-PHY-08-CQ-125$q$, $q$SSC-PHY-08-CQ-126$q$, $q$SSC-PHY-08-CQ-127$q$, $q$SSC-PHY-08-CQ-128$q$, $q$SSC-PHY-08-CQ-130$q$);
+delete from public.bank_items where subject = 'Physics' and chapter_no = 8 and id not in ($q$SSC-PHY-08-MCQ-001$q$, $q$SSC-PHY-08-MCQ-002$q$, $q$SSC-PHY-08-MCQ-003$q$, $q$SSC-PHY-08-MCQ-004$q$, $q$SSC-PHY-08-MCQ-005$q$, $q$SSC-PHY-08-MCQ-006$q$, $q$SSC-PHY-08-MCQ-007$q$, $q$SSC-PHY-08-MCQ-008$q$, $q$SSC-PHY-08-MCQ-009$q$, $q$SSC-PHY-08-MCQ-010$q$, $q$SSC-PHY-08-MCQ-011$q$, $q$SSC-PHY-08-MCQ-012$q$, $q$SSC-PHY-08-MCQ-013$q$, $q$SSC-PHY-08-MCQ-014$q$, $q$SSC-PHY-08-MCQ-015$q$, $q$SSC-PHY-08-MCQ-016$q$, $q$SSC-PHY-08-MCQ-017$q$, $q$SSC-PHY-08-MCQ-018$q$, $q$SSC-PHY-08-MCQ-019$q$, $q$SSC-PHY-08-MCQ-020$q$, $q$SSC-PHY-08-MCQ-021$q$, $q$SSC-PHY-08-MCQ-022$q$, $q$SSC-PHY-08-MCQ-023$q$, $q$SSC-PHY-08-MCQ-024$q$, $q$SSC-PHY-08-MCQ-025$q$, $q$SSC-PHY-08-MCQ-026$q$, $q$SSC-PHY-08-MCQ-027$q$, $q$SSC-PHY-08-MCQ-028$q$, $q$SSC-PHY-08-MCQ-029$q$, $q$SSC-PHY-08-MCQ-030$q$, $q$SSC-PHY-08-MCQ-031$q$, $q$SSC-PHY-08-MCQ-032$q$, $q$SSC-PHY-08-MCQ-033$q$, $q$SSC-PHY-08-MCQ-034$q$, $q$SSC-PHY-08-MCQ-035$q$, $q$SSC-PHY-08-MCQ-036$q$, $q$SSC-PHY-08-MCQ-037$q$, $q$SSC-PHY-08-MCQ-038$q$, $q$SSC-PHY-08-MCQ-039$q$, $q$SSC-PHY-08-MCQ-040$q$, $q$SSC-PHY-08-MCQ-041$q$, $q$SSC-PHY-08-MCQ-042$q$, $q$SSC-PHY-08-MCQ-043$q$, $q$SSC-PHY-08-MCQ-044$q$, $q$SSC-PHY-08-MCQ-046$q$, $q$SSC-PHY-08-MCQ-047$q$, $q$SSC-PHY-08-MCQ-048$q$, $q$SSC-PHY-08-MCQ-049$q$, $q$SSC-PHY-08-MCQ-050$q$, $q$SSC-PHY-08-MCQ-051$q$, $q$SSC-PHY-08-MCQ-052$q$, $q$SSC-PHY-08-MCQ-053$q$, $q$SSC-PHY-08-MCQ-054$q$, $q$SSC-PHY-08-MCQ-055$q$, $q$SSC-PHY-08-MCQ-056$q$, $q$SSC-PHY-08-MCQ-057$q$, $q$SSC-PHY-08-MCQ-058$q$, $q$SSC-PHY-08-MCQ-059$q$, $q$SSC-PHY-08-MCQ-060$q$, $q$SSC-PHY-08-MCQ-061$q$, $q$SSC-PHY-08-MCQ-062$q$, $q$SSC-PHY-08-MCQ-063$q$, $q$SSC-PHY-08-MCQ-064$q$, $q$SSC-PHY-08-MCQ-065$q$, $q$SSC-PHY-08-MCQ-066$q$, $q$SSC-PHY-08-MCQ-067$q$, $q$SSC-PHY-08-MCQ-068$q$, $q$SSC-PHY-08-MCQ-069$q$, $q$SSC-PHY-08-MCQ-070$q$, $q$SSC-PHY-08-MCQ-071$q$, $q$SSC-PHY-08-MCQ-072$q$, $q$SSC-PHY-08-MCQ-073$q$, $q$SSC-PHY-08-MCQ-074$q$, $q$SSC-PHY-08-MCQ-075$q$, $q$SSC-PHY-08-MCQ-076$q$, $q$SSC-PHY-08-MCQ-077$q$, $q$SSC-PHY-08-MCQ-078$q$, $q$SSC-PHY-08-MCQ-079$q$, $q$SSC-PHY-08-MCQ-080$q$, $q$SSC-PHY-08-MCQ-081$q$, $q$SSC-PHY-08-MCQ-082$q$, $q$SSC-PHY-08-MCQ-083$q$, $q$SSC-PHY-08-MCQ-084$q$, $q$SSC-PHY-08-MCQ-085$q$, $q$SSC-PHY-08-MCQ-086$q$, $q$SSC-PHY-08-MCQ-087$q$, $q$SSC-PHY-08-MCQ-088$q$, $q$SSC-PHY-08-MCQ-089$q$, $q$SSC-PHY-08-MCQ-090$q$, $q$SSC-PHY-08-MCQ-091$q$, $q$SSC-PHY-08-MCQ-092$q$, $q$SSC-PHY-08-MCQ-093$q$, $q$SSC-PHY-08-MCQ-094$q$, $q$SSC-PHY-08-MCQ-095$q$, $q$SSC-PHY-08-MCQ-096$q$, $q$SSC-PHY-08-MCQ-097$q$, $q$SSC-PHY-08-MCQ-098$q$, $q$SSC-PHY-08-MCQ-099$q$, $q$SSC-PHY-08-MCQ-100$q$, $q$SSC-PHY-08-MCQ-101$q$, $q$SSC-PHY-08-MCQ-102$q$, $q$SSC-PHY-08-MCQ-103$q$, $q$SSC-PHY-08-MCQ-104$q$, $q$SSC-PHY-08-SQ-001$q$, $q$SSC-PHY-08-SQ-002$q$, $q$SSC-PHY-08-SQ-003$q$, $q$SSC-PHY-08-SQ-004$q$, $q$SSC-PHY-08-SQ-005$q$, $q$SSC-PHY-08-SQ-006$q$, $q$SSC-PHY-08-SQ-007$q$, $q$SSC-PHY-08-SQ-008$q$, $q$SSC-PHY-08-SQ-009$q$, $q$SSC-PHY-08-SQ-010$q$, $q$SSC-PHY-08-SQ-011$q$, $q$SSC-PHY-08-SQ-012$q$, $q$SSC-PHY-08-SQ-013$q$, $q$SSC-PHY-08-SQ-014$q$, $q$SSC-PHY-08-SQ-015$q$, $q$SSC-PHY-08-SQ-016$q$, $q$SSC-PHY-08-SQ-017$q$, $q$SSC-PHY-08-SQ-018$q$, $q$SSC-PHY-08-SQ-019$q$, $q$SSC-PHY-08-SQ-020$q$, $q$SSC-PHY-08-SQ-021$q$, $q$SSC-PHY-08-SQ-022$q$, $q$SSC-PHY-08-SQ-023$q$, $q$SSC-PHY-08-SQ-024$q$, $q$SSC-PHY-08-SQ-025$q$, $q$SSC-PHY-08-SQ-026$q$, $q$SSC-PHY-08-SQ-027$q$, $q$SSC-PHY-08-SQ-028$q$, $q$SSC-PHY-08-SQ-029$q$, $q$SSC-PHY-08-SQ-030$q$, $q$SSC-PHY-08-SQ-031$q$, $q$SSC-PHY-08-SQ-032$q$, $q$SSC-PHY-08-SQ-033$q$, $q$SSC-PHY-08-SQ-034$q$, $q$SSC-PHY-08-SQ-035$q$, $q$SSC-PHY-08-SQ-036$q$, $q$SSC-PHY-08-SQ-037$q$, $q$SSC-PHY-08-SQ-038$q$, $q$SSC-PHY-08-SQ-039$q$, $q$SSC-PHY-08-SQ-040$q$, $q$SSC-PHY-08-SQ-041$q$, $q$SSC-PHY-08-SQ-043$q$, $q$SSC-PHY-08-SQ-044$q$, $q$SSC-PHY-08-SQ-045$q$, $q$SSC-PHY-08-SQ-046$q$, $q$SSC-PHY-08-SQ-047$q$, $q$SSC-PHY-08-SQ-048$q$, $q$SSC-PHY-08-SQ-049$q$, $q$SSC-PHY-08-SQ-050$q$, $q$SSC-PHY-08-SQ-051$q$, $q$SSC-PHY-08-SQ-052$q$, $q$SSC-PHY-08-SQ-053$q$, $q$SSC-PHY-08-SQ-054$q$, $q$SSC-PHY-08-SQ-055$q$, $q$SSC-PHY-08-SQ-056$q$, $q$SSC-PHY-08-SQ-057$q$, $q$SSC-PHY-08-SQ-058$q$, $q$SSC-PHY-08-SQ-059$q$, $q$SSC-PHY-08-SQ-060$q$, $q$SSC-PHY-08-SQ-061$q$, $q$SSC-PHY-08-CQ-001$q$, $q$SSC-PHY-08-CQ-002$q$, $q$SSC-PHY-08-CQ-003$q$, $q$SSC-PHY-08-CQ-004$q$, $q$SSC-PHY-08-CQ-005$q$, $q$SSC-PHY-08-CQ-006$q$, $q$SSC-PHY-08-CQ-007$q$, $q$SSC-PHY-08-CQ-008$q$, $q$SSC-PHY-08-CQ-009$q$, $q$SSC-PHY-08-CQ-010$q$, $q$SSC-PHY-08-CQ-011$q$, $q$SSC-PHY-08-CQ-012$q$, $q$SSC-PHY-08-CQ-013$q$, $q$SSC-PHY-08-CQ-014$q$, $q$SSC-PHY-08-CQ-015$q$, $q$SSC-PHY-08-CQ-016$q$, $q$SSC-PHY-08-CQ-017$q$, $q$SSC-PHY-08-CQ-018$q$, $q$SSC-PHY-08-CQ-019$q$, $q$SSC-PHY-08-CQ-020$q$, $q$SSC-PHY-08-CQ-021$q$, $q$SSC-PHY-08-CQ-022$q$, $q$SSC-PHY-08-CQ-023$q$, $q$SSC-PHY-08-CQ-024$q$, $q$SSC-PHY-08-CQ-025$q$, $q$SSC-PHY-08-CQ-026$q$, $q$SSC-PHY-08-CQ-027$q$, $q$SSC-PHY-08-CQ-028$q$, $q$SSC-PHY-08-CQ-029$q$, $q$SSC-PHY-08-CQ-030$q$, $q$SSC-PHY-08-CQ-031$q$, $q$SSC-PHY-08-CQ-032$q$, $q$SSC-PHY-08-CQ-033$q$, $q$SSC-PHY-08-CQ-034$q$, $q$SSC-PHY-08-CQ-035$q$, $q$SSC-PHY-08-CQ-036$q$, $q$SSC-PHY-08-CQ-037$q$, $q$SSC-PHY-08-CQ-038$q$, $q$SSC-PHY-08-CQ-039$q$, $q$SSC-PHY-08-CQ-040$q$, $q$SSC-PHY-08-CQ-041$q$, $q$SSC-PHY-08-CQ-042$q$, $q$SSC-PHY-08-CQ-043$q$, $q$SSC-PHY-08-CQ-044$q$, $q$SSC-PHY-08-CQ-045$q$, $q$SSC-PHY-08-CQ-046$q$, $q$SSC-PHY-08-CQ-047$q$, $q$SSC-PHY-08-CQ-048$q$, $q$SSC-PHY-08-CQ-049$q$, $q$SSC-PHY-08-CQ-050$q$, $q$SSC-PHY-08-CQ-051$q$, $q$SSC-PHY-08-CQ-052$q$, $q$SSC-PHY-08-CQ-053$q$, $q$SSC-PHY-08-CQ-054$q$, $q$SSC-PHY-08-CQ-055$q$, $q$SSC-PHY-08-CQ-056$q$, $q$SSC-PHY-08-CQ-057$q$, $q$SSC-PHY-08-CQ-058$q$, $q$SSC-PHY-08-CQ-059$q$, $q$SSC-PHY-08-CQ-060$q$, $q$SSC-PHY-08-CQ-061$q$, $q$SSC-PHY-08-CQ-062$q$, $q$SSC-PHY-08-CQ-063$q$, $q$SSC-PHY-08-CQ-064$q$, $q$SSC-PHY-08-CQ-065$q$, $q$SSC-PHY-08-CQ-066$q$, $q$SSC-PHY-08-CQ-067$q$, $q$SSC-PHY-08-CQ-068$q$, $q$SSC-PHY-08-CQ-069$q$, $q$SSC-PHY-08-CQ-070$q$, $q$SSC-PHY-08-CQ-071$q$, $q$SSC-PHY-08-CQ-072$q$, $q$SSC-PHY-08-CQ-073$q$, $q$SSC-PHY-08-CQ-074$q$, $q$SSC-PHY-08-CQ-075$q$, $q$SSC-PHY-08-CQ-076$q$, $q$SSC-PHY-08-CQ-077$q$, $q$SSC-PHY-08-CQ-078$q$, $q$SSC-PHY-08-CQ-079$q$, $q$SSC-PHY-08-CQ-081$q$, $q$SSC-PHY-08-CQ-082$q$, $q$SSC-PHY-08-CQ-083$q$, $q$SSC-PHY-08-CQ-084$q$, $q$SSC-PHY-08-CQ-085$q$, $q$SSC-PHY-08-CQ-086$q$, $q$SSC-PHY-08-CQ-087$q$, $q$SSC-PHY-08-CQ-088$q$, $q$SSC-PHY-08-CQ-089$q$, $q$SSC-PHY-08-CQ-090$q$, $q$SSC-PHY-08-CQ-091$q$, $q$SSC-PHY-08-CQ-092$q$, $q$SSC-PHY-08-CQ-093$q$, $q$SSC-PHY-08-CQ-094$q$, $q$SSC-PHY-08-CQ-095$q$, $q$SSC-PHY-08-CQ-096$q$, $q$SSC-PHY-08-CQ-097$q$, $q$SSC-PHY-08-CQ-098$q$, $q$SSC-PHY-08-CQ-099$q$, $q$SSC-PHY-08-CQ-100$q$, $q$SSC-PHY-08-CQ-101$q$, $q$SSC-PHY-08-CQ-102$q$, $q$SSC-PHY-08-CQ-103$q$, $q$SSC-PHY-08-CQ-104$q$, $q$SSC-PHY-08-CQ-106$q$, $q$SSC-PHY-08-CQ-107$q$, $q$SSC-PHY-08-CQ-108$q$, $q$SSC-PHY-08-CQ-109$q$, $q$SSC-PHY-08-CQ-110$q$, $q$SSC-PHY-08-CQ-111$q$, $q$SSC-PHY-08-CQ-112$q$, $q$SSC-PHY-08-CQ-113$q$, $q$SSC-PHY-08-CQ-114$q$, $q$SSC-PHY-08-CQ-115$q$, $q$SSC-PHY-08-CQ-116$q$, $q$SSC-PHY-08-CQ-117$q$, $q$SSC-PHY-08-CQ-118$q$, $q$SSC-PHY-08-CQ-119$q$, $q$SSC-PHY-08-CQ-120$q$, $q$SSC-PHY-08-CQ-121$q$, $q$SSC-PHY-08-CQ-122$q$, $q$SSC-PHY-08-CQ-123$q$, $q$SSC-PHY-08-CQ-124$q$, $q$SSC-PHY-08-CQ-125$q$, $q$SSC-PHY-08-CQ-126$q$, $q$SSC-PHY-08-CQ-127$q$, $q$SSC-PHY-08-CQ-128$q$, $q$SSC-PHY-08-CQ-130$q$, $q$SSC-PHY-08-MCQ-G018$q$, $q$SSC-PHY-08-MCQ-G019$q$, $q$SSC-PHY-08-MCQ-G020$q$, $q$SSC-PHY-08-MCQ-G021$q$, $q$SSC-PHY-08-MCQ-G022$q$, $q$SSC-PHY-08-MCQ-G024$q$, $q$SSC-PHY-08-MCQ-G025$q$, $q$SSC-PHY-08-MCQ-G026$q$, $q$SSC-PHY-08-MCQ-G027$q$, $q$SSC-PHY-08-MCQ-G028$q$, $q$SSC-PHY-08-MCQ-G029$q$, $q$SSC-PHY-08-MCQ-G031$q$, $q$SSC-PHY-08-MCQ-G032$q$, $q$SSC-PHY-08-MCQ-G033$q$, $q$SSC-PHY-08-MCQ-G034$q$, $q$SSC-PHY-08-MCQ-G037$q$, $q$SSC-PHY-08-MCQ-G038$q$, $q$SSC-PHY-08-MCQ-G039$q$, $q$SSC-PHY-08-MCQ-G043$q$, $q$SSC-PHY-08-MCQ-G044$q$, $q$SSC-PHY-08-MCQ-G045$q$, $q$SSC-PHY-08-MCQ-G046$q$, $q$SSC-PHY-08-MCQ-G047$q$, $q$SSC-PHY-08-MCQ-G048$q$, $q$SSC-PHY-08-MCQ-G049$q$, $q$SSC-PHY-08-MCQ-G050$q$, $q$SSC-PHY-08-MCQ-G052$q$, $q$SSC-PHY-08-MCQ-G055$q$, $q$SSC-PHY-08-MCQ-G057$q$, $q$SSC-PHY-08-MCQ-G060$q$, $q$SSC-PHY-08-MCQ-G061$q$, $q$SSC-PHY-08-MCQ-G062$q$, $q$SSC-PHY-08-MCQ-G063$q$, $q$SSC-PHY-08-MCQ-G064$q$, $q$SSC-PHY-08-MCQ-G065$q$, $q$SSC-PHY-08-MCQ-G066$q$, $q$SSC-PHY-08-MCQ-G067$q$, $q$SSC-PHY-08-MCQ-G070$q$, $q$SSC-PHY-08-MCQ-G071$q$, $q$SSC-PHY-08-MCQ-G072$q$, $q$SSC-PHY-08-MCQ-G074$q$, $q$SSC-PHY-08-MCQ-G075$q$, $q$SSC-PHY-08-MCQ-G076$q$, $q$SSC-PHY-08-MCQ-G079$q$, $q$SSC-PHY-08-MCQ-G081$q$, $q$SSC-PHY-08-MCQ-G082$q$, $q$SSC-PHY-08-MCQ-G084$q$, $q$SSC-PHY-08-MCQ-G085$q$, $q$SSC-PHY-08-MCQ-G086$q$, $q$SSC-PHY-08-MCQ-G087$q$, $q$SSC-PHY-08-MCQ-G088$q$, $q$SSC-PHY-08-MCQ-G091$q$, $q$SSC-PHY-08-MCQ-G095$q$, $q$SSC-PHY-08-MCQ-G096$q$, $q$SSC-PHY-08-MCQ-G097$q$, $q$SSC-PHY-08-MCQ-G099$q$, $q$SSC-PHY-08-MCQ-G100$q$, $q$SSC-PHY-08-MCQ-G102$q$, $q$SSC-PHY-08-MCQ-G103$q$, $q$SSC-PHY-08-MCQ-G105$q$, $q$SSC-PHY-08-MCQ-G106$q$, $q$SSC-PHY-08-MCQ-G109$q$, $q$SSC-PHY-08-MCQ-G110$q$, $q$SSC-PHY-08-MCQ-G111$q$, $q$SSC-PHY-08-MCQ-G112$q$, $q$SSC-PHY-08-MCQ-G113$q$, $q$SSC-PHY-08-MCQ-G114$q$, $q$SSC-PHY-08-MCQ-G115$q$, $q$SSC-PHY-08-MCQ-G116$q$, $q$SSC-PHY-08-MCQ-G117$q$, $q$SSC-PHY-08-MCQ-G118$q$, $q$SSC-PHY-08-MCQ-G119$q$, $q$SSC-PHY-08-MCQ-G121$q$, $q$SSC-PHY-08-MCQ-G123$q$, $q$SSC-PHY-08-MCQ-G124$q$, $q$SSC-PHY-08-MCQ-G125$q$, $q$SSC-PHY-08-MCQ-G126$q$, $q$SSC-PHY-08-MCQ-G127$q$, $q$SSC-PHY-08-MCQ-G128$q$, $q$SSC-PHY-08-MCQ-G129$q$, $q$SSC-PHY-08-MCQ-G131$q$, $q$SSC-PHY-08-MCQ-G132$q$, $q$SSC-PHY-08-MCQ-G134$q$, $q$SSC-PHY-08-MCQ-G135$q$, $q$SSC-PHY-08-MCQ-G138$q$, $q$SSC-PHY-08-MCQ-G139$q$, $q$SSC-PHY-08-MCQ-G140$q$, $q$SSC-PHY-08-MCQ-G141$q$, $q$SSC-PHY-08-MCQ-G144$q$, $q$SSC-PHY-08-MCQ-G145$q$, $q$SSC-PHY-08-MCQ-G146$q$, $q$SSC-PHY-08-MCQ-G147$q$, $q$SSC-PHY-08-MCQ-G148$q$, $q$SSC-PHY-08-MCQ-G149$q$, $q$SSC-PHY-08-MCQ-G150$q$, $q$SSC-PHY-08-MCQ-G151$q$, $q$SSC-PHY-08-MCQ-G152$q$, $q$SSC-PHY-08-MCQ-G153$q$, $q$SSC-PHY-08-MCQ-G155$q$, $q$SSC-PHY-08-MCQ-G157$q$, $q$SSC-PHY-08-MCQ-G158$q$, $q$SSC-PHY-08-MCQ-G160$q$, $q$SSC-PHY-08-MCQ-G161$q$, $q$SSC-PHY-08-MCQ-G162$q$, $q$SSC-PHY-08-MCQ-G163$q$, $q$SSC-PHY-08-MCQ-G164$q$, $q$SSC-PHY-08-MCQ-G166$q$, $q$SSC-PHY-08-MCQ-G167$q$, $q$SSC-PHY-08-MCQ-G168$q$, $q$SSC-PHY-08-MCQ-G170$q$, $q$SSC-PHY-08-MCQ-G174$q$, $q$SSC-PHY-08-MCQ-G175$q$, $q$SSC-PHY-08-MCQ-G176$q$, $q$SSC-PHY-08-MCQ-G178$q$, $q$SSC-PHY-08-MCQ-G179$q$, $q$SSC-PHY-08-MCQ-G180$q$, $q$SSC-PHY-08-MCQ-G181$q$, $q$SSC-PHY-08-MCQ-G182$q$, $q$SSC-PHY-08-MCQ-G183$q$, $q$SSC-PHY-08-MCQ-G184$q$, $q$SSC-PHY-08-MCQ-G185$q$, $q$SSC-PHY-08-MCQ-G186$q$, $q$SSC-PHY-08-MCQ-G187$q$, $q$SSC-PHY-08-MCQ-G188$q$, $q$SSC-PHY-08-MCQ-G189$q$, $q$SSC-PHY-08-MCQ-G190$q$, $q$SSC-PHY-08-MCQ-G195$q$, $q$SSC-PHY-08-MCQ-G196$q$, $q$SSC-PHY-08-MCQ-G197$q$, $q$SSC-PHY-08-MCQ-G198$q$, $q$SSC-PHY-08-MCQ-G199$q$, $q$SSC-PHY-08-MCQ-G201$q$, $q$SSC-PHY-08-MCQ-G202$q$, $q$SSC-PHY-08-MCQ-G205$q$, $q$SSC-PHY-08-MCQ-G206$q$, $q$SSC-PHY-08-MCQ-G208$q$, $q$SSC-PHY-08-MCQ-G209$q$, $q$SSC-PHY-08-MCQ-G210$q$, $q$SSC-PHY-08-MCQ-G211$q$, $q$SSC-PHY-08-MCQ-G212$q$, $q$SSC-PHY-08-MCQ-G213$q$, $q$SSC-PHY-08-MCQ-G214$q$, $q$SSC-PHY-08-MCQ-G215$q$, $q$SSC-PHY-08-MCQ-G216$q$, $q$SSC-PHY-08-MCQ-G217$q$, $q$SSC-PHY-08-MCQ-G218$q$, $q$SSC-PHY-08-MCQ-G219$q$, $q$SSC-PHY-08-MCQ-G220$q$, $q$SSC-PHY-08-MCQ-G221$q$, $q$SSC-PHY-08-MCQ-G222$q$, $q$SSC-PHY-08-MCQ-G223$q$, $q$SSC-PHY-08-MCQ-G224$q$, $q$SSC-PHY-08-MCQ-G225$q$, $q$SSC-PHY-08-MCQ-G226$q$, $q$SSC-PHY-08-MCQ-G227$q$, $q$SSC-PHY-08-MCQ-G228$q$, $q$SSC-PHY-08-MCQ-G229$q$, $q$SSC-PHY-08-MCQ-G230$q$, $q$SSC-PHY-08-MCQ-G231$q$, $q$SSC-PHY-08-MCQ-G232$q$, $q$SSC-PHY-08-MCQ-G233$q$, $q$SSC-PHY-08-MCQ-G234$q$, $q$SSC-PHY-08-MCQ-G235$q$, $q$SSC-PHY-08-MCQ-G236$q$, $q$SSC-PHY-08-MCQ-G239$q$, $q$SSC-PHY-08-MCQ-G240$q$, $q$SSC-PHY-08-MCQ-G241$q$, $q$SSC-PHY-08-MCQ-G242$q$, $q$SSC-PHY-08-MCQ-G243$q$, $q$SSC-PHY-08-MCQ-G244$q$, $q$SSC-PHY-08-MCQ-G245$q$, $q$SSC-PHY-08-MCQ-G246$q$, $q$SSC-PHY-08-MCQ-G248$q$, $q$SSC-PHY-08-MCQ-G249$q$, $q$SSC-PHY-08-MCQ-G250$q$, $q$SSC-PHY-08-MCQ-G251$q$, $q$SSC-PHY-08-MCQ-G252$q$, $q$SSC-PHY-08-MCQ-G253$q$, $q$SSC-PHY-08-MCQ-G254$q$, $q$SSC-PHY-08-MCQ-G255$q$, $q$SSC-PHY-08-MCQ-G256$q$, $q$SSC-PHY-08-MCQ-G257$q$, $q$SSC-PHY-08-MCQ-G258$q$, $q$SSC-PHY-08-MCQ-G259$q$, $q$SSC-PHY-08-MCQ-G260$q$, $q$SSC-PHY-08-MCQ-G261$q$, $q$SSC-PHY-08-MCQ-G262$q$, $q$SSC-PHY-08-MCQ-G264$q$, $q$SSC-PHY-08-MCQ-G265$q$, $q$SSC-PHY-08-MCQ-G266$q$, $q$SSC-PHY-08-MCQ-G267$q$, $q$SSC-PHY-08-MCQ-G268$q$, $q$SSC-PHY-08-MCQ-G269$q$, $q$SSC-PHY-08-MCQ-G270$q$, $q$SSC-PHY-08-MCQ-G271$q$, $q$SSC-PHY-08-MCQ-G272$q$, $q$SSC-PHY-08-MCQ-G273$q$, $q$SSC-PHY-08-MCQ-G274$q$, $q$SSC-PHY-08-MCQ-G275$q$, $q$SSC-PHY-08-MCQ-G276$q$, $q$SSC-PHY-08-MCQ-G277$q$, $q$SSC-PHY-08-MCQ-G278$q$, $q$SSC-PHY-08-MCQ-G279$q$, $q$SSC-PHY-08-MCQ-G280$q$, $q$SSC-PHY-08-MCQ-G281$q$, $q$SSC-PHY-08-MCQ-G283$q$, $q$SSC-PHY-08-MCQ-G284$q$, $q$SSC-PHY-08-MCQ-G285$q$, $q$SSC-PHY-08-MCQ-G286$q$, $q$SSC-PHY-08-MCQ-G287$q$, $q$SSC-PHY-08-MCQ-G288$q$, $q$SSC-PHY-08-MCQ-G289$q$, $q$SSC-PHY-08-MCQ-G290$q$, $q$SSC-PHY-08-MCQ-G291$q$, $q$SSC-PHY-08-MCQ-G292$q$, $q$SSC-PHY-08-MCQ-G293$q$, $q$SSC-PHY-08-MCQ-G294$q$, $q$SSC-PHY-08-MCQ-G295$q$, $q$SSC-PHY-08-MCQ-G296$q$, $q$SSC-PHY-08-MCQ-G297$q$, $q$SSC-PHY-08-MCQ-G298$q$, $q$SSC-PHY-08-MCQ-G299$q$, $q$SSC-PHY-08-MCQ-G300$q$, $q$SSC-PHY-08-MCQ-G301$q$);
