@@ -860,3 +860,19 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.bank_chapter_activity() from public, anon;
 grant execute on function public.bank_chapter_activity() to authenticated;
+
+-- ---------- Teachers: every student answer in one bank chapter (to see who got what wrong) ----------
+-- Students' own rows stay private to them (bank_progress RLS); only teachers get this list.
+create or replace function public.bank_answers(p_subject text, p_chapter int)
+returns table (student_id uuid, item_id text, picked int, is_correct boolean, updated_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select bp.user_id, bp.item_id, bp.picked, coalesce(bp.is_correct, false), bp.updated_at
+  from bank_progress bp
+  join bank_items bi on bi.id = bp.item_id
+  join profiles p on p.id = bp.user_id and p.role = 'student'
+  where public.is_teacher() and bp.picked is not null
+    and bi.subject = p_subject and bi.chapter_no = p_chapter
+  order by bp.updated_at desc;
+$$;
+revoke all on function public.bank_answers(text, int) from public, anon;
+grant execute on function public.bank_answers(text, int) to authenticated;

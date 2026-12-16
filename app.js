@@ -2329,7 +2329,7 @@ Marks: 1, 2, 3, 4
         return m < 1 ? 'Just now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago`
           : m < 2880 ? 'Yesterday' : m < 43200 ? `${Math.floor(m / 1440)} days ago` : new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
       const pctOf = (c, n) => n ? Math.round(c / n * 100) : null;
-      let rows = null, sortBy = 'most', who = '', open = new Set();
+      let rows = null, answers = null, sortBy = 'most', who = '', open = new Set(), openAll = new Set(), missAll = false, missOpen = new Set();
       const showView = v => {
         $$('#qb-view [data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === v));
         $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's';
@@ -2343,14 +2343,71 @@ Marks: 1, 2, 3, 4
           const { data, error } = await sb.rpc('bank_student_stats', { p_subject: subject, p_chapter: chNo });
           if (error) { el.innerHTML = `<div class="card"><p>${esc(/function|schema cache/i.test(error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(error))}</p></div>`; return; }
           rows = data || [];
+          const res = await sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo });
+          answers = res.error ? null : (res.data || []);
         }
         drawStudents();
       };
       const weakest = r => { const t = Object.entries(r.topics || {}).filter(([, [n]]) => n >= 3).map(([k, [n, c]]) => [k, c / n]).sort((a, b) => a[1] - b[1])[0];
         return t && t[1] < 0.75 ? `${t[0]} (${Math.round(t[1] * 100)}%)` : ''; };
+      const byId = Object.fromEntries(items.map(q => [q.id, q]));
+      const nameOf = Object.create(null);
+      const excerpt = q => `<div class="rich bm-text">${renderRich(String(q.body || '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').trim() || '(diagram question)', true)}</div>`;
+      const qLabel = q => { const t = bankType(q); return `${t === 'mcq' ? 'MCQ' : t === 'cq' ? 'CQ' : 'Short'} ${numIn[q.id] ?? ''}`; };
+      const optTxt = (q, k) => k != null && k >= 0 && q.options && q.options[k] != null
+        ? `<b>${OPT_LABELS[k]}.</b> <span class="rich">${renderRich(String(q.options[k]), true)}</span>` : '';
+      const mistakeItem = (a, showWhen = true) => { const q = byId[a.item_id]; if (!q) return '';
+        const t = bankType(q);
+        const what = t === 'mcq'
+          ? `<div class="bm-picks"><span class="bm-bad">✕ Picked ${optTxt(q, a.picked) || '—'}</span><span class="bm-ok">✓ Answer ${optTxt(q, q.correct_index) || '—'}</span></div>`
+          : `<div class="bm-picks"><span class="bm-bad">↺ Said "Not yet" in self-check</span></div>`;
+        return `<li class="bm-item"><div class="bm-head"><span class="qb-num">${esc(qLabel(q))}</span><span class="pill topic">${esc(q.topic || 'Other')}</span>
+          ${showWhen ? `<span class="muted sm bm-when">${esc(ago(a.updated_at))}</span>` : ''}</div>${excerpt(q)}${what}</li>`; };
+      const studentMistakes = r => {
+        if (!answers) return '<p class="muted sm">Run the latest supabase/schema.sql in the Supabase SQL Editor to see each wrong answer.</p>';
+        const wrong = answers.filter(a => a.student_id === r.student_id && !a.is_correct && byId[a.item_id]);
+        if (!wrong.length) return r.practised ? '<p class="bm-none">🎉 No mistakes in this chapter right now.</p>' : '';
+        const all = openAll.has(r.student_id), shown = all ? wrong : wrong.slice(0, 6);
+        return `<div class="bm-wrap"><h4 class="bm-title">Mistakes <span class="badge">${wrong.length}</span><span class="muted sm"> · newest first</span></h4>
+          <ol class="bm-list">${shown.map(a => mistakeItem(a)).join('')}</ol>
+          ${wrong.length > 6 ? `<button type="button" class="btn sm ghost" data-bmall="${r.student_id}">${all ? 'Show fewer' : `Show all ${wrong.length} mistakes`}</button>` : ''}</div>`;
+      };
+      const mostMissed = () => {
+        if (!answers || !answers.length) return '';
+        const per = {};
+        for (const a of answers) {
+          if (!byId[a.item_id]) continue;
+          const e = per[a.item_id] || (per[a.item_id] = { id: a.item_id, n: 0, wrong: [], picks: {} });
+          e.n++;
+          if (!a.is_correct) { e.wrong.push(a.student_id); if (a.picked >= 0) e.picks[a.picked] = (e.picks[a.picked] || 0) + 1; }
+        }
+        const list = Object.values(per).filter(e => e.wrong.length).sort((a, b) => b.wrong.length - a.wrong.length || b.wrong.length / b.n - a.wrong.length / a.n);
+        if (!list.length) return `<div class="card bm-card"><h3 class="bm-h">🎯 Most-missed questions</h3><p class="bm-none">No wrong answers in this chapter yet.</p></div>`;
+        const shown = missAll ? list : list.slice(0, 6);
+        const li = e => { const q = byId[e.id], t = bankType(q), pct = Math.round(e.wrong.length / e.n * 100), isOpen = missOpen.has(e.id);
+          const top = Object.entries(e.picks).sort((a, b) => b[1] - a[1])[0];
+          const opts = t === 'mcq' ? `<ul class="bm-opts">${(q.options || []).map((o, k) => { const c = e.picks[k] || 0;
+              return `<li class="${k === q.correct_index ? 'ok' : c ? 'bad' : ''}"><b>${OPT_LABELS[k]}.</b> <span class="rich">${renderRich(String(o), true)}</span>
+                <span class="bm-cnt">${k === q.correct_index ? '✓ answer' : c ? `${c} picked` : ''}</span></li>`; }).join('')}</ul>` : '';
+          return `<li class="bm-miss ${isOpen ? 'open' : ''}">
+            <button type="button" class="bm-row" data-bmiss="${esc(e.id)}" aria-expanded="${isOpen}">
+              <span class="bm-rate ${pct >= 60 ? 'lo' : pct >= 30 ? 'mid' : 'hi'}"><b>${e.wrong.length}</b><small>of ${e.n}</small></span>
+              <span class="bm-main"><span class="bm-head"><span class="qb-num">${esc(qLabel(q))}</span><span class="pill topic">${esc(q.topic || 'Other')}</span>
+                <span class="muted sm">${pct}% wrong${t === 'mcq' && top ? ` · most picked ${OPT_LABELS[top[0]]}` : t !== 'mcq' ? ' · said "Not yet"' : ''}</span></span>${excerpt(q)}</span>
+              <span class="bm-chev" aria-hidden="true">▾</span>
+            </button>
+            ${isOpen ? `<div class="bm-more">${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="" loading="lazy">` : ''}${opts}
+              <div class="bm-who"><span class="muted sm">Got it wrong:</span> ${e.wrong.map(id => `<span class="chip">${esc(nameOf[id] || 'Student')}</span>`).join('')}</div></div>` : ''}
+          </li>`; };
+        return `<div class="card bm-card"><div class="bm-cardhead"><h3 class="bm-h">🎯 Most-missed questions</h3>
+            <span class="muted sm">${list.length} question${list.length === 1 ? '' : 's'} with wrong answers · tap one to see the options and who missed it</span></div>
+          <ol class="bm-misslist">${shown.map(li).join('')}</ol>
+          ${list.length > 6 ? `<button type="button" class="btn sm ghost" id="bm-missall">${missAll ? 'Show fewer' : `Show all ${list.length}`}</button>` : ''}</div>`;
+      };
       const drawStudents = () => {
         const el = $('#qb-sview'), total = items.length;
-        const active = rows.filter(r => r.practised > 0), answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
+        rows.forEach(r => { nameOf[r.student_id] = r.full_name || (r.username ? '@' + r.username : 'Student'); });
+        const active = rows.filter(r => r.practised > 0), nAns = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
         const week = rows.filter(r => r.last_active && Date.now() - new Date(r.last_active) < 7 * 864e5).length;
         const sorters = { most: (a, b) => b.practised - a.practised, least: (a, b) => a.practised - b.practised,
           best: (a, b) => (pctOf(b.correct, b.practised) ?? -1) - (pctOf(a.correct, a.practised) ?? -1),
@@ -2370,14 +2427,15 @@ Marks: 1, 2, 3, 4
             <td class="sm">${esc(ago(r.last_active))}${r.bookmarked ? `<div class="muted sm">★ ${r.bookmarked}</div>` : ''}</td></tr>
             ${isOpen ? `<tr class="sp-detail"><td colspan="6">${topics.length ? `<div class="sp-topics">${topics.map(([t, [n, c]]) => { const tp = Math.round(c / n * 100);
               return `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${tp >= 80 ? 'hi' : tp >= 50 ? 'mid' : 'lo'}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`; }).join('')}</div>`
-              : '<p class="muted sm">Has not answered any question in this chapter yet.</p>'}</td></tr>` : ''}`; };
+              : '<p class="muted sm">Has not answered any question in this chapter yet.</p>'}${studentMistakes(r)}</td></tr>` : ''}`; };
         el.innerHTML = `
           <div class="dash-stats sp-stats">
             <div class="tile"><div class="ic" aria-hidden="true">🎓</div><div><div class="v">${active.length}<small class="muted"> / ${rows.length}</small></div><div class="k">Students practising</div></div></div>
-            <div class="tile"><div class="ic" aria-hidden="true">✍️</div><div><div class="v">${answers}</div><div class="k">Questions answered</div></div></div>
-            <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${answers ? Math.round(right / answers * 100) + '%' : '–'}</div><div class="k">Class accuracy</div></div></div>
+            <div class="tile"><div class="ic" aria-hidden="true">✍️</div><div><div class="v">${nAns}</div><div class="k">Questions answered</div></div></div>
+            <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${nAns ? Math.round(right / nAns * 100) + '%' : '–'}</div><div class="k">Class accuracy</div></div></div>
             <div class="tile"><div class="ic" aria-hidden="true">📅</div><div><div class="v">${week}</div><div class="k">Active this week</div></div></div>
           </div>
+          ${mostMissed()}
           <div class="sp-tools">
             <input type="search" id="sp-q" placeholder="Search name, username or roll…" value="${esc(who)}" aria-label="Search students">
             <label class="sm">Sort <select id="sp-sort">${Object.entries({ most: 'Most practised', least: 'Least practised', best: 'Best accuracy', worst: 'Lowest accuracy', recent: 'Recently active', name: 'Name' })
@@ -2386,10 +2444,13 @@ Marks: 1, 2, 3, 4
           ${rows.length ? `<div class="card table-wrap sp-table"><table>
             <thead><tr><th>Student</th><th>Practised</th><th>Right · wrong</th><th>Accuracy</th><th>Weakest topic</th><th>Last active</th></tr></thead>
             <tbody>${list.map(row).join('') || '<tr><td colspan="6" class="muted">No student matches.</td></tr>'}</tbody></table></div>
-            <p class="muted sm">Tap a student to see each topic. Counts show the questions a student has answered now — "Try again" and "Reset" in practice clear an answer.</p>`
+            <p class="muted sm">Tap a student to see each topic and every question they got wrong. Counts show the questions a student has answered now — "Try again" and "Reset" in practice clear an answer.</p>`
             : '<div class="card empty"><p class="muted">No students have joined yet.</p></div>'}`;
         $('#sp-q').oninput = e => { who = e.target.value; const pos = e.target.selectionStart; drawStudents(); const i = $('#sp-q'); i.focus(); i.setSelectionRange(pos, pos); };
         $('#sp-sort').onchange = e => { sortBy = e.target.value; drawStudents(); };
+        $$('[data-bmall]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.bmall; openAll.has(id) ? openAll.delete(id) : openAll.add(id); drawStudents(); });
+        $$('[data-bmiss]').forEach(b => b.onclick = () => { const id = b.dataset.bmiss; missOpen.has(id) ? missOpen.delete(id) : missOpen.add(id); drawStudents(); });
+        if ($('#bm-missall')) $('#bm-missall').onclick = () => { missAll = !missAll; drawStudents(); };
         $$('.sp-row').forEach(tr => { const t = () => { const id = tr.dataset.sid; open.has(id) ? open.delete(id) : open.add(id); drawStudents(); };
           tr.onclick = t; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; });
       };
