@@ -170,3 +170,5 @@ supabase/schema.sql                                   ← database, security rul
 supabase/sample_chapter6.sql                          ← sample exam from SSC Physics Chapter 6
 supabase/functions/checker/index.ts                   ← question scanning + automatic checking of Written answers
 ```
+
+Happy coding!
