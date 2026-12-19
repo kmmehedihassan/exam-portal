@@ -1,5 +1,7 @@
 # Online Exam Portal
 
+**Live site:** https://kmmehedihassan.github.io/exam-portal/
+
 A free website for MCQ, short-answer and creative-question (CQ) exams with separate teacher and student logins. It handles Bangla, math formulas and pictures.
 
 - **Teachers:** create exams; add, edit, copy, reorder and delete questions of every type; type or paste questions (Bangla, math via LaTeX, pictures, tables), set the time limit, marks and negative marking, and choose when an exam opens and closes. They can see every student's marks, download them as Excel (CSV), open any student's answer sheet, and reset a student so they can take the exam again.
