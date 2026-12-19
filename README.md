@@ -159,6 +159,7 @@ Marks: 1, 2, 3, 4
 - **Already ran an older `schema.sql`?** Run the new `schema.sql` again. It is safe to re-run and only adds what is new (topics, creative questions, topic analysis).
 - **Questions without a topic** appear as "No topic" in the analysis. The exam editor shows how many questions still have no topic.
 - **One attempt per student per exam.** To let a student try again, click **Reset** on the results page.
+- **"Query is too large" in the SQL Editor:** a bank file is too big for one run. Use the split files (e.g. `bank_ssc_physics_ch8_part1.sql`, `_part2`, `_part3`) and run them in order.
 - **Server clock:** if a student's phone clock is wrong, the timer still uses the server's time.
 - **Sample exam, question 9:** the answer key says গ (γ = 1/T relative to the starting temperature). If your textbook uses "all gases: 1/273", change it to খ in the editor.
 
