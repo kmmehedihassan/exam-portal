@@ -1766,3 +1766,4 @@ body:not(.authed)::after { width: 380px; height: 380px; right: -100px; bottom: -
 @media (prefers-reduced-motion: reduce) { .bm-chev { transition: none; } }
 
 button, .btn, a { touch-action: manipulation; }
+img { max-width: 100%; height: auto; }
