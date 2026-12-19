@@ -822,6 +822,7 @@ create policy bank_progress_own on public.bank_progress for all to authenticated
 revoke all on public.bank_progress from anon;
 grant select, insert, update, delete on public.bank_progress to authenticated;
 
+-- Re-running bank files keeps students' saved practice (rows are matched by question id).
 -- ---------- Teachers: how much each student practises in the question bank ----------
 -- One row per student (also those who have not started), for one chapter or for the whole bank.
 -- topics = {"topic": [answered, correct], ...}. Returns nothing for non-teachers.
