@@ -1762,3 +1762,5 @@ body:not(.authed)::after { width: 380px; height: 380px; right: -100px; bottom: -
   .bm-more { padding-left: 12px; }
   .bm-row { gap: 10px; }
 }
+
+@media (prefers-reduced-motion: reduce) { .bm-chev { transition: none; } }
