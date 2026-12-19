@@ -156,6 +156,7 @@ Marks: 1, 2, 3, 4
 ---
 
 ## Things to know
+- **Back up marks:** the free plan has no automatic backups. After important exams, use **Excel (CSV) download** on the results page.
 - **Supabase free plan:** 500 MB database, 1 GB of pictures and 50,000 monthly users, which is plenty for a school. A free project **pauses after 7 days without visits**. To wake it, open the Supabase dashboard and click "Restore".
 - **Explanations:** to show explanations to students after an exam, tick **Show explanations to students** in the exam settings. It is off by default.
 - **Already ran an older `schema.sql`?** Run the new `schema.sql` again. It is safe to re-run and only adds what is new (topics, creative questions, topic analysis).
