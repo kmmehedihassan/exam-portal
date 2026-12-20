@@ -1768,3 +1768,4 @@ body:not(.authed)::after { width: 380px; height: 380px; right: -100px; bottom: -
 button, .btn, a { touch-action: manipulation; }
 img { max-width: 100%; height: auto; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tile .v, .timer, td { font-variant-numeric: tabular-nums; }
