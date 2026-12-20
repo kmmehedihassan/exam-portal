@@ -175,6 +175,8 @@ samples/ch6-q29-graph.png                             ← graph for the sample e
 supabase/schema.sql                                   ← database, security rules, timer and grading logic
 supabase/sample_chapter6.sql                          ← sample exam from SSC Physics Chapter 6
 supabase/functions/checker/index.ts                   ← question scanning + automatic checking of Written answers
+supabase/bank_ssc_physics_ch*.sql                     ← chapter question banks (Chapter 8 is split into three parts)
+404.html                                              ← page shown for a wrong address
 ```
 
 Happy coding!
