@@ -163,6 +163,7 @@ Marks: 1, 2, 3, 4
 - **Already ran an older `schema.sql`?** Run the new `schema.sql` again. It is safe to re-run and only adds what is new (topics, creative questions, topic analysis).
 - **Questions without a topic** appear as "No topic" in the analysis. The exam editor shows how many questions still have no topic.
 - **One attempt per student per exam.** To let a student try again, click **Reset** on the results page.
+- **Keep the teacher code private:** anyone with it can make a teacher account. Change it any time with the SQL in step 4.
 - **Order for the question banks:** run `schema.sql` first, then `bank_ssc_physics_ch6.sql`, `bank_ssc_physics_ch7.sql`, and the three Chapter 8 parts in order.
 - **"Query is too large" in the SQL Editor:** a bank file is too big for one run. Use the split files (e.g. `bank_ssc_physics_ch8_part1.sql`, `_part2`, `_part3`) and run them in order.
 - **Practice is saved per student:** question bank answers are stored in the database, so they stay when a student changes phone or clears the browser. Re-running a bank file keeps them.
