@@ -163,6 +163,7 @@ Marks: 1, 2, 3, 4
 - **Already ran an older `schema.sql`?** Run the new `schema.sql` again. It is safe to re-run and only adds what is new (topics, creative questions, topic analysis).
 - **Questions without a topic** appear as "No topic" in the analysis. The exam editor shows how many questions still have no topic.
 - **One attempt per student per exam.** To let a student try again, click **Reset** on the results page.
+- **Add to home screen:** students can open the site in Chrome, tap ⋮ → **Add to Home screen**, and open it like an app.
 - **A student forgot their password:** in Supabase, open **Authentication → Users**, find the student and send a password reset, or delete the user so they can sign up again (this also deletes their results).
 - **Keep the teacher code private:** anyone with it can make a teacher account. Change it any time with the SQL in step 4.
 - **Order for the question banks:** run `schema.sql` first, then `bank_ssc_physics_ch6.sql`, `bank_ssc_physics_ch7.sql`, and the three Chapter 8 parts in order.
