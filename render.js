@@ -3,6 +3,14 @@
 (function () {
   const MATH_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g;
 
+  // Bump IMG_VER whenever diagrams in samples/ are redrawn, so browsers drop their cached copies.
+  const IMG_VER = '20261221b';
+  function imgV(u) {
+    if (!u || !/^\/?samples\//.test(u) || /[?#]/.test(u)) return u;
+    return u + '?v=' + IMG_VER;
+  }
+  window.imgV = imgV;
+
   function renderRich(src, inline) {
     if (!src) return '';
     const maths = [];
@@ -13,6 +21,7 @@
     const md = inline ? marked.parseInline(text, { breaks: true, gfm: true })
                       : marked.parse(text, { breaks: true, gfm: true });
     let html = DOMPurify.sanitize(md);
+    html = html.replace(/(<img\b[^>]*\bsrc=")([^"]+)"/g, (m, a, u) => a + imgV(u) + '"');
     html = html.replace(/\uE000(\d+)\uE001/g, (m, i) => {
       const { tex, display } = maths[+i];
       try {

@@ -791,7 +791,7 @@
           <button class="btn sm ghost" data-dup="${q.id}" title="Make a copy of this question">Copy</button>
           <button class="btn sm danger" data-del="${q.id}">Delete</button></div></div>
       <div class="rich">${renderRich(q.body)}</div>
-      ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+      ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
       ${qt === 'cq' ? cqParts(q, { answers: (key && key.part_answers) || [] })
         : photo
         ? `<div class="explain"><b>Reference answer:</b><div class="rich">${renderRich((key && key.model_answer) || '—')}</div></div>`
@@ -873,7 +873,7 @@
     const body = $('#q-form [name=body]');
     const upd = () => { $('#body-prev').innerHTML = renderRich(body.value); };
     body.oninput = upd; upd();
-    const showImg = () => { $('#img-prev').innerHTML = imageUrl ? `<img class="q-img" src="${esc(imageUrl)}" alt=""> <button type="button" class="btn sm ghost" id="rm-img">Remove image</button>` : '';
+    const showImg = () => { $('#img-prev').innerHTML = imageUrl ? `<img class="q-img" src="${esc(imgV(imageUrl))}" alt=""> <button type="button" class="btn sm ghost" id="rm-img">Remove image</button>` : '';
       const rm = $('#rm-img'); if (rm) rm.onclick = () => { imageUrl = ''; $('#img-url').value = ''; showImg(); }; };
     showImg();
     $('#img-url').oninput = e => { imageUrl = e.target.value.trim(); showImg(); };
@@ -1431,7 +1431,7 @@ Marks: 1, 2, 3, 4
                 <button type="button" class="xq-flag" data-flag="${q.id}" aria-pressed="${flags[q.id] ? 'true' : 'false'}" title="Flag this question to come back to it">⚑ <span>${flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
               </div>
               <div class="rich xq-body">${renderRich(q.body)}</div>
-              ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+              ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
               ${q.qtype === 'cq' ? cqParts(q) : ''}
               ${isPhotoQ(q) ? `
               <div class="upload-box">
@@ -1612,7 +1612,7 @@ Marks: 1, 2, 3, 4
       return `<div class="card q-card rv res-${status}" data-st="${status}">
         <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span><span class="pill">${TYPE_SHORT[q.qtype]}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
-        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+        ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
         ${q.qtype === 'cq' ? cqParts(q, { answers: q.part_answers || [], given: q.part_given || (imgs.length ? [] : null) }) : ''}
         ${imgs.length ? `<div class="label">${you}:</div><div class="thumbs big">${imgs.map(p =>
           `<a href="${esc(urls[p] || '#')}" target="_blank"><img src="${esc(urls[p] || '')}" alt=""></a>`).join('')}</div>` : ''}
@@ -1635,7 +1635,7 @@ Marks: 1, 2, 3, 4
       return `<article class="card q-card rv res-${status}" data-st="${status}">
         <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
-        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+        ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
         <div class="qb-opts rv-opts">${q.options.map((o, k) => {
           const cls = k === q.correct ? 'right' : (k === q.selected ? 'wrong' : 'dim');
           const note = k === q.correct ? (k === q.selected ? `${you} ✓` : 'Correct answer') : (k === q.selected ? you : '');
@@ -1834,7 +1834,7 @@ Marks: 1, 2, 3, 4
             <div class="mk-q-head"><span class="rv-num">${bn(q.position)}</span><span class="pill">${TYPE_LABEL[q.qtype]}</span>
               <span class="muted sm">Full marks ${fmtNum(q.marks)}</span><span class="mk-q-left${l ? '' : ' done'}" data-qleft="${q.id}">${l ? `${bn(l)} to mark` : '✓ All marked'}</span></div>
             <div class="rich">${renderRich(q.body)}</div>
-            ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+            ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
             <details class="mk-ref" open><summary>📘 ${q.qtype === 'cq' ? 'Parts and reference answers' : 'Reference answer'}</summary>${ref}</details>
             ${rows.length ? '' : `<p class="mk-none">${onlyPending ? '🎉 Every answer to this question is marked.' : 'Nobody answered this question.'}</p>`}
             ${rows.map(r => {
@@ -1970,7 +1970,7 @@ Marks: 1, 2, 3, 4
           <span class="pill">${TYPE_NAME[q.qtype]}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</label>
         <span class="muted sm">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'} · ${esc(examName[q.exam_id] || '')}${q.inExams.length > 1 ? ` +${q.inExams.length - 1} more` : ''}</span></div>
       <div class="rich">${renderRich(q.body)}</div>
-      ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="">` : ''}
+      ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
       ${q.qtype === 'mcq' ? `<ol class="opts">${(q.options || []).map((o, k) => `<li><b>${OPT_LABELS[k]}.</b> ${renderRich(o, true)}</li>`).join('')}</ol>`
         : q.qtype === 'cq' ? `<ol class="opts one">${(q.options || []).map((o, k) => `<li><b>${OPT_LABELS[k]}.</b> ${renderRich(o, true)}</li>`).join('')}</ol>` : ''}
     </div>`;
@@ -2226,7 +2226,7 @@ Marks: 1, 2, 3, 4
           <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="Bookmark">${p.bookmarked ? '★' : '☆'}</button>
         </div>
         <div class="rich">${renderRich(q.body)}</div>
-        ${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
+        ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
         ${t !== 'mcq' ? inner : `<div class="qb-opts">${(q.options || []).map(opt).join('')}</div>`}
         ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
           ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button>` : ''}</div>` : ''}
@@ -2407,7 +2407,7 @@ Marks: 1, 2, 3, 4
                 <span class="muted sm">${pct}% wrong${t === 'mcq' && top ? ` · most picked ${OPT_LABELS[top[0]]}` : t !== 'mcq' ? ' · said "Not yet"' : ''}</span></span>${excerpt(q)}</span>
               <span class="bm-chev" aria-hidden="true">▾</span>
             </button>
-            ${isOpen ? `<div class="bm-more">${q.image_url ? `<img class="q-img" src="${esc(q.image_url)}" alt="" loading="lazy">` : ''}${opts}
+            ${isOpen ? `<div class="bm-more">${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="" loading="lazy">` : ''}${opts}
               <div class="bm-who"><span class="muted sm">Got it wrong:</span> ${e.wrong.map(id => `<span class="chip">${esc(nameOf[id] || 'Student')}</span>`).join('')}</div></div>` : ''}
           </li>`; };
         return `<div class="card bm-card"><div class="bm-cardhead"><h3 class="bm-h">🎯 Most-missed questions</h3>
