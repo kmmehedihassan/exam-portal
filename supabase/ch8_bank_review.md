@@ -229,4 +229,4 @@
 
 ## Diagrams
 
-310 diagram files in samples/ch8/. The MCQ diagrams are clean redraws made from the book figures (same labels and numbers); the periscope figure for guide questions 294–295 is still a crop because the scan is too blurry to redraw safely. Short-question and CQ diagrams are cropped from the scanned pages, so a few are faint: compare important ones with the book.
+310 diagram files in samples/ch8/. The MCQ diagrams are clean redraws made from the book figures (same labels and numbers); the periscope figure for guide questions 294–295 is still a crop because the scan is too blurry to redraw safely. Short-question and CQ diagrams (234 files) are now clean redraws too, made to the same labels, distances and captions as the book figures and saved under the same filenames, so no SQL change was needed. Where the book reused one figure for several questions, the same drawing is reused. Where a printed figure was cut off or blurred, the redraw follows the question text.
