@@ -35,6 +35,17 @@
   }
   // the login stays saved in this browser (persistSession), so people don't have to log in every time
   const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  // Supabase sends at most 1000 rows per request whatever .limit() asks for, so big tables are read page by page.
+  // build() must return a fresh query with a stable order; the result keeps the usual { data, error } shape.
+  async function fetchAll(build) {
+    const out = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await build().range(from, from + 999);
+      if (error) return { data: null, error };
+      out.push(...(data || []));
+      if (!data || data.length < 1000) return { data: out, error: null };
+    }
+  }
   // the last email used on this device, so the login form is already filled in next time
   const lastEmail = { get() { try { return localStorage.getItem('lastEmail') || ''; } catch (e) { return ''; } },
                       set(v) { try { localStorage.setItem('lastEmail', v); } catch (e) { /* private mode */ } } };
@@ -506,8 +517,8 @@
   // student dashboard: my question bank practice, per chapter (fills in after the page shows)
   async function fillStudentPractice() {
     const [it, pr] = await Promise.all([
-      sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic').limit(20000),
-      sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked, updated_at'),
+      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic').order('id')),
+      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked, updated_at').order('item_id')),
     ]);
     const el = $('#practice');
     if (!el || it.error || !(it.data || []).length) return;
@@ -554,7 +565,7 @@
   async function fillBankDash() {
     const [st, act, ch] = await Promise.all([
       sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
-      sb.from('bank_items').select('subject, chapter_no, chapter_name').limit(20000),
+      fetchAll(() => sb.from('bank_items').select('subject, chapter_no, chapter_name').order('id')),
     ]);
     const el = $('#bank-dash');
     if (!el || st.error || act.error || ch.error || !(ch.data || []).length) return;   // no bank yet, or schema not updated
@@ -2023,8 +2034,8 @@ Marks: 1, 2, 3, 4
     const teacher = me.role === 'teacher';
     if (!subject) {
       const [{ data: rows, error }, { data: prog }, { data: act }] = await Promise.all([
-        sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').limit(20000),
-        sb.from('bank_progress').select('item_id, is_correct, picked'),
+        fetchAll(() => sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')),
+        fetchAll(() => sb.from('bank_progress').select('item_id, is_correct, picked').order('item_id')),
         teacher ? sb.rpc('bank_chapter_activity') : Promise.resolve({ data: [] }),
       ]);
       const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
@@ -2067,8 +2078,8 @@ Marks: 1, 2, 3, 4
 
     const chNo = Number(chapter);
     const [{ data: items, error }, { data: prog, error: ep }] = await Promise.all([
-      sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').limit(5000),
-      sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked'),
+      fetchAll(() => sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').order('id')),
+      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
     ]);
     if (error) throw error; if (ep) throw ep;
     if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><p class="muted">No questions in this chapter yet.</p></div>`; return; }
