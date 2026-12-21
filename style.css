@@ -1770,3 +1770,13 @@ img { max-width: 100%; height: auto; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .tile .v, .timer, td { font-variant-numeric: tabular-nums; }
 a, button, .btn { -webkit-tap-highlight-color: transparent; }
+
+/* teacher: pick questions from students' mistakes */
+.pill.miss { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+.bm-line { display: flex; align-items: stretch; }
+.bm-line .bm-row { flex: 1; min-width: 0; }
+.bm-pick { display: flex; align-items: center; padding: 0 0 0 12px; cursor: pointer; }
+.bm-head .bm-pick { padding: 0; }
+.bm-pick input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+.bm-pickbtn { margin-left: auto; }
+.bm-cardhead .bm-pickbtn { margin-left: auto; }

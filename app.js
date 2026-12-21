@@ -2098,7 +2098,17 @@ Marks: 1, 2, 3, 4
     const PAGE = 20; let shown = PAGE, order = null, showAll = false;
     const picked = new Set();
     let exams = [];
-    if (teacher) { const { data } = await sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }); exams = data || []; }
+    // teacher: every student's current answers in this chapter, to find and pick the questions they got wrong
+    let classAns = null; const classWrong = Object.create(null);
+    if (teacher) {
+      const [{ data }, ca] = await Promise.all([
+        sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }),
+        sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo })]);
+      exams = data || [];
+      if (!ca.error) { classAns = ca.data || []; classAns.forEach(a => { if (!a.is_correct && items.some(q => q.id === a.item_id)) (classWrong[a.item_id] || (classWrong[a.item_id] = new Set())).add(a.student_id); }); }
+    }
+    const STATUS = teacher && classAns ? { ...BANK_STATUS, class: 'Students got wrong' } : BANK_STATUS;
+    const nWrongQ = Object.keys(classWrong).length;
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
@@ -2110,7 +2120,17 @@ Marks: 1, 2, 3, 4
       </section>
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
-      <div id="qb-sview" hidden></div>` : ''}
+` : ''}
+      ${teacher ? `<div class="bank-bar card">
+        <span><b id="bk-n">0</b> selected</span>
+        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
+        ${nWrongQ ? `<button type="button" class="btn sm ghost" id="bk-missed" title="Select every question at least one student got wrong">🎯 Select students' mistakes <span class="muted">(${nWrongQ})</span></button>` : ''}
+        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
+        <span class="bank-copy">Copy to
+          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
+      </div>` : ''}
+      ${teacher ? `<div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
       ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
         <button type="button" data-qt="">All <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
@@ -2123,7 +2143,7 @@ Marks: 1, 2, 3, 4
         <label>Year<select id="qf-year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
         <label>School<select id="qf-school"><option value="">All schools</option><option value="*">Any school question</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
         ${sets.length > 1 ? `<label>Set<select id="qf-set"><option value="">All sets</option>${sets.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
-        <label>Show<select id="qf-status">${Object.entries(BANK_STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label>Show<select id="qf-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}${k === 'class' ? ` (${nWrongQ})` : ''}</option>`).join('')}</select></label>
         <label class="bf-search">Search<input type="search" id="qf-q" placeholder="Words in the question…"></label>
       </div>
       <div class="qb-tools">
@@ -2134,14 +2154,6 @@ Marks: 1, 2, 3, 4
           <button type="button" class="btn sm ghost" id="qb-reset" hidden>↺ Reset shown</button>
         </span>
       </div>
-      ${teacher ? `<div class="bank-bar card">
-        <span><b id="bk-n">0</b> selected</span>
-        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
-        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
-        <span class="bank-copy">Copy to
-          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
-          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
-      </div>` : ''}
       <div id="qb-list"></div>
       <div class="center"><button class="btn" id="qb-more" hidden>Show more</button></div>
       </div>`;
@@ -2153,7 +2165,7 @@ Marks: 1, 2, 3, 4
       : (qp.has('show') || qp.has('topic') ? '' : TYPES[0][0]);
     $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x.dataset.qt === qtype));
     if (qp.get('topic') && topics.includes(qp.get('topic'))) { topic = qp.get('topic'); $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x.dataset.t === topic)); }
-    if (qp.get('show') in BANK_STATUS) $('#qf-status').value = qp.get('show');
+    if (qp.get('show') in STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
     if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
     const stats = () => {
@@ -2177,14 +2189,18 @@ Marks: 1, 2, 3, 4
         if (fst === 'wrong' && !(p.picked != null && !p.is_correct)) return false;
         if (fst === 'right' && !p.is_correct) return false;
         if (fst === 'saved' && !p.bookmarked) return false;
+        if (fst === 'class' && !classWrong[q.id]) return false;
         if (fq && ![q.body, ...(q.options || []), q.answer || '', ...(q.parts || []).map(x => x.q + ' ' + x.a)].join(' ').toLowerCase().includes(fq)) return false;
         return true;
       });
-      return order ? list.sort((a, b) => order[a.id] - order[b.id]) : list;
+      if (order) return list.sort((a, b) => order[a.id] - order[b.id]);
+      return fst === 'class' ? list.sort((a, b) => classWrong[b.id].size - classWrong[a.id].size) : list;
     };
     const card = q => {
       const p = P[q.id] || {}, answered = p.picked != null || showAll;
-      const tags = [q.topic && `<span class="pill topic">${esc(q.topic)}</span>`,
+      const nw = teacher && classWrong[q.id] ? classWrong[q.id].size : 0;
+      const tags = [nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
+        q.topic && `<span class="pill topic">${esc(q.topic)}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
         ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
       const opt = (o, k) => {
@@ -2275,6 +2291,7 @@ Marks: 1, 2, 3, 4
       if (teacher) $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick); count(); });
     }
     const count = () => { if (!teacher) return; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
+    let redrawPicks = () => {};
 
     $$('#qb-type [data-qt]').forEach(b => b.onclick = () => { qtype = b.dataset.qt;
       $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
@@ -2297,7 +2314,9 @@ Marks: 1, 2, 3, 4
     };
     if (teacher) {
       $('#bk-all').onclick = () => { matches().forEach(q => picked.add(q.id)); draw(); count(); };
-      $('#bk-none').onclick = () => { picked.clear(); draw(); count(); };
+      $('#bk-none').onclick = () => { picked.clear(); draw(); count(); redrawPicks(); };
+      if ($('#bk-missed')) $('#bk-missed').onclick = () => { const n0 = picked.size; Object.keys(classWrong).forEach(id => picked.add(id)); draw(); count(); redrawPicks();
+        const n = picked.size - n0; toast(n ? `${n} question${n > 1 ? 's' : ''} selected — choose an exam and press Copy` : 'Already selected', 'ok'); };
       $('#bk-target').onchange = count;
       $('#bk-copy').onclick = async () => {
         let tid = $('#bk-target').value; if (!tid || !picked.size) return;
@@ -2343,7 +2362,8 @@ Marks: 1, 2, 3, 4
       let rows = null, answers = null, sortBy = 'most', who = '', open = new Set(), openAll = new Set(), missAll = false, missOpen = new Set();
       const showView = v => {
         $$('#qb-view [data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === v));
-        $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's';
+        $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's'; $('#bk-all').hidden = v !== 'q';
+        if (v === 'q') draw();
         setHashQuiet(`#/bank/${encodeURIComponent(subject)}/${chNo}${v === 's' ? '/students' : ''}`);
         if (v === 's') loadStudents();
       };
@@ -2354,8 +2374,7 @@ Marks: 1, 2, 3, 4
           const { data, error } = await sb.rpc('bank_student_stats', { p_subject: subject, p_chapter: chNo });
           if (error) { el.innerHTML = `<div class="card"><p>${esc(/function|schema cache/i.test(error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(error))}</p></div>`; return; }
           rows = data || [];
-          const res = await sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo });
-          answers = res.error ? null : (res.data || []);
+          answers = classAns;
         }
         drawStudents();
       };
@@ -2364,6 +2383,7 @@ Marks: 1, 2, 3, 4
       const byId = Object.fromEntries(items.map(q => [q.id, q]));
       const nameOf = Object.create(null);
       const excerpt = q => `<div class="rich bm-text">${renderRich(String(q.body || '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').trim() || '(diagram question)', true)}</div>`;
+      const pickBox = id => `<label class="bm-pick" title="Select to copy into an exam"><input type="checkbox" data-mpick="${esc(id)}" ${picked.has(id) ? 'checked' : ''}><span class="sr-only">Select</span></label>`;
       const qLabel = q => { const t = bankType(q); return `${t === 'mcq' ? 'MCQ' : t === 'cq' ? 'CQ' : 'Short'} ${numIn[q.id] ?? ''}`; };
       const optTxt = (q, k) => k != null && k >= 0 && q.options && q.options[k] != null
         ? `<b>${OPT_LABELS[k]}.</b> <span class="rich">${renderRich(String(q.options[k]), true)}</span>` : '';
@@ -2372,14 +2392,15 @@ Marks: 1, 2, 3, 4
         const what = t === 'mcq'
           ? `<div class="bm-picks"><span class="bm-bad">✕ Picked ${optTxt(q, a.picked) || '—'}</span><span class="bm-ok">✓ Answer ${optTxt(q, q.correct_index) || '—'}</span></div>`
           : `<div class="bm-picks"><span class="bm-bad">↺ Said "Not yet" in self-check</span></div>`;
-        return `<li class="bm-item"><div class="bm-head"><span class="qb-num">${esc(qLabel(q))}</span><span class="pill topic">${esc(q.topic || 'Other')}</span>
+        return `<li class="bm-item"><div class="bm-head">${pickBox(q.id)}<span class="qb-num">${esc(qLabel(q))}</span><span class="pill topic">${esc(q.topic || 'Other')}</span>
           ${showWhen ? `<span class="muted sm bm-when">${esc(ago(a.updated_at))}</span>` : ''}</div>${excerpt(q)}${what}</li>`; };
       const studentMistakes = r => {
         if (!answers) return '<p class="muted sm">Run the latest supabase/schema.sql in the Supabase SQL Editor to see each wrong answer.</p>';
         const wrong = answers.filter(a => a.student_id === r.student_id && !a.is_correct && byId[a.item_id]);
         if (!wrong.length) return r.practised ? '<p class="bm-none">🎉 No mistakes in this chapter right now.</p>' : '';
         const all = openAll.has(r.student_id), shown = all ? wrong : wrong.slice(0, 6);
-        return `<div class="bm-wrap"><h4 class="bm-title">Mistakes <span class="badge">${wrong.length}</span><span class="muted sm"> · newest first</span></h4>
+        return `<div class="bm-wrap"><h4 class="bm-title">Mistakes <span class="badge">${wrong.length}</span><span class="muted sm"> · newest first</span>
+            <button type="button" class="btn sm ghost bm-pickbtn" data-bmpick="${r.student_id}">☑ Select all ${wrong.length}</button></h4>
           <ol class="bm-list">${shown.map(a => mistakeItem(a)).join('')}</ol>
           ${wrong.length > 6 ? `<button type="button" class="btn sm ghost" data-bmall="${r.student_id}">${all ? 'Show fewer' : `Show all ${wrong.length} mistakes`}</button>` : ''}</div>`;
       };
@@ -2401,17 +2422,18 @@ Marks: 1, 2, 3, 4
               return `<li class="${k === q.correct_index ? 'ok' : c ? 'bad' : ''}"><b>${OPT_LABELS[k]}.</b> <span class="rich">${renderRich(String(o), true)}</span>
                 <span class="bm-cnt">${k === q.correct_index ? '✓ answer' : c ? `${c} picked` : ''}</span></li>`; }).join('')}</ul>` : '';
           return `<li class="bm-miss ${isOpen ? 'open' : ''}">
-            <button type="button" class="bm-row" data-bmiss="${esc(e.id)}" aria-expanded="${isOpen}">
+            <div class="bm-line">${pickBox(e.id)}<button type="button" class="bm-row" data-bmiss="${esc(e.id)}" aria-expanded="${isOpen}">
               <span class="bm-rate ${pct >= 60 ? 'lo' : pct >= 30 ? 'mid' : 'hi'}"><b>${e.wrong.length}</b><small>of ${e.n}</small></span>
               <span class="bm-main"><span class="bm-head"><span class="qb-num">${esc(qLabel(q))}</span><span class="pill topic">${esc(q.topic || 'Other')}</span>
                 <span class="muted sm">${pct}% wrong${t === 'mcq' && top ? ` · most picked ${OPT_LABELS[top[0]]}` : t !== 'mcq' ? ' · said "Not yet"' : ''}</span></span>${excerpt(q)}</span>
               <span class="bm-chev" aria-hidden="true">▾</span>
-            </button>
+            </button></div>
             ${isOpen ? `<div class="bm-more">${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="" loading="lazy">` : ''}${opts}
               <div class="bm-who"><span class="muted sm">Got it wrong:</span> ${e.wrong.map(id => `<span class="chip">${esc(nameOf[id] || 'Student')}</span>`).join('')}</div></div>` : ''}
           </li>`; };
         return `<div class="card bm-card"><div class="bm-cardhead"><h3 class="bm-h">🎯 Most-missed questions</h3>
-            <span class="muted sm">${list.length} question${list.length === 1 ? '' : 's'} with wrong answers · tap one to see the options and who missed it</span></div>
+            <span class="muted sm">${list.length} question${list.length === 1 ? '' : 's'} with wrong answers · tap one to see who missed it · tick ☐ to select, then copy with the bar above</span>
+            <button type="button" class="btn sm ghost bm-pickbtn" id="bm-pickall">☑ Select all ${list.length}</button></div>
           <ol class="bm-misslist">${shown.map(li).join('')}</ol>
           ${list.length > 6 ? `<button type="button" class="btn sm ghost" id="bm-missall">${missAll ? 'Show fewer' : `Show all ${list.length}`}</button>` : ''}</div>`;
       };
@@ -2462,9 +2484,17 @@ Marks: 1, 2, 3, 4
         $$('[data-bmall]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.bmall; openAll.has(id) ? openAll.delete(id) : openAll.add(id); drawStudents(); });
         $$('[data-bmiss]').forEach(b => b.onclick = () => { const id = b.dataset.bmiss; missOpen.has(id) ? missOpen.delete(id) : missOpen.add(id); drawStudents(); });
         if ($('#bm-missall')) $('#bm-missall').onclick = () => { missAll = !missAll; drawStudents(); };
+        $$('[data-mpick]').forEach(c => { c.onclick = e => e.stopPropagation();
+          c.onchange = () => { c.checked ? picked.add(c.dataset.mpick) : picked.delete(c.dataset.mpick); count(); redrawPicks(); }; });
+        const pickMany = ids => { const n0 = picked.size; ids.forEach(id => picked.add(id)); count(); redrawPicks(); const n = picked.size - n0;
+          toast(n ? `${n} question${n > 1 ? 's' : ''} selected — choose an exam above and press Copy` : 'Already selected', 'ok'); };
+        if ($('#bm-pickall')) $('#bm-pickall').onclick = () => pickMany(Object.keys(classWrong));
+        $$('[data-bmpick]').forEach(b => b.onclick = e => { e.stopPropagation();
+          pickMany(answers.filter(a => a.student_id === b.dataset.bmpick && !a.is_correct && byId[a.item_id]).map(a => a.item_id)); });
         $$('.sp-row').forEach(tr => { const t = () => { const id = tr.dataset.sid; open.has(id) ? open.delete(id) : open.add(id); drawStudents(); };
           tr.onclick = t; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; });
       };
+      redrawPicks = () => { $$('[data-mpick]').forEach(c => { c.checked = picked.has(c.dataset.mpick); }); };
       $$('#qb-view [data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
       if (view === 'students') showView('s');
     }
