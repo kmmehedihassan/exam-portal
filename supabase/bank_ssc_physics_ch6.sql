@@ -1,5 +1,5 @@
 -- =====================================================================
---  Question bank: SSC Physics, Chapter 6 (243 MCQs with answers)
+--  Question bank: SSC Physics, Chapter 6 (225 MCQs with answers)
 --  Run in the Supabase SQL Editor AFTER schema.sql. Safe to run again:
 --  existing questions are updated, nothing is duplicated.
 --  Diagrams are served from samples/ch6/ on the website.
@@ -72,12 +72,12 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G040$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 22,
   $q$কোন তাপমাত্রায় কেলভিন এবং ফারেনহাইট স্কেল সমান?$q$,
   $q$["547.49°", "574.59°", "474.59°", "−40°"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G041$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 23,
+($q$SSC-PHY-06-G041$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 23,
   $q$নিচের কোন সম্পর্কটি সঠিক?$q$,
-  $q$["γ=3β/2", "α=3β", "β=2γ", "γ=2α"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G042$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 24,
+  $q$["γ=3β/2", "α=3β", "β=2γ", "γ=2α"]$q$::jsonb, 0, $q$α:β:γ ≈ 1:2:3।$q$, null, $q$[{"b": "Dhaka", "y": 2024}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-06-G042$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test", "Test papers 2025"]$q$::jsonb, 24,
   $q$নিচের কোন সম্পর্কটি সঠিক?$q$,
-  $q$["6α=3β=2γ", "α=2β=3γ", "β/3=γ/2", "α/6=γ/4"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Cumilla", "y": 2016}, {"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["6α=3β=2γ", "α=2β=3γ", "β/3=γ/2", "α/6=γ/4"]$q$::jsonb, 0, $q$ক্ষুদ্র সমদিকীয় প্রসারণে β≈2α, γ≈3α।$q$, null, $q$[{"b": "Cumilla", "y": 2016}, {"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G043$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 25,
   $q$10°C তাপমাত্রায় একটি দণ্ডের দৈর্ঘ্য 5 m। 110°C তাপমাত্রায় দণ্ডটির দৈর্ঘ্য 5.0167 m। এর দৈর্ঘ্য প্রসারণ সহগ কত?$q$,
   $q$["29940 K⁻¹", "0.33 K⁻¹", "0.000835 K⁻¹", "0.0000334 K⁻¹"]$q$::jsonb, 3, $q$0.0167/(5×100)=0.0000334 K⁻¹।$q$, null, $q$[{"b": "Jashore", "y": 2024}, {"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -135,15 +135,15 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G061$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Board & school"]$q$::jsonb, 43,
   $q$তরল পদার্থের প্রসারণ বলতে কোন ধরনের প্রসারণ বোঝায়?$q$,
   $q$["আয়তন প্রসারণ", "দৈর্ঘ্য ও ক্ষেত্র প্রসারণ", "দৈর্ঘ্য প্রসারণ", "ক্ষেত্র প্রসারণ"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["পাবনা জেলা স্কুল, পাবনা"]$q$::jsonb),
-($q$SSC-PHY-06-G062$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 44,
+($q$SSC-PHY-06-G062$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test", "Test papers 2025"]$q$::jsonb, 44,
   $q$সার্বজনীন গ্যাস ধ্রুবক (R) এর মান কত?$q$,
-  $q$["8.514 JK⁻¹ mol⁻¹", "8.414 JK⁻¹ mol⁻¹", "8.314 JK⁻¹ mol⁻¹", "8.214 JK⁻¹ mol⁻¹"]$q$::jsonb, 2, $q$$q$, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["8.514 JK⁻¹ mol⁻¹", "8.414 JK⁻¹ mol⁻¹", "8.314 JK⁻¹ mol⁻¹", "8.214 JK⁻¹ mol⁻¹"]$q$::jsonb, 2, $q$R = 8.314 J mol⁻¹ K⁻¹।$q$, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G063$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 45,
   $q$কোন তাপমাত্রায় গ্যাসের আয়তন প্রসারণ সহগ বেশি?$q$,
   $q$["10°C", "30°C", "40°C", "50°C"]$q$::jsonb, 0, $q$প্রাথমিক আয়তনের সাপেক্ষে আদর্শ গ্যাসের সহগ 1/T।$q$, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G064$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 46,
+($q$SSC-PHY-06-G064$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 46,
   $q$নিচের কোনটি মোলার গ্যাস ধ্রুবক (R)-এর মান?$q$,
-  $q$["8.314 JK⁻¹ mol⁻¹", "1.38×10⁻²³ JK⁻¹ mol⁻¹", "6.023×10²³ JK⁻¹ mol⁻¹", "6.67×10⁻¹¹ Nm² kg⁻²"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+  $q$["8.314 JK⁻¹ mol⁻¹", "1.38×10⁻²³ JK⁻¹ mol⁻¹", "6.023×10²³ JK⁻¹ mol⁻¹", "6.67×10⁻¹¹ Nm² kg⁻²"]$q$::jsonb, 0, $q$R ≈ 8.314 J mol⁻¹ K⁻¹।$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-PHY-06-G065$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 47,
   $q$একটি আবদ্ধ পাত্রে 0.25 m³ আয়তনের গ্যাস রাখা আছে। গ্যাসের চাপ 27×10³ N m⁻² এবং তাপমাত্রা 40°C। গ্যাসের পরিমাণ নির্ণয় কর। (R=8.314 JK⁻¹ mol⁻¹)$q$,
   $q$["2.6 mol", "0.26 mol", "2.8 mol", "2 mol"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["কমলাপুর পূর্ব বাসাবো উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
@@ -156,9 +156,9 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G068$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Board & school"]$q$::jsonb, 50,
   $q$নিচের কোনটিকে সহজেই সংকুচিত করা যায়?$q$,
   $q$["কঠিন পদার্থ", "তরল পদার্থ", "গ্যাস", "বাষ্প"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G069$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school", "Model test"]$q$::jsonb, 51,
+($q$SSC-PHY-06-G069$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school", "Model test", "Test papers 2025"]$q$::jsonb, 51,
   $q$কেরোসিনের বাষ্পায়ন নিচের কোনটির ওপর নির্ভরশীল নয়?$q$,
-  $q$["ঘনত্ব", "ক্ষেত্রফল", "চাপ", "উষ্ণতা"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["ঘনত্ব", "ক্ষেত্রফল", "চাপ", "উষ্ণতা"]$q$::jsonb, 0, $q$ক্ষেত্রফল, চাপ ও তাপমাত্রা বাষ্পায়নের হারকে প্রভাবিত করে।$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G070$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 52,
   $q$কোন কঠিন পদার্থকে তাপ প্রয়োগ করে তরলে পরিণত করাকে কী বলে?$q$,
   $q$["তরল", "গলন", "কঠিন", "স্ফুটন"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -189,12 +189,12 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G079$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school"]$q$::jsonb, 61,
   $q$বায়ুতে কম পরিমাণ জলীয় বাষ্প থাকলে বাষ্পায়নের হার—$q$,
   $q$["ধীরে হবে", "দ্রুত হবে", "স্থির হবে", "সবকয়টি"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G080$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 62,
+($q$SSC-PHY-06-G080$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test", "Test papers 2025"]$q$::jsonb, 62,
   $q$আপেক্ষিক তাপের একক কোনটি?$q$,
-  $q$["JK⁻¹", "JkgK⁻¹", "kgJ⁻¹K⁻¹", "Jkg⁻¹K⁻¹"]$q$::jsonb, 3, $q$$q$, null, $q$[{"b": "Dhaka", "y": 2024}, {"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G081$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school"]$q$::jsonb, 63,
+  $q$["JK⁻¹", "JkgK⁻¹", "kgJ⁻¹K⁻¹", "Jkg⁻¹K⁻¹"]$q$::jsonb, 3, $q$s = Q/(mΔT)।$q$, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-06-G081$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school", "Test papers 2025", "Practice"]$q$::jsonb, 63,
   $q$সুপ্ততাপ কীসের পরিবর্তন ঘটায়?$q$,
-  $q$["তাপমাত্রার", "অবস্থার", "গলনাঙ্কের", "স্ফুটনাঙ্কের"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Mymensingh", "y": 2024}, {"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["তাপমাত্রার", "অবস্থার", "গলনাঙ্কের", "স্ফুটনাঙ্কের"]$q$::jsonb, 1, $q$সুপ্ততাপ অবস্থার পরিবর্তন ঘটায়।$q$, null, $q$[{"b": "Dhaka", "y": 2016}, {"b": "Mymensingh", "y": 2020}, {"b": "Barishal", "y": 2024}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G082$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 64,
   $q$আপেক্ষিক তাপ কী?$q$,
   $q$["বস্তুর বৈশিষ্ট্য", "বস্তুর উপাদানের বৈশিষ্ট্য", "তাপমাত্রার বৈশিষ্ট্য", "আয়তনের বৈশিষ্ট্য"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["খিলগাঁও সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
@@ -216,9 +216,9 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G088$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school"]$q$::jsonb, 70,
   $q$1 kg বরফের তাপমাত্রা 1 K বৃদ্ধি করতে কত তাপ লাগবে?$q$,
   $q$["4200 J", "2100 J", "2000 J", "1500 J"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "মতিঝিল উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G089$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 71,
+($q$SSC-PHY-06-G089$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school", "Practice"]$q$::jsonb, 71,
   $q$50 g ভরের বস্তুর তাপমাত্রা 80°C বৃদ্ধি করতে 1520 J তাপশক্তি প্রয়োগ করতে হলে, বস্তুটির আপেক্ষিক তাপ কত?$q$,
-  $q$["308 Jkg⁻¹K⁻¹", "380 Jkg⁻¹K⁻¹", "308 JK⁻¹", "380 JK⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  $q$["308 Jkg⁻¹K⁻¹", "380 Jkg⁻¹K⁻¹", "308 JK⁻¹", "380 JK⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-06-G090$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 72,
   $q$তাপধারণ ক্ষমতার একক কী?$q$,
   $q$["K⁻¹", "JK", "Jkg⁻¹K⁻¹", "JK⁻¹"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
@@ -237,9 +237,9 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G095$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 77,
   $q$1 kg লোহার তাপমাত্রা 1 K বাড়াতে কত তাপের প্রয়োজন?$q$,
   $q$["4.60 J", "46 J", "460 J", "0.46 J"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G096$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 78,
+($q$SSC-PHY-06-G096$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school", "Practice"]$q$::jsonb, 78,
   $q$30°C তাপমাত্রার 1 kg বিশুদ্ধ পানির তাপমাত্রা 1°C বাড়াতে কী পরিমাণ তাপের প্রয়োজন হবে?$q$,
-  $q$["3.9×10³ J", "1.26×10⁵ J", "1.228×10⁵ J", "4.2×10³ J"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["3.9×10³ J", "1.26×10⁵ J", "1.228×10⁵ J", "4.2×10³ J"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["আনসার ক্যাম্পসংলগ্ন পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-06-G097$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 79,
   $q$25°C তাপমাত্রার পানি এবং 60°C তাপমাত্রার পানিকে মিশ্রিত করলে নিচের কোনটি ঘটবে?$q$,
   $q$["25°C তাপমাত্রার পানি তাপ গ্রহণ করবে", "25°C তাপমাত্রার পানি তাপ বর্জন করবে", "60°C তাপমাত্রার পানি তাপ গ্রহণ করবে", "উভয় প্রকার পানির তাপমাত্রা অপরিবর্তিত থাকবে"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -270,9 +270,9 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-06-G106$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school"]$q$::jsonb, 88,
   $q$নিচের কোনটির চাপ বাড়লে গলনাঙ্ক কমে যায়?$q$,
   $q$["পিতল", "ঢালাই লোহা", "মোম", "বরফ"]$q$::jsonb, 3, $q$$q$, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G107$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school"]$q$::jsonb, 89,
+($q$SSC-PHY-06-G107$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 89,
   $q$নিচের কোনটি গলনাঙ্ক নির্ধারক নয়?$q$,
-  $q$["ঘনত্ব", "ভর", "তাপ", "চাপ"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["ঘনত্ব", "ভর", "তাপ", "চাপ"]$q$::jsonb, 1, $q$গলনাঙ্ক বস্তুর পরিমাণের উপর নির্ভর করে না।$q$, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G108$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school"]$q$::jsonb, 90,
   $q$চাপ দিয়ে কঠিন বস্তুকে তরলে পরিণত করেও চাপ হ্রাস করে আবার কঠিন অবস্থায় আনাকে কী বলে?$q$,
   $q$["ঘনীভবন", "গলন ও ঘনীভবন", "পুনঃশিলীভবন", "বাষ্পীভবন"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -297,7 +297,7 @@ ii. বস্তুর তাপ স্থির থাকে
 iii. বস্তুর তাপমাত্রা স্থির থাকে
 
 নিচের কোনটি সঠিক?$q$,
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবস্থান্তরে তাপমাত্রা স্থির থাকলেও তাপ আদান-প্রদান হয়।$q$, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবস্থান্তরে তাপমাত্রা স্থির থাকলেও তাপ আদান-প্রদান হয়।$q$, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-06-G111$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 93,
   $q$তাপ ও তাপমাত্রার ক্ষেত্রে—
 
@@ -456,9 +456,9 @@ iii. মিশ্রণের তাপমাত্রা θ=98.9°C
   $q$**উদ্দীপক:** 200 g বরফের তাপমাত্রা-সময় লেখচিত্র: A −5°C, B 0°C (2 min), C 0°C (8 min), D 100°C, DE অনুভূমিক।
 
 চিত্রের BC অংশের প্রয়োজনীয় তাপ কত?$q$,
-  $q$["420 J", "840 J", "33400 J", "66800 J"]$q$::jsonb, 3, $q$0.2 × 334000 = 66800 J।$q$, $q$samples/ch6/G125.png$q$, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G126$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Board & school", "Model test"]$q$::jsonb, 108,
-  $q$**উদ্দীপক:** 200 g বরফের তাপমাত্রা-সময় লেখচিত্র: A −5°C, B 0°C (2 min), C 0°C (8 min), D 100°C, DE অনুভূমিক।
+  $q$["420 J", "840 J", "33400 J", "66800 J"]$q$::jsonb, 3, $q$0.2 × 334000 = 66800 J।$q$, $q$samples/ch6/G125.png$q$, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-06-TP25-P182-Q13$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 108,
+  $q$*উদ্দীপকের লেখচিত্র লক্ষ করো।*
 
 লেখচিত্র অনুযায়ী—
 
@@ -466,16 +466,16 @@ i. BC ও DE অংশের তাপমাত্রার পার্থক�
 
 ii. AB অংশে প্রয়োজনীয় তাপ 2100 J
 
-iii. বরফ গলা পানিতে পরিণত হতে 6 min সময় লাগে
+iii. বরফ গলে পানি হতে 6 মিনিট সময় লাগে
 
 নিচের কোনটি সঠিক?$q$,
-  $q$["i", "i ও ii", "i ও iii", "ii ও iii"]$q$::jsonb, 1, $q$$q$, $q$samples/ch6/G125.png$q$, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$BC ও DE-তে ΔT=0; AB=0.2×2100×5=2100 J; BC=8−2=6 min।$q$, $q$samples/ch6/TP25-P182-HEAT.png$q$, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-06-G127$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 109,
   $q$**উদ্দীপক:** 100 g ভরের বরফকে তাপ প্রয়োগ করা হলো। লেখচিত্রে A −20°C, B ও C 0°C, D 100°C। বরফের আপেক্ষিক তাপ 2100 Jkg⁻¹K⁻¹।
 
 বরফের তাপমাত্রা 0°C এ উন্নীত হতে কত তাপের প্রয়োজন?$q$,
   $q$["420 J", "4200 J", "420000 J", "33400 J"]$q$::jsonb, 1, $q$Q = mcΔT = 0.1 kg × 2100 J kg⁻¹ K⁻¹ × 20 K = 4200 J$q$, $q$samples/ch6/G127.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G128$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school"]$q$::jsonb, 110,
+($q$SSC-PHY-06-G128$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Board & school", "Test papers 2025"]$q$::jsonb, 110,
   $q$**উদ্দীপক:** 100 g ভরের বরফকে তাপ প্রয়োগ করা হলো। লেখচিত্রে A −20°C, B ও C 0°C, D 100°C। বরফের আপেক্ষিক তাপ 2100 Jkg⁻¹K⁻¹।
 
 পদার্থের অণুসমূহের—
@@ -487,7 +487,7 @@ ii. BC অংশে বিভবশক্তি বৃদ্ধি পাচ্�
 iii. AB অংশে গতিশক্তি তাপমাত্রার সমানুপাতিক
 
 নিচের কোনটি সঠিক?$q$,
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$$q$, $q$samples/ch6/G127.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$BC-তে সুপ্ততাপে বিভবশক্তি বাড়ে; AB-তে পরম তাপমাত্রার সাথে গড় গতিশক্তি সম্পর্কিত।$q$, $q$samples/ch6/G127.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-06-G129$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Board & school"]$q$::jsonb, 111,
   $q$**উদ্দীপক:** পানি ও কেরোসিনে অদ্রবণীয় একটি কঠিন বস্তুর ভর 68 g এবং আয়তন 80 cm³। তাপমাত্রা 30°C বাড়ালে বস্তুটির আয়তন 80.015 cm³ হয়। পানির ঘনত্ব 1000 kg m⁻³ এবং কেরোসিনের ঘনত্ব 810 kg m⁻³।
 
@@ -716,85 +716,76 @@ iii. 336520 Jkg⁻¹
 ($q$SSC-PHY-06-G186$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 168,
   $q$আপেক্ষিক তাপ কোনটির সবচেয়ে কম?$q$,
   $q$["সীসা", "রূপা", "তামা", "পানি"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G187$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 169,
-  $q$সুপ্ততাপ পরিবর্তন ঘটায় কোনটির?$q$,
-  $q$["তাপমাত্রার", "অবস্থার", "চাপের", "তাপের"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G188$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 170,
+($q$SSC-PHY-06-G188$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 169,
   $q$সীসার আপেক্ষিক তাপ কত?$q$,
   $q$["510 Jkg⁻¹K⁻¹", "400 Jkg⁻¹K⁻¹", "230 Jkg⁻¹K⁻¹", "130 Jkg⁻¹K⁻¹"]$q$::jsonb, 3, $q$$q$, null, $q$[{"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G189$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 171,
+($q$SSC-PHY-06-G189$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 170,
   $q$বরফের আপেক্ষিক তাপ কত?$q$,
   $q$["4200 Jkg⁻¹K⁻¹", "2100 Jkg⁻¹K⁻¹", "2000 Jkg⁻¹K⁻¹", "3600000 Jkg⁻¹K⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G190$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 172,
+($q$SSC-PHY-06-G190$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 171,
   $q$নিচের কোনটির আপেক্ষিক তাপ 2000 Jkg⁻¹K⁻¹?$q$,
   $q$["কেরোসিন", "জলীয় বাষ্প", "বরফ", "পানি"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G191$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 173,
+($q$SSC-PHY-06-G191$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 172,
   $q$তামার আপেক্ষিক তাপ কত?$q$,
   $q$["2000 Jkg⁻¹K⁻¹", "400 Jkg⁻¹K⁻¹", "230 Jkg⁻¹K⁻¹", "130 Jkg⁻¹K⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G192$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 174,
+($q$SSC-PHY-06-G192$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 173,
   $q$গলনের আপেক্ষিক সুপ্ততাপের একক কোনটি?$q$,
   $q$["Jkg⁻¹", "JK⁻¹", "Jkg⁻¹K⁻¹", "JkgK⁻¹"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "বিসিআইসি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G193$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 175,
+($q$SSC-PHY-06-G193$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 174,
   $q$10 kg ভরের পানির তাপমাত্রা 1 K বাড়াতে কত তাপের প্রয়োজন?$q$,
   $q$["4.2×10⁴ J", "4.2×10³ J", "4.2×10⁵ J", "4.2×10² J"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-06-G194$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 176,
-  $q$5×10⁻² kg ভরের কোন বস্তুর তাপমাত্রা 20°C থেকে 100°C এ উন্নীত করতে 1520 J তাপের প্রয়োজন হয়। বস্তুটির আপেক্ষিক তাপ কত?$q$,
-  $q$["308 Jkg⁻¹K⁻¹", "380 Jkg⁻¹K⁻¹", "308 Jkg⁻¹", "380 Jkg⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G195$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 177,
+($q$SSC-PHY-06-G195$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 175,
   $q$তামা, জলীয় বাষ্প এবং পানির আপেক্ষিক তাপের অনুপাত কোনটি?$q$,
   $q$["1:10:19", "1:14:21", "2:12:21", "2:10:21"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল হাই স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G196$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 178,
+($q$SSC-PHY-06-G196$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 176,
   $q$তাপধারণ ক্ষমতার মাত্রা কোনটি?$q$,
   $q$["ML²T⁻²θ⁻¹", "ML²θ⁻¹", "L²T⁻²", "L²T⁻²θ⁻¹"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল, খুলনা"]$q$::jsonb),
-($q$SSC-PHY-06-G197$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 179,
+($q$SSC-PHY-06-G197$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 177,
   $q$জলীয়বাষ্পের আপেক্ষিক তাপ তামার আপেক্ষিক তাপের কত গুণ?$q$,
   $q$["2", "3", "4", "5"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-06-G198$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 180,
+($q$SSC-PHY-06-G198$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 178,
   $q$সুপ্ততাপ বস্তুর কী পরিবর্তন করে না?$q$,
   $q$["তাপ", "তাপমাত্রা", "তাপ ও তাপমাত্রা", "আন্তঃআণবিক বন্ধন"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["কিশোরগঞ্জ সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-06-G199$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 181,
+($q$SSC-PHY-06-G199$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 179,
   $q$2 kg বরফের তাপমাত্রা 1°C বাড়াতে কত জুল তাপের প্রয়োজন হবে?$q$,
   $q$["2100", "8400", "4200", "6300"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-06-G200$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice", "Model test"]$q$::jsonb, 182,
+($q$SSC-PHY-06-G200$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice", "Model test"]$q$::jsonb, 180,
   $q$কোন পদার্থের আপেক্ষিক তাপ 400 Jkg⁻¹K⁻¹?$q$,
   $q$["পানি", "সীসা", "রূপা", "তামা"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["সাতক্ষীরা সরকারি উচ্চ বিদ্যালয়, সাতক্ষীরা"]$q$::jsonb),
-($q$SSC-PHY-06-G201$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 183,
+($q$SSC-PHY-06-G201$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 181,
   $q$সমভরের পানি ও বরফের তাপমাত্রা একই পরিমাণ বৃদ্ধি করতে পানির তুলনায় বরফের কতগুণ তাপ দরকার?$q$,
   $q$["1/4", "1/2", "1", "2"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ হাইস্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G202$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 184,
+($q$SSC-PHY-06-G202$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 182,
   $q$ক্যালরিমিতির মূলনীতি কোনটি?$q$,
   $q$["গৃহীত তাপ > বর্জিত তাপ", "গৃহীত তাপ = বর্জিত তাপ", "গৃহীত তাপ < বর্জিত তাপ", "বর্জিত তাপ < গৃহীত তাপ"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Mymensingh", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G203$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 185,
+($q$SSC-PHY-06-G203$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 183,
   $q$−10°C তাপমাত্রায় 0.1 kg বরফকে 0°C তাপমাত্রায় পানিতে পরিণত করতে প্রয়োজনীয় তাপের পরিমাণ কত জুল?$q$,
   $q$["2100", "35700", "33600", "338100"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G204$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 186,
-  $q$30°C তাপমাত্রার 1 kg বিশুদ্ধ পানির তাপমাত্রা 31°C এ উন্নীত করতে কী পরিমাণ তাপের প্রয়োজন?$q$,
-  $q$["3.9×10³ J", "1.26×10⁵ J", "1.228×10⁵ J", "4.2×10³ J"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["আনসার ক্যাম্পসংলগ্ন পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G205$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 187,
+($q$SSC-PHY-06-G205$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 184,
   $q$1 kg জলীয় বাষ্পের তাপমাত্রা 1 K কমালে যে পরিমাণ তাপ নির্গত হয় তা দ্বারা 500 g তামার তাপমাত্রা কত বাড়ানো যাবে?$q$,
   $q$["5 K", "7 K", "10 K", "20 K"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, বগুড়া"]$q$::jsonb),
-($q$SSC-PHY-06-G206$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 188,
+($q$SSC-PHY-06-G206$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 185,
   $q$0.5 kg ভর বিশিষ্ট পানির তাপমাত্রা 1 K বৃদ্ধি করতে কত জুল তাপ লাগবে?$q$,
   $q$["420 J", "2100 J", "4200 J", "336000 J"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা", "পুলিশ লাইন মাধ্যমিক বিদ্যালয়, যশোর"]$q$::jsonb),
-($q$SSC-PHY-06-G207$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 189,
+($q$SSC-PHY-06-G207$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 186,
   $q$1 kg পানিকে 100°C তাপমাত্রায় জলীয় বাষ্পে পরিণত করতে কী পরিমাণ তাপের প্রয়োজন?$q$,
   $q$["2268000 J", "3.36×10⁵ J", "2.268×10³ J", "3368000 J"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["বিসিআইসি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G208$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 190,
+($q$SSC-PHY-06-G208$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 187,
   $q$100°C তাপমাত্রার 2 kg পানির বাষ্প 100°C তাপমাত্রার পানিতে পরিণত হওয়ার জন্য কী পরিমাণ তাপ বর্জন করবে?$q$,
   $q$["2268000 J", "4536000 J", "33600 J", "36000 J"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G209$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 191,
+($q$SSC-PHY-06-G209$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 188,
   $q$1500 g সীসার তাপমাত্রা 70°C বাড়াতে কত জুল তাপের প্রয়োজন হবে? সীসার তাপ 130 JK⁻¹kg⁻¹।$q$,
   $q$["13650", "1300 V", "13560", "13500"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-06-G210$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 192,
+($q$SSC-PHY-06-G210$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 189,
   $q$নিচের কোন পদার্থটির ওপর চাপ বৃদ্ধি করলে গলনাঙ্ক বাড়ে?$q$,
   $q$["বরফ", "ঢালাই লোহা", "মোম", "অ্যান্টিমনি"]$q$::jsonb, 2, $q$$q$, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G211$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 193,
+($q$SSC-PHY-06-G211$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 190,
   $q$কঠিন থেকে তরলে রূপান্তরের সময় যে সকল পদার্থের আয়তন হ্রাস পায় তাদের গলনাঙ্ক কখন কমে যায়?$q$,
   $q$["বল বাড়ালে", "ক্ষমতা কমালে", "শক্তি কমালে", "চাপ বাড়ালে"]$q$::jsonb, 3, $q$$q$, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G212$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 194,
+($q$SSC-PHY-06-G212$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 191,
   $q$চাপ বাড়ালে মোমের গলনাঙ্ক কেমন হয়?$q$,
   $q$["কমে", "বাড়ে", "অপরিবর্তিত থাকে", "চাপের ওপর নির্ভরশীল নয়"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G213$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 195,
+($q$SSC-PHY-06-G213$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 192,
   $q$পদার্থের তাপমাত্রিক ধর্ম ব্যবহার করা হয়—
 
 i. বৈদ্যুতিক বর্তনীর তারে
@@ -805,7 +796,7 @@ iii. অ্যালকোহল থার্মোমিটারে
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$q$, null, $q$[{"b": "Mymensingh", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G214$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 196,
+($q$SSC-PHY-06-G214$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 193,
   $q$কঠিন পদার্থের ক্ষেত্রে—
 
 i. কণাগুলো খুব কাছাকাছি থাকে
@@ -816,7 +807,7 @@ iii. কণাগুলো পাত্রের আকার ধারণ ক�
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-06-G215$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 197,
+($q$SSC-PHY-06-G215$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 194,
   $q$নিচের সম্পর্কগুলো লক্ষ্য কর—
 
 i. α=β/2=γ/2
@@ -827,7 +818,7 @@ iii. γ=3α
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G216$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 198,
+($q$SSC-PHY-06-G216$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 195,
   $q$হিমাঙ্ক হলো—
 
 i. 0°C
@@ -838,7 +829,7 @@ iii. 32°F
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$q$, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-06-G217$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 199,
+($q$SSC-PHY-06-G217$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 196,
   $q$সুমন একটি বাটিতে পানি নিয়ে টেবিলের ওপর রেখে দুদিন পর দেখল যে, বাটিতে পানি নেই। এ প্রক্রিয়াকে কী বলে?
 
 i. বাষ্পায়ন
@@ -849,7 +840,7 @@ iii. ঘনীভবন
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i", "i ও ii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$q$, null, $q$[{"b": "Mymensingh", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G218$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 200,
+($q$SSC-PHY-06-G218$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 197,
   $q$বাষ্পায়নের ক্ষেত্রে লক্ষণীয়—
 
 i. শূন্যস্থানে বাষ্পায়নের হার সর্বাধিক
@@ -860,7 +851,7 @@ iii. বায়ুমণ্ডলের চাপ বৃদ্ধিতে ব
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-06-G219$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 201,
+($q$SSC-PHY-06-G219$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Practice"]$q$::jsonb, 198,
   $q$কোনো বস্তুর তাপমাত্রা গলনাঙ্কে পৌঁছে যাওয়ার পরে যত তাপই দেওয়া হোক না কেন তাপমাত্রা বাড়ে না, কারণ—
 
 i. এই তাপ আসলে বস্তুর অবস্থান্তর ঘটাতে কাজে লাগে
@@ -871,137 +862,80 @@ iii. এই তাপ আসলে বস্তুর অণুগুলোর �
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G220$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 202,
+($q$SSC-PHY-06-G220$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 199,
   $q$**উদ্দীপক:** একটি ইস্পাত তারের দৈর্ঘ্য 100 m এবং তাপমাত্রা 20°C। তারটির তাপমাত্রা 50°C হলে এর দৈর্ঘ্য 0.033 m বৃদ্ধি পায়।
 
 ইস্পাতে কী ধরনের প্রসারণ ঘটেছে?$q$,
   $q$["দৈর্ঘ্য প্রসারণ", "ক্ষেত্র প্রসারণ", "আয়তন প্রসারণ", "দৈর্ঘ্য ও ক্ষেত্র প্রসারণ"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["বি এ এফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G221$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 203,
+($q$SSC-PHY-06-G221$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Practice"]$q$::jsonb, 200,
   $q$**উদ্দীপক:** একটি ইস্পাত তারের দৈর্ঘ্য 100 m এবং তাপমাত্রা 20°C। তারটির তাপমাত্রা 50°C হলে এর দৈর্ঘ্য 0.033 m বৃদ্ধি পায়।
 
 ইস্পাতের দৈর্ঘ্য প্রসারণ সহগ α হলে এর মান কত?$q$,
   $q$["6×10⁻¹¹ K⁻¹", "6×10⁻⁵ K⁻¹", "11×10⁻⁶ K⁻¹", "7×10⁻⁶ K⁻¹"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$["বি এ এফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G222$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 204,
+($q$SSC-PHY-06-G222$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 201,
   $q$**উদ্দীপক:** চিত্র: 10 kg বস্তু, আদি তাপমাত্রা 10°C, চূড়ান্ত তাপমাত্রা 14°C, তাপ (3000 J)।
 
 বস্তুটির তাপধারণ ক্ষমতা কত?$q$,
   $q$["600 Jkg⁻¹", "300 Jkg⁻¹", "200 Jkg⁻¹", "30 Jkg⁻¹"]$q$::jsonb, 0, $q$$q$, $q$samples/ch6/G222.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G223$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 205,
+($q$SSC-PHY-06-G223$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 202,
   $q$**উদ্দীপক:** চিত্র: 10 kg বস্তু, আদি তাপমাত্রা 10°C, চূড়ান্ত তাপমাত্রা 14°C, তাপ (3000 J)।
 
 বস্তুটির আপেক্ষিক তাপ কত?$q$,
   $q$["20 Jkg⁻¹K⁻¹", "60 Jkg⁻¹K⁻¹", "30 Jkg⁻¹K⁻¹", "13 Jkg⁻¹K⁻¹"]$q$::jsonb, 1, $q$$q$, $q$samples/ch6/G222.png$q$, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G224$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 206,
+($q$SSC-PHY-06-G224$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 203,
   $q$**উদ্দীপক:** 20°C তাপমাত্রার 0.1 kg টিনকে গলাতে চূড়ান্ত তাপমাত্রা 332°C।
 
 332°C তাপমাত্রায় গলাতে প্রয়োজনীয় তাপের পরিমাণ কত?$q$,
   $q$["4452 J", "4442 J", "6552 J", "2445 J"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$["গভঃ ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G225$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 207,
+($q$SSC-PHY-06-G225$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 204,
   $q$**উদ্দীপক:** 20°C তাপমাত্রার 0.1 kg টিনকে গলাতে চূড়ান্ত তাপমাত্রা 332°C।
 
 ঐ টিনের তাপধারণ ক্ষমতা কত?$q$,
   $q$["21 JK⁻¹", "210 JK⁻¹", "2100 JK⁻¹", "200 JK⁻¹"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$["গভঃ ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-06-G226$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 208,
+($q$SSC-PHY-06-G226$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 205,
   $q$**উদ্দীপক:** 5°C তাপমাত্রায় 5 kg পানিতে একখণ্ড গরম ধাতব তামা ডুবানো হলো। এতে পানির তাপমাত্রা বেড়ে 10°C হলো।
 
 উদ্দীপকের ধাতব পদার্থটির আপেক্ষিক তাপ কত?$q$,
   $q$["4200 Jkg⁻¹K⁻¹", "400 Jkg⁻¹K⁻¹", "2100 Jkg⁻¹K⁻¹", "230 Jkg⁻¹K⁻¹"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G227$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 209,
+($q$SSC-PHY-06-G227$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 206,
   $q$**উদ্দীপক:** 5°C তাপমাত্রায় 5 kg পানিতে একখণ্ড গরম ধাতব তামা ডুবানো হলো। এতে পানির তাপমাত্রা বেড়ে 10°C হলো।
 
 পানি কী পরিমাণ তাপশক্তি গ্রহণ করবে?$q$,
   $q$["10500 J", "105000 J", "42000 J", "2100 J"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G228$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 210,
+($q$SSC-PHY-06-G228$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Practice"]$q$::jsonb, 207,
   $q$**উদ্দীপক:** 5°C তাপমাত্রায় 5 kg পানিতে একখণ্ড গরম ধাতব তামা ডুবানো হলো। এতে পানির তাপমাত্রা বেড়ে 10°C হলো।
 
 ধাতব খণ্ডটির ভর 800 g হলে তার প্রাথমিক তাপমাত্রা কত ছিল?$q$,
   $q$["611 K", "200°C", "611°C", "312°F"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G229$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 211,
+($q$SSC-PHY-06-G229$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 208,
   $q$**উদ্দীপক:** ভিন্ন তাপমাত্রায় দুটি বস্তুকে তাপীয় সংস্পর্শে আনলে তাদের মধ্যে তাপের আদান-প্রদান ঘটে। বেশি তাপমাত্রার বস্তু তাপ বর্জন করে এবং কম তাপমাত্রার বস্তু তাপ গ্রহণ করে।
 
 বস্তুদ্বয়ের মধ্যে কতক্ষণ তাপের আদান-প্রদান ঘটবে?$q$,
   $q$["কম তাপমাত্রার বস্তুর তাপ বেশি না হওয়া পর্যন্ত", "বেশি তাপমাত্রার বস্তুর তাপ কম না হওয়া পর্যন্ত", "দুইটি বস্তুর তাপমাত্রা সমান না হওয়া পর্যন্ত", "কম তাপমাত্রার বস্তুর তাপমাত্রা বেশি না হওয়া পর্যন্ত"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-G230$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 212,
+($q$SSC-PHY-06-G230$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Practice"]$q$::jsonb, 209,
   $q$**উদ্দীপক:** ভিন্ন তাপমাত্রায় দুটি বস্তুকে তাপীয় সংস্পর্শে আনলে তাদের মধ্যে তাপের আদান-প্রদান ঘটে। বেশি তাপমাত্রার বস্তু তাপ বর্জন করে এবং কম তাপমাত্রার বস্তু তাপ গ্রহণ করে।
 
 উপরের তথ্য অনুসারে নিচের কোনটি সঠিক?$q$,
   $q$["গৃহীত তাপ > বর্জিত তাপ", "গৃহীত তাপ < বর্জিত তাপ", "বর্জিত তাপ = গৃহীত তাপ", "গৃহীত তাপ ≠ বর্জিত তাপ"]$q$::jsonb, 2, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-M01$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Model test"]$q$::jsonb, 213,
+($q$SSC-PHY-06-M01$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Model test"]$q$::jsonb, 210,
   $q$নিচের কোনটির কারণে অণুর গতি বেড়ে যায়?$q$,
   $q$["তাপ", "তাপমাত্রা", "বিভব শক্তি", "গলন"]$q$::jsonb, 0, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-M04$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Model test"]$q$::jsonb, 214,
+($q$SSC-PHY-06-M04$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Model test"]$q$::jsonb, 211,
   $q$পদার্থের তাপমাত্রিক ধর্ম কোনটি?$q$,
   $q$["ভর", "আয়তন", "দ্রবতা", "ঘনত্ব"]$q$::jsonb, 1, $q$$q$, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P032-Q14$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 215,
-  $q$নিচের কোন সম্পর্কটি সঠিক?$q$,
-  $q$["γ = 3β/2", "α = 3β", "β = 2γ", "γ = 2α"]$q$::jsonb, 0, $q$α:β:γ ≈ 1:2:3।$q$, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P032-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 216,
-  $q$আপেক্ষিক তাপের একক কোনটি?$q$,
-  $q$["J K⁻¹", "J kg K⁻¹", "kg J⁻¹ K⁻¹", "J kg⁻¹ K⁻¹"]$q$::jsonb, 3, $q$s = Q/(mΔT)।$q$, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P034-Q04$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 217,
-  $q$সুপ্ততাপ পদার্থের কোনটির পরিবর্তন ঘটায়?$q$,
-  $q$["চাপের", "তাপের", "তাপমাত্রার", "অবস্থার"]$q$::jsonb, 3, $q$সুপ্ততাপ অবস্থান্তরে ব্যবহৃত হয়।$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P034-Q11$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 218,
-  $q$কোনটি মোলার গ্যাস ধ্রুবক (R) এর মান?$q$,
-  $q$["8.134 J K⁻¹ mol⁻¹", "8.314 J K⁻¹ mol⁻¹", "8.431 J K⁻¹ mol⁻¹", "8.413 J K⁻¹ mol⁻¹"]$q$::jsonb, 1, $q$R ≈ 8.314 J mol⁻¹ K⁻¹।$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P034-Q13$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 219,
-  $q$কেরোসিনের বাষ্পায়ন নিচের কোনটির উপর নির্ভরশীল নয়?$q$,
-  $q$["ঘনত্ব", "ক্ষেত্রফল", "চাপ", "উষ্ণতা"]$q$::jsonb, 0, $q$ক্ষেত্রফল, চাপ ও তাপমাত্রা বাষ্পায়নের হারকে প্রভাবিত করে।$q$, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P036-Q04$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 220,
+($q$SSC-PHY-06-TP25-P036-Q04$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 212,
   $q$পদার্থের অভ্যন্তরস্থ অণুগুলোর গতিশক্তি কীরূপে প্রকাশ পায়?$q$,
   $q$["বিভব শক্তি", "রাসায়নিক শক্তি", "তাপ শক্তি", "আলোক শক্তি"]$q$::jsonb, 2, $q$পাঠ্যবইয়ের ধারণা অনুযায়ী অণুর তাপীয় গতির সঙ্গে তাপশক্তি সম্পর্কিত।$q$, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P038-Q10$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Test papers 2025"]$q$::jsonb, 221,
-  $q$**উদ্দীপক:** 100 gm ভরের বরফকে তাপ প্রয়োগ করা হলো; বরফের আপেক্ষিক তাপ 2100 J kg⁻¹ K⁻¹।
-
-পদার্থের অণুসমূহের—
-
-i. CD অংশের গতিশক্তি সবচেয়ে কম
-
-ii. BC অংশে বিভবশক্তি বৃদ্ধি পাচ্ছে
-
-iii. AB অংশে গতিশক্তি তাপমাত্রার সমানুপাতিক
-
-নিচের কোনটি সঠিক?$q$,
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$BC-তে সুপ্ততাপে বিভবশক্তি বাড়ে; AB-তে পরম তাপমাত্রার সাথে গড় গতিশক্তি সম্পর্কিত।$q$, $q$samples/ch6/TP25-P038-HEAT.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P040-Q19$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 222,
-  $q$সার্বজনীন গ্যাস ধ্রুবক (R) এর মান কত?$q$,
-  $q$["8.514 J K⁻¹ mol⁻¹", "4.414 J K⁻¹ mol⁻¹", "8.314 J K⁻¹ mol⁻¹", "8.214 J K⁻¹ mol⁻¹"]$q$::jsonb, 2, $q$R = 8.314 J mol⁻¹ K⁻¹।$q$, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P040-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 223,
-  $q$আপেক্ষিক তাপের একক কোনটি?$q$,
-  $q$["J kg⁻² K⁻¹", "J kg⁻¹ K⁻²", "J kg⁻² K⁻²", "J kg⁻¹ K⁻¹"]$q$::jsonb, 3, $q$s=Q/(mΔT)।$q$, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P042-Q05$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 224,
-  $q$নিচের কোন সম্পর্কটি সঠিক?$q$,
-  $q$["6α = 3β = 2γ", "α = 2β = 3γ", "β/3 = γ/2", "α/6 = γ/4"]$q$::jsonb, 0, $q$ক্ষুদ্র সমদিকীয় প্রসারণে β≈2α, γ≈3α।$q$, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P042-Q15$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 225,
-  $q$নিচের কোনটি গলনাঙ্ক নির্ণায়ক নয়?$q$,
-  $q$["ঘনত্ব", "ভর", "তাপ", "চাপ"]$q$::jsonb, 1, $q$গলনাঙ্ক বস্তুর পরিমাণের উপর নির্ভর করে না।$q$, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P044-Q16$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 226,
+($q$SSC-PHY-06-TP25-P044-Q16$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 213,
   $q$এক ক্যালরি = কত জুল?$q$,
-  $q$["0.24 J", "0.42 J", "4.2 J", "24 J"]$q$::jsonb, 2, $q$1 cal ≈ 4.2 J।$q$, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P048-Q15$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 227,
-  $q$সুপ্ততাপ কিসের পরিবর্তন ঘটায়?$q$,
-  $q$["তাপমাত্রার", "অবস্থার", "গলনাঙ্কের", "স্ফুটনাঙ্কের"]$q$::jsonb, 1, $q$সুপ্ততাপ অবস্থার পরিবর্তন ঘটায়।$q$, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P177-Q09$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 228,
-  $q$সুপ্ততাপের ক্ষেত্রে—
-
-i. পদার্থের অবস্থা পরিবর্তিত হয়
-
-ii. বস্তুর তাপ ধ্রুবক থাকে
-
-iii. বস্তুর তাপমাত্রা স্থির থাকে
-
-নিচের কোনটি সঠিক?$q$,
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$অবস্থান্তরে তাপমাত্রা স্থির থাকে।$q$, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P178-Q07$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 229,
-  $q$1 ক্যালরি = ?$q$,
-  $q$["0.24 J", "2.4 J", "4.2 J", "8.4 J"]$q$::jsonb, 2, $q$1 cal ≈4.2 J।$q$, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P178-Q08$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 230,
+  $q$["0.24 J", "0.42 J", "4.2 J", "24 J"]$q$::jsonb, 2, $q$1 cal ≈ 4.2 J।$q$, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
+($q$SSC-PHY-06-TP25-P178-Q08$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 214,
   $q$গ্যাসকে তরলে পরিণত করার প্রক্রিয়াকে বলে—$q$,
   $q$["ঘনীভবন", "স্ফুটন", "বাষ্পায়ন", "ঘনীভবন ও স্ফুটন উভয়ই"]$q$::jsonb, 0, $q$গ্যাস থেকে তরল = ঘনীভবন।$q$, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P179-Q05$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 231,
+($q$SSC-PHY-06-TP25-P179-Q05$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 215,
   $q$দৈর্ঘ্য প্রসারণ সহগের মাত্রা কোনটি?$q$,
   $q$["[LT⁻²]", "[MT⁻³]", "[MLT²]", "[Θ⁻¹]"]$q$::jsonb, 3, $q$সঠিক মাত্রা Θ⁻¹ (তাপমাত্রার বিপরীত)।$q$, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P179-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 232,
+($q$SSC-PHY-06-TP25-P179-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 216,
   $q$তাপমাত্রা হলো—
 
 i. তাপের নির্দেশক
@@ -1012,7 +946,7 @@ iii. বস্তুর তাপীয় অবস্থা
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$তাপমাত্রা তাপীয় অবস্থার নির্দেশক, মোট তাপের সাংখ্যিক মান নয়।$q$, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P179-Q25$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 233,
+($q$SSC-PHY-06-TP25-P179-Q25$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 217,
   $q$উপাদানের তাপমাত্রিক ধর্ম হলো—
 
 i. আয়তন
@@ -1023,34 +957,16 @@ iii. শক্তি
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$আয়তন ও বৈদ্যুতিক রোধ প্রচলিত তাপমাত্রিক ধর্ম।$q$, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P180-Q05$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 234,
+($q$SSC-PHY-06-TP25-P180-Q05$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 218,
   $q$আদর্শ গ্যাস সমীকরণে ধ্রুবক ‘R’ এর মান কত?$q$,
   $q$["8.413 J K⁻¹ mol⁻¹", "8.31 J K⁻² mol⁻¹", "8.314 J K⁻¹ mol⁻¹", "8.134 J K⁻¹ mol⁻¹"]$q$::jsonb, 2, $q$R=8.314 J mol⁻¹ K⁻¹।$q$, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P180-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 235,
+($q$SSC-PHY-06-TP25-P180-Q20$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Change of state and latent heat$q$, $q$["Test papers 2025"]$q$::jsonb, 219,
   $q$যে তাপ তাপমাত্রা অপরিবর্তিত রেখে তরলকে বাষ্পে রূপান্তরিত করে তাকে বলে—$q$,
   $q$["বাষ্পায়ন", "গলনের সুপ্ততাপ", "বাষ্পীভবনের সুপ্ততাপ", "ঘনীভবন"]$q$::jsonb, 2, $q$তরল থেকে বাষ্পে অবস্থান্তরের সুপ্ততাপ।$q$, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P181-Q06$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 236,
+($q$SSC-PHY-06-TP25-P181-Q06$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 220,
   $q$স্টিলের 1টি দণ্ডের ক্ষেত্রফল 68°F তাপমাত্রায় 30 m²। 120°C তাপমাত্রায় এর ক্ষেত্রফল বৃদ্ধি কত হবে? স্টিলের দৈর্ঘ্য প্রসারণ সহগ = 16.7 × 10⁻⁶ °C⁻¹।$q$,
   $q$["0.1 m²", "0.012 m²", "0.033 m²", "0.05 m²"]$q$::jsonb, 0, $q$68°F=20°C; ΔA≈30×2×16.7×10⁻⁶×100=0.1002 m²।$q$, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P182-Q12$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 237,
-  $q$*উদ্দীপকের লেখচিত্র লক্ষ করো।*
-
-লেখচিত্রে BC অংশে প্রয়োজনীয় তাপ কত?$q$,
-  $q$["420 J", "840 J", "33400 J", "67200 J"]$q$::jsonb, 3, $q$0.2×336000=67200 J।$q$, $q$samples/ch6/TP25-P182-HEAT.png$q$, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P182-Q13$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 238,
-  $q$*উদ্দীপকের লেখচিত্র লক্ষ করো।*
-
-লেখচিত্র অনুযায়ী—
-
-i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান
-
-ii. AB অংশে প্রয়োজনীয় তাপ 2100 J
-
-iii. বরফ গলে পানি হতে 6 মিনিট সময় লাগে
-
-নিচের কোনটি সঠিক?$q$,
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$BC ও DE-তে ΔT=0; AB=0.2×2100×5=2100 J; BC=8−2=6 min।$q$, $q$samples/ch6/TP25-P182-HEAT.png$q$, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P182-Q18$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 239,
+($q$SSC-PHY-06-TP25-P182-Q18$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 221,
   $q$দৈর্ঘ্য, ক্ষেত্র ও আয়তন প্রসারণ সহগের সম্পর্ক—
 
 i. 6α = 3β = 2λ
@@ -1061,10 +977,10 @@ iii. α = β/3 = λ/2
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$ক্ষুদ্র প্রসারণে α:β:λ=1:2:3।$q$, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P183-Q01$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 240,
+($q$SSC-PHY-06-TP25-P183-Q01$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 222,
   $q$গ্যাসকে তরলে রূপান্তর করা যায়—$q$,
   $q$["চাপ বাড়িয়ে", "চাপ কমিয়ে", "তাপমাত্রা বাড়িয়ে", "আয়তন বাড়িয়ে"]$q$::jsonb, 0, $q$উপযুক্ত তাপমাত্রায় চাপ বাড়িয়ে গ্যাসকে তরলে পরিণত করা যায়।$q$, null, $q$[]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P183-Q11$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Test papers 2025"]$q$::jsonb, 241,
+($q$SSC-PHY-06-TP25-P183-Q11$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Specific heat and calorimetry$q$, $q$["Test papers 2025"]$q$::jsonb, 223,
   $q$পাহাড়ের চূড়ায় রান্না করা কষ্টকর, কারণ—
 
 i. বায়ুচাপ কম
@@ -1075,15 +991,161 @@ iii. রান্নার উপাদান রান্নার জন্য
 
 নিচের কোনটি সঠিক?$q$,
   $q$["i", "ii", "i, ii", "i, iii"]$q$::jsonb, 3, $q$বায়ুচাপ কম, তাই পানির স্ফুটনাঙ্ক কম ও রান্নার তাপমাত্রা কম।$q$, null, $q$[]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P184-Q08$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 242,
+($q$SSC-PHY-06-TP25-P184-Q08$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Expansion$q$, $q$["Test papers 2025"]$q$::jsonb, 224,
   $q$একটি আয়তাকার লোহার ব্লকের আয়তন t₁ তাপমাত্রায় V₁ হয়। তাপমাত্রা t₂ পর্যন্ত বৃদ্ধি করায় এর আয়তন V₂ হয়। যদি লোহার দৈর্ঘ্য প্রসারণ সহগ α হয়, তাহলে আয়তন V₁ হবে—$q$,
   $q$["V₂[1+α(t₂−t₁)]", "V₂/[1+3α(t₂−t₁)]", "3V₂α(t₂−t₁)", "[1+α(t₂−t₁)]/V₂"]$q$::jsonb, 1, $q$V₂≈V₁[1+3α(t₂−t₁)]।$q$, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-06-TP25-P184-Q11$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 243,
+($q$SSC-PHY-06-TP25-P184-Q11$q$, 'SSC', 'Physics', 6, $q$বস্তুর ওপর তাপের প্রভাব$q$, $q$Heat and temperature$q$, $q$["Test papers 2025"]$q$::jsonb, 225,
   $q$দেশে ধাতব পাইপে পানি পরিবহন করা হয়, সেগুলো মাঝে মাঝে শীতকালে ফেটে যায়। এর কারণ—$q$,
   $q$["পানি জমে বরফ হলে প্রসারিত হয়", "ধাতু পানির চেয়ে বেশি সংকুচিত হয়", "পাইপের বাইরের অংশ ভেতরের চেয়ে বেশি সংকুচিত হয়", "ধাতু পানির চেয়ে বেশি প্রসারিত হয়"]$q$::jsonb, 0, $q$পানি বরফে পরিণত হলে আয়তন বাড়ে।$q$, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
   explanation = excluded.explanation, image_url = excluded.image_url, boards = excluded.boards, schools = excluded.schools;
+-- keep students' practice on a merged repeat: move it onto the question that is kept
+-- (an answer already given on the kept question is not overwritten)
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G041$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P032-Q14$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G042$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P042-Q05$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G080$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P032-Q20$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G080$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 0 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P040-Q20$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G069$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P034-Q13$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G081$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P048-Q15$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G081$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-06-G187$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G081$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 0 when 3 then 1 end as p) x where item_id = $q$SSC-PHY-06-TP25-P034-Q04$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G107$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P042-Q15$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G110$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P177-Q09$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G128$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P038-Q10$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G062$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P040-Q19$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G064$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 1 when 1 then 0 when 2 then 1 when 3 then 1 end as p) x where item_id = $q$SSC-PHY-06-TP25-P034-Q11$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G096$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-G204$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G089$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-06-G194$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-G125$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-06-TP25-P182-Q12$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-TP25-P182-Q13$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 3 when 2 then 1 when 3 then 2 end as p) x where item_id = $q$SSC-PHY-06-G126$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-06-TP25-P044-Q16$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 2 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-06-TP25-P178-Q07$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
 -- remove Chapter 6 questions that are no longer in this file (e.g. merged repeats)
-delete from public.bank_items where subject = 'Physics' and chapter_no = 6 and id not in ($q$SSC-PHY-06-G019$q$, $q$SSC-PHY-06-G020$q$, $q$SSC-PHY-06-G021$q$, $q$SSC-PHY-06-G022$q$, $q$SSC-PHY-06-G023$q$, $q$SSC-PHY-06-G024$q$, $q$SSC-PHY-06-G025$q$, $q$SSC-PHY-06-G026$q$, $q$SSC-PHY-06-G027$q$, $q$SSC-PHY-06-G028$q$, $q$SSC-PHY-06-G029$q$, $q$SSC-PHY-06-G030$q$, $q$SSC-PHY-06-G031$q$, $q$SSC-PHY-06-G032$q$, $q$SSC-PHY-06-G033$q$, $q$SSC-PHY-06-G034$q$, $q$SSC-PHY-06-G035$q$, $q$SSC-PHY-06-G036$q$, $q$SSC-PHY-06-G037$q$, $q$SSC-PHY-06-G038$q$, $q$SSC-PHY-06-G039$q$, $q$SSC-PHY-06-G040$q$, $q$SSC-PHY-06-G041$q$, $q$SSC-PHY-06-G042$q$, $q$SSC-PHY-06-G043$q$, $q$SSC-PHY-06-G044$q$, $q$SSC-PHY-06-G045$q$, $q$SSC-PHY-06-G046$q$, $q$SSC-PHY-06-G047$q$, $q$SSC-PHY-06-G048$q$, $q$SSC-PHY-06-G049$q$, $q$SSC-PHY-06-G050$q$, $q$SSC-PHY-06-G051$q$, $q$SSC-PHY-06-G052$q$, $q$SSC-PHY-06-G053$q$, $q$SSC-PHY-06-G054$q$, $q$SSC-PHY-06-G055$q$, $q$SSC-PHY-06-G056$q$, $q$SSC-PHY-06-G057$q$, $q$SSC-PHY-06-G058$q$, $q$SSC-PHY-06-G059$q$, $q$SSC-PHY-06-G060$q$, $q$SSC-PHY-06-G061$q$, $q$SSC-PHY-06-G062$q$, $q$SSC-PHY-06-G063$q$, $q$SSC-PHY-06-G064$q$, $q$SSC-PHY-06-G065$q$, $q$SSC-PHY-06-G066$q$, $q$SSC-PHY-06-G067$q$, $q$SSC-PHY-06-G068$q$, $q$SSC-PHY-06-G069$q$, $q$SSC-PHY-06-G070$q$, $q$SSC-PHY-06-G071$q$, $q$SSC-PHY-06-G072$q$, $q$SSC-PHY-06-G073$q$, $q$SSC-PHY-06-G074$q$, $q$SSC-PHY-06-G075$q$, $q$SSC-PHY-06-G076$q$, $q$SSC-PHY-06-G077$q$, $q$SSC-PHY-06-G078$q$, $q$SSC-PHY-06-G079$q$, $q$SSC-PHY-06-G080$q$, $q$SSC-PHY-06-G081$q$, $q$SSC-PHY-06-G082$q$, $q$SSC-PHY-06-G083$q$, $q$SSC-PHY-06-G084$q$, $q$SSC-PHY-06-G085$q$, $q$SSC-PHY-06-G086$q$, $q$SSC-PHY-06-G087$q$, $q$SSC-PHY-06-G088$q$, $q$SSC-PHY-06-G089$q$, $q$SSC-PHY-06-G090$q$, $q$SSC-PHY-06-G091$q$, $q$SSC-PHY-06-G092$q$, $q$SSC-PHY-06-G093$q$, $q$SSC-PHY-06-G094$q$, $q$SSC-PHY-06-G095$q$, $q$SSC-PHY-06-G096$q$, $q$SSC-PHY-06-G097$q$, $q$SSC-PHY-06-G098$q$, $q$SSC-PHY-06-G099$q$, $q$SSC-PHY-06-G100$q$, $q$SSC-PHY-06-G101$q$, $q$SSC-PHY-06-G102$q$, $q$SSC-PHY-06-G103$q$, $q$SSC-PHY-06-G104$q$, $q$SSC-PHY-06-G105$q$, $q$SSC-PHY-06-G106$q$, $q$SSC-PHY-06-G107$q$, $q$SSC-PHY-06-G108$q$, $q$SSC-PHY-06-G109$q$, $q$SSC-PHY-06-G110$q$, $q$SSC-PHY-06-G111$q$, $q$SSC-PHY-06-G112$q$, $q$SSC-PHY-06-G113$q$, $q$SSC-PHY-06-G114$q$, $q$SSC-PHY-06-G115$q$, $q$SSC-PHY-06-G116$q$, $q$SSC-PHY-06-G117$q$, $q$SSC-PHY-06-G118$q$, $q$SSC-PHY-06-G119$q$, $q$SSC-PHY-06-G120$q$, $q$SSC-PHY-06-G121$q$, $q$SSC-PHY-06-G122$q$, $q$SSC-PHY-06-G123$q$, $q$SSC-PHY-06-G124$q$, $q$SSC-PHY-06-G125$q$, $q$SSC-PHY-06-G126$q$, $q$SSC-PHY-06-G127$q$, $q$SSC-PHY-06-G128$q$, $q$SSC-PHY-06-G129$q$, $q$SSC-PHY-06-G130$q$, $q$SSC-PHY-06-G131$q$, $q$SSC-PHY-06-G132$q$, $q$SSC-PHY-06-G133$q$, $q$SSC-PHY-06-G134$q$, $q$SSC-PHY-06-G135$q$, $q$SSC-PHY-06-G136$q$, $q$SSC-PHY-06-G137$q$, $q$SSC-PHY-06-G138$q$, $q$SSC-PHY-06-G139$q$, $q$SSC-PHY-06-G140$q$, $q$SSC-PHY-06-G141$q$, $q$SSC-PHY-06-G142$q$, $q$SSC-PHY-06-G143$q$, $q$SSC-PHY-06-G144$q$, $q$SSC-PHY-06-G145$q$, $q$SSC-PHY-06-G146$q$, $q$SSC-PHY-06-G147$q$, $q$SSC-PHY-06-G148$q$, $q$SSC-PHY-06-G149$q$, $q$SSC-PHY-06-G150$q$, $q$SSC-PHY-06-G151$q$, $q$SSC-PHY-06-G152$q$, $q$SSC-PHY-06-G153$q$, $q$SSC-PHY-06-G154$q$, $q$SSC-PHY-06-G155$q$, $q$SSC-PHY-06-G156$q$, $q$SSC-PHY-06-G157$q$, $q$SSC-PHY-06-G158$q$, $q$SSC-PHY-06-G159$q$, $q$SSC-PHY-06-G160$q$, $q$SSC-PHY-06-G161$q$, $q$SSC-PHY-06-G162$q$, $q$SSC-PHY-06-G163$q$, $q$SSC-PHY-06-G164$q$, $q$SSC-PHY-06-G165$q$, $q$SSC-PHY-06-G166$q$, $q$SSC-PHY-06-G167$q$, $q$SSC-PHY-06-G168$q$, $q$SSC-PHY-06-G169$q$, $q$SSC-PHY-06-G170$q$, $q$SSC-PHY-06-G171$q$, $q$SSC-PHY-06-G172$q$, $q$SSC-PHY-06-G173$q$, $q$SSC-PHY-06-G174$q$, $q$SSC-PHY-06-G175$q$, $q$SSC-PHY-06-G176$q$, $q$SSC-PHY-06-G177$q$, $q$SSC-PHY-06-G178$q$, $q$SSC-PHY-06-G179$q$, $q$SSC-PHY-06-G180$q$, $q$SSC-PHY-06-G181$q$, $q$SSC-PHY-06-G182$q$, $q$SSC-PHY-06-G183$q$, $q$SSC-PHY-06-G184$q$, $q$SSC-PHY-06-G185$q$, $q$SSC-PHY-06-G186$q$, $q$SSC-PHY-06-G187$q$, $q$SSC-PHY-06-G188$q$, $q$SSC-PHY-06-G189$q$, $q$SSC-PHY-06-G190$q$, $q$SSC-PHY-06-G191$q$, $q$SSC-PHY-06-G192$q$, $q$SSC-PHY-06-G193$q$, $q$SSC-PHY-06-G194$q$, $q$SSC-PHY-06-G195$q$, $q$SSC-PHY-06-G196$q$, $q$SSC-PHY-06-G197$q$, $q$SSC-PHY-06-G198$q$, $q$SSC-PHY-06-G199$q$, $q$SSC-PHY-06-G200$q$, $q$SSC-PHY-06-G201$q$, $q$SSC-PHY-06-G202$q$, $q$SSC-PHY-06-G203$q$, $q$SSC-PHY-06-G204$q$, $q$SSC-PHY-06-G205$q$, $q$SSC-PHY-06-G206$q$, $q$SSC-PHY-06-G207$q$, $q$SSC-PHY-06-G208$q$, $q$SSC-PHY-06-G209$q$, $q$SSC-PHY-06-G210$q$, $q$SSC-PHY-06-G211$q$, $q$SSC-PHY-06-G212$q$, $q$SSC-PHY-06-G213$q$, $q$SSC-PHY-06-G214$q$, $q$SSC-PHY-06-G215$q$, $q$SSC-PHY-06-G216$q$, $q$SSC-PHY-06-G217$q$, $q$SSC-PHY-06-G218$q$, $q$SSC-PHY-06-G219$q$, $q$SSC-PHY-06-G220$q$, $q$SSC-PHY-06-G221$q$, $q$SSC-PHY-06-G222$q$, $q$SSC-PHY-06-G223$q$, $q$SSC-PHY-06-G224$q$, $q$SSC-PHY-06-G225$q$, $q$SSC-PHY-06-G226$q$, $q$SSC-PHY-06-G227$q$, $q$SSC-PHY-06-G228$q$, $q$SSC-PHY-06-G229$q$, $q$SSC-PHY-06-G230$q$, $q$SSC-PHY-06-M01$q$, $q$SSC-PHY-06-M04$q$, $q$SSC-PHY-06-TP25-P032-Q14$q$, $q$SSC-PHY-06-TP25-P032-Q20$q$, $q$SSC-PHY-06-TP25-P034-Q04$q$, $q$SSC-PHY-06-TP25-P034-Q11$q$, $q$SSC-PHY-06-TP25-P034-Q13$q$, $q$SSC-PHY-06-TP25-P036-Q04$q$, $q$SSC-PHY-06-TP25-P038-Q10$q$, $q$SSC-PHY-06-TP25-P040-Q19$q$, $q$SSC-PHY-06-TP25-P040-Q20$q$, $q$SSC-PHY-06-TP25-P042-Q05$q$, $q$SSC-PHY-06-TP25-P042-Q15$q$, $q$SSC-PHY-06-TP25-P044-Q16$q$, $q$SSC-PHY-06-TP25-P048-Q15$q$, $q$SSC-PHY-06-TP25-P177-Q09$q$, $q$SSC-PHY-06-TP25-P178-Q07$q$, $q$SSC-PHY-06-TP25-P178-Q08$q$, $q$SSC-PHY-06-TP25-P179-Q05$q$, $q$SSC-PHY-06-TP25-P179-Q20$q$, $q$SSC-PHY-06-TP25-P179-Q25$q$, $q$SSC-PHY-06-TP25-P180-Q05$q$, $q$SSC-PHY-06-TP25-P180-Q20$q$, $q$SSC-PHY-06-TP25-P181-Q06$q$, $q$SSC-PHY-06-TP25-P182-Q12$q$, $q$SSC-PHY-06-TP25-P182-Q13$q$, $q$SSC-PHY-06-TP25-P182-Q18$q$, $q$SSC-PHY-06-TP25-P183-Q01$q$, $q$SSC-PHY-06-TP25-P183-Q11$q$, $q$SSC-PHY-06-TP25-P184-Q08$q$, $q$SSC-PHY-06-TP25-P184-Q11$q$);
+delete from public.bank_items where subject = 'Physics' and chapter_no = 6 and id not in ($q$SSC-PHY-06-G019$q$, $q$SSC-PHY-06-G020$q$, $q$SSC-PHY-06-G021$q$, $q$SSC-PHY-06-G022$q$, $q$SSC-PHY-06-G023$q$, $q$SSC-PHY-06-G024$q$, $q$SSC-PHY-06-G025$q$, $q$SSC-PHY-06-G026$q$, $q$SSC-PHY-06-G027$q$, $q$SSC-PHY-06-G028$q$, $q$SSC-PHY-06-G029$q$, $q$SSC-PHY-06-G030$q$, $q$SSC-PHY-06-G031$q$, $q$SSC-PHY-06-G032$q$, $q$SSC-PHY-06-G033$q$, $q$SSC-PHY-06-G034$q$, $q$SSC-PHY-06-G035$q$, $q$SSC-PHY-06-G036$q$, $q$SSC-PHY-06-G037$q$, $q$SSC-PHY-06-G038$q$, $q$SSC-PHY-06-G039$q$, $q$SSC-PHY-06-G040$q$, $q$SSC-PHY-06-G041$q$, $q$SSC-PHY-06-G042$q$, $q$SSC-PHY-06-G043$q$, $q$SSC-PHY-06-G044$q$, $q$SSC-PHY-06-G045$q$, $q$SSC-PHY-06-G046$q$, $q$SSC-PHY-06-G047$q$, $q$SSC-PHY-06-G048$q$, $q$SSC-PHY-06-G049$q$, $q$SSC-PHY-06-G050$q$, $q$SSC-PHY-06-G051$q$, $q$SSC-PHY-06-G052$q$, $q$SSC-PHY-06-G053$q$, $q$SSC-PHY-06-G054$q$, $q$SSC-PHY-06-G055$q$, $q$SSC-PHY-06-G056$q$, $q$SSC-PHY-06-G057$q$, $q$SSC-PHY-06-G058$q$, $q$SSC-PHY-06-G059$q$, $q$SSC-PHY-06-G060$q$, $q$SSC-PHY-06-G061$q$, $q$SSC-PHY-06-G062$q$, $q$SSC-PHY-06-G063$q$, $q$SSC-PHY-06-G064$q$, $q$SSC-PHY-06-G065$q$, $q$SSC-PHY-06-G066$q$, $q$SSC-PHY-06-G067$q$, $q$SSC-PHY-06-G068$q$, $q$SSC-PHY-06-G069$q$, $q$SSC-PHY-06-G070$q$, $q$SSC-PHY-06-G071$q$, $q$SSC-PHY-06-G072$q$, $q$SSC-PHY-06-G073$q$, $q$SSC-PHY-06-G074$q$, $q$SSC-PHY-06-G075$q$, $q$SSC-PHY-06-G076$q$, $q$SSC-PHY-06-G077$q$, $q$SSC-PHY-06-G078$q$, $q$SSC-PHY-06-G079$q$, $q$SSC-PHY-06-G080$q$, $q$SSC-PHY-06-G081$q$, $q$SSC-PHY-06-G082$q$, $q$SSC-PHY-06-G083$q$, $q$SSC-PHY-06-G084$q$, $q$SSC-PHY-06-G085$q$, $q$SSC-PHY-06-G086$q$, $q$SSC-PHY-06-G087$q$, $q$SSC-PHY-06-G088$q$, $q$SSC-PHY-06-G089$q$, $q$SSC-PHY-06-G090$q$, $q$SSC-PHY-06-G091$q$, $q$SSC-PHY-06-G092$q$, $q$SSC-PHY-06-G093$q$, $q$SSC-PHY-06-G094$q$, $q$SSC-PHY-06-G095$q$, $q$SSC-PHY-06-G096$q$, $q$SSC-PHY-06-G097$q$, $q$SSC-PHY-06-G098$q$, $q$SSC-PHY-06-G099$q$, $q$SSC-PHY-06-G100$q$, $q$SSC-PHY-06-G101$q$, $q$SSC-PHY-06-G102$q$, $q$SSC-PHY-06-G103$q$, $q$SSC-PHY-06-G104$q$, $q$SSC-PHY-06-G105$q$, $q$SSC-PHY-06-G106$q$, $q$SSC-PHY-06-G107$q$, $q$SSC-PHY-06-G108$q$, $q$SSC-PHY-06-G109$q$, $q$SSC-PHY-06-G110$q$, $q$SSC-PHY-06-G111$q$, $q$SSC-PHY-06-G112$q$, $q$SSC-PHY-06-G113$q$, $q$SSC-PHY-06-G114$q$, $q$SSC-PHY-06-G115$q$, $q$SSC-PHY-06-G116$q$, $q$SSC-PHY-06-G117$q$, $q$SSC-PHY-06-G118$q$, $q$SSC-PHY-06-G119$q$, $q$SSC-PHY-06-G120$q$, $q$SSC-PHY-06-G121$q$, $q$SSC-PHY-06-G122$q$, $q$SSC-PHY-06-G123$q$, $q$SSC-PHY-06-G124$q$, $q$SSC-PHY-06-G125$q$, $q$SSC-PHY-06-TP25-P182-Q13$q$, $q$SSC-PHY-06-G127$q$, $q$SSC-PHY-06-G128$q$, $q$SSC-PHY-06-G129$q$, $q$SSC-PHY-06-G130$q$, $q$SSC-PHY-06-G131$q$, $q$SSC-PHY-06-G132$q$, $q$SSC-PHY-06-G133$q$, $q$SSC-PHY-06-G134$q$, $q$SSC-PHY-06-G135$q$, $q$SSC-PHY-06-G136$q$, $q$SSC-PHY-06-G137$q$, $q$SSC-PHY-06-G138$q$, $q$SSC-PHY-06-G139$q$, $q$SSC-PHY-06-G140$q$, $q$SSC-PHY-06-G141$q$, $q$SSC-PHY-06-G142$q$, $q$SSC-PHY-06-G143$q$, $q$SSC-PHY-06-G144$q$, $q$SSC-PHY-06-G145$q$, $q$SSC-PHY-06-G146$q$, $q$SSC-PHY-06-G147$q$, $q$SSC-PHY-06-G148$q$, $q$SSC-PHY-06-G149$q$, $q$SSC-PHY-06-G150$q$, $q$SSC-PHY-06-G151$q$, $q$SSC-PHY-06-G152$q$, $q$SSC-PHY-06-G153$q$, $q$SSC-PHY-06-G154$q$, $q$SSC-PHY-06-G155$q$, $q$SSC-PHY-06-G156$q$, $q$SSC-PHY-06-G157$q$, $q$SSC-PHY-06-G158$q$, $q$SSC-PHY-06-G159$q$, $q$SSC-PHY-06-G160$q$, $q$SSC-PHY-06-G161$q$, $q$SSC-PHY-06-G162$q$, $q$SSC-PHY-06-G163$q$, $q$SSC-PHY-06-G164$q$, $q$SSC-PHY-06-G165$q$, $q$SSC-PHY-06-G166$q$, $q$SSC-PHY-06-G167$q$, $q$SSC-PHY-06-G168$q$, $q$SSC-PHY-06-G169$q$, $q$SSC-PHY-06-G170$q$, $q$SSC-PHY-06-G171$q$, $q$SSC-PHY-06-G172$q$, $q$SSC-PHY-06-G173$q$, $q$SSC-PHY-06-G174$q$, $q$SSC-PHY-06-G175$q$, $q$SSC-PHY-06-G176$q$, $q$SSC-PHY-06-G177$q$, $q$SSC-PHY-06-G178$q$, $q$SSC-PHY-06-G179$q$, $q$SSC-PHY-06-G180$q$, $q$SSC-PHY-06-G181$q$, $q$SSC-PHY-06-G182$q$, $q$SSC-PHY-06-G183$q$, $q$SSC-PHY-06-G184$q$, $q$SSC-PHY-06-G185$q$, $q$SSC-PHY-06-G186$q$, $q$SSC-PHY-06-G188$q$, $q$SSC-PHY-06-G189$q$, $q$SSC-PHY-06-G190$q$, $q$SSC-PHY-06-G191$q$, $q$SSC-PHY-06-G192$q$, $q$SSC-PHY-06-G193$q$, $q$SSC-PHY-06-G195$q$, $q$SSC-PHY-06-G196$q$, $q$SSC-PHY-06-G197$q$, $q$SSC-PHY-06-G198$q$, $q$SSC-PHY-06-G199$q$, $q$SSC-PHY-06-G200$q$, $q$SSC-PHY-06-G201$q$, $q$SSC-PHY-06-G202$q$, $q$SSC-PHY-06-G203$q$, $q$SSC-PHY-06-G205$q$, $q$SSC-PHY-06-G206$q$, $q$SSC-PHY-06-G207$q$, $q$SSC-PHY-06-G208$q$, $q$SSC-PHY-06-G209$q$, $q$SSC-PHY-06-G210$q$, $q$SSC-PHY-06-G211$q$, $q$SSC-PHY-06-G212$q$, $q$SSC-PHY-06-G213$q$, $q$SSC-PHY-06-G214$q$, $q$SSC-PHY-06-G215$q$, $q$SSC-PHY-06-G216$q$, $q$SSC-PHY-06-G217$q$, $q$SSC-PHY-06-G218$q$, $q$SSC-PHY-06-G219$q$, $q$SSC-PHY-06-G220$q$, $q$SSC-PHY-06-G221$q$, $q$SSC-PHY-06-G222$q$, $q$SSC-PHY-06-G223$q$, $q$SSC-PHY-06-G224$q$, $q$SSC-PHY-06-G225$q$, $q$SSC-PHY-06-G226$q$, $q$SSC-PHY-06-G227$q$, $q$SSC-PHY-06-G228$q$, $q$SSC-PHY-06-G229$q$, $q$SSC-PHY-06-G230$q$, $q$SSC-PHY-06-M01$q$, $q$SSC-PHY-06-M04$q$, $q$SSC-PHY-06-TP25-P036-Q04$q$, $q$SSC-PHY-06-TP25-P044-Q16$q$, $q$SSC-PHY-06-TP25-P178-Q08$q$, $q$SSC-PHY-06-TP25-P179-Q05$q$, $q$SSC-PHY-06-TP25-P179-Q20$q$, $q$SSC-PHY-06-TP25-P179-Q25$q$, $q$SSC-PHY-06-TP25-P180-Q05$q$, $q$SSC-PHY-06-TP25-P180-Q20$q$, $q$SSC-PHY-06-TP25-P181-Q06$q$, $q$SSC-PHY-06-TP25-P182-Q18$q$, $q$SSC-PHY-06-TP25-P183-Q01$q$, $q$SSC-PHY-06-TP25-P183-Q11$q$, $q$SSC-PHY-06-TP25-P184-Q08$q$, $q$SSC-PHY-06-TP25-P184-Q11$q$);

@@ -17,7 +17,7 @@ These were flagged when the questions were typed, or had no answer key. They are
 | G120 | মাটির আপেক্ষিক তাপ 800 Jkg⁻¹K⁻¹ বলতে বুঝায়— i. 1 kg মাটির তাপমাত্রা 1 K বাড়াতে 800 J তাপ | ক | Statement iii is incomplete/ambiguous as printed; retain original image. |
 | G121 | তামার আপেক্ষিক তাপ 400 Jkg⁻¹K⁻¹ এবং রূপার আপেক্ষিক তাপ 230 Jkg⁻¹K⁻¹। এই তথ্যের আলোকে সিদ্ধ | ক | Statement ii does not specify equal mass; printed key retained. |
 | G124 | 50°C তাপমাত্রার, 230 Jkg⁻¹K⁻¹ আপেক্ষিক তাপবিশিষ্ট 1 kg ভরের একটি বস্তুকে 100°C তাপমাত্রার  | ঘ | Printed key appears ঘ; statement ii uses 2 kg despite stem specifying 1 kg, and statement iii is inconsistent with the stated 1 kg. Review before use. |
-| G126 | লেখচিত্র অনুযায়ী— i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান; ii. AB অংশে প্রয়োজনীয় তাপ  | খ | Printed key excludes iii. Timing wording ambiguous (melting interval 6 min, total from A 8 min). |
+| G126 | লেখচিত্র অনুযায়ী— i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান; ii. AB অংশে প্রয়োজনীয় তাপ  | খ | Merged into TP25-P182-Q13 (same statements). All three are true, so that question's key ঘ (i, ii ও iii) is the one kept. |
 | G127 | বরফের তাপমাত্রা 0°C এ উন্নীত হতে কত তাপের প্রয়োজন? | খ | No circled answer visible. Printed explanation gives 4200 J; option units appear inconsistent. → Key set to খ; option units corrected to J. |
 | G133 | বরফ-খণ্ডটির আয়তন কত? | ক | Distractor units/exponents should be checked against screenshot. |
 | G135 | বরফ গলানোর জন্য প্রয়োজনীয় তাপ কত? | ঘ | Option ঘ is 1670000 J; explanation appears to print a different result. Retained source. |
@@ -39,7 +39,7 @@ These were flagged when the questions were typed, or had no answer key. They are
 | G223 | বস্তুটির আপেক্ষিক তাপ কত? | খ | Same diagram gives 75 J/(kg K), absent in options. Printed key retained. |
 | G224 | 332°C তাপমাত্রায় গলাতে প্রয়োজনীয় তাপের পরিমাণ কত? | গ | Wording about melting tin versus sensible heating is inconsistent; key retained. |
 | M04 | পদার্থের তাপমাত্রিক ধর্ম কোনটি? | খ | Option গ reading may be uncertain. |
-| TP25-P042-Q15 | নিচের কোনটি গলনাঙ্ক নির্ণায়ক নয়? | খ | প্রশ্নের ঘনত্ব ও তাপ অপশনগুলোও অস্পষ্ট; অফিসিয়াল উত্তর যাচাই করুন। |
+| TP25-P042-Q15 | নিচের কোনটি গলনাঙ্ক নির্ণায়ক নয়? | খ | Merged into G107 (the same question). |
 | TP25-P179-Q05 | দৈর্ঘ্য প্রসারণ সহগের মাত্রা কোনটি? | ঘ | শেষ অপশনে T/Θ মুদ্রণ অস্পষ্ট। মূল উত্তরপত্র যাচাই করা দরকার। Last option printed unclearly as [T⁻¹]; set to [Θ⁻¹] (temperature) and key ঘ. |
 | TP25-P183-Q11 | পাহাড়ের চূড়ায় রান্না করা কষ্টকর, কারণ— / i. বায়ুচাপ কম / ii. পাহাড়ে পানির আপেক্ষিক তা | ঘ | iii-এর ভাষা অস্পষ্ট; মূল উত্তরপত্র পাওয়া যায়নি। |
 
@@ -49,3 +49,30 @@ These were flagged when the questions were typed, or had no answer key. They are
 |---|---|---|
 | TP25-P036-Q10 | লেখচিত্র অনুযায়ী— / i. BC ও DE অংশের তাপমাত্রার পার্থক্য সমান / ii. AB অংশে প্রয়োজনীয় ত | No option is correct (all three statements are true); its twin from Faujdarhat Cadet College is in the bank. |
 | TP25-P179-Q12 | 10 g পানির তাপমাত্রা 1 K বাড়াতে কত তাপের প্রয়োজন হবে? | No option equals the right answer (42 J); left out. |
+
+## Repeated questions merged
+
+Every pair of Chapter 6 questions was compared. A question that asks the same thing and has the same answer is kept **once**: the copy listed first below stays, and the boards, schools and sets of the others are added to it. 243 questions became **225**.
+
+| Kept | Merged into it | Note |
+|---|---|---|
+| G041 | TP25-P032-Q14 | Same question and options |
+| G042 | TP25-P042-Q05 | Same question and options |
+| G080 | TP25-P032-Q20, TP25-P040-Q20 | Same question; P040-Q20 had other wrong options |
+| G069 | TP25-P034-Q13 | Same question and options |
+| G081 | TP25-P048-Q15, G187, TP25-P034-Q04 | "সুপ্ততাপ কীসের পরিবর্তন ঘটায়?" (answer: অবস্থার), in four wordings |
+| G107 | TP25-P042-Q15 | Same question and options |
+| G110 | TP25-P177-Q09 | Same three statements, reworded |
+| G128 | TP25-P038-Q10 | Same stimulus and statements |
+| G062 | TP25-P040-Q19 | Same question; one wrong option differs (8.414 / 4.414) |
+| G064 | TP25-P034-Q11 | Same question (value of R), other wrong options |
+| G096 | G204 | Same sum (1 kg water, 30°C → 31°C), same options |
+| G089 | G194 | Same sum (50 g, 80°C rise, 1520 J → 380 Jkg⁻¹K⁻¹) |
+| G125 | TP25-P182-Q12 | Same graph and question; the test paper uses L = 336000 Jkg⁻¹ (67200 J), the guide book 334000 Jkg⁻¹ (66800 J). The guide book's value is kept, as in the chapter's other latent-heat sums. |
+| TP25-P182-Q13 | G126 | Same statements; see the note on G126 above |
+| TP25-P044-Q16 | TP25-P178-Q07 | 1 ক্যালরি = 4.2 J |
+
+**Kept as separate questions:** G149, G151 and M04 all ask "পদার্থের তাপমাত্রিক ধর্ম কোনটি?" but with different options and different answers (রোধ, চাপ, আয়তন). G098 (10 g water) and G193 (10 kg water) look alike but have different answers. TP25-P180-Q05 asks for R in the ideal-gas equation and is kept beside G062/G064.
+
+**Students' practice is kept.** When the SQL runs, an answer or bookmark on a merged question moves to the question that is kept, before the copy is removed. If the student had already answered the kept question, that answer stays and only the bookmark is added. A right answer stays right; a wrong pick moves to the same option, or to a wrong option when the kept question doesn't have it.
+
