@@ -175,3 +175,27 @@ A student's self-check ("Yes, I knew it" / "Not yet") and bookmark on a merged C
 ## MCQ figures
 
 All 32 MCQ figures are drawn fresh (samples/ch7/mcq/) from the numbers in each question. The book's figure for guide questions 179–180 mixes a distance scale (4 m over 1¼ waves) with a time axis (2.5 waves in 4 s); the redraw keeps both, as in the book. Book questions 77–78 (now merged into G173–G174): the label "Q = 20°C" is corrected to θ = 20°C.
+
+## CQs from the 2025 test-paper book
+
+The book has 98 solved Chapter 7 CQs. Each was compared with the bank, part by part:
+
+- **30 were already in the bank** and were not added again: book CQs 1-26, 38, 46, 47 and 97. The bank copies got the "Test papers 2025" set and any new board or school (CQ-028, CQ-030, CQ-092, CQ-101).
+- **68 are new:** `SSC-PHY-07-CQ-T027` to `-T098` (T + the book's number) in `bank_ssc_physics_ch7_cq2025.sql`, with 31 redrawn diagrams.
+- Some new CQs share a stimulus with a bank CQ but ask a different ক or খ, so they are kept (for example T061, T072 and T082 with CQ-028; T092 with CQ-011; T096 with CQ-009).
+
+Places where the book's answer was corrected:
+
+| CQ | Correction |
+|---|---|
+| T027 ঘ | Time is 0.2725 s (book 0.2732 s) |
+| T042 ঘ | Worked with the 15 m in the figure: 0.0916 s (the book points to a 16 m sum) |
+| T056 | Speed at 50°C is 358.95 ms⁻¹ (book prints 357.95 once) |
+| T066 গ | 93.38°F using 273 K for 0°C, as everywhere else (book uses 273.15 and gets 93.11°F) |
+| T068 খ | The question says sound is faster in gold than in iron. It is the other way round; the answer says so |
+| T074 ঘ | 36°C is 309 K, so the speed is 351.09 ms⁻¹ and the person must run **away** from the wall at about 5.1 ms⁻¹ (book uses 308 K, 4.5 ms⁻¹, "towards the wall") |
+| T076 ঘ | Depth is 305.72 m (book rounds early: 305.77 m) |
+| T077 ঘ | P has the longer wavelength, so P is 400 Hz and Q is 600 Hz (book: P 800 Hz) |
+| T085 খ | Beta rays are stopped by a few mm of aluminium (book: pass through 0.01 m) |
+
+Numbers that are not realistic but are kept as printed: T032 (well temperature), T070 (sound at 450 ms⁻¹ in air), T080 (691.6 ms⁻¹), T090 (21000 ms⁻¹).
