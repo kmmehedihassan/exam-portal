@@ -1,6 +1,6 @@
 # Chapter 8 bank — questions to check
 
-327 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
+310 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
 
 ## Merged repeats
 
@@ -9,6 +9,40 @@
 - CQ 80 is the same question as SSC-PHY-08-CQ-011; shown once with both sources.
 - CQ 105 is the same question as SSC-PHY-08-CQ-024; shown once with both sources.
 - CQ 129 is the same question as SSC-PHY-08-CQ-022; shown once with both sources.
+
+### Repeated MCQs merged (second check)
+
+Every pair of Chapter 8 MCQs was compared again, the 2026 test-paper questions (001–103) against the guide-book questions (G###) included. A question that asks the same thing and has the same answer is kept **once**. The guide-book copy stays, and the boards, schools and sets of the others are added to it. 327 MCQs became **310**. The test-paper copies' figures (SSC-PHY-08-MCQ-086, 087, 091–093, 099, 100, 103, 104) are no longer used, so they were removed.
+
+| Kept | Merged into it |
+|---|---|
+| G061 | 029 |
+| G126 | 056 |
+| G144 | 067 |
+| G201 | 091 |
+| G202 | 092 |
+| G225 | 103 |
+| G226 | 104 |
+| G208 | 086 |
+| G199 | 087 |
+| G229 | 099 |
+| G230 | 100 |
+| G181 | 093 |
+| G274 | 061 |
+| G141 | G151, G276, 073 |
+| G183 | 044 |
+
+Notes:
+- 091/092, 099/100 and 103/104 are both questions of one figure each, and match G201/G202, G229/G230 and G225/G226.
+- G141, G151, G276 and 073 all ask at what angle a plane mirror is set at a hill-road bend (45°).
+- 044 (object between the pole and the focus: the image is behind the mirror) matches G183, which asks it with a figure.
+
+**Kept as separate questions:**
+- 101/102 and G223/G224 describe a different object and image size, so the magnification answers differ.
+- G063 (diameter) and G064 (radius) of curvature.
+- 041 and G218 use different figures and numbers.
+
+**Students' practice is kept.** When part 3 runs, an answer or bookmark on a merged question moves to the question that is kept. If the student had already answered the kept question, that answer stays and only the bookmark is added.
 
 ## Notes on the answers
 
@@ -25,7 +59,7 @@
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-038**
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-073**
+- **SSC-PHY-08-MCQ-073** (now merged into G141, the same question)
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-074**
   - The book printed no answer key here; the key was worked out: check it.
@@ -40,29 +74,29 @@
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-079**
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-086**
+- **SSC-PHY-08-MCQ-086** (now merged into G208, the same question)
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-087**
+- **SSC-PHY-08-MCQ-087** (now merged into G199, the same question)
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-088**
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-093**
+- **SSC-PHY-08-MCQ-093** (now merged into G181, the same question)
   - প্রশ্নে 'লক্ষ্যবস্তু থেকে' লেখা থাকলেও বইয়ের উত্তর দর্পণ থেকে দূরত্ব (2 cm পিছনে) দেখায়।
 - **SSC-PHY-08-MCQ-097**
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-098**
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-099**
+- **SSC-PHY-08-MCQ-099** (now merged into G229, the same question)
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-100**
+- **SSC-PHY-08-MCQ-100** (now merged into G230, the same question)
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-101**
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-MCQ-102**
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-103**
+- **SSC-PHY-08-MCQ-103** (now merged into G225, the same question)
   - The book printed no answer key here; the key was worked out: check it.
-- **SSC-PHY-08-MCQ-104**
+- **SSC-PHY-08-MCQ-104** (now merged into G226, the same question)
   - The book printed no answer key here; the key was worked out: check it.
 - **SSC-PHY-08-SQ-053**
   - বইয়ে 'বক্রতার কেন্দ্র থেকে ফোকাস পর্যন্ত দূরত্ব' লেখা আছে; সংজ্ঞা অনুযায়ী মেরু থেকে দূরত্ব করা হয়েছে।
@@ -172,13 +206,13 @@
 - guide Q94 is the same question as SSC-PHY-08-MCQ-047.
 - guide Q98 is the same question as SSC-PHY-08-MCQ-050.
 - guide Q101 is the same question as SSC-PHY-08-MCQ-036.
-- guide Q104 is the same question as SSC-PHY-08-MCQ-044.
+- guide Q104 is the same question as SSC-PHY-08-MCQ-044; both are now in G183.
 - guide Q107 is the same question as SSC-PHY-08-MCQ-049.
 - guide Q108 is the same question as SSC-PHY-08-MCQ-048.
 - guide Q120 is the same question as SSC-PHY-08-MCQ-058.
 - guide Q122 is the same question as SSC-PHY-08-MCQ-057.
 - guide Q130 is the same question as SSC-PHY-08-MCQ-064.
-- guide Q133 is the same question as SSC-PHY-08-MCQ-061.
+- guide Q133 is the same question as SSC-PHY-08-MCQ-061; both are now in G274.
 - guide Q136 is the same question as SSC-PHY-08-MCQ-063.
 - guide Q137 is the same question as SSC-PHY-08-MCQ-062.
 - guide Q142 is the same question as SSC-PHY-08-MCQ-066.
@@ -202,7 +236,7 @@
 - guide Q237 is the same question as SSC-PHY-08-MCQ-101.
 - guide Q238 is the same question as SSC-PHY-08-MCQ-102.
 - guide Q247 is the same question as SSC-PHY-08-MCQ-006.
-- guide Q263 is the same question as SSC-PHY-08-MCQ-029.
+- guide Q263 is the same question as SSC-PHY-08-MCQ-029; both are now in G061.
 - guide Q302 is the same question as SSC-PHY-08-MCQ-009.
 - guide Q303 is the same question as SSC-PHY-08-MCQ-G031.
 - guide Q304 is the same question as SSC-PHY-08-MCQ-011.

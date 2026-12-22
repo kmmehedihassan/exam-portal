@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 8 — আলোর প্রতিফলন (Reflection of light) — PART 2 OF 3
---  The whole chapter: 327 MCQs, 60 short questions and 127 creative questions (CQ).
+--  The whole chapter: 310 MCQs, 60 short questions and 127 creative questions (CQ).
 --  The chapter is split into 3 files because the Supabase SQL Editor refuses one very large query.
 --  Run ALL 3 parts in order (part 1, then 2 …), each in the SQL Editor, AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
