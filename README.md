@@ -174,7 +174,7 @@ Marks: 1, 2, 3, 4
 
 ## Files
 ```
-index.html, app.js, render.js, style.css, config.js   ← the website
+index.html, app.js, render.js, cute.js, style.css, config.js ← the website (cute.js: mascot, sparkles, confetti)
 samples/ch6-q29-graph.png                             ← graph for the sample exam
 supabase/schema.sql                                   ← database, security rules, timer and grading logic
 supabase/sample_chapter6.sql                          ← sample exam from SSC Physics Chapter 6

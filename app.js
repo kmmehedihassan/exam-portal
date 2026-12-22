@@ -249,7 +249,7 @@
   function viewLogin() {
     app.innerHTML = `
     <div class="auth-wrap">
-    <section class="auth-art">
+    <section class="auth-art">${Cute.sparkles(7)}
       <span class="eyebrow">SSC preparation</span>
       <h1>Practise smarter.<br>Score higher.</h1>
       <p>Timed exams, a board-question bank and progress you can see — all in one place.</p>
@@ -264,7 +264,7 @@
       </div>
     </section>
     <div class="auth card">
-      <div class="auth-logo" aria-hidden="true">🎓</div>
+      ${Cute.buddy('wave', 'Hi there! 👋', 84, 'auth-pip')}
       <h2 class="center">Welcome</h2>
       <p class="muted center sm">Once you log in, you stay logged in on this phone/computer.</p>
       <div class="role-pick" role="radiogroup" aria-label="I am a">
@@ -446,12 +446,12 @@
     };
 
     app.innerHTML = `
-      <section class="dash-hero">
-        <div>
+      <section class="dash-hero">${Cute.sparkles(6)}
+        <div class="hero-main">${Cute.buddy(toMarkAll ? 'think' : 'happy', toMarkAll ? 'Scripts are waiting! ✍️' : 'All marked — yay! 🎉', 84, 'quiet hero-pip')}<div>
           <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
           <p class="muted">${exams.length ? (toMarkAll ? `You have ${bn(toMarkAll)} answer script${toMarkAll > 1 ? 's' : ''} waiting for marks.` : 'Everything is marked. Nice work!') : 'Create your first exam to get started.'}</p>
-        </div>
+        </div></div>
         <div class="actions"><a class="btn" href="#/bank">📚 Question bank</a><a class="btn ghost" href="#/t/bank">My questions</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
       </section>
 
@@ -485,7 +485,7 @@
         </div>
         ${exams.length ? `<div class="grid exam-grid">${exams.map(card).join('')}</div>
           <p class="muted center" id="no-match" hidden>No exams match.</p>`
-        : `<div class="card empty"><div class="big" aria-hidden="true">📝</div><h3>No exams yet</h3>
+        : `<div class="card empty"><div class="empty-pip">${Cute.pip('wave', 96)}</div><h3>No exams yet</h3>
             <p class="muted">Make an exam, add questions in Bangla, then publish it for your students.</p>
             <button class="btn primary" id="new-exam-2">+ Create your first exam</button></div>`}
       </section>`;
@@ -1300,15 +1300,16 @@ Marks: 1, 2, 3, 4
         <div class="grid exam-grid">${list.map(e => card(e, st)).join('')}</div></section>` : '';
 
     app.innerHTML = `
-      <section class="dash-hero">
-        <div>
+      <section class="dash-hero">${Cute.sparkles(6)}
+        <div class="hero-main">${Cute.buddy(groups.running.length ? 'think' : todo ? 'wave' : exams.length ? 'happy' : 'sleep',
+          groups.running.length ? 'Your exam is still running! ⏱' : todo ? 'Good luck! 🍀' : exams.length ? 'Great job keeping up! ✨' : 'Zzz… no exams yet', 84, 'quiet hero-pip')}<div>
           <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
           <p class="muted">${groups.running.length ? 'You have an exam in progress — the clock is still running.'
             : todo ? `${bn(todo)} exam${todo > 1 ? 's are' : ' is'} waiting for you. Good luck!`
             : groups.soon.length ? 'No exams open right now. Check the upcoming ones below.'
             : exams.length ? 'You\'re all caught up.' : 'No exams yet. Your teacher will publish them here.'}</p>
-        </div>
+        </div></div>
         <div class="sx-hero-side">${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
           <a class="btn primary" href="#/bank">📚 Practise questions</a></div>
       </section>
@@ -1329,7 +1330,7 @@ Marks: 1, 2, 3, 4
       ${section('Upcoming', groups.soon, 'soon')}
       ${section('Completed', groups.done, 'done')}
       ${section('Missed', groups.missed, 'missed')}
-      ${exams.length ? '' : `<div class="card empty"><div class="big" aria-hidden="true">📚</div><h3>No exams yet</h3>
+      ${exams.length ? '' : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 96)}</div><h3>No exams yet</h3>
         <p class="muted">When your teacher publishes an exam, it will show up here.</p></div>`}`;
 
     $$('[data-start]').forEach(b => b.onclick = async () => {
@@ -1659,7 +1660,7 @@ Marks: 1, 2, 3, 4
 
     app.innerHTML = `
       <p class="rs-back back-row"><a class="back" href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : 'Dashboard'}</a></p>
-      <section class="card rs-hero g-${gr[0]}">
+      <section class="card rs-hero g-${gr[0]}">${Cute.sparkles(gr[0] === 'hi' ? 9 : 5)}
         <div class="rs-ring"><div class="ring" style="--p:${Math.max(0, Math.min(100, pct))}"><span><b>${bn(pct)}%</b><small>${fmtNum(r.score)} / ${fmtNum(r.total)}</small></span></div></div>
         <div class="rs-info">
           <p class="rs-msg">${isT ? 'Result' : gr[1]}</p>
@@ -1667,6 +1668,8 @@ Marks: 1, 2, 3, 4
           <p class="muted">${esc(r.student?.full_name || '')}${r.student?.roll ? ' · Roll ' + esc(r.student.roll) : ''}</p>
           <div class="rs-meta"><span>📅 ${fmtDate(r.submitted_at)}</span>${taken ? `<span>⏱ ${taken}</span>` : ''}<span>🧮 ${fmtNum(r.score)} of ${fmtNum(r.total)} marks</span></div>
         </div>
+        ${Cute.buddy(gr[0] === 'hi' ? 'cheer' : gr[0] === 'mid' ? 'happy' : 'oops',
+          isT ? '' : gr[0] === 'hi' ? 'You\'re a star! ⭐' : gr[0] === 'mid' ? 'Nice work! 👏' : 'Don\'t give up! 💪', 104, 'rs-pip')}
       </section>
       <div class="result-head">
         ${r.pending_check ? `<div class="hint" id="check-pending">⏳ ${bn(r.pending_check)} written answer(s) still being checked — marks will be added when done.
@@ -1699,6 +1702,11 @@ Marks: 1, 2, 3, 4
       $('#rv-none').hidden = shown > 0;
     });
     $('#rs-print').onclick = () => window.print();
+    if (!isT && gr[0] === 'hi') { // celebrate a great score, once per result per visit
+      const k = 'cel:' + examId + ':' + r.submitted_at; let seen = false;
+      try { seen = !!sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) { /* storage blocked */ }
+      if (!seen) setTimeout(() => Cute.rain(), 350);
+    }
 
     // graphs: this result compared with the class, and marks by topic
     (async () => {
@@ -1977,7 +1985,7 @@ Marks: 1, 2, 3, 4
     const draw = () => {
       const list = matches();
       $('#bk-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'} match.`;
-      $('#bk-list').innerHTML = list.length ? list.slice(0, shown).map(item).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
+      $('#bk-list').innerHTML = list.length ? list.slice(0, shown).map(item).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">No questions match these filters.</p></div>`;
       $('#bk-more').hidden = list.length <= shown;
       $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick);
         c.closest('.bank-q').classList.toggle('selected-ok', c.checked); count(); });
@@ -2049,7 +2057,7 @@ Marks: 1, 2, 3, 4
       const tot = list.reduce((x, c) => x + c.n, 0), tried = list.reduce((x, c) => x + c.tried, 0), right = list.reduce((x, c) => x + c.right, 0);
       app.innerHTML = `
         <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
-        <section class="dash-hero qb-hero">
+        <section class="dash-hero qb-hero">${Cute.sparkles(6)}
           <div class="qb-hero-txt"><span class="dash-date">Practice</span>
             <h1>📚 Question bank</h1>
             <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div>
@@ -2255,7 +2263,7 @@ Marks: 1, 2, 3, 4
       const inType = items.filter(q => !qtype || bankType(q) === qtype);
       $$('#qb-topic [data-t]').forEach(b => { b.hidden = !!b.dataset.t && !inType.some(q => q.topic === b.dataset.t); });
       $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== inType.length ? ` of ${inType.length}` : ''}`;
-      $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="card empty"><p class="muted">No questions match these filters.</p></div>';
+      $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">No questions match these filters.</p></div>`;
       $('#qb-more').hidden = list.length <= shown;
       $('#qb-reset').hidden = !list.some(q => P[q.id]?.picked != null);
       $('#qb-reveal').hidden = false;
@@ -2271,18 +2279,27 @@ Marks: 1, 2, 3, 4
       if (error) { P[id] = prev; toast(errMsg(error), 'err'); return false; }
       return true;
     };
+    let streak = 0;
+    const cheer = (ok, box, id) => { // confetti on a right answer, a cheer every 5 in a row
+      if (!ok) { streak = 0; return; }
+      Cute.burst(box.left + box.width / 2, box.top + box.height / 2);
+      const c = document.getElementById('qb-' + id), el = c && (c.querySelector('.qb-opt.right') || c); if (el) el.classList.add('pop');
+      if (++streak % 5 === 0) toast(`🔥 ${streak} in a row! Keep it up!`, 'ok');
+    };
     function bindCards() {
       $$('[data-opt]').forEach(b => b.onclick = async () => {
         const id = b.dataset.id, k = Number(b.dataset.opt), q = items.find(x => x.id === id);
         if (P[id]?.picked != null) return;
-        P[id] = { ...(P[id] || {}), picked: k, is_correct: k === q.correct_index }; redrawOne(id);
+        const box = b.getBoundingClientRect(), ok = k === q.correct_index;
+        P[id] = { ...(P[id] || {}), picked: k, is_correct: ok }; redrawOne(id);
+        cheer(ok, box, id);
         if (!(await save(id, { picked: k, is_correct: k === q.correct_index }))) redrawOne(id);
       });
       $$('[data-show]').forEach(b => b.onclick = () => { revealed.add(b.dataset.show); redrawOne(b.dataset.show.split(':')[0]); });
       $$('[data-showcq]').forEach(b => b.onclick = () => { const id = b.dataset.showcq, q = items.find(x => x.id === id);
         (q.parts || []).forEach((x, k) => revealed.add(id + ':' + k)); redrawOne(id); });
-      $$('[data-self]').forEach(b => b.onclick = async () => { const id = b.dataset.self, ok = b.dataset.v === '1';
-        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); } });
+      $$('[data-self]').forEach(b => b.onclick = async () => { const id = b.dataset.self, ok = b.dataset.v === '1', box = b.getBoundingClientRect();
+        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); if (ok) cheer(true, box, id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); } });
       $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
         [...revealed].filter(k => k === id || k.startsWith(id + ':')).forEach(k => revealed.delete(k));
         await save(id, { picked: null, is_correct: null }); redrawOne(id); });
