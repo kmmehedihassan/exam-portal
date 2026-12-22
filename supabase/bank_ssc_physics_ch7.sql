@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 7 — তরঙ্গ ও শব্দ (Waves and sound)
---  309 MCQs, 54 short questions and 125 creative questions (CQ), with answers.
+--  281 MCQs, 54 short questions and 125 creative questions (CQ), with answers.
 --  Run in the Supabase SQL Editor AFTER the latest schema.sql. Safe to run again:
 --  existing questions are updated, nothing is duplicated.
 --  Diagrams are served from samples/ch7/ on the website.
@@ -37,15 +37,9 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-010$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$নিচের কোনটি অনুদৈর্ঘ্য তরঙ্গ?$q$, 
   $q$["আলোক তরঙ্গ", "বেতার তরঙ্গ", "শব্দ তরঙ্গ", "পানির তরঙ্গ"]$q$::jsonb, 2, $q$যে তরঙ্গের ক্ষেত্রে জড় মাধ্যমের কণাগুলোর কম্পনের দিক তরঙ্গ প্রবাহের দিকের সমান্তরাল হয় তাকে অনুদৈর্ঘ্য তরঙ্গ বলে। শব্দ তরঙ্গ সংকোচন ও প্রসারণের মাধ্যমে সামনে অগ্রসর হয়, তাই শব্দ একটি অনুদৈর্ঘ্য তরঙ্গ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}, {"b": "Sylhet", "y": 2015}, {"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-011$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 11, $q$mcq$q$, 
-  $q$দুটি সুরশলাকার কম্পাঙ্ক 200 Hz ও 800 Hz। তরঙ্গদৈর্ঘ্যের অনুপাত কত?$q$, 
-  $q$["1:4", "4:1", "1:2", "2:1"]$q$::jsonb, 1, $q$একই মাধ্যমে λ₁/λ₂ = f₂/f₁ = 4:1।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-012$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$তরঙ্গ ভিন্ন ভিন্ন মাধ্যমের ভিতর দিয়ে যাওয়ার সময় কোনটি অপরিবর্তিত থাকে?$q$, 
   $q$["তরঙ্গদৈর্ঘ্য", "তরঙ্গ বেগ", "তরঙ্গ গতি", "কম্পাঙ্ক"]$q$::jsonb, 3, $q$একই উৎস থেকে উৎপন্ন শব্দের কম্পাঙ্ক অপরিবর্তিত থাকে যেখানে শব্দের বেগ এবং তরঙ্গ দৈর্ঘ্য ভিন্ন ভিন্ন হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "রাজশাহী ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-013$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 13, $q$mcq$q$, 
-  $q$2 kHz কম্পাঙ্কের শব্দ লোহার পাইপে 5130 m/s বেগে সঞ্চালিত হলে তরঙ্গদৈর্ঘ্য কত?$q$, 
-  $q$["0.38 m", "1.28 m", "2.57 m", "5.13 m"]$q$::jsonb, 2, $q$λ = 5130/2000 = 2.565 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-014$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$কম্পাঙ্কের মাত্রা কোনটি?$q$, 
   $q$["T", "f", "T⁻¹", "f⁻¹"]$q$::jsonb, 2, $q$$f=\dfrac{N}{t}=\dfrac{1}{T}=$ T⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -61,9 +55,6 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-018$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$তরঙ্গস্থিত দুটি সমদশাসম্পন্ন কণার সর্বনিম্ন দূরত্ব কত?$q$, 
   $q$["λ/4", "λ/2", "2λ/3", "λ"]$q$::jsonb, 3, $q$এক তরঙ্গদৈর্ঘ্য।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-019$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 19, $q$mcq$q$, 
-  $q$নির্দিষ্ট উৎস হতে সৃষ্ট শব্দের তরঙ্গদৈর্ঘ্য কোন মাধ্যমে বেশি?$q$, 
-  $q$["0°C তাপমাত্রার বায়ু", "পানি", "লোহা", "30°C তাপমাত্রার বায়ু"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-020$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$পর পর দুটি তরঙ্গ শীর্ষের দূরত্ব 2 cm। একটি তরঙ্গ শীর্ষ ও পরবর্তী তরঙ্গ পাদের দূরত্ব কত cm?$q$, 
   $q$["2", "1.5", "1", "0.5"]$q$::jsonb, 2, $q$λ/2 = 1 cm।
@@ -72,15 +63,6 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-021$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$চিত্রানুসারে তরঙ্গটির কম্পাঙ্ক কত?$q$, 
   $q$["5 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$চিত্রে পর্যায়কাল 2 s; f=0.5 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D003.png$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-022$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 22, $q$mcq$q$, 
-  $q$চিত্রে 24°C তাপমাত্রায় A বিন্দুতে শব্দ ফিরে আসতে কত সময় লাগবে?$q$, 
-  $q$["0.145 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$v = 330√(297/273) = 344.2 m/s; t=50/v ≈ 0.145 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D004.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-023$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 23, $q$mcq$q$, 
-  $q$বাতাসে শব্দের বেগ 350 m/s। তরঙ্গদৈর্ঘ্য 1250 cm হলে পর্যায়কাল কত?$q$, 
-  $q$["28 s", "3.571 s", "0.28 s", "0.0357 s"]$q$::jsonb, 3, $q$T=λ/v=12.5/350।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$["বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-024$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 24, $q$mcq$q$, 
-  $q$চিত্রের কোন কণাগুলো সমদশায় আছে?$q$, 
-  $q$["A,E,I", "B,C,D", "D,F,H", "C,E,G"]$q$::jsonb, 0, $q$সমদশার বিন্দু এক বা একাধিক পূর্ণ তরঙ্গদৈর্ঘ্য দূরে থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D005.png$q$, $q$[{"b": "Mymensingh", "y": 2025}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-025$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$স্পন্দনরত কণার গতির সামগ্রিক অবস্থাকে কী বলে?$q$, 
   $q$["দশা", "বিস্তার", "পর্যায়কাল", "কম্পাঙ্ক"]$q$::jsonb, 0, $q$কোনো মুহূর্তে স্পন্দনরত কণার গতির সামগ্রিক অবস্থাকে (অবস্থান ও গতির দিক) দশা বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}, {"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -90,15 +72,6 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-027$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$বাদুড় 100 kHz কম্পনের শব্দ তৈরি করতে পারে, এটি কী ধরনের শব্দ?$q$, 
   $q$["শব্দেতর", "শ্রুতিযোগ্য", "শব্দোত্তর", "শ্রুতিমধুর"]$q$::jsonb, 2, $q$শব্দের কম্পাঙ্ক < 20 Hz হলে শব্দেতর শব্দ, 20 Hz থেকে 20000 Hz হলে শ্রুতিযোগ্য শব্দ এবং 20000 Hz এর বেশি হলে শব্দোত্তর শব্দ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Cumilla", "y": 2015}, {"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-028$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 28, $q$mcq$q$, 
-  $q$শব্দ তরঙ্গের বিস্তার তিনগুণ করলে শব্দের তীব্রতা কতগুণ হবে?$q$, 
-  $q$["1/9 গুণ", "1/3 গুণ", "3 গুণ", "9 গুণ"]$q$::jsonb, 3, $q$I∝A²; 3²=9।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-029$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 29, $q$mcq$q$, 
-  $q$শব্দের তীব্রতা I এবং তরঙ্গের বিস্তার A হলে কোনটি সঠিক?$q$, 
-  $q$["AI=1", "A∝√I", "A∝1/√I", "A∝1/I"]$q$::jsonb, 1, $q$I∝A²।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-030$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 30, $q$mcq$q$, 
-  $q$কোনটি শব্দেতর তরঙ্গের উদাহরণ?$q$, 
-  $q$["আল্ট্রাসনোগ্রাফিতে ব্যবহৃত শব্দ", "কিডনির ছোট পাথর ভাঙতে ব্যবহৃত শব্দ", "ভূমিকম্পে উৎপন্ন শব্দ", "রোগজীবাণু ধ্বংসে ব্যবহৃত শব্দ"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-031$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Other topics in the paper$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$বাদুড় পথ চলার সময় ব্যবহার করে শব্দের—$q$, 
   $q$["প্রতিফলন", "প্রতিসরণ", "ব্যতিচার", "উপরিপাতন"]$q$::jsonb, 0, $q$শব্দের প্রতিফলন ব্যবহার করে বাদুড় পথ চলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -108,24 +81,12 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-033$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$150 Hz কম্পাঙ্কের শব্দ বায়ু মাধ্যমে 3 সেকেন্ডে 1050 m পথ অতিক্রম করে। তরঙ্গদৈর্ঘ্য কত?$q$, 
   $q$["0.1428 m", "0.428 m", "2.33 m", "7 m"]$q$::jsonb, 2, $q$v=350 m/s; λ=350/150।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-034$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 34, $q$mcq$q$, 
-  $q$শব্দের পর্যায়কাল 5.8×10⁻⁴ s এবং বেগ 320 m/s হলে তরঙ্গদৈর্ঘ্য কত?$q$, 
-  $q$["0.19 m", "1.86 m", "18.56 m", "55.17 m"]$q$::jsonb, 0, $q$λ=vT=0.1856 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-035$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 35, $q$mcq$q$, 
-  $q$ঢাকা বেতার কেন্দ্র 630 kHz-এ অনুষ্ঠান সম্প্রচার করে। বেতার তরঙ্গের বেগ 3×10⁸ m/s হলে তরঙ্গদৈর্ঘ্য কত?$q$, 
-  $q$["476190 m", "476.19 m", "476190 cm", "476.19 cm"]$q$::jsonb, 1, $q$λ=3×10⁸/(630×10³)=476.19 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা", "বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-036$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 36, $q$mcq$q$, 
-  $q$30°C তাপমাত্রায় শব্দ করার 0.12 s পর প্রতিধ্বনি শোনা যায়। উৎস থেকে প্রতিফলক পৃষ্ঠের দূরত্ব কত?$q$, 
-  $q$["42 m", "39.84 m", "21 m", "19.9 m"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}, {"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$["সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-037$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$বায়ুতে শব্দের বেগ 340 m/s এবং প্রতিধ্বনি শোনার সময় 1.5 s হলে উৎস ও প্রতিফলকের মধ্যবর্তী দূরত্ব কত?$q$, 
   $q$["255 m", "250 m", "260 m", "265 m"]$q$::jsonb, 0, $q$d=vt/2=255 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-038$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$শব্দের বেগ—$q$, 
   $q$["বাতাসের চাপের উপর নির্ভর করে", "মাধ্যমের স্থিতিস্থাপকতার উপর নির্ভর করে", "বায়ু মাধ্যমে সবচেয়ে বেশি", "বাতাসের ঘনত্ব বেড়ে যাওয়ার সাথে বৃদ্ধি পায়"]$q$::jsonb, 1, $q$মাধ্যমের স্থিতিস্থাপকতা ও ঘনত্বের উপর নির্ভর করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-039$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 39, $q$mcq$q$, 
-  $q$পারদে শব্দের বেগ কত?$q$, 
-  $q$["1284 m/s", "1450 m/s", "1493 m/s", "5130 m/s"]$q$::jsonb, 1, $q$বইয়ে পারদে 1450 m/s দেওয়া।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-040$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$শূন্য মাধ্যমে শব্দের দ্রুতি কত?$q$, 
   $q$["1008 m/s", "354 m/s", "348 m/s", "0 m/s"]$q$::jsonb, 3, $q$শূন্য মাধ্যমে শব্দ সঞ্চালিত হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -135,36 +96,21 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-042$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$নিচের কোন মাধ্যমে শব্দ সবচেয়ে দ্রুত চলে?$q$, 
   $q$["হাইড্রোজেন", "লোহা", "পারদ", "পানি"]$q$::jsonb, 1, $q$শব্দের বেগ (m s⁻¹): লোহা 5130, পারদ 1450, পানি 1493, হাইড্রোজেন 1284।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}, {"b": "Dhaka", "y": 2024}, {"b": "Dhaka", "y": 2023}, {"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-043$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 43, $q$mcq$q$, 
-  $q$কোথায় শব্দের বেগ সবচেয়ে বেশি?$q$, 
-  $q$["বায়ু", "পারদ", "লোহা", "হীরা"]$q$::jsonb, 3, $q$বইয়ের মান: হীরায় 12000 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}, {"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-044$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$নিচের কোন মাধ্যমে শব্দের বেগ সবচেয়ে কম?$q$, 
   $q$["পানি", "প্রাকৃতিক গ্যাস", "গ্লিসারিন", "অ্যালকোহল"]$q$::jsonb, 1, $q$গ্যাসীয় মাধ্যমে শব্দের বেগ তরল মাধ্যমের চেয়ে কম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Dinajpur", "y": 2019}, {"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-045$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 45, $q$mcq$q$, 
-  $q$কোন মাধ্যমে শব্দের বেগ সবচেয়ে বেশি?$q$, 
-  $q$["কঠিন", "তরল", "গ্যাসীয়", "প্লাজমা"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-046$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$কী কারণে শব্দের প্রতিধ্বনি সৃষ্টি হয়?$q$, 
   $q$["প্রতিসরণ", "সংকোচন", "প্রতিফলন", "বিচ্ছুরণ"]$q$::jsonb, 2, $q$কোনো তরঙ্গ একটি সুষম মাধ্যমের মধ্য দিয়ে চলার সময় যদি ভিন্ন একটি মাধ্যমে বাধা পায় তাহলে তরঙ্গটি পূর্বের মাধ্যমে ফিরে আসে। একে শব্দের প্রতিফলন বলে। শব্দের প্রতিফলনের বাস্তব উদাহরণ প্রতিধ্বনি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সৈয়দপুর, নীলফামারী", "কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-047$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 47, $q$mcq$q$, 
-  $q$কোন তাপমাত্রায় শব্দের বেগ 0°C তাপমাত্রায় শব্দের বেগের দ্বিগুণ হয়?$q$, 
-  $q$["809°C", "819°C", "909°C", "919°C"]$q$::jsonb, 1, $q$v∝√T; 4×273−273=819°C।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট স্কুল ও কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-048$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$ত্রিমাত্রিক সিসমিক সার্ভেতে প্রতিফলিত তরঙ্গকে কীসের সাহায্যে ধারণ করা হয়?$q$, 
   $q$["গ্রিড", "ট্রান্সডিউসার", "জিওফোন", "মনিটর"]$q$::jsonb, 2, $q$জিওফোন প্রতিফলিত তরঙ্গ রেকর্ড করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-049$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$40°C তাপমাত্রায় শব্দের প্রতিধ্বনি শোনার জন্য সর্বনিম্ন দূরত্ব কত?$q$, 
   $q$["17.7 m", "17.6 m", "17.4 m", "16.6 m"]$q$::jsonb, 0, $q$v≈353.35 m/s; d=v×0.1/2≈17.7 m।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-050$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026"]$q$::jsonb, 50, $q$mcq$q$, 
-  $q$20°C তাপমাত্রায় বায়ুতে শব্দের বেগ কত?$q$, 
-  $q$["1450 m/s", "5130 m/s", "343.3 m/s", "341.8 m/s"]$q$::jsonb, 3, $q$330√(293/273)=341.8 m/s (বইয়ের ব্যবহৃত মান)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-051$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$20°C তাপমাত্রায় লোহাতে শব্দের বেগ পানিতে শব্দের বেগের কত গুণ?$q$, 
   $q$["3.54", "4.54", "5.54", "6.45"]$q$::jsonb, 0, $q$$\dfrac{v_i}{v_w}=\dfrac{5130}{1450}=3.54$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}, {"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["সামসুল হক খান স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-052$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 52, $q$mcq$q$, 
-  $q$শব্দের তীব্রতার একক কোনটি?$q$, 
-  $q$["N m⁻²", "Hz", "W m⁻²", "Nm"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["সেন্ট প্লাসিডস হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-053$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 53, $q$mcq$q$, 
   $q$সুরযুক্ত শব্দের বৈশিষ্ট্য নয় কোনটি?$q$, 
   $q$["তীব্রতা", "মাধ্যমের স্থিতিস্থাপকতা", "পিচ", "টিম্বার"]$q$::jsonb, 1, $q$সুরযুক্ত শব্দের তিনটি গুরুত্বপূর্ণ বৈশিষ্ট্য হলো তীব্রতা (Intensity), তীক্ষ্ণতা (Pitch) এবং টিম্বার (Timbre)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -202,12 +148,6 @@ i. কম্পাঙ্ক বৃদ্ধি পায়
 ii. তরঙ্গদৈর্ঘ্য বৃদ্ধি পায়
 iii. পর্যায়কাল বৃদ্ধি পায়।$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$বই v=fλ ব্যবহার করেছে। এটি তরঙ্গের দশাবেগ, কণার কম্পনবেগ নয়; প্রশ্নের ভাষা অস্পষ্ট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-062$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 62, $q$mcq$q$, 
-  $q$চিত্রে A থেকে J পর্যন্ত দূরত্ব 10 m; B, F, J, N শীর্ষ এবং D, H, L খাদ। তরঙ্গটির—
-i. তরঙ্গদৈর্ঘ্য 4.44 m
-ii. B ও N সমদশাসম্পন্ন
-iii. প্রকৃতি অনুপ্রস্থ তরঙ্গ।$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$2.25λ=10 m; λ≈4.44 m। B ও N শীর্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D067.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-063$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Test papers 2026"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$শব্দ তরঙ্গের তীব্রতা নির্ভর করে—
 i. বিস্তারের বর্গের উপর
@@ -244,15 +184,6 @@ i. দিয়ে একই প্রাবল্যের খাদের স�
 ii. উৎসের কম্পাঙ্কের উপর নির্ভর করে
 iii. দিয়ে শব্দের পার্থক্য বোঝা যায়।$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$তীক্ষ্ণতা মূলত কম্পাঙ্কনির্ভর; বই i ও ii নির্বাচন করেছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-069$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 69, $q$mcq$q$, 
-  $q$চিত্রে 2.5টি তরঙ্গের দৈর্ঘ্য 10 cm; A, B, C শীর্ষ, M, N খাদ। তরঙ্গটির তরঙ্গদৈর্ঘ্য কত সেমি?$q$, 
-  $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$λ=10/2.5=4 cm।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D068.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-070$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026"]$q$::jsonb, 70, $q$mcq$q$, 
-  $q$চিত্রে 2.5টি তরঙ্গের দৈর্ঘ্য 10 cm; A, B, C শীর্ষ, M, N খাদ। চিত্রের কোন বিন্দুতে তরঙ্গ সৃষ্টিকারী কণার শক্তি সর্বাধিক?
-i. A,Q
-ii. P,R
-iii. M,C।$q$, 
-  $q$["i", "ii", "iii", "i ও iii"]$q$::jsonb, 2, $q$বই চরম সরণের বিন্দু M,C নির্বাচন করেছে। আদর্শ সরল ছন্দিত স্পন্দনে মোট শক্তি ধ্রুব; চরম সরণে বিভবশক্তি সর্বোচ্চ।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D068.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-071$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 71, $q$mcq$q$, 
   $q$চিত্রে 1.5টি পূর্ণ তরঙ্গের দৈর্ঘ্য 15 cm; কম্পাঙ্ক 100 Hz। তরঙ্গটির বেগ কত?$q$, 
   $q$["1000 m/s", "150 m/s", "15 m/s", "10 m/s"]$q$::jsonb, 3, $q$λ=0.15/1.5=0.1 m; v=100×0.1=10 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D069.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["দি. বো.", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
@@ -271,24 +202,6 @@ i. E ও H-এর দশা একই
 ii. বিস্তার 1 m
 iii. বেগ 160 m/s।$q$, 
   $q$["i", "ii", "iii", "ii ও iii"]$q$::jsonb, 1, $q$MH=1 m। E,H বিপরীত দশা; λ=4 m এবং v=320 m/s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D070.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-075$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 75, $q$mcq$q$, 
-  $q$চিত্রে দুইটি পূর্ণ তরঙ্গের সময় 0.02 s; P ও P₁ শীর্ষ, Q ও Q₁ খাদ। উপরের তরঙ্গটির কম্পাঙ্ক কত হবে?$q$, 
-  $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$T=0.02/2=0.01 s; f=100 Hz।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D071.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-076$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Test papers 2026"]$q$::jsonb, 76, $q$mcq$q$, 
-  $q$চিত্রে দুইটি পূর্ণ তরঙ্গের সময় 0.02 s; P ও P₁ শীর্ষ, Q ও Q₁ খাদ। উদ্দীপকের ক্ষেত্রে—
-i. R,N-এর মধ্যকার দূরত্ব λ/2 হবে
-ii. তরঙ্গটি অনুপ্রস্থ তরঙ্গ
-iii. P,P₁ কণা সম্পূর্ণ বিপরীত দশাসম্পন্ন।$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$R,N অর্ধ তরঙ্গদৈর্ঘ্য ব্যবধানে; P,P₁ সমদশায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D071.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-077$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 77, $q$mcq$q$, 
-  $q$S উৎস থেকে প্রতিফলক 30 m দূরে। A, B, C ক্রমানুসারে অবস্থিত; AB=3 m, BC=0.5 m, C থেকে প্রতিফলক 16.5 m। বায়ুর তাপমাত্রা 20°C এবং 0°C-তে শব্দের বেগ 330 m/s। উৎস হতে প্রতিফলক পৃষ্ঠে যেতে শব্দের কত সময় লাগবে?$q$, 
-  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$v=330√(293/273)≈341.87 m/s; t=30/v≈0.08775 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D072.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-078$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 78, $q$mcq$q$, 
-  $q$S উৎস থেকে প্রতিফলক 30 m দূরে। A, B, C ক্রমানুসারে অবস্থিত; AB=3 m, BC=0.5 m, C থেকে প্রতিফলক 16.5 m। বায়ুর তাপমাত্রা 20°C এবং 0°C-তে শব্দের বেগ 330 m/s। চিত্রের আলোকে শব্দের প্রতিধ্বনি—
-i. C বিন্দু থেকে শোনা যাবে না
-ii. B বিন্দু থেকে শোনা যাবে
-iii. A বিন্দুতে শুনতে 0.117 s সময় লাগে।$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বই i ও iii বলেছে। স্বাধীন হিসাব: C=33/341.87≈0.0965 s, B=34/341.87≈0.0995 s, A=40/341.87≈0.1170 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/D072.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-080$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Test papers 2026"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$একজন বালক 18 m গভীরতাবিশিষ্ট একটি কূপের কাছে দাঁড়িয়ে শব্দ করল। 20°C তাপমাত্রায় প্রতিধ্বনি শুনতে তার কত সময় লাগবে?$q$, 
   $q$["0.1 s", "0.105 s", "0.108 s", "1.8 s"]$q$::jsonb, 1, $q$v≈341.87 m/s; t=36/v≈0.1053 s।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
@@ -866,9 +779,9 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G016$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school", "Model test"]$q$::jsonb, 316, $q$mcq$q$, 
   $q$নিচের কোন তরঙ্গের শুধু প্রতিক্রিয়া অনুভব করা যায়?$q$, 
   $q$["গ্রাভিটি ওয়েব", "শব্দ তরঙ্গ", "বিদ্যুৎ চৌম্বকীয় তরঙ্গ", "ওয়েভ ফাংশন"]$q$::jsonb, 3, $q$পদার্থবিজ্ঞানের চমকপ্রদ শাখা কোয়ান্টাম মেকানিক্সে ওয়েভ ফাংশন বলে এক ধরনের তরঙ্গের কথা বলা হয় যেটি দেখা যায় না, শুধু অনুভব করা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G017$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 317, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G017$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 317, $q$mcq$q$, 
   $q$চিত্রের কোন কণাগুলো একই দশাসম্পন্ন?$q$, 
-  $q$["B, C, D", "C, E, G", "D, F, H", "A, E, I"]$q$::jsonb, 3, $q$A, E, I একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G017.png$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["B, C, D", "C, E, G", "D, F, H", "A, E, I"]$q$::jsonb, 3, $q$A, E, I একই দশায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G017.png$q$, $q$[{"b": "Barishal", "y": 2023}, {"b": "Jashore", "y": 2023}, {"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G018$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 318, $q$mcq$q$, 
   $q$তরঙ্গ কী?$q$, 
   $q$["পর্যাবৃত্ত আন্দোলন", "সরলরৈখিক আন্দোলন", "বৈদ্যুতিক আন্দোলন", "ভূ-কেন্দ্রিক আন্দোলন"]$q$::jsonb, 0, $q$তরঙ্গ শক্তি সঞ্চালন করে, তরঙ্গের মাধ্যমে তথ্যের আদান-প্রদান করে। আমাদের দেখা ও শোনা নির্ভর করে যথাক্রমে আলোক তরঙ্গ এবং শব্দ তরঙ্গের উপর।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়, মৌলভীবাজার"]$q$::jsonb),
@@ -937,16 +850,16 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
   $q$["0.166 Hz", "0.5 Hz", "1 Hz", "2 Hz"]$q$::jsonb, 1, $q$A থেকে B পর্যন্ত 3টি পূর্ণ তরঙ্গ। $f=\dfrac{N}{t}=\dfrac{3}{6}=0.5$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G045.png$q$, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G046$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 346, $q$mcq$q$, 
   $q$তরঙ্গের কোনো কণার পর্যায়কাল বেশি হলে কী ঘটবে?$q$, 
-  $q$["কম্পাঙ্ক কমে যাবে", "কম্পাঙ্ক বেড়ে যাবে", "কম্পাঙ্ক থেমে যাবে", "কম্পাঙ্ক সমান থাকবে"]$q$::jsonb, 0, $q$$f=\dfrac{1}{T}$ ব্যস্তানুপাতিক অর্থাৎ পর্যায়কাল বাড়লে কম্পাঙ্ক কমে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G047$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 347, $q$mcq$q$, 
+  $q$["কম্পাঙ্ক কমে যাবে", "কম্পাঙ্ক বেড়ে যাবে", "কম্পাঙ্ক থেমে যাবে", "কম্পাঙ্ক সমান থাকবে"]$q$::jsonb, 0, $q$$f=\dfrac{1}{T}$ ব্যস্তানুপাতিক অর্থাৎ পর্যায়কাল বাড়লে কম্পাঙ্ক কমে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-07-MCQ-G047$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 347, $q$mcq$q$, 
   $q$দুটি সুর শলাকার কম্পাঙ্ক 200 Hz ও 800 Hz, শলাকা দুটি হতে প্রাপ্ত তরঙ্গ দৈর্ঘ্যের অনুপাত কত?$q$, 
-  $q$["1 : 4", "4 : 1", "1 : 2", "2 : 1"]$q$::jsonb, 1, $q$$v=f_1\lambda_1=f_2\lambda_2$ বা, $\dfrac{\lambda_1}{\lambda_2}=\dfrac{f_2}{f_1}=\dfrac{800}{200}=\dfrac{4}{1}$ $\therefore\lambda_1:\lambda_2=4:1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G048$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Model test"]$q$::jsonb, 348, $q$mcq$q$, 
+  $q$["1 : 4", "4 : 1", "1 : 2", "2 : 1"]$q$::jsonb, 1, $q$$v=f_1\lambda_1=f_2\lambda_2$ বা, $\dfrac{\lambda_1}{\lambda_2}=\dfrac{f_2}{f_1}=\dfrac{800}{200}=\dfrac{4}{1}$ $\therefore\lambda_1:\lambda_2=4:1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-07-MCQ-G048$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Model test", "Test papers 2026"]$q$::jsonb, 348, $q$mcq$q$, 
   $q$একটি শব্দের পর্যায়কাল $5.8\times10^{-4}$ s এবং শব্দের বেগ 320 m s⁻¹ হলে তরঙ্গদৈর্ঘ্য কত?$q$, 
-  $q$["0.19 m", "1.86 m", "18.56 m", "55.17 m"]$q$::jsonb, 0, $q$$\lambda=vT=320\times5.8\times10^{-4}=0.1856$ m $\approx0.19$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G049$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 349, $q$mcq$q$, 
+  $q$["0.19 m", "1.86 m", "18.56 m", "55.17 m"]$q$::jsonb, 0, $q$$\lambda=vT=320\times5.8\times10^{-4}=0.1856$ m $\approx0.19$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-07-MCQ-G049$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026", "Practice"]$q$::jsonb, 349, $q$mcq$q$, 
   $q$ঢাকা বেতার কেন্দ্র মিডিয়াম ওয়েভে 630 kHz এ অনুষ্ঠান সম্প্রচার করে। রেডিও তরঙ্গের বেগ $3\times10^{8}$ m s⁻¹ হলে তরঙ্গদৈর্ঘ্য কত হবে?$q$, 
-  $q$["476190 m", "476.19 m", "476190 cm", "476.19 cm"]$q$::jsonb, 1, $q$$v=f\lambda$ বা, $\lambda=\dfrac{v}{f}=\dfrac{3\times10^{8}}{630\times10^{3}}=476.19$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["476190 m", "476.19 m", "476190 cm", "476.19 cm"]$q$::jsonb, 1, $q$$v=f\lambda$ বা, $\lambda=\dfrac{v}{f}=\dfrac{3\times10^{8}}{630\times10^{3}}=476.19$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা", "বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G050$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 350, $q$mcq$q$, 
   $q$পরপর দুটি তরঙ্গশীর্ষ বা দুটি তরঙ্গ পাদের মধ্যবর্তী দূরত্ব কত?$q$, 
   $q$["$\\lambda$", "$2\\lambda$", "$\\dfrac{\\lambda}{2}$", "$\\dfrac{2\\lambda}{3}$"]$q$::jsonb, 0, $q$পরপর দুটি তরঙ্গশীর্ষ বা দুটি তরঙ্গপাদের মধ্যবর্তী দূরত্বই তরঙ্গদৈর্ঘ্য λ।
@@ -955,9 +868,9 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G051$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 351, $q$mcq$q$, 
   $q$20 Hz কম্পাঙ্কের সুরশলাকা হতে নিঃসৃত শব্দ বাতাসে 3 s এ 1050 m অতিক্রম করে। বাতাসে শব্দের তরঙ্গদৈর্ঘ্য কত?$q$, 
   $q$["1.4 m", "1.36 m", "17.5 m", "38.9 m"]$q$::jsonb, 2, $q$$v=\dfrac{1050}{3}=350$ m s⁻¹; $\lambda=\dfrac{v}{f}=\dfrac{350}{20}=17.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G052$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 352, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G052$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 352, $q$mcq$q$, 
   $q$নির্দিষ্ট উৎস হতে সৃষ্ট শব্দের তরঙ্গদৈর্ঘ্য কোন মাধ্যমে বেশি?$q$, 
-  $q$["0° C তাপমাত্রার বায়ু", "পানি", "লোহা", "30° C তাপমাত্রার বায়ু"]$q$::jsonb, 2, $q$$v=f\lambda$; f ধ্রুব, তাই যে মাধ্যমে শব্দের বেগ বেশি সে মাধ্যমে তরঙ্গদৈর্ঘ্য বেশি। লোহায় শব্দের বেগ সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0° C তাপমাত্রার বায়ু", "পানি", "লোহা", "30° C তাপমাত্রার বায়ু"]$q$::jsonb, 2, $q$$v=f\lambda$; f ধ্রুব, তাই যে মাধ্যমে শব্দের বেগ বেশি সে মাধ্যমে তরঙ্গদৈর্ঘ্য বেশি। লোহায় শব্দের বেগ সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}, {"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G054$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 354, $q$mcq$q$, 
   $q$বাতাসে সৃষ্ট একটি শব্দ তরঙ্গের তরঙ্গ দৈর্ঘ্য 35 cm হলে, এর কম্পাঙ্ক কত হবে? [বাতাসে শব্দের বেগ = 350 m s⁻¹]$q$, 
   $q$["10 Hz", "100 Hz", "1,000 Hz", "10,000 Hz"]$q$::jsonb, 2, $q$$f=\dfrac{v}{\lambda}=\dfrac{350}{0.35}=1000$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -979,15 +892,12 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G061$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 361, $q$mcq$q$, 
   $q$20 Hz কম্পাঙ্ক ও 20 cm তরঙ্গদৈর্ঘ্য বিশিষ্ট শব্দ প্রতি সেকেন্ডে কত দূরত্ব অতিক্রম করবে?$q$, 
   $q$["2 m", "4 m", "20 m", "40 m"]$q$::jsonb, 1, $q$$v=f\lambda=20\times0.2=4$ m s⁻¹; $s=vt=4\times1=4$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা জেলা স্কুল, পাবনা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G062$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 362, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G062$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 362, $q$mcq$q$, 
   $q$বাতাসে শব্দের বেগ 350 m s⁻¹। একটি বস্তু বাতাসে যে শব্দ সৃষ্টি করে তার তরঙ্গদৈর্ঘ্য 1250 cm। এর পর্যায়কাল কত?$q$, 
-  $q$["28 s", "3.571 s", "0.28 s", "0.0357 s"]$q$::jsonb, 3, $q$$T=\dfrac{\lambda}{v}=\dfrac{12.5}{350}=3.57\times10^{-2}=0.0357$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["28 s", "3.571 s", "0.28 s", "0.0357 s"]$q$::jsonb, 3, $q$$T=\dfrac{\lambda}{v}=\dfrac{12.5}{350}=3.57\times10^{-2}=0.0357$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G064$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 364, $q$mcq$q$, 
   $q$1700 Hz কম্পাঙ্কে বিশিষ্ট শব্দের বেগ বাতাসে 3400 m s⁻¹ হলে, তরঙ্গ দৈর্ঘ্য কত?$q$, 
   $q$["2 cm", "20 m", "200 cm", "0.2 m"]$q$::jsonb, 2, $q$$\lambda=\dfrac{v}{f}=\dfrac{3400}{1700}=2$ m $=200$ cm$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল, যশোর"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G066$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 366, $q$mcq$q$, 
-  $q$তরঙ্গ সঞ্চালনকারী কোনো কণার পর্যায়কাল বৃদ্ধি পেলে কি ঘটবে?$q$, 
-  $q$["কম্পাঙ্ক বাড়বে", "কম্পাঙ্ক কমবে", "কম্পাঙ্ক সমান থাকবে", "কম্পাঙ্ক থেমে যাবে"]$q$::jsonb, 1, $q$$f=\dfrac{1}{T}$; তাই f বাড়লে T কমে, T বাড়লে f কমে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G067$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Board & school"]$q$::jsonb, 367, $q$mcq$q$, 
   $q$চিত্রে পূর্ণ স্পন্দন কোনটি?$q$, 
   $q$["R থেকে R'", "P থেকে R", "P থেকে Q", "O থেকে P"]$q$::jsonb, 0, $q$R থেকে R' পর্যন্ত কণাটি একটি পূর্ণ স্পন্দন সম্পন্ন করে (দূরত্ব একটি তরঙ্গদৈর্ঘ্য)।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G067.png$q$, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1045,7 +955,7 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G087$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Practice"]$q$::jsonb, 387, $q$mcq$q$, 
   $q$কোনটির মধ্য দিয়ে শব্দ সঞ্চালিত হয় না?$q$, 
   $q$["কঠিন মাধ্যম", "তরল মাধ্যম", "বায়বীয় মাধ্যম", "ভ্যাকিউয়াম"]$q$::jsonb, 3, $q$শব্দ সঞ্চালনের জন্য জড় মাধ্যম প্রয়োজন, তাই শূন্য স্থানে (ভ্যাকিউয়াম) শব্দ চলতে পারে না। কঠিন মাধ্যমে শব্দের বেগ সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G088$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 388, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G088$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 388, $q$mcq$q$, 
   $q$2 kHz কম্পাঙ্কবিশিষ্ট শব্দ লোহার পাইপে 5130 m s⁻¹ বেগে সঞ্চালিত হলে উক্ত শব্দের তরঙ্গ দৈর্ঘ্য কত?$q$, 
   $q$["0.38 m", "1.28 m", "2.57 m", "5.13 m"]$q$::jsonb, 2, $q$$\lambda=\dfrac{v}{f}=\dfrac{5130}{2000}=2.57$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G089$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 389, $q$mcq$q$, 
@@ -1069,16 +979,16 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G099$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Model test"]$q$::jsonb, 399, $q$mcq$q$, 
   $q$শব্দানুভূতির স্থায়িত্বকাল কত?$q$, 
   $q$["0.03 sec", "0.01 sec", "0.1 sec", "0.3 sec"]$q$::jsonb, 2, $q$শব্দানুভূতির স্থায়িত্বকাল 0.1 সেকেন্ড এবং দর্শনানুভূতির স্থায়িত্বকাল 0.03 s।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G101$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 401, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G101$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 401, $q$mcq$q$, 
   $q$30° C তাপমাত্রায় কোনো স্থান থেকে শব্দ করলে 0.12 s পর শব্দের প্রতিধ্বনি শোনা যায়। শব্দের উৎস হতে প্রতিফলক পৃষ্ঠের দূরত্ব কত?$q$, 
-  $q$["42 m", "39.84 m", "20.86 m", "19.9 m"]$q$::jsonb, 2, $q$$v=330\sqrt{\dfrac{273+30}{273}}=347.66$ m s⁻¹; $d=\dfrac{vt}{2}=\dfrac{347.66\times0.12}{2}=20.86$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["42 m", "39.84 m", "20.86 m", "19.9 m"]$q$::jsonb, 2, $q$$v=330\sqrt{\dfrac{273+30}{273}}=347.66$ m s⁻¹; $d=\dfrac{vt}{2}=\dfrac{347.66\times0.12}{2}=20.86$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G102$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 402, $q$mcq$q$, 
   $q$30° C তাপমাত্রায় 0.25 s এ কোনো প্রতিধ্বনি শোনা গেলে উৎস ও প্রতিফলকের মধ্যবর্তী দূরত্ব কত m (মিটার)?$q$, 
   $q$["43.45", "42.50", "41.50", "41.25"]$q$::jsonb, 0, $q$30 °C তাপমাত্রায় $v=330\sqrt{\dfrac{273+30}{273}}=347.66$ m s⁻¹; $h=\dfrac{vt}{2}=\dfrac{347.66\times0.25}{2}=43.45$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা", "মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G103$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 403, $q$mcq$q$, 
   $q$0° C-এ প্রতিধ্বনি শোনার ন্যূনতম দূরত্ব কত?$q$, 
   $q$["16.7 m", "16.5 m", "17.5 m", "17.6 m"]$q$::jsonb, 1, $q$$d=\dfrac{vt}{2}=\dfrac{330\times0.1}{2}=16.5$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G104$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 404, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G104$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 404, $q$mcq$q$, 
   $q$চিত্রে শব্দের উৎস A থেকে 25 m দূরে একটি ভবন আছে (তাপমাত্রা 24°C)। A বিন্দুতে শব্দ ফিরে আসতে কত সময় লাগবে?$q$, 
   $q$["0.144 s", "0.151 s", "0.072 s", "0.075 s"]$q$::jsonb, 0, $q$24 °C তাপমাত্রায় $v\approx344.2$ m s⁻¹। $2d=vt$ বা, $t=\dfrac{2d}{v}=\dfrac{2\times25}{344.2}=0.145$ s। শব্দের বেগ 0 °C তাপমাত্রায় 332 m s⁻¹ ধরলে সঠিক উত্তর হবে 0.144 s।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G104.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G106$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Practice"]$q$::jsonb, 406, $q$mcq$q$, 
@@ -1093,9 +1003,9 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G109$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Practice", "Model test"]$q$::jsonb, 409, $q$mcq$q$, 
   $q$0° C তাপমাত্রায় বায়ুতে শব্দ 33 m দূরত্ব অতিক্রম করে কত সময়ে–$q$, 
   $q$["1 সেকেন্ডে", "0.1 সেকেন্ডে", "0.001 সেকেন্ডে", "60 সেকেন্ডে"]$q$::jsonb, 1, $q$$t=\dfrac{d}{v}=\dfrac{33}{330}=0.1$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G111$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 411, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G111$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 411, $q$mcq$q$, 
   $q$কোন মাধ্যমে শব্দের বেগ সর্বোচ্চ?$q$, 
-  $q$["কঠিন", "তরল", "গ্যাস", "প্লাজমা"]$q$::jsonb, 0, $q$শব্দ একটি যান্ত্রিক তরঙ্গ। এটি মাধ্যমের স্থিতিস্থাপকতার উপর নির্ভর করে। তরলে শব্দের বেগ বাতাস থেকে বেশি এবং কঠিন পদার্থে শব্দের বেগ তরল থেকেও বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["কঠিন", "তরল", "গ্যাস", "প্লাজমা"]$q$::jsonb, 0, $q$শব্দ একটি যান্ত্রিক তরঙ্গ। এটি মাধ্যমের স্থিতিস্থাপকতার উপর নির্ভর করে। তরলে শব্দের বেগ বাতাস থেকে বেশি এবং কঠিন পদার্থে শব্দের বেগ তরল থেকেও বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2016}, {"b": "Barishal", "y": 2020}, {"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G112$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 412, $q$mcq$q$, 
   $q$বাতাসে শব্দের বেগ নিচের কোনটির বর্গমূলের ব্যস্তানুপাতিক?$q$, 
   $q$["তাপমাত্রা", "স্থিতিস্থাপকতা", "আয়তন", "ঘনত্ব"]$q$::jsonb, 3, $q$শব্দের বেগ তাপমাত্রার বর্গমূলের সমানুপাতিক, শব্দের বেগ বাতাসের চাপের উপর নির্ভর করে না এবং শব্দের বেগ ঘনত্বের বর্গমূলের ব্যস্তানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1105,12 +1015,12 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G114$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 414, $q$mcq$q$, 
   $q$40° C তাপমাত্রায় শব্দের বেগ কত হবে?$q$, 
   $q$["332 m s⁻¹", "350 m s⁻¹", "353 m s⁻¹", "362 m s⁻¹"]$q$::jsonb, 2, $q$0 °C তাপমাত্রায় $v_0=330$ m s⁻¹, $T_0=273$ K, $T=313$ K। $v=\sqrt{\dfrac{T}{T_0}}\times v_0=\sqrt{\dfrac{313}{273}}\times330=353.35\approx353$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G115$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Model test"]$q$::jsonb, 415, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G115$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Model test", "Test papers 2026"]$q$::jsonb, 415, $q$mcq$q$, 
   $q$পারদে শব্দের বেগ কত?$q$, 
-  $q$["1284 m s⁻¹", "1450 m s⁻¹", "1493 m s⁻¹", "12000 m s⁻¹"]$q$::jsonb, 1, $q$শব্দের বেগ (m s⁻¹): হাইড্রোজেন 1284, পারদ 1450, পানি 1493, হীরা 12000।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G116$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 416, $q$mcq$q$, 
+  $q$["1284 m s⁻¹", "1450 m s⁻¹", "1493 m s⁻¹", "12000 m s⁻¹"]$q$::jsonb, 1, $q$শব্দের বেগ (m s⁻¹): হাইড্রোজেন 1284, পারদ 1450, পানি 1493, হীরা 12000।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}, {"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-07-MCQ-G116$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 416, $q$mcq$q$, 
   $q$কোন মাধ্যমে শব্দের বেগ সবচেয়ে বেশি?$q$, 
-  $q$["লোহা", "হীরা", "পারদ", "হাইড্রোজেন"]$q$::jsonb, 1, $q$শব্দের বেগ (m s⁻¹): লোহা 5130, পারদ 1450, হীরা 12000, হাইড্রোজেন 1284।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["লোহা", "হীরা", "পারদ", "হাইড্রোজেন"]$q$::jsonb, 1, $q$শব্দের বেগ (m s⁻¹): লোহা 5130, পারদ 1450, হীরা 12000, হাইড্রোজেন 1284।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}, {"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G117$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 417, $q$mcq$q$, 
   $q$কোন ঋতুতে শব্দ বায়ু মাধ্যমে দ্রুততম চলে?$q$, 
   $q$["শীতকালে", "গ্রীষ্মকালে", "বর্ষাকালে", "বসন্তকালে"]$q$::jsonb, 2, $q$বর্ষাকালে বাতাসে জলীয় বাষ্পের পরিমাণ বেশি থাকে, ফলে বাতাসের ঘনত্ব কমে যায়। তাই বর্ষা ঋতুতে শব্দের বেগ বেশি হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1141,15 +1051,15 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G126$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 426, $q$mcq$q$, 
   $q$20° C তাপমাত্রায় বাতাসে সৃষ্ট তরঙ্গের দৈর্ঘ্য 20 cm হলে পর্যায়কাল কত?$q$, 
   $q$["$4.28\\times10^{-3}$ সেকেন্ড", "$5.25\\times10^{-3}$ সেকেন্ড", "$6\\times10^{-3}$ সেকেন্ড", "$5.85\\times10^{-4}$ সেকেন্ড"]$q$::jsonb, 3, $q$$v=330\sqrt{\dfrac{273+20}{273}}=341.87$ m s⁻¹; $T=\dfrac{\lambda}{v}=\dfrac{0.2}{341.87}=5.85\times10^{-4}$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G127$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 427, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G127$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 427, $q$mcq$q$, 
   $q$কোন তাপমাত্রায় শব্দের বেগ 0° C তাপমাত্রায় শব্দের বেগের দ্বিগুণ হয়?$q$, 
-  $q$["370.17° C", "273.16° C", "482.16° C", "819° C"]$q$::jsonb, 3, $q$$\dfrac{v_2}{v_1}=\sqrt{\dfrac{T_2}{T_1}}$ বা, $2^2=\dfrac{T_2}{T_1}$ বা, $T_2=4\times273=1092$ K $=(1092-273)$ °C $=819$ °C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "ন্যাশনাল আইডিয়াল স্কুল এন্ড কলেজ, খিলগাঁও, ঢাকা", "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  $q$["370.17° C", "273.16° C", "482.16° C", "819° C"]$q$::jsonb, 3, $q$$\dfrac{v_2}{v_1}=\sqrt{\dfrac{T_2}{T_1}}$ বা, $2^2=\dfrac{T_2}{T_1}$ বা, $T_2=4\times273=1092$ K $=(1092-273)$ °C $=819$ °C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "ন্যাশনাল আইডিয়াল স্কুল এন্ড কলেজ, খিলগাঁও, ঢাকা", "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "কুমিল্লা ক্যাডেট স্কুল ও কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G128$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Model test"]$q$::jsonb, 428, $q$mcq$q$, 
   $q$হীরাতে শব্দের বেগ কত?$q$, 
   $q$["3000 m s⁻¹", "5000 m s⁻¹", "8000 m s⁻¹", "12000 m s⁻¹"]$q$::jsonb, 3, $q$শব্দের বেগ (m/s): বাতাস 330, হাইড্রোজেন 1284, পারদ 1450, পানি 1493, লোহা 5130, হীরা 12000।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G130$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 430, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G130$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 430, $q$mcq$q$, 
   $q$20° C তাপমাত্রায় বায়ুতে শব্দের বেগ কত?$q$, 
-  $q$["1450 m s⁻¹", "5130 m s⁻¹", "342 m s⁻¹", "340 m s⁻¹"]$q$::jsonb, 2, $q$$v=330\sqrt{\dfrac{273+20}{273}}=341.87\approx342$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["1450 m s⁻¹", "5130 m s⁻¹", "342 m s⁻¹", "340 m s⁻¹"]$q$::jsonb, 2, $q$$v=330\sqrt{\dfrac{273+20}{273}}=341.87\approx342$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}, {"b": "Cumilla", "y": 2017}, {"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G131$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Speed of sound$q$, $q$["Board & school"]$q$::jsonb, 431, $q$mcq$q$, 
   $q$কত তাপমাত্রায় শব্দের দ্রুতি তিনগুণ বৃদ্ধি পায়?$q$, 
   $q$["996 °C", "1107 °C", "1328 °C", "4095 °C"]$q$::jsonb, 3, $q$0 °C তাপমাত্রার শব্দের বেগ তিনগুণ বৃদ্ধি পেলে শব্দের বেগ হবে $330\times3+330=1320$ m s⁻¹। তাপমাত্রা t হলে, $1320=330\sqrt{\dfrac{273+t}{273}}$ বা, $\dfrac{273+t}{273}=16$ বা, $t=4095$ °C। (বর্তমান পাঠ্যবই অনুসারে 0 °C তাপমাত্রায় বায়ুতে শব্দের বেগ 330 m s⁻¹ ধরা হয়েছে।)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1180,9 +1090,9 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G141$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 441, $q$mcq$q$, 
   $q$টিভি, রেডিও এবং টেলিফোনে কোন তরঙ্গ ব্যবহার করা হয়?$q$, 
   $q$["শব্দ", "তাপ", "তাড়িতচৌম্বক", "ভূমি"]$q$::jsonb, 2, $q$টিভি, রেডিও এবং টেলিফোনে তাড়িতচৌম্বক তরঙ্গ ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G142$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 442, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G142$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 442, $q$mcq$q$, 
   $q$শব্দের তীব্রতার একক কী?$q$, 
-  $q$["S", "Hz", "W", "Wm⁻²"]$q$::jsonb, 3, $q$শব্দের তীব্রতা $I=\dfrac{P}{A}$, তাই একক $\dfrac{W}{m^2}=$ Wm⁻²। এখানে সময়ের একক s, কম্পাঙ্কের একক Hz এবং ক্ষমতার একক W।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Dhaka", "y": 2022}, {"b": "Jashore", "y": 2024}, {"b": "Jashore", "y": 2023}, {"b": "Sylhet", "y": 2023}, {"b": "Barishal", "y": 2022}, {"b": "Barishal", "y": 2015}, {"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["S", "Hz", "W", "Wm⁻²"]$q$::jsonb, 3, $q$শব্দের তীব্রতা $I=\dfrac{P}{A}$, তাই একক $\dfrac{W}{m^2}=$ Wm⁻²। এখানে সময়ের একক s, কম্পাঙ্কের একক Hz এবং ক্ষমতার একক W।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}, {"b": "Barishal", "y": 2022}, {"b": "Dhaka", "y": 2022}, {"b": "Dinajpur", "y": 2022}, {"b": "Dhaka", "y": 2023}, {"b": "Jashore", "y": 2023}, {"b": "Sylhet", "y": 2023}, {"b": "Jashore", "y": 2024}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["সেন্ট প্লাসিডস হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G143$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Model test"]$q$::jsonb, 443, $q$mcq$q$, 
   $q$শব্দের তীব্রতার একক হলো–$q$, 
   $q$["Js⁻¹ m⁻²", "Js⁻¹ m⁻¹", "Nm⁻²", "Jm⁻²"]$q$::jsonb, 0, $q$$I=\dfrac{P}{A}$, একক $\dfrac{W}{m^2}=\dfrac{J\,s^{-1}}{m^2}=$ J s⁻¹ m⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1198,13 +1108,10 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G149$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Practice"]$q$::jsonb, 449, $q$mcq$q$, 
   $q$তীক্ষ্ণতার অপর নাম কী?$q$, 
   $q$["প্রাবল্য", "টিম্বার", "পীচ", "বিস্তার"]$q$::jsonb, 2, $q$সুরযুক্ত শব্দের যে বৈশিষ্ট্য দিয়ে একই প্রাবল্যের খাদের সুর এবং চড়া সুরের মধ্যে পার্থক্য বুঝা যায় তাকে তীক্ষ্ণতা বা পীচ বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G150$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 450, $q$mcq$q$, 
-  $q$শব্দের তীব্রতার একক কোনটি?$q$, 
-  $q$["s⁻¹", "Hz", "m s⁻¹", "Wm⁻²"]$q$::jsonb, 3, $q$$I=\dfrac{P}{A}$, একক Wm⁻²। কম্পাঙ্কের একক s⁻¹ বা Hz এবং বেগের একক m s⁻¹।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Barishal", "y": 2022}, {"b": "Barishal", "y": 2015}, {"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G151$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 451, $q$mcq$q$, 
   $q$শব্দের তীব্রতা তরঙ্গের বিস্তারের–$q$, 
   $q$["বর্গের ব্যস্তানুপাতিক", "ঘনের সমানুপাতিক", "বর্গের সমানুপাতিক", "সমানুপাতিক"]$q$::jsonb, 2, $q$$I=2\pi^2f^2a^2\rho v$; সূত্রানুসারে $I\propto a^2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G152$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 452, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G152$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 452, $q$mcq$q$, 
   $q$শব্দের তীব্রতা I এবং তরঙ্গের বিস্তার A হলে নিচের কোনটি সঠিক?$q$, 
   $q$["AI = 1", "$A\\propto\\sqrt{I}$", "$A\\propto\\dfrac{1}{\\sqrt{I}}$", "$A\\propto\\dfrac{1}{I}$"]$q$::jsonb, 1, $q$শব্দের তীব্রতা বিস্তারের বর্গের সমানুপাতিক অর্থাৎ $I\propto A^2$ বা, $A\propto\sqrt{I}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G153$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 453, $q$mcq$q$, 
@@ -1216,9 +1123,9 @@ iii. A বিন্দুতে শুনতে 0.117 s সময় লাগ�
 ($q$SSC-PHY-07-MCQ-G155$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 455, $q$mcq$q$, 
   $q$একটি শব্দ তরঙ্গের বিস্তার কতগুণ করলে এর শক্তি 9 গুণ বৃদ্ধি হবে?$q$, 
   $q$["81 গুণ", "3 গুণ", "$\\dfrac{1}{9}$ গুণ", "$\\dfrac{1}{81}$ গুণ"]$q$::jsonb, 1, $q$শব্দের তীব্রতা বিস্তারের বর্গের সমানুপাতিক। তাই বিস্তার 3 গুণ করলে শক্তি 9 গুণ হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G156$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 456, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G156$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 456, $q$mcq$q$, 
   $q$শব্দ তরঙ্গের বিস্তার তিনগুণ হলে শব্দের তীব্রতা কতগুণ হবে?$q$, 
-  $q$["$\\dfrac{1}{9}$ গুণ", "$\\dfrac{1}{3}$ গুণ", "3 গুণ", "9 গুণ"]$q$::jsonb, 3, $q$$I\propto a^2$; বিস্তার তিনগুণ হলে তীব্রতা হবে $3^2$ বা 9 গুণ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["$\\dfrac{1}{9}$ গুণ", "$\\dfrac{1}{3}$ গুণ", "3 গুণ", "9 গুণ"]$q$::jsonb, 3, $q$$I\propto a^2$; বিস্তার তিনগুণ হলে তীব্রতা হবে $3^2$ বা 9 গুণ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}, {"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G157$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Practice"]$q$::jsonb, 457, $q$mcq$q$, 
   $q$শ্রুতিমধুর শব্দ কী?$q$, 
   $q$["সুরযুক্ত শব্দ", "সুরবিহীন শব্দ", "বিরক্তিকর শব্দ", "গাড়ির হর্ণের শব্দ"]$q$::jsonb, 0, $q$মূলত শব্দ উৎসের নিয়মিত ও পর্যাবৃত্ত কম্পনের ফলে যে শব্দ উৎপন্ন হয় এবং যা আমাদের কানে শ্রুতিমধুর বলে মনে হয় তাকে সুরযুক্ত শব্দ বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
@@ -1256,7 +1163,7 @@ ii. শব্দটির পর্যায়কাল 0.000588 s
 iii. শব্দটির তরঙ্গদৈর্ঘ্য 0.2 m
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$v=f\lambda=0.2\times1700=340$ m s⁻¹; $T=\dfrac{1}{f}=\dfrac{1}{1700}=0.000588$ s$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G168$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 468, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G168$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 468, $q$mcq$q$, 
   $q$উপরের চিত্রের আলোকে তরঙ্গটির–
 i. তরঙ্গ দৈর্ঘ্য 4.44 m
 ii. B ও N সমদশাসম্পন্ন
@@ -1291,12 +1198,12 @@ ii. তরঙ্গদৈর্ঘ্য 0.17 m
 iii. তরঙ্গশীর্ষ ও তরঙ্গপাদ সৃষ্টি হয়
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$(i) শব্দ একটি যান্ত্রিক তরঙ্গ। (ii) $\lambda=\dfrac{v}{f}=\dfrac{340}{2\times10^{3}}=0.17$ m। (iii) শব্দ তরঙ্গ অনুদৈর্ঘ্য তরঙ্গ; এটি সংকোচন ও প্রসারণের মাধ্যমে সঞ্চালিত হয়, কোনো তরঙ্গশীর্ষ বা তরঙ্গপাদ সৃষ্টি হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G173$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 473, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G173$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 473, $q$mcq$q$, 
   $q$চিত্রে উৎস S থেকে প্রতিফলক পৃষ্ঠের দূরত্ব 30 m, বায়ুর তাপমাত্রা θ = 20° C এবং 0° C তাপমাত্রায় শব্দের বেগ 330 m s⁻¹।
 
 উৎস হতে প্রতিফলক পৃষ্ঠে যেতে শব্দের কত সময় লাগবে?$q$, 
-  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$20 °C তাপমাত্রায় $v=330\sqrt{\dfrac{273+20}{273}}=341.87$ m s⁻¹; $t=\dfrac{s}{v}=\dfrac{30}{341.87}=0.088$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G174$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school"]$q$::jsonb, 474, $q$mcq$q$, 
+  $q$["0.181 s", "0.175 s", "0.088 s", "0.09 s"]$q$::jsonb, 2, $q$20 °C তাপমাত্রায় $v=330\sqrt{\dfrac{273+20}{273}}=341.87$ m s⁻¹; $t=\dfrac{s}{v}=\dfrac{30}{341.87}=0.088$ s$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}, {"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-07-MCQ-G174$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 474, $q$mcq$q$, 
   $q$চিত্রে উৎস S থেকে প্রতিফলক পৃষ্ঠের দূরত্ব 30 m, বায়ুর তাপমাত্রা θ = 20° C এবং 0° C তাপমাত্রায় শব্দের বেগ 330 m s⁻¹।
 
 চিত্রের আলোকে শব্দের প্রতিধ্বনি–
@@ -1304,7 +1211,7 @@ i. C বিন্দু থেকে শোনা যাবে না
 ii. B বিন্দু থেকে শোনা যাবে
 iii. A বিন্দুতে শুনতে 0.117 s সময় লাগে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) C বিন্দুতে $t=\dfrac{2\times16.5}{341.87}=0.0965<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (ii) B বিন্দুতে $t=\dfrac{2\times17}{341.87}=0.0995<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (iii) A বিন্দুতে $t=\dfrac{2\times20}{341.87}=0.117$ s। অতএব (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) C বিন্দুতে $t=\dfrac{2\times16.5}{341.87}=0.0965<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (ii) B বিন্দুতে $t=\dfrac{2\times17}{341.87}=0.0995<0.1$, তাই প্রতিধ্বনি শোনা যাবে না। (iii) A বিন্দুতে $t=\dfrac{2\times20}{341.87}=0.117$ s। অতএব (i) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G173.png$q$, $q$[{"b": "Barishal", "y": 2024}, {"b": "Barishal", "y": 2025}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G175$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 475, $q$mcq$q$, 
   $q$চিত্রের তরঙ্গটির কম্পাঙ্ক f = 100 Hz।
 
@@ -1319,10 +1226,10 @@ ii. বেগ 4000 m s⁻¹
 iii. A, B ও C বিন্দুতে তরঙ্গটির দশা ভিন্ন
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$(i) $\lambda=\dfrac{8}{2}=4$ m। (ii) $v=f\lambda=100\times4=400$ m s⁻¹। (iii) A, B ও C বিন্দুতে তরঙ্গটির দশা ভিন্ন।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G175.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G177$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 477, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G177$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 477, $q$mcq$q$, 
   $q$উপরের তরঙ্গটির কম্পাঙ্ক কত হবে?$q$, 
   $q$["0.01 Hz", "0.02 Hz", "50 Hz", "100 Hz"]$q$::jsonb, 3, $q$পূর্ণ স্পন্দন সংখ্যা N = 2, t = 0.02 s; $f=\dfrac{N}{t}=\dfrac{2}{0.02}=100$ Hz$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G177.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G178$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 478, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G178$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 478, $q$mcq$q$, 
   $q$উদ্দীপকের ক্ষেত্রে–
 i. R, N এর মধ্যকার দূরত্ব $\dfrac{\lambda}{2}$ হবে
 ii. তরঙ্গটি অনুপ্রস্থ তরঙ্গ
@@ -1339,16 +1246,16 @@ iii. P, P₁ কণাটি সম্পূর্ণ বিপরীত দশ�
 
 উদ্দীপকে উল্লিখিত তরঙ্গটির বেগ কত?$q$, 
   $q$["1 m s⁻¹", "1.28 m s⁻¹", "2 m s⁻¹", "16 m s⁻¹"]$q$::jsonb, 2, $q$$\lambda+\dfrac{\lambda}{4}=4$ বা, $\dfrac{5\lambda}{4}=4$ $\therefore\lambda=\dfrac{16}{5}$ m; $v=f\lambda=\dfrac{5}{8}\times\dfrac{16}{5}=2$ m s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G179.png$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G181$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 481, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G181$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 481, $q$mcq$q$, 
   $q$উদ্দীপকের তরঙ্গটির তরঙ্গদৈর্ঘ্য কত সে. মি.?$q$, 
   $q$["2", "4", "5", "10"]$q$::jsonb, 1, $q$10 cm এ 2.5টি তরঙ্গ। $\lambda=\dfrac{10}{5}\times2=4$ cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G182$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school"]$q$::jsonb, 482, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G182$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 482, $q$mcq$q$, 
   $q$চিত্রের কোন বিন্দুতে তরঙ্গ সৃষ্টিকারী কণার শক্তি সর্বাধিক?
 i. A, Q
 ii. P, R
 iii. M, C
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i", "ii", "iii", "i, iii"]$q$::jsonb, 2, $q$শক্তি বিস্তারের বর্গের সমানুপাতিক। M এবং C বিন্দুতে বিস্তার সর্বাধিক তাই শক্তি সর্বাধিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i", "ii", "iii", "i, iii"]$q$::jsonb, 2, $q$শক্তি বিস্তারের বর্গের সমানুপাতিক। M এবং C বিন্দুতে বিস্তার সর্বাধিক তাই শক্তি সর্বাধিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch7/mcq/G181.png$q$, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G183$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Board & school"]$q$::jsonb, 483, $q$mcq$q$, 
   $q$চিত্রে S শব্দের উৎস থেকে বায়ুতে 340 m/s বেগে শব্দ তরঙ্গ চলছে; পাশাপাশি দুটি সংকোচনের দূরত্ব 0.8 m।
 
@@ -1477,11 +1384,6 @@ A শ্রোতার প্রতিধ্বনি শুনতে কত �
 
 630 kHz হচ্ছে–$q$, 
   $q$["$6.3\\times10^{3}$ s⁻¹", "$6.3\\times10^{4}$ s⁻¹", "$6.3\\times10^{5}$ s⁻¹", "$6.3\\times10^{6}$ s⁻¹"]$q$::jsonb, 2, $q$1 Hz = 1 s⁻¹; 630 kHz $=630\times10^{3}$ Hz $=6.3\times10^{5}$ s⁻¹$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G208$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Practice"]$q$::jsonb, 508, $q$mcq$q$, 
-  $q$ঢাকা বেতার কেন্দ্রে মিডিয়াম ওয়েভে 630 kHz এ অনুষ্ঠান সম্প্রচার করে।
-
-ঢাকা বেতার কেন্দ্রের সম্প্রচারিত সংকেতের তরঙ্গ দৈর্ঘ্য কত?$q$, 
-  $q$["475.19 m", "476.19 m", "480.19 m", "475.91 m"]$q$::jsonb, 1, $q$$\lambda=\dfrac{v}{f}=\dfrac{3\times10^{8}}{630\times10^{3}}=476.19$ m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G209$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Echo$q$, $q$["Practice"]$q$::jsonb, 509, $q$mcq$q$, 
   $q$একটি গভীর কূপের উপর একটি শব্দ করা হলো। ফলে 0.15 সেকেন্ড পর প্রতিধ্বনি শোনা গেল। বায়ুর তাপমাত্রা 0 °C।
 
@@ -1528,7 +1430,7 @@ A শ্রোতার প্রতিধ্বনি শুনতে কত �
 ($q$SSC-PHY-07-MCQ-G225$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Wave terms: frequency, period, wavelength$q$, $q$["Practice"]$q$::jsonb, 525, $q$mcq$q$, 
   $q$তরঙ্গ এক মাধ্যম থেকে অন্য মাধ্যমে গেলে কোনটির পরিবর্তন হয় না?$q$, 
   $q$["কম্পাঙ্ক", "তরঙ্গদৈর্ঘ্য", "বেগ", "বেগ ও পর্যায়কাল"]$q$::jsonb, 0, $q$তরঙ্গ এক মাধ্যম থেকে অন্য মাধ্যমে গেলে কম্পাঙ্ক অপরিবর্তিত থাকে, বেগ ও তরঙ্গদৈর্ঘ্য পরিবর্তিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-G226$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 526, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-G226$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school", "Test papers 2026"]$q$::jsonb, 526, $q$mcq$q$, 
   $q$কোনটি শব্দেতর তরঙ্গের উদাহরণ?$q$, 
   $q$["আল্ট্রাসনোগ্রাফীতে ব্যবহৃত শব্দ", "কিডনীর ছোট পাথর ভাঙতে ব্যবহৃত শব্দ", "ভূমিকম্পে উৎপন্ন শব্দ", "রোগজীবাণু ধ্বংসে ব্যবহৃত শব্দ"]$q$::jsonb, 2, $q$ভূমিকম্পে উৎপন্ন শব্দের কম্পাঙ্ক 20 Hz এর কম, তাই এটি শব্দেতর তরঙ্গ। অন্যগুলোতে শব্দোত্তর তরঙ্গ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-G227$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Hearing, ultrasound and noise$q$, $q$["Board & school"]$q$::jsonb, 527, $q$mcq$q$, 
@@ -1749,5 +1651,231 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
   explanation = excluded.explanation, answer = excluded.answer, parts = excluded.parts, image_url = excluded.image_url,
   boards = excluded.boards, schools = excluded.schools;
 
+-- keep students' practice on a merged repeat: move it onto the question that is kept
+-- (an answer already given on the kept question is not overwritten)
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G052$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-019$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G226$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-030$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G156$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-028$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G152$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-07-MCQ-029$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G047$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-011$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G088$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-013$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G049$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-035$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G049$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-07-MCQ-G208$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G048$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-034$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G101$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-036$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G062$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-023$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G111$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 1 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-045$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G173$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-077$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G174$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-078$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G177$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-075$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G178$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-076$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G168$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-062$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G181$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-069$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G182$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-070$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G104$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 2 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-022$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G017$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 3 when 1 then 0 when 2 then 2 when 3 then 1 end as p) x where item_id = $q$SSC-PHY-07-MCQ-024$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G127$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 3 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-07-MCQ-047$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G142$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 3 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-07-MCQ-052$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G142$q$, x.p, case when x.p is null then null else x.p = 3 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 3 end as p) x where item_id = $q$SSC-PHY-07-MCQ-G150$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G116$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 2 when 2 then 0 when 3 then 1 end as p) x where item_id = $q$SSC-PHY-07-MCQ-043$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G115$q$, x.p, case when x.p is null then null else x.p = 1 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 1 when 2 then 0 when 3 then 0 end as p) x where item_id = $q$SSC-PHY-07-MCQ-039$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G130$q$, x.p, case when x.p is null then null else x.p = 2 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 0 when 1 then 0 when 2 then 0 when 3 then 2 end as p) x where item_id = $q$SSC-PHY-07-MCQ-050$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select user_id, $q$SSC-PHY-07-MCQ-G046$q$, x.p, case when x.p is null then null else x.p = 0 end, bookmarked, updated_at
+from public.bank_progress, lateral (select case picked when 0 then 1 when 1 then 0 when 2 then 3 when 3 then 2 end as p) x where item_id = $q$SSC-PHY-07-MCQ-G066$q$
+on conflict (user_id, item_id) do update set
+  picked = coalesce(bank_progress.picked, excluded.picked),
+  is_correct = case when bank_progress.picked is null then excluded.is_correct else bank_progress.is_correct end,
+  bookmarked = bank_progress.bookmarked or excluded.bookmarked,
+  updated_at = greatest(bank_progress.updated_at, excluded.updated_at);
 -- remove Chapter 7 questions that are no longer in this file
-delete from public.bank_items where subject = 'Physics' and chapter_no = 7 and id not in ($q$SSC-PHY-07-MCQ-001$q$, $q$SSC-PHY-07-MCQ-002$q$, $q$SSC-PHY-07-MCQ-003$q$, $q$SSC-PHY-07-MCQ-004$q$, $q$SSC-PHY-07-MCQ-005$q$, $q$SSC-PHY-07-MCQ-006$q$, $q$SSC-PHY-07-MCQ-007$q$, $q$SSC-PHY-07-MCQ-008$q$, $q$SSC-PHY-07-MCQ-009$q$, $q$SSC-PHY-07-MCQ-010$q$, $q$SSC-PHY-07-MCQ-011$q$, $q$SSC-PHY-07-MCQ-012$q$, $q$SSC-PHY-07-MCQ-013$q$, $q$SSC-PHY-07-MCQ-014$q$, $q$SSC-PHY-07-MCQ-015$q$, $q$SSC-PHY-07-MCQ-016$q$, $q$SSC-PHY-07-MCQ-017$q$, $q$SSC-PHY-07-MCQ-018$q$, $q$SSC-PHY-07-MCQ-019$q$, $q$SSC-PHY-07-MCQ-020$q$, $q$SSC-PHY-07-MCQ-021$q$, $q$SSC-PHY-07-MCQ-022$q$, $q$SSC-PHY-07-MCQ-023$q$, $q$SSC-PHY-07-MCQ-024$q$, $q$SSC-PHY-07-MCQ-025$q$, $q$SSC-PHY-07-MCQ-026$q$, $q$SSC-PHY-07-MCQ-027$q$, $q$SSC-PHY-07-MCQ-028$q$, $q$SSC-PHY-07-MCQ-029$q$, $q$SSC-PHY-07-MCQ-030$q$, $q$SSC-PHY-07-MCQ-031$q$, $q$SSC-PHY-07-MCQ-032$q$, $q$SSC-PHY-07-MCQ-033$q$, $q$SSC-PHY-07-MCQ-034$q$, $q$SSC-PHY-07-MCQ-035$q$, $q$SSC-PHY-07-MCQ-036$q$, $q$SSC-PHY-07-MCQ-037$q$, $q$SSC-PHY-07-MCQ-038$q$, $q$SSC-PHY-07-MCQ-039$q$, $q$SSC-PHY-07-MCQ-040$q$, $q$SSC-PHY-07-MCQ-041$q$, $q$SSC-PHY-07-MCQ-042$q$, $q$SSC-PHY-07-MCQ-043$q$, $q$SSC-PHY-07-MCQ-044$q$, $q$SSC-PHY-07-MCQ-045$q$, $q$SSC-PHY-07-MCQ-046$q$, $q$SSC-PHY-07-MCQ-047$q$, $q$SSC-PHY-07-MCQ-048$q$, $q$SSC-PHY-07-MCQ-049$q$, $q$SSC-PHY-07-MCQ-050$q$, $q$SSC-PHY-07-MCQ-051$q$, $q$SSC-PHY-07-MCQ-052$q$, $q$SSC-PHY-07-MCQ-053$q$, $q$SSC-PHY-07-MCQ-054$q$, $q$SSC-PHY-07-MCQ-055$q$, $q$SSC-PHY-07-MCQ-056$q$, $q$SSC-PHY-07-MCQ-057$q$, $q$SSC-PHY-07-MCQ-058$q$, $q$SSC-PHY-07-MCQ-059$q$, $q$SSC-PHY-07-MCQ-060$q$, $q$SSC-PHY-07-MCQ-061$q$, $q$SSC-PHY-07-MCQ-062$q$, $q$SSC-PHY-07-MCQ-063$q$, $q$SSC-PHY-07-MCQ-064$q$, $q$SSC-PHY-07-MCQ-065$q$, $q$SSC-PHY-07-MCQ-066$q$, $q$SSC-PHY-07-MCQ-067$q$, $q$SSC-PHY-07-MCQ-068$q$, $q$SSC-PHY-07-MCQ-069$q$, $q$SSC-PHY-07-MCQ-070$q$, $q$SSC-PHY-07-MCQ-071$q$, $q$SSC-PHY-07-MCQ-072$q$, $q$SSC-PHY-07-MCQ-073$q$, $q$SSC-PHY-07-MCQ-074$q$, $q$SSC-PHY-07-MCQ-075$q$, $q$SSC-PHY-07-MCQ-076$q$, $q$SSC-PHY-07-MCQ-077$q$, $q$SSC-PHY-07-MCQ-078$q$, $q$SSC-PHY-07-MCQ-080$q$, $q$SSC-PHY-07-SQ-001$q$, $q$SSC-PHY-07-SQ-002$q$, $q$SSC-PHY-07-SQ-003$q$, $q$SSC-PHY-07-SQ-004$q$, $q$SSC-PHY-07-SQ-005$q$, $q$SSC-PHY-07-SQ-006$q$, $q$SSC-PHY-07-SQ-007$q$, $q$SSC-PHY-07-SQ-008$q$, $q$SSC-PHY-07-SQ-009$q$, $q$SSC-PHY-07-SQ-010$q$, $q$SSC-PHY-07-SQ-011$q$, $q$SSC-PHY-07-SQ-012$q$, $q$SSC-PHY-07-SQ-013$q$, $q$SSC-PHY-07-SQ-014$q$, $q$SSC-PHY-07-SQ-015$q$, $q$SSC-PHY-07-SQ-016$q$, $q$SSC-PHY-07-SQ-017$q$, $q$SSC-PHY-07-SQ-018$q$, $q$SSC-PHY-07-SQ-019$q$, $q$SSC-PHY-07-SQ-020$q$, $q$SSC-PHY-07-SQ-021$q$, $q$SSC-PHY-07-SQ-022$q$, $q$SSC-PHY-07-SQ-023$q$, $q$SSC-PHY-07-SQ-024$q$, $q$SSC-PHY-07-SQ-025$q$, $q$SSC-PHY-07-SQ-026$q$, $q$SSC-PHY-07-SQ-027$q$, $q$SSC-PHY-07-SQ-028$q$, $q$SSC-PHY-07-SQ-029$q$, $q$SSC-PHY-07-SQ-030$q$, $q$SSC-PHY-07-SQ-031$q$, $q$SSC-PHY-07-SQ-032$q$, $q$SSC-PHY-07-SQ-033$q$, $q$SSC-PHY-07-SQ-034$q$, $q$SSC-PHY-07-SQ-035$q$, $q$SSC-PHY-07-SQ-036$q$, $q$SSC-PHY-07-SQ-037$q$, $q$SSC-PHY-07-SQ-039$q$, $q$SSC-PHY-07-SQ-040$q$, $q$SSC-PHY-07-SQ-041$q$, $q$SSC-PHY-07-SQ-042$q$, $q$SSC-PHY-07-SQ-043$q$, $q$SSC-PHY-07-SQ-044$q$, $q$SSC-PHY-07-SQ-045$q$, $q$SSC-PHY-07-SQ-046$q$, $q$SSC-PHY-07-SQ-047$q$, $q$SSC-PHY-07-SQ-048$q$, $q$SSC-PHY-07-SQ-049$q$, $q$SSC-PHY-07-SQ-050$q$, $q$SSC-PHY-07-SQ-051$q$, $q$SSC-PHY-07-SQ-052$q$, $q$SSC-PHY-07-SQ-053$q$, $q$SSC-PHY-07-SQ-054$q$, $q$SSC-PHY-07-SQ-055$q$, $q$SSC-PHY-07-CQ-001$q$, $q$SSC-PHY-07-CQ-002$q$, $q$SSC-PHY-07-CQ-003$q$, $q$SSC-PHY-07-CQ-004$q$, $q$SSC-PHY-07-CQ-005$q$, $q$SSC-PHY-07-CQ-006$q$, $q$SSC-PHY-07-CQ-007$q$, $q$SSC-PHY-07-CQ-008$q$, $q$SSC-PHY-07-CQ-009$q$, $q$SSC-PHY-07-CQ-010$q$, $q$SSC-PHY-07-CQ-011$q$, $q$SSC-PHY-07-CQ-012$q$, $q$SSC-PHY-07-CQ-013$q$, $q$SSC-PHY-07-CQ-014$q$, $q$SSC-PHY-07-CQ-015$q$, $q$SSC-PHY-07-CQ-016$q$, $q$SSC-PHY-07-CQ-017$q$, $q$SSC-PHY-07-CQ-018$q$, $q$SSC-PHY-07-CQ-019$q$, $q$SSC-PHY-07-CQ-020$q$, $q$SSC-PHY-07-CQ-021$q$, $q$SSC-PHY-07-CQ-022$q$, $q$SSC-PHY-07-CQ-023$q$, $q$SSC-PHY-07-CQ-024$q$, $q$SSC-PHY-07-CQ-025$q$, $q$SSC-PHY-07-CQ-026$q$, $q$SSC-PHY-07-CQ-027$q$, $q$SSC-PHY-07-CQ-028$q$, $q$SSC-PHY-07-CQ-029$q$, $q$SSC-PHY-07-CQ-030$q$, $q$SSC-PHY-07-CQ-031$q$, $q$SSC-PHY-07-CQ-032$q$, $q$SSC-PHY-07-CQ-033$q$, $q$SSC-PHY-07-CQ-034$q$, $q$SSC-PHY-07-CQ-035$q$, $q$SSC-PHY-07-CQ-036$q$, $q$SSC-PHY-07-CQ-037$q$, $q$SSC-PHY-07-CQ-038$q$, $q$SSC-PHY-07-CQ-039$q$, $q$SSC-PHY-07-CQ-040$q$, $q$SSC-PHY-07-CQ-041$q$, $q$SSC-PHY-07-CQ-042$q$, $q$SSC-PHY-07-CQ-043$q$, $q$SSC-PHY-07-CQ-044$q$, $q$SSC-PHY-07-CQ-045$q$, $q$SSC-PHY-07-CQ-046$q$, $q$SSC-PHY-07-CQ-047$q$, $q$SSC-PHY-07-CQ-048$q$, $q$SSC-PHY-07-CQ-049$q$, $q$SSC-PHY-07-CQ-050$q$, $q$SSC-PHY-07-CQ-051$q$, $q$SSC-PHY-07-CQ-052$q$, $q$SSC-PHY-07-CQ-053$q$, $q$SSC-PHY-07-CQ-054$q$, $q$SSC-PHY-07-CQ-055$q$, $q$SSC-PHY-07-CQ-056$q$, $q$SSC-PHY-07-CQ-057$q$, $q$SSC-PHY-07-CQ-058$q$, $q$SSC-PHY-07-CQ-059$q$, $q$SSC-PHY-07-CQ-060$q$, $q$SSC-PHY-07-CQ-061$q$, $q$SSC-PHY-07-CQ-062$q$, $q$SSC-PHY-07-CQ-063$q$, $q$SSC-PHY-07-CQ-064$q$, $q$SSC-PHY-07-CQ-065$q$, $q$SSC-PHY-07-CQ-066$q$, $q$SSC-PHY-07-CQ-067$q$, $q$SSC-PHY-07-CQ-068$q$, $q$SSC-PHY-07-CQ-069$q$, $q$SSC-PHY-07-CQ-070$q$, $q$SSC-PHY-07-CQ-071$q$, $q$SSC-PHY-07-CQ-072$q$, $q$SSC-PHY-07-CQ-073$q$, $q$SSC-PHY-07-CQ-074$q$, $q$SSC-PHY-07-CQ-075$q$, $q$SSC-PHY-07-CQ-076$q$, $q$SSC-PHY-07-CQ-077$q$, $q$SSC-PHY-07-CQ-078$q$, $q$SSC-PHY-07-CQ-079$q$, $q$SSC-PHY-07-CQ-080$q$, $q$SSC-PHY-07-CQ-081$q$, $q$SSC-PHY-07-CQ-082$q$, $q$SSC-PHY-07-CQ-083$q$, $q$SSC-PHY-07-CQ-084$q$, $q$SSC-PHY-07-CQ-085$q$, $q$SSC-PHY-07-CQ-086$q$, $q$SSC-PHY-07-CQ-087$q$, $q$SSC-PHY-07-CQ-088$q$, $q$SSC-PHY-07-CQ-089$q$, $q$SSC-PHY-07-CQ-090$q$, $q$SSC-PHY-07-CQ-091$q$, $q$SSC-PHY-07-CQ-092$q$, $q$SSC-PHY-07-CQ-093$q$, $q$SSC-PHY-07-CQ-094$q$, $q$SSC-PHY-07-CQ-095$q$, $q$SSC-PHY-07-CQ-096$q$, $q$SSC-PHY-07-CQ-097$q$, $q$SSC-PHY-07-CQ-098$q$, $q$SSC-PHY-07-CQ-099$q$, $q$SSC-PHY-07-CQ-100$q$, $q$SSC-PHY-07-CQ-101$q$, $q$SSC-PHY-07-CQ-102$q$, $q$SSC-PHY-07-CQ-103$q$, $q$SSC-PHY-07-CQ-104$q$, $q$SSC-PHY-07-CQ-105$q$, $q$SSC-PHY-07-CQ-106$q$, $q$SSC-PHY-07-CQ-107$q$, $q$SSC-PHY-07-CQ-108$q$, $q$SSC-PHY-07-CQ-109$q$, $q$SSC-PHY-07-CQ-110$q$, $q$SSC-PHY-07-CQ-111$q$, $q$SSC-PHY-07-CQ-112$q$, $q$SSC-PHY-07-CQ-113$q$, $q$SSC-PHY-07-CQ-114$q$, $q$SSC-PHY-07-CQ-115$q$, $q$SSC-PHY-07-CQ-116$q$, $q$SSC-PHY-07-CQ-117$q$, $q$SSC-PHY-07-CQ-118$q$, $q$SSC-PHY-07-CQ-119$q$, $q$SSC-PHY-07-CQ-120$q$, $q$SSC-PHY-07-CQ-121$q$, $q$SSC-PHY-07-CQ-122$q$, $q$SSC-PHY-07-CQ-123$q$, $q$SSC-PHY-07-CQ-124$q$, $q$SSC-PHY-07-CQ-125$q$, $q$SSC-PHY-07-MCQ-G007$q$, $q$SSC-PHY-07-MCQ-G008$q$, $q$SSC-PHY-07-MCQ-G009$q$, $q$SSC-PHY-07-MCQ-G010$q$, $q$SSC-PHY-07-MCQ-G012$q$, $q$SSC-PHY-07-MCQ-G013$q$, $q$SSC-PHY-07-MCQ-G014$q$, $q$SSC-PHY-07-MCQ-G015$q$, $q$SSC-PHY-07-MCQ-G016$q$, $q$SSC-PHY-07-MCQ-G017$q$, $q$SSC-PHY-07-MCQ-G018$q$, $q$SSC-PHY-07-MCQ-G019$q$, $q$SSC-PHY-07-MCQ-G020$q$, $q$SSC-PHY-07-MCQ-G021$q$, $q$SSC-PHY-07-MCQ-G022$q$, $q$SSC-PHY-07-MCQ-G023$q$, $q$SSC-PHY-07-MCQ-G024$q$, $q$SSC-PHY-07-MCQ-G025$q$, $q$SSC-PHY-07-MCQ-G026$q$, $q$SSC-PHY-07-MCQ-G030$q$, $q$SSC-PHY-07-MCQ-G031$q$, $q$SSC-PHY-07-MCQ-G032$q$, $q$SSC-PHY-07-MCQ-G033$q$, $q$SSC-PHY-07-MCQ-G034$q$, $q$SSC-PHY-07-MCQ-G035$q$, $q$SSC-PHY-07-MCQ-G036$q$, $q$SSC-PHY-07-MCQ-G037$q$, $q$SSC-PHY-07-MCQ-G038$q$, $q$SSC-PHY-07-MCQ-G039$q$, $q$SSC-PHY-07-MCQ-G040$q$, $q$SSC-PHY-07-MCQ-G041$q$, $q$SSC-PHY-07-MCQ-G045$q$, $q$SSC-PHY-07-MCQ-G046$q$, $q$SSC-PHY-07-MCQ-G047$q$, $q$SSC-PHY-07-MCQ-G048$q$, $q$SSC-PHY-07-MCQ-G049$q$, $q$SSC-PHY-07-MCQ-G050$q$, $q$SSC-PHY-07-MCQ-G051$q$, $q$SSC-PHY-07-MCQ-G052$q$, $q$SSC-PHY-07-MCQ-G054$q$, $q$SSC-PHY-07-MCQ-G056$q$, $q$SSC-PHY-07-MCQ-G057$q$, $q$SSC-PHY-07-MCQ-G058$q$, $q$SSC-PHY-07-MCQ-G059$q$, $q$SSC-PHY-07-MCQ-G060$q$, $q$SSC-PHY-07-MCQ-G061$q$, $q$SSC-PHY-07-MCQ-G062$q$, $q$SSC-PHY-07-MCQ-G064$q$, $q$SSC-PHY-07-MCQ-G066$q$, $q$SSC-PHY-07-MCQ-G067$q$, $q$SSC-PHY-07-MCQ-G068$q$, $q$SSC-PHY-07-MCQ-G069$q$, $q$SSC-PHY-07-MCQ-G070$q$, $q$SSC-PHY-07-MCQ-G071$q$, $q$SSC-PHY-07-MCQ-G072$q$, $q$SSC-PHY-07-MCQ-G073$q$, $q$SSC-PHY-07-MCQ-G074$q$, $q$SSC-PHY-07-MCQ-G075$q$, $q$SSC-PHY-07-MCQ-G076$q$, $q$SSC-PHY-07-MCQ-G077$q$, $q$SSC-PHY-07-MCQ-G078$q$, $q$SSC-PHY-07-MCQ-G079$q$, $q$SSC-PHY-07-MCQ-G080$q$, $q$SSC-PHY-07-MCQ-G081$q$, $q$SSC-PHY-07-MCQ-G082$q$, $q$SSC-PHY-07-MCQ-G083$q$, $q$SSC-PHY-07-MCQ-G086$q$, $q$SSC-PHY-07-MCQ-G087$q$, $q$SSC-PHY-07-MCQ-G088$q$, $q$SSC-PHY-07-MCQ-G089$q$, $q$SSC-PHY-07-MCQ-G091$q$, $q$SSC-PHY-07-MCQ-G092$q$, $q$SSC-PHY-07-MCQ-G093$q$, $q$SSC-PHY-07-MCQ-G095$q$, $q$SSC-PHY-07-MCQ-G097$q$, $q$SSC-PHY-07-MCQ-G099$q$, $q$SSC-PHY-07-MCQ-G101$q$, $q$SSC-PHY-07-MCQ-G102$q$, $q$SSC-PHY-07-MCQ-G103$q$, $q$SSC-PHY-07-MCQ-G104$q$, $q$SSC-PHY-07-MCQ-G106$q$, $q$SSC-PHY-07-MCQ-G107$q$, $q$SSC-PHY-07-MCQ-G108$q$, $q$SSC-PHY-07-MCQ-G109$q$, $q$SSC-PHY-07-MCQ-G111$q$, $q$SSC-PHY-07-MCQ-G112$q$, $q$SSC-PHY-07-MCQ-G113$q$, $q$SSC-PHY-07-MCQ-G114$q$, $q$SSC-PHY-07-MCQ-G115$q$, $q$SSC-PHY-07-MCQ-G116$q$, $q$SSC-PHY-07-MCQ-G117$q$, $q$SSC-PHY-07-MCQ-G118$q$, $q$SSC-PHY-07-MCQ-G119$q$, $q$SSC-PHY-07-MCQ-G120$q$, $q$SSC-PHY-07-MCQ-G121$q$, $q$SSC-PHY-07-MCQ-G122$q$, $q$SSC-PHY-07-MCQ-G123$q$, $q$SSC-PHY-07-MCQ-G124$q$, $q$SSC-PHY-07-MCQ-G125$q$, $q$SSC-PHY-07-MCQ-G126$q$, $q$SSC-PHY-07-MCQ-G127$q$, $q$SSC-PHY-07-MCQ-G128$q$, $q$SSC-PHY-07-MCQ-G130$q$, $q$SSC-PHY-07-MCQ-G131$q$, $q$SSC-PHY-07-MCQ-G132$q$, $q$SSC-PHY-07-MCQ-G133$q$, $q$SSC-PHY-07-MCQ-G134$q$, $q$SSC-PHY-07-MCQ-G135$q$, $q$SSC-PHY-07-MCQ-G136$q$, $q$SSC-PHY-07-MCQ-G137$q$, $q$SSC-PHY-07-MCQ-G138$q$, $q$SSC-PHY-07-MCQ-G140$q$, $q$SSC-PHY-07-MCQ-G141$q$, $q$SSC-PHY-07-MCQ-G142$q$, $q$SSC-PHY-07-MCQ-G143$q$, $q$SSC-PHY-07-MCQ-G146$q$, $q$SSC-PHY-07-MCQ-G147$q$, $q$SSC-PHY-07-MCQ-G148$q$, $q$SSC-PHY-07-MCQ-G149$q$, $q$SSC-PHY-07-MCQ-G150$q$, $q$SSC-PHY-07-MCQ-G151$q$, $q$SSC-PHY-07-MCQ-G152$q$, $q$SSC-PHY-07-MCQ-G153$q$, $q$SSC-PHY-07-MCQ-G154$q$, $q$SSC-PHY-07-MCQ-G155$q$, $q$SSC-PHY-07-MCQ-G156$q$, $q$SSC-PHY-07-MCQ-G157$q$, $q$SSC-PHY-07-MCQ-G158$q$, $q$SSC-PHY-07-MCQ-G159$q$, $q$SSC-PHY-07-MCQ-G162$q$, $q$SSC-PHY-07-MCQ-G163$q$, $q$SSC-PHY-07-MCQ-G164$q$, $q$SSC-PHY-07-MCQ-G165$q$, $q$SSC-PHY-07-MCQ-G168$q$, $q$SSC-PHY-07-MCQ-G169$q$, $q$SSC-PHY-07-MCQ-G170$q$, $q$SSC-PHY-07-MCQ-G171$q$, $q$SSC-PHY-07-MCQ-G172$q$, $q$SSC-PHY-07-MCQ-G173$q$, $q$SSC-PHY-07-MCQ-G174$q$, $q$SSC-PHY-07-MCQ-G175$q$, $q$SSC-PHY-07-MCQ-G176$q$, $q$SSC-PHY-07-MCQ-G177$q$, $q$SSC-PHY-07-MCQ-G178$q$, $q$SSC-PHY-07-MCQ-G179$q$, $q$SSC-PHY-07-MCQ-G180$q$, $q$SSC-PHY-07-MCQ-G181$q$, $q$SSC-PHY-07-MCQ-G182$q$, $q$SSC-PHY-07-MCQ-G183$q$, $q$SSC-PHY-07-MCQ-G185$q$, $q$SSC-PHY-07-MCQ-G186$q$, $q$SSC-PHY-07-MCQ-G187$q$, $q$SSC-PHY-07-MCQ-G188$q$, $q$SSC-PHY-07-MCQ-G189$q$, $q$SSC-PHY-07-MCQ-G190$q$, $q$SSC-PHY-07-MCQ-G191$q$, $q$SSC-PHY-07-MCQ-G192$q$, $q$SSC-PHY-07-MCQ-G193$q$, $q$SSC-PHY-07-MCQ-G194$q$, $q$SSC-PHY-07-MCQ-G195$q$, $q$SSC-PHY-07-MCQ-G196$q$, $q$SSC-PHY-07-MCQ-G197$q$, $q$SSC-PHY-07-MCQ-G198$q$, $q$SSC-PHY-07-MCQ-G199$q$, $q$SSC-PHY-07-MCQ-G200$q$, $q$SSC-PHY-07-MCQ-G201$q$, $q$SSC-PHY-07-MCQ-G202$q$, $q$SSC-PHY-07-MCQ-G203$q$, $q$SSC-PHY-07-MCQ-G204$q$, $q$SSC-PHY-07-MCQ-G205$q$, $q$SSC-PHY-07-MCQ-G206$q$, $q$SSC-PHY-07-MCQ-G207$q$, $q$SSC-PHY-07-MCQ-G208$q$, $q$SSC-PHY-07-MCQ-G209$q$, $q$SSC-PHY-07-MCQ-G210$q$, $q$SSC-PHY-07-MCQ-G211$q$, $q$SSC-PHY-07-MCQ-G212$q$, $q$SSC-PHY-07-MCQ-G213$q$, $q$SSC-PHY-07-MCQ-G215$q$, $q$SSC-PHY-07-MCQ-G216$q$, $q$SSC-PHY-07-MCQ-G217$q$, $q$SSC-PHY-07-MCQ-G218$q$, $q$SSC-PHY-07-MCQ-G219$q$, $q$SSC-PHY-07-MCQ-G221$q$, $q$SSC-PHY-07-MCQ-G222$q$, $q$SSC-PHY-07-MCQ-G223$q$, $q$SSC-PHY-07-MCQ-G225$q$, $q$SSC-PHY-07-MCQ-G226$q$, $q$SSC-PHY-07-MCQ-G227$q$, $q$SSC-PHY-07-MCQ-G228$q$, $q$SSC-PHY-07-MCQ-G230$q$, $q$SSC-PHY-07-MCQ-G231$q$, $q$SSC-PHY-07-MCQ-G233$q$, $q$SSC-PHY-07-MCQ-G234$q$, $q$SSC-PHY-07-MCQ-G235$q$, $q$SSC-PHY-07-MCQ-G236$q$, $q$SSC-PHY-07-MCQ-G237$q$, $q$SSC-PHY-07-MCQ-G238$q$, $q$SSC-PHY-07-MCQ-G239$q$, $q$SSC-PHY-07-MCQ-G240$q$, $q$SSC-PHY-07-MCQ-G241$q$, $q$SSC-PHY-07-MCQ-G242$q$, $q$SSC-PHY-07-MCQ-G243$q$, $q$SSC-PHY-07-MCQ-G244$q$, $q$SSC-PHY-07-MCQ-G245$q$, $q$SSC-PHY-07-MCQ-G247$q$, $q$SSC-PHY-07-MCQ-G248$q$, $q$SSC-PHY-07-MCQ-G249$q$, $q$SSC-PHY-07-MCQ-G250$q$, $q$SSC-PHY-07-MCQ-G251$q$, $q$SSC-PHY-07-MCQ-G252$q$, $q$SSC-PHY-07-MCQ-G253$q$, $q$SSC-PHY-07-MCQ-G254$q$, $q$SSC-PHY-07-MCQ-G255$q$, $q$SSC-PHY-07-MCQ-G256$q$, $q$SSC-PHY-07-MCQ-G257$q$, $q$SSC-PHY-07-MCQ-G258$q$, $q$SSC-PHY-07-MCQ-G259$q$, $q$SSC-PHY-07-MCQ-G260$q$, $q$SSC-PHY-07-MCQ-G261$q$, $q$SSC-PHY-07-MCQ-G262$q$, $q$SSC-PHY-07-MCQ-G263$q$, $q$SSC-PHY-07-MCQ-G264$q$, $q$SSC-PHY-07-MCQ-G265$q$, $q$SSC-PHY-07-MCQ-G266$q$, $q$SSC-PHY-07-MCQ-G267$q$, $q$SSC-PHY-07-MCQ-G268$q$, $q$SSC-PHY-07-MCQ-G270$q$, $q$SSC-PHY-07-MCQ-G271$q$, $q$SSC-PHY-07-MCQ-G272$q$);
+delete from public.bank_items where subject = 'Physics' and chapter_no = 7 and id not in ($q$SSC-PHY-07-MCQ-001$q$, $q$SSC-PHY-07-MCQ-002$q$, $q$SSC-PHY-07-MCQ-003$q$, $q$SSC-PHY-07-MCQ-004$q$, $q$SSC-PHY-07-MCQ-005$q$, $q$SSC-PHY-07-MCQ-006$q$, $q$SSC-PHY-07-MCQ-007$q$, $q$SSC-PHY-07-MCQ-008$q$, $q$SSC-PHY-07-MCQ-009$q$, $q$SSC-PHY-07-MCQ-010$q$, $q$SSC-PHY-07-MCQ-012$q$, $q$SSC-PHY-07-MCQ-014$q$, $q$SSC-PHY-07-MCQ-015$q$, $q$SSC-PHY-07-MCQ-016$q$, $q$SSC-PHY-07-MCQ-017$q$, $q$SSC-PHY-07-MCQ-018$q$, $q$SSC-PHY-07-MCQ-020$q$, $q$SSC-PHY-07-MCQ-021$q$, $q$SSC-PHY-07-MCQ-025$q$, $q$SSC-PHY-07-MCQ-026$q$, $q$SSC-PHY-07-MCQ-027$q$, $q$SSC-PHY-07-MCQ-031$q$, $q$SSC-PHY-07-MCQ-032$q$, $q$SSC-PHY-07-MCQ-033$q$, $q$SSC-PHY-07-MCQ-037$q$, $q$SSC-PHY-07-MCQ-038$q$, $q$SSC-PHY-07-MCQ-040$q$, $q$SSC-PHY-07-MCQ-041$q$, $q$SSC-PHY-07-MCQ-042$q$, $q$SSC-PHY-07-MCQ-044$q$, $q$SSC-PHY-07-MCQ-046$q$, $q$SSC-PHY-07-MCQ-048$q$, $q$SSC-PHY-07-MCQ-049$q$, $q$SSC-PHY-07-MCQ-051$q$, $q$SSC-PHY-07-MCQ-053$q$, $q$SSC-PHY-07-MCQ-054$q$, $q$SSC-PHY-07-MCQ-055$q$, $q$SSC-PHY-07-MCQ-056$q$, $q$SSC-PHY-07-MCQ-057$q$, $q$SSC-PHY-07-MCQ-058$q$, $q$SSC-PHY-07-MCQ-059$q$, $q$SSC-PHY-07-MCQ-060$q$, $q$SSC-PHY-07-MCQ-061$q$, $q$SSC-PHY-07-MCQ-063$q$, $q$SSC-PHY-07-MCQ-064$q$, $q$SSC-PHY-07-MCQ-065$q$, $q$SSC-PHY-07-MCQ-066$q$, $q$SSC-PHY-07-MCQ-067$q$, $q$SSC-PHY-07-MCQ-068$q$, $q$SSC-PHY-07-MCQ-071$q$, $q$SSC-PHY-07-MCQ-072$q$, $q$SSC-PHY-07-MCQ-073$q$, $q$SSC-PHY-07-MCQ-074$q$, $q$SSC-PHY-07-MCQ-080$q$, $q$SSC-PHY-07-SQ-001$q$, $q$SSC-PHY-07-SQ-002$q$, $q$SSC-PHY-07-SQ-003$q$, $q$SSC-PHY-07-SQ-004$q$, $q$SSC-PHY-07-SQ-005$q$, $q$SSC-PHY-07-SQ-006$q$, $q$SSC-PHY-07-SQ-007$q$, $q$SSC-PHY-07-SQ-008$q$, $q$SSC-PHY-07-SQ-009$q$, $q$SSC-PHY-07-SQ-010$q$, $q$SSC-PHY-07-SQ-011$q$, $q$SSC-PHY-07-SQ-012$q$, $q$SSC-PHY-07-SQ-013$q$, $q$SSC-PHY-07-SQ-014$q$, $q$SSC-PHY-07-SQ-015$q$, $q$SSC-PHY-07-SQ-016$q$, $q$SSC-PHY-07-SQ-017$q$, $q$SSC-PHY-07-SQ-018$q$, $q$SSC-PHY-07-SQ-019$q$, $q$SSC-PHY-07-SQ-020$q$, $q$SSC-PHY-07-SQ-021$q$, $q$SSC-PHY-07-SQ-022$q$, $q$SSC-PHY-07-SQ-023$q$, $q$SSC-PHY-07-SQ-024$q$, $q$SSC-PHY-07-SQ-025$q$, $q$SSC-PHY-07-SQ-026$q$, $q$SSC-PHY-07-SQ-027$q$, $q$SSC-PHY-07-SQ-028$q$, $q$SSC-PHY-07-SQ-029$q$, $q$SSC-PHY-07-SQ-030$q$, $q$SSC-PHY-07-SQ-031$q$, $q$SSC-PHY-07-SQ-032$q$, $q$SSC-PHY-07-SQ-033$q$, $q$SSC-PHY-07-SQ-034$q$, $q$SSC-PHY-07-SQ-035$q$, $q$SSC-PHY-07-SQ-036$q$, $q$SSC-PHY-07-SQ-037$q$, $q$SSC-PHY-07-SQ-039$q$, $q$SSC-PHY-07-SQ-040$q$, $q$SSC-PHY-07-SQ-041$q$, $q$SSC-PHY-07-SQ-042$q$, $q$SSC-PHY-07-SQ-043$q$, $q$SSC-PHY-07-SQ-044$q$, $q$SSC-PHY-07-SQ-045$q$, $q$SSC-PHY-07-SQ-046$q$, $q$SSC-PHY-07-SQ-047$q$, $q$SSC-PHY-07-SQ-048$q$, $q$SSC-PHY-07-SQ-049$q$, $q$SSC-PHY-07-SQ-050$q$, $q$SSC-PHY-07-SQ-051$q$, $q$SSC-PHY-07-SQ-052$q$, $q$SSC-PHY-07-SQ-053$q$, $q$SSC-PHY-07-SQ-054$q$, $q$SSC-PHY-07-SQ-055$q$, $q$SSC-PHY-07-CQ-001$q$, $q$SSC-PHY-07-CQ-002$q$, $q$SSC-PHY-07-CQ-003$q$, $q$SSC-PHY-07-CQ-004$q$, $q$SSC-PHY-07-CQ-005$q$, $q$SSC-PHY-07-CQ-006$q$, $q$SSC-PHY-07-CQ-007$q$, $q$SSC-PHY-07-CQ-008$q$, $q$SSC-PHY-07-CQ-009$q$, $q$SSC-PHY-07-CQ-010$q$, $q$SSC-PHY-07-CQ-011$q$, $q$SSC-PHY-07-CQ-012$q$, $q$SSC-PHY-07-CQ-013$q$, $q$SSC-PHY-07-CQ-014$q$, $q$SSC-PHY-07-CQ-015$q$, $q$SSC-PHY-07-CQ-016$q$, $q$SSC-PHY-07-CQ-017$q$, $q$SSC-PHY-07-CQ-018$q$, $q$SSC-PHY-07-CQ-019$q$, $q$SSC-PHY-07-CQ-020$q$, $q$SSC-PHY-07-CQ-021$q$, $q$SSC-PHY-07-CQ-022$q$, $q$SSC-PHY-07-CQ-023$q$, $q$SSC-PHY-07-CQ-024$q$, $q$SSC-PHY-07-CQ-025$q$, $q$SSC-PHY-07-CQ-026$q$, $q$SSC-PHY-07-CQ-027$q$, $q$SSC-PHY-07-CQ-028$q$, $q$SSC-PHY-07-CQ-029$q$, $q$SSC-PHY-07-CQ-030$q$, $q$SSC-PHY-07-CQ-031$q$, $q$SSC-PHY-07-CQ-032$q$, $q$SSC-PHY-07-CQ-033$q$, $q$SSC-PHY-07-CQ-034$q$, $q$SSC-PHY-07-CQ-035$q$, $q$SSC-PHY-07-CQ-036$q$, $q$SSC-PHY-07-CQ-037$q$, $q$SSC-PHY-07-CQ-038$q$, $q$SSC-PHY-07-CQ-039$q$, $q$SSC-PHY-07-CQ-040$q$, $q$SSC-PHY-07-CQ-041$q$, $q$SSC-PHY-07-CQ-042$q$, $q$SSC-PHY-07-CQ-043$q$, $q$SSC-PHY-07-CQ-044$q$, $q$SSC-PHY-07-CQ-045$q$, $q$SSC-PHY-07-CQ-046$q$, $q$SSC-PHY-07-CQ-047$q$, $q$SSC-PHY-07-CQ-048$q$, $q$SSC-PHY-07-CQ-049$q$, $q$SSC-PHY-07-CQ-050$q$, $q$SSC-PHY-07-CQ-051$q$, $q$SSC-PHY-07-CQ-052$q$, $q$SSC-PHY-07-CQ-053$q$, $q$SSC-PHY-07-CQ-054$q$, $q$SSC-PHY-07-CQ-055$q$, $q$SSC-PHY-07-CQ-056$q$, $q$SSC-PHY-07-CQ-057$q$, $q$SSC-PHY-07-CQ-058$q$, $q$SSC-PHY-07-CQ-059$q$, $q$SSC-PHY-07-CQ-060$q$, $q$SSC-PHY-07-CQ-061$q$, $q$SSC-PHY-07-CQ-062$q$, $q$SSC-PHY-07-CQ-063$q$, $q$SSC-PHY-07-CQ-064$q$, $q$SSC-PHY-07-CQ-065$q$, $q$SSC-PHY-07-CQ-066$q$, $q$SSC-PHY-07-CQ-067$q$, $q$SSC-PHY-07-CQ-068$q$, $q$SSC-PHY-07-CQ-069$q$, $q$SSC-PHY-07-CQ-070$q$, $q$SSC-PHY-07-CQ-071$q$, $q$SSC-PHY-07-CQ-072$q$, $q$SSC-PHY-07-CQ-073$q$, $q$SSC-PHY-07-CQ-074$q$, $q$SSC-PHY-07-CQ-075$q$, $q$SSC-PHY-07-CQ-076$q$, $q$SSC-PHY-07-CQ-077$q$, $q$SSC-PHY-07-CQ-078$q$, $q$SSC-PHY-07-CQ-079$q$, $q$SSC-PHY-07-CQ-080$q$, $q$SSC-PHY-07-CQ-081$q$, $q$SSC-PHY-07-CQ-082$q$, $q$SSC-PHY-07-CQ-083$q$, $q$SSC-PHY-07-CQ-084$q$, $q$SSC-PHY-07-CQ-085$q$, $q$SSC-PHY-07-CQ-086$q$, $q$SSC-PHY-07-CQ-087$q$, $q$SSC-PHY-07-CQ-088$q$, $q$SSC-PHY-07-CQ-089$q$, $q$SSC-PHY-07-CQ-090$q$, $q$SSC-PHY-07-CQ-091$q$, $q$SSC-PHY-07-CQ-092$q$, $q$SSC-PHY-07-CQ-093$q$, $q$SSC-PHY-07-CQ-094$q$, $q$SSC-PHY-07-CQ-095$q$, $q$SSC-PHY-07-CQ-096$q$, $q$SSC-PHY-07-CQ-097$q$, $q$SSC-PHY-07-CQ-098$q$, $q$SSC-PHY-07-CQ-099$q$, $q$SSC-PHY-07-CQ-100$q$, $q$SSC-PHY-07-CQ-101$q$, $q$SSC-PHY-07-CQ-102$q$, $q$SSC-PHY-07-CQ-103$q$, $q$SSC-PHY-07-CQ-104$q$, $q$SSC-PHY-07-CQ-105$q$, $q$SSC-PHY-07-CQ-106$q$, $q$SSC-PHY-07-CQ-107$q$, $q$SSC-PHY-07-CQ-108$q$, $q$SSC-PHY-07-CQ-109$q$, $q$SSC-PHY-07-CQ-110$q$, $q$SSC-PHY-07-CQ-111$q$, $q$SSC-PHY-07-CQ-112$q$, $q$SSC-PHY-07-CQ-113$q$, $q$SSC-PHY-07-CQ-114$q$, $q$SSC-PHY-07-CQ-115$q$, $q$SSC-PHY-07-CQ-116$q$, $q$SSC-PHY-07-CQ-117$q$, $q$SSC-PHY-07-CQ-118$q$, $q$SSC-PHY-07-CQ-119$q$, $q$SSC-PHY-07-CQ-120$q$, $q$SSC-PHY-07-CQ-121$q$, $q$SSC-PHY-07-CQ-122$q$, $q$SSC-PHY-07-CQ-123$q$, $q$SSC-PHY-07-CQ-124$q$, $q$SSC-PHY-07-CQ-125$q$, $q$SSC-PHY-07-MCQ-G007$q$, $q$SSC-PHY-07-MCQ-G008$q$, $q$SSC-PHY-07-MCQ-G009$q$, $q$SSC-PHY-07-MCQ-G010$q$, $q$SSC-PHY-07-MCQ-G012$q$, $q$SSC-PHY-07-MCQ-G013$q$, $q$SSC-PHY-07-MCQ-G014$q$, $q$SSC-PHY-07-MCQ-G015$q$, $q$SSC-PHY-07-MCQ-G016$q$, $q$SSC-PHY-07-MCQ-G017$q$, $q$SSC-PHY-07-MCQ-G018$q$, $q$SSC-PHY-07-MCQ-G019$q$, $q$SSC-PHY-07-MCQ-G020$q$, $q$SSC-PHY-07-MCQ-G021$q$, $q$SSC-PHY-07-MCQ-G022$q$, $q$SSC-PHY-07-MCQ-G023$q$, $q$SSC-PHY-07-MCQ-G024$q$, $q$SSC-PHY-07-MCQ-G025$q$, $q$SSC-PHY-07-MCQ-G026$q$, $q$SSC-PHY-07-MCQ-G030$q$, $q$SSC-PHY-07-MCQ-G031$q$, $q$SSC-PHY-07-MCQ-G032$q$, $q$SSC-PHY-07-MCQ-G033$q$, $q$SSC-PHY-07-MCQ-G034$q$, $q$SSC-PHY-07-MCQ-G035$q$, $q$SSC-PHY-07-MCQ-G036$q$, $q$SSC-PHY-07-MCQ-G037$q$, $q$SSC-PHY-07-MCQ-G038$q$, $q$SSC-PHY-07-MCQ-G039$q$, $q$SSC-PHY-07-MCQ-G040$q$, $q$SSC-PHY-07-MCQ-G041$q$, $q$SSC-PHY-07-MCQ-G045$q$, $q$SSC-PHY-07-MCQ-G046$q$, $q$SSC-PHY-07-MCQ-G047$q$, $q$SSC-PHY-07-MCQ-G048$q$, $q$SSC-PHY-07-MCQ-G049$q$, $q$SSC-PHY-07-MCQ-G050$q$, $q$SSC-PHY-07-MCQ-G051$q$, $q$SSC-PHY-07-MCQ-G052$q$, $q$SSC-PHY-07-MCQ-G054$q$, $q$SSC-PHY-07-MCQ-G056$q$, $q$SSC-PHY-07-MCQ-G057$q$, $q$SSC-PHY-07-MCQ-G058$q$, $q$SSC-PHY-07-MCQ-G059$q$, $q$SSC-PHY-07-MCQ-G060$q$, $q$SSC-PHY-07-MCQ-G061$q$, $q$SSC-PHY-07-MCQ-G062$q$, $q$SSC-PHY-07-MCQ-G064$q$, $q$SSC-PHY-07-MCQ-G067$q$, $q$SSC-PHY-07-MCQ-G068$q$, $q$SSC-PHY-07-MCQ-G069$q$, $q$SSC-PHY-07-MCQ-G070$q$, $q$SSC-PHY-07-MCQ-G071$q$, $q$SSC-PHY-07-MCQ-G072$q$, $q$SSC-PHY-07-MCQ-G073$q$, $q$SSC-PHY-07-MCQ-G074$q$, $q$SSC-PHY-07-MCQ-G075$q$, $q$SSC-PHY-07-MCQ-G076$q$, $q$SSC-PHY-07-MCQ-G077$q$, $q$SSC-PHY-07-MCQ-G078$q$, $q$SSC-PHY-07-MCQ-G079$q$, $q$SSC-PHY-07-MCQ-G080$q$, $q$SSC-PHY-07-MCQ-G081$q$, $q$SSC-PHY-07-MCQ-G082$q$, $q$SSC-PHY-07-MCQ-G083$q$, $q$SSC-PHY-07-MCQ-G086$q$, $q$SSC-PHY-07-MCQ-G087$q$, $q$SSC-PHY-07-MCQ-G088$q$, $q$SSC-PHY-07-MCQ-G089$q$, $q$SSC-PHY-07-MCQ-G091$q$, $q$SSC-PHY-07-MCQ-G092$q$, $q$SSC-PHY-07-MCQ-G093$q$, $q$SSC-PHY-07-MCQ-G095$q$, $q$SSC-PHY-07-MCQ-G097$q$, $q$SSC-PHY-07-MCQ-G099$q$, $q$SSC-PHY-07-MCQ-G101$q$, $q$SSC-PHY-07-MCQ-G102$q$, $q$SSC-PHY-07-MCQ-G103$q$, $q$SSC-PHY-07-MCQ-G104$q$, $q$SSC-PHY-07-MCQ-G106$q$, $q$SSC-PHY-07-MCQ-G107$q$, $q$SSC-PHY-07-MCQ-G108$q$, $q$SSC-PHY-07-MCQ-G109$q$, $q$SSC-PHY-07-MCQ-G111$q$, $q$SSC-PHY-07-MCQ-G112$q$, $q$SSC-PHY-07-MCQ-G113$q$, $q$SSC-PHY-07-MCQ-G114$q$, $q$SSC-PHY-07-MCQ-G115$q$, $q$SSC-PHY-07-MCQ-G116$q$, $q$SSC-PHY-07-MCQ-G117$q$, $q$SSC-PHY-07-MCQ-G118$q$, $q$SSC-PHY-07-MCQ-G119$q$, $q$SSC-PHY-07-MCQ-G120$q$, $q$SSC-PHY-07-MCQ-G121$q$, $q$SSC-PHY-07-MCQ-G122$q$, $q$SSC-PHY-07-MCQ-G123$q$, $q$SSC-PHY-07-MCQ-G124$q$, $q$SSC-PHY-07-MCQ-G125$q$, $q$SSC-PHY-07-MCQ-G126$q$, $q$SSC-PHY-07-MCQ-G127$q$, $q$SSC-PHY-07-MCQ-G128$q$, $q$SSC-PHY-07-MCQ-G130$q$, $q$SSC-PHY-07-MCQ-G131$q$, $q$SSC-PHY-07-MCQ-G132$q$, $q$SSC-PHY-07-MCQ-G133$q$, $q$SSC-PHY-07-MCQ-G134$q$, $q$SSC-PHY-07-MCQ-G135$q$, $q$SSC-PHY-07-MCQ-G136$q$, $q$SSC-PHY-07-MCQ-G137$q$, $q$SSC-PHY-07-MCQ-G138$q$, $q$SSC-PHY-07-MCQ-G140$q$, $q$SSC-PHY-07-MCQ-G141$q$, $q$SSC-PHY-07-MCQ-G142$q$, $q$SSC-PHY-07-MCQ-G143$q$, $q$SSC-PHY-07-MCQ-G146$q$, $q$SSC-PHY-07-MCQ-G147$q$, $q$SSC-PHY-07-MCQ-G148$q$, $q$SSC-PHY-07-MCQ-G149$q$, $q$SSC-PHY-07-MCQ-G151$q$, $q$SSC-PHY-07-MCQ-G152$q$, $q$SSC-PHY-07-MCQ-G153$q$, $q$SSC-PHY-07-MCQ-G154$q$, $q$SSC-PHY-07-MCQ-G155$q$, $q$SSC-PHY-07-MCQ-G156$q$, $q$SSC-PHY-07-MCQ-G157$q$, $q$SSC-PHY-07-MCQ-G158$q$, $q$SSC-PHY-07-MCQ-G159$q$, $q$SSC-PHY-07-MCQ-G162$q$, $q$SSC-PHY-07-MCQ-G163$q$, $q$SSC-PHY-07-MCQ-G164$q$, $q$SSC-PHY-07-MCQ-G165$q$, $q$SSC-PHY-07-MCQ-G168$q$, $q$SSC-PHY-07-MCQ-G169$q$, $q$SSC-PHY-07-MCQ-G170$q$, $q$SSC-PHY-07-MCQ-G171$q$, $q$SSC-PHY-07-MCQ-G172$q$, $q$SSC-PHY-07-MCQ-G173$q$, $q$SSC-PHY-07-MCQ-G174$q$, $q$SSC-PHY-07-MCQ-G175$q$, $q$SSC-PHY-07-MCQ-G176$q$, $q$SSC-PHY-07-MCQ-G177$q$, $q$SSC-PHY-07-MCQ-G178$q$, $q$SSC-PHY-07-MCQ-G179$q$, $q$SSC-PHY-07-MCQ-G180$q$, $q$SSC-PHY-07-MCQ-G181$q$, $q$SSC-PHY-07-MCQ-G182$q$, $q$SSC-PHY-07-MCQ-G183$q$, $q$SSC-PHY-07-MCQ-G185$q$, $q$SSC-PHY-07-MCQ-G186$q$, $q$SSC-PHY-07-MCQ-G187$q$, $q$SSC-PHY-07-MCQ-G188$q$, $q$SSC-PHY-07-MCQ-G189$q$, $q$SSC-PHY-07-MCQ-G190$q$, $q$SSC-PHY-07-MCQ-G191$q$, $q$SSC-PHY-07-MCQ-G192$q$, $q$SSC-PHY-07-MCQ-G193$q$, $q$SSC-PHY-07-MCQ-G194$q$, $q$SSC-PHY-07-MCQ-G195$q$, $q$SSC-PHY-07-MCQ-G196$q$, $q$SSC-PHY-07-MCQ-G197$q$, $q$SSC-PHY-07-MCQ-G198$q$, $q$SSC-PHY-07-MCQ-G199$q$, $q$SSC-PHY-07-MCQ-G200$q$, $q$SSC-PHY-07-MCQ-G201$q$, $q$SSC-PHY-07-MCQ-G202$q$, $q$SSC-PHY-07-MCQ-G203$q$, $q$SSC-PHY-07-MCQ-G204$q$, $q$SSC-PHY-07-MCQ-G205$q$, $q$SSC-PHY-07-MCQ-G206$q$, $q$SSC-PHY-07-MCQ-G207$q$, $q$SSC-PHY-07-MCQ-G209$q$, $q$SSC-PHY-07-MCQ-G210$q$, $q$SSC-PHY-07-MCQ-G211$q$, $q$SSC-PHY-07-MCQ-G212$q$, $q$SSC-PHY-07-MCQ-G213$q$, $q$SSC-PHY-07-MCQ-G215$q$, $q$SSC-PHY-07-MCQ-G216$q$, $q$SSC-PHY-07-MCQ-G217$q$, $q$SSC-PHY-07-MCQ-G218$q$, $q$SSC-PHY-07-MCQ-G219$q$, $q$SSC-PHY-07-MCQ-G221$q$, $q$SSC-PHY-07-MCQ-G222$q$, $q$SSC-PHY-07-MCQ-G223$q$, $q$SSC-PHY-07-MCQ-G225$q$, $q$SSC-PHY-07-MCQ-G226$q$, $q$SSC-PHY-07-MCQ-G227$q$, $q$SSC-PHY-07-MCQ-G228$q$, $q$SSC-PHY-07-MCQ-G230$q$, $q$SSC-PHY-07-MCQ-G231$q$, $q$SSC-PHY-07-MCQ-G233$q$, $q$SSC-PHY-07-MCQ-G234$q$, $q$SSC-PHY-07-MCQ-G235$q$, $q$SSC-PHY-07-MCQ-G236$q$, $q$SSC-PHY-07-MCQ-G237$q$, $q$SSC-PHY-07-MCQ-G238$q$, $q$SSC-PHY-07-MCQ-G239$q$, $q$SSC-PHY-07-MCQ-G240$q$, $q$SSC-PHY-07-MCQ-G241$q$, $q$SSC-PHY-07-MCQ-G242$q$, $q$SSC-PHY-07-MCQ-G243$q$, $q$SSC-PHY-07-MCQ-G244$q$, $q$SSC-PHY-07-MCQ-G245$q$, $q$SSC-PHY-07-MCQ-G247$q$, $q$SSC-PHY-07-MCQ-G248$q$, $q$SSC-PHY-07-MCQ-G249$q$, $q$SSC-PHY-07-MCQ-G250$q$, $q$SSC-PHY-07-MCQ-G251$q$, $q$SSC-PHY-07-MCQ-G252$q$, $q$SSC-PHY-07-MCQ-G253$q$, $q$SSC-PHY-07-MCQ-G254$q$, $q$SSC-PHY-07-MCQ-G255$q$, $q$SSC-PHY-07-MCQ-G256$q$, $q$SSC-PHY-07-MCQ-G257$q$, $q$SSC-PHY-07-MCQ-G258$q$, $q$SSC-PHY-07-MCQ-G259$q$, $q$SSC-PHY-07-MCQ-G260$q$, $q$SSC-PHY-07-MCQ-G261$q$, $q$SSC-PHY-07-MCQ-G262$q$, $q$SSC-PHY-07-MCQ-G263$q$, $q$SSC-PHY-07-MCQ-G264$q$, $q$SSC-PHY-07-MCQ-G265$q$, $q$SSC-PHY-07-MCQ-G266$q$, $q$SSC-PHY-07-MCQ-G267$q$, $q$SSC-PHY-07-MCQ-G268$q$, $q$SSC-PHY-07-MCQ-G270$q$, $q$SSC-PHY-07-MCQ-G271$q$, $q$SSC-PHY-07-MCQ-G272$q$);

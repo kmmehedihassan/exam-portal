@@ -1,6 +1,6 @@
 # Chapter 7 bank — questions to check
 
-309 MCQs, 54 short questions and 125 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
+281 MCQs, 54 short questions and 125 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
 
 ## Left out
 
@@ -10,6 +10,48 @@
 
 - pan26-c7-short-038 is the same question as pan26-c7-short-014; shown once with both schools.
 
+### Repeated MCQs merged
+
+Every pair of Chapter 7 MCQs was compared. A question that asks the same thing and has the same answer is kept **once**. The guide-book copy (G###) stays, and the boards, schools and sets of the others are added to it. 309 MCQs became **281**. The 2026 test-paper copies' diagrams (D004, D005, D067, D068, D071, D072) are no longer used, so they were removed.
+
+| Kept | Merged into it | Note |
+|---|---|---|
+| G052 | 019 | Same question and options |
+| G226 | 030 | Same question and options |
+| G156 | 028 | Same question and options |
+| G152 | 029 | Same question and options |
+| G047 | 011 | 200 Hz and 800 Hz tuning forks, same options |
+| G088 | 013 | Same sum, same options |
+| G049 | 035, G208 | Dhaka radio station at 630 kHz → 476.19 m; G208 has other wrong options |
+| G048 | 034 | Same sum, same options |
+| G101 | 036 | Same sum; option গ is printed as 21 m in one book and 20.86 m in the other (same answer) |
+| G062 | 023 | Same sum, same options |
+| G111 | 045 | Same question |
+| G173, G174 | 077, 078 | The same figure and both of its questions |
+| G177, G178 | 075, 076 | The same figure and both of its questions |
+| G168 | 062 | Same figure and statements |
+| G181, G182 | 069, 070 | The same figure and both of its questions |
+| G104 | 022 | Same figure; 0.144 s and 0.145 s are the same answer, rounded differently |
+| G017 | 024 | Same question; the options are in a different order |
+| G127 | 047 | Same question (819°C), other wrong options |
+| G142 | 052, G150 | "শব্দের তীব্রতার একক" → W m⁻², other wrong options |
+| G116 | 043 | Highest speed of sound: হীরা |
+| G115 | 039 | Speed of sound in mercury: 1450 m s⁻¹ |
+| G130 | 050 | Speed of sound in air at 20°C: 342 m s⁻¹ (the test paper prints 341.8 m/s) |
+| G046 | G066 | A longer period means a lower frequency; both are in the guide book |
+
+**Kept as separate questions:** each of these pairs has the same opening words but a different answer:
+- 044 / G113 (slowest medium)
+- 042 / G116 (fastest medium)
+- 053 / G153 / G243 ("সুরযুক্ত শব্দের বৈশিষ্ট্য নয়")
+- G143 (unit written as Js⁻¹ m⁻²)
+
+The same goes for different numbers in the same kind of sum:
+- 049 / G103 / G119 / G133 (echo distance at different temperatures)
+- 021 / G179 / G189 (different figures)
+
+**Students' practice is kept.** When the SQL runs, an answer or bookmark on a merged question moves to the question that is kept. If the student had already answered the kept question, that answer stays and only the bookmark is added. A right answer stays right; a wrong pick moves to the same option, or to a wrong option when the kept question doesn't have it.
+
 ## Notes on the answers
 
 - **SSC-PHY-07-MCQ-060** (pan26-c7-mcq-060)
@@ -18,7 +60,7 @@
 - **SSC-PHY-07-MCQ-061** (pan26-c7-mcq-061)
   - wording: v=fλ is phase velocity, not particle oscillation velocity. Do not infer particle velocity without amplitude and phase.
   - The answer text itself says something needs checking: বই v=fλ ব্যবহার করেছে। এটি তরঙ্গের দশাবেগ, কণার কম্পনবেগ নয়; প্রশ্নের ভাষা অস্পষ্ট।
-- **SSC-PHY-07-MCQ-070** (pan26-c7-mcq-070)
+- **SSC-PHY-07-MCQ-070** (pan26-c7-mcq-070), now merged into G182 (the same question)
   - scientific: For an ideal harmonic oscillator total energy is constant; potential energy is maximum at displacement extrema. Source key refers to extrema.
   - Has 1 redrawn diagram(s): compare with the book.
 - **SSC-PHY-07-SQ-035** (pan26-c7-short-035)
@@ -100,4 +142,4 @@
 
 ## MCQ figures
 
-All 38 MCQ figures are drawn fresh (samples/ch7/mcq/) from the numbers in each question. The book's figure for guide questions 179–180 mixes a distance scale (4 m over 1¼ waves) with a time axis (2.5 waves in 4 s); the redraw keeps both, as in the book. Book questions 77–78: the label "Q = 20°C" is corrected to θ = 20°C.
+All 32 MCQ figures are drawn fresh (samples/ch7/mcq/) from the numbers in each question. The book's figure for guide questions 179–180 mixes a distance scale (4 m over 1¼ waves) with a time axis (2.5 waves in 4 s); the redraw keeps both, as in the book. Book questions 77–78 (now merged into G173–G174): the label "Q = 20°C" is corrected to θ = 20°C.
