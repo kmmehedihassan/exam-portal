@@ -133,9 +133,10 @@ Notes:
 - **SSC-PHY-08-CQ-010**
   - One part is outside the revised syllabus (marked so in the question).
 - **SSC-PHY-08-CQ-012**
-  - Board/school tag and the lens figure (চিত্র-২) are hidden by a finger in the scan; only চিত্র-১ is shown. Part ঘ is about the lens (chapter 9).
+  - Board tag and the lens figure (চিত্র-২) were hidden in the 2026 scan. The 2025 test-paper book has the same question (Rajshahi 2024), so the tag, the full figure (object at 2f; an earlier redraw had it between F and 2F) and the answer to part ঘ come from there.
   - One part is outside the revised syllabus (marked so in the question).
 - **SSC-PHY-08-CQ-013**
+  - The answer and diagram of part ঘ come from the 2025 test-paper book (the same question).
   - One part is outside the revised syllabus (marked so in the question).
 - **SSC-PHY-08-CQ-020**
   - One part is outside the revised syllabus (marked so in the question).

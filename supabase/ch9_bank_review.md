@@ -65,3 +65,24 @@ The book's Chapter 9 "সৃজনশীল বহুনির্বাচনি
 - **T045**: the answer options are four ray diagrams (ক–খ / গ–ঘ), redrawn as one figure.
 
 New diagrams: T007, T009, T045, T052 in `samples/ch9/`, drawn in the same style as the others.
+
+## 2025 test-paper book (Chapter 9 CQ section, 75 solved CQs)
+
+73 CQs are in `bank_ssc_physics_ch9_cq.sql`, with ids `SSC-PHY-09-CQ-###` (### = the book's number). The book's CQs 76–96 are only download links, so they are not included.
+
+- **Merged:** two CQs are the same, in every part, as CQs already in the Chapter 8 bank, so they are kept there: CQ 2 = SSC-PHY-08-CQ-012 and CQ 7 = SSC-PHY-08-CQ-013. Their part ঘ (about lenses) had no full answer in Chapter 8; it now has the 2025 book's answer and diagram.
+- **Kept separate:** CQs that share a scenario but differ in at least one part: 3/51, 5/45, 11/34, 20/32/57/62, 13/39, 17/52, and 70 (same scenario as SSC-PHY-08-CQ-012).
+
+### Notes on the CQs
+
+- **CQ-001**: the calculation gives 45.86°; the book prints 45.8°.
+- **CQ-016**: the figure marks a depth of 5 cm, but the angles give 4.662 cm (used in the answer).
+- **CQ-021**: the book gives no numbers for the image; v = −14.78 cm and length 4.93 cm were calculated and added.
+- **CQ-044, CQ-065**: the book does not state the power; +0.67 D and +2 D were calculated and added.
+- **CQ-060**: the figure prints l' = 5 cm for the object; corrected to l = 5 cm.
+- **CQ-068**: the 5 cm thickness and 4 cm offset do not agree exactly with the 34.74° angle; the answer (2.3 cm) uses the 4 cm.
+- **CQ-071, CQ-072**: credited to the Jashore board without a year, so the name is stored as a school-type source.
+- **CQ-074**: the exact value is +8.89 D; the book prints +8.88 D.
+- **CQ-075**: the book prints −0.2 m for −2.5 D; corrected to −0.4 m.
+
+All CQ diagrams (`SSC-PHY-09-CQ-*.png`) are clean redraws. Standard ray diagrams and eye-defect diagrams are shared by several answers.
