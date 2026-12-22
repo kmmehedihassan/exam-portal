@@ -1,12 +1,112 @@
 # Chapter 11 bank — questions to check
 
-83 MCQs and 113 CQs, typed from the SSC test-paper book (2025), Chapter 11 (চল বিদ্যুৎ). The 2026 test-paper book covers chapters 1–10 only; its board and school MCQ sections print only the answer keys and explanations, not the questions, so no Chapter 11 questions could be taken from it.
+394 MCQs, 150 short questions and 113 CQs for Chapter 11 (চল বিদ্যুৎ): the CQs and 83 MCQs from the SSC test-paper book (2025), the rest from the guide book (screen recording). Questions printed in both books, or twice in one, are kept once with every board and school tag. The 2026 test-paper book covers chapters 1–10 only; its board and school MCQ sections print only the answer keys and explanations, not the questions, so no Chapter 11 questions could be taken from it.
 
 Where the book only says "see question N", a full answer was written for this question's own numbers. The CQs from the link-only list at the end of the chapter (board papers 2015–2021 that the book prints only as web links) are not included.
 
 ## Merged repeats
 
 - CQ 61 is the same question as SSC-PHY-11-CQ-T027; shown once with both sources.
+- Guide MCQ 12 is the same question as SSC-PHY-11-MCQ-T046; shown once with both sources.
+- Guide MCQ 18 is the same question as SSC-PHY-11-MCQ-T001; shown once with both sources.
+- Guide MCQ 19 is the same question as SSC-PHY-11-MCQ-T008; shown once with both sources.
+- Guide MCQ 21 is the same question as SSC-PHY-11-MCQ-T004; shown once with both sources.
+- Guide MCQ 22 is the same question as SSC-PHY-11-MCQ-T003; shown once with both sources.
+- Guide MCQ 26 is the same question as SSC-PHY-11-MCQ-G020; shown once with both sources.
+- Guide MCQ 27 is the same question as SSC-PHY-11-MCQ-T002; shown once with both sources.
+- Guide MCQ 35 is the same question as SSC-PHY-11-MCQ-T010; shown once with both sources.
+- Guide MCQ 36 is the same question as SSC-PHY-11-MCQ-T009; shown once with both sources.
+- Guide MCQ 46 is the same question as SSC-PHY-11-MCQ-T011; shown once with both sources.
+- Guide MCQ 47 is the same question as SSC-PHY-11-MCQ-T015; shown once with both sources.
+- Guide MCQ 48 is the same question as SSC-PHY-11-MCQ-T012; shown once with both sources.
+- Guide MCQ 55 is the same question as SSC-PHY-11-MCQ-T071; shown once with both sources.
+- Guide MCQ 62 is the same question as SSC-PHY-11-MCQ-T013; shown once with both sources.
+- Guide MCQ 63 is the same question as SSC-PHY-11-MCQ-T019; shown once with both sources.
+- Guide MCQ 66 is the same question as SSC-PHY-11-MCQ-T018; shown once with both sources.
+- Guide MCQ 73 is the same question as SSC-PHY-11-MCQ-T034; shown once with both sources.
+- Guide MCQ 78 is the same question as SSC-PHY-11-MCQ-T024; shown once with both sources.
+- Guide MCQ 83 is the same question as SSC-PHY-11-MCQ-T017; shown once with both sources.
+- Guide MCQ 85 is the same question as SSC-PHY-11-MCQ-T019; shown once with both sources.
+- Guide MCQ 86 is the same question as SSC-PHY-11-MCQ-T020; shown once with both sources.
+- Guide MCQ 87 is the same question as SSC-PHY-11-MCQ-T082; shown once with both sources.
+- Guide MCQ 89 is the same question as SSC-PHY-11-MCQ-T033; shown once with both sources.
+- Guide MCQ 110 is the same question as SSC-PHY-11-MCQ-T047; shown once with both sources.
+- Guide MCQ 114 is the same question as SSC-PHY-11-MCQ-T039; shown once with both sources.
+- Guide MCQ 115 is the same question as SSC-PHY-11-MCQ-T040; shown once with both sources.
+- Guide MCQ 116 is the same question as SSC-PHY-11-MCQ-T041; shown once with both sources.
+- Guide MCQ 127 is the same question as SSC-PHY-11-MCQ-G109; shown once with both sources.
+- Guide MCQ 135 is the same question as SSC-PHY-11-MCQ-T053; shown once with both sources.
+- Guide MCQ 136 is the same question as SSC-PHY-11-MCQ-T052; shown once with both sources.
+- Guide MCQ 137 is the same question as SSC-PHY-11-MCQ-T056; shown once with both sources.
+- Guide MCQ 153 is the same question as SSC-PHY-11-MCQ-G149; shown once with both sources.
+- Guide MCQ 155 is the same question as SSC-PHY-11-MCQ-T059; shown once with both sources.
+- Guide MCQ 156 is the same question as SSC-PHY-11-MCQ-G143; shown once with both sources.
+- Guide MCQ 161 is the same question as SSC-PHY-11-MCQ-T066; shown once with both sources.
+- Guide MCQ 162 is the same question as SSC-PHY-11-MCQ-T064; shown once with both sources.
+- Guide MCQ 163 is the same question as SSC-PHY-11-MCQ-T076; shown once with both sources.
+- Guide MCQ 164 is the same question as SSC-PHY-11-MCQ-T072; shown once with both sources.
+- Guide MCQ 166 is the same question as SSC-PHY-11-MCQ-T066; shown once with both sources.
+- Guide MCQ 167 is the same question as SSC-PHY-11-MCQ-T058; shown once with both sources.
+- Guide MCQ 182 is the same question as SSC-PHY-11-MCQ-T081; shown once with both sources.
+- Guide MCQ 185 is the same question as SSC-PHY-11-MCQ-T083; shown once with both sources.
+- Guide MCQ 191 is the same question as SSC-PHY-11-MCQ-T037; shown once with both sources.
+- Guide MCQ 198 is the same question as SSC-PHY-11-MCQ-T057; shown once with both sources.
+- Guide MCQ 199 is the same question as SSC-PHY-11-MCQ-T014; shown once with both sources.
+- Guide MCQ 223 is the same question as SSC-PHY-11-MCQ-T060; shown once with both sources.
+- Guide MCQ 224 is the same question as SSC-PHY-11-MCQ-T061; shown once with both sources.
+- Guide MCQ 229 is the same question as SSC-PHY-11-MCQ-T044; shown once with both sources.
+- Guide MCQ 230 is the same question as SSC-PHY-11-MCQ-T045; shown once with both sources.
+- Guide MCQ 231 is the same question as SSC-PHY-11-MCQ-T049; shown once with both sources.
+- Guide MCQ 232 is the same question as SSC-PHY-11-MCQ-T050; shown once with both sources.
+- Guide MCQ 235 is the same question as SSC-PHY-11-MCQ-T074; shown once with both sources.
+- Guide MCQ 236 is the same question as SSC-PHY-11-MCQ-T075; shown once with both sources.
+- Guide MCQ 253 is the same question as SSC-PHY-11-MCQ-G221; shown once with both sources.
+- Guide MCQ 254 is the same question as SSC-PHY-11-MCQ-G222; shown once with both sources.
+- Guide MCQ 265 is the same question as SSC-PHY-11-MCQ-G225; shown once with both sources.
+- Guide MCQ 305 is the same question as SSC-PHY-11-MCQ-G279; shown once with both sources.
+- Guide MCQ 306 is the same question as SSC-PHY-11-MCQ-G280; shown once with both sources.
+- Guide MCQ 319 is the same question as SSC-PHY-11-MCQ-T001; shown once with both sources.
+- Guide MCQ 325 is the same question as SSC-PHY-11-MCQ-G007; shown once with both sources.
+- Guide MCQ 333 is the same question as SSC-PHY-11-MCQ-T034; shown once with both sources.
+- Guide MCQ 352 is the same question as SSC-PHY-11-MCQ-G148; shown once with both sources.
+- Guide MCQ 354 is the same question as SSC-PHY-11-MCQ-T073; shown once with both sources.
+- Guide MCQ 374 is the same question as SSC-PHY-11-MCQ-G004; shown once with both sources.
+- Guide MCQ 402 is the same question as SSC-PHY-11-MCQ-G010; shown once with both sources.
+- Guide MCQ 403 is the same question as SSC-PHY-11-MCQ-G016; shown once with both sources.
+- Guide MCQ 405 is the same question as SSC-PHY-11-MCQ-G030; shown once with both sources.
+- Guide MCQ 406 is the same question as SSC-PHY-11-MCQ-T015; shown once with both sources.
+- Guide MCQ 407 is the same question as SSC-PHY-11-MCQ-T013; shown once with both sources.
+- Guide MCQ 411 is the same question as SSC-PHY-11-MCQ-G129; shown once with both sources.
+- Guide MCQ 412 is the same question as SSC-PHY-11-MCQ-G067; shown once with both sources.
+- Guide MCQ 414 is the same question as SSC-PHY-11-MCQ-G111; shown once with both sources.
+- Guide short question 101 is the same question as SSC-PHY-11-SQ-G006; shown once with both sources.
+- Guide short question 111 is the same question as SSC-PHY-11-SQ-G008; shown once with both sources.
+- Guide short question 117 is the same question as SSC-PHY-11-SQ-G115; shown once with both sources.
+- Guide short question 120 is the same question as SSC-PHY-11-SQ-G007; shown once with both sources.
+- Guide short question 122 is the same question as SSC-PHY-11-SQ-G007; shown once with both sources.
+- Guide short question 124 is the same question as SSC-PHY-11-SQ-G009; shown once with both sources.
+- Guide short question 129 is the same question as SSC-PHY-11-SQ-G103; shown once with both sources.
+- Guide short question 139 is the same question as SSC-PHY-11-SQ-G136; shown once with both sources.
+- Guide short question 141 is the same question as SSC-PHY-11-SQ-G012; shown once with both sources.
+- Guide short question 152 is the same question as SSC-PHY-11-SQ-G145; shown once with both sources.
+- Guide short question 164 is the same question as SSC-PHY-11-SQ-G162; shown once with both sources.
+- Guide short question 179 is the same question as SSC-PHY-11-SQ-G104; shown once with both sources.
+- Guide short question 183 is the same question as SSC-PHY-11-SQ-G004; shown once with both sources.
+- Guide short question 190 is the same question as SSC-PHY-11-SQ-G189; shown once with both sources.
+- Guide short question 301 is the same question as SSC-PHY-11-SQ-G006; shown once with both sources.
+- Guide short question 311 is the same question as SSC-PHY-11-SQ-G009; shown once with both sources.
+- Guide short question 401 is the same question as SSC-PHY-11-SQ-G103; shown once with both sources.
+- Guide short question 404 is the same question as SSC-PHY-11-SQ-G108; shown once with both sources.
+- Guide short question 405 is the same question as SSC-PHY-11-SQ-G106; shown once with both sources.
+- Guide short question 408 is the same question as SSC-PHY-11-SQ-G148; shown once with both sources.
+- Guide short question 409 is the same question as SSC-PHY-11-SQ-G007; shown once with both sources.
+- Guide short question 410 is the same question as SSC-PHY-11-SQ-G123; shown once with both sources.
+- Guide short question 411 is the same question as SSC-PHY-11-SQ-G126; shown once with both sources.
+- Guide short question 412 is the same question as SSC-PHY-11-SQ-G009; shown once with both sources.
+- Guide short question 417 is the same question as SSC-PHY-11-SQ-G144; shown once with both sources.
+- Guide short question 418 is the same question as SSC-PHY-11-SQ-G157; shown once with both sources.
+- Guide short question 419 is the same question as SSC-PHY-11-SQ-G166; shown once with both sources.
+- Guide short question 425 is the same question as SSC-PHY-11-SQ-G188; shown once with both sources.
 
 ## Notes on the answers
 
@@ -27,7 +127,27 @@ Where the book only says "see question N", a full answer was written for this qu
 - **SSC-PHY-11-CQ-T110**: The book concludes the energy used increases after the swap, but its own numbers (18 J → 13.5 J per second) show a decrease; corrected.
 - **SSC-PHY-11-CQ-T112**: The book gives 184.71 m for গ; with π = 3.1416 the length is 184.8 m.
 - **SSC-PHY-11-CQ-T114**: খ is about ultrasonography (another chapter); kept as printed.
+- **SSC-PHY-11-MCQ-G038**: The book's answer mark here is hard to read (it may be গ). খ is the only correct statement, so খ is used.
+- **SSC-PHY-11-MCQ-G054**: The book's answer mark looks like ক (4 A), but its own working gives 5 A; খ is used.
+- **SSC-PHY-11-MCQ-G096**: The question doesn't give the wire's cross-section; the book's answer assumes 1 m², which is added to the question.
+- **SSC-PHY-11-MCQ-G183**: The book marks ক (পাঁচগুণ) using V ∝ I, but a transmission line carries a fixed power (P = VI), so raising the voltage five times cuts the current to one-fifth; গ is used.
+- **Guide MCQ 200 (left out)**: Guide MCQ 200 (doubling the voltage across a conductor) is left out: only statement ii is true (the current doubles, the resistance stays the same), and no option says 'ii' alone. The book's key ক says the resistance also doubles.
+- **SSC-PHY-11-MCQ-G202**: The book's answer mark is unclear; R = 8/2 = 4 Ω and conductance 0.25 Ω⁻¹, so খ (ii ও iii) is used.
+- **Guide MCQ 227 (left out)**: Guide MCQ 227 (three resistors 5 Ω, 10 Ω, 5 Ω in series with 6 V) is left out: the book itself says no option is correct — only statement ii is true.
+- **Guide MCQ 234 (left out)**: Guide MCQ 234 (which arrangement gives 2.80 A) is left out: the book's own working shows only statement i is correct, and there is no option for 'i' alone.
+- **SSC-PHY-11-MCQ-G257**: The book's key looks like গ (50 V), but E = W/Q = 50 J ÷ 10 C = 5 V, so খ is used.
+- **SSC-PHY-11-MCQ-G258**: The book's key ঘ (0.42 A) uses E = 2.6 V, which appears nowhere in the question. With E = 5 V from the previous question the current is 0.806 A, which is option ক.
+- **Guide MCQ 270 (left out)**: Guide MCQ 270 (6 Ω, 3 Ω, 6 Ω circuit with 3 V) is left out: the book's own working shows all three statements are true, but no option says 'i, ii ও iii'.
+- **Guide MCQ 297 (left out)**: Guide MCQ 297 (daily units for two irons and two water heaters) is left out: the book itself works out 10.89 kWh, which is not among the options.
+- **SSC-PHY-11-MCQ-G298**: The book's key looks like ক (i ও ii), but its own working shows all three statements are true (9.9 A, so a 12 A fuse suits, and 22.22 Ω), so ঘ is used.
+- **SSC-PHY-11-MCQ-G315**: The book leaves out the charge; '1 C' was added to the question so the book's answer (5 J) follows.
+- **SSC-PHY-11-MCQ-G317**: Options ক and গ are both printed as 1 V in the book; ক is used as the key.
+- **SSC-PHY-11-MCQ-G350**: The book's key looks like গ (mixed), but all three in parallel give exactly 3 Ω, so ক is used.
+- **SSC-PHY-11-MCQ-G357**: Option ঘ is printed as 2×10⁻¹ J, which doesn't match any working; it was corrected to 2×10⁻³ J (= 0.1² × 2 × 0.1), the book's key.
+- **Guide MCQ 380 (left out)**: Guide MCQs 380–381 (120 V circuit with 25 Ω, 20 Ω, 15 Ω and 20 Ω) are left out: the scan doesn't show clearly how the resistors connect, and the keys (30 Ω, 0.24 A) don't follow from any reading of the figure.
+- **Guide MCQ 383 (left out)**: Guide MCQ 383 (k₂ open, k₁ closed) is left out: the voltmeter's position can't be read from the scan, so statement iii can't be checked, and the book's key (ক) conflicts with the most likely reading.
+- **Guide short question 142 (left out)**: Guide short question 142 (copper's resistivity) is left out: the value is misprinted (1.5×10⁻⁴ Ω m instead of about 1.7×10⁻⁸ Ω m) and the answer talks about a silver wire.
 
 ## Diagrams
 
-151 diagram files in samples/ch11/, cropped from the scanned pages. A few are faint: compare important ones with the book.
+229 diagram files in samples/ch11/, cropped from the scanned pages. A few are faint: compare important ones with the book.
