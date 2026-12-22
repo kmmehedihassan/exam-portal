@@ -76,3 +76,27 @@ Every pair of Chapter 6 questions was compared. A question that asks the same th
 
 **Students' practice is kept.** When the SQL runs, an answer or bookmark on a merged question moves to the question that is kept, before the copy is removed. If the student had already answered the kept question, that answer stays and only the bookmark is added. A right answer stays right; a wrong pick moves to the same option, or to a wrong option when the kept question doesn't have it.
 
+
+## Creative questions (CQ) from the 2025 test-paper book
+
+The book has 76 solved Chapter 6 CQs. **74** are in `bank_ssc_physics_ch6_cq.sql`, numbered as in the book. Two are identical to another one in every part, so they are kept once and their school is added to it: 57 is in CQ-004, 76 is in CQ-005. CQs that share a stimulus but differ in a part are kept separately. CQ-018 and CQ-055 differ in the wire's length (50.033 m and 50.003 m) and have opposite answers.
+
+Where the book only says "see question …", the full working is written out. Diagrams are redrawn.
+
+**Corrected or worth checking**
+
+| CQ | Note |
+|---|---|
+| 002 ঘ | Real expansion = apparent expansion + the vessel's expansion (the book subtracts). |
+| 005 | Water at 120°C is as printed. The first object's specific heat comes to 2205 Jkg⁻¹K⁻¹, only close to ice (2100). |
+| 006 ঘ, 048, 070 | The most ice the water can melt (1.46 kg) is worked out; the book only shows that 500 g melts. |
+| 007 গ, 022 গ, 047 | The question asks to convert a temperature *rise*. The book converts it as a reading (12°C → 53.6°F); the answer also gives the rise (21.6°F). |
+| 020 ঘ | 216°C (the book's 216.6°C comes from rounding β). |
+| 029 গ | 65.2°C, with the copper pot starting at 80°C like the water in it. The book takes 30°C for the pot and prints 59°C. The conclusion in ঘ is the same. |
+| 030 খ | Nuclei become unstable above 82 protons (the book prints 42). |
+| 030 গ | 100.13°C by calculation; a note says water boils at 100°C. |
+| 046 গ | 158°F, using 273 as in part ঘ (the book uses 273.15 and gets 157.73°F). |
+| 045 | The data give 476000 Jkg⁻¹ for ice, which is higher than the real value (334000). Kept as printed. Heat given out in ঘ is 1344000 J (the book prints 13440000 J). |
+| 054 | A copper pot of density 0.2 gm/cc is as printed. |
+| 058 খ | Added that the latent heat released when the vapour condenses drives the storm. |
+| 063 গ | The question printed 30°C but the stimulus says 35°C, so 35°C (95°F) is used. |
