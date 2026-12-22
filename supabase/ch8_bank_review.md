@@ -1,6 +1,6 @@
 # Chapter 8 bank — questions to check
 
-310 MCQs, 60 short questions and 127 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
+310 MCQs, 60 short questions and 126 CQs, typed from the SSC test-paper book (2026), Chapter 8. Where the book only says "see question N", that answer was copied in and adapted to the new numbers. The notes below are places where the book looks wrong, unclear or out of syllabus.
 
 ## Merged repeats
 
@@ -9,6 +9,24 @@
 - CQ 80 is the same question as SSC-PHY-08-CQ-011; shown once with both sources.
 - CQ 105 is the same question as SSC-PHY-08-CQ-024; shown once with both sources.
 - CQ 129 is the same question as SSC-PHY-08-CQ-022; shown once with both sources.
+
+### Repeated CQs (second check)
+
+Every pair of Chapter 8 CQs was compared. As in Chapter 7, a CQ is merged only when it is the **same in every part**: the same stimulus and the same ক, খ, গ and ঘ. Only one pair is:
+- **CQ-092** is merged into **CQ-034**. CQ-034 keeps its schools and boards and gets CQ-092's as well. CQ-034's stimulus also states the numbers (15 cm, f = 12 cm). CQ-092's two figures are no longer used, so they were removed. 127 CQs became **126**.
+
+**Kept on purpose:** these CQs share a stimulus but ask a different ক or খ, and sometimes a different গ/ঘ:
+- 009/126 and 011/077/123
+- 018/070, 020/071 and 022/065/093
+- 006/108, 014/115 and 016/030
+- 017/100/101, 066/067 and 078/089
+
+These look alike but differ in a number or fact:
+- 021/124: the image is অদৃশ্যমান (virtual) vs দৃশ্যমান (real)
+- 024/044/062, 009/103, 015/084, 038/055
+- 016/111/117, 106/120
+
+A student's self-check and bookmark on CQ-092 move to CQ-034.
 
 ### Repeated MCQs merged (second check)
 
