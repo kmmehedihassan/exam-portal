@@ -84,6 +84,38 @@ Some CQs look alike but use different numbers, so the answers differ:
 
 A student's self-check ("Yes, I knew it" / "Not yet") and bookmark on a merged CQ move to the kept one.
 
+## Full answers for the older CQs and short questions
+
+All 4 parts of the 120 CQs in `bank_ssc_physics_ch7.sql` and all 54 short questions used to have one-line key points. They now have full worked answers. The questions, marks and pictures are unchanged. CQ-061 (খ) has a new drawn figure, `samples/ch7/CQ-061-kha.png`.
+
+When the question does not give the speed of sound at 0°C, the answers take 330 m/s and say so.
+
+These answers differ from the book. Please check them:
+
+| Question | Our answer | Book | Why |
+|---|---|---|---|
+| CQ-005 | 8715 Hz; R hears the echo after 0.499 s | 87.15 Hz; 0.386 s | The figure is labelled in cm; the book used m |
+| CQ-017, CQ-036 (ঘ) | Same tuning fork | Different forks | 228.67 and 229.34 Hz differ by only 0.3% (rounding) |
+| CQ-019, CQ-096 (ঘ) | No echo from the new place | Heard after 0.297 s | The boy cannot move 70 m in 0.297 s; at 16 m the delay is 0.093 s |
+| CQ-075 (ঘ) | No echo from the new place | Heard after 0.272 s | Same reason; at 7.86 m the delay is 0.045 s |
+| CQ-024 (ঘ) | 3.13 h slow | 3.2 h | Book rounding |
+| CQ-035 | 17.83 m; 10.9°C | 18.44 m; 28.2°C | 0.1005 s is counted from the shout. With the book's reading Joni would also hear the echo at 25°C, against the question |
+| CQ-037 (ঘ) | Gap 0.121 s, heard | 0.101 s, heard | The figure says 26 m; the book used 20 m and did not subtract the direct sound |
+| CQ-046 (ঘ) | Delays worked out at both places | 0.206 s and 0.265 s | The 0.059 s gap and the conclusion are the same |
+| CQ-056 (ঘ) | 173.26 m; 2973.26 m | 173.55 m; 2973.55 m | Book arithmetic. The 2 s is taken as the time in water |
+| CQ-057 (ঘ) | 672.7 m | 673.17 m | Book rounding |
+| CQ-098 (ঘ) | 0.1158 s after the splash | 0.178 s | The echo is taken from the bottom of the water, since its depth and the speed in water are given |
+| CQ-122 (ঘ) | Gap 0.1144 s | 55 m and 0.143 s | The reflected path in the figure is 20 + 25 = 45 m |
+
+Questions whose own data look wrong (the answer works through the data and says so):
+
+- CQ-043: the data give 242°C.
+- CQ-105: sound needs 6.67 s just to reach the hill, so an echo after 3 s is impossible.
+- CQ-063: the question prints the hearing range as 20–2000 Hz; the answer uses 20–20,000 Hz.
+- CQ-022: no temperature is given; 30°C is assumed, as in the book.
+- CQ-031 (গ): the √T rule is for gases, not water; the answer notes this.
+- SQ-035: “জলভর্তি” is probably a misprint for a room full of things.
+
 ## Notes on the answers
 
 - **SSC-PHY-07-MCQ-060** (pan26-c7-mcq-060)
@@ -95,8 +127,6 @@ A student's self-check ("Yes, I knew it" / "Not yet") and bookmark on a merged C
 - **SSC-PHY-07-MCQ-070** (pan26-c7-mcq-070), now merged into G182 (the same question)
   - scientific: For an ideal harmonic oscillator total energy is constant; potential energy is maximum at displacement extrema. Source key refers to extrema.
   - Has 1 redrawn diagram(s): compare with the book.
-- **SSC-PHY-07-SQ-035** (pan26-c7-short-035)
-  - The answer text itself says something needs checking: বইয়ের উত্তরে আসবাব ও পর্দাহীন ঘরে কঠিন পৃষ্ঠ থেকে বেশি প্রতিফলনের কথা বলা হয়েছে; শোষণ কম থাকায় শব্দ দীর্ঘস্থায়ী হয়। প্রশ্নের ‘জলভর্তি’ শব্দ ও উত্তরের ‘আসবা
 - **SSC-PHY-07-CQ-005** (pan26-c7-cq-005)
   - unit_conflict: Diagram 10 cm and 20 cm; source calculation treats both as m. With cm, f≈8715 Hz and echo delay at R≈0.499 s.
   - Has 1 redrawn diagram(s): compare with the book.
@@ -124,22 +154,12 @@ A student's self-check ("Yes, I knew it" / "Not yet") and bookmark on a merged C
   - Has 1 redrawn diagram(s): compare with the book.
 - **SSC-PHY-07-CQ-043** (pan26-c7-cq-043)
   - Has 1 redrawn diagram(s): compare with the book.
-  - The answer text itself says something needs checking: v=2000/4.412≈453.3 m/s। বইয়ের ব্যবহৃত v₀=330 m/s ধরে T=273(v/330)²; t≈242.1°C। এটি অস্বাভাবিক তাপমাত্রা, উৎসের উপাত্ত পুনরায় যাচাইযোগ্য।
 - **SSC-PHY-07-CQ-046** (pan26-c7-cq-046)
   - Has 1 redrawn diagram(s): compare with the book.
-  - The answer text itself says something needs checking: বইয়ের গণনায় X-এর জন্য t=(2×40−10)/340≈0.206 s; Y-এর জন্য t=(2×50−10)/340≈0.265 s। ব্যবধান 0.059 s; প্রথমটি শোনা গেলেও দ্বিতীয়টি পৃথকভাবে নয়। Y পর্যন্ত শব্দ পৌঁছ
-- **SSC-PHY-07-CQ-056** (pan26-c7-cq-056)
-  - The answer text itself says something needs checking: বইয়ের মুদ্রিত উত্তর: মাটিতে থাকা ব্যক্তি 173.55 m, ডুবুরি 2973.55 m। স্বাধীন হিসাব: 346.51×0.5≈173.26 m; পানির 2 s সম্পূর্ণ পানিপথ হলে 2800 m। মিশ্র মাধ্যমের পথ
 - **SSC-PHY-07-CQ-063** (pan26-c7-cq-063)
   - Has 1 redrawn diagram(s): compare with the book.
-  - The answer text itself says something needs checking: বই ৭(ঘ)-এর সমাধান দেখতে বলেছে। v≈341.87 m/s, f_A≈17093.5 Hz। B-এর সংকোচন গণনা ও উৎসের শ্রাব্যসীমা যাচাই ছাড়া চূড়ান্ত উত্তর স্থগিত। সাধারণ শ্রাব্যসীমা 20–20,000 
 - **SSC-PHY-07-CQ-081** (pan26-c7-cq-081)
   - Has 2 redrawn diagram(s): compare with the book.
-  - The answer text itself says something needs checking: বইয়ের সমাধানে 0.5 s-এ 3 পূর্ণ কম্পন, T=0.5/3 s। 20 cm-এ 3.75 তরঙ্গ ধরে λ=0.20/3.75 m; v=λ/T=0.32 m/s। মূল চিত্রের সীমা পুনরায় পর্যালোচনাযোগ্য।
-- **SSC-PHY-07-CQ-099** (pan26-c7-cq-099)
-  - The answer text itself says something needs checking: প্রথম ব্যাখ্যায় কামালের দূরত্ব 16.825 m। v_max=2×16.825/0.1≈336.503 m/s। θ_max=273(v_max/330)²−273≈10.87°C। v₀ ও সময়ের ব্যাখ্যা যাচাই প্রয়োজন।
-- **SSC-PHY-07-CQ-107** (pan26-c7-cq-107)
-  - The answer text itself says something needs checking: পরিমাপ হলো নির্দিষ্ট এককের সঙ্গে তুলনা; একক ছাড়া সংখ্যার ভৌত অর্থ অস্পষ্ট।
 
 ## Guide-book MCQs
 
