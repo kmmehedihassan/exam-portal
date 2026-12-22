@@ -271,3 +271,7 @@ T029 and T030 share the redrawn figure `samples/ch7/mcq/T029.png`.
 ### Older repeats in the bank (not changed)
 
 These pairs were in the bank before this book and ask the same thing: MCQ-018 / G217, MCQ-040 / G118, MCQ-059 / G164, MCQ-080 / G188, G106 / G228. The 2025 tags are on one question of each pair.
+
+### Board and school tags added (22 Dec 2026)
+
+82 test-paper questions (MCQ-001, MCQ-008, CQ-001, CQ-002 and CQ-041 to CQ-125) had their board or school printed in the book, but the tag was missing from the bank. They now carry it: 4 board tags (Barishal 2022, Cumilla 2024, Dhaka 2025, Mymensingh 2025) and 78 school or cadet-college names. The book prints these schools without a year. MCQ-001 and MCQ-008 were read from a blurry scan, so check them against the book. Three short questions (SQ-007, SQ-017, SQ-020) still have no tag because the printed tag can't be read.
