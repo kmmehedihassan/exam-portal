@@ -1,6 +1,6 @@
 # Chapter 7 bank — questions to check
 
-281 MCQs, 54 short questions and 125 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
+281 MCQs, 54 short questions and 120 CQs from the SSC test-paper book (2026). Answer keys and answers come from the book; the notes below are places where the book looks wrong or unclear.
 
 ## Left out
 
@@ -51,6 +51,38 @@ The same goes for different numbers in the same kind of sum:
 - 021 / G179 / G189 (different figures)
 
 **Students' practice is kept.** When the SQL runs, an answer or bookmark on a merged question moves to the question that is kept. If the student had already answered the kept question, that answer stays and only the bookmark is added. A right answer stays right; a wrong pick moves to the same option, or to a wrong option when the kept question doesn't have it.
+
+### Repeated CQs merged
+
+Every pair of Chapter 7 CQs was compared. A CQ is merged only when it is the **same in every part**: the same stimulus and the same ক, খ, গ and ঘ, with only small wording differences. The lower-numbered copy stays, with the other copy's boards, schools and sets added. 125 CQs became **120**.
+
+| Kept | Merged into it | Note |
+|---|---|---|
+| CQ-004 | CQ-118 | Hill 18 m away; CQ-118 is written in the first person ("আমি") |
+| CQ-013 | CQ-080 | 40 m pipe struck with a hammer |
+| CQ-024 | CQ-097 | 2.45 kg pendulum clock taken 900 km up |
+| CQ-029 | CQ-079 | 100 m well, a quarter full of water; খ differs only in the number (10 vs 100 W m⁻²) |
+| CQ-035 | CQ-099 | Echo heard 1 m behind; only the people's names differ |
+
+**Kept on purpose:** these CQs share a stimulus and parts গ and ঘ, but ask different ক/খ questions, so each still has something of its own:
+- CQ-010 / CQ-093
+- CQ-008 / CQ-032 / CQ-115
+- CQ-017 / CQ-036
+- CQ-019 / CQ-096
+- CQ-029 / CQ-076
+- CQ-028 / CQ-100
+- CQ-014 / CQ-045
+
+Some CQs look alike but use different numbers, so the answers differ:
+- CQ-060 / CQ-066 / CQ-084
+- CQ-100 / CQ-106 / CQ-116 / CQ-119
+- CQ-002 / CQ-004
+- CQ-010 / CQ-067
+- CQ-019 / CQ-075
+- CQ-021 / CQ-103
+- CQ-071
+
+A student's self-check ("Yes, I knew it" / "Not yet") and bookmark on a merged CQ move to the kept one.
 
 ## Notes on the answers
 
