@@ -166,7 +166,7 @@ Marks: 1, 2, 3, 4
 - **Add to home screen:** students can open the site in Chrome, tap ⋮ → **Add to Home screen**, and open it like an app.
 - **A student forgot their password:** in Supabase, open **Authentication → Users**, find the student and send a password reset, or delete the user so they can sign up again (this also deletes their results).
 - **Keep the teacher code private:** anyone with it can make a teacher account. Change it any time with the SQL in step 4.
-- **Order for the question banks:** run `schema.sql` first, then `bank_ssc_physics_ch6.sql`, `bank_ssc_physics_ch7.sql`, the three Chapter 8 parts in order, then `bank_ssc_physics_ch9.sql` and `bank_ssc_physics_ch9_cq.sql`.
+- **Order for the question banks:** run `schema.sql` first, then `bank_ssc_physics_ch6.sql`, `bank_ssc_physics_ch7.sql`, the three Chapter 8 parts in order, then `bank_ssc_physics_ch9.sql`, `bank_ssc_physics_ch9_short.sql` and `bank_ssc_physics_ch9_cq.sql`.
 - **"Query is too large" in the SQL Editor:** a bank file is too big for one run. Use the split files (e.g. `bank_ssc_physics_ch8_part1.sql`, `_part2`, `_part3`) and run them in order.
 - **Practice is saved per student:** question bank answers are stored in the database, so they stay when a student changes phone or clears the browser. Re-running a bank file keeps them.
 - **Server clock:** if a student's phone clock is wrong, the timer still uses the server's time.

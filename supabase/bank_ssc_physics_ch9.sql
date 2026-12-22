@@ -3,7 +3,8 @@
 --  232 MCQs: the guide book's Chapter 9 pages (its 25-question model test is the "Model test" set),
 --  plus the 2025 test-paper book's Chapter 9 MCQs that were not already in the bank (ids ...-T###).
 --  A question that appears in both books is kept once; the second book's boards and schools are added to it.
---  The chapter's CQs are in bank_ssc_physics_ch9_cq.sql. The two files can be run in any order.
+--  The chapter's CQs are in bank_ssc_physics_ch9_cq.sql and its short questions in bank_ssc_physics_ch9_short.sql.
+--  The three files can be run in any order.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
 --  Diagrams are served from samples/ch9/ on the website.

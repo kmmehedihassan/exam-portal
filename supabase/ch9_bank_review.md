@@ -86,3 +86,26 @@ New diagrams: T007, T009, T045, T052 in `samples/ch9/`, drawn in the same style 
 - **CQ-075**: the book prints −0.2 m for −2.5 D; corrected to −0.4 m.
 
 All CQ diagrams (`SSC-PHY-09-CQ-*.png`) are clean redraws. Standard ray diagrams and eye-defect diagrams are shared by several answers.
+
+## Guide book, short questions (pages 558–567)
+
+89 short questions are in `bank_ssc_physics_ch9_short.sql` (ids `SSC-PHY-09-SQ-###`), and one CQ (`SSC-PHY-09-CQ-G001`, the textbook-exercise CQ) was added to the CQ file. Sections: E = exercise short questions, M = exercise mathematical questions, S = short-answer questions 1–58, K = knowledge questions 1–26, C = comprehension questions 1–32.
+
+- **Merged:** the same question printed in more than one section is kept once, with its boards and schools combined: SQ-001 = S2 + K1; SQ-002 = S5 + C1 + C4; SQ-006 = S10 + C3; SQ-007 = S1 + K4; SQ-025 = S15 + K7; SQ-026 = S16 + C8; SQ-028 = S17 + C9; SQ-031 = S21 + C6; SQ-034 = S19 + C11; SQ-035 = E2 + S23 + C12; SQ-036 = S20 + K9; SQ-037 = S22 + C7; SQ-040 = S26 + K12; SQ-044 = S30 + C14; SQ-047 = S32 + K14; SQ-050 = S34 + K15; SQ-054 = S35 + C18; SQ-055 = S45 + C24; SQ-056 = S41 + C20; SQ-058 = S43 + K19; SQ-059 = S44 + K20 + C22; SQ-061 = S37 + K22; SQ-063 = S38 + K23 + C19; SQ-064 = S46 + K24; SQ-065 = S42 + C21; SQ-070 = S40 + C23; SQ-078 = S51 + K25 + C28; SQ-080 = S54 + C32; SQ-081 = S52 + C30.
+- **Already in the bank:** the Dhaka Board 2024 CQ on page 567 is SSC-PHY-09-CQ-001.
+- **Left out:** S28 ("refractive index of red light relative to violet light" from the ratio of wavelengths, 0.426). A refractive index compares two media, not two colours, so the question has no valid answer.
+- **Not in the source pages:** exercise short question 1 (on the page before 558) and the CQs after page 567.
+
+### Answers corrected
+
+- **SQ-013, SQ-011** (index 1.1 and 1.33): the ratio is of the *sines* of the angles, not of the angles.
+- **SQ-017**: the index of water is 1.33; the book prints 1.5.
+- **SQ-007**: the book says light in a medium is "n times less"; written as c = n v.
+- **SQ-001**: refraction also covers dense → light, where the ray bends away from the normal.
+- **SQ-015, SQ-016**: "density" means optical density.
+- **SQ-021**: 1.5/1.33 = 1.128, so 1.13; the book prints 1.12.
+- **SQ-031**: beyond the critical angle there is no refraction; the book says the refraction angle passes 90°.
+- **SQ-035**: the book gives three different reasons for the missing midday rainbow; replaced with the height of the sun.
+- **SQ-068**: the book asks why a convex lens "is called" a concave mirror; reworded to why it is compared with one.
+- **SQ-082**: f is −40 cm, not 40 cm.
+- **CQ-G001**: image distance (−33.33 cm) and size (1/3) calculated and added.
