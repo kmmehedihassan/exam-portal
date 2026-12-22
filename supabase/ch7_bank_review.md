@@ -103,7 +103,20 @@ When the question does not give the speed of sound at 0°C, the answers take 330
 | CQ-033 (ঘ) | Air has no elasticity *of shape* (the book says no elasticity) |
 | CQ-092 (গ) | Worked in full; the book only gives the result |
 
-The other older CQs and the short questions were not copied from a book page.
+**Matched with the 2026 test-paper book.** The other 93 CQs and all 54 short questions now follow the 2026 book's own solutions, in its wording and steps. Where the book only says “similar to CQ N” and gives the result, the steps are written out in full. Three parts are not the book's: CQ-003 (খ, ঘ) and CQ-114 (খ), which it skips as outside the syllabus. Small fixes to the book, besides the next table:
+
+| Question | What is different from the book |
+|---|---|
+| SQ-036 | Speed of sound in water 1493 m/s (printed 493) |
+| SQ-046 | Decibel is the unit of intensity *level*; intensity itself is in W/m² |
+| SQ-049 | A wrong extra word (“শব্দোত্তর”) removed |
+| SQ-055 | 16.6 m is given with the speed it needs, 332 m/s |
+| CQ-007, 039, 040, 043, 047, 054, 060, 066, 069, 071, 083, 094, 110, 123 | Last digits only (rounding) |
+| CQ-050, 062, 078, 085, 112 | Misprinted numbers in the working corrected; the results are the same |
+| CQ-056 (ক) | Pitch of sound (the book gives the pitch of a screw gauge) |
+| CQ-091 (খ) | Bel and decibel are for intensity level, not intensity |
+| CQ-106 (খ) | “Bats cannot see” left out; it is not true |
+| CQ-124 (খ) | The book answers the reverse of the question. Ours explains why sound is faster by day |
 
 These answers differ from the book. Please check them:
 
@@ -118,7 +131,8 @@ These answers differ from the book. Please check them:
 | CQ-046 (ঘ) | Delays worked out at both places | 0.206 s and 0.265 s | The 0.059 s gap and the conclusion are the same |
 | CQ-056 (ঘ) | 173.26 m; 2973.26 m | 173.55 m; 2973.55 m | Book arithmetic. The 2 s is taken as the time in water |
 | CQ-057 (ঘ) | 672.7 m | 673.17 m | Book rounding |
-| CQ-098 (ঘ) | 0.1158 s after the splash | 0.178 s | The echo is taken from the bottom of the water, since its depth and the speed in water are given |
+| CQ-098 (ঘ) | 0.1158 s after the splash | 0.178 s | The echo is taken from the bottom of the water, since its depth and the speed in water are given. The answer has a note with the book's 0.178 s |
+| CQ-102 (গ) | 160 Hz and 200 Hz | 60 Hz and 100 Hz | The book's pair does not fit the speeds 400 and 500 m/s |
 | CQ-122 (ঘ) | Gap 0.1144 s | 55 m and 0.143 s | The reflected path in the figure is 20 + 25 = 45 m |
 
 Questions whose own data look wrong (the answer works through the data and says so):
