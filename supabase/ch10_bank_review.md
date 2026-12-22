@@ -1,6 +1,6 @@
 # Chapter 10 bank — questions to check
 
-Chapter 10 (স্থির বিদ্যুৎ) from the 2026 and 2025 test-paper books: 88 MCQs, 53 short questions and 150 CQs. The 2025 book has no short-question section for this chapter.
+Chapter 10 (স্থির বিদ্যুৎ) from the 2026 and 2025 test-paper books and a guide book: 230 MCQs, 132 short questions and 150 CQs. 142 MCQs (MCQ-G…) and 79 short questions (SQ-056 to SQ-134) are from the guide book. The 2025 book has no short-question section for this chapter.
 
 ## Repeats
 
@@ -45,4 +45,40 @@ MCQ-007, MCQ-049 (second board), MCQ-005 (first school), MCQ-045 (board), MCQ-T0
 
 ## Diagrams
 
-174 files in samples/ch10/, all drawn new. Field-line pictures are calculated from the charges.
+193 files in samples/ch10/, all drawn new. Field-line pictures are calculated from the charges.
+
+## Guide book
+
+### Repeats
+
+- 56 test-paper MCQs and 28 short questions are printed in the guide book too. Each is kept once, with the guide book's boards, schools and sets added.
+- Repeats inside the guide book are also kept once: Q41 = G032, Q98 = G086, Q147 and Q174 = G062, Q154 = G010, Q177 = G173, Q187 = G108.
+- All 25 model-test questions repeat other questions, so those carry the set "Model test" and nothing was added twice.
+- Some calculations are in the bank both as an MCQ and as a short question, as in Chapter 9.
+
+### Left out
+
+- **Q1, Q2, Q4**: cut off at the start of the recording.
+- **Q109** (which cloud charge causes lightning): two options can be defended.
+- **Q143** (which sphere has the higher potential): the figure does not settle it.
+- **Q198**: the statements contradict each other.
+- **Q202**: only statement iii is right and there is no such option.
+
+### Keys that differ from the book
+
+- **MCQ-G047**: 0.565 m (book: 0.65 m).
+- **MCQ-G104**: inversely proportional; the book's own explanation says so.
+- **MCQ-G160**, **MCQ-G211**: the induced charge is আবিষ্ট. **MCQ-G212**: the inducing charge is on R.
+- **MCQ-G168**: 2.3×10²⁶ N, so 10²⁶ (book: 10²⁷).
+- **MCQ-G200**: i and iii. **MCQ-G213**: repulsion, both charges are positive.
+
+### Corrected wording or values
+
+- **MCQ-G008**: asks for kinds of atoms (elements). **MCQ-G016**: silk becomes negative. **MCQ-G030**: two options were printed the same, so ক was changed. **MCQ-G117**: "force between them", since equal charges repel.
+- **SQ-089**: 3.56×10³² electrons (the book prints 10¹²). **SQ-103**: 5 C. **SQ-122**: 220 V.
+- **SQ-106 to SQ-108**: field lines and equipotentials are calculated from the charges; the book's sketches are not to scale.
+
+### Debatable
+
+- **MCQ-G123**: key গ is kept. **MCQ-G152**: the smallest particle is taken as the atom, as in the book. **MCQ-G205**: statement i is accepted.
+- **MCQ-G153, G157, G161** and **SQ-134** belong to other chapters but are printed in this one.

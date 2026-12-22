@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 10 — স্থির বিদ্যুৎ (Static electricity): MCQs
---  88 MCQs from the 2026 and 2025 test-paper books; questions found in both test-paper books are kept once.
+--  230 MCQs from the 2026 and 2025 test-paper books and a guide book; questions found in more than one book are kept once.
 --  The short questions are in bank_ssc_physics_ch10_short.sql and the CQs in the three bank_ssc_physics_ch10_cq_part files.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -8,16 +8,16 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-PHY-10-MCQ-001$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 1, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-001$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 1, $q$mcq$q$, 
   $q$মৌলিক কণিকাসমূহের ধর্ম কোনটি?$q$, 
-  $q$["বিভব", "তড়িৎ প্রবাহ", "বলরেখা", "আধান"]$q$::jsonb, 3, $q$আধান বা চার্জ হলো পদার্থ সৃষ্টিকারী মৌলিক কণিকাসমূহের (যেমন ইলেকট্রন, প্রোটন) মৌলিক ও বৈশিষ্ট্যমূলক ধর্ম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-002$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026"]$q$::jsonb, 2, $q$mcq$q$, 
+  $q$["বিভব", "তড়িৎ প্রবাহ", "বলরেখা", "আধান"]$q$::jsonb, 3, $q$আধান বা চার্জ হলো পদার্থ সৃষ্টিকারী মৌলিক কণিকাসমূহের (যেমন ইলেকট্রন, প্রোটন) মৌলিক ও বৈশিষ্ট্যমূলক ধর্ম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-002$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$একটি প্লাস্টিক দণ্ডকে পশমি কাপড় দ্বারা ঘষলে কী হবে?$q$, 
-  $q$["প্লাস্টিক দণ্ডটি ধনাত্মক চার্জিত হবে", "পশমি কাপড় ধনাত্মক চার্জে চার্জিত হবে", "পশমি কাপড় ঋণাত্মক চার্জে চার্জিত হবে", "পশমি কাপড় ও প্লাস্টিক রড উভয়ই ধনাত্মক চার্জে চার্জিত হবে"]$q$::jsonb, 1, $q$প্লাস্টিকের ইলেকট্রন আসক্তি পশমের চেয়ে বেশি। তাই ঘষলে পশমি কাপড় থেকে ইলেকট্রন প্লাস্টিকে চলে যায়। ফলে প্লাস্টিক দণ্ড ঋণাত্মক চার্জে এবং পশমি কাপড় ধনাত্মক চার্জে চার্জিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-003$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 3, $q$mcq$q$, 
+  $q$["প্লাস্টিক দণ্ডটি ধনাত্মক চার্জিত হবে", "পশমি কাপড় ধনাত্মক চার্জে চার্জিত হবে", "পশমি কাপড় ঋণাত্মক চার্জে চার্জিত হবে", "পশমি কাপড় ও প্লাস্টিক রড উভয়ই ধনাত্মক চার্জে চার্জিত হবে"]$q$::jsonb, 1, $q$প্লাস্টিকের ইলেকট্রন আসক্তি পশমের চেয়ে বেশি। তাই ঘষলে পশমি কাপড় থেকে ইলেকট্রন প্লাস্টিকে চলে যায়। ফলে প্লাস্টিক দণ্ড ঋণাত্মক চার্জে এবং পশমি কাপড় ধনাত্মক চার্জে চার্জিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "সিলেট ক্যাডেট কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-003$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$কোন পদার্থটির ইলেকট্রনের আসক্তি কম?$q$, 
   $q$["ইবোনাইট", "পলিথিন", "ফ্লানেল কাপড়", "সিল্ক"]$q$::jsonb, 2, $q$ফ্লানেল কাপড়ের সাথে ঘষলে ইবোনাইট বা পলিথিন ফ্লানেল থেকে ইলেকট্রন টেনে নেয়। তাই এদের মধ্যে ফ্লানেল কাপড়ের ইলেকট্রন আসক্তি কম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-004$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 4, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-004$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$চিত্রে PQ একটি ধনাত্মক আধানে আহিত বস্তু এবং AB একটি পরিবাহী।
 
 নিচের কোন উক্তিটি সঠিক?$q$, 
@@ -29,29 +29,29 @@ A প্রান্ত ভূ-সংযোগ করলে ভূমি থে�
 ভ্যান ডি গ্রাফ মেশিনের সাহায্যে বিশাল পরিমাণ চার্জ জমিয়ে উচ্চ পটেনশিয়াল তৈরি করা যায়।
 ক্যাপাসিটর তড়িৎ আধানরূপে শক্তি সঞ্চয় করে রাখে।
 জেনারেটর যান্ত্রিক শক্তিকে বিদ্যুৎ শক্তিতে রূপান্তর করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}, {"b": "Cumilla", "y": 2020}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-006$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-006$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$ইলেকট্রোস্কোপে সোনার পাতদ্বয় পরস্পরকে কী করে?$q$, 
   $q$["বিকর্ষণ করে", "আকর্ষণ করে", "কাছে চলে আসে", "স্থির থাকে"]$q$::jsonb, 0, $q$ইলেকট্রোস্কোপে সোনার পাতদ্বয় একই চার্জে চার্জিত হওয়ায় পরস্পরকে বিকর্ষণ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-007$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026"]$q$::jsonb, 7, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-007$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$+10 C ও −10 C আধান ধারণকারী দুইটি গোলক যে বলে পরস্পরকে আকর্ষণ করে তাকে কী বলে?$q$, 
-  $q$["তড়িৎ চৌম্বক বল", "চৌম্বক বল", "দুর্বল নিউক্লীয় বল", "সবল নিউক্লীয় বল"]$q$::jsonb, 0, $q$দুটি আহিত বস্তুর মধ্যকার আকর্ষণ বা বিকর্ষণ বল তড়িৎ চৌম্বক বলেরই একটি রূপ। তাই এই বলকে তড়িৎ চৌম্বক বল বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["তড়িৎ চৌম্বক বল", "চৌম্বক বল", "দুর্বল নিউক্লীয় বল", "সবল নিউক্লীয় বল"]$q$::jsonb, 0, $q$দুটি আহিত বস্তুর মধ্যকার আকর্ষণ বা বিকর্ষণ বল তড়িৎ চৌম্বক বলেরই একটি রূপ। তাই এই বলকে তড়িৎ চৌম্বক বল বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-008$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$নিচের কোনটি প্রোটন বা ইলেকট্রনের চার্জ?$q$, 
   $q$["$1.4\\times10^{-19}$ C", "$1.5\\times10^{-19}$ C", "$1.6\\times10^{-19}$ C", "$1.7\\times10^{-19}$ C"]$q$::jsonb, 2, $q$প্রোটন এবং ইলেকট্রনের চার্জের মান সমান কিন্তু বিপরীতধর্মী। এ মান $1.6\times10^{-19}$ C। প্রোটনের চার্জ পজিটিভ, ইলেকট্রনের চার্জ নেগেটিভ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-009$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 9, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-009$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$$q_1$ ও $q_2$ দুইটি আধানের মধ্যবর্তী দূরত্ব d হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$F=\\frac{Cq_1q_2}{d^2}$", "$F=\\frac{Cq_1q_2}{d}$", "$F\\propto\\frac{q_1q_2}{d}$", "$F\\propto\\frac{d^2}{q_1q_2}$"]$q$::jsonb, 0, $q$কুলম্বের সূত্রানুসারে, $F\propto\frac{q_1q_2}{d^2}$ বা, $F=\frac{Cq_1q_2}{d^2}$, যেখানে C সমানুপাতিক ধ্রুবক (কুলম্ব ধ্রুবক)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-010$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 10, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-010$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$+4 C ও +6 C মানের দুটি চার্জ পরস্পর থেকে 10 cm দূরে স্থাপন করা হলো। চার্জ দুইটি একটি পরিবাহী তার দ্বারা যুক্ত করে পুনরায় তারটি সরিয়ে নেওয়া হলো। বর্তমানে এদের মধ্যে ক্রিয়াশীল বলের মান কত?$q$, 
   $q$["$2.16\\times10^{9}$ N", "$2.25\\times10^{9}$ N", "$2.16\\times10^{11}$ N", "$2.25\\times10^{13}$ N"]$q$::jsonb, 3, $q$তার দ্বারা যুক্ত করলে (গোলক দুটি সমান আকারের ধরে) প্রতিটির চার্জ, $q=\frac{4+6}{2}$ C = 5 C
 ∴ $F=k\frac{q^2}{r^2}=9\times10^{9}\times\left(\frac{5}{0.1}\right)^2=2.25\times10^{13}$ N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-011$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-011$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$দুটি আহিত বস্তুর মধ্যবর্তী দূরত্ব অর্ধেক করা হলে ক্রিয়াশীল বল কত হবে?$q$, 
   $q$["অর্ধেক", "এক-চতুর্থাংশ", "2 গুণ", "4 গুণ"]$q$::jsonb, 3, $q$$F=\frac{kq_1q_2}{d^2}$; দূরত্ব অর্ধেক হলে, $F'=\frac{kq_1q_2}{(d/2)^2}=4\times\frac{kq_1q_2}{d^2}=4F$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-012$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 12, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-012$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$শূন্যস্থানে কুলম্বের ধ্রুবকের মান কত?$q$, 
-  $q$["$9\\times10^{9}$ N m$^2$ C$^{-2}$", "$9\\times10^{9}$ N m$^2$ C$^{-1}$", "$9\\times10^{9}$ N m$^{-1}$ C$^{-2}$", "$9\\times10^{9}$ N m$^{-1}$ C$^{-1}$"]$q$::jsonb, 0, $q$শূন্যস্থানে কুলম্ব ধ্রুবকের মান, $k=9\times10^{9}$ N m$^2$ C$^{-2}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Cumilla", "y": 2019}, {"b": "Jashore", "y": 2019}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-013$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026"]$q$::jsonb, 13, $q$mcq$q$, 
+  $q$["$9\\times10^{9}$ N m$^2$ C$^{-2}$", "$9\\times10^{9}$ N m$^2$ C$^{-1}$", "$9\\times10^{9}$ N m$^{-1}$ C$^{-2}$", "$9\\times10^{9}$ N m$^{-1}$ C$^{-1}$"]$q$::jsonb, 0, $q$শূন্যস্থানে কুলম্ব ধ্রুবকের মান, $k=9\times10^{9}$ N m$^2$ C$^{-2}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Cumilla", "y": 2019}, {"b": "Jashore", "y": 2019}, {"b": "Dhaka", "y": 2016}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-013$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$কুলম্ব ধ্রুবকের একক হচ্ছে—$q$, 
   $q$["N m$^2$ C$^{-2}$", "N m$^2$ C$^{-1}$", "N$^{-1}$ m$^{-2}$ C$^2$", "N m$^{-2}$ C$^{-2}$"]$q$::jsonb, 0, $q$$F=k\frac{q_1q_2}{r^2}$ বা, $k=\frac{Fr^2}{q_1q_2}$। সুতরাং k এর একক = $\frac{\text{N m}^2}{\text{C}^2}$ = N m$^2$ C$^{-2}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}, {"b": "Sylhet", "y": 2016}, {"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-014$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026"]$q$::jsonb, 14, $q$mcq$q$, 
@@ -60,73 +60,73 @@ A প্রান্ত ভূ-সংযোগ করলে ভূমি থে�
 দুটি বিপরীত চার্জের ক্ষেত্রে বলরেখা পজিটিভ চার্জ থেকে শুরু হয়ে নেগেটিভ চার্জে শেষ হয়।
 দুটি পজিটিভ চার্জের ক্ষেত্রে মাঝামাঝি অংশে একটির তড়িৎ ক্ষেত্র অন্যটির তড়িৎ ক্ষেত্রকে কাটাকাটি করে; ফলে সেখানে একটি বিন্দুতে তড়িৎ ক্ষেত্রের মান শূন্য হয়।
 তাই শুধু চিত্র ঘ সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-014.png$q$, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-015$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-015$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$একটি আহিত বস্তুর চারদিকে যে অঞ্চল জুড়ে এর প্রভাব থাকে তাকে কী বলে?$q$, 
-  $q$["তড়িৎ তীব্রতা", "তড়িৎ বল", "তড়িৎ বলরেখা", "তড়িৎ ক্ষেত্র"]$q$::jsonb, 3, $q$একটি আহিত বস্তুর চারদিকে যে অঞ্চল জুড়ে এর আকর্ষণ বা বিকর্ষণ বলের প্রভাব থাকে, সেই অঞ্চলকে ঐ আহিত বস্তুর তড়িৎ ক্ষেত্র বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "রাজশাহী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-016$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 16, $q$mcq$q$, 
+  $q$["তড়িৎ তীব্রতা", "তড়িৎ বল", "তড়িৎ বলরেখা", "তড়িৎ ক্ষেত্র"]$q$::jsonb, 3, $q$একটি আহিত বস্তুর চারদিকে যে অঞ্চল জুড়ে এর আকর্ষণ বা বিকর্ষণ বলের প্রভাব থাকে, সেই অঞ্চলকে ঐ আহিত বস্তুর তড়িৎ ক্ষেত্র বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "রাজশাহী সরকারি বালিকা উচ্চ বিদ্যালয়", "বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-016$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$তড়িৎক্ষেত্রের কোনো বিন্দুতে 10 C আধানের একটি বস্তুকে স্থাপন করলে 20 N C$^{-1}$ তড়িৎ তীব্রতা পাওয়া গেলে অনুভূত বলের মান কত?$q$, 
   $q$["200 N", "20 N", "2 N", "0.5 N"]$q$::jsonb, 0, $q$$F=qE=10\times20$ N = 200 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}, {"b": "Sylhet", "y": 2019}, {"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-017$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$তড়িৎ বলরেখার ধারণা সর্বপ্রথম কে দেন?$q$, 
   $q$["ওহম", "ম্যাক্সওয়েল", "ফ্যারাডে", "প্ল্যাংক"]$q$::jsonb, 2, $q$তড়িৎ ক্ষেত্র সহজে বোঝানোর জন্য মাইকেল ফ্যারাডে সর্বপ্রথম তড়িৎ বলরেখার ধারণা দেন।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাঁচবিবি নছির মন্ডল সরকারি বালিকা উচ্চ বিদ্যালয়, জয়পুরহাট", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-018$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-018$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$কোনো তড়িৎ ক্ষেত্রে 40 C আধান স্থাপন করলে এটি 160 N বল লাভ করে। ঐ বিন্দুতে 50 C আধান স্থাপন করলে বল কত নিউটন হবে?$q$, 
   $q$["12.5", "128", "150", "200"]$q$::jsonb, 3, $q$$F=Eq$ বা, $\frac{F_2}{F_1}=\frac{Eq_2}{Eq_1}$
 বা, $F_2=\frac{q_2}{q_1}\times F_1=\frac{50}{40}\times160$ N = 200 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-019$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-019$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$তড়িৎ আধানের একক কোনটি?$q$, 
   $q$["অ্যাম্পিয়ার", "কুলম্ব", "ভোল্ট", "ওহম"]$q$::jsonb, 1, $q$তড়িৎ আধানের একক কুলম্ব (C)। অ্যাম্পিয়ার তড়িৎ প্রবাহের, ভোল্ট বিভবের এবং ওহম রোধের একক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-020$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 20, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-020$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$দুটি বিন্দু আধান $q_1$ ও $q_2$ এর মধ্যবর্তী দূরত্ব 1.5 গুণ হলে তাদের মধ্যবর্তী বলের কীরূপ পরিবর্তন হবে?$q$, 
   $q$["$\\frac{1}{1.5}$ গুণ", "$\\frac{1}{2.25}$ গুণ", "1.5 গুণ", "2.25 গুণ"]$q$::jsonb, 1, $q$$F\propto\frac{1}{r^2}$ বা, $\frac{F_2}{F_1}=\frac{r_1^2}{r_2^2}=\frac{r_1^2}{(1.5r_1)^2}=\frac{1}{2.25}$
 ∴ $F_2=\frac{1}{2.25}\times F_1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}, {"b": "Dinajpur", "y": 2016}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "চট্টগ্রাম বিশ্ববিদ্যালয় ল্যাবরেটরি স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-021$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-021$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$দুটি আহিত বস্তুর মধ্যবর্তী দূরত্ব এবং প্রতিটি আধানের পরিমাণ দ্বিগুণ করা হলে মধ্যবর্তী ক্রিয়াশীল বল কীরূপ হবে?$q$, 
   $q$["এক-চতুর্থাংশ", "অর্ধেক হবে", "একই থাকবে", "দ্বিগুণ হবে"]$q$::jsonb, 2, $q$$F_2=k\frac{2q_1\times2q_2}{(2r)^2}=k\frac{4q_1q_2}{4r^2}=k\frac{q_1q_2}{r^2}=F_1$
 অর্থাৎ বল একই থাকবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "কুমিল্লা কালেক্টরেট স্কুল ও কলেজ", "সিভিল এভিয়েশন স্কুল এন্ড কলেজ, কুর্মিটোলা, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-022$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-022$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$বলরেখার সাথে তড়িৎ তীব্রতার সম্পর্ক কীরূপ?$q$, 
-  $q$["ব্যস্তানুপাতিক", "বর্গের ব্যস্তানুপাতিক", "সমানুপাতিক", "সমান"]$q$::jsonb, 2, $q$কোনো স্থানে একক ক্ষেত্রফলের মধ্য দিয়ে লম্বভাবে অতিক্রান্ত বলরেখার সংখ্যা ঐ স্থানের তড়িৎ তীব্রতার সমানুপাতিক। বলরেখা যত ঘন, তীব্রতা তত বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
+  $q$["ব্যস্তানুপাতিক", "বর্গের ব্যস্তানুপাতিক", "সমানুপাতিক", "সমান"]$q$::jsonb, 2, $q$কোনো স্থানে একক ক্ষেত্রফলের মধ্য দিয়ে লম্বভাবে অতিক্রান্ত বলরেখার সংখ্যা ঐ স্থানের তড়িৎ তীব্রতার সমানুপাতিক। বলরেখা যত ঘন, তীব্রতা তত বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-023$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$তড়িৎ বলরেখার ক্ষেত্রে কোনটি সঠিক নয়?$q$, 
   $q$["চার্জের পরিমাণ যত বেশি হবে বলরেখার সংখ্যা তত বেশি হবে", "বলরেখাগুলো যত কাছাকাছি থাকবে তড়িৎ ক্ষেত্র তত বেশি হবে", "একটি চার্জের বলরেখা অন্য চার্জের বলরেখাকে কখনো ছেদ করে না", "পজিটিভ চার্জের বেলায় বলরেখা পজিটিভ চার্জে কেন্দ্রীভূত হবে"]$q$::jsonb, 3, $q$পজিটিভ চার্জের বেলায় বলরেখা পজিটিভ চার্জ থেকে বের হয় এবং নেগেটিভ চার্জের বেলায় নেগেটিভ চার্জে এসে কেন্দ্রীভূত হয়। তাই ঘ উক্তিটি সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-024$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-024$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$5 C চার্জের একটি বস্তু 15 N বল অনুভব করছে। ঐ জায়গায় ইলেকট্রিক ফিল্ড কত?$q$, 
   $q$["20 N/C", "10 N/C", "3 N/C", "0.33 N/C"]$q$::jsonb, 2, $q$$E=\frac{F}{q}=\frac{15}{5}$ N/C = 3 N/C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-025$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-025$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$5 C চার্জের জন্য 10 m দূরে ইলেকট্রিক ফিল্ড কত N C$^{-1}$?$q$, 
   $q$["$4.5\\times10^{8}$", "$4.5\\times10^{9}$", "$1.8\\times10^{10}$", "$1.8\\times10^{11}$"]$q$::jsonb, 0, $q$$E=k\frac{q}{r^2}=9\times10^{9}\times\frac{5}{10^2}=4.5\times10^{8}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}, {"b": "Rajshahi", "y": 2024}, {"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-026$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-026$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$নিচের কোন সম্পর্কটি সঠিক নয়?$q$, 
   $q$["$V=\\frac{Q}{C}$", "$F=\\frac{Q}{E}$", "$V=\\frac{W}{Q}$", "$C=\\frac{r}{k}$"]$q$::jsonb, 1, $q$তড়িৎ তীব্রতা E হলে Q আধানের ওপর বল, $F=QE$। তাই $F=\frac{Q}{E}$ সম্পর্কটি সঠিক নয়। $C=\frac{r}{k}$ হলো r ব্যাসার্ধের গোলকের ধারকত্ব।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}, {"b": "Rajshahi", "y": 2016}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা", "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-027$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-027$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$'+Q' আধানের তড়িৎক্ষেত্রের একটি বিন্দুতে '+q' আধানের একটি বস্তু রাখলে এর উপর তড়িৎ বলের মান কখন বৃদ্ধি পাবে?$q$, 
   $q$["'+Q'-এর পরিমাণ কমালে", "'+q'-এর পরিমাণ বাড়ালে", "ঐ বিন্দুতে তড়িৎ তীব্রতা কমালে", "আধানদ্বয়ের মধ্যকার দূরত্ব বাড়ালে"]$q$::jsonb, 1, $q$$F=k\frac{Qq}{r^2}=qE$। তাই +q এর পরিমাণ বাড়ালে বল বাড়বে; Q বা E কমালে কিংবা দূরত্ব r বাড়ালে বল কমবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-028$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-028$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$তড়িৎ তীব্রতার একক কোনটি?$q$, 
-  $q$["N m", "N m$^{-1}$", "N m$^2$ C$^{-2}$", "N C$^{-1}$"]$q$::jsonb, 3, $q$$E=\frac{F}{q}$। বলের একক N এবং আধানের একক C, তাই তড়িৎ তীব্রতার একক N C$^{-1}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["বরিশাল জিলা স্কুল", "পিরোজপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-029$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 29, $q$mcq$q$, 
+  $q$["N m", "N m$^{-1}$", "N m$^2$ C$^{-2}$", "N C$^{-1}$"]$q$::jsonb, 3, $q$$E=\frac{F}{q}$। বলের একক N এবং আধানের একক C, তাই তড়িৎ তীব্রতার একক N C$^{-1}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}, {"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বরিশাল জিলা স্কুল", "পিরোজপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-029$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$A একটি ধনাত্মক আধানে আহিত বস্তু। এর কাছে P বিন্দুতে 8 C আধান 10 N বল লাভ করে।
 
 A আহিত বস্তুতে ভূ-সংযোগ দিলে P বিন্দুতে তড়িৎ প্রাবল্যের মান কত?$q$, 
   $q$["0 N C$^{-1}$", "0.8 N C$^{-1}$", "1.25 N C$^{-1}$", "80 N C$^{-1}$"]$q$::jsonb, 0, $q$ভূ-সংযোগ দিলে পৃথিবী থেকে ইলেকট্রন এসে A বস্তুর ধনাত্মক আধানকে নিরপেক্ষ করে। তখন A এর আধান শূন্য হয়, তাই A এর জন্য P বিন্দুতে তড়িৎ প্রাবল্য 0 N C$^{-1}$।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-029.png$q$, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-030$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-030$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$50 C চার্জ হতে 20 cm দূরে কোনো বিন্দুতে তড়িৎ প্রাবল্য কত?$q$, 
   $q$["$2.5\\times10^{2}$ N C$^{-1}$", "$2.2\\times10^{13}$ N C$^{-1}$", "$1.125\\times10^{13}$ N C$^{-1}$", "$1.125\\times10^{9}$ N C$^{-1}$"]$q$::jsonb, 2, $q$$E=k\frac{q}{r^2}=9\times10^{9}\times\frac{50}{(0.2)^2}=1.125\times10^{13}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-031$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-031$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$তড়িৎক্ষেত্রের কোনো বিন্দুতে অসীম দূরত্ব থেকে একক ধনাত্মক আধানকে আনতে যে পরিমাণ কাজ সম্পন্ন হয়, তাকে কী বলে?$q$, 
-  $q$["তড়িৎ বল", "তড়িৎ বিভব", "তড়িৎ তীব্রতা", "তড়িৎ ধারক"]$q$::jsonb, 1, $q$অসীম দূরত্ব থেকে একক ধনাত্মক আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে যে পরিমাণ কাজ সম্পন্ন হয়, তাকে ঐ বিন্দুর তড়িৎ বিভব বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-032$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026"]$q$::jsonb, 32, $q$mcq$q$, 
+  $q$["তড়িৎ বল", "তড়িৎ বিভব", "তড়িৎ তীব্রতা", "তড়িৎ ধারক"]$q$::jsonb, 1, $q$অসীম দূরত্ব থেকে একক ধনাত্মক আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে যে পরিমাণ কাজ সম্পন্ন হয়, তাকে ঐ বিন্দুর তড়িৎ বিভব বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}, {"b": "Jashore", "y": 2024}]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-032$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$চার্জের প্রবাহ কোনটির উপর নির্ভর করে?$q$, 
-  $q$["পরিবাহীর রোধ", "তড়িৎ বিভব", "তড়িৎ তীব্রতা", "তড়িৎ বল"]$q$::jsonb, 1, $q$দুটি আহিত বস্তু সংযুক্ত করলে কোন দিকে চার্জ প্রবাহিত হবে তা চার্জের পরিমাণের ওপর নয়, বস্তু দুটির তড়িৎ বিভবের ওপর নির্ভর করে। চার্জ উচ্চ বিভব থেকে নিম্ন বিভবের দিকে প্রবাহিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
+  $q$["পরিবাহীর রোধ", "তড়িৎ বিভব", "তড়িৎ তীব্রতা", "তড়িৎ বল"]$q$::jsonb, 1, $q$দুটি আহিত বস্তু সংযুক্ত করলে কোন দিকে চার্জ প্রবাহিত হবে তা চার্জের পরিমাণের ওপর নয়, বস্তু দুটির তড়িৎ বিভবের ওপর নির্ভর করে। চার্জ উচ্চ বিভব থেকে নিম্ন বিভবের দিকে প্রবাহিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$["লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-033$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$A ও B দুইটি আধানযুক্ত বস্তুদ্বয়কে পরিবাহী তার দ্বারা সংযুক্ত করায় A হতে B এর দিকে তড়িৎ প্রবাহিত হলে নিচের কোন উক্তিটি সত্য?$q$, 
   $q$["A ও B এর মধ্যে সমবিভব বিদ্যমান", "A এর তুলনায় B-তে অধিক ইলেকট্রন বিদ্যমান", "A-তে ঋণাত্মক এবং B-তে ধনাত্মক আধান বিদ্যমান", "A এর তুলনায় B এর আয়তন বেশি"]$q$::jsonb, 1, $q$ভিন্ন বিভবের দুটি বস্তুকে পরিবাহী তার দ্বারা যুক্ত করলে অধিক ইলেকট্রনসম্পন্ন বস্তু থেকে কম ইলেকট্রনসম্পন্ন বস্তুতে ইলেকট্রন প্রবাহিত হয়। তড়িৎ প্রবাহের দিক ইলেকট্রন প্রবাহের বিপরীত।
 এখানে তড়িৎ A থেকে B তে গেলে ইলেকট্রন B থেকে A তে যায়, অর্থাৎ B-তে অধিক ইলেকট্রন বিদ্যমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-034$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 34, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-034$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$+10 C চার্জ থেকে 100 m দূরত্বে কোনো বিন্দুতে বিভব কত?$q$, 
   $q$["$9\\times10^{9}$ V", "$4.5\\times10^{8}$ V", "$4.5\\times10^{9}$ V", "$9\\times10^{8}$ V"]$q$::jsonb, 3, $q$$V=k\frac{Q}{r}=9\times10^{9}\times\frac{10}{100}=9\times10^{8}$ V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-035$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-035$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$বিভবের একক কী?$q$, 
   $q$["N/m", "C", "J C", "J/C"]$q$::jsonb, 3, $q$$V=\frac{W}{Q}$। কাজের একক J এবং আধানের একক C, তাই বিভবের একক J/C, যাকে ভোল্ট (V) বলা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-036$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Other topics in the paper$q$, $q$["Test papers 2026"]$q$::jsonb, 36, $q$mcq$q$, 
@@ -136,19 +136,19 @@ Q পরিমাণ আধানের জন্য কাজ W হলে, emf 
 ($q$SSC-PHY-10-MCQ-037$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$তড়িৎক্ষেত্রের একটি বিন্দু A থেকে একক ধনাত্মক আধানকে অপর একটি বিন্দু B-তে নিয়ে আসলে কৃতকাজ শূন্য হবে যখন—$q$, 
   $q$["$V_A>V_B$", "$V_A<V_B$", "$V_A=V_B$", "$V_A=0$"]$q$::jsonb, 2, $q$একক ধনাত্মক আধানকে A থেকে B তে আনতে কৃতকাজ = $V_B-V_A$। এটি শূন্য হবে যখন $V_A=V_B$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-038$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-038$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$পৃথিবীর বিভব কত?$q$, 
-  $q$["অসীম", "1000 V", "220 V", "শূন্য"]$q$::jsonb, 3, $q$পৃথিবী একটি বিশাল তড়িৎ পরিবাহী; এতে কিছু ইলেকট্রন যোগ করলে বা এর থেকে নিলে বিভবের পরিবর্তন হয় না। তাই পৃথিবীর বিভব শূন্য ধরা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হাজী মুহাম্মদ মুহসিন সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "লায়ন্স স্কুল এন্ড কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-039$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 39, $q$mcq$q$, 
+  $q$["অসীম", "1000 V", "220 V", "শূন্য"]$q$::jsonb, 3, $q$পৃথিবী একটি বিশাল তড়িৎ পরিবাহী; এতে কিছু ইলেকট্রন যোগ করলে বা এর থেকে নিলে বিভবের পরিবর্তন হয় না। তাই পৃথিবীর বিভব শূন্য ধরা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["হাজী মুহাম্মদ মুহসিন সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "লায়ন্স স্কুল এন্ড কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-039$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$তড়িৎ আধানরূপে শক্তি সঞ্চয় করে রাখার যান্ত্রিক কৌশলকে কী বলে?$q$, 
   $q$["বিভব", "ডায়োড", "ধারক", "ব্যাটারি"]$q$::jsonb, 2, $q$কাছাকাছি স্থাপিত দুটি পরিবাহীর মধ্যবর্তী স্থানে অন্তরক পদার্থ রেখে তড়িৎ আধানরূপে শক্তি সঞ্চয় করে রাখার যান্ত্রিক কৌশলকে ধারক বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-040$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$ধারকত্বের একক কোনটি?$q$, 
   $q$["জুল", "ভোল্ট", "কুলম্ব", "ফ্যারাড"]$q$::jsonb, 3, $q$$C=\frac{Q}{V}$; এর একক C V$^{-1}$, যাকে ফ্যারাড (F) বলা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-041$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026"]$q$::jsonb, 41, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-041$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$একটি ধারক তৈরির সময় দুটি অন্তরিত ধাতব পাতকে পরস্পরের সাথে কীভাবে সাজানো থাকে?$q$, 
-  $q$["লম্বভাবে", "তীর্যকভাবে", "সমান্তরালভাবে", "অনুক্রমভাবে"]$q$::jsonb, 2, $q$দুটি অন্তরিত ধাতব পাতকে কাছাকাছি সমান্তরালভাবে রেখে মাঝখানে অন্তরক পদার্থ দিয়ে সমান্তরাল পাত ধারক তৈরি করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-042$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 42, $q$mcq$q$, 
+  $q$["লম্বভাবে", "তীর্যকভাবে", "সমান্তরালভাবে", "অনুক্রমভাবে"]$q$::jsonb, 2, $q$দুটি অন্তরিত ধাতব পাতকে কাছাকাছি সমান্তরালভাবে রেখে মাঝখানে অন্তরক পদার্থ দিয়ে সমান্তরাল পাত ধারক তৈরি করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-042$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$ক্যাপাসিটরের ধারকত্ব যদি C এবং ভোল্টেজ V হয় তাহলে তার ভেতরে যে শক্তি জমা থাকে সেটি হচ্ছে—$q$, 
   $q$["$\\frac{1}{2}VC^2$", "$\\frac{1}{2}CV$", "$\\frac{1}{2}CV^2$", "$\\frac{1}{2}C^2V^2$"]$q$::jsonb, 2, $q$ধারকে সঞ্চিত শক্তি, $W=\frac{1}{2}QV=\frac{1}{2}CV^2$ [যেহেতু $Q=CV$]$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-043$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2026"]$q$::jsonb, 43, $q$mcq$q$, 
@@ -162,7 +162,7 @@ Q পরিমাণ আধানের জন্য কাজ W হলে, emf 
   $q$ঝড়-বৃষ্টির সময় বজ্রপাত থেকে রক্ষা পেতে কোথায় অবস্থান করা নিরাপদ?$q$, 
   $q$["গাছের নিচে", "লোহার তৈরি পুলে", "ফাঁকা জায়গায়", "ছাতার নিচে"]$q$::jsonb, 2, $q$উঁচু গাছ, লোহার পুল বা ছাতার ধাতব শিক বজ্রপাতকে আকর্ষণ করে এবং এর মধ্য দিয়ে আধান সহজে মাটিতে চলে যায়। তাই দেওয়া অপশনগুলোর মধ্যে ফাঁকা জায়গা তুলনামূলকভাবে নিরাপদ।
 মনে রাখতে হবে, খোলা মাঠে দাঁড়িয়ে থাকাও বিপজ্জনক। বাস্তবে সবচেয়ে নিরাপদ হলো পাকা ঘরের ভেতরে আশ্রয় নেওয়া।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-046$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-046$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$কোনো তড়িৎগ্রস্ত বস্তুকে স্পর্শ করলে—
 
 i. ইলেকট্রন হারাতে পারো
@@ -184,7 +184,7 @@ iii. তামা, টাংস্টেন, নাইক্রোমে
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$পরিবাহী পদার্থে মুক্ত ইলেকট্রন থাকে। লোহা, সিলভার, প্লাটিনাম, তামা, টাংস্টেন ও নাইক্রোম পরিবাহী। কাগজ, সিরামিক ও তৈল অন্তরক, তাই এদের মুক্ত ইলেকট্রন নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-048$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 48, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-048$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$কার্পেটের উপর শিশুর হামাগুড়ি দেওয়ার সময়—
 
 i. কার্পেটে ঘষে ঘষে যাওয়ার সময় তার শরীরে একই জাতীয় চার্জ জমা হয়
@@ -195,7 +195,7 @@ iii. মাথার চুলগুলো একে অপরকে আকর�
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$ঘর্ষণের ফলে শিশুর শরীরে ও চুলে একই জাতীয় চার্জ জমা হয়। একই জাতীয় চার্জ পরস্পরকে বিকর্ষণ করে, তাই চুলগুলো একে অপরকে বিকর্ষণ করে খাড়া হয়ে যায়। সুতরাং i ও ii সঠিক, iii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-049$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026"]$q$::jsonb, 49, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-049$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$চিত্রে A গোলকের বিভব 7 V ও আধান 5 C এবং B গোলকের বিভব 4 V ও আধান 9 C। গোলক দুটি পরিবাহী তার দ্বারা যুক্ত।
 
 A ও B আহিত বস্তুর ক্ষেত্রে—
@@ -234,7 +234,7 @@ iii. যে যন্ত্রের সাহায্যে কোনো ব�
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i", "ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$তড়িৎ বিভব স্কেলার রাশি, তাই i ভুল। ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-052$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 52, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-052$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$চিত্রে সমান ব্যাসার্ধ r এর A গোলকের আধান +50 C এবং B গোলকের আধান +30 C; এদের মধ্যবর্তী দূরত্ব 1 m।
 
 গোলক দুটিকে পরিবাহী তার দ্বারা সংযোগ দিলে—
@@ -273,7 +273,7 @@ iii. পৃথিবী থেকে ইলেকট্রন বস্তুত
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ধনাত্মকভাবে আহিত বস্তুতে ইলেকট্রনের ঘাটতি থাকে। ভূমির সাথে যুক্ত করলে পৃথিবী থেকে ইলেকট্রন বস্তুতে এসে ঘাটতি পূরণ করে, ফলে বস্তুটি নিস্তড়িত হয়। তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}, {"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-055$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 55, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-055$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 55, $q$mcq$q$, 
   $q$বজ্রপাতের সময় চার্জ—
 
 i. বিশাল পরিমাণে পৃথিবীতে নেমে আসে
@@ -284,12 +284,12 @@ iii. বাতাসের তাপমাত্রা বৃদ্ধি কর
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$বজ্রপাতের সময় মেঘ থেকে বিশাল পরিমাণ চার্জ বাতাসকে আয়নিত করে মাটিতে নেমে আসে। তখন বাতাস প্রচণ্ড উত্তপ্ত হয়, ফলে আলোর ঝলকানি ও শব্দ সৃষ্টি হয়। তাই তিনটি তথ্যই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-056$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 56, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-056$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$চিত্রে A গোলকের আধান +20 C এবং B গোলকের আধান +30 C; এদের মধ্যবর্তী দূরত্ব 2 m।
 
 আধানদ্বয়ের মধ্যবর্তী বলের মান কত?$q$, 
-  $q$["$1.5\\times10^{2}$ N", "$3.0\\times10^{2}$ N", "$1.35\\times10^{12}$ N", "$2.7\\times10^{12}$ N"]$q$::jsonb, 2, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{20\times30}{2^2}=1.35\times10^{12}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-056.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-057$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 57, $q$mcq$q$, 
+  $q$["$1.5\\times10^{2}$ N", "$3.0\\times10^{2}$ N", "$1.35\\times10^{12}$ N", "$2.7\\times10^{12}$ N"]$q$::jsonb, 2, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{20\times30}{2^2}=1.35\times10^{12}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-056.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-057$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$চিত্রে A গোলকের আধান +20 C এবং B গোলকের আধান +30 C; এদের মধ্যবর্তী দূরত্ব 2 m।
 
 আধানদ্বয়ের মধ্যবর্তী বল আটগুণ হবে, যদি—
@@ -304,7 +304,7 @@ iii. আধানদ্বয়ের গুণফল দ্বিগুণ এ
   $q$["i", "ii", "ii ও iii", "i ও iii"]$q$::jsonb, 2, $q$(i) দূরত্ব 8 গুণ হলে, $F'=\frac{F}{8^2}=\frac{F}{64}$
 (ii) $F'=k\frac{4q_1\times2q_2}{r^2}=8F$
 (iii) $F'=k\frac{2q_1q_2}{(r/2)^2}=8F$
-তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-056.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
+তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-056.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-058$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2026"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$চিত্রে A গোলকের আধান +10 C এবং B গোলকের আধান +2 C; এদের কেন্দ্রের মধ্যবর্তী দূরত্ব 100 cm। $K=9\times10^{9}$ N m$^2$ C$^{-2}$। [A ও B এর ব্যাস সমান]
 
@@ -334,33 +334,33 @@ $C=\frac{r}{k}=\frac{5\times10^{-2}}{9\times10^{9}}=5.56\times10^{-12}$ F = 5.56
 ($q$SSC-PHY-10-MCQ-T006$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2025"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$যখন কাচকে সিল্ক দ্বারা ঘষা হয়, কোনটি গতিশীল হয়?$q$, 
   $q$["ইলেকট্রন", "প্রোটন", "নিউট্রন", "নিউক্লিয়াস"]$q$::jsonb, 0, $q$প্রোটন ও নিউট্রন নিউক্লিয়াসে আবদ্ধ থাকে, ঘর্ষণে সরে না। কাচকে সিল্ক দিয়ে ঘষলে কাচ থেকে ইলেকট্রন সিল্কে চলে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T009$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T009$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$সমধর্মী দুটি চার্জের সংযোগ রেখার মধ্যবিন্দু × চিহ্ন দিয়ে দেখানো হয়েছে।
 
 নিচের কোন চিত্রটি সঠিক?$q$, 
   $q$["চিত্র ক", "চিত্র খ", "চিত্র গ", "চিত্র ঘ"]$q$::jsonb, 0, $q$চিত্রের বলরেখাগুলো চার্জের দিকে প্রবেশ করছে, তাই চার্জ দুটি ঋণাত্মক হতে হবে (খ ও গ বাদ)।
 সমধর্মী দুটি চার্জের পরিমাণ সমান হলে এদের সংযোজক সরলরেখার মধ্যবিন্দুতে নিরপেক্ষ বিন্দু পাওয়া যায়। চিত্র ক-তে চার্জদ্বয়ের পরিমাণ সমান, তাই চিত্র ক সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-T009.png$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T010$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2025"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T010$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$আধানের প্রকৃতি নির্ণয় করা যায় কোন যন্ত্রের সাহায্যে?$q$, 
-  $q$["অ্যামিটার", "গ্যালভানোমিটার", "তড়িৎবীক্ষণ যন্ত্র", "ভোল্টমিটার"]$q$::jsonb, 2, $q$তড়িৎবীক্ষণ যন্ত্র বা ইলেকট্রোস্কোপের সাহায্যে কোনো বস্তুতে আধানের অস্তিত্ব ও প্রকৃতি (ধনাত্মক না ঋণাত্মক) নির্ণয় করা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বেপজা পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T012$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025"]$q$::jsonb, 66, $q$mcq$q$, 
+  $q$["অ্যামিটার", "গ্যালভানোমিটার", "তড়িৎবীক্ষণ যন্ত্র", "ভোল্টমিটার"]$q$::jsonb, 2, $q$তড়িৎবীক্ষণ যন্ত্র বা ইলেকট্রোস্কোপের সাহায্যে কোনো বস্তুতে আধানের অস্তিত্ব ও প্রকৃতি (ধনাত্মক না ঋণাত্মক) নির্ণয় করা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["বেপজা পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T012$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$দুটি আধানের মধ্যবর্তী আকর্ষণ বা বিকর্ষণ বলের মান কতটি বিষয়ের উপর নির্ভর করে?$q$, 
-  $q$["1", "2", "3", "4"]$q$::jsonb, 2, $q$এ বল তিনটি বিষয়ের ওপর নির্ভর করে: আধান দুটির পরিমাণ, এদের মধ্যবর্তী দূরত্ব এবং এদের মধ্যবর্তী মাধ্যমের প্রকৃতি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সৃষ্টি একাডেমিক স্কুল, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T016$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025"]$q$::jsonb, 67, $q$mcq$q$, 
+  $q$["1", "2", "3", "4"]$q$::jsonb, 2, $q$এ বল তিনটি বিষয়ের ওপর নির্ভর করে: আধান দুটির পরিমাণ, এদের মধ্যবর্তী দূরত্ব এবং এদের মধ্যবর্তী মাধ্যমের প্রকৃতি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সৃষ্টি একাডেমিক স্কুল, টাঙ্গাইল", "আবিরপাড়া মাধ্যমিক বিদ্যানিকেতন, নোয়াখালী"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T016$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 67, $q$mcq$q$, 
   $q$চিত্রে সমান আকারের দুটি গোলকের আধান 20 C ও 10 C; এদের মধ্যবর্তী দূরত্ব 10 cm।
 
 আধানদ্বয়ের মধ্যবর্তী সৃষ্ট ক্রিয়াশীল বলের মান কত?$q$, 
-  $q$["$2.025\\times10^{10}$ N", "$2.025\\times10^{14}$ N", "$1.8\\times10^{10}$ N", "$1.8\\times10^{14}$ N"]$q$::jsonb, 3, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{20\times10}{(0.1)^2}=1.8\times10^{14}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-T016.png$q$, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T017$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025"]$q$::jsonb, 68, $q$mcq$q$, 
+  $q$["$2.025\\times10^{10}$ N", "$2.025\\times10^{14}$ N", "$1.8\\times10^{10}$ N", "$1.8\\times10^{14}$ N"]$q$::jsonb, 3, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{20\times10}{(0.1)^2}=1.8\times10^{14}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-T016.png$q$, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T017$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 68, $q$mcq$q$, 
   $q$চিত্রে সমান আকারের দুটি গোলকের আধান 20 C ও 10 C; এদের মধ্যবর্তী দূরত্ব 10 cm।
 
 আধানদ্বয়ের মধ্যবর্তী দূরত্ব অর্ধেক করে পরিবাহী তার দ্বারা যুক্ত করলে তড়িৎ বলের মান কত হবে?$q$, 
   $q$["$1.8\\times10^{10}$ N", "$3.6\\times10^{13}$ N", "$2.025\\times10^{14}$ N", "$8.1\\times10^{14}$ N"]$q$::jsonb, 3, $q$পরিবাহী তার দ্বারা যুক্ত করলে বিভব সমান হবে। গোলক দুটির ব্যাসার্ধ সমান হওয়ায় আধানও সমান হবে; অর্থাৎ $q_1=q_2=\frac{20+10}{2}$ C = 15 C
-$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{15\times15}{(0.05)^2}=8.1\times10^{14}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-T016.png$q$, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T019$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 69, $q$mcq$q$, 
+$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{15\times15}{(0.05)^2}=8.1\times10^{14}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-T016.png$q$, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T019$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$আধানের মান কীভাবে নির্ণয় করা যায়?$q$, 
-  $q$["বলকে তড়িৎ তীব্রতা দ্বারা ভাগ করে", "তড়িৎ তীব্রতাকে বল দ্বারা ভাগ করে", "বলকে তড়িৎ তীব্রতা দ্বারা গুণ করে", "তড়িৎ তীব্রতাকে বলের বর্গমূল দ্বারা গুণ করে"]$q$::jsonb, 0, $q$$F=qE$ বা, $q=\frac{F}{E}$। অর্থাৎ বলকে তড়িৎ তীব্রতা দ্বারা ভাগ করে আধানের মান পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T021$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025"]$q$::jsonb, 70, $q$mcq$q$, 
+  $q$["বলকে তড়িৎ তীব্রতা দ্বারা ভাগ করে", "তড়িৎ তীব্রতাকে বল দ্বারা ভাগ করে", "বলকে তড়িৎ তীব্রতা দ্বারা গুণ করে", "তড়িৎ তীব্রতাকে বলের বর্গমূল দ্বারা গুণ করে"]$q$::jsonb, 0, $q$$F=qE$ বা, $q=\frac{F}{E}$। অর্থাৎ বলকে তড়িৎ তীব্রতা দ্বারা ভাগ করে আধানের মান পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$["সিলেট সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T021$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$দুটি আধানের মধ্যকার তড়িৎ বল—
 
 i. আধান দুটির প্রকৃতির উপর নির্ভর করে
@@ -380,29 +380,29 @@ iii. আধান দুটির মধ্যবর্তী দূরত্ব
   $q$দুটি ধাতব গোলক A ও B যাদের ব্যাসার্ধ $R_1$ ও $R_2$ ($R_1>R_2$), তাদেরকে সমপরিমাণ চার্জ Q দেওয়া হলে, চার্জ প্রবাহ হবে—$q$, 
   $q$["A থেকে B", "B থেকে A", "প্রবাহ হবে না", "কোনোটিই নয়"]$q$::jsonb, 2, $q$গোলকদ্বয়কে স্পর্শ করানো বা তার দিয়ে যুক্ত না করলে চার্জের প্রবাহ হবে না।
 (যুক্ত করলে ছোট গোলক B এর বিভব বেশি হওয়ায় চার্জ B থেকে A তে যেত।)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T028$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025"]$q$::jsonb, 73, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T028$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$দুইটি চার্জের মধ্যবর্তী দূরত্বকে দ্বিগুণ করলে আকর্ষণ বল কত হবে?$q$, 
   $q$["দ্বিগুণ", "অর্ধেক", "এক-তৃতীয়াংশ", "এক-চতুর্থাংশ"]$q$::jsonb, 3, $q$$F\propto\frac{1}{d^2}$ বা, $\frac{F_2}{F_1}=\left(\frac{d_1}{d_2}\right)^2=\left(\frac{1}{2}\right)^2=\frac{1}{4}$
-∴ $F_2=\frac{F_1}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $F_2=\frac{F_1}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T032$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Other topics in the paper$q$, $q$["Test papers 2025"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$বেলনাকার তার কুণ্ডলীর বলরেখা কিসের বলরেখার সদৃশ?$q$, 
   $q$["U আকৃতির চুম্বক", "সিরামিক চুম্বক", "দণ্ড চুম্বক", "অশ্বক্ষুরাকৃতি চুম্বক"]$q$::jsonb, 2, $q$বেলনাকার তার কুণ্ডলী বা সলিনয়েডের মধ্য দিয়ে তড়িৎ প্রবাহিত হলে এর চৌম্বক বলরেখা দণ্ড চুম্বকের বলরেখার মতো হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T034$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$কোনটির বাস্তবে কোনো অস্তিত্ব নেই?$q$, 
   $q$["ইলেকট্রন", "প্রোটন", "নিউট্রন", "বলরেখা"]$q$::jsonb, 3, $q$তড়িৎ বলরেখা কাল্পনিক রেখা; তড়িৎ ক্ষেত্র সহজে বোঝানোর জন্য এর ধারণা ব্যবহার করা হয়। বাস্তবে এর কোনো অস্তিত্ব নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T037$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 76, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T037$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$নিচের কোনটি সঠিক?$q$, 
-  $q$["$FE=q$", "$F=qE$", "$Fq=E$", "$F_1Q=E$"]$q$::jsonb, 1, $q$তড়িৎ তীব্রতা, $E=\frac{F}{q}$। সুতরাং $F=qE$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T039$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 77, $q$mcq$q$, 
+  $q$["$FE=q$", "$F=qE$", "$Fq=E$", "$F_1Q=E$"]$q$::jsonb, 1, $q$তড়িৎ তীব্রতা, $E=\frac{F}{q}$। সুতরাং $F=qE$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T039$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$1 N/C তড়িৎ তীব্রতার কোনো বিন্দুতে 10 C চার্জ স্থাপন করলে বলের মান কত হবে?$q$, 
-  $q$["0.1 N", "10 N", "1 N", "20 N"]$q$::jsonb, 1, $q$$F=qE=10\times1$ N = 10 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.1 N", "10 N", "1 N", "20 N"]$q$::jsonb, 1, $q$$F=qE=10\times1$ N = 10 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T041$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2025"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$একটি ক্যাপাসিটরে $10^{-3}$ J তড়িৎশক্তি প্রদান করতে এর বিভব হলো 5 V। এর ধারকত্ব কত?$q$, 
   $q$["60 μF", "70 μF", "80 μF", "90 μF"]$q$::jsonb, 2, $q$$U=\frac{1}{2}CV^2$ বা, $C=\frac{2U}{V^2}=\frac{2\times10^{-3}}{5^2}=8\times10^{-5}$ F = 80 μF$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T042$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 79, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T042$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$কোনো তড়িৎ ক্ষেত্রে 15 C এর একটি আহিত বস্তু স্থাপন করলে 45 N বল লাভ করে। তড়িৎক্ষেত্রটির তীব্রতা কত N C$^{-1}$?$q$, 
   $q$["$\\frac{1}{3}$", "3", "30", "60"]$q$::jsonb, 1, $q$$E=\frac{F}{q}=\frac{45\text{ N}}{15\text{ C}}$ = 3 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T045$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2025"]$q$::jsonb, 80, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T045$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$একটি 40 μF ক্যাপাসিটরে $3.2\times10^{-4}$ C চার্জ দেওয়া হলে—
 
 i. সেখানে ইলেকট্রিক ফিল্ড তৈরি হবে
@@ -415,16 +415,16 @@ iii. সেখানে 0.5 mJ শক্তি সঞ্চিত হবে
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$(i) ক্যাপাসিটরে চার্জ জমা হলে এর দুই পাতের মাঝে ইলেকট্রিক ফিল্ড তৈরি হয়।
 (ii) $V=\frac{Q}{C}=\frac{3.2\times10^{-4}}{40\times10^{-6}}$ V = 8 V
 (iii) $W=\frac{Q^2}{2C}=\frac{(3.2\times10^{-4})^2}{2\times40\times10^{-6}}=1.28\times10^{-3}$ J = 1.28 mJ, তাই iii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["চট্টগ্রাম আইডিয়াল হাই স্কুল", "বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T047$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025"]$q$::jsonb, 81, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T047$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 81, $q$mcq$q$, 
   $q$কোনো তড়িৎক্ষেত্রের কোনো বিন্দুতে 15 C এর একটি আহিত বস্তু স্থাপন করলে ঐ বিন্দুতে তড়িৎ-তীব্রতার মান 20 N C$^{-1}$ পেতে হলে কত বল প্রয়োগ করতে হবে?$q$, 
-  $q$["0.75 N", "1.33 N", "5 N", "300 N"]$q$::jsonb, 3, $q$$F=qE=15\times20$ N = 300 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T048$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2025"]$q$::jsonb, 82, $q$mcq$q$, 
+  $q$["0.75 N", "1.33 N", "5 N", "300 N"]$q$::jsonb, 3, $q$$F=qE=15\times20$ N = 300 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-T048$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 82, $q$mcq$q$, 
   $q$10 C আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে যদি 125 J কাজ সম্পন্ন হয়, তবে ঐ বিন্দুর তড়িৎ বিভব কত?$q$, 
-  $q$["1.25 J", "1.25 V", "12.5 J", "12.5 V"]$q$::jsonb, 3, $q$বিভব, $V=\frac{W}{q}=\frac{125}{10}$ V = 12.5 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  $q$["1.25 J", "1.25 V", "12.5 J", "12.5 V"]$q$::jsonb, 3, $q$বিভব, $V=\frac{W}{q}=\frac{125}{10}$ V = 12.5 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T053$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Test papers 2025"]$q$::jsonb, 83, $q$mcq$q$, 
   $q$একটি ধারকের ধারকত্ব 20 mF। ধারকটিতে 1000 V পটেনশিয়াল দেওয়া হলে কী পরিমাণ শক্তি জমা হবে?$q$, 
   $q$["20 J", "100 J", "2000 J", "10000 J"]$q$::jsonb, 3, $q$শক্তি, $W=\frac{1}{2}CV^2=\frac{1}{2}\times20\times10^{-3}\times(1000)^2$ J = 10000 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T056$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2025"]$q$::jsonb, 84, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T056$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$স্থির তড়িৎ ব্যবহৃত হয়—
 
 i. স্প্রে গানে
@@ -434,7 +434,7 @@ ii. ফটোকপিয়ারে
 iii. ইঙ্ক জেট প্রিন্টারে
 
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$রং স্প্রে করার স্প্রে গান, ফটোকপি মেশিন এবং ইঙ্ক জেট প্রিন্টার— তিনটিতেই স্থির তড়িৎ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$রং স্প্রে করার স্প্রে গান, ফটোকপি মেশিন এবং ইঙ্ক জেট প্রিন্টার— তিনটিতেই স্থির তড়িৎ ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T058$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Test papers 2025"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$চার্জের প্রবাহ নির্ভর করে—
 
@@ -446,9 +446,9 @@ iii. চার্জের ঘনত্বের উপর
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$দুটি আহিত বস্তু যুক্ত করলে চার্জ কোন দিকে প্রবাহিত হবে তা চার্জের মোট পরিমাণের উপর নির্ভর করে না, নির্ভর করে বস্তু দুটির বিভবের উপর। চার্জ কত ঘনীভূত আছে তার সাথে বিভব সম্পর্কিত বলে বইয়ে ii ও iii সঠিক ধরা হয়েছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-10-MCQ-T059$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2025"]$q$::jsonb, 86, $q$mcq$q$, 
+($q$SSC-PHY-10-MCQ-T059$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 86, $q$mcq$q$, 
   $q$ফটোকপিয়ার মেশিনে সাদা অংশ থেকে প্রতিফলিত আলো কোনটির উপর কেন্দ্রীভূত হয়?$q$, 
-  $q$["ড্রামের", "টোনারের", "কাচের", "কার্বন পাউডারের"]$q$::jsonb, 0, $q$ফটোকপিয়ারে মূল কাগজের সাদা অংশ থেকে প্রতিফলিত আলো আহিত ড্রামের উপর কেন্দ্রীভূত হয়। ড্রামের আলোকিত অংশের আধান চলে যায়, আর কালো লেখার অংশের আধান থেকে যায়, যা টোনারকে আকর্ষণ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["ড্রামের", "টোনারের", "কাচের", "কার্বন পাউডারের"]$q$::jsonb, 0, $q$ফটোকপিয়ারে মূল কাগজের সাদা অংশ থেকে প্রতিফলিত আলো আহিত ড্রামের উপর কেন্দ্রীভূত হয়। ড্রামের আলোকিত অংশের আধান চলে যায়, আর কালো লেখার অংশের আধান থেকে যায়, যা টোনারকে আকর্ষণ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-10-MCQ-T061$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Test papers 2025"]$q$::jsonb, 87, $q$mcq$q$, 
   $q$ইঙ্কজেট প্রিন্টারের কালির ক্ষুদ্র কণাগুলো—
 
@@ -470,7 +470,729 @@ ii. বিমান অবতরণের সাথে সাথে জ্বা
 iii. বিমানে জ্বালানি ভরা শুরুর আগেই একটি পরিবাহক দ্বারা ভূ-সংযুক্ত করতে হবে
 
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$ওড়ার সময় বাতাসের ঘর্ষণে বিমান আহিত হয়। পরিবাহী রাবারের চাকা দিয়ে অবতরণের সময় এই আধান মাটিতে চলে যায় (i সঠিক)। জ্বালানি ভরার আগে বিমানকে ভূ-সংযুক্ত করলে স্ফুলিঙ্গের আশঙ্কা থাকে না (iii সঠিক)। আধান থাকা অবস্থায় সাথে সাথে জ্বালানি ভরা বিপজ্জনক (ii ভুল)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb)
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$ওড়ার সময় বাতাসের ঘর্ষণে বিমান আহিত হয়। পরিবাহী রাবারের চাকা দিয়ে অবতরণের সময় এই আধান মাটিতে চলে যায় (i সঠিক)। জ্বালানি ভরার আগে বিমানকে ভূ-সংযুক্ত করলে স্ফুলিঙ্গের আশঙ্কা থাকে না (iii সঠিক)। আধান থাকা অবস্থায় সাথে সাথে জ্বালানি ভরা বিপজ্জনক (ii ভুল)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G005$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 89, $q$mcq$q$, 
+  $q$ভোল্ট কিসের একক?$q$, 
+  $q$["তড়িৎ ক্ষেত্র", "তড়িৎ বিভব", "তড়িৎ আধান", "তড়িৎ প্রবাহ"]$q$::jsonb, 1, $q$তড়িৎ বিভব বা বিভব পার্থক্যের একক ভোল্ট (V)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G006$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 90, $q$mcq$q$, 
+  $q$প্রোটনের চার্জ কত?$q$, 
+  $q$["$-1.6\\times10^{-19}$ C", "$+1.6\\times10^{-19}$ C", "$+1.6\\times10^{-18}$ C", "$+1.6\\times10^{-17}$ C"]$q$::jsonb, 1, $q$প্রোটনের চার্জ ধনাত্মক এবং এর মান $1.6\times10^{-19}$ C। ইলেকট্রনের চার্জের মান একই, কিন্তু তা ঋণাত্মক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G008$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 91, $q$mcq$q$, 
+  $q$পৃথিবীতে মোট কত ধরনের পরমাণু (মৌল) রয়েছে?$q$, 
+  $q$["116", "117", "118", "119"]$q$::jsonb, 2, $q$এ পর্যন্ত 118টি মৌল পাওয়া গেছে, অর্থাৎ পৃথিবীতে 118 ধরনের পরমাণু রয়েছে। এদের মধ্যে 83টি টেকসই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G010$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 92, $q$mcq$q$, 
+  $q$পরমাণুর মোট চার্জ নেগেটিভ হওয়ার জন্য দায়ী কোনটি?$q$, 
+  $q$["প্রোটনের আধিক্য", "নিউট্রনের ঘাটতি", "ইলেকট্রনের আধিক্য", "ইলেকট্রনের ঘাটতি"]$q$::jsonb, 2, $q$স্বাভাবিক পরমাণুতে ইলেকট্রন ও প্রোটনের সংখ্যা সমান। বাইরে থেকে একটি বা দুটি ইলেকট্রন যুক্ত হলে ইলেকট্রনের আধিক্য ঘটে এবং পরমাণুর মোট চার্জ নেগেটিভ হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, নাটোর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G011$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 93, $q$mcq$q$, 
+  $q$নিউক্লিয়াসে কয় ধরনের কণিকা থাকে?$q$, 
+  $q$["২", "৩", "৪", "৫"]$q$::jsonb, 0, $q$নিউক্লিয়াসে দুই ধরনের কণিকা থাকে: প্রোটন ও নিউট্রন।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G012$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 94, $q$mcq$q$, 
+  $q$ইলেকট্রনের আধান কীরূপ?$q$, 
+  $q$["ধনাত্মক", "ঋণাত্মক", "চার্জনিরপেক্ষ", "ধনাত্মক ও ঋণাত্মক উভয়ই"]$q$::jsonb, 1, $q$ইলেকট্রনের আধান ঋণাত্মক, প্রোটনের আধান ধনাত্মক এবং নিউট্রন চার্জনিরপেক্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G013$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 95, $q$mcq$q$, 
+  $q$একটি ইলেকট্রনের চার্জ কত?$q$, 
+  $q$["$-1.6\\times10^{-19}$ C", "$-9\\times10^{9}$ C", "$1.6\\times10^{-19}$ C", "$9\\times10^{9}$ C"]$q$::jsonb, 0, $q$ইলেকট্রনের চার্জ $-1.6\times10^{-19}$ C। প্রোটনের চার্জ $+1.6\times10^{-19}$ C এবং নিউট্রন চার্জ নিরপেক্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G014$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 96, $q$mcq$q$, 
+  $q$পরমাণুতে ইলেকট্রনের সংখ্যা স্বাভাবিকের চেয়ে কম বা বেশি হওয়াকে কী বলা হয়?$q$, 
+  $q$["তড়িৎ গ্রস্ততা", "তড়িৎ তীব্রতা", "বিভব", "চার্জিত হওয়া"]$q$::jsonb, 3, $q$পরমাণুতে ইলেকট্রনের সংখ্যা স্বাভাবিকের চেয়ে কম বা বেশি হলে পরমাণু চার্জিত হয়।
+ইলেকট্রন কমে গেলে প্রোটনের সংখ্যা বেশি হয় এবং পরমাণু ধনাত্মক চার্জে চার্জিত হয়। ইলেকট্রন বেড়ে গেলে পরমাণু ঋণাত্মক চার্জে চার্জিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G015$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 97, $q$mcq$q$, 
+  $q$হিলিয়াম নিউক্লিয়াসের চার্জ সংখ্যা কত?$q$, 
+  $q$["0", "−2", "+2", "+4"]$q$::jsonb, 2, $q$হিলিয়াম পরমাণুতে 2টি প্রোটন, 2টি নিউট্রন ও 2টি ইলেকট্রন থাকে। ইলেকট্রন দুটি নিউক্লিয়াসের বাইরে থাকে। নিউক্লিয়াসে 2টি ধনাত্মক প্রোটন থাকে বলে এর চার্জ সংখ্যা +2।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G016$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 98, $q$mcq$q$, 
+  $q$কাচদণ্ডকে সিল্ক কাপড় দ্বারা ঘষলে সিল্ক ঋণাত্মক আধানে আহিত হয় কেন?$q$, 
+  $q$["সিল্ক হালকা বলে", "সিল্কের পারমাণবিক ভর কম বলে", "সিল্কের ইলেকট্রন আসক্তি কম বলে", "সিল্কের ইলেকট্রন আসক্তি বেশি বলে"]$q$::jsonb, 3, $q$সিল্কের ইলেকট্রন আসক্তি কাচের চেয়ে বেশি। তাই ঘষলে কাচ থেকে ইলেকট্রন সিল্কে চলে যায়। ফলে সিল্ক ঋণাত্মক এবং কাচদণ্ড ধনাত্মক আধানে আহিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G018$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 99, $q$mcq$q$, 
+  $q$তড়িৎবীক্ষণ যন্ত্রকে আহিতকরণের ক্ষেত্রে একটি কাচদণ্ডকে রেশম দিয়ে ঘষলে কাচদণ্ডে কোন আধানের উদ্ভব হয়?$q$, 
+  $q$["ধনাত্মক", "ঋণাত্মক", "নিরপেক্ষ", "যেকোনোটি হতে পারে"]$q$::jsonb, 0, $q$রেশমের ইলেকট্রন আসক্তি কাচের চেয়ে বেশি। ঘষার সময় কাচ থেকে ইলেকট্রন রেশমে চলে যায়, তাই কাচদণ্ডে ধনাত্মক আধানের উদ্ভব হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G021$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 100, $q$mcq$q$, 
+  $q$একটি আহিত বস্তুর কাছে এনে কোনো অনাহিত বস্তুকে আহিত করার পদ্ধতিকে কী বলে?$q$, 
+  $q$["আহিত", "তড়িৎ আবেশ", "পরিবহন", "ঘর্ষণ"]$q$::jsonb, 1, $q$একটি আহিত বস্তুর কাছে এনে, স্পর্শ না করে, কোনো অনাহিত বস্তুকে আহিত করার পদ্ধতিকে তড়িৎ আবেশ বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G022$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 101, $q$mcq$q$, 
+  $q$তড়িৎ আবেশ প্রক্রিয়ায় কী করা হয়?$q$, 
+  $q$["অনাহিত বস্তুকে আহিত", "আহিত বস্তুকে অনাহিত", "আহিত বস্তুর চার্জ হ্রাস করা", "আহিত বস্তুর চার্জ বৃদ্ধি করা"]$q$::jsonb, 0, $q$তড়িৎ আবেশে আহিত বস্তুর উপস্থিতিতে অনাহিত পরিবাহীর আধান দুই প্রান্তে পৃথক হয়ে যায়। এ অবস্থায় পরিবাহীকে ভূ-সংযোগ দিয়ে স্থায়ীভাবে আহিত করা যায়। অর্থাৎ এ প্রক্রিয়ায় অনাহিত বস্তুকে আহিত করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা জিলা স্কুল, পাবনা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G024$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 102, $q$mcq$q$, 
+  $q$স্বর্ণপাত তড়িৎবীক্ষণ যন্ত্রের স্বর্ণপাত দুটি ঋণাত্মক আধানে আহিত হলে কী ঘটবে?$q$, 
+  $q$["ফাঁক বৃদ্ধি পাবে", "ফাঁক কমে যাবে", "ফাঁক স্থির থাকবে", "পরস্পরের কাছে চলে আসবে"]$q$::jsonb, 0, $q$দুটি পাতই একই জাতীয় (ঋণাত্মক) আধানে আহিত হয়। সমজাতীয় আধান পরস্পরকে বিকর্ষণ করে, তাই পাত দুটির মধ্যবর্তী ফাঁক বৃদ্ধি পায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G025$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 103, $q$mcq$q$, 
+  $q$একটি ধনাত্মক চার্জযুক্ত ইলেকট্রোস্কোপের চাকতিটি হাত দিয়ে কিছুক্ষণ ধরে রাখা হলো। কী ঘটবে?$q$, 
+  $q$["পাতদ্বয়ের মাঝে দূরত্ব বেড়ে যাবে", "পাতদ্বয় চার্জযুক্ত আগের মতোই থাকবে", "পাতদ্বয়ের দূরত্ব একটু কমবে", "পাতদ্বয় চার্জহীন অবস্থায় ফিরে যাবে"]$q$::jsonb, 3, $q$চাকতি হাত দিয়ে স্পর্শ করলে হাত থেকে ইলেকট্রন চাকতি ও ধাতব দণ্ড বেয়ে পাত দুটিতে যায় এবং ধনাত্মক চার্জকে নিষ্ক্রিয় করে। ফলে ইলেকট্রোস্কোপটি চার্জহীন অবস্থায় ফিরে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G026$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 104, $q$mcq$q$, 
+  $q$একটি ইলেকট্রোস্কোপকে ঋণাত্মক চার্জে চার্জিত করা হলো। তারপর একটি প্লাস্টিককে ফ্লানেল কাপড় দিয়ে ঘষে ইলেকট্রোস্কোপের চাকতিতে ছোঁয়ানো হলো। কী ঘটবে?$q$, 
+  $q$["পাতদ্বয়ের দূরত্ব কমে যাবে", "পাতদ্বয়ের দূরত্ব বেড়ে যাবে", "পাতদ্বয়ের দূরত্ব অপরিবর্তিত থাকবে", "পাতদ্বয়ের মাঝে আর কোনো দূরত্ব থাকবে না"]$q$::jsonb, 1, $q$ফ্লানেল দিয়ে ঘষলে প্লাস্টিক ঋণাত্মক চার্জযুক্ত হয়। এটি চাকতিতে ছোঁয়ালে পাত দুটিতে ঋণাত্মক চার্জের পরিমাণ আরও বাড়ে। ফলে এদের মধ্যে বিকর্ষণ বল বৃদ্ধি পায় এবং পাতদ্বয়ের দূরত্ব বেড়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইসলামিয়া হাই স্কুল, গফরগাঁও"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G027$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 105, $q$mcq$q$, 
+  $q$কুলম্বের সূত্রের সাথে নিচের কোন সূত্রের মিল রয়েছে?$q$, 
+  $q$["অ্যাম্পিয়ারের সূত্র", "ফ্যারাডের সূত্র", "মহাকর্ষ সূত্র", "আর্কিমিডিসের সূত্র"]$q$::jsonb, 2, $q$মহাকর্ষ সূত্রটি হলো $F=G\frac{m_1m_2}{r^2}$। ভরের জায়গায় চার্জ $q_1$ ও $q_2$ এবং মহাকর্ষ ধ্রুবক G এর জায়গায় কুলম্ব ধ্রুবক k বসালে কুলম্বের সূত্র $F=k\frac{q_1q_2}{r^2}$ পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G028$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 106, $q$mcq$q$, 
+  $q$নিচের কোনটির সাহায্যে কুলম্বের সংজ্ঞা দেওয়া যায়?$q$, 
+  $q$["ভোল্ট", "ইলেকট্রন", "অ্যাম্পিয়ার", "রোধ"]$q$::jsonb, 2, $q$আমরা জানি, $q=I\times t$। কোনো পরিবাহকের মধ্য দিয়ে 1 অ্যাম্পিয়ার তড়িৎ 1 সেকেন্ড ধরে প্রবাহিত হলে যে পরিমাণ আধান প্রবাহিত হয়, তাকে 1 কুলম্ব বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G029$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 107, $q$mcq$q$, 
+  $q$কুলম্ব কিসের একক?$q$, 
+  $q$["রোধ", "আধান", "বিভব অন্তর", "তড়িৎ বিভব"]$q$::jsonb, 1, $q$আধানের একক কুলম্ব (C)। রোধের একক ওহম এবং বিভব ও বিভব অন্তরের একক ভোল্ট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G030$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 108, $q$mcq$q$, 
+  $q$নির্দিষ্ট দূরত্বে দুটি বিন্দু আধানের মধ্যবর্তী আকর্ষণ বলের মান ও আধানদ্বয়ের সম্পর্ক কী?$q$, 
+  $q$["গুণফলের ব্যস্তানুপাতিক", "ভাগফলের ব্যস্তানুপাতিক", "গুণফলের সমানুপাতিক", "ভাগফলের সমানুপাতিক"]$q$::jsonb, 2, $q$কুলম্বের সূত্রানুসারে, $F\propto\frac{q_1q_2}{d^2}$। অর্থাৎ নির্দিষ্ট মাধ্যমে ও নির্দিষ্ট দূরত্বে বলের মান আধানদ্বয়ের গুণফলের সমানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G032$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 109, $q$mcq$q$, 
+  $q$দুটি আধানের মধ্যবর্তী আকর্ষণ বা বিকর্ষণ বলের মান তাদের মধ্যবর্তী দূরত্বের—$q$, 
+  $q$["সমানুপাতিক", "ব্যস্তানুপাতিক", "বর্গের সমানুপাতিক", "বর্গের ব্যস্তানুপাতিক"]$q$::jsonb, 3, $q$কুলম্বের সূত্রানুসারে, আধান দুটি স্থির থাকলে $F\propto\frac{1}{d^2}$। অর্থাৎ বলের মান মধ্যবর্তী দূরত্বের বর্গের ব্যস্তানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G043$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 110, $q$mcq$q$, 
+  $q$সমপরিমাণ ও সমধর্মী দুটি আধান শূন্য মাধ্যমে পরস্পর 1 m দূরত্বে থেকে $9\times10^{9}$ N বলে বিকর্ষণ করে। আধান দুটির প্রত্যেকের পরিমাণ কত?$q$, 
+  $q$["1 C", "2 C", "0 C", "$9\\times10^{9}$ C"]$q$::jsonb, 0, $q$ধরি, $q_1=q_2=q$
+$F=k\frac{q^2}{d^2}$ বা, $9\times10^{9}=9\times10^{9}\times\frac{q^2}{(1)^2}$
+∴ q = 1 C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G044$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 111, $q$mcq$q$, 
+  $q$দুটি আধানের গুণফল তিনগুণ হলে এদের মধ্যবর্তী বলের কী ঘটবে?$q$, 
+  $q$["এক-তৃতীয়াংশ হবে", "অর্ধেক হবে", "দ্বিগুণ হবে", "তিনগুণ হবে"]$q$::jsonb, 3, $q$কুলম্বের সূত্র হতে পাই, $F\propto q_1q_2$। তাই আধানের গুণফল তিনগুণ হলে বলও তিনগুণ হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G045$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 112, $q$mcq$q$, 
+  $q$কোনো পরিবাহকের মধ্য দিয়ে 5 A প্রবাহ 1 s ধরে চললে প্রবাহিত আধানের পরিমাণ কী হবে?$q$, 
+  $q$["1 C", "5 C", "10 C", "20 C"]$q$::jsonb, 1, $q$প্রবাহিত আধান, $q=It$ = 5 A × 1 s = 5 C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G046$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 113, $q$mcq$q$, 
+  $q$+1 কুলম্ব চার্জ ও একটি −1 কুলম্ব চার্জ 10 cm দূরে রাখা হলো। দুটি চার্জের ভেতর বল কতটুকু?$q$, 
+  $q$["$9\\times10^{11}$ N", "$-9\\times10^{11}$ N", "$9\\times10^{10}$ N", "$-9\\times10^{10}$ N"]$q$::jsonb, 1, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{1\times(-1)}{(0.10)^2}=-9\times10^{11}$ N
+ঋণাত্মক চিহ্ন দিয়ে বোঝায় যে বলটি আকর্ষণধর্মী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G047$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 114, $q$mcq$q$, 
+  $q$1 m দূরে অবস্থিত +5 C এবং +3 C চার্জ। এদের মাঝখানে +5 C চার্জ থেকে কত দূরে q আধান রাখলে সেটি কোনো বল অনুভব করবে না?$q$, 
+  $q$["4.435 m", "0.565 m", "0.765 m", "0.65 m"]$q$::jsonb, 1, $q$ধরি, +5 C চার্জ থেকে x m দূরে q আধানের উপর লব্ধি বল শূন্য।
+$k\frac{5q}{x^2}=k\frac{3q}{(1-x)^2}$
+বা, $5(1-x)^2=3x^2$
+বা, $2x^2-10x+5=0$
+বা, $x=\frac{10\pm\sqrt{100-40}}{4}$ = 4.436 বা 0.564
+বিন্দুটি চার্জ দুটির মাঝখানে, তাই x এর মান 0 থেকে 1 এর মধ্যে হবে।
+∴ x ≈ 0.565 m$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G051$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 115, $q$mcq$q$, 
+  $q$50 C এর একটি আধান থেকে 60 cm দূরবর্তী কোনো বিন্দুতে ইলেকট্রিক ফিল্ড কত?$q$, 
+  $q$["$1.25\\times10^{10}$ N C$^{-1}$", "$1.25\\times10^{12}$ N C$^{-1}$", "$2.25\\times10^{10}$ N C$^{-1}$", "$2.25\\times10^{12}$ N C$^{-1}$"]$q$::jsonb, 1, $q$$E=k\frac{q}{r^2}=9\times10^{9}\times\frac{50}{(0.6)^2}=1.25\times10^{12}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G060$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 116, $q$mcq$q$, 
+  $q$30 N C$^{-1}$ তড়িৎ তীব্রতার তড়িৎক্ষেত্রে 10 C এর আহিত বস্তু স্থাপন করলে সেটি কত বল লাভ করবে?$q$, 
+  $q$["3 N", "20 N", "200 N", "300 N"]$q$::jsonb, 3, $q$$F=qE$ = 10 C × 30 N C$^{-1}$ = 300 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G062$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school", "Model test"]$q$::jsonb, 117, $q$mcq$q$, 
+  $q$5 কুলম্বের আধান থেকে 0.5 m দূরবর্তী কোনো বিন্দুতে তড়িৎ ক্ষেত্রের তীব্রতা কত?$q$, 
+  $q$["$1.8\\times10^{-11}$ N C$^{-1}$", "$1.8\\times10^{11}$ N C$^{-1}$", "$1.8\\times10^{-11}$ N C", "$1.8\\times10^{-11}$ C"]$q$::jsonb, 1, $q$$E=k\frac{q}{r^2}=9\times10^{9}\times\frac{5}{(0.5)^2}=1.8\times10^{11}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G063$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 118, $q$mcq$q$, 
+  $q$তড়িৎ ক্ষেত্রের কোনো বিন্দুতে 15 C চার্জ স্থাপন করলে তা 105 N বল অনুভব করে। উক্ত বিন্দুতে 5 C চার্জ স্থাপন করলে তা কত বল অনুভব করবে?$q$, 
+  $q$["10 N", "30 N", "35 N", "75 N"]$q$::jsonb, 2, $q$$E=\frac{F}{q}=\frac{105}{15}$ = 7 N C$^{-1}$
+5 C চার্জের উপর বল, $F_1=q_1E$ = 5 × 7 = 35 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G064$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 119, $q$mcq$q$, 
+  $q$5 N C$^{-1}$ এর তড়িৎক্ষেত্রে একটি 50 C চার্জ রাখলে সেটি কত বল অনুভব করবে?$q$, 
+  $q$["250 N", "10 N", "5 N", "25 N"]$q$::jsonb, 0, $q$$F=qE$ = 50 C × 5 N C$^{-1}$ = 250 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G065$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 120, $q$mcq$q$, 
+  $q$কোনো বিন্দুতে তড়িৎ ক্ষেত্রের তীব্রতার মান 20 N C$^{-1}$। ঐ বিন্দুতে 5 C আধান স্থাপন করলে সেটি কত বল লাভ করবে?$q$, 
+  $q$["4 N", "100 N", "1 N", "20 N"]$q$::jsonb, 1, $q$$F=qE$ = 5 C × 20 N C$^{-1}$ = 100 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা", "যশোর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G066$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 121, $q$mcq$q$, 
+  $q$একটি বস্তু 3 C চার্জের জন্য 10 N বল অনুভব করলে, ঐ জায়গার ইলেকট্রিক ফিল্ড কত হবে?$q$, 
+  $q$["0.3 N/C", "3.33 N/C", "0.03 N/C", "30 N/C"]$q$::jsonb, 1, $q$$E=\frac{F}{q}=\frac{10}{3}$ = 3.33 N/C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G068$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 122, $q$mcq$q$, 
+  $q$একটি ইলেকট্রনকে ভাসিয়ে রাখতে কত তড়িৎ প্রাবল্য প্রয়োজন?$q$, 
+  $q$["$5.57\\times10^{-11}$ N C$^{-1}$", "$5.57\\times10^{-10}$ N C$^{-1}$", "$6.57\\times10^{-10}$ N C$^{-1}$", "$5.57\\times10^{-9}$ N C$^{-1}$"]$q$::jsonb, 0, $q$ইলেকট্রনটি ভেসে থাকলে এর উপর তড়িৎ বল ওজনের সমান হবে।
+$qE=mg$ বা, $E=\frac{mg}{q}=\frac{9.1\times10^{-31}\times9.8}{1.6\times10^{-19}}=5.57\times10^{-11}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G069$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 123, $q$mcq$q$, 
+  $q$কোনো তড়িৎক্ষেত্রে 10 কুলম্বের একটি আহিত বস্তু স্থাপন করলে সেটি 10 নিউটন বল লাভ করে। ঐ বিন্দুতে তড়িৎক্ষেত্রের তীব্রতা কত হবে?$q$, 
+  $q$["100 N C$^{-1}$", "1 N C", "100 N", "1 N C$^{-1}$"]$q$::jsonb, 3, $q$$E=\frac{F}{q}=\frac{10}{10}$ = 1 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G070$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 124, $q$mcq$q$, 
+  $q$30 C এর একটি আধান থেকে 40 cm দূরবর্তী কোনো বিন্দুর তড়িৎ ক্ষেত্রের তীব্রতা কত?$q$, 
+  $q$["$16.88\\times10^{11}$ N C$^{-1}$", "$1.69\\times10^{10}$ N C$^{-1}$", "1688 N C$^{-1}$", "$16.88\\times10^{11}$ N"]$q$::jsonb, 0, $q$$E=k\frac{q}{d^2}=9\times10^{9}\times\frac{30}{(0.40)^2}=16.88\times10^{11}$ N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G071$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 125, $q$mcq$q$, 
+  $q$কোনো তড়িৎক্ষেত্রে 10 কুলম্বের একটি আহিত বস্তু স্থাপন করলে সেটি 20 N বল লাভ করে। ঐ বিন্দুতে 15 কুলম্বের আহিত বস্তু কত বল লাভ করবে?$q$, 
+  $q$["15 N", "7.5 N", "30 N", "10 N"]$q$::jsonb, 2, $q$$E=\frac{F_1}{q_1}=\frac{20}{10}$ = 2 N C$^{-1}$
+$F_2=q_2E$ = 15 × 2 = 30 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G072$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 126, $q$mcq$q$, 
+  $q$কোনো তড়িৎ ক্ষেত্রে 25 C এর একটি আহিত বস্তু স্থাপন করলে সেটি 200 N বল লাভ করে। ঐ বিন্দুতে তড়িৎ ক্ষেত্রের তীব্রতা কত?$q$, 
+  $q$["8 N C$^{-1}$", "40 N C$^{-1}$", "50 N C$^{-1}$", "5000 N C$^{-1}$"]$q$::jsonb, 0, $q$$E=\frac{F}{q}=\frac{200}{25}$ = 8 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G075$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 127, $q$mcq$q$, 
+  $q$ইলেকট্রিক ফিল্ড পরিবর্তন করতে হলে পটেনশিয়াল—$q$, 
+  $q$["বৃদ্ধি করতে হবে", "হ্রাস করতে হবে", "পরিবর্তন করতে হবে", "অপরিবর্তিত থাকবে"]$q$::jsonb, 2, $q$ইলেকট্রিক ফিল্ড হলো একক দূরত্বে পটেনশিয়ালের পরিবর্তন, $E=-\frac{dV}{dr}$। তাই পটেনশিয়াল পরিবর্তিত হলে ইলেকট্রিক ফিল্ডও পরিবর্তিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G077$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 128, $q$mcq$q$, 
+  $q$পটেনশিয়াল কোন রাশি?$q$, 
+  $q$["ভেক্টর রাশি", "লব্ধ ও ভেক্টর রাশি", "স্কেলার রাশি", "মৌলিক রাশি"]$q$::jsonb, 2, $q$যেসব রাশিকে শুধু মান দিয়ে প্রকাশ করা যায়, তাকে স্কেলার রাশি বলে। পটেনশিয়াল 5 V বললেই তা পুরোপুরি বোঝা যায়, দিকের প্রয়োজন হয় না। তাই পটেনশিয়াল স্কেলার রাশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G079$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 129, $q$mcq$q$, 
+  $q$কোনটি উচ্চ বিভব থেকে নিম্ন বিভবের দিকে চলে?$q$, 
+  $q$["ঋণাত্মক আধান", "ধনাত্মক আধান", "নিরপেক্ষ আধান", "ধনাত্মক ও ঋণাত্মক"]$q$::jsonb, 1, $q$ধনাত্মক আধান উচ্চ বিভব থেকে নিম্ন বিভবের দিকে যায়। ঋণাত্মক আধান বা ইলেকট্রন যায় নিম্ন বিভব থেকে উচ্চ বিভবের দিকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G080$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 130, $q$mcq$q$, 
+  $q$A ও B দুইটি বস্তুর বিভব যথাক্রমে 16 V এবং 12 V হলে, ইলেকট্রন কোন দিকে প্রবাহিত হবে?$q$, 
+  $q$["A → B", "B → A", "A ↔ B", "B ← A"]$q$::jsonb, 1, $q$ইলেকট্রন নিম্ন বিভব থেকে উচ্চ বিভবের দিকে যায়। A এর বিভব B এর চেয়ে বেশি, তাই ইলেকট্রন B থেকে A এর দিকে প্রবাহিত হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কিশোরগঞ্জ সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G082$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 131, $q$mcq$q$, 
+  $q$চিত্রে A গোলকের বিভব 5 V ও আধান 6 C এবং B গোলকের বিভব 3 V ও আধান 9 C। গোলক দুটিকে পরিবাহী তার দ্বারা যুক্ত করলে—$q$, 
+  $q$["A গোলক থেকে কিছু আধান B গোলকে যাবে", "B গোলক থেকে কিছু আধান A গোলকে যাবে", "আধান পার্থক্য সর্বদা সমান থাকবে", "সর্বদাই B গোলকে আধান একই থাকবে"]$q$::jsonb, 0, $q$চার্জের প্রবাহ বিভব পার্থক্যের উপর নির্ভর করে, আধানের পরিমাণের উপর নয়। ধনাত্মক আধান উচ্চ বিভব থেকে নিম্ন বিভবের দিকে প্রবাহিত হয়। A এর বিভব (5 V) B এর বিভবের (3 V) চেয়ে বেশি, তাই A থেকে কিছু আধান B গোলকে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G082.png$q$, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G083$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 132, $q$mcq$q$, 
+  $q$A ও B দুটি পরিবাহকের বিভব যথাক্রমে 500 V ও 300 V। B থেকে 2 C এর একটি আধানকে A-তে আনতে কৃতকাজ হবে—$q$, 
+  $q$["1000 J", "600 J", "400 J", "250 J"]$q$::jsonb, 2, $q$বিভব পার্থক্য, V = 500 − 300 = 200 V
+কৃতকাজ, $W=VQ$ = 200 × 2 = 400 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G085$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 133, $q$mcq$q$, 
+  $q$ভোল্টমিটারের সাহায্যে একটি ড্রাইসেলের দুই প্রান্তের বিভব পার্থক্য পাওয়া গেল 12 V। কোষটি দিয়ে বাল্ব জ্বালানো হলে 10 C আধান প্রবাহিত হলো। কৃতকাজের পরিমাণ কত?$q$, 
+  $q$["1.2 J", "2 J", "22 J", "120 J"]$q$::jsonb, 3, $q$$W=Vq$ = 12 V × 10 C = 120 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G086$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 134, $q$mcq$q$, 
+  $q$1 J C$^{-1}$ = ?$q$, 
+  $q$["1 W", "1 N", "1 V", "1 A"]$q$::jsonb, 2, $q$$V=\frac{W}{Q}$; তাই 1 V $=\frac{1\ \mathrm{J}}{1\ \mathrm{C}}$ = 1 J C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজবাড়ী সরকারি উচ্চ বিদ্যালয়, রাজবাড়ী"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G087$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 135, $q$mcq$q$, 
+  $q$একটি শুষ্ক কোষের তড়িচ্চালক শক্তি 1.5 V। 2 C আধানকে সম্পূর্ণ বর্তনী ঘুরিয়ে আনতে ব্যয়িত শক্তি কত?$q$, 
+  $q$["0.75 J", "3 J", "7.5 J", "75 J"]$q$::jsonb, 1, $q$$W=VQ$ = 1.5 × 2 = 3 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G089$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 136, $q$mcq$q$, 
+  $q$অসীম থেকে 5 C আধানকে তড়িৎ ক্ষেত্রের কোনো বিন্দুতে আনতে যদি 15 J কাজ সম্পাদিত হয়, তবে ঐ বিন্দুর বিভব কত?$q$, 
+  $q$["0.33 V", "3 V", "5 V", "75 V"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}=\frac{15}{5}$ = 3 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G090$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 137, $q$mcq$q$, 
+  $q$শূন্য বিভবের কোনো স্থান থেকে 16 C ধনাত্মক আধান তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে 800 J কাজ করা হলে ঐ বিন্দুর বিভব কত হবে?$q$, 
+  $q$["0.02 V", "50 V", "800 V", "12800 V"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}=\frac{800}{16}$ = 50 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G091$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 138, $q$mcq$q$, 
+  $q$একটি মোটরগাড়ির ব্যাটারির দুই প্রান্তের বিভব পার্থক্য 12.0 V। 2.5 C আধানকে ব্যাটারির ঋণাত্মক প্রান্ত থেকে ধনাত্মক প্রান্তে স্থানান্তরের জন্য সম্পন্ন কাজ কত?$q$, 
+  $q$["30 J", "25 J", "35 J", "2.5 J"]$q$::jsonb, 0, $q$$W=VQ$ = 12 × 2.5 = 30 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G092$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 139, $q$mcq$q$, 
+  $q$অসীম থেকে 15 C ধনাত্মক আধানকে তড়িৎ ক্ষেত্রের কোনো বিন্দুতে আনতে 21 J কাজ সম্পন্ন হয়। ঐ বিন্দুতে বিভব কত?$q$, 
+  $q$["0.52 V", "1.40 V", "0.71 V", "200 V"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}=\frac{21}{15}$ = 1.4 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী শিক্ষা বোর্ড মডেল স্কুল এন্ড কলেজ, রাজশাহী"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G094$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 140, $q$mcq$q$, 
+  $q$অসীম থেকে 15 C ধনাত্মক আধানকে কোনো তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে 30 J কাজ সম্পন্ন হয়। ঐ বিন্দুর বিভব—$q$, 
+  $q$["1 V", "2 V", "0.2 V", "0.1 V"]$q$::jsonb, 1, $q$$V=\frac{W}{q}=\frac{30}{15}$ = 2 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G095$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 141, $q$mcq$q$, 
+  $q$অসীম দূরত্ব থেকে 10 C ধনাত্মক আধানকে তড়িৎ ক্ষেত্রের P ও Q বিন্দুতে স্থাপন করতে যথাক্রমে 300 J ও 500 J কাজ করতে হয়। P ও Q এর বিভব পার্থক্য হবে—$q$, 
+  $q$["30 V", "50 V", "200 V", "20 V"]$q$::jsonb, 3, $q$$V_P=\frac{300}{10}$ = 30 V
+$V_Q=\frac{500}{10}$ = 50 V
+∴ $V_Q-V_P$ = 50 − 30 = 20 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G096$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 142, $q$mcq$q$, 
+  $q$অসীম থেকে 1 C ধনাত্মক আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে কৃতকাজের পরিমাণ 5 J হলে, ঐ বিন্দুর বিভব কত হবে?$q$, 
+  $q$["1 V", "5 V", "$\\frac{1}{5}$ V", "2 V"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}=\frac{5}{1}$ = 5 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G097$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 143, $q$mcq$q$, 
+  $q$অসীম থেকে 20 C ধনাত্মক আধানকে তড়িৎ ক্ষেত্রের কোনো বিন্দুতে আনা হলো। ঐ বিন্দুর বিভব 2 ভোল্ট হলে সম্পন্ন কাজ কত হবে?$q$, 
+  $q$["10 J", "20 J", "30 J", "40 J"]$q$::jsonb, 3, $q$$W=VQ$ = 2 × 20 = 40 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G099$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 144, $q$mcq$q$, 
+  $q$দুটি বিন্দুর বিভব যথাক্রমে 20 V ও 25 V হলে ঐ দুই বিন্দুর বিভব পার্থক্য কত হবে?$q$, 
+  $q$["45 V", "15 V", "5 V", "20 V"]$q$::jsonb, 2, $q$বিভব পার্থক্য = 25 V − 20 V = 5 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G101$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school", "Model test"]$q$::jsonb, 145, $q$mcq$q$, 
+  $q$$2\times10^{-6}$ F ধারকত্বের কোনো ধারকের বিভব পার্থক্য 200 V হলে সঞ্চিত চার্জের পরিমাণ কত?$q$, 
+  $q$["$1\\times10^{-4}$ C", "$4\\times10^{-4}$ C", "$4\\times10^{-3}$ C", "$1\\times10^{-2}$ C"]$q$::jsonb, 1, $q$$Q=CV=2\times10^{-6}\times200=4\times10^{-4}$ C$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G104$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 146, $q$mcq$q$, 
+  $q$চার্জ স্থির থাকলে বিভবের সাথে ধারকত্বের সম্পর্ক কী?$q$, 
+  $q$["সমানুপাতিক", "ব্যস্তানুপাতিক", "বর্গের সমানুপাতিক", "বর্গের ব্যস্তানুপাতিক"]$q$::jsonb, 1, $q$আমরা জানি, $V=\frac{Q}{C}$। চার্জ Q স্থির থাকলে $V\propto\frac{1}{C}$। অর্থাৎ বিভব ধারকত্বের ব্যস্তানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G105$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 147, $q$mcq$q$, 
+  $q$220 V বিভব পার্থক্যে সংযুক্ত 50 μF ধারকে সঞ্চিত শক্তির পরিমাণ কত?$q$, 
+  $q$["5500 J", "0.0055 J", "1.21 J", "1.21 W"]$q$::jsonb, 2, $q$$U=\frac{1}{2}CV^2=\frac{1}{2}\times50\times10^{-6}\times(220)^2$ = 1.21 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G106$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school", "Model test"]$q$::jsonb, 148, $q$mcq$q$, 
+  $q$0.2 μF এর একটি ক্যাপাসিটরকে এমনভাবে চার্জ করা হলো যেন প্লেটের বিভব 100 V হয়। এই সঞ্চিত চার্জের শক্তি কত হবে?$q$, 
+  $q$["0.001 J", "100 J", "1000 J", "10 J"]$q$::jsonb, 0, $q$$U=\frac{1}{2}CV^2=\frac{1}{2}\times0.2\times10^{-6}\times(100)^2$ = 0.001 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G107$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 149, $q$mcq$q$, 
+  $q$একটি 20 μF ক্যাপাসিটরে 10 V বৈদ্যুতিক পটেনশিয়াল দেওয়া হলে তাতে কী পরিমাণ শক্তি সঞ্চিত থাকবে?$q$, 
+  $q$["1 μJ", "1 mJ", "1 J", "1 kJ"]$q$::jsonb, 1, $q$$U=\frac{1}{2}CV^2=\frac{1}{2}\times20\times10^{-6}\times(10)^2=10^{-3}$ J = 1 mJ$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G108$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school", "Model test"]$q$::jsonb, 150, $q$mcq$q$, 
+  $q$কোনটিতে স্থির তড়িৎ এর ব্যবহার নেই?$q$, 
+  $q$["টর্চ লাইটে", "ফটোকপিতে", "জ্বালানি ট্রাকে", "ভ্যান ডি গ্রাফ মেশিনে"]$q$::jsonb, 0, $q$ফটোকপি মেশিন ও ভ্যান ডি গ্রাফ মেশিনে স্থির তড়িৎ কাজে লাগানো হয় এবং জ্বালানি ট্রাকে স্থির তড়িৎ সৃষ্টি হয় বলে তা ভূ-সংযোগের মাধ্যমে সরানোর ব্যবস্থা থাকে।
+টর্চ লাইট চলে ব্যাটারির চল তড়িতে, তাই এতে স্থির তড়িতের ব্যবহার নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G110$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 151, $q$mcq$q$, 
+  $q$বজ্রপাতের সময় বাতাসের তাপমাত্রা কত ডিগ্রি সেলসিয়াস পর্যন্ত উত্তপ্ত হয়?$q$, 
+  $q$["20 থেকে 30 হাজার", "15 থেকে 20 হাজার", "10 থেকে 20 হাজার", "20 থেকে 50 হাজার"]$q$::jsonb, 0, $q$বজ্রপাতের সময় লক্ষ অ্যাম্পিয়ারের মতো বিদ্যুৎ প্রবাহিত হয়। এই প্রবাহের জন্য বাতাসের তাপমাত্রা 20 থেকে 30 হাজার ডিগ্রি সেলসিয়াস পর্যন্ত উত্তপ্ত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G111$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 152, $q$mcq$q$, 
+  $q$ঝড়বৃষ্টির সময় কোনটি অপেক্ষাকৃত ভালো?$q$, 
+  $q$["ছাতার নিচে অবস্থান করা", "গাছের নিচে অবস্থান করা", "বৈদ্যুতিক খুঁটির নিচে অবস্থান করা", "বৃষ্টিতে ভেজা"]$q$::jsonb, 3, $q$বজ্রপাত সাধারণত উঁচু বস্তুর মধ্য দিয়ে মাটিতে আসে। তাই গাছ বা বৈদ্যুতিক খুঁটির নিচে থাকা এবং ধাতব শিকযুক্ত ছাতা ব্যবহার করা বিপজ্জনক। এদের তুলনায় বৃষ্টিতে ভেজা ভালো।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G114$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 153, $q$mcq$q$, 
+  $q$ইলেকট্রোস্কোপের সাহায্যে নির্ণয় করা হয়—
+
+i. আধানের অস্তিত্ব
+
+ii. আধানের পরিমাণ
+
+iii. আধানের প্রকৃতি
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "i ও iii"]$q$::jsonb, 3, $q$ইলেকট্রোস্কোপ বা তড়িৎবীক্ষণ যন্ত্রের সাহায্যে আধানের অস্তিত্ব ও প্রকৃতি নির্ণয় করা হয়। এর সাহায্যে আধানের পরিমাণ মাপা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G115$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 154, $q$mcq$q$, 
+  $q$কুলম্বের সূত্রের ক্ষেত্রে—
+
+i. $F=k\frac{q_1q_2}{d^2}$
+
+ii. $k=F\cdot\frac{q_1q_2}{d^2}$
+
+iii. $k=\frac{Fd^2}{q_1q_2}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii", "ii ও iii", "i ও ii"]$q$::jsonb, 0, $q$কুলম্বের সূত্র, $F=k\frac{q_1q_2}{d^2}$
+বা, $k=\frac{Fd^2}{q_1q_2}$
+তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G116$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 155, $q$mcq$q$, 
+  $q$সমপরিমাণ দুটি আধানের মধ্যবর্তী আকর্ষণ বলের মান চারগুণ হবে যখন—
+
+i. দূরত্ব অর্ধেক
+
+ii. দূরত্ব দ্বিগুণ
+
+iii. প্রতিটি আধান দ্বিগুণ
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$কুলম্বের সূত্র হতে আমরা জানি, $F\propto\frac{q_1q_2}{d^2}$।
+দূরত্ব অর্ধেক হলে বল $2^2=4$ গুণ হয়। প্রতিটি আধান দ্বিগুণ হলে বল $2\times2=4$ গুণ হয়। দূরত্ব দ্বিগুণ হলে বল এক-চতুর্থাংশ হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G117$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 156, $q$mcq$q$, 
+  $q$5 C মানের দুটি আহিত বস্তু পরস্পর থেকে 5 m দূরে আছে। তাদের মধ্যবর্তী বল—
+
+i. 5 N
+
+ii. $\frac{1}{4\pi\epsilon_0}$ N
+
+iii. $9\times10^{9}$ N
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii", "i ও ii", "ii ও iii"]$q$::jsonb, 3, $q$$F=\frac{1}{4\pi\epsilon_0}\frac{q\times q}{d^2}=\frac{1}{4\pi\epsilon_0}\times\frac{5\times5}{5^2}=\frac{1}{4\pi\epsilon_0}$ N $=9\times10^{9}$ N
+তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G121$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 157, $q$mcq$q$, 
+  $q$দুটি চার্জের মধ্যকার ক্রিয়াশীল তড়িৎ বলের মান নির্ভর করে চার্জ দুটির—
+
+i. প্রকৃতির উপর
+
+ii. মানের উপর
+
+iii. মধ্যকার দূরত্বের উপর
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$দুটি চার্জের মধ্যকার বলের মান চার্জদ্বয়ের মান, মধ্যবর্তী দূরত্ব ও মাধ্যমের প্রকৃতির উপর নির্ভর করে।
+চার্জের প্রকৃতি (ধনাত্মক না ঋণাত্মক) বলের মান নয়, বলের ধরন ঠিক করে; অর্থাৎ বলটি আকর্ষণধর্মী না বিকর্ষণধর্মী হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G122$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 158, $q$mcq$q$, 
+  $q$বিভবের একক কোনটি?
+
+i. volt
+
+ii. J C$^{-1}$
+
+iii. A
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}$; তাই বিভবের একক $\frac{\mathrm{J}}{\mathrm{C}}$ = J C$^{-1}$ = volt। A (অ্যাম্পিয়ার) হলো তড়িৎ প্রবাহের একক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G123$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 159, $q$mcq$q$, 
+  $q$চিত্রে T একটি ধনাত্মক আধানে আহিত গোলক। এর তড়িৎক্ষেত্রের x বিন্দুতে +q আধান রাখা আছে।
+
+x বিন্দুতে অনুভূত বল হলো—
+
+i. তড়িৎক্ষেত্র
+
+ii. তড়িৎ তীব্রতা
+
+iii. তড়িৎ বল
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$আহিত বস্তুর চারপাশের যে অঞ্চল জুড়ে এর প্রভাব থাকে, সেই অঞ্চলকে তড়িৎক্ষেত্র বলে; এটি বল নয়। তাই i সঠিক নয়।
+তড়িৎক্ষেত্রের কোনো বিন্দুতে একটি আধান যে বল অনুভব করে, তা তড়িৎ বল। আর q একক ধনাত্মক আধান হলে অনুভূত বলই ঐ বিন্দুর তড়িৎ তীব্রতা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G123.png$q$, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G125$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 160, $q$mcq$q$, 
+  $q$চিত্রে A বস্তুর বিভব 10 V ও আধান 15 C এবং B বস্তুর বিভব 5 V ও আধান 20 C। বস্তু দুটি পরিবাহী তার দ্বারা যুক্ত।
+
+এক্ষেত্রে—
+
+i. A বস্তু থেকে কিছু আধান B বস্তুতে যাবে
+
+ii. B বস্তু থেকে কিছু আধান A বস্তুতে যাবে
+
+iii. আধান পার্থক্য সর্বদা সমান থাকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "iii", "i, ii ও iii"]$q$::jsonb, 0, $q$আধানের প্রবাহ পটেনশিয়ালের উপর নির্ভর করে। বেশি পটেনশিয়ালের বস্তু থেকে কম পটেনশিয়ালের বস্তুতে ধনাত্মক আধান প্রবাহিত হয়। $V_A>V_B$ বলে A থেকে B-তে আধান যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G125.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G126$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 161, $q$mcq$q$, 
+  $q$10 C এর একটি আধানকে অসীম থেকে তড়িৎক্ষেত্রের 10 V বিভবের কোনো বিন্দুতে আনতে সম্পন্ন কাজের পরিমাণ হলো—
+
+i. 10 V C
+
+ii. 100 V C
+
+iii. 100 J
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$$W=VQ$ = 10 V × 10 C = 100 V C = 100 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল জিলা স্কুল", "সাতক্ষীরা সরকারি উচ্চ বিদ্যালয়, সাতক্ষীরা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G128$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 162, $q$mcq$q$, 
+  $q$কোনো তড়িৎ ক্ষেত্রে 10 C এর আহিত বস্তু স্থাপন করলে সেটি 400 N বল লাভ করে। তড়িৎ ক্ষেত্রের তীব্রতা—
+
+i. $4000\times10^{-2}$ N C$^{-1}$
+
+ii. 400 N C$^{-1}$
+
+iii. 40 N C$^{-1}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i, ii ও iii", "i ও iii"]$q$::jsonb, 3, $q$$E=\frac{F}{q}=\frac{400}{10}$ = 40 N C$^{-1}$ $=4000\times10^{-2}$ N C$^{-1}$
+তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G129$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 163, $q$mcq$q$, 
+  $q$নিচের সম্পর্কগুলো লক্ষ করো—
+
+i. $q=\frac{F}{E}$
+
+ii. $W=\frac{V}{q}$
+
+iii. $V=\frac{W}{q}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "iii"]$q$::jsonb, 1, $q$তড়িৎ তীব্রতা, $E=\frac{F}{q}$ বা, $q=\frac{F}{E}$; তাই i সঠিক।
+কৃতকাজ, $W=Vq$ বা, $V=\frac{W}{q}$; তাই iii সঠিক, ii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G130$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 164, $q$mcq$q$, 
+  $q$V, J ও C যথাক্রমে ভোল্ট, জুল ও কুলম্ব এককের প্রতীক হলে—
+
+i. V = J C$^{-1}$
+
+ii. J = V C
+
+iii. V $=\frac{\mathrm{J}}{\mathrm{C}}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii ও iii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 3, $q$$W=VQ$; তাই এককের ক্ষেত্রে J = V C বা, V $=\frac{\mathrm{J}}{\mathrm{C}}$ = J C$^{-1}$। তিনটি সম্পর্কই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G131$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 165, $q$mcq$q$, 
+  $q$2 cm ব্যাসার্ধবিশিষ্ট গোলকের—
+
+i. আয়তন $\frac{32}{3}\pi$ cm$^3$
+
+ii. ধারকত্ব $2.22\times10^{-12}$ F
+
+iii. চার্জ 5 C হলে পটেনশিয়াল $2.25\times10^{12}$ V
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$আয়তন $=\frac{4}{3}\pi r^3=\frac{4}{3}\pi(2)^3=\frac{32}{3}\pi$ cm$^3$
+ধারকত্ব, $C=\frac{r}{k}=\frac{0.02}{9\times10^{9}}=2.22\times10^{-12}$ F
+পটেনশিয়াল, $V=k\frac{Q}{r}=9\times10^{9}\times\frac{5}{0.02}=2.25\times10^{12}$ V
+তাই i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G132$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 166, $q$mcq$q$, 
+  $q$অসীম থেকে 20 C ধনাত্মক আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে 40 J কাজ করতে হয়।
+
+ঐ বিন্দুর বিভব কত?$q$, 
+  $q$["80 V", "2 V", "3 V", "1200 V"]$q$::jsonb, 1, $q$$V=\frac{W}{Q}=\frac{40}{20}$ = 2 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G133$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 167, $q$mcq$q$, 
+  $q$অসীম থেকে 20 C ধনাত্মক আধানকে তড়িৎক্ষেত্রের কোনো বিন্দুতে আনতে 40 J কাজ করতে হয়।
+
+ঐ বিন্দুর বিভব 5 V হলে কাজের পরিমাণ কত হবে?$q$, 
+  $q$["40 J", "25 J", "100 J", "20 J"]$q$::jsonb, 2, $q$$W=VQ$ = 5 × 20 = 100 J$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G136$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 168, $q$mcq$q$, 
+  $q$চিত্রে A ও B বস্তুর আধান যথাক্রমে +10 C ও +20 C এবং এদের মধ্যবর্তী দূরত্ব 50 cm। বস্তু দুটির আকার সমান এবং এদের মধ্যবর্তী বল F।
+
+F এর মান কত?$q$, 
+  $q$["$7.8\\times10^{8}$ N", "$3.6\\times10^{10}$ N", "$3.6\\times10^{12}$ N", "$7.2\\times10^{12}$ N"]$q$::jsonb, 3, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{10\times20}{(0.5)^2}=7.2\times10^{12}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G136.png$q$, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G137$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 169, $q$mcq$q$, 
+  $q$চিত্রে A ও B বস্তুর আধান যথাক্রমে +10 C ও +20 C এবং এদের মধ্যবর্তী দূরত্ব 50 cm। বস্তু দুটির আকার সমান এবং এদের মধ্যবর্তী বল F।
+
+উদ্দীপকের—
+
+i. A ও B বস্তুদ্বয়কে স্পর্শ করিয়ে পূর্বস্থানে ফিরিয়ে আনলে F বৃদ্ধি পাবে
+
+ii. স্থানটিতে জলীয় বাষ্পের পরিমাণ বৃদ্ধি পেলে F বৃদ্ধি পাবে
+
+iii. বস্তুদ্বয়ের আধানের গুণফল এবং মধ্যবর্তী দূরত্ব দ্বিগুণ করা হলে F অপরিবর্তিত থাকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও ii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$**i সঠিক:** স্পর্শ করালে প্রতিটির আধান হবে $\frac{10+20}{2}$ = 15 C। তখন বল, $9\times10^{9}\times\frac{15\times15}{(0.5)^2}=8.1\times10^{12}$ N, যা আগের বল $7.2\times10^{12}$ N এর চেয়ে বেশি।
+**ii সঠিক নয়:** জলীয় বাষ্প বাড়লে বল বৃদ্ধি পায় না।
+**iii সঠিক নয়:** গুণফল ও দূরত্ব দ্বিগুণ হলে বল, $k\frac{2q_1q_2}{(2r)^2}=\frac{1}{2}F$ হয়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G136.png$q$, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G140$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 170, $q$mcq$q$, 
+  $q$চিত্রে A ও B বিন্দুতে যথাক্রমে 90 C ও 40 C আধান 100 cm দূরত্বে রাখা আছে। C বিন্দুটি এদের সংযোগ রেখার উপর অবস্থিত।
+
+বস্তুদ্বয়ের মধ্যবর্তী ক্রিয়াশীল বলের মান কত?$q$, 
+  $q$["$3.24\\times10^{15}$ N", "$3.24\\times10^{13}$ N", "$3.24\\times10^{11}$ N", "$3.24\\times10^{9}$ N"]$q$::jsonb, 1, $q$$F=k\frac{q_1q_2}{r^2}=9\times10^{9}\times\frac{90\times40}{(1)^2}=3.24\times10^{13}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G140.png$q$, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G141$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 171, $q$mcq$q$, 
+  $q$চিত্রে A ও B বিন্দুতে যথাক্রমে 90 C ও 40 C আধান 100 cm দূরত্বে রাখা আছে। C বিন্দুটি এদের সংযোগ রেখার উপর অবস্থিত।
+
+C নিরপেক্ষ বিন্দু হলে কোনটি সঠিক?$q$, 
+  $q$["AC = 40 cm", "BC = 30 cm", "BC = 60 cm", "AC = 60 cm"]$q$::jsonb, 3, $q$ধরি, AC = x m। নিরপেক্ষ বিন্দুতে, $E_1=E_2$
+বা, $k\frac{90}{x^2}=k\frac{40}{(1-x)^2}$
+বা, $\frac{3}{x}=\frac{2}{1-x}$
+বা, 2x = 3 − 3x
+∴ x = 0.6 m = 60 cm$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G140.png$q$, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G142$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 172, $q$mcq$q$, 
+  $q$চিত্রে A ও B বস্তুর আধান যথাক্রমে +50 C ও +60 C এবং এদের মধ্যবর্তী দূরত্ব 50 cm।
+
+আধানদ্বয়ের মধ্যবর্তী বিকর্ষণ বল কত?$q$, 
+  $q$["$1.08\\times10^{10}$ N", "$5.4\\times10^{11}$ N", "$5.4\\times10^{13}$ N", "$1.08\\times10^{14}$ N"]$q$::jsonb, 3, $q$$F=k\frac{q_Aq_B}{d^2}=9\times10^{9}\times\frac{50\times60}{(0.5)^2}=1.08\times10^{14}$ N$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G142.png$q$, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G144$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school", "Model test"]$q$::jsonb, 173, $q$mcq$q$, 
+  $q$একটি তড়িৎ ক্ষেত্রে 15 C এর একটি আহিত বস্তু স্থাপন করায় তড়িৎ ক্ষেত্রের তীব্রতা 2 N C$^{-1}$ হয়।
+
+আহিত বস্তুটি কত বল লাভ করবে?$q$, 
+  $q$["15 N", "2 N", "30 N", "7.5 N"]$q$::jsonb, 2, $q$$F=qE$ = 15 × 2 = 30 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G145$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school", "Model test"]$q$::jsonb, 174, $q$mcq$q$, 
+  $q$একটি তড়িৎ ক্ষেত্রে 15 C এর একটি আহিত বস্তু স্থাপন করায় তড়িৎ ক্ষেত্রের তীব্রতা 2 N C$^{-1}$ হয়।
+
+আহিত বস্তুটি যদি 15 N বল লাভ করে, তাহলে তড়িৎ তীব্রতা কত হবে?$q$, 
+  $q$["15 N C$^{-1}$", "2 N C$^{-1}$", "1 N C$^{-1}$", "30 N C$^{-1}$"]$q$::jsonb, 2, $q$$E=\frac{F}{q}=\frac{15}{15}$ = 1 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G146$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 175, $q$mcq$q$, 
+  $q$চিত্রে A একটি ধনাত্মক আধানে আহিত বস্তু এবং P বিন্দুতে একটি +q আধান রাখা আছে।
+
+A বস্তুর ধনাত্মক আধান বৃদ্ধি করা হলে P বিন্দুর অনুভূত বল কেমন হবে?$q$, 
+  $q$["আকর্ষণ বল বাড়বে", "বিকর্ষণ বল বাড়বে", "আকর্ষণ বল একই থাকবে", "বিকর্ষণ বল কমবে"]$q$::jsonb, 1, $q$কুলম্বের সূত্র হতে পাই, $F\propto q_1q_2$। A বস্তু ও P বিন্দুর আধান উভয়ই ধনাত্মক, তাই এদের মধ্যে বিকর্ষণ বল ক্রিয়া করে। A বস্তুর ধনাত্মক আধান বৃদ্ধি পেলে এই বিকর্ষণ বল বাড়বে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G146.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G149$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 176, $q$mcq$q$, 
+  $q$একটি বস্তুর চার্জ 5 C এবং ধারকত্ব 5 F হলে এর পটেনশিয়াল কত?$q$, 
+  $q$["1 V", "5 V", "10 V", "25 V"]$q$::jsonb, 0, $q$$V=\frac{Q}{C}=\frac{5}{5}$ = 1 V$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G150$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 177, $q$mcq$q$, 
+  $q$চার্জিত পরিবাহীতে চার্জের অবস্থান সবসময়ই পরিবাহীর—$q$, 
+  $q$["বাইরের পৃষ্ঠে", "সর্বত্র", "ভিতরের পৃষ্ঠে", "কেন্দ্রে"]$q$::jsonb, 0, $q$সমধর্মী চার্জ পরস্পরকে বিকর্ষণ করে যত দূরে সম্ভব সরে যায়। তাই চার্জিত পরিবাহীর চার্জ সবসময় এর বাইরের পৃষ্ঠে অবস্থান করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G151$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 178, $q$mcq$q$, 
+  $q$নিচের কোনটি পরস্পরের উপর তড়িৎ বল প্রয়োগ করে?$q$, 
+  $q$["আহিত বস্তু", "অনাহিত বস্তু", "তড়িৎ নিরপেক্ষ বস্তু", "চার্জহীন বস্তু"]$q$::jsonb, 0, $q$দুটি আহিত বস্তু পরস্পরের উপর তড়িৎ বল প্রয়োগ করে। সমধর্মী আধানের ক্ষেত্রে এ বল বিকর্ষণ এবং বিপরীতধর্মী আধানের ক্ষেত্রে আকর্ষণ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G152$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 179, $q$mcq$q$, 
+  $q$পদার্থের ক্ষুদ্রতম কণিকার নাম কী?$q$, 
+  $q$["ফোটন", "পরমাণু", "ইলেকট্রন", "মেসন"]$q$::jsonb, 1, $q$প্রত্যেক পদার্থ অতি ক্ষুদ্র কণা দ্বারা গঠিত। কোনো মৌলিক পদার্থের যে ক্ষুদ্রতম কণিকায় ঐ পদার্থের বৈশিষ্ট্য বজায় থাকে, তার নাম পরমাণু।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G153$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 180, $q$mcq$q$, 
+  $q$রান্না করার গ্যাস (মিথেন) তৈরিতে একটি কার্বন পরমাণুর সাথে কয়টি হাইড্রোজেন পরমাণু যুক্ত হয়?$q$, 
+  $q$["1", "2", "3", "4"]$q$::jsonb, 3, $q$রান্নার গ্যাসের প্রধান উপাদান মিথেনের সংকেত CH$_4$। এতে একটি কার্বন পরমাণুর সাথে 4টি হাইড্রোজেন পরমাণু যুক্ত থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G155$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 181, $q$mcq$q$, 
+  $q$নিচের কোনটি চার্জ নিরপেক্ষ?$q$, 
+  $q$["ইলেকট্রন", "প্রোটন", "নিউট্রন", "কোনোটিই নয়"]$q$::jsonb, 2, $q$ইলেকট্রনের চার্জ ঋণাত্মক, প্রোটনের চার্জ ধনাত্মক এবং নিউট্রন চার্জ নিরপেক্ষ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G156$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 182, $q$mcq$q$, 
+  $q$ইলেকট্রনের জন্য কোনটির আকর্ষণ বেশি?$q$, 
+  $q$["প্লাস্টিক", "ফ্লানেল", "পশমি কাপড়", "সবার সমান"]$q$::jsonb, 0, $q$প্লাস্টিকের ইলেকট্রন আসক্তি ফ্লানেল বা পশমি কাপড়ের চেয়ে বেশি। তাই এদের সাথে ঘষলে প্লাস্টিক ইলেকট্রন গ্রহণ করে ঋণাত্মক চার্জযুক্ত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G157$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 183, $q$mcq$q$, 
+  $q$কয় পদ্ধতিতে আবেশ ভোল্টেজ বা আবেশ তড়িৎ প্রবাহ বাড়ানো যায়?$q$, 
+  $q$["2", "3", "4", "5"]$q$::jsonb, 1, $q$তিন পদ্ধতিতে আবেশ ভোল্টেজ বা আবেশ তড়িৎ প্রবাহ বাড়ানো যায়:
+1. চুম্বকের শক্তি বৃদ্ধি করে
+2. কুণ্ডলীর পাকসংখ্যা বৃদ্ধি করে
+3. চুম্বক বা কুণ্ডলীকে দ্রুত আনা-নেওয়া করে$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G158$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 184, $q$mcq$q$, 
+  $q$বাতাসে জলীয় বাষ্প থাকলে চার্জের পরিণতি কেমন হয়?$q$, 
+  $q$["হারিয়ে যায়", "জমা হয়", "পরিবর্তন হয় না", "কোনোটিই নয়"]$q$::jsonb, 0, $q$বাতাসে জলীয় বাষ্প থাকলে জলীয় বাষ্পের কণা আহিত বস্তুর সংস্পর্শে এসে চার্জ সরিয়ে নেয়। তাই জমা হওয়া চার্জ দ্রুত হারিয়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G159$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 185, $q$mcq$q$, 
+  $q$যে আধান আবেশ সৃষ্টি করে তাকে কী বলে?$q$, 
+  $q$["আবিষ্ট আধান", "অবশিষ্ট আধান", "আবেশী আধান", "বিভব"]$q$::jsonb, 2, $q$যে আধান কোনো অনাহিত পরিবাহীতে আবেশ সৃষ্টি করে, তাকে আবেশী আধান বলে। এর প্রভাবে পরিবাহীতে যে আধানের সঞ্চার হয়, তাকে আবিষ্ট আধান বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G160$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 186, $q$mcq$q$, 
+  $q$আবেশ প্রক্রিয়ায় সৃষ্ট স্থির তড়িৎকে কী বলা হয়?$q$, 
+  $q$["আবেশী তড়িৎ", "আবিষ্ট তড়িৎ", "আবর্ত তড়িৎ", "আবদ্ধ স্থির তড়িৎ"]$q$::jsonb, 1, $q$আবেশী আধানের প্রভাবে কোনো পরিবাহীতে যে আধান সৃষ্টি হয়, তাকে আবিষ্ট আধান বা আবিষ্ট তড়িৎ বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G161$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 187, $q$mcq$q$, 
+  $q$তাড়িতচৌম্বক আবেশে উৎপন্ন আবিষ্ট তড়িৎ ও ভোল্টেজ—$q$, 
+  $q$["ক্ষণস্থায়ী", "স্থায়ী", "সর্বদা ক্রমবর্ধমান", "সর্বদা ক্রমহ্রাসমান"]$q$::jsonb, 0, $q$যতক্ষণ চুম্বক ও কুণ্ডলীর মধ্যে আপেক্ষিক গতি থাকে, ততক্ষণই আবিষ্ট তড়িৎ ও ভোল্টেজ থাকে। গতি থেমে গেলে তা আর থাকে না। তাই এগুলো ক্ষণস্থায়ী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G163$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 188, $q$mcq$q$, 
+  $q$একটি আহিত কাচদণ্ড স্পর্শ করিয়ে স্বর্ণপাত তড়িৎবীক্ষণ যন্ত্রকে ধনাত্মক আধানে আহিত করা হলো। কাচদণ্ড সরিয়ে নেওয়ার পর পাতদ্বয়ের ফাঁকের কী ঘটবে?$q$, 
+  $q$["ফাঁক বৃদ্ধি পাবে", "ফাঁক হ্রাস পাবে", "পূর্বের অবস্থায় স্থির থাকবে", "ফাঁক সর্বোচ্চ হবে"]$q$::jsonb, 2, $q$স্পর্শের সময় যন্ত্রটি স্থায়ীভাবে ধনাত্মক আধানে আহিত হয়। তাই কাচদণ্ড সরিয়ে নিলেও পাত দুটির আধান থেকে যায় এবং এদের ফাঁক আগের মতোই স্থির থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G164$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 189, $q$mcq$q$, 
+  $q$ইলেকট্রোস্কোপে আধানের পরিমাণ বৃদ্ধি পেলে পাতদ্বয়ের ফাঁক—$q$, 
+  $q$["বৃদ্ধি পাবে", "হ্রাস পাবে", "স্থির থাকবে", "সর্বনিম্ন হবে"]$q$::jsonb, 0, $q$আধানের পরিমাণ বাড়লে পাত দুটির মধ্যে বিকর্ষণ বল বাড়ে। ফলে এদের ফাঁক বৃদ্ধি পায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G166$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 190, $q$mcq$q$, 
+  $q$একটি 20 C এর আহিত বস্তুকে শূন্যস্থানে অপর একটি 50 C এর আহিত বস্তু থেকে 200 cm দূরে রাখা হলো। এদের মধ্যবর্তী বলের মান কত?$q$, 
+  $q$["$2.25\\times10^{12}$ N", "$2.25\\times10^{8}$ N", "$2.25\\times10^{4}$ N", "$2.25\\times10^{16}$ N"]$q$::jsonb, 0, $q$$F=k\frac{q_1q_2}{d^2}=9\times10^{9}\times\frac{20\times50}{(2)^2}=2.25\times10^{12}$ N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G167$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 191, $q$mcq$q$, 
+  $q$একটি 10 C এর আহিত বস্তুকে শূন্যস্থানে অপর একটি 50 C এর আহিত বস্তু থেকে 10 m দূরে রাখা হলো। এদের মধ্যবর্তী বলের মান কত?$q$, 
+  $q$["$2.25\\times10^{12}$ N", "$4.5\\times10^{10}$ N", "$5.5\\times10^{11}$ N", "$3.5\\times10^{12}$ N"]$q$::jsonb, 1, $q$$F=k\frac{q_1q_2}{d^2}=9\times10^{9}\times\frac{10\times50}{(10)^2}=4.5\times10^{10}$ N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G168$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 192, $q$mcq$q$, 
+  $q$$10^{28}$টি ইলেকট্রন ও সমসংখ্যক প্রোটন 10 m দূরত্বে পরস্পরকে প্রায় কত বলে আকর্ষণ করবে?$q$, 
+  $q$["$10^{27}$ N", "$10^{26}$ N", "$10^{28}$ N", "$10^{25}$ N"]$q$::jsonb, 1, $q$প্রতিটি আধানের মান, $q=ne=10^{28}\times1.6\times10^{-19}=1.6\times10^{9}$ C
+$F=k\frac{q^2}{d^2}=9\times10^{9}\times\frac{(1.6\times10^{9})^2}{(10)^2}=2.3\times10^{26}$ N
+অর্থাৎ বলের মান প্রায় $10^{26}$ N ক্রমের।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মোহাম্মদপুর প্রিপারেটরী উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G169$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 193, $q$mcq$q$, 
+  $q$দুটি আহিত বস্তুর মধ্যকার দূরত্ব 4 গুণ করলে তাদের মধ্যকার কুলম্ব বল কত গুণ হবে?$q$, 
+  $q$["16", "4", "$\\frac{1}{4}$", "$\\frac{1}{16}$"]$q$::jsonb, 3, $q$$F\propto\frac{1}{d^2}$; তাই $\frac{F_2}{F_1}=\left(\frac{d}{4d}\right)^2=\frac{1}{16}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G172$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 194, $q$mcq$q$, 
+  $q$কোনো তড়িৎ ক্ষেত্রে 15 C এর একটি চার্জ স্থাপন করলে সেটি 150 N বল লাভ করে। ঐ ক্ষেত্রে 5 C চার্জ স্থাপন করলে কত বল লাভ করবে?$q$, 
+  $q$["10 N", "75 N", "30 N", "50 N"]$q$::jsonb, 3, $q$$E=\frac{F}{q}=\frac{150}{15}$ = 10 N C$^{-1}$
+5 C চার্জের উপর বল, $F_1=q_1E$ = 5 × 10 = 50 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G173$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 195, $q$mcq$q$, 
+  $q$কোনো তড়িৎ ক্ষেত্রে 10 কুলম্বের একটি আহিত বস্তু স্থাপন করলে সেটি 10 N বল লাভ করে। ঐ বিন্দুতে 15 কুলম্বের একটি আহিত বস্তু স্থাপন করলে বলের মান কত?$q$, 
+  $q$["15 N", "10 N", "100 N", "1.5 N"]$q$::jsonb, 0, $q$$E=\frac{F}{q}=\frac{10}{10}$ = 1 N C$^{-1}$
+15 C আধানের উপর বল, $F_1=q_1E$ = 15 × 1 = 15 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G175$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 196, $q$mcq$q$, 
+  $q$কোনটির দিক ব্যাখ্যার জন্য তড়িৎ বলরেখা ব্যবহৃত হয়?$q$, 
+  $q$["তড়িৎক্ষেত্র", "তড়িৎ তীব্রতা", "তড়িৎ বিভব", "তড়িৎ আবেশ"]$q$::jsonb, 1, $q$তড়িৎ বলরেখার কোনো বিন্দুতে অঙ্কিত স্পর্শক ঐ বিন্দুতে তড়িৎ তীব্রতার দিক নির্দেশ করে। তাই তড়িৎ তীব্রতার দিক ব্যাখ্যার জন্য তড়িৎ বলরেখা ব্যবহৃত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G176$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 197, $q$mcq$q$, 
+  $q$একটি গোলাকার ধনাত্মক আধানে আহিত পরিবাহী হতে বলরেখাগুলো পৃষ্ঠের সাথে কত কোণে বের হয়?$q$, 
+  $q$["360°", "270°", "180°", "90°"]$q$::jsonb, 3, $q$আহিত পরিবাহীর পৃষ্ঠ একটি সমবিভব তল। তাই বলরেখাগুলো পৃষ্ঠের সাথে লম্বভাবে, অর্থাৎ 90° কোণে বের হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G178$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 198, $q$mcq$q$, 
+  $q$নিচের কোনটি থেকে তড়িৎ ক্ষেত্র সম্পর্কে ধারণা পাওয়া যায়?$q$, 
+  $q$["ইলেকট্রন", "তড়িৎ বল", "তড়িৎ প্রাবল্য", "তড়িৎ বলরেখা"]$q$::jsonb, 3, $q$তড়িৎ বলরেখা কাল্পনিক রেখা, যা দিয়ে তড়িৎ ক্ষেত্রের প্রকৃতি বোঝা যায়। বলরেখার স্পর্শক ক্ষেত্রের দিক এবং বলরেখার ঘনত্ব ক্ষেত্রের প্রাবল্য সম্পর্কে ধারণা দেয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G179$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 199, $q$mcq$q$, 
+  $q$অসীম থেকে প্রতি 1 C ধনাত্মক আধানকে তড়িৎ ক্ষেত্রের কোনো বিন্দুতে আনতে যদি 1 J কাজ সম্পন্ন হয়, তবে ঐ বিন্দুর বিভবকে বলে—$q$, 
+  $q$["1 W", "1 N/C", "1 V", "1 N"]$q$::jsonb, 2, $q$$V=\frac{W}{Q}=\frac{1\ \mathrm{J}}{1\ \mathrm{C}}$ = 1 V। এটিই এক ভোল্টের সংজ্ঞা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী শিক্ষা বোর্ড মডেল স্কুল এন্ড কলেজ, রাজশাহী"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G181$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 200, $q$mcq$q$, 
+  $q$চিত্রে A গোলকের বিভব 3 V ও আধান 6 C এবং B গোলকের বিভব 6 V ও আধান 3 C। গোলক দুটিকে পরিবাহী তার দ্বারা যুক্ত করলে—$q$, 
+  $q$["B গোলক থেকে আধান A গোলকে যাবে", "A গোলক থেকে আধান B গোলকে যাবে", "আধান পার্থক্য সমান থাকবে", "সর্বদাই B গোলকে একই আধান থাকবে"]$q$::jsonb, 0, $q$আধান উচ্চ বিভব থেকে নিম্ন বিভবের দিকে যায়। B এর বিভব (6 V) A এর বিভবের (3 V) চেয়ে বেশি। তাই A এর আধান বেশি হলেও B গোলক থেকে আধান A গোলকে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G181.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G182$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 201, $q$mcq$q$, 
+  $q$ধারকের দুটি পাতের মধ্যবর্তী স্থানে কোন ধরনের পদার্থ রাখা হয়?$q$, 
+  $q$["সুপরিবাহী", "অর্ধপরিবাহী", "অন্তরক", "চৌম্বক"]$q$::jsonb, 2, $q$কাছাকাছি স্থাপিত দুটি পরিবাহী পাতের মধ্যবর্তী স্থানে অন্তরক পদার্থ রেখে ধারক তৈরি করা হয়। অন্তরক থাকায় এক পাতের আধান অন্য পাতে যেতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G183$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 202, $q$mcq$q$, 
+  $q$একটি ধারকের দুটি পাতকে ব্যাটারির সাথে সংযুক্ত করলে ব্যাটারির কোন দণ্ড থেকে ইলেকট্রন পাতে প্রবাহিত হয়?$q$, 
+  $q$["ধনাত্মক", "ঋণাত্মক", "ধনাত্মক ও ঋণাত্মক", "নিরপেক্ষ"]$q$::jsonb, 1, $q$ব্যাটারির ঋণাত্মক দণ্ড থেকে ইলেকট্রন ধারকের একটি পাতে প্রবাহিত হয় এবং পাতটি ঋণাত্মক আধানে আহিত হয়। অন্য পাত থেকে ইলেকট্রন ব্যাটারির ধনাত্মক দণ্ডে চলে যায়, ফলে সেটি ধনাত্মক আধানে আহিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G184$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 203, $q$mcq$q$, 
+  $q$ধুলোবালির ক্ষেত্রে কোনটি সঠিক?$q$, 
+  $q$["আহিত কণা", "অনাহিত কণা", "ওজনে ভারী", "চার্জযুক্ত কণা"]$q$::jsonb, 1, $q$ধুলোবালি সাধারণত অনাহিত কণা। টেলিভিশনের পর্দা বা কম্পিউটারের মনিটর স্থির তড়িতে আহিত হলে ধুলোবালির মতো অনাহিত কণাকে আকর্ষণ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G185$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 204, $q$mcq$q$, 
+  $q$অপারেশন থিয়েটারে থাকা ব্যক্তিদের পরিবাহক রাবারের জুতা ও গ্লাভস পরতে হয় কেন?$q$, 
+  $q$["আলো থেকে দূরে থাকার জন্য", "ভূমি থেকে বিচ্ছিন্ন থাকার জন্য", "ভূ-সংযুক্ত থাকার জন্য", "তাপমাত্রা হ্রাসের জন্য"]$q$::jsonb, 2, $q$অপারেশন থিয়েটারে দাহ্য গ্যাস থাকতে পারে। শরীরে জমা স্থির তড়িৎ থেকে স্ফুলিঙ্গ সৃষ্টি হলে আগুন লাগার আশঙ্কা থাকে। পরিবাহক রাবারের জুতা ও গ্লাভস পরলে শরীর ভূ-সংযুক্ত থাকে এবং আধান মাটিতে চলে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G186$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 205, $q$mcq$q$, 
+  $q$তড়িতাহিত মেঘে তড়িতের পরিমাণ বেশি হলে তা কোথায় যায়?$q$, 
+  $q$["বায়ুতে", "নিস্তড়িত হয়ে যায়", "পৃথিবীতে", "ঊর্ধ্বাকাশে"]$q$::jsonb, 2, $q$তড়িতাহিত মেঘে তড়িতের পরিমাণ বেশি হলে তা তড়িৎক্ষরণের মাধ্যমে পৃথিবীতে চলে আসে। একেই বজ্রপাত বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G188$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 206, $q$mcq$q$, 
+  $q$বিশাল পরিমাণ চার্জ জমা করে উচ্চ পটেনশিয়াল তৈরি করা হয় কোনটির সাহায্যে?$q$, 
+  $q$["ফটোকপি", "ভ্যান ডি গ্রাফ মেশিন", "জ্বালানি ট্রাক", "টেলিফোন"]$q$::jsonb, 1, $q$ভ্যান ডি গ্রাফ মেশিনে একটি ধাতব গোলকে বিশাল পরিমাণ চার্জ জমা করে অতি উচ্চ পটেনশিয়াল তৈরি করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G189$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 207, $q$mcq$q$, 
+  $q$গাড়ি, সাইকেল, আলমারি ইত্যাদি রং করার জন্য ইদানীং কী ব্যবহার হয়?$q$, 
+  $q$["রঙের ব্রাশ", "রঙের কাপড়", "রঙের স্প্রে", "সবগুলো"]$q$::jsonb, 2, $q$গাড়ি, সাইকেল, আলমারি ইত্যাদি রং করার জন্য স্থির তড়িৎযুক্ত রঙের স্প্রে ব্যবহার করা হয়। এতে রঙের আহিত কণাগুলো সমানভাবে ছড়িয়ে পড়ে ও ধাতব পৃষ্ঠে সুষমভাবে লেগে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G190$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 208, $q$mcq$q$, 
+  $q$বজ্রপাতের হাত থেকে রক্ষার জন্য বাড়িঘরে কী ব্যবহার করা হয়?$q$, 
+  $q$["রড", "বজ্র নিরোধক দণ্ড", "সিমেন্ট", "কোনোটিই নয়"]$q$::jsonb, 1, $q$বাড়ির ছাদের চেয়ে উঁচু করে বজ্র নিরোধক দণ্ড স্থাপন করা হয়। বজ্রপাত হলে আধান এ দণ্ডের মধ্য দিয়ে নিরাপদে মাটিতে চলে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G191$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 209, $q$mcq$q$, 
+  $q$বজ্রপাতের তড়িৎ কোন পথে মাটিতে আসে?$q$, 
+  $q$["দীর্ঘ পথে", "সংক্ষিপ্ততম পথে", "বক্রপথে", "চলে না"]$q$::jsonb, 1, $q$বজ্রপাতের তড়িৎ মাটিতে আসার জন্য সংক্ষিপ্ততম পথ খোঁজে। এজন্য উঁচু গাছ, ভবন বা খুঁটিতে বজ্রপাতের আশঙ্কা বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G192$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 210, $q$mcq$q$, 
+  $q$স্থির তড়িৎ ব্যবহার করে স্প্রে করার সময় যে ধাতব পাতটি রং করতে হবে তাকে কিসের সাথে সংযুক্ত করতে হবে?$q$, 
+  $q$["বিদ্যুৎ লাইন", "তাপীয় বস্তু", "ভূমি", "রাবার"]$q$::jsonb, 2, $q$ধাতব পাতটিকে ভূমির সাথে সংযুক্ত রাখা হয়। এতে রঙের আহিত কণাগুলো পাতের দিকে আকৃষ্ট হয় এবং পাতে আধান জমা হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G194$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 211, $q$mcq$q$, 
+  $q$ইঙ্কজেট প্রিন্টারে রঙিন ছাপার জন্য কত রকম রঙিন কালি ব্যবহার করা হয়?$q$, 
+  $q$["৭", "৫", "৪", "৩"]$q$::jsonb, 2, $q$রঙিন ছাপার জন্য ইঙ্কজেট প্রিন্টারে সাধারণত ৪ রকম কালি ব্যবহার করা হয়: সায়ান, ম্যাজেন্টা, হলুদ ও কালো।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G195$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 212, $q$mcq$q$, 
+  $q$ঘর্ষণে পদার্থের ধর্ম—
+
+i. কাচদণ্ড ও সিল্কের ঘর্ষণে কাচদণ্ডে ঋণাত্মক আধান সৃষ্টি হয়
+
+ii. সিল্কে ঋণাত্মক আধান সৃষ্টি হয়
+
+iii. ইবোনাইট দণ্ড ও ফ্লানেলের ঘর্ষণে ইবোনাইট দণ্ডে ঋণাত্মক আধান সৃষ্টি হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$সিল্কের ইলেকট্রন আসক্তি কাচের চেয়ে বেশি, তাই সিল্ক ঋণাত্মক এবং কাচদণ্ড ধনাত্মক আধানে আহিত হয়। অর্থাৎ i সঠিক নয়, ii সঠিক।
+ইবোনাইটের ইলেকট্রন আসক্তি ফ্লানেলের চেয়ে বেশি, তাই ইবোনাইট দণ্ডে ঋণাত্মক আধান সৃষ্টি হয়। অর্থাৎ iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G196$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 213, $q$mcq$q$, 
+  $q$বস্তুর আহিত হওয়া—
+
+i. পরিধেয় কাপড় ঘর্ষণের ফলে আহিত হতে পারে
+
+ii. আহিত কাপড় বদলানোর সময় শক্ খাওয়ার সম্ভাবনা থাকে
+
+iii. ধুলোবালি ও জীবাণু অনাহিত বস্তু দ্বারা আকৃষ্ট হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii ও iii", "iii", "i ও ii"]$q$::jsonb, 3, $q$ঘর্ষণে পরিধেয় কাপড় আহিত হতে পারে এবং আহিত কাপড় বদলানোর সময় হালকা শক্ লাগতে পারে। তাই i ও ii সঠিক।
+ধুলোবালি ও জীবাণু আহিত বস্তু দ্বারা আকৃষ্ট হয়, অনাহিত বস্তু দ্বারা নয়। তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G197$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 214, $q$mcq$q$, 
+  $q$তড়িৎ বলরেখার—
+
+i. বাস্তব অস্তিত্ব আছে
+
+ii. বাস্তব অস্তিত্ব নেই
+
+iii. রেখাগুলো কাল্পনিক
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii", "ii ও iii", "i ও iii"]$q$::jsonb, 2, $q$তড়িৎ ক্ষেত্রের প্রকৃতি বোঝানোর জন্য তড়িৎ বলরেখা কল্পনা করা হয়। এগুলো কাল্পনিক রেখা; বাস্তবে এদের কোনো অস্তিত্ব নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G199$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 215, $q$mcq$q$, 
+  $q$পৃথিবীর বিভব শূন্য ধরা হয়, কারণ—
+
+i. পৃথিবী ঋণাত্মক আধানের বিশাল ভান্ডার
+
+ii. পৃথিবীতে সমপরিমাণ ধনাত্মক ও ঋণাত্মক আধান রয়েছে
+
+iii. পৃথিবীর আধানের পরিবর্তন পরিলক্ষিত হয় না
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$পৃথিবী ঋণাত্মক আধানের (ইলেকট্রনের) এত বিশাল ভান্ডার যে এতে কিছু আধান দিলে বা এর থেকে কিছু আধান নিলে এর বিভবের কোনো লক্ষণীয় পরিবর্তন হয় না। তাই পৃথিবীর বিভবকে শূন্য ধরা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G200$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric potential$q$, $q$["Board & school"]$q$::jsonb, 216, $q$mcq$q$, 
+  $q$ধনাত্মক আধান চলে—
+
+i. উচ্চ বিভব থেকে নিম্ন বিভবের দিকে
+
+ii. নিম্ন বিভব থেকে উচ্চ বিভবের দিকে
+
+iii. ঋণাত্মক আধানের বিপরীত দিকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও iii", "ii ও iii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 0, $q$ধনাত্মক আধান উচ্চ বিভব থেকে নিম্ন বিভবের দিকে এবং ঋণাত্মক আধান নিম্ন বিভব থেকে উচ্চ বিভবের দিকে চলে। অর্থাৎ ধনাত্মক আধান ঋণাত্মক আধানের বিপরীত দিকে চলে। তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G201$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 217, $q$mcq$q$, 
+  $q$ফ্লানেল কাপড়ের সাথে ইবোনাইট দণ্ড ঘষলে—
+
+i. উভয়েই ঋণাত্মক আধানে আহিত হয়
+
+ii. ফ্লানেল কাপড় ধনাত্মক আধানে আহিত হয়
+
+iii. ইবোনাইট দণ্ড ঋণাত্মক আধানে পরিণত হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ইবোনাইটের ইলেকট্রন আসক্তি ফ্লানেলের চেয়ে বেশি। তাই ফ্লানেল থেকে ইলেকট্রন ইবোনাইটে চলে যায়। ফলে ফ্লানেল ধনাত্মক এবং ইবোনাইট দণ্ড ঋণাত্মক আধানে আহিত হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G204$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 218, $q$mcq$q$, 
+  $q$ঝড়-বৃষ্টির সময় গাছের নিচে থাকা বিপজ্জনক, কারণ—
+
+i. তড়িৎ সবসময় সংক্ষিপ্ত পথে চলে
+
+ii. মাটি ও পানি তড়িৎ পরিবাহক
+
+iii. তড়িৎ উঁচু বস্তুর মধ্য দিয়ে পৃথিবীতে আসে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$বজ্রপাতের তড়িৎ সংক্ষিপ্ত পথে মাটিতে আসতে চায়, তাই তা গাছের মতো উঁচু বস্তুর মধ্য দিয়ে আসে। ভেজা মাটি ও পানি তড়িৎ পরিবাহক বলে গাছের নিচে থাকা ব্যক্তিও তড়িতাহত হতে পারে। তাই তিনটি কারণই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G205$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 219, $q$mcq$q$, 
+  $q$বজ্রপাত হয় কেন?
+
+i. বায়ুর চাপ কমে যাওয়ার ফলে
+
+ii. বায়ুর চাপ বেড়ে যাওয়ার ফলে
+
+iii. তড়িৎক্ষরণের জন্য
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বায়ুর চাপ কমে গেলে বায়ু সহজে আয়নিত হয় এবং তড়িৎক্ষরণের পথ তৈরি হয়। তখন আহিত মেঘের আধান তড়িৎক্ষরণের মাধ্যমে মাটিতে নেমে আসে। তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G206$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 220, $q$mcq$q$, 
+  $q$ফটোকপিয়ারে থাকে—
+
+i. ঘূর্ণায়মান ড্রাম
+
+ii. কার্বনের পাউডার কালি
+
+iii. হালকা সোনার দণ্ড
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$ফটোকপিয়ারে একটি ঘূর্ণায়মান ড্রাম এবং কার্বনের পাউডার কালি (টোনার) থাকে। হালকা সোনার পাত থাকে স্বর্ণপাত তড়িৎবীক্ষণ যন্ত্রে, ফটোকপিয়ারে নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল হাই স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G207$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 221, $q$mcq$q$, 
+  $q$পেট্রোলবাহী ট্রাকে—
+
+i. অগ্নিকাণ্ড ঘটার সম্ভাবনা থাকে
+
+ii. স্থির তড়িৎ সংক্রান্ত বিপদের ঝুঁকি থাকে
+
+iii. ধাতব শিকল ঝুলানো থাকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$চলার সময় ঘর্ষণে পেট্রোলবাহী ট্রাকে স্থির তড়িৎ জমা হয়। এ থেকে স্ফুলিঙ্গ সৃষ্টি হলে অগ্নিকাণ্ড ঘটতে পারে। এ বিপদ এড়াতে ট্রাকের সাথে ধাতব শিকল ঝুলানো থাকে, যার মাধ্যমে আধান মাটিতে চলে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "রাজশাহী শিক্ষা বোর্ড মডেল স্কুল এন্ড কলেজ, রাজশাহী", "চট্টগ্রাম ক্যান্টনমেন্ট বোর্ড আন্তঃ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G208$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Uses and dangers of static electricity$q$, $q$["Board & school"]$q$::jsonb, 222, $q$mcq$q$, 
+  $q$স্থির তড়িতের বিপদ হতে পারে—
+
+i. কাপড় পাল্টানোর সময় শক্ খাওয়া
+
+ii. বিমানে জ্বালানি নেওয়ার সময় বিস্ফোরণ ঘটা
+
+iii. বজ্রপাতে আক্রান্ত হওয়া
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["ii ও iii", "i, ii ও iii", "i ও ii", "i ও iii"]$q$::jsonb, 1, $q$ঘর্ষণে আহিত কাপড় পাল্টানোর সময় শক্ লাগতে পারে, জ্বালানি ভরার সময় জমা আধান থেকে স্ফুলিঙ্গ হয়ে বিস্ফোরণ ঘটতে পারে এবং মেঘে জমা আধান থেকে বজ্রপাত হতে পারে। তিনটিই স্থির তড়িতের বিপদ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কে কে গভঃ ইনস্টিটিউশন, মুন্সিগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G209$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 223, $q$mcq$q$, 
+  $q$পরমাণুতে অবস্থিত ইলেকট্রন—
+
+i. নিউক্লিয়াসে থাকে
+
+ii. নিউক্লিয়াসের বাইরে থাকে
+
+iii. পরমাণুর বিভিন্ন কক্ষপথে ঘূর্ণায়মান থাকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$নিউক্লিয়াসে থাকে প্রোটন ও নিউট্রন। ইলেকট্রন নিউক্লিয়াসের বাইরে বিভিন্ন কক্ষপথে ঘূর্ণায়মান থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G210$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Capacitors$q$, $q$["Board & school"]$q$::jsonb, 224, $q$mcq$q$, 
+  $q$ধারক শক্তি সঞ্চয় করে রাখে—
+
+i. তড়িৎ আধানরূপে
+
+ii. তড়িৎ তীব্রতারূপে
+
+iii. তড়িৎ বলরেখারূপে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও ii", "i, ii ও iii"]$q$::jsonb, 0, $q$কাছাকাছি স্থাপিত দুটি পরিবাহকের মধ্যবর্তী স্থানে অন্তরক পদার্থ রেখে তড়িৎ আধানরূপে শক্তি সঞ্চয় করে রাখার যান্ত্রিক কৌশলই ধারক। তাই শুধু i সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G211$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 225, $q$mcq$q$, 
+  $q$চিত্রে R একটি ধনাত্মক আধানে আহিত দণ্ড এবং AB একটি অন্তরিত পরিবাহী।
+
+AB পরিবাহীর আধান কোন ধরনের?$q$, 
+  $q$["আবেশী", "আবিষ্ট", "শুধু ধনাত্মক", "শুধু ঋণাত্মক"]$q$::jsonb, 1, $q$R দণ্ডের আধানের প্রভাবে AB পরিবাহীতে আধানের সঞ্চার হয়েছে। কাছের A প্রান্তে ঋণাত্মক এবং দূরের B প্রান্তে ধনাত্মক আধান জমা হয়েছে। আবেশের ফলে সৃষ্ট এ আধানকে আবিষ্ট আধান বলে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G211.png$q$, $q$[]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G212$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric charge and electrostatic induction$q$, $q$["Board & school"]$q$::jsonb, 226, $q$mcq$q$, 
+  $q$চিত্রে R একটি ধনাত্মক আধানে আহিত দণ্ড এবং AB একটি অন্তরিত পরিবাহী।
+
+আবেশী আধান রয়েছে—$q$, 
+  $q$["R-এ", "A প্রান্তে", "B প্রান্তে", "AB-এর সর্বত্র"]$q$::jsonb, 0, $q$যে আধান আবেশ সৃষ্টি করে, তাকে আবেশী আধান বলে। এখানে R দণ্ডের আধান AB পরিবাহীতে আবেশ সৃষ্টি করেছে, তাই আবেশী আধান রয়েছে R-এ। AB-এর আধান আবিষ্ট আধান।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G211.png$q$, $q$[]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G213$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Coulomb's law$q$, $q$["Board & school"]$q$::jsonb, 227, $q$mcq$q$, 
+  $q$চিত্রে একটি ধনাত্মক আধানে আহিত গোলকের কাছে +q = 0.5 C আধান রাখা আছে।
+
+গোলক ও +q আধানের মধ্যে ক্রিয়াশীল বলের প্রকৃতি কেমন?$q$, 
+  $q$["আকর্ষণ", "বিকর্ষণ", "উভধর্মী", "কোনোটিই নয়"]$q$::jsonb, 1, $q$গোলকের আধান ও q উভয়ই ধনাত্মক। সমধর্মী আধান পরস্পরকে বিকর্ষণ করে, তাই +q আধানটির উপর বল গোলক থেকে বাইরের দিকে ক্রিয়া করে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G213.png$q$, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G215$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 228, $q$mcq$q$, 
+  $q$চিত্রে একটি ধনাত্মক আধানে আহিত গোলকের কাছে +q = 0.5 C আধান রাখা আছে।
+
++q আধানের উপর বলের মান 15 N হলে তড়িৎ তীব্রতা কত হবে?$q$, 
+  $q$["25 N C$^{-1}$", "30 N C$^{-1}$", "15 N C$^{-1}$", "7.5 N C$^{-1}$"]$q$::jsonb, 1, $q$$E=\frac{F}{q}=\frac{15}{0.5}$ = 30 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch10/SSC-PHY-10-MCQ-G213.png$q$, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G216$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 229, $q$mcq$q$, 
+  $q$কোনো তড়িৎক্ষেত্রে 15 C এর একটি আহিত বস্তু স্থাপন করলে সেটি 30 N বল লাভ করে।
+
+তড়িৎ ক্ষেত্রের তীব্রতা—$q$, 
+  $q$["5 N C$^{-1}$", "450 N C$^{-1}$", "2 N C$^{-1}$", "1 N C$^{-1}$"]$q$::jsonb, 2, $q$$E=\frac{F}{q}=\frac{30}{15}$ = 2 N C$^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "কুমিল্লা জিলা স্কুল, কুমিল্লা", "ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-10-MCQ-G217$q$, 'SSC', 'Physics', 10, $q$স্থির বিদ্যুৎ$q$, $q$Electric field and lines of force$q$, $q$["Board & school"]$q$::jsonb, 230, $q$mcq$q$, 
+  $q$কোনো তড়িৎক্ষেত্রে 15 C এর একটি আহিত বস্তু স্থাপন করলে সেটি 30 N বল লাভ করে।
+
+ঐ তড়িৎ ক্ষেত্রে 100 C এর আহিত বস্তু স্থাপন করলে সেটি কত বল লাভ করবে?$q$, 
+  $q$["130 N", "1600 N", "120 N", "200 N"]$q$::jsonb, 3, $q$$E=\frac{30}{15}$ = 2 N C$^{-1}$
+$F=qE$ = 100 × 2 = 200 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "কুমিল্লা জিলা স্কুল, কুমিল্লা", "ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
@@ -478,4 +1200,4 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
   boards = excluded.boards, schools = excluded.schools;
 
 -- remove Chapter 10 MCQs that are no longer in the bank
-delete from public.bank_items where subject = 'Physics' and chapter_no = 10 and qtype = 'mcq' and id not in ($q$SSC-PHY-10-MCQ-001$q$, $q$SSC-PHY-10-MCQ-002$q$, $q$SSC-PHY-10-MCQ-003$q$, $q$SSC-PHY-10-MCQ-004$q$, $q$SSC-PHY-10-MCQ-005$q$, $q$SSC-PHY-10-MCQ-006$q$, $q$SSC-PHY-10-MCQ-007$q$, $q$SSC-PHY-10-MCQ-008$q$, $q$SSC-PHY-10-MCQ-009$q$, $q$SSC-PHY-10-MCQ-010$q$, $q$SSC-PHY-10-MCQ-011$q$, $q$SSC-PHY-10-MCQ-012$q$, $q$SSC-PHY-10-MCQ-013$q$, $q$SSC-PHY-10-MCQ-014$q$, $q$SSC-PHY-10-MCQ-015$q$, $q$SSC-PHY-10-MCQ-016$q$, $q$SSC-PHY-10-MCQ-017$q$, $q$SSC-PHY-10-MCQ-018$q$, $q$SSC-PHY-10-MCQ-019$q$, $q$SSC-PHY-10-MCQ-020$q$, $q$SSC-PHY-10-MCQ-021$q$, $q$SSC-PHY-10-MCQ-022$q$, $q$SSC-PHY-10-MCQ-023$q$, $q$SSC-PHY-10-MCQ-024$q$, $q$SSC-PHY-10-MCQ-025$q$, $q$SSC-PHY-10-MCQ-026$q$, $q$SSC-PHY-10-MCQ-027$q$, $q$SSC-PHY-10-MCQ-028$q$, $q$SSC-PHY-10-MCQ-029$q$, $q$SSC-PHY-10-MCQ-030$q$, $q$SSC-PHY-10-MCQ-031$q$, $q$SSC-PHY-10-MCQ-032$q$, $q$SSC-PHY-10-MCQ-033$q$, $q$SSC-PHY-10-MCQ-034$q$, $q$SSC-PHY-10-MCQ-035$q$, $q$SSC-PHY-10-MCQ-036$q$, $q$SSC-PHY-10-MCQ-037$q$, $q$SSC-PHY-10-MCQ-038$q$, $q$SSC-PHY-10-MCQ-039$q$, $q$SSC-PHY-10-MCQ-040$q$, $q$SSC-PHY-10-MCQ-041$q$, $q$SSC-PHY-10-MCQ-042$q$, $q$SSC-PHY-10-MCQ-043$q$, $q$SSC-PHY-10-MCQ-044$q$, $q$SSC-PHY-10-MCQ-045$q$, $q$SSC-PHY-10-MCQ-046$q$, $q$SSC-PHY-10-MCQ-047$q$, $q$SSC-PHY-10-MCQ-048$q$, $q$SSC-PHY-10-MCQ-049$q$, $q$SSC-PHY-10-MCQ-050$q$, $q$SSC-PHY-10-MCQ-051$q$, $q$SSC-PHY-10-MCQ-052$q$, $q$SSC-PHY-10-MCQ-053$q$, $q$SSC-PHY-10-MCQ-054$q$, $q$SSC-PHY-10-MCQ-055$q$, $q$SSC-PHY-10-MCQ-056$q$, $q$SSC-PHY-10-MCQ-057$q$, $q$SSC-PHY-10-MCQ-058$q$, $q$SSC-PHY-10-MCQ-059$q$, $q$SSC-PHY-10-MCQ-060$q$, $q$SSC-PHY-10-MCQ-061$q$, $q$SSC-PHY-10-MCQ-T003$q$, $q$SSC-PHY-10-MCQ-T006$q$, $q$SSC-PHY-10-MCQ-T009$q$, $q$SSC-PHY-10-MCQ-T010$q$, $q$SSC-PHY-10-MCQ-T012$q$, $q$SSC-PHY-10-MCQ-T016$q$, $q$SSC-PHY-10-MCQ-T017$q$, $q$SSC-PHY-10-MCQ-T019$q$, $q$SSC-PHY-10-MCQ-T021$q$, $q$SSC-PHY-10-MCQ-T024$q$, $q$SSC-PHY-10-MCQ-T025$q$, $q$SSC-PHY-10-MCQ-T028$q$, $q$SSC-PHY-10-MCQ-T032$q$, $q$SSC-PHY-10-MCQ-T034$q$, $q$SSC-PHY-10-MCQ-T037$q$, $q$SSC-PHY-10-MCQ-T039$q$, $q$SSC-PHY-10-MCQ-T041$q$, $q$SSC-PHY-10-MCQ-T042$q$, $q$SSC-PHY-10-MCQ-T045$q$, $q$SSC-PHY-10-MCQ-T047$q$, $q$SSC-PHY-10-MCQ-T048$q$, $q$SSC-PHY-10-MCQ-T053$q$, $q$SSC-PHY-10-MCQ-T056$q$, $q$SSC-PHY-10-MCQ-T058$q$, $q$SSC-PHY-10-MCQ-T059$q$, $q$SSC-PHY-10-MCQ-T061$q$, $q$SSC-PHY-10-MCQ-T063$q$);
+delete from public.bank_items where subject = 'Physics' and chapter_no = 10 and qtype = 'mcq' and id not in ($q$SSC-PHY-10-MCQ-001$q$, $q$SSC-PHY-10-MCQ-002$q$, $q$SSC-PHY-10-MCQ-003$q$, $q$SSC-PHY-10-MCQ-004$q$, $q$SSC-PHY-10-MCQ-005$q$, $q$SSC-PHY-10-MCQ-006$q$, $q$SSC-PHY-10-MCQ-007$q$, $q$SSC-PHY-10-MCQ-008$q$, $q$SSC-PHY-10-MCQ-009$q$, $q$SSC-PHY-10-MCQ-010$q$, $q$SSC-PHY-10-MCQ-011$q$, $q$SSC-PHY-10-MCQ-012$q$, $q$SSC-PHY-10-MCQ-013$q$, $q$SSC-PHY-10-MCQ-014$q$, $q$SSC-PHY-10-MCQ-015$q$, $q$SSC-PHY-10-MCQ-016$q$, $q$SSC-PHY-10-MCQ-017$q$, $q$SSC-PHY-10-MCQ-018$q$, $q$SSC-PHY-10-MCQ-019$q$, $q$SSC-PHY-10-MCQ-020$q$, $q$SSC-PHY-10-MCQ-021$q$, $q$SSC-PHY-10-MCQ-022$q$, $q$SSC-PHY-10-MCQ-023$q$, $q$SSC-PHY-10-MCQ-024$q$, $q$SSC-PHY-10-MCQ-025$q$, $q$SSC-PHY-10-MCQ-026$q$, $q$SSC-PHY-10-MCQ-027$q$, $q$SSC-PHY-10-MCQ-028$q$, $q$SSC-PHY-10-MCQ-029$q$, $q$SSC-PHY-10-MCQ-030$q$, $q$SSC-PHY-10-MCQ-031$q$, $q$SSC-PHY-10-MCQ-032$q$, $q$SSC-PHY-10-MCQ-033$q$, $q$SSC-PHY-10-MCQ-034$q$, $q$SSC-PHY-10-MCQ-035$q$, $q$SSC-PHY-10-MCQ-036$q$, $q$SSC-PHY-10-MCQ-037$q$, $q$SSC-PHY-10-MCQ-038$q$, $q$SSC-PHY-10-MCQ-039$q$, $q$SSC-PHY-10-MCQ-040$q$, $q$SSC-PHY-10-MCQ-041$q$, $q$SSC-PHY-10-MCQ-042$q$, $q$SSC-PHY-10-MCQ-043$q$, $q$SSC-PHY-10-MCQ-044$q$, $q$SSC-PHY-10-MCQ-045$q$, $q$SSC-PHY-10-MCQ-046$q$, $q$SSC-PHY-10-MCQ-047$q$, $q$SSC-PHY-10-MCQ-048$q$, $q$SSC-PHY-10-MCQ-049$q$, $q$SSC-PHY-10-MCQ-050$q$, $q$SSC-PHY-10-MCQ-051$q$, $q$SSC-PHY-10-MCQ-052$q$, $q$SSC-PHY-10-MCQ-053$q$, $q$SSC-PHY-10-MCQ-054$q$, $q$SSC-PHY-10-MCQ-055$q$, $q$SSC-PHY-10-MCQ-056$q$, $q$SSC-PHY-10-MCQ-057$q$, $q$SSC-PHY-10-MCQ-058$q$, $q$SSC-PHY-10-MCQ-059$q$, $q$SSC-PHY-10-MCQ-060$q$, $q$SSC-PHY-10-MCQ-061$q$, $q$SSC-PHY-10-MCQ-T003$q$, $q$SSC-PHY-10-MCQ-T006$q$, $q$SSC-PHY-10-MCQ-T009$q$, $q$SSC-PHY-10-MCQ-T010$q$, $q$SSC-PHY-10-MCQ-T012$q$, $q$SSC-PHY-10-MCQ-T016$q$, $q$SSC-PHY-10-MCQ-T017$q$, $q$SSC-PHY-10-MCQ-T019$q$, $q$SSC-PHY-10-MCQ-T021$q$, $q$SSC-PHY-10-MCQ-T024$q$, $q$SSC-PHY-10-MCQ-T025$q$, $q$SSC-PHY-10-MCQ-T028$q$, $q$SSC-PHY-10-MCQ-T032$q$, $q$SSC-PHY-10-MCQ-T034$q$, $q$SSC-PHY-10-MCQ-T037$q$, $q$SSC-PHY-10-MCQ-T039$q$, $q$SSC-PHY-10-MCQ-T041$q$, $q$SSC-PHY-10-MCQ-T042$q$, $q$SSC-PHY-10-MCQ-T045$q$, $q$SSC-PHY-10-MCQ-T047$q$, $q$SSC-PHY-10-MCQ-T048$q$, $q$SSC-PHY-10-MCQ-T053$q$, $q$SSC-PHY-10-MCQ-T056$q$, $q$SSC-PHY-10-MCQ-T058$q$, $q$SSC-PHY-10-MCQ-T059$q$, $q$SSC-PHY-10-MCQ-T061$q$, $q$SSC-PHY-10-MCQ-T063$q$, $q$SSC-PHY-10-MCQ-G005$q$, $q$SSC-PHY-10-MCQ-G006$q$, $q$SSC-PHY-10-MCQ-G008$q$, $q$SSC-PHY-10-MCQ-G010$q$, $q$SSC-PHY-10-MCQ-G011$q$, $q$SSC-PHY-10-MCQ-G012$q$, $q$SSC-PHY-10-MCQ-G013$q$, $q$SSC-PHY-10-MCQ-G014$q$, $q$SSC-PHY-10-MCQ-G015$q$, $q$SSC-PHY-10-MCQ-G016$q$, $q$SSC-PHY-10-MCQ-G018$q$, $q$SSC-PHY-10-MCQ-G021$q$, $q$SSC-PHY-10-MCQ-G022$q$, $q$SSC-PHY-10-MCQ-G024$q$, $q$SSC-PHY-10-MCQ-G025$q$, $q$SSC-PHY-10-MCQ-G026$q$, $q$SSC-PHY-10-MCQ-G027$q$, $q$SSC-PHY-10-MCQ-G028$q$, $q$SSC-PHY-10-MCQ-G029$q$, $q$SSC-PHY-10-MCQ-G030$q$, $q$SSC-PHY-10-MCQ-G032$q$, $q$SSC-PHY-10-MCQ-G043$q$, $q$SSC-PHY-10-MCQ-G044$q$, $q$SSC-PHY-10-MCQ-G045$q$, $q$SSC-PHY-10-MCQ-G046$q$, $q$SSC-PHY-10-MCQ-G047$q$, $q$SSC-PHY-10-MCQ-G051$q$, $q$SSC-PHY-10-MCQ-G060$q$, $q$SSC-PHY-10-MCQ-G062$q$, $q$SSC-PHY-10-MCQ-G063$q$, $q$SSC-PHY-10-MCQ-G064$q$, $q$SSC-PHY-10-MCQ-G065$q$, $q$SSC-PHY-10-MCQ-G066$q$, $q$SSC-PHY-10-MCQ-G068$q$, $q$SSC-PHY-10-MCQ-G069$q$, $q$SSC-PHY-10-MCQ-G070$q$, $q$SSC-PHY-10-MCQ-G071$q$, $q$SSC-PHY-10-MCQ-G072$q$, $q$SSC-PHY-10-MCQ-G075$q$, $q$SSC-PHY-10-MCQ-G077$q$, $q$SSC-PHY-10-MCQ-G079$q$, $q$SSC-PHY-10-MCQ-G080$q$, $q$SSC-PHY-10-MCQ-G082$q$, $q$SSC-PHY-10-MCQ-G083$q$, $q$SSC-PHY-10-MCQ-G085$q$, $q$SSC-PHY-10-MCQ-G086$q$, $q$SSC-PHY-10-MCQ-G087$q$, $q$SSC-PHY-10-MCQ-G089$q$, $q$SSC-PHY-10-MCQ-G090$q$, $q$SSC-PHY-10-MCQ-G091$q$, $q$SSC-PHY-10-MCQ-G092$q$, $q$SSC-PHY-10-MCQ-G094$q$, $q$SSC-PHY-10-MCQ-G095$q$, $q$SSC-PHY-10-MCQ-G096$q$, $q$SSC-PHY-10-MCQ-G097$q$, $q$SSC-PHY-10-MCQ-G099$q$, $q$SSC-PHY-10-MCQ-G101$q$, $q$SSC-PHY-10-MCQ-G104$q$, $q$SSC-PHY-10-MCQ-G105$q$, $q$SSC-PHY-10-MCQ-G106$q$, $q$SSC-PHY-10-MCQ-G107$q$, $q$SSC-PHY-10-MCQ-G108$q$, $q$SSC-PHY-10-MCQ-G110$q$, $q$SSC-PHY-10-MCQ-G111$q$, $q$SSC-PHY-10-MCQ-G114$q$, $q$SSC-PHY-10-MCQ-G115$q$, $q$SSC-PHY-10-MCQ-G116$q$, $q$SSC-PHY-10-MCQ-G117$q$, $q$SSC-PHY-10-MCQ-G121$q$, $q$SSC-PHY-10-MCQ-G122$q$, $q$SSC-PHY-10-MCQ-G123$q$, $q$SSC-PHY-10-MCQ-G125$q$, $q$SSC-PHY-10-MCQ-G126$q$, $q$SSC-PHY-10-MCQ-G128$q$, $q$SSC-PHY-10-MCQ-G129$q$, $q$SSC-PHY-10-MCQ-G130$q$, $q$SSC-PHY-10-MCQ-G131$q$, $q$SSC-PHY-10-MCQ-G132$q$, $q$SSC-PHY-10-MCQ-G133$q$, $q$SSC-PHY-10-MCQ-G136$q$, $q$SSC-PHY-10-MCQ-G137$q$, $q$SSC-PHY-10-MCQ-G140$q$, $q$SSC-PHY-10-MCQ-G141$q$, $q$SSC-PHY-10-MCQ-G142$q$, $q$SSC-PHY-10-MCQ-G144$q$, $q$SSC-PHY-10-MCQ-G145$q$, $q$SSC-PHY-10-MCQ-G146$q$, $q$SSC-PHY-10-MCQ-G149$q$, $q$SSC-PHY-10-MCQ-G150$q$, $q$SSC-PHY-10-MCQ-G151$q$, $q$SSC-PHY-10-MCQ-G152$q$, $q$SSC-PHY-10-MCQ-G153$q$, $q$SSC-PHY-10-MCQ-G155$q$, $q$SSC-PHY-10-MCQ-G156$q$, $q$SSC-PHY-10-MCQ-G157$q$, $q$SSC-PHY-10-MCQ-G158$q$, $q$SSC-PHY-10-MCQ-G159$q$, $q$SSC-PHY-10-MCQ-G160$q$, $q$SSC-PHY-10-MCQ-G161$q$, $q$SSC-PHY-10-MCQ-G163$q$, $q$SSC-PHY-10-MCQ-G164$q$, $q$SSC-PHY-10-MCQ-G166$q$, $q$SSC-PHY-10-MCQ-G167$q$, $q$SSC-PHY-10-MCQ-G168$q$, $q$SSC-PHY-10-MCQ-G169$q$, $q$SSC-PHY-10-MCQ-G172$q$, $q$SSC-PHY-10-MCQ-G173$q$, $q$SSC-PHY-10-MCQ-G175$q$, $q$SSC-PHY-10-MCQ-G176$q$, $q$SSC-PHY-10-MCQ-G178$q$, $q$SSC-PHY-10-MCQ-G179$q$, $q$SSC-PHY-10-MCQ-G181$q$, $q$SSC-PHY-10-MCQ-G182$q$, $q$SSC-PHY-10-MCQ-G183$q$, $q$SSC-PHY-10-MCQ-G184$q$, $q$SSC-PHY-10-MCQ-G185$q$, $q$SSC-PHY-10-MCQ-G186$q$, $q$SSC-PHY-10-MCQ-G188$q$, $q$SSC-PHY-10-MCQ-G189$q$, $q$SSC-PHY-10-MCQ-G190$q$, $q$SSC-PHY-10-MCQ-G191$q$, $q$SSC-PHY-10-MCQ-G192$q$, $q$SSC-PHY-10-MCQ-G194$q$, $q$SSC-PHY-10-MCQ-G195$q$, $q$SSC-PHY-10-MCQ-G196$q$, $q$SSC-PHY-10-MCQ-G197$q$, $q$SSC-PHY-10-MCQ-G199$q$, $q$SSC-PHY-10-MCQ-G200$q$, $q$SSC-PHY-10-MCQ-G201$q$, $q$SSC-PHY-10-MCQ-G204$q$, $q$SSC-PHY-10-MCQ-G205$q$, $q$SSC-PHY-10-MCQ-G206$q$, $q$SSC-PHY-10-MCQ-G207$q$, $q$SSC-PHY-10-MCQ-G208$q$, $q$SSC-PHY-10-MCQ-G209$q$, $q$SSC-PHY-10-MCQ-G210$q$, $q$SSC-PHY-10-MCQ-G211$q$, $q$SSC-PHY-10-MCQ-G212$q$, $q$SSC-PHY-10-MCQ-G213$q$, $q$SSC-PHY-10-MCQ-G215$q$, $q$SSC-PHY-10-MCQ-G216$q$, $q$SSC-PHY-10-MCQ-G217$q$);
