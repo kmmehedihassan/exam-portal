@@ -777,10 +777,16 @@ dialog.lightbox img { display: block; max-width: 96vw; max-height: calc(96vh - 5
 .qb-answer { margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--ok) 7%, var(--card));
   border: 1px solid color-mix(in srgb, var(--ok) 25%, var(--line)); font-size: .97rem; }
 .qb-answer > b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ok); margin-bottom: 2px; }
-.qb-answer .rich p { margin: .2em 0; }
+.qb-answer .rich, .explain > .rich { line-height: 1.85; }
+.qb-answer .rich p, .explain > .rich p { margin: .8em 0; }
+.qb-answer .katex .base, .explain > .rich .katex .base { margin-top: .2em; margin-bottom: .2em; } /* keeps fractions on neighbouring lines apart */
+.qb-answer .rich table, .explain > .rich table { display: block; width: max-content; max-width: 100%; overflow-x: auto; line-height: 1.4; }
+.qb-answer .rich :is(th, td), .explain > .rich :is(th, td) { padding: 4px 7px; }
+.qb-answer .rich > :first-child, .explain > .rich > :first-child { margin-top: 0; }
+.qb-answer .rich > :last-child, .explain > .rich > :last-child { margin-bottom: 0; }
 .qb-answer img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .qb-q .rich img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
-.qb-parts { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; gap: 10px; }
+.qb-parts { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .qb-part { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
 .qb-part-q { display: flex; gap: 10px; align-items: flex-start; }
 .qb-part-q .rich { flex: 1; min-width: 0; padding-top: 2px; }

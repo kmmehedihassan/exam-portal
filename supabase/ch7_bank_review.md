@@ -90,6 +90,21 @@ All 4 parts of the 120 CQs in `bank_ssc_physics_ch7.sql` and all 54 short questi
 
 When the question does not give the speed of sound at 0°C, the answers take 330 m/s and say so.
 
+**Matched with the 2025 test-paper book.** 30 of the book's solved CQs (1-26, 38, 46, 47 and 97) are in this file. They are 27 bank questions, because the book answers 46 with its 22, and 47 and 97 with its 20: CQ-009 to CQ-033, CQ-092 and CQ-101. All four parts now follow the book's wording and steps, with the drawings placed where the book has them. Where the book is wrong or cut short:
+
+| Question | What is different from the book |
+|---|---|
+| CQ-017 (ঘ), CQ-019 (ঘ) | Conclusion corrected, see the next table |
+| CQ-022 (ঘ) | 0.079 s (book 0.078 s, rounding) |
+| CQ-023 (ঘ) | Says that the student's 0.286 s is counted from hearing the teacher's call |
+| CQ-024 (খ) | The acceleration is towards the centre (the book prints “away from the centre”) |
+| CQ-024 (ঘ) | Book's answer, 3.2 h; a note gives 3.13 h for a period of 2.0079 s instead of 2 s |
+| CQ-031 (ঘ) | The book only shows that 4.21 kg of ice is enough for 15°C. The bank's question asks if 6 kg melts, so that is worked out too: it all melts, at 8.46°C |
+| CQ-033 (ঘ) | Air has no elasticity *of shape* (the book says no elasticity) |
+| CQ-092 (গ) | Worked in full; the book only gives the result |
+
+The other older CQs and the short questions were not copied from a book page.
+
 These answers differ from the book. Please check them:
 
 | Question | Our answer | Book | Why |
@@ -98,7 +113,6 @@ These answers differ from the book. Please check them:
 | CQ-017, CQ-036 (ঘ) | Same tuning fork | Different forks | 228.67 and 229.34 Hz differ by only 0.3% (rounding) |
 | CQ-019, CQ-096 (ঘ) | No echo from the new place | Heard after 0.297 s | The boy cannot move 70 m in 0.297 s; at 16 m the delay is 0.093 s |
 | CQ-075 (ঘ) | No echo from the new place | Heard after 0.272 s | Same reason; at 7.86 m the delay is 0.045 s |
-| CQ-024 (ঘ) | 3.13 h slow | 3.2 h | Book rounding |
 | CQ-035 | 17.83 m; 10.9°C | 18.44 m; 28.2°C | 0.1005 s is counted from the shout. With the book's reading Joni would also hear the echo at 25°C, against the question |
 | CQ-037 (ঘ) | Gap 0.121 s, heard | 0.101 s, heard | The figure says 26 m; the book used 20 m and did not subtract the direct sound |
 | CQ-046 (ঘ) | Delays worked out at both places | 0.206 s and 0.265 s | The 0.059 s gap and the conclusion are the same |
@@ -113,7 +127,7 @@ Questions whose own data look wrong (the answer works through the data and says 
 - CQ-105: sound needs 6.67 s just to reach the hill, so an echo after 3 s is impossible.
 - CQ-063: the question prints the hearing range as 20–2000 Hz; the answer uses 20–20,000 Hz.
 - CQ-022: no temperature is given; 30°C is assumed, as in the book.
-- CQ-031 (গ): the √T rule is for gases, not water; the answer notes this.
+- CQ-031 (গ): the √T rule is for gases, not water; the answer says this, as the book does.
 - SQ-035: “জলভর্তি” is probably a misprint for a room full of things.
 
 ## Notes on the answers
