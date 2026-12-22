@@ -100,3 +100,30 @@ Where the book only says "see question …", the full working is written out. Di
 | 054 | A copper pot of density 0.2 gm/cc is as printed. |
 | 058 খ | Added that the latent heat released when the vapour condenses drives the storm. |
 | 063 গ | The question printed 30°C but the stimulus says 35°C, so 35°C (95°F) is used. |
+
+## MCQs from the 2025 test-paper book
+
+The book's Chapter 6 MCQ section has 68 questions. Each was compared with the Chapter 6 MCQs already in the bank. A question that is already there is **not added again**; its readable boards and schools are merged into the existing question.
+
+- **24 new questions**, ids `SSC-PHY-06-MCQ-T###` (### = the book's question number): T002, T005, T007, T011, T013, T015, T016, T018, T020, T021, T023, T027, T028, T029, T034, T035, T038, T039, T042, T047, T053, T054, T060, T064.
+- **44 were already in the bank** (same question or same fact, sometimes with other options):
+
+  | 2025 book | Bank question |
+  |---|---|
+  | 1, 3, 4, 6, 8, 9, 10, 12 | G146, G149, G113, G154, G019, G213, G152, G032 |
+  | 14, 17, 19, 22, 24, 25, 26, 30 | G031, G112, G023, P179-Q05, G063, G160, G043, G042 |
+  | 31, 32, 33, 36, 37, 40, 41, 43 | G114, G066, G062, G081, G083, G077, G154, G181 |
+  | 44, 45, 46, 48, 49, 50, 51, 52 | G122, G109, G186, G073, G080, G183, G084, G085 |
+  | 55, 56, 57, 58, 59, 61, 62, 63 | G098, G100, G076, G099, G102, G125, P182-Q13, G106 |
+  | 65, 66, 67, 68 | G166, G154, G105, G210 |
+
+Citations that are blurred in the scan were left out. So were boards that look like a misread letter (ম/য, দি/সি) of a board the question already has for the same year.
+
+### Notes
+
+- **G100 corrected** (book Q56): 2 kg of ice from −5°C to water at 0°C needs 21000 + 668000 = 689000 J. The bank had 21000 J as the key (warming only) and did not offer 689000 J; option ঘ (4200 J) is now 689000 J and is the key.
+- **T029**: the book gives the area-expansion coefficient in m² and prints 0.15 twice. The unit is set to K⁻¹ and the second 0.15 is changed to 0.015. The key ক is unchanged.
+- **T027**: the exponent of option খ is unclear in the scan; it is read as 11×10⁻⁸ (wrong either way).
+- **T013**: a board name is printed, but the year is blurred, so none is given. The same goes for the citations of T002.
+- **T011, T013, T020**: short wording clarifications only.
+- **G152** (Q10): the bank's options round the triple point of water to 273 K; the book prints 273.16 K.

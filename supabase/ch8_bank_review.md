@@ -303,3 +303,33 @@ Places where the book's answer or question was corrected:
 | T048 গ | The image is taken as real, which the question does not say |
 | T052 গ | Both answers are given: 12.5 cm (real) and 7.5 cm (virtual). The book gives only 12.5 cm |
 | T054 গ | r = 12 cm, f = 6 cm, so u = 3 cm (book: 6 cm) |
+
+## MCQs from the 2025 test-paper book
+
+The book's Chapter 8 MCQ section has 77 questions. Each was compared with the Chapter 8 MCQs already in the bank. A question that is already there is **not added again**; its readable boards and schools are merged into the existing question.
+
+- **6 new questions**, ids `SSC-PHY-08-MCQ-T###` (### = the book's question number): T002, T003, T009, T010, T060, T072.
+- **71 were already in the bank** (same question or same fact, sometimes with other options):
+
+  | 2025 book | Bank question |
+  |---|---|
+  | 1, 4, 5, 6, 7, 8, 11, 12 | MCQ-005, MCQ-008, MCQ-006, G018, MCQ-002, MCQ-009, MCQ-016, MCQ-015 |
+  | 13, 14, 15, 16, 17, 18, 19, 20 | G031, G037, MCQ-074, MCQ-018, G163, MCQ-038, G162, G266 |
+  | 21, 22, 23, 24, 25, 26, 27, 28 | G183, G184, MCQ-097, MCQ-098, G096, G109, MCQ-076, MCQ-032 |
+  | 29, 30, 31, 32, 33, 34, 35, 36 | G126, MCQ-028, MCQ-035, MCQ-042, G088, G085, G103, G235 |
+  | 37, 38, 39, 40, 41, 42, 43, 44 | G236, G095, MCQ-046, MCQ-049, G225, G226, MCQ-051, G087 |
+  | 45, 46, 47, 48, 49, 50, 51, 52 | G181, G182, MCQ-089, MCQ-090, G076, MCQ-048, MCQ-054, G219 |
+  | 53, 54, 55, 56, 57, 58, 59, 61 | G220, G126, G067, G117, MCQ-057, G155, MCQ-078, MCQ-060 |
+  | 62, 63, 64, 65, 66, 67, 68, 69 | G229, G230, MCQ-060, G274, MCQ-064, G135, MCQ-065, MCQ-066 |
+  | 70, 71, 73, 74, 75, 76, 77 | G141, MCQ-082, G132, MCQ-095, MCQ-096, G061, MCQ-069 |
+
+Citations that are blurred in the scan were left out. So were boards that look like a misread letter (ম/য, দি/সি) of a board the question already has for the same year.
+
+### Notes
+
+- **T010**: the book's key is 15°. With the incident ray fixed, the reflected ray turns through twice the mirror's angle, so the key is 30°.
+- **T009, T010**: the book's figure has the arrow on AB pointing away from the mirror; it is redrawn as the incident ray (`samples/ch8/SSC-PHY-08-MCQ-T009.png`, shared).
+
+### Older repeat in the bank (not changed)
+
+MCQ-022 / G060 were in the bank before this book and ask the same thing (G060 names figures in its options).

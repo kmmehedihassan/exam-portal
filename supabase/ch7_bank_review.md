@@ -199,3 +199,41 @@ Places where the book's answer was corrected:
 | T085 খ | Beta rays are stopped by a few mm of aluminium (book: pass through 0.01 m) |
 
 Numbers that are not realistic but are kept as printed: T032 (well temperature), T070 (sound at 450 ms⁻¹ in air), T080 (691.6 ms⁻¹), T090 (21000 ms⁻¹).
+
+## MCQs from the 2025 test-paper book
+
+The book's Chapter 7 MCQ section has 83 questions. Each was compared with the Chapter 7 MCQs already in the bank. A question that is already there is **not added again**; its readable boards and schools are merged into the existing question.
+
+- **13 new questions**, ids `SSC-PHY-07-MCQ-T###` (### = the book's question number): T005, T006, T007, T023, T029, T030, T037, T038, T063, T068, T071, T081, T082.
+- **70 were already in the bank** (same question or same fact, sometimes with other options):
+
+  | 2025 book | Bank question |
+  |---|---|
+  | 1, 2, 3, 4, 8, 9, 10, 11 | G007, MCQ-004, MCQ-003, MCQ-059, MCQ-016, G026, MCQ-060, G168 |
+  | 12, 13, 14, 15, 16, 17, 18, 19 | G211, MCQ-010, G025, MCQ-005, G087, G211, G047, G088 |
+  | 20, 21, 22, 24, 25, 26, 27, 28 | MCQ-064, MCQ-014, MCQ-015, G025, G052, MCQ-020, G185, G186 |
+  | 31, 32, 33, 34, 35, 36, 39, 40 | G181, G182, G034, G175, G176, G058, G179, G180 |
+  | 41, 42, 43, 44, 45, 46, 47, 48 | G017, MCQ-049, G099, G227, MCQ-066, G086, G156, G152 |
+  | 49, 50, 51, 52, 53, 54, 55, 56 | G238, G226, MCQ-031, MCQ-046, G266, G048, G049, MCQ-067 |
+  | 57, 58, 59, 60, 61, 62, 64, 65 | G115, G117, MCQ-040, G016, MCQ-041, MCQ-042, MCQ-044, G114 |
+  | 66, 67, 69, 70, 72, 73, 74, 75 | MCQ-056, MCQ-057, G140, MCQ-049, G173, G174, G187, G188 |
+  | 76, 77, 78, 79, 80, 83 | MCQ-051, G142, MCQ-053, MCQ-054, MCQ-055, MCQ-068 |
+
+Citations that are blurred in the scan were left out. So were boards that look like a misread letter (ম/য, দি/সি) of a board the question already has for the same year.
+
+### Notes
+
+- **T005**: 9.8 × 4 / (4π²) = 0.993 m; the book prints 0.992 m.
+- **T007**: the book gives the frequency in seconds and as 0.36; the options are now in Hz and the key is 0.35 Hz (1/2.84).
+- **T030**: 500 × 4.571 cm = 22.86 m; the book prints 22.85 m.
+- **T063**: the book asks about "the speed of the air"; reworded to an object moving faster than sound in air.
+- **T068**: "temperature" is now "absolute temperature", which is what v ∝ √T needs.
+- **G117** (Q58): the book's key is summer; the bank keeps the rainy season, with the reason (more water vapour, less dense air).
+- **G016** (Q60): the book's key is electromagnetic waves; the bank keeps the wave function, with its explanation.
+- **G187** (Q74): the exact answer is 1.5 m, which is not an option in either book; the bank explains this and keeps 1.4 m.
+
+T029 and T030 share the redrawn figure `samples/ch7/mcq/T029.png`.
+
+### Older repeats in the bank (not changed)
+
+These pairs were in the bank before this book and ask the same thing: MCQ-018 / G217, MCQ-040 / G118, MCQ-059 / G164, MCQ-080 / G188, G106 / G228. The 2025 tags are on one question of each pair.
