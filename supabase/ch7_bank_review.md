@@ -139,7 +139,8 @@ Questions whose own data look wrong (the answer works through the data and says 
 
 - CQ-043: the data give 242°C.
 - CQ-105: sound needs 6.67 s just to reach the hill, so an echo after 3 s is impossible.
-- CQ-063: the question prints the hearing range as 20–2000 Hz; the answer uses 20–20,000 Hz.
+- CQ-063: the book prints the hearing range as 20–2000 Hz; the question and answer here say 20–20,000 Hz.
+- CQ-065: the speed of sound in the question (300 m/s) is cut off on the scanned page; it is taken from the book's solution.
 - CQ-022: no temperature is given; 30°C is assumed, as in the book.
 - CQ-031 (গ): the √T rule is for gases, not water; the answer says this, as the book does.
 - SQ-035: “জলভর্তি” is probably a misprint for a room full of things.
