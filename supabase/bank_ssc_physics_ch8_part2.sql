@@ -4,6 +4,7 @@
 --  The chapter is split into 3 files because the Supabase SQL Editor refuses one very large query.
 --  Run ALL 3 parts in order (part 1, then 2 …), each in the SQL Editor, AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
+--  CQs added from the 2025 book are in bank_ssc_physics_ch8_cq2025.sql.
 --  Diagrams are served from samples/ch8/ on the website.
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,

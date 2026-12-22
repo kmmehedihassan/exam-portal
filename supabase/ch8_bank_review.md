@@ -283,3 +283,23 @@ Notes:
 ## Diagrams
 
 310 diagram files in samples/ch8/. The MCQ diagrams are clean redraws made from the book figures (same labels and numbers); the periscope figure for guide questions 294–295 is still a crop because the scan is too blurry to redraw safely. Short-question and CQ diagrams (234 files) are now clean redraws too, made to the same labels, distances and captions as the book figures and saved under the same filenames, so no SQL change was needed. Where the book reused one figure for several questions, the same drawing is reused. Where a printed figure was cut off or blurred, the redraw follows the question text.
+
+## CQs from the 2025 test-paper book
+
+The book has 63 solved Chapter 8 CQs. Each was compared with the bank, part by part:
+
+- **28 were already in the bank** and were not added again: book CQs 2-25, 27-29 and 37. The bank copies got the "Test papers 2025" set, and CQ-030 got one new school.
+- **35 are new:** `SSC-PHY-08-CQ-T001` to `-T063` (T + the book's number) in `bank_ssc_physics_ch8_cq2025.sql`, with 47 redrawn diagrams.
+- Some new CQs share a stimulus with a bank CQ but ask a different ক or খ, so they are kept (for example T001 with CQ-010, T038 with CQ-017, T049 with CQ-024).
+
+Places where the book's answer or question was corrected:
+
+| CQ | Correction |
+|---|---|
+| T033 ঘ | A convex mirror always gives a **virtual** image (book prints "real" once). The size changes with the object's position |
+| T041 ঘ | The question puts the object at 20 cm: v = −40 cm, m = 2, image 20 cm (book works with 70 cm and gets 34.3 cm) |
+| T045 | The figure's 62 cm is a misprint: the book's own solution uses PF = 60 cm |
+| T046 | The book does not state the object's height; PQ = 5 cm is added to the question, as its solution uses |
+| T048 গ | The image is taken as real, which the question does not say |
+| T052 গ | Both answers are given: 12.5 cm (real) and 7.5 cm (virtual). The book gives only 12.5 cm |
+| T054 গ | r = 12 cm, f = 6 cm, so u = 3 cm (book: 6 cm) |
