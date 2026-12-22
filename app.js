@@ -73,6 +73,7 @@
     const d = document.createElement('dialog');
     d.className = 'ask';
     d.innerHTML = `<form method="dialog">
+      <div class="ask-pip">${Cute.pip(danger ? 'oops' : 'think', 64)}</div>
       <h3>${esc(title)}</h3>
       <div class="ask-msg">${esc(message).replace(/\n/g, '<br>')}</div>
       <div class="actions"><button value="no" class="btn ghost">Cancel</button>
@@ -330,6 +331,7 @@
     <div class="setup-wrap">
     <section class="setup-side">
       <span class="eyebrow">Step 2 of 2 · Almost done</span>
+      ${Cute.buddy('wave', 'Nice to meet you! 😊', 84, 'setup-pip')}
       <h1>Set up your profile</h1>
       <p>You only do this once. This is how teachers and classmates will see you.</p>
       <div class="su-steps" aria-hidden="true"><span class="done">✓ Account</span><i></i><span class="now">Profile</span></div>
@@ -624,7 +626,7 @@
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
       <section class="ed-hero">
-        <div class="ed-hero-main">
+        <div class="ed-hero-main pip-row">${Cute.buddy('think', 'Let\'s build a great exam! ✏️', 76, 'quiet head-pip')}<div class="pip-body">
           <span class="ed-kicker">✏️ Exam editor</span>
           <span class="ed-status ${exam.is_published ? 'on' : ''}">${exam.is_published ? '● Published' : '○ Draft'}</span>
           <h1>${esc(exam.title)}</h1>
@@ -632,7 +634,7 @@
             <span><b>${bn(qs.length)}</b> questions</span><span><b>${fmtNum(total)}</b> marks</span><span><b>${bn(exam.duration_minutes)}</b> min</span>
             ${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<span><b>${bn(typeCount[t])}</b> ${TYPE_NAME[t]}</span>`).join('')}
           </div>
-        </div>
+        </div></div>
         <div class="ed-hero-links">
           <a class="btn" href="#/t/results/${examId}">📋 Results</a>
           <a class="btn" href="#/t/mark/${examId}">✍ Mark</a>
@@ -1156,7 +1158,7 @@ Marks: 1, 2, 3, 4
     const hasPhotoQs = (photoQs || []).length > 0;
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
-      <div class="row-between"><h1>${esc(exam.title)} <span class="h-tag">Results</span></h1>
+      <div class="row-between"><div class="pip-row">${Cute.buddy('happy', 'Here are the results 📋', 58, 'quiet mini-pip')}<h1>${esc(exam.title)} <span class="h-tag">Results</span></h1></div>
         <div class="actions">
           ${hasPhotoQs ? `<a class="btn accent" href="#/t/mark/${examId}">✍ Mark answer scripts${manual ? ` (${bn(manual)} left)` : ''}</a>` : ''}
           ${pending ? `<button class="btn" id="check-all">⟳ Check ${bn(pending)} remaining written answer(s)</button>` : ''}
@@ -1449,7 +1451,7 @@ Marks: 1, 2, 3, 4
               <div class="q-foot"><button class="btn sm ghost" data-clear="${q.id}">Clear answer</button><span class="saved" id="s-${q.id}"></span></div>`}
             </article>`).join('')}
             <div class="card xm-end">
-              <div class="xm-end-ic" aria-hidden="true">🏁</div>
+              <div class="empty-pip">${Cute.buddy('happy', 'You can do it! 💪', 84, 'quiet')}</div>
               <h3>End of the exam</h3>
               <p class="muted js-endtxt"></p>
               <button class="btn primary lg" id="submit2">Submit exam</button>
@@ -1688,7 +1690,7 @@ Marks: 1, 2, 3, 4
             `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
         <div id="rv-list">${qsList.map((q, i) => isPhotoQ(q) ? writtenCard(q, i) : mcqCard(q, i)).join('')}</div>
         <p class="muted center" id="rv-none" hidden>No questions here.</p>`
-        : '<div class="card empty"><p class="muted">The teacher has hidden the answers for this exam.</p></div>'}
+        : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">The teacher has hidden the answers for this exam.</p></div>'}
       <div class="rs-actions">
         ${isT ? `<a class="btn" href="#/t/results/${examId}">← All results</a>`
           : `<a class="btn primary" href="#/bank">📚 Practise in the question bank</a><a class="btn" href="#/">Back to dashboard</a>`}
@@ -1819,18 +1821,18 @@ Marks: 1, 2, 3, 4
       app.innerHTML = `
         <a class="rs-back back" href="#/t/results/${examId}">← Results</a>
         <section class="card mk-hero">
-          <div class="mk-hero-main">
+          <div class="mk-hero-main pip-row">${Cute.buddy('think', 'Happy marking! ✍️', 76, 'quiet head-pip')}<div class="pip-body">
             <div class="mk-kicker">✍ Marking</div>
             <h1>${esc(exam.title)}</h1>
             <p class="muted sm">Type marks and press <kbd>Enter</kbd> — it saves and jumps to the next box. Tap a photo to see it large.
               You can also change automatic marks on written questions here.</p>
-          </div>
+          </div></div>
           <div class="mk-prog" id="mk-prog">${progressHtml()}</div>
         </section>
         ${(qs || []).length ? `<div class="mk-toolbar">
           <div class="seg" id="mk-filter"><button data-f="1" class="${onlyPending ? 'active' : ''}">To mark</button><button data-f="0" class="${onlyPending ? '' : 'active'}">All answers</button></div>
           <nav class="mk-jump" aria-label="Questions">${qs.map(q => { const l = qLeft(q); return `<button type="button" data-jump="${q.id}" class="${l ? '' : 'done'}">Q${bn(q.position)} ${l ? `<b>${bn(l)}</b>` : '✓'}</button>`; }).join('')}</nav>
-        </div>` : '<div class="card empty"><p class="muted">This exam has no photo-answer questions (short, CQ or written), so there is nothing to mark by hand.</p></div>'}
+        </div>` : '<div class="card empty"><div class="empty-pip">' + Cute.pip('happy', 72) + '</div><p class="muted">This exam has no photo-answer questions (short, CQ or written), so there is nothing to mark by hand.</p></div>'}
         ${(qs || []).map(q => {
           const rows = answered.filter(r => r.question_id === q.id)
             .filter(r => !onlyPending || needsTeacher(r))
@@ -1934,11 +1936,11 @@ Marks: 1, 2, 3, 4
     app.innerHTML = `
       <p class="back-row"><a class="back" href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
       <section class="mq-hero">
-        <div class="mq-hero-main">
+        <div class="mq-hero-main pip-row">${Cute.buddy('happy', 'So many questions! 📚', 76, 'quiet head-pip')}<div class="pip-body">
           <span class="mq-kicker">📝 My questions</span>
           <h1>Your question library</h1>
           <p>Every question from all your exams. Filter, tick the ones you want and copy them into an exam.</p>
-        </div>
+        </div></div>
         <div class="mq-stats">
           <div><b>${bn(qs.length)}</b><span>questions</span></div>
           <div><b>${bn(exams.length)}</b><span>exams</span></div>
@@ -2058,9 +2060,9 @@ Marks: 1, 2, 3, 4
       app.innerHTML = `
         <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
         <section class="dash-hero qb-hero">${Cute.sparkles(6)}
-          <div class="qb-hero-txt"><span class="dash-date">Practice</span>
+          <div class="qb-hero-txt pip-row">${Cute.buddy('wave', 'Let\'s practise! 📚', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Practice</span>
             <h1>📚 Question bank</h1>
-            <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div>
+            <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div></div>
           <div class="qb-hero-stats">
             <div><b>${list.length}</b><span>chapter${list.length === 1 ? '' : 's'}</span></div>
             <div><b>${tot}</b><span>questions</span></div>
@@ -2080,7 +2082,7 @@ Marks: 1, 2, 3, 4
                  ${c.tried ? `<span class="muted sm">${Math.round(c.right / c.tried * 100)}% correct so far</span>` : ''}</div>`}
             <span class="qb-ch-cta">${teacher ? 'Open chapter' : c.tried ? 'Continue practising' : 'Start practising'} <span aria-hidden="true">→</span></span></a>
             ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
-          : `<div class="card empty"><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
+          : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
       return;
     }
 
@@ -2090,7 +2092,7 @@ Marks: 1, 2, 3, 4
       fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
     ]);
     if (error) throw error; if (ep) throw ep;
-    if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><p class="muted">No questions in this chapter yet.</p></div>`; return; }
+    if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No questions in this chapter yet.</p></div>`; return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
     const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(y)));
@@ -2121,9 +2123,9 @@ Marks: 1, 2, 3, 4
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
       <section class="qb-head card qb-hero-ch">
-        <div><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
+        <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p></div>
+          <p class="muted sm" id="qb-stats"></p></div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
@@ -2495,7 +2497,7 @@ Marks: 1, 2, 3, 4
             <thead><tr><th>Student</th><th>Practised</th><th>Right · wrong</th><th>Accuracy</th><th>Weakest topic</th><th>Last active</th></tr></thead>
             <tbody>${list.map(row).join('') || '<tr><td colspan="6" class="muted">No student matches.</td></tr>'}</tbody></table></div>
             <p class="muted sm">Tap a student to see each topic and every question they got wrong. Counts show the questions a student has answered now — "Try again" and "Reset" in practice clear an answer.</p>`
-            : '<div class="card empty"><p class="muted">No students have joined yet.</p></div>'}`;
+            : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">No students have joined yet.</p></div>'}`;
         $('#sp-q').oninput = e => { who = e.target.value; const pos = e.target.selectionStart; drawStudents(); const i = $('#sp-q'); i.focus(); i.setSelectionRange(pos, pos); };
         $('#sp-sort').onchange = e => { sortBy = e.target.value; drawStudents(); };
         $$('[data-bmall]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.bmall; openAll.has(id) ? openAll.delete(id) : openAll.add(id); drawStudents(); });
@@ -2570,11 +2572,11 @@ Marks: 1, 2, 3, 4
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/t/results/${examId}">← Results</a></p>
       <section class="an-hero">
-        <div class="an-hero-main">
+        <div class="an-hero-main pip-row">${Cute.buddy('think', 'Let\'s find the weak topics 🔍', 76, 'quiet head-pip')}<div class="pip-body">
           <span class="an-kicker">📊 Topic analysis</span>
           <h1>${esc(exam.title)}</h1>
           <p>See which topics the class understood and which need re-teaching.</p>
-        </div>
+        </div></div>
         <div class="an-ring-wrap"><div class="ring an-ring" style="--p:${Math.round((rateOf(sumE, sumP) || 0) * 100)}"><span><b>${pct(rateOf(sumE, sumP))}</b><small>class average</small></span></div></div>
       </section>
       <div class="stats an-stats">

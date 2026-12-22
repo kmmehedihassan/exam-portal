@@ -1872,3 +1872,22 @@ a, button, .btn { -webkit-tap-highlight-color: transparent; }
 @media print { .pip-wrap, .sparkles, .confetti-burst, .confetti-rain { display: none !important; } }
 .hero-pip .pip { background: radial-gradient(circle at 50% 56%, rgba(255,255,255,.34) 0 46%, rgba(255,255,255,0) 47%); border-radius: 50%; }
 .qb-hero .sparkles i, .dash-hero .sparkles i { color: #fff; }
+/* mascot in page headers, dialogs and small spots */
+.pip-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.pip-body { min-width: 0; flex: 1; }
+.head-pip { margin: -8px -4px -10px -6px; }
+.head-pip .pip { width: 76px; height: 76px; filter: drop-shadow(0 8px 14px rgba(20, 10, 80, .22));
+  background: radial-gradient(circle at 50% 56%, rgba(255,255,255,.3) 0 46%, rgba(255,255,255,0) 47%); border-radius: 50%; }
+.qb-head:not(.qb-hero-ch) .head-pip .pip { background: none; }
+.mini-pip { margin: -6px 0 -8px; } .mini-pip .pip { width: 58px; height: 58px; }
+.mini-pip + h1 { margin: 0; }
+.setup-pip { align-self: flex-start; } .setup-pip .pip { width: 84px; height: 84px; }
+.ask-pip { display: flex; justify-content: center; margin: -6px 0 2px; }
+dialog.ask[open] .ask-pip .pip { animation: ringPop .4s cubic-bezier(.3,1.6,.5,1); }
+.xm-end .empty-pip { margin-bottom: 6px; }
+@media (max-width: 600px) {
+  .head-pip .pip { width: 56px; height: 56px; } .pip-row { gap: 10px; }
+  .mini-pip .pip { width: 46px; height: 46px; }
+  .setup-pip .pip { width: 66px; height: 66px; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.ask[open] .ask-pip .pip { animation: none; } }
