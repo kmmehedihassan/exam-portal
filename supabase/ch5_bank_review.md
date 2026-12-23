@@ -1,6 +1,6 @@
 # Chapter 5 bank — questions to check
 
-274 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
+279 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
 
 Where the book only says "see question N", that question's answer is copied in, so every part has a full answer (21 parts). The board CQs 93–117 at the end of the chapter are printed only as web links, not as questions, so they are not included.
 
@@ -112,14 +112,12 @@ Where the book only says "see question N", that question's answer is copied in, 
 ## Notes on the answers
 
 - **SSC-PHY-05-MCQ-T001**: The board tag is too blurred to read.
-- **SSC-PHY-05-MCQ-T002**: Only the year (2022) of the board tag is readable.
 - **SSC-PHY-05-MCQ-T010**: The school name in the tag is too blurred to read; only the board (দি. বো. ২০২২) is kept.
 - **SSC-PHY-05-MCQ-T021**: The book's explanation here repeats the working of MCQ 22; replaced with one that fits the question.
 - **SSC-PHY-05-MCQ-T022**: The book's question does not say the body is fully submerged; a 500 kg/m³ body floats half submerged in water (buoyancy 14700 N). The book's key (29400 N) assumes full submersion, so '(বস্তুটি সম্পূর্ণ নিমজ্জিত)' was added.
 - **SSC-PHY-05-MCQ-T025**: The board tag is faint; read as দি. বো. ২০১৬.
 - **SSC-PHY-05-MCQ-T039**: The board and school tag is too blurred to read.
 - **SSC-PHY-05-MCQ-T041**: The fraction in statement i is missing in the print; it is 1/5 from the book's own explanation. The book's explanation also prints 4/3 for 4/5.
-- **SSC-PHY-05-MCQ-T046**: The first board in the tag is blurred; read as দি. বো. ২০২৪.
 - **SSC-PHY-05-MCQ-T049**: The book's explanation uses g = 9.81 in i; recomputed with 9.8 (same conclusion).
 - **SSC-PHY-05-MCQ-T053**: The board tag is faint; read as দি. বো. ২০১৬.
 - **SSC-PHY-05-MCQ-T059**: The board tag is too blurred to read.
@@ -189,10 +187,8 @@ Where the book only says "see question N", that question's answer is copied in, 
 - **SSC-PHY-05-MCQ-G040**: The book's answer works out to 1041.67 kg m⁻³; option গ (1040) is the nearest.
 - **SSC-PHY-05-MCQ-G071**: The book's key is ক (16.666 kg/m³), but its own working gives 10/(0.6 × 10⁻³) = 16,667 kg/m³, a thousand times larger; keyed ঘ (কোনোটিই নয়).
 - **SSC-PHY-05-MCQ-G073**: The book asks for the kerosene's volume (আয়তন) but the options and working give its mass; changed to ভর and added the density the working uses.
-- **Guide MCQ 85 (left out)**: Guide MCQ 85 (ব. বো. '১৯): options ক, খ and গ are all correct descriptions of the weight lost, and the book's key ঘ (weight minus buoyancy) is the apparent weight, not the weight lost. Left out.
 - **SSC-PHY-05-MCQ-G090**: The book's key is ঘ (50%), but its own working gives 80%; keyed খ.
 - **SSC-PHY-05-MCQ-G110**: The book's key is ঘ (22.8 cm), which is the pressure on Everest, not how much lower it is; keyed গ (76 − 22.8 = 53.2 cm).
-- **Guide MCQ 111 (left out)**: Guide MCQ 111 (fish at 80 m): option গ is printed without its power of ten and unit, and the water pressure there (hρg = 7.84 × 10⁵ Pa) could also be an answer. Left out.
 - **SSC-PHY-05-MCQ-G127**: Option ঘ is printed as a second 'N m⁻¹'; changed to N m² so the four options differ.
 - **SSC-PHY-05-MCQ-G160**: The book's key is খ (ii ও iii), but a floating body's weight always equals its buoyancy; keyed ঘ (iii).
 - **SSC-PHY-05-MCQ-G173**: The book's own working shows all three statements are true; keyed ঘ (i, ii ও iii).
@@ -200,9 +196,6 @@ Where the book only says "see question N", that question's answer is copied in, 
 - **SSC-PHY-05-MCQ-G185**: The book says '20 N চাপ'; changed to বল (force), since newton is a unit of force.
 - **SSC-PHY-05-MCQ-G196**: The book's key is ঘ (4900 Pa), which uses water's density, but the vessel holds kerosene; with 800 kg m⁻³ the answer is গ (3920 Pa). Added the kerosene density to the stem.
 - **SSC-PHY-05-MCQ-G223**: The book asks how many times water's density exceeds mercury's, which is backwards (mercury is denser). Reworded to ask how many times mercury's density is water's; the key ক (13.6) is unchanged.
-- **Guide MCQ 226 (left out)**: Hooke's-law question: none of the four options is correct (the law is পীড়ন/বিকৃতি = ধ্রুবক), and the book's key ঘ (বিকৃতি/প্রযুক্ত বল) is not Hooke's law.
-- **Guide MCQ 242 (left out)**: Asks which has no definite shape or volume; both প্লাজমা (book's key গ) and বায়ু (ঘ) fit, so the question has two right answers.
-- **Guide MCQ 257 (left out)**: Asks the force air exerts on the 0.35 m³ body; the buoyant force of air is about 0.35 × 1.29 × 9.8 ≈ 4.4 N, so none of the options (35 × 10³ N … 3.5 × 10⁴ N) is correct.
 - **SSC-PHY-05-SQ-G009**: The guide's answer only shows the air-pressure-vs-height graph; added the liquid relation P = hρg (pressure proportional to depth), which is what the question asks.
 - **SSC-PHY-05-SQ-G129**: The book asks for 'পানির ঘনত্ব'; changed to লবণ পানির ঘনত্ব (the salt solution's density), which is what the working finds.
 - **SSC-PHY-05-SQ-G141**: The book says heating lowers the body's 'আন্তঃআণবিক শক্তি'; reworded to the molecules' kinetic energy rising and molecules moving apart, and noted water's 0–4 °C exception.
@@ -218,6 +211,21 @@ Where the book only says "see question N", that question's answer is copied in, 
 - **SSC-PHY-05-SQ-G310**: The board year is blurred and read as দি. বো. '২১; check against the book.
 - **SSC-PHY-05-SQ-G313**: The book says the gas gives the wall 'a kind of heat'; corrected to force (pressure).
 
+### Second reading of the recording
+
+The recording was read a second time on its own and compared question by question with the bank. Answer keys agree. Changes made:
+
+- **Board tags corrected from the printed pages:** MCQ-G038 (Jashore 2023), G070 (Jashore 2015, from guide Q78), G116 (Dinajpur 2023), G149 (Mymensingh 2020), T002 (Barishal 2022), T012 (Mymensingh 2023), T014 and T056 (Mymensingh 2022), T020 (Sylhet 2015), T027 (Cumilla 2016), T030 (Sylhet 2016), T046 and T047 (Dhaka 2024). Schools added to T010 and T039.
+- **Topics** corrected where a question sat under the wrong topic; "Other topics in the chapter" is no longer used.
+- **MCQ-G085** (left out before): the question now asks for the apparent weight, which is what the book's key ঘ describes, and option ক is reworded.
+- **MCQ-G111** (left out before): asks for the pressure of an 80 m water column; option গ is completed as 7.84 × 10 Pa. Exact value 7.74 atm, about 8 atm.
+- **MCQ-G226** (left out before): the book prints "বিকৃতি ÷ প্রযুক্ত বল = ধ্রুবক"; corrected to পীড়ন ÷ বিকৃতি (Hooke's law).
+- **MCQ-G242** (left out before): option ঘ was বায়ু, which is also correct; changed to বরফ.
+- **MCQ-G257** (left out before): the book's 3.5 × 10⁴ N does not follow from the data; new options, 4.42 N with air of 1.29 kg m⁻³.
+- **MCQ-T025 / G157, battery acid:** the 2025 book's key and the guide book (1.5–1.3 × 10³ kg m⁻³) do not agree; not changed. Check with the textbook.
+- **MCQ-G151:** the board is blurred, Sylhet or Dinajpur 2022; not changed.
+- **Illustrations** were added to explanations and answers.
+
 ## Diagrams
 
-53 diagram files in samples/ch5/, drawn in colour from the printed figures. Compare important ones with the book.
+88 diagram and illustration files in samples/ch5/, drawn in colour from the printed figures. Compare important ones with the book.

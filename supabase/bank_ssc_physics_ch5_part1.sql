@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 5 — পদার্থের অবস্থা ও চাপ (States of matter and pressure) — part 1 of 3
---  The whole chapter: 274 MCQs, 141 short questions and 88 creative questions (CQ)
+--  The whole chapter: 279 MCQs, 141 short questions and 88 creative questions (CQ)
 --  from the 2025 test-paper book, with board or school tags where the books print them.
 --  Run the 3 parts in order, each in the Supabase SQL Editor, AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -17,7 +17,7 @@ i. চাপ কমে
 ii. বল বাড়ে
 iii. ঘনত্ব বাড়ে
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$চাপ, P = F/A। (i) F ধ্রুব থাকলে P ∝ 1/A, অর্থাৎ ক্ষেত্রফল বাড়লে চাপ কমে। (ii) F = PA, P ধ্রুব থাকলে F ∝ A, অর্থাৎ ক্ষেত্রফল বাড়লে বল বাড়ে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$চাপ, P = F/A। (i) F ধ্রুব থাকলে P ∝ 1/A, অর্থাৎ ক্ষেত্রফল বাড়লে চাপ কমে। (ii) F = PA, P ধ্রুব থাকলে F ∝ A, অর্থাৎ ক্ষেত্রফল বাড়লে বল বাড়ে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T003$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$চাপের মাত্রা কোনটি?$q$, 
   $q$["ML⁻³", "ML²T⁻³", "ML²T⁻²", "ML⁻¹T⁻²"]$q$::jsonb, 3, $q$চাপ = বল/ক্ষেত্রফল = MLT⁻²/L² = ML⁻¹T⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$["ঢাকা ক্যান্টনমেন্ট গার্লস পাবলিক স্কুল এন্ড কলেজ", "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
@@ -46,7 +46,7 @@ iii. স্থিতিস্থাপক গুণাঙ্ক
   $q$["L³", "M⁻¹L³", "ML³", "ML⁻³"]$q$::jsonb, 3, $q$ঘনত্ব = ভর/আয়তন = M/L³ = ML⁻³$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T010$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$মানবদেহের ঘনত্ব কত?$q$, 
-  $q$["0.25 gm/cc", "0.45 gm/cc", "0.99 gm/cc", "2.60 gm/cc"]$q$::jsonb, 2, $q$মানবদেহের ঘনত্ব পানির ঘনত্বের (1 gm/cc) প্রায় সমান, প্রায় 0.99 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["0.25 gm/cc", "0.45 gm/cc", "0.99 gm/cc", "2.60 gm/cc"]$q$::jsonb, 2, $q$মানবদেহের ঘনত্ব পানির ঘনত্বের (1 gm/cc) প্রায় সমান, প্রায় 0.99 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["পাঁচবিবি নছির মন্ডল সরকারি বালিকা উচ্চ বিদ্যালয়, জয়পুরহাট"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T011$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$লোহার ঘনত্ব কোনটি?$q$, 
   $q$["7.80 gm/cc", "13.69 gm/cc", "19.30 gm/cc", "2.60 gm/cc"]$q$::jsonb, 0, $q$লোহার ঘনত্ব = 7800 kgm⁻³ অথবা 7.8 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Rajshahi", "y": 2020}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -56,7 +56,7 @@ i. বস্তুর উপাদান
 ii. বস্তুর দৈর্ঘ্য
 iii. বস্তুর তাপমাত্রা
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ঘনত্ব বস্তুর উপাদানের বৈশিষ্ট্য; তাপমাত্রা বাড়লে আয়তন বাড়ে বলে ঘনত্ব বদলায়। বস্তুর দৈর্ঘ্যের উপর ঘনত্ব নির্ভর করে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ঘনত্ব বস্তুর উপাদানের বৈশিষ্ট্য; তাপমাত্রা বাড়লে আয়তন বাড়ে বলে ঘনত্ব বদলায়। বস্তুর দৈর্ঘ্যের উপর ঘনত্ব নির্ভর করে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T013$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$কোনটি ঘনত্বের একক?$q$, 
   $q$["kgms⁻¹", "kgm²", "kgm⁻³", "kgms⁻²"]$q$::jsonb, 2, $q$ঘনত্ব = ভর/আয়তন, তাই একক kg/m³ = kgm⁻³।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dhaka", "y": 2019}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -66,7 +66,7 @@ i. ঘনত্ব বেশি সেটি ভারী
 ii. ঘনত্ব কম সেটি ভারী
 iii. ঘনত্ব কম সেটি হালকা
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ρ = m/V; আয়তন ধ্রুব হলে, m ∝ ρ। ঘনত্ব বেশি হলে ভর বেশি অর্থাৎ ভারী হবে; ঘনত্ব কম হলে ভর কম অর্থাৎ হালকা হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ρ = m/V; আয়তন ধ্রুব হলে, m ∝ ρ। ঘনত্ব বেশি হলে ভর বেশি অর্থাৎ ভারী হবে; ঘনত্ব কম হলে ভর কম অর্থাৎ হালকা হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T015$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$সম-আয়তনের নিচের কোনটির জড়তা বেশি?$q$, 
   $q$["লোহা", "সোনা", "বরফ", "রূপা"]$q$::jsonb, 1, $q$ভরই হলো জড়তার পরিমাপ। ভর = আয়তন × ঘনত্ব। তাই একই আয়তনের বস্তুর মধ্যে যার ঘনত্ব বেশি (সোনা) তার ভর তথা জড়তা বেশি হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}, {"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -87,8 +87,8 @@ iii. ঘনত্ব কম সেটি হালকা
   $q$["A", "B", "C", "D"]$q$::jsonb, 3, $q$প্লবতা, F = Vρg বা, F ∝ ρ। অর্থাৎ তরলের ঘনত্ব বেশি হলে প্লবতা বেশি হবে। আবার, চাপ, P = hρg, যা y = mx আকারের সমীকরণ, যার ঢাল m = ρg। যেহেতু নির্দিষ্ট স্থানে g ধ্রুব, তাই ঢাল m ∝ ρ। D তরলের ঢাল বেশি, তাই এর ঘনত্ব বা প্লবতাও বেশি হবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch5/MCQ-T019.png$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T020$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Buoyancy, Archimedes' principle and floating$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$বস্তুর ওজন তরলের প্লবতার চেয়ে বেশি হলে কোনটি ঘটবে?$q$, 
-  $q$["বস্তুটি তরলে সম্পূর্ণভাবে ডুবে যাবে", "বস্তুটি তরলে আংশিক ডুবে যাবে", "বস্তুটি তরলে ওজনহীন মনে হবে", "বস্তুটি তরলে ভেসে উঠবে"]$q$::jsonb, 0, $q$ওজন প্লবতার চেয়ে বেশি হলে বস্তুর উপর লব্ধি বল নিচের দিকে, তাই বস্তুটি সম্পূর্ণ ডুবে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Dinajpur", "y": 2015}, {"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-T021$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Atmospheric pressure and barometer$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
+  $q$["বস্তুটি তরলে সম্পূর্ণভাবে ডুবে যাবে", "বস্তুটি তরলে আংশিক ডুবে যাবে", "বস্তুটি তরলে ওজনহীন মনে হবে", "বস্তুটি তরলে ভেসে উঠবে"]$q$::jsonb, 0, $q$ওজন প্লবতার চেয়ে বেশি হলে বস্তুর উপর লব্ধি বল নিচের দিকে, তাই বস্তুটি সম্পূর্ণ ডুবে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}, {"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-05-MCQ-T021$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Buoyancy, Archimedes' principle and floating$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$প্লবতার মান নির্ভর করে—
 i. বস্তুর আয়তন
 ii. তরলের ঘনত্ব
@@ -128,7 +128,7 @@ iii. প্লবতা 0.98 N
 পারদস্তম্ভের উচ্চতা, h₄ = 93296/(13600 × 9.8) = 0.7 m = 70 cm$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T027$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$নির্দিষ্ট ঘনত্বের তরলের গভীরতা তিন মিটার থেকে নয় মিটার করলে চাপ কত গুণ বাড়বে?$q$, 
-  $q$["3 গুণ", "6 গুণ", "9 গুণ", "12 গুণ"]$q$::jsonb, 0, $q$P ∝ h বা, P₂/P₁ = h₂/h₁ = 9/3 বা, P₂ = 3P₁$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Cumilla", "y": 2018}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+  $q$["3 গুণ", "6 গুণ", "9 গুণ", "12 গুণ"]$q$::jsonb, 0, $q$P ∝ h বা, P₂/P₁ = h₂/h₁ = 9/3 বা, P₂ = 3P₁$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T028$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Buoyancy, Archimedes' principle and floating$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$10 m² ক্ষেত্রফলের 1টি বস্তুকে পানিতে নিমজ্জিত করা হলো। বস্তুর উপরের ও নিচের তলের গভীরতা যথাক্রমে 80 m ও 90 m। প্লবতা বলের মান কত?$q$, 
   $q$["9.8 × 10² N", "9.8 × 10³ N", "9.8 × 10⁴ N", "9.8 × 10⁵ N"]$q$::jsonb, 3, $q$উচ্চতা, h = (90 − 80) m = 10 m
@@ -136,13 +136,13 @@ iii. প্লবতা 0.98 N
 ($q$SSC-PHY-05-MCQ-T029$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$একটি বোতলে কিছু কেরোসিন আছে। যদি কেরোসিনের ঘনত্ব 800 kgm⁻³ হয়, তবে কেরোসিনের উপরিতল থেকে 75 cm নিচে চাপ কত হবে?$q$, 
   $q$["5880 Pa", "5880 N", "5880 kgm⁻³", "8580 Pa"]$q$::jsonb, 0, $q$P = hρg = 0.75 × 800 × 9.8 = 5880 Pa$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-T030$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Kinetic theory and states of matter$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-PHY-05-MCQ-T030$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$তরল পদার্থের কোনো বিন্দুতে চাপের মান নির্ভর করে—
 i. তরলের ঘনত্বের উপর
 ii. তরলের পরিমাণের উপর
 iii. তরলের উচ্চতার উপর
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$P = hρg; অর্থাৎ তরলের অভ্যন্তরে কোনো বিন্দুতে চাপ, উচ্চতা বা গভীরতা, ঘনত্ব ও উক্ত স্থানে অভিকর্ষজ ত্বরণের উপর নির্ভর করে; তরলের পরিমাণের উপর নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$P = hρg; অর্থাৎ তরলের অভ্যন্তরে কোনো বিন্দুতে চাপ, উচ্চতা বা গভীরতা, ঘনত্ব ও উক্ত স্থানে অভিকর্ষজ ত্বরণের উপর নির্ভর করে; তরলের পরিমাণের উপর নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T031$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$চিত্রে পানিপূর্ণ পাত্রে P একটি ব্লক। ব্লকের ক্ষেত্রফল A = 0.20 m², পানির ঘনত্ব ρ = 1000 kgm⁻³।
 
@@ -177,7 +177,7 @@ P = hρg = 0.5 × 800 × 9.8 = 3920 Nm⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $
   $q$100 kg ভরের কোনো একটি বস্তুর আয়তন 0.2 m³। বস্তুটি পানিতে ছেড়ে দিলে—$q$, 
   $q$["অর্ধেক নিমজ্জিত অবস্থায় ভাসবে", "আংশিক নিমজ্জিত অবস্থায় ভাসবে", "সম্পূর্ণ নিমজ্জিত অবস্থায় ভাসবে", "সম্পূর্ণ ডুবে তলদেশে স্থিত হবে"]$q$::jsonb, 0, $q$m = 100 kg, V = 0.2 m³, ঘনত্ব, ρ = m/V = 100/0.2 = 500 kgm⁻³
 ρV = ρ_wV_w বা, V_w/V = ρ/ρ_w = 500/1000 = 0.5 ∴ V_w = 0.5V
-∴ পানিতে আয়তন, V_w = বস্তুর আয়তন (V) এর 50%। এজন্য বস্তুটি অর্ধেক নিমজ্জিত অবস্থায় ভাসবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ পানিতে আয়তন, V_w = বস্তুর আয়তন (V) এর 50%। এজন্য বস্তুটি অর্ধেক নিমজ্জিত অবস্থায় ভাসবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["বসন্ত কুমারী গোপাল চন্দ্র সরকারি বালিকা উচ্চ বিদ্যালয়, হবিগঞ্জ"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T040$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Buoyancy, Archimedes' principle and floating$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$পানি ও কেরোসিনের ঘনত্বের অনুপাত 5:4। কোনো বস্তু পানিতে নিমজ্জিত অবস্থায় ভাসলে বস্তুটি কেরোসিনে—$q$, 
   $q$["সম্পূর্ণ ভেসে থাকবে", "আংশিক নিমজ্জিত অবস্থায় ভাসবে", "নিমজ্জিত অবস্থায় ভাসবে", "সম্পূর্ণ ডুবে যাবে"]$q$::jsonb, 3, $q$পানিতে সম্পূর্ণ নিমজ্জিত অবস্থায় ভাসলে বস্তুর ঘনত্ব = পানির ঘনত্ব।
@@ -207,14 +207,14 @@ iii. বস্তুর ঘনত্ব পানির ঘনত্বের 5 
   $q$পানিতে অদ্রবণীয় দুটি কঠিন পদার্থ A ও B। A এর আয়তন 1500 cc ও ভর 0.9 kg এবং B এর ঘনত্ব A এর ঘনত্বের দ্বিগুণ। (পানির ঘনত্ব 1 gm/cc এবং g = 9.8 ms⁻²)
 
 A বস্তুটিকে পানির 0.5 m গভীরে নিলে কত চাপ অনুভব করবে?$q$, 
-  $q$["4900 Pa", "2940 Pa", "2.94 Pa", "2.94 × 10⁻³ Pa"]$q$::jsonb, 0, $q$চাপ, P = hρg = 0.5 × 1000 × 9.8 = 4900 Pa$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}, {"b": "Rajshahi", "y": 2017}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["4900 Pa", "2940 Pa", "2.94 Pa", "2.94 × 10⁻³ Pa"]$q$::jsonb, 0, $q$চাপ, P = hρg = 0.5 × 1000 × 9.8 = 4900 Pa$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T047$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Buoyancy, Archimedes' principle and floating$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$পানিতে অদ্রবণীয় দুটি কঠিন পদার্থ A ও B। A এর আয়তন 1500 cc ও ভর 0.9 kg এবং B এর ঘনত্ব A এর ঘনত্বের দ্বিগুণ। (পানির ঘনত্ব 1 gm/cc এবং g = 9.8 ms⁻²)
 
 A ও B দুটি বস্তুকে পানিতে ছেড়ে দিলে—$q$, 
   $q$["A ডুবে যাবে কিন্তু B ভাসবে", "A ও B উভয়ই ডুবে যাবে", "A ও B উভয়ই ভাসবে", "A ভাসবে কিন্তু B ডুবে যাবে"]$q$::jsonb, 3, $q$ρ_A = m_A/V_A = 0.9/(1500 × 10⁻⁶) = 600 kgm⁻³, ρ_B = 2ρ_A = 1200 kgm⁻³
 পানির ঘনত্ব, ρ_w = 1000 kgm⁻³। ρ_A < ρ_w এবং ρ_B > ρ_w।
-তাই A ভাসবে ও B ডুবে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}, {"b": "Rajshahi", "y": 2017}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+তাই A ভাসবে ও B ডুবে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T048$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$কেরোসিন (ঘনত্ব 800 kgm⁻³), পানি (ঘনত্ব 1000 kgm⁻³), লোহা (ঘনত্ব 7800 kgm⁻³) এবং পারদ (ঘনত্ব 13600 kgm⁻³)।
 
@@ -262,7 +262,7 @@ iii. 100 গুণ বল পাওয়া যাবে
 ($q$SSC-PHY-05-MCQ-T056$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pascal's law and hydraulic machines$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$একটি হাইড্রোলিক প্রেসের ছোট ও বড় পিস্টনের ক্ষেত্রফল যথাক্রমে 10 cm² ও 350 cm²। ছোট পিস্টনে 100 N বল প্রয়োগ করলে বড় পিস্টনে কত বল পাওয়া যাবে?$q$, 
   $q$["20 N", "3500 N", "5000 N", "10000 N"]$q$::jsonb, 1, $q$F₂/F₁ = A₂/A₁ বা, F₂/100 = 350/10 = 35
-∴ F₂ = 35 × 100 = 3500 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+∴ F₂ = 35 × 100 = 3500 N$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T057$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pascal's law and hydraulic machines$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$চিত্রে একটি হাইড্রোলিক যন্ত্রের পিস্টন 1 এর ব্যাস d₁ = 1 cm এবং পিস্টন 2 এর ব্যাস d₂ = 2 cm।
 
@@ -293,7 +293,7 @@ iii. বায়ুর চাপ তত হ্রাস পায়
 ($q$SSC-PHY-05-MCQ-T062$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Atmospheric pressure and barometer$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 62, $q$mcq$q$, 
   $q$বায়ুচাপ পরিমাপের যন্ত্রের নাম কী?$q$, 
   $q$["থার্মোমিটার", "ব্যারোমিটার", "ম্যানোমিটার", "সিসমোমিটার"]$q$::jsonb, 1, $q$ব্যারোমিটার হলো বায়ুচাপ মাপার যন্ত্র; ম্যানোমিটার গ্যাসের চাপ এবং সিসমোমিটার ভূমিকম্প মাপার যন্ত্র।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-T063$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 63, $q$mcq$q$, 
+($q$SSC-PHY-05-MCQ-T063$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Atmospheric pressure and barometer$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$পৃথিবীর পৃষ্ঠে প্রতি বর্গমিটারে বায়ুর চাপ কত?$q$, 
   $q$["10⁴ N", "10⁵ N", "10⁶ N", "10⁷ N"]$q$::jsonb, 1, $q$বায়ুমণ্ডলীয় চাপ ≈ 1.013 × 10⁵ Pa, অর্থাৎ প্রতি বর্গমিটারে প্রায় 10⁵ N বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$["ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T064$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Atmospheric pressure and barometer$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
