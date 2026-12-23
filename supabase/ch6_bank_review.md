@@ -127,3 +127,22 @@ Citations that are blurred in the scan were left out. So were boards that look l
 - **T013**: a board name is printed, but the year is blurred, so none is given. The same goes for the citations of T002.
 - **T011, T013, T020**: short wording clarifications only.
 - **G152** (Q10): the bank's options round the triple point of water to 273 K; the book prints 273.16 K.
+
+## Short questions (bank_ssc_physics_ch6_sq.sql)
+
+- **Source:** the guide book only. The 2025 test-paper book has no Chapter 6 short-question section (only CQs and MCQs), and the 2026 test-paper book has no Chapter 6.
+- **Count:** 128 short questions; 49 carry board or school tags.
+- **Repeats:** 42 questions in the knowledge and comprehension sections ask the same thing as an earlier short question (for example "আপেক্ষিক তাপ কী?" and "আপেক্ষিক তাপ বলতে কী বুঝ?"). Each is kept once, with every board and school tag combined onto it.
+- **Ids:** SSC-PHY-06-SQ-G0nn are the textbook exercise questions, G1nn the guide's short-answer section, G2nn its knowledge (জ্ঞানমূলক) questions and G3nn its comprehension (অনুধাবনমূলক) questions.
+- **Corrections and notes:**
+  - **G012** (Exercise math question 2): The book's working writes γΔT = 1.00001 × 10⁻⁵ (a misprint for 1 × 10⁻⁵); the result, 0.238 °C, is the same.
+  - **G013** (Exercise math question 3): The book's numbers (1 g of iron heating 1 L of water by 15 °C) give 140045 °C, which is not physically possible; the working is kept as the book prints it.
+  - **G114** (Short question 14): The guide gives the triple point as 0 °C or 273 K; the answer uses the exact value, 273.16 K (about 0.01 °C).
+  - **G130** (Short question 30): The guide says the rails heat up only from friction with the wheels; the answer also names the sun's heat, the main cause.
+  - **G138** (Short question 38): The question gives β = 33.1 × 10⁻⁶ °C⁻¹ but the guide's working uses 33.4 × 10⁻⁶ (answer 1.7535 × 10⁻⁴ m²); redone with 33.1, giving 1.738 × 10⁻⁴ m².
+  - **G184** (Short question 84): The guide only heats the ice from −5 °C to 0 °C (21000 J) and leaves out the melting; the answer adds the latent heat, giving 689000 J.
+  - **G217** (Knowledge question 17): The guide gives সংনম্যতা (compressibility) as the other name, which is a different quantity; the answer uses ঘন প্রসারণ সহগ (cubical expansion coefficient).
+  - **G233** (Knowledge question 33): The guide calls the thermocouple 'a process'; reworded as the two-metal device it is.
+  - **G329** (Comprehension question 29): The guide's question says a gas's 'melting point' rises under pressure; reworded to the liquefaction (boiling) temperature, which is what its answer explains.
+  - **G331** (Comprehension question 31): Two of the guide's three differences are wrong (it says evaporation cools vapour into liquid, and that molecules leave the surface only in evaporation); the answer keeps its first, correct difference and adds the standard ones.
+  - **G332** (Comprehension question 32): The guide ends with 'raising the pressure lowers the boiling point'; corrected to lowering the pressure.
