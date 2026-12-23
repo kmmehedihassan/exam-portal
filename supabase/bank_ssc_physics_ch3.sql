@@ -1,6 +1,7 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 3 — বল (Force): MCQs and short questions
 --  117 MCQs and 62 short questions from the 2026 and 2025 test-paper books; questions found in both books are kept once.
+--  156 MCQs and 126 short questions from a guide book; a question the bank already had is not added again, its board and school names go to the kept question.
 --  The CQs are in the bank_ssc_physics_ch3_cq_part files.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -8,7 +9,7 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-PHY-03-MCQ-001$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 1, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-001$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 1, $q$mcq$q$, 
   $q$নিউটনের গতির প্রথম সূত্র থেকে কোন দুটি বিষয়ের ধারণা পাওয়া যায়?$q$, 
   $q$["বল ও জড়তা", "বল ও ভরবেগ", "জড়তা ও ভরবেগ", "জড়তা ও শক্তি"]$q$::jsonb, 0, $q$প্রথম সূত্র: বাহ্যিক বল প্রয়োগ না করলে স্থির বস্তু স্থিরই থাকে এবং গতিশীল বস্তু সমবেগে সরল পথে চলতে থাকে।
 
@@ -22,19 +23,19 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 তাই আদিবেগ = শেষবেগ, অর্থাৎ $u=v$।
 
 $F=ma$ হলো নিউটনের গতির দ্বিতীয় সূত্র।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-003$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 3, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-003$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$কোনটি দ্বারা জড়তা পরিমাপ করা হয়?$q$, 
   $q$["স্পর্শ বল", "অস্পর্শ বল", "ভর", "ওজন"]$q$::jsonb, 2, $q$বস্তুর ভর যত বেশি, তার অবস্থার পরিবর্তন ঘটানো তত কঠিন। তাই ভর হলো জড়তার পরিমাপ।
 
-![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Chattogram", "y": 2019}, {"b": "Chattogram", "y": 2016}, {"b": "Chattogram", "y": 2015}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-004$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 4, $q$mcq$q$, 
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Chattogram", "y": 2019}, {"b": "Chattogram", "y": 2016}, {"b": "Chattogram", "y": 2015}, {"b": "Dinajpur", "y": 2016}, {"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-004$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$চলন্ত বাস ব্রেক কষলে যাত্রীরা সামনের দিকে ঝুঁকে পড়ে কেন?$q$, 
   $q$["স্থিতি জড়তার জন্য", "গতি জড়তার জন্য", "ভরের জন্য", "কৌণিক জড়তার জন্য"]$q$::jsonb, 1, $q$বাস চলার সময় যাত্রীর পুরো শরীর বাসের বেগে গতিশীল থাকে। ব্রেক কষলে বাসের সাথে লেগে থাকা শরীরের নিচের অংশ থেমে যায়।
 
 কিন্তু গতি জড়তার কারণে উপরের অংশ সামনে এগিয়ে যেতে চায়। তাই যাত্রী সামনে ঝুঁকে পড়ে।
 
-![চিত্র](samples/ch3/ill-busbrake.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বসন্ত কুমারী গোপাল চন্দ্র সরকারি বালিকা উচ্চ বিদ্যালয়, হবিগঞ্জ", "মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-005$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 5, $q$mcq$q$, 
+![চিত্র](samples/ch3/ill-busbrake.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বসন্ত কুমারী গোপাল চন্দ্র সরকারি বালিকা উচ্চ বিদ্যালয়, হবিগঞ্জ", "মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-005$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$বলের সংজ্ঞা পাওয়া যায় নিউটনের কোন সূত্র থেকে?$q$, 
   $q$["প্রথম গতিসূত্র", "দ্বিতীয় গতিসূত্র", "তৃতীয় গতিসূত্র", "মহাকর্ষ সূত্র"]$q$::jsonb, 0, $q$প্রথম সূত্র অনুসারে বাহ্যিক বল ছাড়া বস্তুর স্থিতি বা গতির অবস্থা বদলায় না। অর্থাৎ যা অবস্থার পরিবর্তন ঘটায় বা ঘটাতে চায়, তা-ই বল।
 
@@ -60,7 +61,7 @@ $p$ সমান হওয়ায় যার ভর কম, তার গত
 দুটি বস্তু পরস্পরের সংস্পর্শে না থাকলে ঘর্ষণ বল সৃষ্টি হয় না। বাকি তিনটি বল সংস্পর্শ ছাড়াই কাজ করে।
 
 ![চিত্র](samples/ch3/ill-contact.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 9, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$প্রকৃতিতে বিদ্যমান মৌলিক বল কয়টি?$q$, 
   $q$["২টি", "৩টি", "৪টি", "৫টি"]$q$::jsonb, 2, $q$প্রকৃতিতে মৌলিক বল ৪টি:
 
@@ -70,17 +71,17 @@ $p$ সমান হওয়ায় যার ভর কম, তার গত
 4. সবল নিউক্লিয় বল
 
 ![চিত্র](samples/ch3/ill-four.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 10, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$বিদ্যুৎ চৌম্বকীয় বল মাধ্যাকর্ষণ শক্তির তুলনায় কতগুণ শক্তিশালী?$q$, 
-  $q$["$10^{36}$", "$10^{39}$", "$10^{63}$", "$10^{93}$"]$q$::jsonb, 0, $q$মহাকর্ষ বলের মান 1 ধরলে তড়িৎ চৌম্বক বলের আপেক্ষিক মান $10^{36}$। অর্থাৎ তড়িৎ চৌম্বক বল মহাকর্ষ বলের চেয়ে $10^{36}$ গুণ শক্তিশালী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 11, $q$mcq$q$, 
+  $q$["$10^{36}$", "$10^{39}$", "$10^{63}$", "$10^{93}$"]$q$::jsonb, 0, $q$মহাকর্ষ বলের মান 1 ধরলে তড়িৎ চৌম্বক বলের আপেক্ষিক মান $10^{36}$। অর্থাৎ তড়িৎ চৌম্বক বল মহাকর্ষ বলের চেয়ে $10^{36}$ গুণ শক্তিশালী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$সবলতার উপর ভিত্তি করে নিচের কোনটি সঠিক?$q$, 
   $q$["বিদ্যুৎ চৌম্বকীয় > সবল নিউক্লিয় > দুর্বল নিউক্লিয় > মহাকর্ষ", "সবল নিউক্লিয় > বিদ্যুৎ চৌম্বকীয় > দুর্বল নিউক্লিয় > মহাকর্ষ", "মহাকর্ষ > দুর্বল নিউক্লিয় > সবল নিউক্লিয় > বিদ্যুৎ চৌম্বকীয়", "দুর্বল নিউক্লিয় > মহাকর্ষ > বিদ্যুৎ চৌম্বকীয় > সবল নিউক্লিয়"]$q$::jsonb, 1, $q$চারটি মৌলিক বলের মধ্যে সবল নিউক্লিয় বল সবচেয়ে শক্তিশালী এবং মহাকর্ষ বল সবচেয়ে দুর্বল।
 
 সবলতার ক্রম: সবল নিউক্লিয় > বিদ্যুৎ চৌম্বকীয় > দুর্বল নিউক্লিয় > মহাকর্ষ
 
 ![চিত্র](samples/ch3/ill-four.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-012$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 12, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-012$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$গ্যালাক্সির ভিতর নক্ষত্ররা ঘুরপাক খায় কোন বলের জন্য?$q$, 
   $q$["সবল নিউক্লিয় বল", "দুর্বল নিউক্লিয় বল", "তাড়িত চৌম্বক বল", "মহাকর্ষ বল"]$q$::jsonb, 3, $q$ভরের কারণে দুটি বস্তুর মধ্যে যে আকর্ষণ বল কাজ করে, তা মহাকর্ষ বল। এর পাল্লা অসীম।
 
@@ -92,16 +93,16 @@ $p$ সমান হওয়ায় যার ভর কম, তার গত
   $q$["ঘর্ষণ বল", "প্রতিক্রিয়া বল", "বিদ্যুৎ চুম্বকীয় বল", "সাম্যতাবিহীন বল"]$q$::jsonb, 2, $q$যেসব বল অন্য কোনো বল থেকে তৈরি হয় না, সেগুলো মৌলিক বল। মৌলিক বল চারটি: মহাকর্ষ বল, বিদ্যুৎ চুম্বকীয় বল, দুর্বল নিউক্লিয় বল ও সবল নিউক্লিয় বল।
 
 ঘর্ষণ বল ও প্রতিক্রিয়া বল মূলত বিদ্যুৎ চুম্বকীয় বল থেকেই সৃষ্টি হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-015$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 14, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-015$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$সবল নিউক্লিয় বলের পাল্লা কত?$q$, 
   $q$["$10^{-10}\\ \\text{m}$", "$10^{-12}\\ \\text{m}$", "$10^{-15}\\ \\text{m}$", "$10^{-18}\\ \\text{m}$"]$q$::jsonb, 2, $q$সবল নিউক্লিয় বল নিউক্লিয়াসের ভিতরে প্রোটন ও নিউট্রনকে আটকে রাখে। এর পাল্লা নিউক্লিয়াসের আকারের সমান, প্রায় $10^{-15}\ \text{m}$।
 
 দুর্বল নিউক্লিয় বলের পাল্লা প্রায় $10^{-18}\ \text{m}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Sylhet", "y": 2024}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$নিচের কোনটি সবচেয়ে দুর্বল বল?$q$, 
   $q$["দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল", "মহাকর্ষ বল", "তড়িৎ চৌম্বকীয় বল"]$q$::jsonb, 2, $q$চারটি মৌলিক বলের মধ্যে মহাকর্ষ বল সবচেয়ে দুর্বল। তড়িৎ চৌম্বক বল এর চেয়ে $10^{36}$ গুণ শক্তিশালী।
 
-নামে "দুর্বল" হলেও দুর্বল নিউক্লিয় বল মহাকর্ষ বলের চেয়ে অনেক শক্তিশালী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Dinajpur", "y": 2015}, {"b": "Jashore", "y": 2020}, {"b": "Rajshahi", "y": 2015}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+নামে "দুর্বল" হলেও দুর্বল নিউক্লিয় বল মহাকর্ষ বলের চেয়ে অনেক শক্তিশালী।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Dinajpur", "y": 2015}, {"b": "Jashore", "y": 2020}, {"b": "Rajshahi", "y": 2015}, {"b": "Barishal", "y": 2015}, {"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$নিচের কোন বল আকর্ষণ-বিকর্ষণ দু’টোই করতে পারে?$q$, 
   $q$["সবল নিউক্লিয় বল", "দুর্বল নিউক্লিয় বল", "বিদ্যুৎ চুম্বকীয় বল", "মহাকর্ষ বল"]$q$::jsonb, 2, $q$বিদ্যুৎ চুম্বকীয় বল আধানের উপর কাজ করে। সমধর্মী আধান পরস্পরকে বিকর্ষণ করে এবং বিপরীতধর্মী আধান পরস্পরকে আকর্ষণ করে।
@@ -109,60 +110,60 @@ $p$ সমান হওয়ায় যার ভর কম, তার গত
 একইভাবে চুম্বকের সমমেরু বিকর্ষণ করে এবং বিপরীত মেরু আকর্ষণ করে। মহাকর্ষ বল সব সময় আকর্ষণ করে।
 
 ![চিত্র](samples/ch3/ill-magnet.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-018$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 17, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-018$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$দুর্বল নিউক্লিয় বলের পাল্লা কত?$q$, 
-  $q$["$10^{-15}\\ \\text{m}$", "$10^{-18}\\ \\text{m}$", "$10^{12}\\ \\text{m}$", "$10^{36}\\ \\text{m}$"]$q$::jsonb, 1, $q$দুর্বল নিউক্লিয় বল খুব অল্প দূরত্বে কাজ করে। এর পাল্লা প্রায় $10^{-18}\ \text{m}$, যা সবল নিউক্লিয় বলের পাল্লার ($10^{-15}\ \text{m}$) চেয়েও ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "চট্টগ্রাম আইডিয়াল হাই স্কুল", "সিলেট ক্যাডেট কলেজ", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-020$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 18, $q$mcq$q$, 
+  $q$["$10^{-15}\\ \\text{m}$", "$10^{-18}\\ \\text{m}$", "$10^{12}\\ \\text{m}$", "$10^{36}\\ \\text{m}$"]$q$::jsonb, 1, $q$দুর্বল নিউক্লিয় বল খুব অল্প দূরত্বে কাজ করে। এর পাল্লা প্রায় $10^{-18}\ \text{m}$, যা সবল নিউক্লিয় বলের পাল্লার ($10^{-15}\ \text{m}$) চেয়েও ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "চট্টগ্রাম আইডিয়াল হাই স্কুল", "সিলেট ক্যাডেট কলেজ", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম", "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, খুলনা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-020$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$নিউক্লিয়াসের ভিতরে প্রোটন ও নিউট্রনের মধ্যে কোন বল কাজ করে?$q$, 
   $q$["বিদ্যুৎ চৌম্বকীয় বল", "মহাকর্ষ বল", "দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল"]$q$::jsonb, 3, $q$সমধর্মী আধান হওয়ায় প্রোটনগুলো পরস্পরকে প্রবল বলে বিকর্ষণ করে। সবল নিউক্লিয় বল এ বিকর্ষণকে ছাপিয়ে প্রোটন ও নিউট্রনকে একসাথে আটকে রাখে।
 
 ![চিত্র](samples/ch3/ill-nucleus.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-021$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-021$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$সূর্য থেকে আলো ও তাপ তৈরি হয় কোন বল দিয়ে?$q$, 
   $q$["মহাকর্ষ বল", "বিদ্যুৎ চৌম্বক বল", "দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল"]$q$::jsonb, 3, $q$সূর্যের কেন্দ্রে হাইড্রোজেন নিউক্লিয়াসগুলো মিলে হিলিয়াম তৈরি হয়। একে নিউক্লিয় ফিউশন বলে।
 
 নিউক্লিয়াসগুলো একত্রে জুড়ে থাকে সবল নিউক্লিয় বলের কারণে। এ বিক্রিয়ায় যে শক্তি বের হয়, তা-ই সূর্যের আলো ও তাপ।
 
-![চিত্র](samples/ch3/ill-sun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-022$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 20, $q$mcq$q$, 
+![চিত্র](samples/ch3/ill-sun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-022$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$কোন বলের লব্ধি শূন্য হয়?$q$, 
   $q$["সাম্যবল", "অসাম্য বল", "স্পর্শবল", "অস্পর্শ বল"]$q$::jsonb, 0, $q$দুই বা তার বেশি বল একে অপরের বিপরীতে ক্রিয়া করে লব্ধি শূন্য করে দিলে তাদেরকে সাম্য বল বলে।
 
 যেমন— টেবিলের উপর স্থির বইয়ের ওজন ও টেবিলের প্রতিক্রিয়া বল।
 
 ![চিত্র](samples/ch3/ill-book.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-023$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-023$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$সমআয়তনের নিচের কোনটির জড়তা বেশি?$q$, 
   $q$["লোহা", "সোনা", "বরফ", "রূপা"]$q$::jsonb, 1, $q$জড়তা ভরের উপর নির্ভর করে। আয়তন সমান হলে যার ঘনত্ব বেশি, তার ভর বেশি।
 
-চারটির মধ্যে সোনার ঘনত্ব সবচেয়ে বেশি (প্রায় $19300\ \text{kg}\,\text{m}^{-3}$)। তাই সোনার ভর ও জড়তা সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 22, $q$mcq$q$, 
+চারটির মধ্যে সোনার ঘনত্ব সবচেয়ে বেশি (প্রায় $19300\ \text{kg}\,\text{m}^{-3}$)। তাই সোনার ভর ও জড়তা সবচেয়ে বেশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$একটি ড্রাম সুষম ঢালু রাস্তা দিয়ে গড়িয়ে চললে নিচের কোনটি ঘটবে?$q$, 
   $q$["ভরবেগের পরিবর্তনের হার একই থাকবে", "কোনো প্রকার ঘর্ষণ বল থাকবে না", "ত্বরণ ক্রমাগত বৃদ্ধি পাবে", "বল ক্রমাগত হ্রাস পাবে"]$q$::jsonb, 0, $q$রাস্তার ঢাল সুষম হওয়ায় ড্রামের উপর ঢাল বরাবর কার্যকর বল ধ্রুব থাকে।
 
 নিউটনের দ্বিতীয় সূত্র অনুসারে ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক। বল ধ্রুব বলে ভরবেগের পরিবর্তনের হারও একই থাকে।
 
 ![চিত্র](samples/ch3/ill-drum.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$ভরবেগের মাত্রা কোনটি?$q$, 
   $q$["$MLT$", "$ML^{-1}T$", "$MLT^{-1}$", "$ML^{-1}T^{-1}$"]$q$::jsonb, 2, $q$ভরবেগ = ভর × বেগ
 
 ভরের মাত্রা $M$ এবং বেগের মাত্রা $LT^{-1}$।
 
 $\therefore$ ভরবেগের মাত্রা $=MLT^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}, {"b": "Cumilla", "y": 2016}, {"b": "Cumilla", "y": 2015}, {"b": "Rajshahi", "y": 2016}, {"b": "Jashore", "y": 2016}, {"b": "Jashore", "y": 2015}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-026$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-026$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$$2\ \text{ms}^{-1}$ বেগে গতিশীল $10\ \text{kg}$ ভরের কোনো বস্তুর উপর বল প্রয়োগ করলে এর ত্বরণ $2\ \text{ms}^{-2}$ হলো। $2\ \text{s}$ পর এর ভরবেগের পরিবর্তন কত হবে?$q$, 
   $q$["$0\\ \\text{kg}\\,\\text{ms}^{-1}$", "$20\\ \\text{kg}\\,\\text{ms}^{-1}$", "$40\\ \\text{kg}\\,\\text{ms}^{-1}$", "$60\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 2, $q$শেষবেগ, $v=u+at=2+2\times 2=6\ \text{ms}^{-1}$
 
 ভরবেগের পরিবর্তন $=m(v-u)=10\times (6-2)=40\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$ভরবেগের একক কোনটি?$q$, 
   $q$["$\\text{kg}\\,\\text{m}$", "$\\text{kg}\\,\\text{ms}^{-1}$", "$\\text{kg}\\,\\text{m}^2\\text{s}^{-1}$", "$\\text{kg}\\,\\text{ms}^{-2}$"]$q$::jsonb, 1, $q$ভরবেগ = ভর × বেগ
 
 ভরের একক $\text{kg}$ এবং বেগের একক $\text{ms}^{-1}$। তাই ভরবেগের একক $\text{kg}\,\text{ms}^{-1}$।
 
 $\text{kg}\,\text{ms}^{-2}$ হলো বলের একক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-028$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-028$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$$20\ \text{ms}^{-1}$ বেগে একটি $50\ \text{g}$ ভরের টেনিস বল নিক্ষেপ করলে এটি দেওয়ালে ধাক্কা খেয়ে একই বেগে বিপরীত দিকে ফিরে আসে। বলটির ভরবেগের পরিবর্তনের মান কত?$q$, 
   $q$["$0\\ \\text{kg}\\,\\text{ms}^{-1}$", "$1\\ \\text{kg}\\,\\text{ms}^{-1}$", "$2\\ \\text{kg}\\,\\text{ms}^{-1}$", "$20\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 2, $q$ভর, $m=50\ \text{g}=0.05\ \text{kg}$
 
@@ -171,39 +172,39 @@ $\text{kg}\,\text{ms}^{-2}$ হলো বলের একক।$q$, $q$$q$, $q$[
 ভরবেগের পরিবর্তন $=mv-mu=0.05\times 20-0.05\times (-20)=2\ \text{kg}\,\text{ms}^{-1}$
 
 ![চিত্র](samples/ch3/ill-ballwall.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-029$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-029$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$$10\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $1500\ \text{N}$ বল $0.15\ \text{s}$ সময়ব্যাপী কাজ করে। বস্তুর ভরবেগের পরিবর্তন কত হবে?$q$, 
   $q$["$100\\ \\text{kg}\\,\\text{ms}^{-1}$", "$225\\ \\text{kg}\\,\\text{ms}^{-1}$", "$10000\\ \\text{kg}\\,\\text{ms}^{-1}$", "$15000\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 1, $q$ভরবেগের পরিবর্তন = বলের ঘাত
 
 $=F\times t=1500\times 0.15=225\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা", "সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা", "রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "নোয়াখালী জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$$1500\ \text{kg}$ ভরের একটি গাড়ি $72\ \text{kmh}^{-1}$ বেগে গতিশীল হলে এর ভরবেগ কত হবে?$q$, 
   $q$["$1.08\\times 10^5\\ \\text{kg}\\,\\text{ms}^{-1}$", "$3\\times 10^4\\ \\text{kg}\\,\\text{ms}^{-1}$", "$300\\ \\text{kg}\\,\\text{ms}^{-1}$", "$75\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 1, $q$বেগ, $v=72\ \text{kmh}^{-1}=\frac{72\times 1000}{3600}=20\ \text{ms}^{-1}$
 
 ভরবেগ, $p=mv=1500\times 20=3\times 10^4\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 29, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$একটি বস্তুর উপর $100\ \text{N}$ বল কত সময়ব্যাপী ক্রিয়া করলে বস্তুটির ভরবেগের পরিবর্তন $10\ \text{kg}\,\text{ms}^{-1}$ হবে?$q$, 
   $q$["0.1 সেকেন্ড", "1 সেকেন্ড", "10 সেকেন্ড", "90 সেকেন্ড"]$q$::jsonb, 0, $q$ভরবেগের পরিবর্তন = বল × সময়
 
 $\therefore t=\frac{\Delta p}{F}=\frac{10}{100}=0.1\ \text{s}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$$4\ \text{kg}$ ও $6\ \text{kg}$ ভরের দুইটি বস্তু যথাক্রমে $10\ \text{ms}^{-1}$ ও $5\ \text{ms}^{-1}$ বেগে একই দিকে গতিশীল। ধাক্কা খাওয়ার পর বস্তু দুটি যুক্ত অবস্থায় থাকলে যুক্ত বস্তুর বেগ কত?$q$, 
   $q$["$4\\ \\text{ms}^{-1}$", "$10\\ \\text{ms}^{-1}$", "$7\\ \\text{ms}^{-1}$", "$6\\ \\text{ms}^{-1}$"]$q$::jsonb, 2, $q$ভরবেগের সংরক্ষণ সূত্র অনুসারে, $m_1u_1+m_2u_2=(m_1+m_2)v$
 
-$\therefore v=\frac{4\times 10+6\times 5}{4+6}=\frac{70}{10}=7\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 31, $q$mcq$q$, 
+$\therefore v=\frac{4\times 10+6\times 5}{4+6}=\frac{70}{10}=7\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$কোনো নির্দিষ্ট বস্তুর বেগের মান পরিবর্তিত হয়ে দ্বিগুণ হলে এর ভরবেগের পরিবর্তন কীরূপ হবে?$q$, 
   $q$["অপরিবর্তিত থাকবে", "অর্ধেক হবে", "চারগুণ হবে", "দ্বিগুণ হবে"]$q$::jsonb, 3, $q$ভরবেগ, $p=mv$। নির্দিষ্ট বস্তুর ভর $m$ ধ্রুব, তাই $p\propto v$।
 
 অতএব, বেগ দ্বিগুণ হলে ভরবেগও দ্বিগুণ হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$["ঢাকা ক্যান্টনমেন্ট গার্লস পাবলিক স্কুল এন্ড কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-035$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-035$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$বস্তুর ভরবেগের পরিবর্তনের হার তার উপর প্রযুক্ত বলের—$q$, 
   $q$["ব্যস্তানুপাতিক", "বর্গের সমানুপাতিক", "সমানুপাতিক", "বর্গের ব্যস্তানুপাতিক"]$q$::jsonb, 2, $q$নিউটনের গতির দ্বিতীয় সূত্র: বস্তুর ভরবেগের পরিবর্তনের হার তার উপর প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে ক্রিয়া করে, ভরবেগের পরিবর্তনও সেদিকে ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 33, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$নিউটনের কোন সূত্র থেকে বল পরিমাপ করা যায়?$q$, 
   $q$["মহাকর্ষ সূত্র", "নিউটনের প্রথম সূত্র", "নিউটনের দ্বিতীয় সূত্র", "নিউটনের তৃতীয় সূত্র"]$q$::jsonb, 2, $q$নিউটনের দ্বিতীয় সূত্র থেকে পাওয়া যায় $F=ma$। বস্তুর ভর ও ত্বরণ জানা থাকলে এ সমীকরণ থেকে বলের মান বের করা যায়।
 
-প্রথম সূত্র থেকে বলের শুধু ধারণা বা সংজ্ঞা পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}, {"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+প্রথম সূত্র থেকে বলের শুধু ধারণা বা সংজ্ঞা পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}, {"b": "Dhaka", "y": 2017}, {"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-037$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$X অক্ষে বল ($F$) এবং Y অক্ষে ত্বরণ ($a$) স্থাপন করলে কোন লেখচিত্রটি এদের মধ্যে সম্পর্ক সঠিকভাবে প্রকাশ করে?$q$, 
   $q$["চিত্র ক", "চিত্র খ", "চিত্র গ", "চিত্র ঘ"]$q$::jsonb, 1, $q$নির্দিষ্ট ভরের বস্তুর জন্য $F=ma$, অর্থাৎ $a=\frac{1}{m}F$।
@@ -211,26 +212,26 @@ $\therefore v=\frac{4\times 10+6\times 5}{4+6}=\frac{70}{10}=7\ \text{ms}^{-1}$$
 $m$ ধ্রুব হওয়ায় $a\propto F$। এটি $y=mx$ আকারের সমীকরণ, যার লেখচিত্র মূলবিন্দুগামী সরলরেখা।
 
 X অক্ষে $F$ এবং Y অক্ষে $a$ আছে শুধু চিত্র খ-এর সরলরেখায়।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-037.png$q$, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-038$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-038$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$চিত্রে $1.2\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর বল প্রয়োগ করায় $10\ \text{s}$ পর এর বেগ $20\ \text{ms}^{-1}$ হয়। ঘর্ষণ বল $0.6\ \text{N}$ হলে প্রযুক্ত বল কত?$q$, 
   $q$["$0.3\\ \\text{N}$", "$1.8\\ \\text{N}$", "$2.4\\ \\text{N}$", "$3\\ \\text{N}$"]$q$::jsonb, 3, $q$ত্বরণ, $a=\frac{v-u}{t}=\frac{20-0}{10}=2\ \text{ms}^{-2}$
 
 প্রযুক্ত বল − ঘর্ষণ বল $=ma$
 
 $\therefore F=f+ma=0.6+1.2\times 2=3\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-038.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-039$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-039$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$গতিশীল বস্তুর ক্ষেত্রে লব্ধি বল শূন্য হলে বস্তু কোন অবস্থায় থাকবে?$q$, 
   $q$["বেগ কমতে থাকবে", "বেগ বাড়তে থাকবে", "সমবেগে থাকবে", "সমত্বরণে থাকবে"]$q$::jsonb, 2, $q$$F=ma$ অনুসারে লব্ধি বল শূন্য হলে ত্বরণ শূন্য হয়। ত্বরণ শূন্য হলে বেগের মান বা দিক কোনোটিই বদলায় না।
 
-তাই গতিশীল বস্তুটি সমবেগে চলতে থাকবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 37, $q$mcq$q$, 
+তাই গতিশীল বস্তুটি সমবেগে চলতে থাকবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$একটি তলে রাখা $8\ \text{kg}$ ভরের কোনো বস্তুর উপর $30\ \text{N}$ বল প্রয়োগ করায় বস্তুটি $3\ \text{ms}^{-2}$ ত্বরণ লাভ করে। বস্তু ও তলের মধ্যকার ঘর্ষণ বল কত নিউটন?$q$, 
   $q$["0", "6", "24", "54"]$q$::jsonb, 1, $q$লব্ধি বল, $ma=8\times 3=24\ \text{N}$
 
 লব্ধি বল = প্রযুক্ত বল − ঘর্ষণ বল
 
 $\therefore$ ঘর্ষণ বল $=30-24=6\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$একটি বস্তুর ভর $2\ \text{kg}$ এবং আদিবেগ $5\ \text{ms}^{-1}$। $3\ \text{s}$ পর বস্তুটির বেগ $8\ \text{ms}^{-1}$ হলে বস্তুর উপর প্রযুক্ত বল কত নিউটন হবে?$q$, 
   $q$["1", "2", "3", "4"]$q$::jsonb, 1, $q$ত্বরণ, $a=\frac{v-u}{t}=\frac{8-5}{3}=1\ \text{ms}^{-2}$
 
@@ -247,26 +248,26 @@ $\therefore T=m(g+a)=3\times (9.8+2)=35.4\ \text{N}$
   $q$["বল", "ত্বরণ", "সরণ", "বেগ"]$q$::jsonb, 0, $q$ভরবেগ-সময় গ্রাফের ঢাল $=\frac{\text{ভরবেগের পরিবর্তন}}{\text{সময়}}$, অর্থাৎ ভরবেগের পরিবর্তনের হার।
 
 নিউটনের দ্বিতীয় সূত্র অনুসারে ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমান। তাই ঢালটি বল নির্দেশ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কালেক্টরেট স্কুল অ্যান্ড কলেজ, রংপুর", "রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 41, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$$500\ \text{g}$ ভরের একটি বস্তুর উপর $5\ \text{N}$ বল প্রয়োগ করা হলে এর ত্বরণ কত হবে?$q$, 
   $q$["$0.01\\ \\text{ms}^{-2}$", "$2.5\\ \\text{ms}^{-2}$", "$10\\ \\text{ms}^{-2}$", "$100\\ \\text{ms}^{-2}$"]$q$::jsonb, 2, $q$ভর, $m=500\ \text{g}=0.5\ \text{kg}$
 
 ত্বরণ, $a=\frac{F}{m}=\frac{5}{0.5}=10\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}, {"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 42, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$$10\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $200\ \text{N}$ বল $20\ \text{s}$ যাবৎ প্রয়োগ করা হলো। $20\ \text{s}$ পর বেগ কত?$q$, 
   $q$["$20\\ \\text{ms}^{-1}$", "$200\\ \\text{ms}^{-1}$", "$400\\ \\text{ms}^{-1}$", "$400\\ \\text{ms}^{-2}$"]$q$::jsonb, 2, $q$ত্বরণ, $a=\frac{F}{m}=\frac{200}{10}=20\ \text{ms}^{-2}$
 
 $20\ \text{s}$ পর বেগ, $v=u+at=0+20\times 20=400\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-046$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 43, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-046$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$চিত্রের বস্তুটিতে কার্যকর ত্বরণের মান ও দিক কেমন হবে?$q$, 
   $q$["$5\\ \\text{ms}^{-2}$ ডান দিকে", "$4\\ \\text{ms}^{-2}$ বাম দিকে", "$1\\ \\text{ms}^{-2}$ ডান দিকে", "$9\\ \\text{ms}^{-2}$ ডান দিকে"]$q$::jsonb, 2, $q$কার্যকর বল, $F=100-80=20\ \text{N}$, ডান দিকে।
 
 কার্যকর ত্বরণ, $a=\frac{F}{m}=\frac{20}{20}=1\ \text{ms}^{-2}$, ডান দিকে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-046.png$q$, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 44, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$বলের মাত্রা কোনটি?$q$, 
   $q$["$ML^{-1}T^2$", "$MLT^{-2}$", "$ML^{-1}T^{-1}$", "$MLT^{-1}$"]$q$::jsonb, 1, $q$বল = ভর × ত্বরণ = ভর × $\frac{\text{সরণ}}{(\text{সময়})^2}$
 
-$\therefore$ বলের মাত্রা $=\frac{ML}{T^2}=MLT^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}, {"b": "Chattogram", "y": 2020}, {"b": "Chattogram", "y": 2016}, {"b": "Barishal", "y": 2016}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ", "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "বর্ডার গার্ড পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+$\therefore$ বলের মাত্রা $=\frac{ML}{T^2}=MLT^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}, {"b": "Chattogram", "y": 2020}, {"b": "Chattogram", "y": 2016}, {"b": "Barishal", "y": 2016}, {"b": "Rajshahi", "y": 2015}, {"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ", "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "বর্ডার গার্ড পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-048$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$অভিকর্ষজ ত্বরণ $g$ এর মান কোথায় সবচেয়ে বেশি?$q$, 
   $q$["বিষুব অঞ্চলে", "মেরু অঞ্চলে", "সমুদ্র সমতলে", "ক্রান্তীয় অঞ্চলে"]$q$::jsonb, 1, $q$ভূপৃষ্ঠে $g=\frac{GM}{R^2}$, অর্থাৎ $g\propto\frac{1}{R^2}$।
@@ -274,26 +275,26 @@ $\therefore$ বলের মাত্রা $=\frac{ML}{T^2}=MLT^{-2}$$q$, $q$$
 পৃথিবী মেরু অঞ্চলে কিছুটা চাপা, তাই সেখানে ব্যাসার্ধ $R$ সবচেয়ে কম। এজন্য মেরু অঞ্চলে $g$ এর মান সবচেয়ে বেশি।
 
 ![চিত্র](samples/ch3/ill-gpole.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-049$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-049$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$মহাকর্ষীয় ধ্রুবক $G$ এর মান কত?$q$, 
   $q$["$6.67\\times 10^{11}\\ \\text{Nm}^2\\text{kg}^{-2}$", "$6.67\\times 10^{-11}\\ \\text{Nm}^{-2}\\text{kg}^{-2}$", "$6.67\\times 10^{-11}\\ \\text{Nm}^2\\text{kg}^{-2}$", "$6.67\\times 10^{-11}\\ \\text{Nm}^2\\text{kg}^{-1}$"]$q$::jsonb, 2, $q$$F=G\frac{m_1m_2}{d^2}$ থেকে $G=\frac{Fd^2}{m_1m_2}$। তাই $G$ এর একক $\text{Nm}^2\text{kg}^{-2}$।
 
 $G$ এর মান $6.67\times 10^{-11}\ \text{Nm}^2\text{kg}^{-2}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}, {"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-050$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 47, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-050$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$$g$-এর রাশিমালা নিচের কোনটি?$q$, 
   $q$["$g=\\frac{GM}{R}$", "$g=\\frac{GM}{R^2}$", "$g=\\frac{R}{GM}$", "$g=\\frac{R^2}{GM}$"]$q$::jsonb, 1, $q$ভূপৃষ্ঠে $m$ ভরের বস্তুর ওজন পৃথিবীর আকর্ষণ বলের সমান।
 
 $mg=\frac{GMm}{R^2}$
 
 $\therefore g=\frac{GM}{R^2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-051$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 48, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-051$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$নিচের কোন দুইটি বস্তুর মধ্যে অভিকর্ষ বল ক্রিয়া করে?$q$, 
   $q$["চন্দ্র ও সূর্য", "পৃথিবী ও বই", "বুধ ও শুক্র", "চেয়ার ও টেবিল"]$q$::jsonb, 1, $q$মহাবিশ্বের যেকোনো দুটি বস্তুর মধ্যকার আকর্ষণ বল মহাকর্ষ বল। দুটি বস্তুর একটি পৃথিবী হলে সে আকর্ষণ বলকে অভিকর্ষ বল বলে।
 
 তাই পৃথিবী ও বইয়ের মধ্যে অভিকর্ষ বল ক্রিয়া করে।
 
 ![চিত্র](samples/ch3/ill-apple.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 49, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$নিচের কোন বলের প্রভাবে তুমি তোমার ওজন অনুভব করো?$q$, 
   $q$["মহাকর্ষ বল", "তড়িৎ চৌম্বক বল", "দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল"]$q$::jsonb, 0, $q$পৃথিবী যে বলে কোনো বস্তুকে নিজের কেন্দ্রের দিকে টানে, তা-ই বস্তুর ওজন। এ আকর্ষণ মহাকর্ষ বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-053$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 50, $q$mcq$q$, 
@@ -331,7 +332,7 @@ $\therefore a=6.25\ \text{ms}^{-2}$
 এখানে $h=R$, তাই $g_h=\frac{GM}{(2R)^2}=\frac{g}{4}=\frac{9.8}{4}=2.45\ \text{ms}^{-2}$
 
 ![চিত্র](samples/ch3/ill-gheight.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026"]$q$::jsonb, 55, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 55, $q$mcq$q$, 
   $q$ক্রিয়া বল $F_1$ ও প্রতিক্রিয়া বল $F_2$ হলে নিউটনের ৩য় সূত্রের ক্ষেত্রে কোন সম্পর্কটি সঠিক?$q$, 
   $q$["$F_1>F_2$", "$F_1-F_2=0$", "$F_1+F_2=0$", "$F_1=F_2$"]$q$::jsonb, 2, $q$নিউটনের তৃতীয় সূত্র অনুসারে প্রত্যেক ক্রিয়ার একটি সমান ও বিপরীত প্রতিক্রিয়া আছে।
 
@@ -340,7 +341,7 @@ $\therefore a=6.25\ \text{ms}^{-2}$
 $\therefore F_1+F_2=0$
 
 ![চিত্র](samples/ch3/ill-actionwall.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 56, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$ক্রিয়া প্রতিক্রিয়া বল—$q$, 
   $q$["পরস্পর অসমান", "একই সময় ধরে ক্রিয়া করে", "একই বস্তুর উপর প্রযুক্ত হয়", "একই অভিমুখী হয়"]$q$::jsonb, 1, $q$ক্রিয়া ও প্রতিক্রিয়া বলের মান সমান এবং দিক বিপরীত। এরা দুটি ভিন্ন বস্তুর উপর কাজ করে।
 
@@ -359,17 +360,17 @@ $\therefore F_1+F_2=0$
 ঊর্ধ্বমুখী বল, $R=mg=50\times 9.8=490\ \text{N}$
 
 ![চিত্র](samples/ch3/ill-book.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাঁচবিবি নছির মন্ডল সরকারি বালিকা উচ্চ বিদ্যালয়, জয়পুরহাট"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 59, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 59, $q$mcq$q$, 
   $q$কোনটি অসংরক্ষণশীল বল?$q$, 
   $q$["ঘর্ষণ বল", "তড়িৎ বল", "মহাকর্ষ বল", "চৌম্বক বল"]$q$::jsonb, 0, $q$যে বলের বিরুদ্ধে করা কাজ পুরোপুরি ফিরে পাওয়া যায় না, তাকে অসংরক্ষণশীল বল বলে।
 
 ঘর্ষণ বলের বিরুদ্ধে কাজ করলে শক্তি তাপে রূপান্তরিত হয়ে ছড়িয়ে পড়ে। তাই ঘর্ষণ বল অসংরক্ষণশীল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 60, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 60, $q$mcq$q$, 
   $q$কোন ঘর্ষণের কারণে আমরা পিছলে পড়ে যাই না?$q$, 
   $q$["গতি ঘর্ষণ", "স্থিতি ঘর্ষণ", "প্রবাহী ঘর্ষণ", "আবর্ত ঘর্ষণ"]$q$::jsonb, 1, $q$হাঁটার সময় পা মাটিকে পেছনের দিকে ঠেলে। পা ও মাটির মধ্যকার স্থিতি ঘর্ষণ পা-কে পিছলে যেতে দেয় না।
 
 ![চিত্র](samples/ch3/ill-walk.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "বর্ডার গার্ড পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 61, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$নিচের কোনটির গতি ঘর্ষণ বেশি হবে?$q$, 
   $q$["ট্রাক", "মোটর সাইকেল", "বাইসাইকেল", "প্রাইভেট কার"]$q$::jsonb, 0, $q$ঘর্ষণ বল, $f=\mu R$। সমতল রাস্তায় অভিলম্বিক প্রতিক্রিয়া $R$ যানের ওজনের সমান।
 
@@ -381,30 +382,30 @@ $\therefore F_1+F_2=0$
 তাই গাড়িটি পিছলানো (গতি) ঘর্ষণের সম্মুখীন হয় এবং থেমে যায়।
 
 ![চিত্র](samples/ch2/ill-brake.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-066$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 63, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-066$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$সাইকেলের চাকার সাথে রাস্তার ঘর্ষণ কোন ধরনের ঘর্ষণ?$q$, 
   $q$["স্থিতি ঘর্ষণ", "গতি ঘর্ষণ", "আবর্ত ঘর্ষণ", "প্রবাহী ঘর্ষণ"]$q$::jsonb, 2, $q$একটি তলের উপর দিয়ে অন্য বস্তু গড়িয়ে চললে যে ঘর্ষণ হয়, তাকে আবর্ত ঘর্ষণ বলে।
 
 সাইকেলের চাকা রাস্তার উপর দিয়ে গড়িয়ে চলে, তাই এটি আবর্ত ঘর্ষণ।
 
 ![চিত্র](samples/ch3/ill-frictypes.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ", "উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$ঢালু তলের সাথে একটি বস্তুকে কত কোণে ছেড়ে দিলে গতি ঘর্ষণ সহগের মান বৃদ্ধি পায়?$q$, 
   $q$["30°", "40°", "50°", "60°"]$q$::jsonb, 3, $q$ঢালু তলে সমবেগে নামার শর্ত থেকে গতি ঘর্ষণ সহগ, $\mu=\tan\theta$
 
 কোণ $\theta$ যত বেশি, $\tan\theta$ তত বেশি। চারটি মানের মধ্যে $\tan60°$ সবচেয়ে বড়, তাই উত্তর 60°।
 
 ![চিত্র](samples/ch3/ill-incline.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-068$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-068$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$একটি ঢালু তলের উপর দিয়ে একটি ক্রিকেট বল গড়িয়ে পড়লে কোন ধরনের ঘর্ষণ সৃষ্টি হয়?$q$, 
   $q$["স্থিতি ঘর্ষণ", "গতি ঘর্ষণ", "আবর্ত ঘর্ষণ", "প্রবাহী ঘর্ষণ"]$q$::jsonb, 2, $q$একটি তলের উপর দিয়ে কোনো বস্তু গড়িয়ে চললে যে ঘর্ষণ বল কাজ করে, তাকে আবর্ত ঘর্ষণ বলে।
 
 ক্রিকেট বলটি গড়িয়ে নামছে, তাই ঘর্ষণটি আবর্ত ঘর্ষণ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-069$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 66, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-069$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$নিচের কোন ঘর্ষণ বলটির মান সবচেয়ে কম?$q$, 
   $q$["স্থিতি ঘর্ষণ", "পিছলানো ঘর্ষণ", "আবর্ত ঘর্ষণ", "প্রবাহী ঘর্ষণ"]$q$::jsonb, 2, $q$কঠিন তলে স্থিতি ঘর্ষণ সবচেয়ে বেশি, তারপর পিছলানো ঘর্ষণ। গড়িয়ে চলার সময় স্পর্শতল খুব ছোট হওয়ায় আবর্ত ঘর্ষণ সবচেয়ে কম।
 
-এজন্যই ভারী জিনিস টানতে চাকা ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+এজন্যই ভারী জিনিস টানতে চাকা ব্যবহার করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-070$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 67, $q$mcq$q$, 
   $q$নিচের কোনটি গতি ঘর্ষণ বলের ক্ষেত্রে সঠিক?$q$, 
   $q$["$f=\\mu m$", "$W=\\frac{f}{\\mu}$", "$W=\\mu f$", "$\\mu=Wf$"]$q$::jsonb, 1, $q$সমতলে রাখা বস্তুর জন্য অভিলম্বিক প্রতিক্রিয়া = ওজন $W$।
@@ -473,7 +474,7 @@ iii. রিকশার চেয়ে সাইকেলের ভরবেগ
 বেগ সমান হলে যার ভর বেশি, তার ভরবেগ ($p=mv$) বেশি। তাই রিকশার ভরবেগও বেশি।
 
 অতএব, i ও ii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-078$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 75, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-078$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$নিচের কোনটি বিকর্ষণ বল হতে পারে?
 
 i. মহাকর্ষীয় বল
@@ -487,8 +488,8 @@ iii. তড়িৎ বল
 
 চুম্বকের সমমেরু এবং সমধর্মী তড়িৎ আধান পরস্পরকে বিকর্ষণ করে। তাই ii ও iii সঠিক।
 
-![চিত্র](samples/ch3/ill-magnet.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-079$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 76, $q$mcq$q$, 
+![চিত্র](samples/ch3/ill-magnet.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-079$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$বলের ক্ষেত্রে—
 
 i. মহাকর্ষ বল তড়িৎ চৌম্বক বলের তুলনায় অনেক দুর্বল
@@ -501,7 +502,7 @@ iii. তড়িৎ চৌম্বক বল সবল নিউক্লি�
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সবলতার ক্রম: সবল নিউক্লিয় > তড়িৎ চৌম্বক > দুর্বল নিউক্লিয় > মহাকর্ষ
 
 মহাকর্ষ বল সবচেয়ে দুর্বল, তাই i ও ii সঠিক। তড়িৎ চৌম্বক বল সবল নিউক্লিয় বলের চেয়ে দুর্বল, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-080$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026"]$q$::jsonb, 77, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-080$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$সাম্য বল ক্রিয়াশীল—
 
 i. জাহাজ পানিতে ভাসার সময়
@@ -518,7 +519,7 @@ ii. উপর থেকে পড়ার সময় বস্তু অভ�
 iii. বসে থাকা ব্যক্তির ওজন ও চেয়ারের প্রতিক্রিয়া বল সমান ও বিপরীত। এটি সাম্য বল।
 
 ![চিত্র](samples/ch3/ill-ship.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-081$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 78, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-081$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$কোনো বস্তুর উপর প্রযুক্ত বল ধ্রুব হলে—
 
 i. ভর কম হলে ত্বরণ বেশি হবে
@@ -531,7 +532,7 @@ iii. ভর বেশি হলে ত্বরণ কম হবে
   $q$["ii", "i ও ii", "i ও iii", "ii ও iii"]$q$::jsonb, 2, $q$$F=ma$ থেকে, $a=\frac{F}{m}$। বল $F$ ধ্রুব হলে $a\propto\frac{1}{m}$।
 
 তাই ভর কম হলে ত্বরণ বেশি এবং ভর বেশি হলে ত্বরণ কম হবে। অতএব, i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-082$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 79, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-082$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$পৃথিবীর ব্যাসার্ধের সমান উচ্চতায় অভিকর্ষজ ত্বরণ—
 
 i. ভূপৃষ্ঠের অভিকর্ষজ ত্বরণের এক চতুর্থাংশ
@@ -565,7 +566,7 @@ iii. $g_3<g$
 ii. ভূপৃষ্ঠ থেকে সমান উচ্চতা ও সমান গভীরতায় $g$ এর মান সমান হয় না। তাই ii সঠিক নয়।
 
 iii. বিষুবীয় অঞ্চলে ব্যাসার্ধ বেশি বলে $g$ এর মান মেরু অঞ্চলের চেয়ে কম। তাই $g_3<g$।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-083.png$q$, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-084$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 81, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-084$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 81, $q$mcq$q$, 
   $q$বন্দুক দিয়ে গুলি ছোঁড়া হলে—
 
 i. বন্দুকের পশ্চাৎবেগ গুলির তুলনায় কম হবে
@@ -582,7 +583,7 @@ $V=-\frac{m}{M}v$। বন্দুকের ভর $M$ গুলির ভর 
 বন্দুক পেছনের দিকে ধাক্কা দেয়, তাই ii সঠিক নয়।
 
 ![চিত্র](samples/ch3/ill-gun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-085$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 82, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-085$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 82, $q$mcq$q$, 
   $q$ঘর্ষণ সীমিত করার উপায় হলো—
 
 i. ঘর্ষণ তলকে মসৃণ করা
@@ -596,8 +597,8 @@ iii. ঘর্ষণ গুণাঙ্ক কম এমন যন্ত্র�
 
 তাই তিনটিই ঘর্ষণ সীমিত করার উপায়।
 
-![চিত্র](samples/ch3/ill-bearing.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-086$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 83, $q$mcq$q$, 
+![চিত্র](samples/ch3/ill-bearing.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল", "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-086$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 83, $q$mcq$q$, 
   $q$$6\ \text{kg}$ ভরের একটি বন্দুক কাঠের তক্তা স্পর্শ করে ফায়ার করলে $100\ \text{g}$ ভরের একটি বুলেট $300\ \text{ms}^{-1}$ বেগে বের হয়ে কাঠের মধ্যে প্রবেশ করে $5\ \text{s}$ পরে থেমে যায়।
 
 বন্দুকের পশ্চাৎ বেগ কত?$q$, 
@@ -607,7 +608,7 @@ $\therefore V=-\frac{mv}{M}=-\frac{0.1\times 300}{6}=-5\ \text{ms}^{-1}$
 
 অর্থাৎ বন্দুকের পশ্চাৎ বেগ $5\ \text{ms}^{-1}$। ঋণাত্মক চিহ্ন দিয়ে বোঝায়, এটি গুলির বিপরীত দিকে।
 
-![চিত্র](samples/ch3/ill-gun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-gun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর", "জামালপুর জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-087$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$$6\ \text{kg}$ ভরের একটি বন্দুক কাঠের তক্তা স্পর্শ করে ফায়ার করলে $100\ \text{g}$ ভরের একটি বুলেট $300\ \text{ms}^{-1}$ বেগে বের হয়ে কাঠের মধ্যে প্রবেশ করে $5\ \text{s}$ পরে থেমে যায়।
 
@@ -615,7 +616,7 @@ $\therefore V=-\frac{mv}{M}=-\frac{0.1\times 300}{6}=-5\ \text{ms}^{-1}$
   $q$["$1\\ \\text{ms}^{-2}$", "$20\\ \\text{ms}^{-2}$", "$50\\ \\text{ms}^{-2}$", "$60\\ \\text{ms}^{-2}$"]$q$::jsonb, 3, $q$$a=\frac{v-u}{t}=\frac{0-300}{5}=-60\ \text{ms}^{-2}$
 
 $\therefore$ মন্দন $60\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-088$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 85, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-088$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$চিত্রে A ও B বস্তু পরস্পরের দিকে এগিয়ে এসে সংঘর্ষের পর একসাথে যুক্ত হয়ে চলে।
 
 বস্তুদ্বয়ের মিলিত বেগের মান কত?$q$, 
@@ -623,14 +624,14 @@ $\therefore$ মন্দন $60\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, n
 
 $m_1u_1+m_2u_2=(m_1+m_2)v$
 
-$\therefore v=\frac{4\times 12+6\times (-4)}{4+6}=\frac{24}{10}=2.4\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-088.png$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-089$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 86, $q$mcq$q$, 
+$\therefore v=\frac{4\times 12+6\times (-4)}{4+6}=\frac{24}{10}=2.4\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-088.png$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়", "নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-089$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 86, $q$mcq$q$, 
   $q$চিত্রে A ও B বস্তু পরস্পরের দিকে এগিয়ে এসে সংঘর্ষের পর একসাথে যুক্ত হয়ে চলে।
 
 মিলিত হওয়ার পর বস্তুদ্বয় কোনদিকে যাবে?$q$, 
   $q$["A বস্তুর আদিবেগের দিকে", "B বস্তুর আদিবেগের দিকে", "স্থির থাকবে", "পরস্পরের বিপরীত দিকে"]$q$::jsonb, 0, $q$সংঘর্ষের আগে A এর ভরবেগ $=4\times 12=48\ \text{kg}\,\text{ms}^{-1}$ এবং B এর ভরবেগ $=6\times 4=24\ \text{kg}\,\text{ms}^{-1}$, বিপরীত দিকে।
 
-A এর ভরবেগ বেশি। তাই মিলিত বস্তু A এর আদিবেগের দিকে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-088.png$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+A এর ভরবেগ বেশি। তাই মিলিত বস্তু A এর আদিবেগের দিকে যাবে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-088.png$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "নেত্রকোণা সরকারি বালিকা উচ্চ বিদ্যালয়", "নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-090$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 87, $q$mcq$q$, 
   $q$$5\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $11\ \text{N}$ বল ক্রিয়া করছে। বস্তু যে তলে চলছে তার ঘর্ষণ বল $1\ \text{N}$। $[g=9.8\ \text{ms}^{-2}]$
 
@@ -659,14 +660,14 @@ ii. ঘর্ষণ বল $f=\mu R$ এবং এখানে $R$ = ওজন�
 iii. $\mu=\frac{f}{mg}=\frac{1}{5\times 9.8}=0.02$। সঠিক।
 
 অতএব, তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2025}]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-092$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 89, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-092$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 89, $q$mcq$q$, 
   $q$$2\ \text{kg}$ ভরের একটি বস্তু Q এর উপর প্রযুক্ত বল বনাম সময়ের লেখচিত্র দেওয়া হলো।
 
 লেখচিত্রের ঢালের একক নিচের কোনটি?$q$, 
   $q$["$\\text{kg}\\,\\text{ms}^{-1}$", "$\\text{kg}\\,\\text{ms}^{-2}$", "$\\text{kg}^{-1}\\text{m}^{-1}\\text{s}^{-2}$", "$\\text{kg}\\,\\text{ms}^{-3}$"]$q$::jsonb, 3, $q$ঢাল $=\frac{\text{বল}}{\text{সময়}}$
 
 $\therefore$ ঢালের একক $=\frac{\text{N}}{\text{s}}=\frac{\text{kg}\,\text{ms}^{-2}}{\text{s}}=\text{kg}\,\text{ms}^{-3}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-092.png$q$, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-093$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 90, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-093$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 90, $q$mcq$q$, 
   $q$$2\ \text{kg}$ ভরের একটি বস্তু Q এর উপর প্রযুক্ত বল বনাম সময়ের লেখচিত্র দেওয়া হলো।
 
 স্থির অবস্থা থেকে চলা শুরু করলে Q এর ক্ষেত্রে—
@@ -715,7 +716,7 @@ A বস্তুর ভর B বস্তুর সমান হলে চি�
 যোগ করে, $(m_B-m_A)g=(m_A+m_B)a$
 
 $\therefore a=\frac{(2-1)\times 9.8}{1+2}=3.27\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-096.png$q$, $q$[]$q$::jsonb, $q$["বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম", "ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2025"]$q$::jsonb, 95, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-T002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 95, $q$mcq$q$, 
   $q$জড়তা—
 
 i. একটি প্রাকৃতিক ঘটনা
@@ -745,7 +746,7 @@ iii. তাড়িত চৌম্বক বল থেকে 100 গুণ ব
 এটি সবচেয়ে শক্তিশালী মৌলিক বল এবং তাড়িত চৌম্বক বলের চেয়ে প্রায় 100 গুণ শক্তিশালী। তাই ii ও iii সঠিক।
 
 ![চিত্র](samples/ch3/ill-nucleus.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2025"]$q$::jsonb, 97, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-T017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 97, $q$mcq$q$, 
   $q$মেঝের উপর দিয়ে একটি খেলনা গাড়ি টেনে নেওয়ার সময় একটি টান বল প্রয়োগ করা হলো। প্রয়োগকৃত বলটি কোন ধরনের বল?$q$, 
   $q$["স্পর্শ বল", "অস্পর্শ বল", "মহাকর্ষ বল", "চৌম্বক বল"]$q$::jsonb, 0, $q$গাড়িটিকে টানতে হলে হাত বা দড়ি গাড়ির সংস্পর্শে থাকতে হয়। সংস্পর্শের কারণে সৃষ্ট বলকে স্পর্শ বল বলে। তাই টান বল একটি স্পর্শ বল।
 
@@ -794,11 +795,11 @@ ii. ব্রেক কষে থামালে রাস্তার ঘর্
 অতএব, i ও iii সঠিক।
 
 ![চিত্র](samples/ch3/ill-rocket.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2025"]$q$::jsonb, 102, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-T031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 102, $q$mcq$q$, 
   $q$$1\ \text{kg}$ ভরের একটি বন্দুক থেকে $5\ \text{g}$ ভরের একটি গুলি ছোঁড়া হলে বন্দুকটি $2\ \text{ms}^{-1}$ পশ্চাৎবেগ প্রাপ্ত হলো, গুলির বেগ কত?$q$, 
   $q$["$0.4\\ \\text{ms}^{-1}$", "$4\\ \\text{ms}^{-1}$", "$40\\ \\text{ms}^{-1}$", "$400\\ \\text{ms}^{-1}$"]$q$::jsonb, 3, $q$ভরবেগের সংরক্ষণ সূত্র অনুসারে, $mv=MV$
 
-$\therefore v=\frac{MV}{m}=\frac{1\times 2}{0.005}=400\ \text{ms}^{-1}$, বন্দুকের বিপরীত দিকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
+$\therefore v=\frac{MV}{m}=\frac{1\times 2}{0.005}=400\ \text{ms}^{-1}$, বন্দুকের বিপরীত দিকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-03-MCQ-T032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2025"]$q$::jsonb, 103, $q$mcq$q$, 
   $q$$100\ \text{kg}$ ও $200\ \text{kg}$ ভরের দুইটি বস্তু যথাক্রমে $20\ \text{ms}^{-1}$ ও $10\ \text{ms}^{-1}$ বেগে পরস্পর বিপরীত দিক থেকে আসার সময় একে অপরকে ধাক্কা দিলো। ধাক্কার পর বস্তুদ্বয় একত্রে যুক্ত থেকে কত বেগে ($v$) চলবে?$q$, 
   $q$["$v=0\\ \\text{ms}^{-1}$", "$v=1\\ \\text{ms}^{-1}$", "$v=2\\ \\text{ms}^{-1}$", "$v=3\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$m_1u_1+m_2u_2=(m_1+m_2)v$
@@ -875,7 +876,7 @@ iii. পৃথিবীর ব্যাসার্ধের উপর
 $R=mg=10\times 9.8=98\ \text{N}$
 
 ![চিত্র](samples/ch3/ill-book.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাঁচবিবি নছির মন্ডল সরকারি বালিকা উচ্চ বিদ্যালয়, জয়পুরহাট"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025"]$q$::jsonb, 111, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-T063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 111, $q$mcq$q$, 
   $q$$10\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $10\ \text{s}$ যাবৎ $22\ \text{N}$ বল প্রয়োগ করা হলো। বস্তুটি যে তলে চলছিল তার ঘর্ষণ বলের মান $2\ \text{N}$।
 
 $10\ \text{s}$ পরে বস্তুর বেগ কত হবে?$q$, 
@@ -883,8 +884,8 @@ $10\ \text{s}$ পরে বস্তুর বেগ কত হবে?$q$,
 
 ত্বরণ, $a=\frac{20}{10}=2\ \text{ms}^{-2}$
 
-$10\ \text{s}$ পরে বেগ, $v=u+at=0+2\times 10=20\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম প্রকৌশল বিশ্ববিদ্যালয় স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2025"]$q$::jsonb, 112, $q$mcq$q$, 
+$10\ \text{s}$ পরে বেগ, $v=u+at=0+2\times 10=20\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$["চট্টগ্রাম প্রকৌশল বিশ্ববিদ্যালয় স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-T064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 112, $q$mcq$q$, 
   $q$$10\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $10\ \text{s}$ যাবৎ $22\ \text{N}$ বল প্রয়োগ করা হলো। বস্তুটি যে তলে চলছিল তার ঘর্ষণ বলের মান $2\ \text{N}$।
 
 উপরিউক্ত তথ্যের আলোকে নিচের কোনটি সঠিক?$q$, 
@@ -894,13 +895,13 @@ $10\ \text{s}$ পরে বেগ, $v=u+at=0+2\times 10=20\ \text{ms}^{-1}$$q$,
 
 বস্তুটি স্থির থেকে চলা শুরু করায় আদি ভরবেগ শূন্য। তাই কার্যকর বলের ঘাত = শেষ ভরবেগ।
 
-কার্যকর বল $20\ \text{N}$। বেগ বাড়ছে বলে গতিশক্তিও বাড়ে এবং পরবর্তী $5\ \text{s}$ এ বেশি দূরত্ব যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম প্রকৌশল বিশ্ববিদ্যালয় স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T065$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025"]$q$::jsonb, 113, $q$mcq$q$, 
+কার্যকর বল $20\ \text{N}$। বেগ বাড়ছে বলে গতিশক্তিও বাড়ে এবং পরবর্তী $5\ \text{s}$ এ বেশি দূরত্ব যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$["চট্টগ্রাম প্রকৌশল বিশ্ববিদ্যালয় স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-T065$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 113, $q$mcq$q$, 
   $q$একটি মার্বেল গ্লিসারিনের মধ্য দিয়ে গেলে কোন বল অনুভব করে?$q$, 
   $q$["স্থিতি ঘর্ষণ", "গতি ঘর্ষণ", "আবর্ত ঘর্ষণ", "প্রবাহী ঘর্ষণ"]$q$::jsonb, 3, $q$কোনো বস্তু তরল বা বায়বীয় পদার্থের ভেতর দিয়ে চললে যে ঘর্ষণ বল অনুভব করে, তাকে প্রবাহী ঘর্ষণ বলে।
 
 গ্লিসারিন একটি তরল, তাই মার্বেলটি প্রবাহী ঘর্ষণ অনুভব করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-03-MCQ-T067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025"]$q$::jsonb, 114, $q$mcq$q$, 
+($q$SSC-PHY-03-MCQ-T067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 114, $q$mcq$q$, 
   $q$কোন ঘর্ষণের জন্য মাছ পানিতে চলাচল করতে পারে?$q$, 
   $q$["স্থিতি ঘর্ষণ", "গতি ঘর্ষণ", "আবর্ত ঘর্ষণ", "প্রবাহী ঘর্ষণ"]$q$::jsonb, 3, $q$কোনো বস্তু তরল বা বায়বীয় পদার্থের ভেতর দিয়ে চললে প্রবাহী ঘর্ষণ কাজ করে।
 
@@ -936,6 +937,1245 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
   $q$["$5\\ \\text{N}$", "$49\\ \\text{N}$", "$98\\ \\text{N}$", "$24.5\\ \\text{N}$"]$q$::jsonb, 1, $q$সর্বোচ্চ স্থিতি ঘর্ষণ বল, $f=\mu mg=0.5\times 10\times 9.8=49\ \text{N}$
 
 প্রযুক্ত বল $49\ \text{N}$ হলে বস্তুটি চলার উপক্রম হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G001$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 201, $q$mcq$q$, 
+  $q$চলন্ত গাড়ি থেকে নামতে গিয়ে আমরা আছাড় খেয়ে পড়ি, কারণ—$q$, 
+  $q$["স্থিতি জড়তা", "গতি জড়তা", "সাম্যতা বল", "সাম্যতাবিহীন বল"]$q$::jsonb, 1, $q$চলন্ত গাড়িতে আমাদের পুরো শরীর গাড়ির সাথে গতিশীল থাকে।
+
+মাটিতে পা রাখলে শরীরের নিচের অংশ থেমে যায়। কিন্তু গতি জড়তার কারণে উপরের অংশ সামনে এগিয়ে যেতে থাকে।
+
+তাই ভারসাম্য রাখতে না পেরে আমরা আছাড় খেয়ে পড়ি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 202, $q$mcq$q$, 
+  $q$নিউটনের গতি বিষয়ক কয়টি সূত্র আছে?$q$, 
+  $q$["১টি", "২টি", "৩টি", "৪টি"]$q$::jsonb, 2, $q$নিউটনের গতি বিষয়ক সূত্র ৩টি।
+
+1. প্রথম সূত্র: জড়তা ও বলের ধারণা দেয়
+2. দ্বিতীয় সূত্র: বলের পরিমাপ দেয়, $F=ma$
+3. তৃতীয় সূত্র: ক্রিয়া ও প্রতিক্রিয়ার সম্পর্ক দেয়, $F_1=-F_2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G003$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 203, $q$mcq$q$, 
+  $q$প্রত্যেক বস্তুর সাধারণ ধর্ম কোনটি?$q$, 
+  $q$["চিরকাল গতিশীল থাকা", "চিরকাল স্থির থাকা", "কখনো গতিশীল, কখনো স্থির থাকা", "যে অবস্থায় আছে চিরকাল সেই অবস্থায় থাকতে চাওয়া"]$q$::jsonb, 3, $q$কোনো বস্তু নিজে থেকে তার অবস্থার পরিবর্তন ঘটাতে পারে না।
+
+স্থির বস্তু স্থির থাকতে চায় এবং গতিশীল বস্তু সমবেগে সরল পথে চলতে চায়। বস্তুর এ ধর্মই জড়তা।
+
+![চিত্র](samples/ch3/ill-firstlaw.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G004$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 204, $q$mcq$q$, 
+  $q$সমান আয়তনের কোন বস্তুর জড়তা বেশি?$q$, 
+  $q$["তামা", "রূপা", "পারদ", "লোহা"]$q$::jsonb, 2, $q$ভর যত বেশি, জড়তা তত বেশি। আর সমান আয়তনের ক্ষেত্রে যার ঘনত্ব বেশি, তার ভরও বেশি।
+
+ঘনত্ব ($\text{gcm}^{-3}$): পারদ 13.6, রূপা 10.5, তামা 8.9, লোহা 7.8
+
+পারদের ঘনত্ব সবচেয়ে বেশি, তাই এর জড়তা সবচেয়ে বেশি।
+
+![চিত্র](samples/ch3/ill-density.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G005$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 205, $q$mcq$q$, 
+  $q$দুটি বস্তুর প্রত্যক্ষ সংস্পর্শে কোন বলের সৃষ্টি হয়?$q$, 
+  $q$["স্পর্শ বল", "অস্পর্শ বল", "সাম্য বল", "অসাম্য বল"]$q$::jsonb, 0, $q$যে বল সৃষ্টির জন্য দুটি বস্তুর প্রত্যক্ষ সংস্পর্শ প্রয়োজন, তাকে স্পর্শ বল বলে।
+
+যেমন: ঘর্ষণ বল, টান বল এবং সংঘর্ষের সময় সৃষ্ট বল।
+
+![চিত্র](samples/ch3/ill-contact.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সাতক্ষীরা সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G006$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 206, $q$mcq$q$, 
+  $q$নিচের কোন বস্তুর বেগ পরিবর্তন করা সবচেয়ে কঠিন?$q$, 
+  $q$["মোটর সাইকেল", "গরুর গাড়ি", "ট্রাক", "সি.এন.জি."]$q$::jsonb, 2, $q$ভর যত বেশি, জড়তা তত বেশি। জড়তা বেশি হলে বেগ পরিবর্তন করা তত কঠিন।
+
+এখানে ট্রাকের ভর সবচেয়ে বেশি। তাই ট্রাকের বেগ পরিবর্তন করা সবচেয়ে কঠিন।
+
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G007$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 207, $q$mcq$q$, 
+  $q$অস্পর্শ বলের উদাহরণ কোনটি?$q$, 
+  $q$["অভিকর্ষ বল", "ঘর্ষণ বল", "টান বল", "সংঘর্ষের সময় সৃষ্ট বল"]$q$::jsonb, 0, $q$দুটি বস্তুর প্রত্যক্ষ সংস্পর্শ ছাড়াই যে বল কাজ করে, তা অস্পর্শ বল।
+
+পৃথিবী কোনো বস্তুকে স্পর্শ না করেই নিজের কেন্দ্রের দিকে টানে। তাই অভিকর্ষ বল অস্পর্শ বল।
+
+ঘর্ষণ, টান ও সংঘর্ষের বল স্পর্শ বল।
+
+![চিত্র](samples/ch3/ill-apple.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G008$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 208, $q$mcq$q$, 
+  $q$তেজস্ক্রিয় নিউক্লিয়াস থেকে যে বিটা ($\beta$) রশ্মি বের হয় সেটার কারণ—$q$, 
+  $q$["মহাকর্ষ বল", "তড়িৎ চৌম্বক বল", "সবল নিউক্লিয় বল", "দুর্বল নিউক্লিয় বল"]$q$::jsonb, 3, $q$দুর্বল নিউক্লিয় বলের কারণে নিউক্লিয়াসের একটি নিউট্রন প্রোটনে পরিণত হয়। তখন একটি ইলেকট্রন বের হয়ে আসে, যা বিটা রশ্মি।
+
+এ বল মাত্র $10^{-18}\ \text{m}$ দূরত্বে কাজ করে।
+
+![চিত্র](samples/ch3/ill-beta.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 209, $q$mcq$q$, 
+  $q$বিকর্ষণ বল কোনটি?$q$, 
+  $q$["বিদ্যুৎ চৌম্বকীয় বল", "মহাকর্ষ বল", "দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল"]$q$::jsonb, 0, $q$সমধর্মী আধান এবং চুম্বকের সমমেরু পরস্পরকে বিকর্ষণ করে। তাই বিদ্যুৎ চৌম্বকীয় বল বিকর্ষণধর্মী হতে পারে।
+
+মহাকর্ষ বল সব সময় আকর্ষণ করে। সবল নিউক্লিয় বলও নিউক্লিয়নগুলোকে আকর্ষণ করে ধরে রাখে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 210, $q$mcq$q$, 
+  $q$‘ইলেকট্রো উইক ফোর্স’ কোন দুটি বলের সমন্বিত রূপ?$q$, 
+  $q$["বিদ্যুৎ চৌম্বকীয় বল এবং মহাকর্ষ বল", "বিদ্যুৎ চৌম্বকীয় বল এবং দুর্বল নিউক্লিয় বল", "বিদ্যুৎ চৌম্বকীয় বল এবং সবল নিউক্লিয় বল", "সবল নিউক্লিয় বল এবং দুর্বল নিউক্লিয় বল"]$q$::jsonb, 1, $q$বিদ্যুৎ চৌম্বকীয় বল ও দুর্বল নিউক্লিয় বলকে একই তত্ত্ব দিয়ে ব্যাখ্যা করা যায়। এ সমন্বিত রূপের নাম ইলেকট্রো উইক ফোর্স।
+
+![চিত্র](samples/ch3/ill-electroweak.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 211, $q$mcq$q$, 
+  $q$কোন বলটিকে পদার্থবিজ্ঞানের চমকপ্রদ বল বলে?$q$, 
+  $q$["মহাকর্ষ বল", "তড়িৎ চৌম্বক বল", "দুর্বল নিউক্লিয় বল", "সবল নিউক্লিয় বল"]$q$::jsonb, 0, $q$ভর আছে এমন যেকোনো দুটি বস্তু পরস্পরকে মহাকর্ষ বলে আকর্ষণ করে।
+
+এটি চারটি মৌলিক বলের মধ্যে সবচেয়ে দুর্বল। তবু এর পাল্লা অসীম এবং এ বলেই গ্রহ, নক্ষত্র ও গ্যালাক্সি নিয়ন্ত্রিত হয়। তাই একে চমকপ্রদ বল বলা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G012$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 212, $q$mcq$q$, 
+  $q$বিদ্যুতের খুঁটি ও ট্রান্সফর্মারের মধ্যে আকর্ষণ বল কোনটি?$q$, 
+  $q$["মহাকর্ষ বল", "বিদ্যুৎ চুম্বকীয় বল", "ইলেকট্রো উইক বল", "নিউক্লিয় বল"]$q$::jsonb, 0, $q$ভরের কারণে মহাবিশ্বের যেকোনো দুটি বস্তু পরস্পরকে আকর্ষণ করে। এ বলই মহাকর্ষ বল।
+
+বিদ্যুতের খুঁটি ও ট্রান্সফর্মার উভয়েরই ভর আছে। তাই এদের মধ্যকার আকর্ষণ বল মহাকর্ষ বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G013$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 213, $q$mcq$q$, 
+  $q$দুর্বল নিউক্লিয় বলের কারণে কোন রশ্মির ক্ষয় হয়?$q$, 
+  $q$["$\\alpha$ রশ্মি", "$\\beta$ রশ্মি", "$\\gamma$ রশ্মি", "$\\delta$ রশ্মি"]$q$::jsonb, 1, $q$তেজস্ক্রিয় নিউক্লিয়াস থেকে যে বিটা ($\beta$) রশ্মি বা ইলেকট্রন বের হয়, তার কারণ দুর্বল নিউক্লিয় বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G014$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 214, $q$mcq$q$, 
+  $q$বলের সাম্যতা নিউটনের গতির কোন সূত্রকে স্মরণ করিয়ে দেয়?$q$, 
+  $q$["প্রথম সূত্র", "দ্বিতীয় সূত্র", "তৃতীয় সূত্র", "ভরবেগের সংরক্ষণ সূত্র"]$q$::jsonb, 0, $q$সাম্য বলের ক্ষেত্রে লব্ধি বল শূন্য হয়। তখন স্থির বস্তু স্থির থাকে এবং গতিশীল বস্তু সমবেগে চলে।
+
+এটিই নিউটনের প্রথম সূত্রের মূলকথা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G015$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 215, $q$mcq$q$, 
+  $q$উদ্দীপকের a বস্তুটি যদি সাম্যাবস্থায় থাকে, তাহলে নিচের কোনটি সঠিক? (বলগুলো ভেক্টর রাশি)$q$, 
+  $q$["$\\vec{T_1}-\\vec{T_2}+\\vec{W_2}=0$", "$\\vec{T_2}-\\vec{T_1}+\\vec{W_2}=0$", "$\\vec{T_1}+\\vec{T_2}-\\vec{W_2}=0$", "$\\vec{T_1}+\\vec{T_2}+\\vec{W_2}=0$"]$q$::jsonb, 3, $q$বস্তু সাম্যাবস্থায় থাকলে এর উপর ক্রিয়াশীল সব বলের ভেক্টর যোগফল শূন্য হয়।
+
+এখানে তিনটি বল $\vec{T_1}$, $\vec{T_2}$ ও $\vec{W_2}$ কাজ করছে।
+
+$\therefore\ \vec{T_1}+\vec{T_2}+\vec{W_2}=0$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-strings.png$q$, $q$[]$q$::jsonb, $q$["আকিজ কলেজিয়েট স্কুল, যশোর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 216, $q$mcq$q$, 
+  $q$সাম্য বলের বাস্তব উদাহরণ কোন প্রতিযোগিতায় দেখতে পাওয়া যায়?$q$, 
+  $q$["ফুটবল", "ক্রিকেট", "রশি টানাটানি", "বেসবল"]$q$::jsonb, 2, $q$রশি টানাটানিতে দুই দল সমান বলে বিপরীত দিকে টানলে রশির মাঝখানের রুমাল কোনো দিকে সরে না।
+
+তখন লব্ধি বল শূন্য, অর্থাৎ দুই দলের প্রযুক্ত বল সাম্য বল।
+
+![চিত্র](samples/ch3/ill-tug.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice", "Model test"]$q$::jsonb, 217, $q$mcq$q$, 
+  $q$অসাম্য বল যখন বস্তুর উপর ক্রিয়াশীল থাকে, তখন বস্তুর কিসের পরিবর্তন ঘটে?$q$, 
+  $q$["শুধু ভর", "শুধু আয়তন", "ভর ও জড়তা", "বেগের মান অথবা দিক কিংবা উভয়"]$q$::jsonb, 3, $q$অসাম্য বল কাজ করলে লব্ধি বল শূন্য হয় না, তাই বস্তুর ত্বরণ হয়।
+
+ত্বরণ হলে বেগের মান বদলাতে পারে, দিক বদলাতে পারে, অথবা দুটিই একসাথে বদলাতে পারে।
+
+ভর, আয়তন ও জড়তা বল প্রয়োগে বদলায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G018$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 218, $q$mcq$q$, 
+  $q$$1\ \text{kg}$ ভরের বস্তুকে $3\ \text{N}$ এবং $2\ \text{N}$ বলে দুদিকে টানা হচ্ছে। বস্তুটির নিট ত্বরণ কত?$q$, 
+  $q$["$1\\ \\text{ms}^{-2}$", "$2\\ \\text{ms}^{-2}$", "$3\\ \\text{ms}^{-2}$", "$4\\ \\text{ms}^{-2}$"]$q$::jsonb, 0, $q$লব্ধি বল, $F=F_2-F_1=3-2=1\ \text{N}$ (বাম দিকে)
+
+ত্বরণ, $a=\frac{F}{m}=\frac{1}{1}=1\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-pull.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G019$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 219, $q$mcq$q$, 
+  $q$রকেটের গতি কীসের উদাহরণ?$q$, 
+  $q$["ভরবেগের সংরক্ষণ সূত্র", "নিউটনের দ্বিতীয় সূত্র", "গতির সূত্র", "নিউটনের প্রথম সূত্র"]$q$::jsonb, 0, $q$রকেটের জ্বালানি পুড়ে উৎপন্ন গ্যাস প্রচণ্ড বেগে নিচের দিকে বের হয়। তাই গ্যাসের ভরবেগ নিচের দিকে।
+
+মোট ভরবেগ সংরক্ষিত রাখতে রকেট সমান ও বিপরীত ভরবেগ নিয়ে উপরে ওঠে।
+
+![চিত্র](samples/ch3/ill-rocket.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G020$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 220, $q$mcq$q$, 
+  $q$ভরবেগের দিক—$q$, 
+  $q$["ভরের দিকে", "বেগের দিকে", "বলের দিকে", "সরণের বিপরীত দিকে"]$q$::jsonb, 1, $q$ভরবেগ, $\vec{p}=m\vec{v}$
+
+ভর $m$ একটি ধনাত্মক স্কেলার রাশি। তাই ভরবেগের দিক হলো বেগের দিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G021$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 221, $q$mcq$q$, 
+  $q$জুল এককটিকে কিসের একক দ্বারা ভাগ করলে ভরবেগের একক পাওয়া যায়?$q$, 
+  $q$["বলের", "বেগের", "কাজের", "ত্বরণের"]$q$::jsonb, 1, $q$$1\ \text{J}=1\ \text{Nm}=1\ \text{kg}\,\text{m}^2\text{s}^{-2}=(1\ \text{kg}\,\text{ms}^{-1})\times (1\ \text{ms}^{-1})$
+
+অর্থাৎ জুল = ভরবেগের একক × বেগের একক।
+
+তাই জুলকে বেগের একক দিয়ে ভাগ করলে ভরবেগের একক পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G022$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 222, $q$mcq$q$, 
+  $q$চিত্রের বস্তু দুটির ভরবেগের সমষ্টি কত?$q$, 
+  $q$["$12\\ \\text{kg}\\,\\text{ms}^{-1}$, B বস্তুর দিকে", "$1\\ \\text{kg}\\,\\text{ms}^{-1}$, B বস্তুর দিকে", "$17\\ \\text{kg}\\,\\text{ms}^{-1}$, A বস্তুর দিকে", "$1\\ \\text{kg}\\,\\text{ms}^{-1}$, A বস্তুর দিকে"]$q$::jsonb, 3, $q$A বস্তুর গতির দিক (বাম দিক) ধনাত্মক ধরি।
+
+A এর ভরবেগ, $p_1=3\times 3=9\ \text{kg}\,\text{ms}^{-1}$
+
+B এর ভরবেগ, $p_2=-(2\times 4)=-8\ \text{kg}\,\text{ms}^{-1}$
+
+সমষ্টি, $p=9-8=1\ \text{kg}\,\text{ms}^{-1}$
+
+মান ধনাত্মক, তাই দিক হলো A বস্তুর দিকে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-momsum.png$q$, $q$[]$q$::jsonb, $q$["হবিগঞ্জ সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G023$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 223, $q$mcq$q$, 
+  $q$$3\ \text{kg}$ ভরের বস্তুর উপর $4\ \text{s}$ যাবত কত বল প্রযুক্ত হলে ভরবেগের পরিবর্তন $20\ \text{kg}\,\text{ms}^{-1}$ হবে?$q$, 
+  $q$["$3\\ \\text{N}$", "$4\\ \\text{N}$", "$5\\ \\text{N}$", "$80\\ \\text{N}$"]$q$::jsonb, 2, $q$বলের ঘাত = ভরবেগের পরিবর্তন, অর্থাৎ $Ft=\Delta p$
+
+$\therefore F=\frac{\Delta p}{t}=\frac{20}{4}=5\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 224, $q$mcq$q$, 
+  $q$$7500\ \text{kg}\,\text{ms}^{-1}$ ভরবেগের একটি ট্রাকের গতিবেগ $54\ \text{kmh}^{-1}$ হলে ট্রাকটির ভর কত?$q$, 
+  $q$["$750\\ \\text{kg}$", "$540\\ \\text{kg}$", "$500\\ \\text{kg}$", "$138.89\\ \\text{kg}$"]$q$::jsonb, 2, $q$$v=54\ \text{kmh}^{-1}=\frac{54\times 1000}{3600}=15\ \text{ms}^{-1}$
+
+$p=mv$ থেকে, $m=\frac{p}{v}=\frac{7500}{15}=500\ \text{kg}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school", "Model test"]$q$::jsonb, 225, $q$mcq$q$, 
+  $q$$60\ \text{N}$ বল $30\ \text{kg}$ ভরের একটি বস্তুর উপর 1 মিনিট ক্রিয়া করলে বস্তুটির বেগের পরিবর্তন কত হবে?$q$, 
+  $q$["$240\\ \\text{ms}^{-1}$", "$120\\ \\text{ms}^{-1}$", "$60\\ \\text{ms}^{-1}$", "$90\\ \\text{ms}^{-1}$"]$q$::jsonb, 1, $q$$t=1$ মিনিট $=60\ \text{s}$
+
+$m(v-u)=Ft=60\times 60=3600\ \text{kg}\,\text{ms}^{-1}$
+
+$\therefore v-u=\frac{3600}{30}=120\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G026$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 226, $q$mcq$q$, 
+  $q$কোনো $5\ \text{kg}$ ভরের স্থির বস্তুকে $3\ \text{s}$ ধরে $3\ \text{ms}^{-2}$ ত্বরণ দিলে এর চূড়ান্ত ভরবেগ কত?$q$, 
+  $q$["$45\\ \\text{kg}\\,\\text{ms}^{-1}$", "$40\\ \\text{kg}\\,\\text{ms}^{-2}$", "$15\\ \\text{kg}\\,\\text{ms}^{-1}$", "$15\\ \\text{kg}\\,\\text{ms}^{-2}$"]$q$::jsonb, 0, $q$শেষবেগ, $v=u+at=0+3\times 3=9\ \text{ms}^{-1}$
+
+ভরবেগ, $p=mv=5\times 9=45\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 227, $q$mcq$q$, 
+  $q$কোনো বস্তুর ভর $20\ \text{kg}$ এবং তার আদি ভরবেগ $200\ \text{kg}\,\text{ms}^{-1}$। $10\ \text{s}$ পর বস্তুটির ভরবেগ $300\ \text{kg}\,\text{ms}^{-1}$ হলে ত্বরণ কত?$q$, 
+  $q$["$0.5\\ \\text{ms}^{-2}$", "$2\\ \\text{ms}^{-2}$", "$5\\ \\text{ms}^{-2}$", "$10\\ \\text{ms}^{-2}$"]$q$::jsonb, 0, $q$ভরবেগের পরিবর্তনের হার = প্রযুক্ত বল
+
+$F=\frac{300-200}{10}=10\ \text{N}$
+
+$a=\frac{F}{m}=\frac{10}{20}=0.5\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইউনাইটেড ইসলামিয়া সরকারি উচ্চ বিদ্যালয়, মাদারীপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G028$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 228, $q$mcq$q$, 
+  $q$$30\ \text{ms}^{-1}$ বেগে চলমান একটি ট্রাকে $100\ \text{kg}$ চাল আছে। চলার পথে কোনো বাহ্যিক বল ছাড়াই অর্ধেক চাল ট্রাক থেকে পড়ে গেলে ট্রাক ও সব চালের মোট ভরবেগের পরিবর্তন কত?$q$, 
+  $q$["$30000\\ \\text{kg}\\,\\text{ms}^{-1}$", "$0\\ \\text{kg}\\,\\text{ms}^{-1}$", "$15000\\ \\text{kg}\\,\\text{ms}^{-1}$", "$1000\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 1, $q$ভরবেগের সংরক্ষণ সূত্র অনুসারে, বাহ্যিক বল কাজ না করলে মোট ভরবেগের কোনো পরিবর্তন হয় না।
+
+ট্রাক থেকে চাল পড়ার মুহূর্তে পড়ে যাওয়া চালেরও ট্রাকের সমান সম্মুখ বেগ থাকে। তাই ট্রাক ও সব চাল মিলিয়ে মোট ভরবেগ একই থাকে।
+
+$\therefore$ মোট ভরবেগের পরিবর্তন $=0\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G029$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 229, $q$mcq$q$, 
+  $q$$5\ \text{kg}$ ভরের একটি বস্তুর বেগ $10\ \text{ms}^{-1}$ হলে এর ভরবেগ কত?$q$, 
+  $q$["$15\\ \\text{kg}\\,\\text{ms}^{-1}$", "$2\\ \\text{ms}^{-1}\\text{kg}^{-1}$", "$50\\ \\text{kg}\\,\\text{ms}^{-1}$", "$5\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 2, $q$$p=mv=5\times 10=50\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 230, $q$mcq$q$, 
+  $q$$5\ \text{kg}$ ভরের একটি বস্তুর উপর $750\ \text{N}$ বল $0.4\ \text{s}$ সময়ব্যাপী কাজ করে। বস্তুর ভরবেগের পরিবর্তন কত?$q$, 
+  $q$["$300\\ \\text{kg}\\,\\text{ms}^{-1}$", "$2\\ \\text{kg}\\,\\text{ms}^{-1}$", "$150\\ \\text{kg}\\,\\text{ms}^{-1}$", "$3750\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 0, $q$ভরবেগের পরিবর্তন = বলের ঘাত
+
+$\Delta p=Ft=750\times 0.4=300\ \text{kg}\,\text{ms}^{-1}$
+
+এখানে ভরের মান না জানলেও চলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 231, $q$mcq$q$, 
+  $q$একটি $50\ \text{kg}$ ভরের স্থির বস্তুর ভরবেগ কত?$q$, 
+  $q$["$50\\ \\text{kg}\\,\\text{ms}^{-1}$", "অসীম", "শূন্য", "$50\\ \\text{kg}$"]$q$::jsonb, 2, $q$স্থির বস্তুর বেগ, $v=0$
+
+$\therefore p=mv=50\times 0=0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 232, $q$mcq$q$, 
+  $q$কোনো বস্তুর ভর $4\ \text{kg}$ এবং বস্তুটি $4\ \text{ms}^{-1}$ বেগে চলতে থাকলে বস্তুটির ভরবেগ কত হবে?$q$, 
+  $q$["$15\\ \\text{kg}\\,\\text{ms}^{-1}$", "$16\\ \\text{kg}\\,\\text{ms}^{-1}$", "$17\\ \\text{kg}\\,\\text{ms}^{-1}$", "$18\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 1, $q$$p=mv=4\times 4=16\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G033$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 233, $q$mcq$q$, 
+  $q$দুটি বস্তু একই দিকে গতিশীল। প্রথম বস্তুর আদিবেগ $10\ \text{ms}^{-1}$ ও ভর $40\ \text{kg}$। দ্বিতীয় বস্তুর আদিবেগ $5\ \text{ms}^{-1}$ ও ভর $40\ \text{kg}$। সংঘর্ষের পর বস্তু দুটি যুক্ত হলে মিলিত বস্তুর বেগ কত?$q$, 
+  $q$["$7.5\\ \\text{ms}^{-1}$", "$1\\ \\text{ms}^{-1}$", "$100\\ \\text{ms}^{-1}$", "$700\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$ভরবেগের সংরক্ষণ সূত্র অনুসারে, $m_1u_1+m_2u_2=(m_1+m_2)v$
+
+বা, $40\times 10+40\times 5=(40+40)v$
+
+বা, $600=80v$
+
+$\therefore v=7.5\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাড্ডা আলাতুন্নেছা উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 234, $q$mcq$q$, 
+  $q$$1\ \text{kg}$ ভরের একটি বস্তু সমভরের অপর একটি স্থির বস্তুকে কত বেগে ধাক্কা দিলে তাদের মিলিত বেগ $6\ \text{ms}^{-1}$ হবে?$q$, 
+  $q$["$6\\ \\text{ms}^{-1}$", "$12\\ \\text{ms}^{-1}$", "$9\\ \\text{ms}^{-1}$", "$18\\ \\text{ms}^{-1}$"]$q$::jsonb, 1, $q$$m_1u_1+m_2u_2=(m_1+m_2)v$
+
+বা, $1\times u_1+1\times 0=(1+1)\times 6$
+
+$\therefore u_1=12\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G035$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 235, $q$mcq$q$, 
+  $q$$30\ \text{kg}$ ভরের একটি গাড়ি $20\ \text{ms}^{-1}$ বেগে পূর্ব দিকে এবং $10\ \text{kg}$ ভরের একটি গাড়ি একই বেগে পশ্চিম দিকে যাচ্ছে। একসময় গাড়ি দুটির মধ্যে সংঘর্ষ হলো। মিলিত গাড়ি দুটি কোন দিকে কত বেগে চলবে?$q$, 
+  $q$["পশ্চিম দিকে $30\\ \\text{ms}^{-1}$ বেগে", "পূর্ব দিকে $20\\ \\text{ms}^{-1}$ বেগে", "পশ্চিম দিকে $10\\ \\text{ms}^{-1}$ বেগে", "পূর্ব দিকে $10\\ \\text{ms}^{-1}$ বেগে"]$q$::jsonb, 3, $q$পূর্ব দিক ধনাত্মক ধরি। তাহলে $u_1=20\ \text{ms}^{-1}$ এবং $u_2=-20\ \text{ms}^{-1}$
+
+$v=\frac{m_1u_1+m_2u_2}{m_1+m_2}=\frac{30\times 20+10\times (-20)}{30+10}=\frac{400}{40}=10\ \text{ms}^{-1}$
+
+মান ধনাত্মক। তাই মিলিত গাড়ি দুটি পূর্ব দিকে $10\ \text{ms}^{-1}$ বেগে চলবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 236, $q$mcq$q$, 
+  $q$একজন শিকারি $2\ \text{kg}$ ভরের বন্দুক থেকে $300\ \text{ms}^{-1}$ বেগে $10\ \text{g}$ ভরের গুলি ছুঁড়লে কী পরিমাণ বেগে ধাক্কা অনুভব করবেন?$q$, 
+  $q$["$1.5\\ \\text{ms}^{-1}$", "$2.5\\ \\text{ms}^{-1}$", "$1.2\\ \\text{ms}^{-1}$", "$5\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$গুলির ভর, $m=10\ \text{g}=0.01\ \text{kg}$
+
+ভরবেগের সংরক্ষণ সূত্র অনুসারে, $MV=-mv$
+
+$\therefore V=-\frac{mv}{M}=-\frac{0.01\times 300}{2}=-1.5\ \text{ms}^{-1}$
+
+ঋণাত্মক চিহ্ন বোঝায় যে ধাক্কাটি পেছনের দিকে। এর মান $1.5\ \text{ms}^{-1}$।
+
+![চিত্র](samples/ch3/ill-gun.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G037$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 237, $q$mcq$q$, 
+  $q$$2000\ \text{kg}$ ভরের একটি গাড়ি $20\ \text{ms}^{-1}$ বেগ নিয়ে বিপরীত দিক থেকে $25\ \text{ms}^{-1}$ বেগে আসা অপর একটি গাড়িকে ধাক্কা দেওয়ায় গাড়ি দুটি স্থির হয়ে গেল। দ্বিতীয় গাড়ির ভর কত ছিল?$q$, 
+  $q$["$1500\\ \\text{kg}$", "$1600\\ \\text{kg}$", "$1800\\ \\text{kg}$", "$2000\\ \\text{kg}$"]$q$::jsonb, 1, $q$সংঘর্ষের পর $v=0$, তাই $m_1u_1+m_2u_2=0$
+
+বা, $2000\times 20+m_2\times (-25)=0$
+
+বা, $25m_2=40000$
+
+$\therefore m_2=1600\ \text{kg}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G038$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 238, $q$mcq$q$, 
+  $q$$20\ \text{kg}$ ভরের কোনো বস্তুর উপর $20\ \text{N}$ বল প্রয়োগ করা হলে বস্তুটির ত্বরণ কত হবে?$q$, 
+  $q$["$400\\ \\text{ms}^{-2}$", "$40\\ \\text{ms}^{-2}$", "$20\\ \\text{ms}^{-2}$", "$1\\ \\text{ms}^{-2}$"]$q$::jsonb, 3, $q$$a=\frac{F}{m}=\frac{20}{20}=1\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G039$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice", "Model test"]$q$::jsonb, 239, $q$mcq$q$, 
+  $q$$10\ \text{kg}$ ভরের একটি বস্তুর উপর কত বল প্রয়োগ করা হলে এর ত্বরণ $4\ \text{ms}^{-2}$ হবে?$q$, 
+  $q$["$20\\ \\text{N}$", "$40\\ \\text{N}$", "$200\\ \\text{N}$", "$400\\ \\text{N}$"]$q$::jsonb, 1, $q$$F=ma=10\times 4=40\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 240, $q$mcq$q$, 
+  $q$$35\ \text{kg}$ ভরের একটি বস্তুর উপর $500\ \text{N}$ বল 1 সেকেন্ড সময়ব্যাপী কাজ করে। বস্তুটির ভরবেগের পরিবর্তন কত হবে?$q$, 
+  $q$["$30\\ \\text{kg}\\,\\text{ms}^{-1}$", "$400\\ \\text{kg}\\,\\text{ms}^{-1}$", "$500\\ \\text{kg}\\,\\text{ms}^{-1}$", "$510\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 2, $q$$\Delta p=Ft=500\times 1=500\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 241, $q$mcq$q$, 
+  $q$$10\ \text{kg}$ ভরের একটি বস্তুর উপর $125\ \text{N}$ বল প্রয়োগ করা হলে এর ত্বরণ কত?$q$, 
+  $q$["$0.08\\ \\text{ms}^{-2}$", "$12.5\\ \\text{ms}^{-2}$", "$135\\ \\text{ms}^{-2}$", "$1250\\ \\text{ms}^{-2}$"]$q$::jsonb, 1, $q$$a=\frac{F}{m}=\frac{125}{10}=12.5\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G042$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 242, $q$mcq$q$, 
+  $q$একজন বালক $50\ \text{N}$ বল দ্বারা ঘর্ষণহীন মেঝেতে একটি $2\times 10^4\ \text{g}$ ভরের বাক্সকে ধাক্কা দেয়। বাক্সটির ত্বরণ কত হবে?$q$, 
+  $q$["$400\\ \\text{ms}^{-2}$", "$2.5\\ \\text{ms}^{-2}$", "$0.4\\ \\text{ms}^{-2}$", "$0.0025\\ \\text{ms}^{-2}$"]$q$::jsonb, 1, $q$$m=2\times 10^4\ \text{g}=20\ \text{kg}$
+
+$a=\frac{F}{m}=\frac{50}{20}=2.5\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G043$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 243, $q$mcq$q$, 
+  $q$$100\ \text{kg}$ ভরের একটি বস্তুর উপর 2 সেকেন্ড যাবৎ $200\ \text{N}$ বল প্রয়োগ করলে, বেগ কী পরিমাণ বৃদ্ধি পাবে?$q$, 
+  $q$["$4\\ \\text{ms}^{-1}$", "$2\\ \\text{ms}^{-1}$", "$1\\ \\text{ms}^{-1}$", "$0\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$F=\frac{m(v-u)}{t}$
+
+$\therefore v-u=\frac{Ft}{m}=\frac{200\times 2}{100}=4\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 244, $q$mcq$q$, 
+  $q$স্থির অবস্থা থেকে শুরু করে 10 সেকেন্ডে একটি বস্তুকে $100\ \text{m}$ দূরত্ব অতিক্রম করাতে $20\ \text{N}$ বল দিতে হয়েছে। বস্তুটির ভর কত?$q$, 
+  $q$["$10\\ \\text{kg}$", "$15\\ \\text{kg}$", "$20\\ \\text{kg}$", "$25\\ \\text{kg}$"]$q$::jsonb, 0, $q$স্থির অবস্থা থেকে, $s=\frac{1}{2}at^2$
+
+$\therefore a=\frac{2s}{t^2}=\frac{2\times 100}{10^2}=2\ \text{ms}^{-2}$
+
+$m=\frac{F}{a}=\frac{20}{2}=10\ \text{kg}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 245, $q$mcq$q$, 
+  $q$$40\ \text{kg}$ ভরের একটি বস্তুর উপর $4000\ \text{N}$ বল $0.2\ \text{s}$ ধরে ক্রিয়া করে। বস্তুটির ভরবেগের পরিবর্তন কত?$q$, 
+  $q$["$200\\ \\text{kg}\\,\\text{ms}^{-1}$", "$600\\ \\text{kg}\\,\\text{ms}^{-1}$", "$800\\ \\text{kg}\\,\\text{ms}^{-1}$", "$1600\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 2, $q$$\Delta p=Ft=4000\times 0.2=800\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G046$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 246, $q$mcq$q$, 
+  $q$$20\ \text{kg}$ ভরের কোনো স্থির বস্তুকে $10\ \text{N}$ বলে ধাক্কা দিলে $5\ \text{s}$ পর এর ভরবেগ কত হবে?$q$, 
+  $q$["$2.5\\ \\text{kg}\\,\\text{ms}^{-1}$", "$50\\ \\text{kg}\\,\\text{ms}^{-1}$", "$100\\ \\text{kg}\\,\\text{ms}^{-1}$", "$200\\ \\text{kg}\\,\\text{ms}^{-1}$"]$q$::jsonb, 1, $q$$m(v-u)=Ft$, এখানে $u=0$
+
+$\therefore mv=Ft=10\times 5=50\ \text{kg}\,\text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 247, $q$mcq$q$, 
+  $q$$9.1\times 10^{-31}\ \text{kg}$ ভরের একটি স্থির ইলেকট্রনের উপর $1.82\times 10^{-16}\ \text{N}$ বল $10^{-9}\ \text{s}$ সময় ধরে ক্রিয়া করল। এই সময়ের শেষে ইলেকট্রনের বেগ কত হবে?$q$, 
+  $q$["$2\\times 10^5\\ \\text{ms}^{-1}$", "$2\\times 10^2\\ \\text{ms}^{-1}$", "$4\\times 10^3\\ \\text{ms}^{-1}$", "$3\\times 10^5\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$Ft=m(v-u)$, এখানে $u=0$
+
+$v=\frac{Ft}{m}=\frac{1.82\times 10^{-16}\times 10^{-9}}{9.1\times 10^{-31}}=2\times 10^5\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G048$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 248, $q$mcq$q$, 
+  $q$2 টনের একটি ট্রাক ঘণ্টায় $36\ \text{km}$ বেগে চলছে। এটি $4\ \text{m}$ দূরে থামাতে কত বলের প্রয়োজন হবে?$q$, 
+  $q$["$10000\\ \\text{N}$", "$15000\\ \\text{N}$", "$20000\\ \\text{N}$", "$25000\\ \\text{N}$"]$q$::jsonb, 3, $q$$m=2$ টন $=2000\ \text{kg}$, $u=36\ \text{kmh}^{-1}=10\ \text{ms}^{-1}$, $v=0$, $s=4\ \text{m}$
+
+$v^2=u^2+2as$ থেকে, $a=-\frac{u^2}{2s}=-\frac{10^2}{2\times 4}=-12.5\ \text{ms}^{-2}$
+
+$F=ma=2000\times (-12.5)=-25000\ \text{N}$
+
+ঋণাত্মক চিহ্ন বাধাদানকারী বল বোঝায়। তাই $25000\ \text{N}$ বাধাদানকারী বল প্রয়োজন।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G049$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school", "Model test"]$q$::jsonb, 249, $q$mcq$q$, 
+  $q$$20\ \text{ms}^{-1}$ সমবেগে চলমান $1\ \text{kg}$ ভরের একটি বস্তুর ত্বরণ কত?$q$, 
+  $q$["$98\\ \\text{ms}^{-2}$", "$9.8\\ \\text{ms}^{-2}$", "$10\\ \\text{ms}^{-2}$", "$0\\ \\text{ms}^{-2}$"]$q$::jsonb, 3, $q$সমবেগে চললে বেগের কোনো পরিবর্তন হয় না।
+
+$a=\frac{v-u}{t}=\frac{20-20}{t}=0\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G050$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 250, $q$mcq$q$, 
+  $q$একটি বন্দুক থেকে $400\ \text{N}$ বল প্রয়োগ করায় গুলিটি $2\times 10^3\ \text{ms}^{-2}$ ত্বরণে নির্গত হয়। গুলির ভর কত হবে?$q$, 
+  $q$["$2\\ \\text{kg}$", "$20\\ \\text{g}$", "$2\\ \\text{g}$", "$200\\ \\text{g}$"]$q$::jsonb, 3, $q$$m=\frac{F}{a}=\frac{400}{2\times 10^3}=0.2\ \text{kg}=200\ \text{g}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G051$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 251, $q$mcq$q$, 
+  $q$$150\ \text{g}$ ভরের একটি ক্রিকেট বলকে $1200\ \text{N}$ বলে নিক্ষেপ করা হলে এর ত্বরণ কত হবে?$q$, 
+  $q$["$8000\\ \\text{ms}^{-2}$", "$4000\\ \\text{ms}^{-2}$", "$800\\ \\text{ms}^{-2}$", "$80\\ \\text{ms}^{-2}$"]$q$::jsonb, 0, $q$$m=150\ \text{g}=0.15\ \text{kg}$
+
+$a=\frac{F}{m}=\frac{1200}{0.15}=8000\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 252, $q$mcq$q$, 
+  $q$$40\ \text{N}$ বল দ্বারা একটি $40\ \text{kg}$ ভরের পাথরকে ধাক্কা দেওয়া হলে পাথরটির ত্বরণ কত হবে?$q$, 
+  $q$["$1\\ \\text{ms}^{-1}$", "$10\\ \\text{ms}^{-1}$", "$1\\ \\text{ms}^{-2}$", "$10\\ \\text{ms}^{-2}$"]$q$::jsonb, 2, $q$$a=\frac{F}{m}=\frac{40}{40}=1\ \text{ms}^{-2}$
+
+ত্বরণের একক $\text{ms}^{-2}$, তাই $1\ \text{ms}^{-1}$ সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G053$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 253, $q$mcq$q$, 
+  $q$মহাকর্ষীয় ধ্রুবক $G$ এর একক নিচের কোনটি?$q$, 
+  $q$["$\\text{Nm}^2\\text{kg}^{-2}$", "$\\text{Nm}^2\\text{kg}^2$", "$\\text{Nm}\\,\\text{kg}^{-1}$", "$\\text{Nm}^2\\text{kg}^{-1}$"]$q$::jsonb, 0, $q$$F=G\frac{m_1m_2}{r^2}$ থেকে, $G=\frac{Fr^2}{m_1m_2}$
+
+$\therefore G$ এর একক $=\frac{\text{N}\times \text{m}^2}{\text{kg}\times \text{kg}}=\text{Nm}^2\text{kg}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G054$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 254, $q$mcq$q$, 
+  $q$স্পেস স্টেশনের উচ্চতা যদি পৃথিবীর ব্যাসার্ধের সমান হয়, তবে ভূপৃষ্ঠের অভিকর্ষজ ত্বরণ স্পেস স্টেশনের অভিকর্ষজ ত্বরণের কত গুণ হবে?$q$, 
+  $q$["1", "2", "3", "4"]$q$::jsonb, 3, $q$ভূপৃষ্ঠে, $g=\frac{GM}{R^2}$
+
+স্পেস স্টেশনে, $g'=\frac{GM}{(R+R)^2}=\frac{GM}{4R^2}$
+
+$\therefore \frac{g}{g'}=4$, অর্থাৎ $g=4g'$
+
+![চিত্র](samples/ch3/ill-gheight.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G055$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 255, $q$mcq$q$, 
+  $q$চন্দ্র ও সূর্যের মধ্যবর্তী দূরত্ব দ্বিগুণ হলে মহাকর্ষ বল কত হবে?$q$, 
+  $q$["অর্ধেক", "দ্বিগুণ", "চারগুণ", "এক-চতুর্থাংশ"]$q$::jsonb, 3, $q$$F=G\frac{m_1m_2}{d^2}$, অর্থাৎ $F\propto\frac{1}{d^2}$
+
+দূরত্ব $2d$ হলে, $F_1=G\frac{m_1m_2}{(2d)^2}=\frac{1}{4}F$
+
+![চিত্র](samples/ch3/ill-invsq.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G056$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice", "Model test"]$q$::jsonb, 256, $q$mcq$q$, 
+  $q$অভিকর্ষজ ত্বরণ $g$ এর সাথে দূরত্ব $R$ এর সম্পর্ক কেমন?$q$, 
+  $q$["সমানুপাতিক", "ব্যস্তানুপাতিক", "বর্গের সমানুপাতিক", "বর্গের ব্যস্তানুপাতিক"]$q$::jsonb, 3, $q$$g=\frac{GM}{R^2}$। এখানে $G$ ও $M$ ধ্রুবক।
+
+$\therefore g\propto\frac{1}{R^2}$, অর্থাৎ $g$ দূরত্বের বর্গের ব্যস্তানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G057$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 257, $q$mcq$q$, 
+  $q$পৃথিবীর ভর $5.975\times 10^{24}\ \text{kg}$ এবং চন্দ্রের ভর $7.376\times 10^{22}\ \text{kg}$। পৃথিবী ও চন্দ্রের দূরত্ব $3.378\times 10^5\ \text{km}$ হলে তাদের পারস্পরিক আকর্ষণ বলের মান কত? [$G=6.67\times 10^{-11}\ \text{Nm}^2\text{kg}^{-2}$]$q$, 
+  $q$["$2.57\\times 10^{20}$ dyne", "$2.57\\times 10^{20}\\ \\text{N}$", "$4.478\\times 10^{19}$ dyne", "$5.57\\times 10^{20}\\ \\text{N}$"]$q$::jsonb, 1, $q$$d=3.378\times 10^5\ \text{km}=3.378\times 10^8\ \text{m}$
+
+$F=\frac{GMm}{d^2}=\frac{6.67\times 10^{-11}\times 5.975\times 10^{24}\times 7.376\times 10^{22}}{(3.378\times 10^8)^2}\approx2.57\times 10^{20}\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 258, $q$mcq$q$, 
+  $q$পৃথিবীপৃষ্ঠ থেকে উপরের দিকে যেতে থাকলে অভিকর্ষজ ত্বরণ $g$ এর মান—$q$, 
+  $q$["কমতে থাকে", "বাড়তে থাকে", "প্রথমে কমে তারপর বাড়ে", "অপরিবর্তিত থাকে"]$q$::jsonb, 0, $q$$h$ উচ্চতায়, $g_h=\frac{GM}{(R+h)^2}$
+
+$h$ যত বাড়ে, হরের মান তত বাড়ে। তাই $g_h$ তত কমতে থাকে।
+
+![চিত্র](samples/ch3/ill-gdepth.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 259, $q$mcq$q$, 
+  $q$সূর্য পৃথিবীর উপর $3.6\times 10^{22}\ \text{N}$ আকর্ষণ বল প্রয়োগ করে। পৃথিবী ও সূর্যের ভর যথাক্রমে $6\times 10^{24}\ \text{kg}$ ও $2.03\times 10^{30}\ \text{kg}$ হলে পৃথিবী হতে সূর্যের দূরত্ব কত?$q$, 
+  $q$["$1.60\\times 10^{11}\\ \\text{m}$", "$1.503\\times 10^{10}\\ \\text{m}$", "$1.91\\times 10^{11}\\ \\text{m}$", "$1.502\\times 10^{11}\\ \\text{m}$"]$q$::jsonb, 3, $q$$F=\frac{Gm_1m_2}{d^2}$ থেকে, $d=\sqrt{\frac{Gm_1m_2}{F}}$
+
+$d=\sqrt{\frac{6.67\times 10^{-11}\times 6\times 10^{24}\times 2.03\times 10^{30}}{3.6\times 10^{22}}}\approx1.502\times 10^{11}\ \text{m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G060$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 260, $q$mcq$q$, 
+  $q$চিত্রের বস্তুদ্বয়ের মধ্যে আকর্ষণ বল কত?$q$, 
+  $q$["$6.66\\times 10^{-11}\\ \\text{N}$", "$3.33\\times 10^{-11}\\ \\text{N}$", "$13.32\\times 10^{-11}\\ \\text{N}$", "$6.66\\times 10^{-13}\\ \\text{N}$"]$q$::jsonb, 1, $q$$F=G\frac{m_1m_2}{d^2}=\frac{6.673\times 10^{-11}\times 1\times 2}{2^2}\approx3.33\times 10^{-11}\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-grav2.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G061$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice", "Model test"]$q$::jsonb, 261, $q$mcq$q$, 
+  $q$$0.2\ \text{kg}$ এবং $0.5\ \text{kg}$ ভরের দুটি বস্তু $5\ \text{m}$ দূরে স্থাপন করলে বস্তু দুটি পরস্পরকে কত বলে আকর্ষণ করবে?$q$, 
+  $q$["$2.67\\times 10^{-11}\\ \\text{N}$", "$2.67\\times 10^{-13}\\ \\text{N}$", "$6.67\\times 10^{-11}\\ \\text{N}$", "$6.67\\times 10^{-13}\\ \\text{N}$"]$q$::jsonb, 1, $q$$F=G\frac{m_1m_2}{d^2}=\frac{6.673\times 10^{-11}\times 0.2\times 0.5}{5^2}\approx2.67\times 10^{-13}\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 262, $q$mcq$q$, 
+  $q$দুটি বস্তুর মধ্যবর্তী দূরত্ব $10\ \text{m}$। বস্তু দুটি পরস্পরকে $20\ \text{N}$ বলে আকর্ষণ করে। প্রথম বস্তুটির ভর $2\ \text{kg}$ হলে, দ্বিতীয় বস্তুর ভর কত?$q$, 
+  $q$["$1.499\\times 10^{13}\\ \\text{kg}$", "$1.499\\times 10^{12}\\ \\text{kg}$", "$1.62\\times 10^{13}\\ \\text{kg}$", "$1.3\\times 10^{13}\\ \\text{kg}$"]$q$::jsonb, 0, $q$$F=\frac{Gm_1m_2}{d^2}$ থেকে, $m_2=\frac{Fd^2}{Gm_1}$
+
+$m_2=\frac{20\times 10^2}{6.67\times 10^{-11}\times 2}\approx1.499\times 10^{13}\ \text{kg}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 263, $q$mcq$q$, 
+  $q$পৃথিবীর ভর ও ব্যাসার্ধ যথাক্রমে চাঁদের ভর ও ব্যাসার্ধের 81 গুণ ও 4 গুণ। পৃথিবীপৃষ্ঠে অভিকর্ষজ ত্বরণ $9.81\ \text{ms}^{-2}$ হলে, চাঁদের অভিকর্ষজ ত্বরণ কত হবে?$q$, 
+  $q$["$1.94\\ \\text{ms}^{-2}$", "$1.81\\ \\text{ms}^{-2}$", "$3.94\\ \\text{ms}^{-2}$", "$9.81\\ \\text{ms}^{-2}$"]$q$::jsonb, 0, $q$পৃথিবীতে $g_e=\frac{GM}{R^2}$ এবং চাঁদে $g_m=\frac{Gm}{r^2}$
+
+$\frac{g_m}{g_e}=\frac{m}{M}\times \left(\frac{R}{r}\right)^2=\frac{1}{81}\times 4^2=\frac{16}{81}$
+
+$\therefore g_m=\frac{16}{81}\times 9.81\approx1.94\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Board & school"]$q$::jsonb, 264, $q$mcq$q$, 
+  $q$শক্ত মাটিতে হাঁটার ক্ষেত্রে আমরা নিউটনের কোন সূত্রের সাহায্যে এগিয়ে যাই?$q$, 
+  $q$["প্রথম", "দ্বিতীয়", "তৃতীয়", "কোনোটিই নয়"]$q$::jsonb, 2, $q$হাঁটার সময় আমরা পা দিয়ে মাটিকে পেছনের দিকে ধাক্কা দিই (ক্রিয়া)।
+
+নিউটনের তৃতীয় সূত্র অনুসারে, মাটিও আমাদের উপর সমান ও বিপরীত বল দেয় (প্রতিক্রিয়া)। এ বলেই আমরা এগিয়ে যাই।
+
+![চিত্র](samples/ch3/ill-walk.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G065$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 265, $q$mcq$q$, 
+  $q$একটি বন্দুক থেকে $500\ \text{ms}^{-1}$ বেগে $10\ \text{g}$ ভরের একটি গুলি ছোঁড়া হলো। বন্দুকের ভর $2\ \text{kg}$ হলে বন্দুকের পশ্চাৎ বেগ কত হবে?$q$, 
+  $q$["$250\\ \\text{ms}^{-1}$", "$30\\ \\text{ms}^{-1}$", "$500\\ \\text{ms}^{-1}$", "$2.5\\ \\text{ms}^{-1}$"]$q$::jsonb, 3, $q$$m=10\ \text{g}=0.01\ \text{kg}$
+
+$V=-\frac{mv}{M}=-\frac{0.01\times 500}{2}=-2.5\ \text{ms}^{-1}$
+
+ঋণাত্মক চিহ্ন পেছনের দিক বোঝায়। পশ্চাৎ বেগের মান $2.5\ \text{ms}^{-1}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G066$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 266, $q$mcq$q$, 
+  $q$একটি বন্দুক থেকে $10\ \text{g}$ ভরের একটি বুলেট $1000\ \text{kmh}^{-1}$ বেগে ছোঁড়া হলো। $15\ \text{cm}$ পুরু একটি কাঠের টুকরো ভেদ করার পর তা থেমে গেল। বুলেটের উপর কাঠের বাধাদানকারী বলের মান কত?$q$, 
+  $q$["$257201\\ \\text{N}$", "$10288\\ \\text{N}$", "$2572\\ \\text{N}$", "$231.4\\ \\text{N}$"]$q$::jsonb, 2, $q$$u=1000\ \text{kmh}^{-1}=277.78\ \text{ms}^{-1}$, $v=0$, $s=0.15\ \text{m}$, $m=0.01\ \text{kg}$
+
+মন্দন, $a=\frac{u^2}{2s}=\frac{(277.78)^2}{2\times 0.15}\approx2.572\times 10^5\ \text{ms}^{-2}$
+
+$F=ma=0.01\times 2.572\times 10^5\approx2572\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 267, $q$mcq$q$, 
+  $q$একটি বন্দুক থেকে $400\ \text{ms}^{-1}$ বেগে $10\ \text{g}$ ভরের একটি গুলি ছোঁড়া হলো। বন্দুকের ভর $1.5\ \text{kg}$ হলে পশ্চাৎ বেগের মান কত?$q$, 
+  $q$["$2.67\\ \\text{ms}^{-1}$", "$6.67\\ \\text{ms}^{-1}$", "$6.88\\ \\text{ms}^{-1}$", "$26.7\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$V=-\frac{mv}{M}=-\frac{0.01\times 400}{1.5}\approx-2.67\ \text{ms}^{-1}$
+
+$\therefore$ পশ্চাৎ বেগের মান $2.67\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G068$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school", "Model test"]$q$::jsonb, 268, $q$mcq$q$, 
+  $q$একটি বন্দুক থেকে $5000\ \text{ms}^{-1}$ বেগে $100\ \text{g}$ ভরের গুলি ছোঁড়া হলো। বন্দুকের ভর $2\ \text{kg}$ হলে, বন্দুকের পশ্চাৎ বেগ কত হবে?$q$, 
+  $q$["$250\\ \\text{ms}^{-1}$", "$300\\ \\text{ms}^{-1}$", "$500\\ \\text{ms}^{-1}$", "$800\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$m=100\ \text{g}=0.1\ \text{kg}$
+
+$V=-\frac{mv}{M}=-\frac{0.1\times 5000}{2}=-250\ \text{ms}^{-1}$
+
+$\therefore$ পশ্চাৎ বেগের মান $250\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G069$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 269, $q$mcq$q$, 
+  $q$নৌকা চালানোর সময় কোন ঘর্ষণ বল কাজ করে?$q$, 
+  $q$["আবর্ত ঘর্ষণ", "স্থিতি ঘর্ষণ", "প্রবাহী ঘর্ষণ", "গতি ঘর্ষণ"]$q$::jsonb, 2, $q$তরল বা বায়বীয় পদার্থকে প্রবাহী পদার্থ বলে। প্রবাহীর ভেতর দিয়ে চলার সময় যে ঘর্ষণ কাজ করে, তা প্রবাহী ঘর্ষণ।
+
+নৌকা পানির মধ্য দিয়ে চলে, তাই এর উপর প্রবাহী ঘর্ষণ কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G070$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 270, $q$mcq$q$, 
+  $q$নিচের কোনটিতে ঘর্ষণ সবচেয়ে কম?$q$, 
+  $q$["রাস্তার উপর দাঁড়িয়ে থাকা", "জুতার তলা মাটিতে আটকে থাকা", "চাকা লাগানো স্যুটকেস টেনে নেওয়া", "প্যারাসুটের সাহায্যে প্লেন থেকে নামা"]$q$::jsonb, 2, $q$চাকা লাগানো স্যুটকেস গড়িয়ে চলে, তাই এখানে আবর্ত ঘর্ষণ কাজ করে। আবর্ত ঘর্ষণের মান সবচেয়ে কম।
+
+দাঁড়িয়ে থাকা ও জুতার তলা আটকে থাকার ক্ষেত্রে স্থিতি ঘর্ষণ এবং প্যারাসুটের ক্ষেত্রে প্রবাহী ঘর্ষণ কাজ করে।
+
+![চিত্র](samples/ch3/ill-suitcase.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G071$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 271, $q$mcq$q$, 
+  $q$যেকোনো দুটি তলের অনিয়মিত প্রকৃতির ফল কোনটি?$q$, 
+  $q$["বল", "ত্বরণ", "ভরবেগ", "ঘর্ষণ"]$q$::jsonb, 3, $q$মসৃণ মনে হলেও প্রত্যেক তলে অনেক উঁচু-নিচু খাঁজ থাকে। একটি তল অন্যটির উপর দিয়ে চললে এ খাঁজগুলো পরস্পরের সাথে আটকে যায়।
+
+এর ফলে গতির বিরুদ্ধে যে বাধা তৈরি হয়, তা-ই ঘর্ষণ।
+
+![চিত্র](samples/ch3/ill-friction.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G072$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 272, $q$mcq$q$, 
+  $q$কোনো মেঝেতে রাখা $50\ \text{kg}$ ভরের একটি বাক্সের উপর অনুভূমিকভাবে $147\ \text{N}$ বল প্রয়োগ করলে এটি চলার উপক্রম হয়। মেঝে ও বাক্সের মধ্যবর্তী স্থিতি ঘর্ষণ সহগ কত?$q$, 
+  $q$["3.33", "2.94", "0.34", "0.30"]$q$::jsonb, 3, $q$চলার উপক্রম হলে প্রযুক্ত বল সীমান্তিক স্থিতি ঘর্ষণ বলের সমান।
+
+$\mu_s=\frac{f_s}{W}=\frac{147}{50\times 9.8}=\frac{147}{490}=0.30$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G073$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 273, $q$mcq$q$, 
+  $q$একটি $10\ \text{kg}$ ভরের বস্তু চলার সময় $5\ \text{N}$ ঘর্ষণ বল অনুভব করে। গতীয় ঘর্ষণ গুণাঙ্ক কত?$q$, 
+  $q$["50", "10", "0.5", "0.05"]$q$::jsonb, 3, $q$$f=\mu W$ থেকে, $\mu=\frac{f}{mg}=\frac{5}{10\times 9.8}\approx0.05$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G074$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 274, $q$mcq$q$, 
+  $q$$10\ \text{kg}$ ভরের একটি বস্তুর উপর বল প্রয়োগ করায় ত্বরণ হলো $2\ \text{ms}^{-2}$। বস্তু এবং মেঝের মধ্যকার ঘর্ষণ বলের মান $4\ \text{N}$ হলে বস্তুর উপর কত বল প্রয়োগ করা হয়েছিল?$q$, 
+  $q$["$16\\ \\text{N}$", "$20\\ \\text{N}$", "$22\\ \\text{N}$", "$24\\ \\text{N}$"]$q$::jsonb, 3, $q$$F-f=ma$
+
+$\therefore F=ma+f=10\times 2+4=24\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G075$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 275, $q$mcq$q$, 
+  $q$একটি গাড়ির ভর $1200\ \text{kg}$ এবং এর ইঞ্জিন $5000\ \text{N}$ বল প্রয়োগ করতে পারে। যদি রাস্তা $3000\ \text{N}$ ঘর্ষণ বল প্রদান করে তবে গাড়িটির ত্বরণ কত?$q$, 
+  $q$["$1.67\\ \\text{ms}^{-2}$", "$2.5\\ \\text{ms}^{-2}$", "$4.16\\ \\text{ms}^{-2}$", "$6.66\\ \\text{ms}^{-2}$"]$q$::jsonb, 0, $q$$F-f=ma$
+
+$\therefore a=\frac{F-f}{m}=\frac{5000-3000}{1200}\approx1.67\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G076$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school", "Model test"]$q$::jsonb, 276, $q$mcq$q$, 
+  $q$ঘর্ষণ বল $5\ \text{N}$ হলে $5\ \text{kg}$ ভরের একটি বস্তুকে $5\ \text{ms}^{-2}$ ত্বরণ অর্জন করতে কত বল প্রয়োগ করতে হবে?$q$, 
+  $q$["$15\\ \\text{N}$", "$20\\ \\text{N}$", "$25\\ \\text{N}$", "$30\\ \\text{N}$"]$q$::jsonb, 3, $q$$F=ma+f=5\times 5+5=30\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G077$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 277, $q$mcq$q$, 
+  $q$একটি গাড়ির ভর $2\ \text{kg}$। সম্মুখগামী বল $20\ \text{N}$ এবং ঘর্ষণজনিত বল $10\ \text{N}$। গাড়িটির ত্বরণ কত?$q$, 
+  $q$["$-5\\ \\text{ms}^{-2}$", "$5\\ \\text{ms}^{-2}$", "$-10\\ \\text{ms}^{-2}$", "$10\\ \\text{ms}^{-2}$"]$q$::jsonb, 1, $q$কার্যকর বল, $F=20-10=10\ \text{N}$
+
+$a=\frac{F}{m}=\frac{10}{2}=5\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা", "বরিশাল জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G078$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 278, $q$mcq$q$, 
+  $q$গতি সৃষ্টি না হওয়া পর্যন্ত কোন বল কাজ করে?$q$, 
+  $q$["স্থিতি ঘর্ষণ বল", "পিছলানো ঘর্ষণ বল", "টান বল", "আবর্ত ঘর্ষণ বল"]$q$::jsonb, 0, $q$কোনো বস্তুর উপর বল প্রয়োগ করার পরও যদি বস্তুটি না চলে, তবে প্রযুক্ত বলের বিপরীতে স্থিতি ঘর্ষণ বল কাজ করছে।
+
+বস্তুটি চলতে শুরু করা পর্যন্ত এ বল কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G079$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 279, $q$mcq$q$, 
+  $q$দ্রুত বেগে গতিশীল কোনো গাড়িতে হার্ড ব্রেক করলে গাড়িটি না থেমে পিছলিয়ে খানিক দূরত্ব অতিক্রম করে। তখন কোন ঘর্ষণ কাজ করে?$q$, 
+  $q$["স্থিতি ঘর্ষণ", "পিছলানো ঘর্ষণ", "প্রবাহী ঘর্ষণ", "আবর্ত ঘর্ষণ"]$q$::jsonb, 1, $q$হার্ড ব্রেক করলে চাকার ঘূর্ণন বন্ধ হয়ে যায়, কিন্তু গতি জড়তার কারণে গাড়ি সামনে এগোতে থাকে।
+
+তখন চাকা রাস্তার উপর দিয়ে ঘষে বা পিছলিয়ে চলে। তাই পিছলানো ঘর্ষণ কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G080$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 280, $q$mcq$q$, 
+  $q$টায়ার এবং রাস্তার মধ্যবর্তী ঘর্ষণ বল নির্ভর করে কোনটির উপর?$q$, 
+  $q$["টায়ারের রঙ", "গাড়ির ব্রেক", "গাড়ির ওজন", "গাড়ির বেগ"]$q$::jsonb, 2, $q$ঘর্ষণ বল, $f=\mu W$
+
+তাই টায়ার ও রাস্তার ঘর্ষণ গাড়ির ওজনের উপর নির্ভর করে। এছাড়া টায়ার ও রাস্তার তলের প্রকৃতির উপরও ($\mu$) নির্ভর করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G081$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 281, $q$mcq$q$, 
+  $q$তেল, মবিল এবং গ্রিজ জাতীয় পদার্থকে বলা হয়—$q$, 
+  $q$["অয়েন্টমেন্ট", "পেস্ট", "লুব্রিকেন্ট", "প্লাজমা"]$q$::jsonb, 2, $q$তেল, মবিল ও গ্রিজ পিচ্ছিলকারী পদার্থ। এগুলো দুটি তলের মাঝে থেকে ঘর্ষণ কমায়। এদের লুব্রিকেন্ট বলে।
+
+![চিত্র](samples/ch3/ill-lube.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শরীয়তপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G082$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 282, $q$mcq$q$, 
+  $q$চাকার বৃত্তাকার আকার কোন বলকে ন্যূনতম পর্যায়ে নামিয়ে আনে?$q$, 
+  $q$["ঘর্ষণ বল", "অস্পর্শ বল", "নিউক্লিয় বল", "মহাকর্ষ বল"]$q$::jsonb, 0, $q$চাকা গড়িয়ে চলে, তাই পিছলানো ঘর্ষণের বদলে আবর্ত ঘর্ষণ কাজ করে।
+
+আবর্ত ঘর্ষণের মান অনেক কম। এভাবে চাকা ঘর্ষণ বল ন্যূনতম করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফয়জুর রহমান আইডিয়াল ইনস্টিটিউট, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G083$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice", "Model test"]$q$::jsonb, 283, $q$mcq$q$, 
+  $q$লুব্রিকেন্ট ব্যবহার করা হয়—$q$, 
+  $q$["ছাতায়", "বইয়ে", "তালায়", "রাস্তায়"]$q$::jsonb, 2, $q$যন্ত্রাংশের মধ্যে ঘর্ষণ কমাতে লুব্রিকেন্ট ব্যবহার করা হয়।
+
+তালার ভেতরের অংশগুলো একে অন্যের সাথে ঘষা খায়। তাই তালা সহজে খুলতে তেল বা লুব্রিকেন্ট দেওয়া হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G084$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 284, $q$mcq$q$, 
+  $q$জ্বালানি শক্তির অপচয় হয় কোনটির জন্য?$q$, 
+  $q$["ঘর্ষণ", "বল", "অভিকর্ষজ ত্বরণ", "ভর"]$q$::jsonb, 0, $q$যানবাহন চলার সময় অতিরিক্ত ঘর্ষণ অতিক্রম করতে বাড়তি জ্বালানি খরচ হয়। এ শক্তি তাপ হয়ে নষ্ট হয়।
+
+তাই ঘর্ষণের জন্য জ্বালানি শক্তির অপচয় হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G085$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 285, $q$mcq$q$, 
+  $q$পশ্চাৎ বেগ পাওয়া যাবে—
+
+i. নৌকার
+
+ii. বন্দুকের
+
+iii. রকেটের
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. আরোহী নৌকা থেকে তীরে লাফ দিলে নৌকা পেছনে সরে যায়।
+
+ii. গুলি সামনে ছুটলে বন্দুক পেছনে ধাক্কা দেয়।
+
+iii. গ্যাস যেদিকে বের হয়, রকেট তার বিপরীত দিকে চলে।
+
+তিনটিই ভরবেগের সংরক্ষণের উদাহরণ। তাই i, ii ও iii সঠিক।
+
+![চিত্র](samples/ch3/ill-boatjump.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G086$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 286, $q$mcq$q$, 
+  $q$চলন্ত বাস ব্রেক করলে—
+
+i. শরীরের নিচের অংশ স্থির হয়
+
+ii. শরীরের উপরের অংশ নিচের অংশের চেয়ে এগিয়ে যায়
+
+iii. যাত্রীরা সামনের দিকে ঝুঁকে পড়ে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$ব্রেক করলে বাসের সাথে লেগে থাকা শরীরের নিচের অংশ থেমে যায়।
+
+গতি জড়তার কারণে উপরের অংশ তখনও এগিয়ে যেতে চায়। তাই যাত্রীরা সামনের দিকে ঝুঁকে পড়ে।
+
+সুতরাং i, ii ও iii তিনটিই সঠিক।
+
+![চিত্র](samples/ch3/ill-busbrake.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G087$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 287, $q$mcq$q$, 
+  $q$গতিশীল বস্তু হলো—
+
+i. রাস্তাঘাট
+
+ii. পতনশীল বস্তু
+
+iii. নিক্ষিপ্ত ক্রিকেট বল
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$সময়ের সাথে যে বস্তুর অবস্থান বদলায়, তা গতিশীল বস্তু।
+
+পতনশীল বস্তু ও নিক্ষিপ্ত বলের অবস্থান বদলায়। রাস্তাঘাটের অবস্থান বদলায় না। তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G088$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 288, $q$mcq$q$, 
+  $q$থেমে থাকা বাস হঠাৎ চলতে শুরু করলে—
+
+i. শরীরের নিচের অংশ গতিশীল হয়
+
+ii. শরীরের উপরের অংশ গতিশীল হয়
+
+iii. শরীরের নিচের অংশের সাপেক্ষে উপরের অংশ পিছিয়ে পড়ে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বাস চলতে শুরু করলে বাসের সাথে লেগে থাকা শরীরের নিচের অংশ সাথে সাথে গতিশীল হয়। তাই i সঠিক।
+
+স্থিতি জড়তার কারণে উপরের অংশ স্থির থাকতে চায়। তাই ii সঠিক নয়।
+
+ফলে নিচের অংশের সাপেক্ষে উপরের অংশ পিছিয়ে পড়ে। তাই iii সঠিক।
+
+![চিত্র](samples/ch3/ill-busstart.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G089$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 289, $q$mcq$q$, 
+  $q$প্রযুক্ত বল দ্বারা সম্ভব—
+
+i. স্থির বস্তুকে গতিশীল করা
+
+ii. গতিশীল বস্তুর বেগ বৃদ্ধি করা
+
+iii. গতিশীল বস্তুর গতির দিক পরিবর্তন করা
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$যা স্থির বস্তুকে গতিশীল করে বা করতে চায় এবং গতিশীল বস্তুর গতির পরিবর্তন করে বা করতে চায়, তা-ই বল।
+
+বেগের মান বাড়া-কমা এবং দিক বদলানো, দুটিই গতির পরিবর্তন। তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা", "কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G090$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 290, $q$mcq$q$, 
+  $q$বল প্রয়োগের ফলে—
+
+i. বস্তুর আকারের পরিবর্তন হয়
+
+ii. বস্তুর গতির দিক পরিবর্তন হয়
+
+iii. বস্তুর বেগ হ্রাস বা বৃদ্ধি হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. স্প্রিং টানলে লম্বা হয়, রাবার চাপলে চ্যাপ্টা হয়। অর্থাৎ আকার বদলায়।
+
+ii. ব্যাট দিয়ে আঘাত করলে বলের গতির দিক বদলায়।
+
+iii. গতির দিকে বল দিলে বেগ বাড়ে, বিপরীত দিকে দিলে কমে।
+
+তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G091$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 291, $q$mcq$q$, 
+  $q$অস্পর্শ বল—
+
+i. দুটি বস্তুর মধ্যে ক্রিয়াশীল মহাকর্ষ বল
+
+ii. দুটি বস্তুর মধ্যে সংঘর্ষের সময় ক্রিয়াশীল বল
+
+iii. দুটি আহিত বস্তুর মধ্যে ক্রিয়াশীল তড়িৎ বল
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$মহাকর্ষ বল ও তড়িৎ বল দুটি বস্তুর স্পর্শ ছাড়াই কাজ করে। তাই i ও iii অস্পর্শ বল।
+
+সংঘর্ষের সময় বস্তু দুটি পরস্পরকে স্পর্শ করে। তাই ii স্পর্শ বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G092$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 292, $q$mcq$q$, 
+  $q$সবল নিউক্লিয় বল—
+
+i. আকর্ষণধর্মী
+
+ii. আধানযুক্ত কণার মধ্যেই কেবল কাজ করে
+
+iii. খুব স্বল্প পাল্লাবিশিষ্ট
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$i. এ বল প্রোটন ও নিউট্রনকে একত্রে আবদ্ধ রাখে, তাই আকর্ষণধর্মী।
+
+ii. নিউট্রনের কোনো আধান নেই, তবু এ বল নিউট্রনের উপরও কাজ করে। তাই ii সঠিক নয়।
+
+iii. এর পাল্লা মাত্র $10^{-15}\ \text{m}$। তাই iii সঠিক।
+
+![চিত্র](samples/ch3/ill-nucleus.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G093$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 293, $q$mcq$q$, 
+  $q$কোনো বস্তু সাম্যাবস্থায় থাকলে—
+
+i. বলের লব্ধি শূন্য হয়
+
+ii. বস্তুর কোনো ত্বরণ হয় না
+
+iii. বস্তুটি দুলতে থাকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সাম্যাবস্থায় সব বলের লব্ধি শূন্য। তাই ত্বরণও শূন্য। অর্থাৎ i ও ii সঠিক।
+
+দুলতে থাকা বস্তুর বেগ বদলায়, অর্থাৎ ত্বরণ থাকে। তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G094$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 294, $q$mcq$q$, 
+  $q$$10\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $100\ \text{N}$ বল $0.1\ \text{s}$ সময়ব্যাপী ক্রিয়া করলে—
+
+i. ত্বরণ $10\ \text{ms}^{-2}$
+
+ii. ভরবেগের পরিবর্তন $10\ \text{kg}\,\text{ms}^{-1}$
+
+iii. বলের ঘাত $10\ \text{Ns}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. $a=\frac{F}{m}=\frac{100}{10}=10\ \text{ms}^{-2}$
+
+ii. $\Delta p=Ft=100\times 0.1=10\ \text{kg}\,\text{ms}^{-1}$
+
+iii. বলের ঘাত $=Ft=10\ \text{Ns}$, যা ভরবেগের পরিবর্তনের সমান।
+
+তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G095$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 295, $q$mcq$q$, 
+  $q$$10\ \text{N}$ বল বলতে বোঝায়, এ বল—
+
+i. $5\ \text{kg}$ ভরের কোনো বস্তুর উপর ক্রিয়া করে $2\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি করতে পারে
+
+ii. $1\ \text{kg}$ ভরের কোনো বস্তুর উপর ক্রিয়া করে $10\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি করতে পারে
+
+iii. $10\ \text{kg}$ ভরের কোনো বস্তুর উপর ক্রিয়া করে $1\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি করতে পারে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$$F=ma$ ব্যবহার করি।
+
+i. $5\times 2=10\ \text{N}$
+
+ii. $1\times 10=10\ \text{N}$
+
+iii. $10\times 1=10\ \text{N}$
+
+তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G096$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 296, $q$mcq$q$, 
+  $q$বস্তুর ভরবেগের পরিবর্তনের হার হলো—
+
+i. $\frac{v-u}{t}$
+
+ii. $\frac{mv-mu}{t}$
+
+iii. $ma$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$$t$ সময়ে ভরবেগের পরিবর্তন $=mv-mu$
+
+পরিবর্তনের হার $=\frac{mv-mu}{t}=m\frac{v-u}{t}=ma$
+
+তাই ii ও iii সঠিক। $\frac{v-u}{t}$ হলো ত্বরণ, তাই i সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G097$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 297, $q$mcq$q$, 
+  $q$টায়ার ও রাস্তার মধ্যবর্তী ঘর্ষণ বলের মান নির্ভর করে—
+
+i. রাস্তার ভেতরের অবস্থার উপর
+
+ii. টায়ারের পৃষ্ঠের উপর
+
+iii. রাস্তার তলের বাহ্যিক অবস্থার উপর
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$ঘর্ষণ তৈরি হয় দুটি তল যেখানে স্পর্শ করে, সেখানে। তাই টায়ারের পৃষ্ঠ ও রাস্তার বাইরের তলের অবস্থাই গুরুত্বপূর্ণ।
+
+সুতরাং ii ও iii সঠিক। রাস্তার ভেতরের অবস্থার সাথে এর সম্পর্ক নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G098$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice", "Model test"]$q$::jsonb, 298, $q$mcq$q$, 
+  $q$প্রবাহী ঘর্ষণ সংঘটিত হয়—
+
+i. তরল পদার্থে
+
+ii. কঠিন পদার্থে
+
+iii. বায়বীয় পদার্থে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$তরল ও বায়বীয় পদার্থ প্রবাহিত হতে পারে, তাই এদের প্রবাহী বলে। এদের ভেতর দিয়ে চলার সময় প্রবাহী ঘর্ষণ কাজ করে।
+
+কঠিন পদার্থ প্রবাহী নয়। তাই i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G099$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 299, $q$mcq$q$, 
+  $q$স্থিতি ঘর্ষণ বল—
+
+i. বস্তুর গতিশীল অবস্থায় উৎপন্ন হয়
+
+ii. প্রযুক্ত বলের বিপরীতে উৎপন্ন হয়
+
+iii. গতি সৃষ্টি না হওয়া পর্যন্ত কাজ করে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$স্থিতি ঘর্ষণ কাজ করে যখন বস্তু দুটি পরস্পরের সাপেক্ষে স্থির থাকে। তাই i সঠিক নয়।
+
+এটি প্রযুক্ত বলের বিপরীতে কাজ করে এবং বস্তু চলতে শুরু করা পর্যন্ত থাকে। তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G100$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 300, $q$mcq$q$, 
+  $q$কোনো বস্তু তলের উপর দিয়ে ঘষে চললে যে ঘর্ষণ সৃষ্টি হয়, তাকে বলা হয়—
+
+i. আবর্ত ঘর্ষণ
+
+ii. পিছলানো ঘর্ষণ
+
+iii. বিসর্প ঘর্ষণ
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$একটি বস্তু অন্য তলের উপর দিয়ে ঘষে বা পিছলিয়ে চললে যে ঘর্ষণ হয়, তাকে পিছলানো বা বিসর্প ঘর্ষণ বলে। তাই ii ও iii সঠিক।
+
+গড়িয়ে চললে হয় আবর্ত ঘর্ষণ। তাই i সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G101$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 301, $q$mcq$q$, 
+  $q$আবর্ত ঘর্ষণের উদাহরণ হলো—
+
+i. মার্বেল গড়িয়ে চলা
+
+ii. গাড়ির চাকার গতি
+
+iii. সাইকেলের চাকার গতি
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$কোনো বস্তু তলের উপর দিয়ে গড়িয়ে চললে আবর্ত ঘর্ষণ কাজ করে।
+
+মার্বেল, গাড়ির চাকা ও সাইকেলের চাকা সবই গড়িয়ে চলে। তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G102$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school", "Model test"]$q$::jsonb, 302, $q$mcq$q$, 
+  $q$$P=6\ \text{kg}$ ও $Q=3\ \text{kg}$ ভরের দুটি বস্তু একই সরলরেখায় পরস্পর অভিমুখে চলে সংঘর্ষ হলো। সংঘর্ষের পূর্বে তাদের বেগ যথাক্রমে $8\ \text{ms}^{-1}$ ও $10\ \text{ms}^{-1}$।
+
+সংঘর্ষের পর বস্তু দুটি যুক্ত হয়ে চললে বস্তুদ্বয়ের মিলিত বেগ কত?$q$, 
+  $q$["$2\\ \\text{ms}^{-1}$", "$6\\ \\text{ms}^{-1}$", "$8.67\\ \\text{ms}^{-1}$", "$26\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$P এর গতির দিক ধনাত্মক ধরি। তাহলে $u_P=8\ \text{ms}^{-1}$, $u_Q=-10\ \text{ms}^{-1}$
+
+$v=\frac{6\times 8+3\times (-10)}{6+3}=\frac{18}{9}=2\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G103$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school", "Model test"]$q$::jsonb, 303, $q$mcq$q$, 
+  $q$$P=6\ \text{kg}$ ও $Q=3\ \text{kg}$ ভরের দুটি বস্তু একই সরলরেখায় পরস্পর অভিমুখে চলে সংঘর্ষ হলো। সংঘর্ষের পূর্বে তাদের বেগ যথাক্রমে $8\ \text{ms}^{-1}$ ও $10\ \text{ms}^{-1}$।
+
+সংঘর্ষের পর বস্তু দুটি যুক্ত হলে মিলিত বস্তুদ্বয় কোন দিকে চলবে?$q$, 
+  $q$["P বস্তুর আদিবেগের দিকে", "Q বস্তুর আদিবেগের দিকে", "লম্ব দিকে", "স্থির হয়ে যাবে"]$q$::jsonb, 0, $q$P এর ভরবেগ $=6\times 8=48\ \text{kg}\,\text{ms}^{-1}$
+
+Q এর ভরবেগ $=3\times 10=30\ \text{kg}\,\text{ms}^{-1}$, বিপরীত দিকে
+
+P এর ভরবেগ বেশি। তাই মিলিত বস্তু P এর আদিবেগের দিকে চলবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G104$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 304, $q$mcq$q$, 
+  $q$চিত্রে একটি টায়ার রশি দিয়ে ঝুলানো আছে।
+
+টায়ারটির উপর কী ধরনের বল কাজ করছে?$q$, 
+  $q$["সাম্য বল", "অসাম্য বল", "লব্ধি বল", "মৌলিক বল"]$q$::jsonb, 0, $q$টায়ারের ওজন খাড়া নিচের দিকে এবং রশির টান খাড়া উপরের দিকে কাজ করছে।
+
+বল দুটি সমান ও বিপরীত। এরা পরস্পরকে নিষ্ক্রিয় করে, তাই লব্ধি শূন্য। এটি সাম্য বল।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-tyre.png$q$, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G105$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 305, $q$mcq$q$, 
+  $q$চিত্রে একটি টায়ার রশি দিয়ে ঝুলানো আছে।
+
+যদি রশি কাটা হয়, তবে টায়ারটি লাভ করবে—
+
+i. ক্রিয়া-প্রতিক্রিয়া
+
+ii. গতিশক্তি
+
+iii. ত্বরণ
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$রশি কাটলে টান বল আর থাকে না। তখন শুধু ওজন কাজ করে।
+
+ফলে টায়ারটি $g$ ত্বরণে নিচে পড়তে থাকে এবং বেগ বাড়ায় গতিশক্তি লাভ করে। তাই ii ও iii সঠিক।
+
+ক্রিয়া-প্রতিক্রিয়া হলো দুটি বস্তুর পারস্পরিক বল। এটি কোনো বস্তু লাভ করে না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-tyre.png$q$, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G106$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 306, $q$mcq$q$, 
+  $q$একটি টেনিস বলকে রশি দিয়ে ঝুলিয়ে দেওয়ায় বলটি স্থিরভাবে ঝুলে রইল। বলটিকে একটি ধাক্কা দিয়ে ছেড়ে দেওয়ায় বলটি ডানে-বামে দুলতে লাগল।
+
+রশি কেটে দিলে কী ঘটবে?$q$, 
+  $q$["সাম্য বলের সৃষ্টি হবে", "টান বল ক্রিয়া করবে", "শুধু অভিকর্ষ বল ক্রিয়া করবে", "নিউক্লিয় বল ক্রিয়া করবে"]$q$::jsonb, 2, $q$রশি কাটলে রশির টান শূন্য হয়ে যায়। তখন বলের উপর শুধু পৃথিবীর আকর্ষণ, অর্থাৎ অভিকর্ষ বল ক্রিয়া করে।
+
+তাই বলটি নিচে পড়ে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G107$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 307, $q$mcq$q$, 
+  $q$একটি টেনিস বলকে রশি দিয়ে ঝুলিয়ে দেওয়ায় বলটি স্থিরভাবে ঝুলে রইল। বলটিকে একটি ধাক্কা দিয়ে ছেড়ে দেওয়ায় বলটি ডানে-বামে দুলতে লাগল।
+
+স্থির অবস্থানে বলটির উপর ক্রিয়া করে—
+
+i. বস্তুর ভর, খাড়াভাবে নিচের দিকে
+
+ii. পৃথিবীর আকর্ষণ বল, খাড়াভাবে নিচের দিকে
+
+iii. সুতার টান, খাড়া উপরের দিকে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$স্থির অবস্থানে বলের উপর দুটি বল কাজ করে: ওজন নিচের দিকে এবং সুতার টান উপরের দিকে। এরা সমান ও বিপরীত। তাই ii ও iii সঠিক।
+
+ভর কোনো বল নয়, এটি স্কেলার রাশি। তাই i সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G108$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 308, $q$mcq$q$, 
+  $q$একটি বই এবং একটি কলমকে টেবিলের উপর রেখে জামাল আঙুল দিয়ে টোকা দিয়ে কলমটিকে নড়াতে পারলেও বইটিকে নড়াতে পারল না।
+
+জামাল টোকা দিয়ে বই সরাতে পারল না কেন?$q$, 
+  $q$["কলমের তুলনায় বইয়ের জড়তা বেশি", "কলমের তুলনায় বইয়ের জড়তা কম", "বইয়ের আয়তন কম", "কলমের ওজন বেশি"]$q$::jsonb, 0, $q$ভরই জড়তার পরিমাপ। কলমের চেয়ে বইয়ের ভর বেশি, তাই জড়তাও বেশি।
+
+জড়তা বেশি হওয়ায় বইটির অবস্থা পরিবর্তন করতে বেশি বল প্রয়োজন, যা টোকায় পাওয়া যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G109$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 309, $q$mcq$q$, 
+  $q$একটি বই এবং একটি কলমকে টেবিলের উপর রেখে জামাল আঙুল দিয়ে টোকা দিয়ে কলমটিকে নড়াতে পারলেও বইটিকে নড়াতে পারল না।
+
+বই টেবিলের উপর স্থির থাকে, কারণ—
+
+i. বইয়ের ক্রিয়া বল ও টেবিলের প্রতিক্রিয়া বল সমান
+
+ii. টেবিল বইকে নিজের দিকে আকর্ষণ করে
+
+iii. বইয়ের ক্রিয়া বল ও টেবিলের প্রতিক্রিয়া বল বিপরীতমুখী
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$বই তার ওজনের সমান বলে টেবিলকে নিচের দিকে চাপ দেয়। টেবিলও বইয়ের উপর সমান ও বিপরীত বল উপরের দিকে দেয়। তাই i ও iii সঠিক।
+
+টেবিলের আকর্ষণে বই স্থির থাকে না। তাই ii সঠিক নয়।
+
+![চিত্র](samples/ch3/ill-book.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G110$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 310, $q$mcq$q$, 
+  $q$চিত্রে A ও B দুটি বস্তু পৃথিবীপৃষ্ঠে $3\ \text{m}$ দূরে রাখা আছে।
+
+A বস্তুটির ওজন কত?$q$, 
+  $q$["$1\\ \\text{N}$", "$4.9\\ \\text{N}$", "$9.8\\ \\text{N}$", "$19.6\\ \\text{N}$"]$q$::jsonb, 2, $q$A এর ভর $m=1\ \text{kg}$
+
+$W=mg=1\times 9.8=9.8\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-ab3.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G111$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 311, $q$mcq$q$, 
+  $q$চিত্রে A ও B দুটি বস্তু পৃথিবীপৃষ্ঠে $3\ \text{m}$ দূরে রাখা আছে।
+
+A ও B এর মধ্যে ক্রিয়াশীল বল কত?$q$, 
+  $q$["$1.22\\times 10^{-11}\\ \\text{N}$", "$1.48\\times 10^{-11}\\ \\text{N}$", "$2.22\\times 10^{-11}\\ \\text{N}$", "$2.48\\times 10^{-11}\\ \\text{N}$"]$q$::jsonb, 1, $q$$F=G\frac{m_1m_2}{d^2}=\frac{6.673\times 10^{-11}\times 1\times 2}{3^2}\approx1.48\times 10^{-11}\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-ab3.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G112$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 312, $q$mcq$q$, 
+  $q$$75\ \text{kg}$ ভরের একজন খেলোয়াড় 9.69 সেকেন্ডে $100\ \text{m}$ দৌড় শেষ করে বিশ্বরেকর্ড সৃষ্টি করেন।
+
+দৌড় শুরুর আগে সোজা দাঁড়িয়ে থাকা অবস্থায় খেলোয়াড় ভূমিতে কী পরিমাণ বল প্রয়োগ করেন?$q$, 
+  $q$["$735\\ \\text{N}$", "$969\\ \\text{N}$", "$7500\\ \\text{N}$", "$726.75\\ \\text{N}$"]$q$::jsonb, 0, $q$দাঁড়িয়ে থাকা অবস্থায় খেলোয়াড় ভূমির উপর নিজের ওজনের সমান বল প্রয়োগ করেন।
+
+$W=mg=75\times 9.8=735\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G113$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 313, $q$mcq$q$, 
+  $q$$75\ \text{kg}$ ভরের একজন খেলোয়াড় 9.69 সেকেন্ডে $100\ \text{m}$ দৌড় শেষ করে বিশ্বরেকর্ড সৃষ্টি করেন।
+
+দৌড়ানোর সময় খেলোয়াড়ের পেছনের পা ভূমিতে কীভাবে বল প্রয়োগ করবে?$q$, 
+  $q$["লম্বভাবে", "সমান্তরালভাবে", "সোজা উপরের দিকে", "তির্যকভাবে"]$q$::jsonb, 3, $q$হাঁটা বা দৌড়ানোর সময় আমরা পেছনের পা দিয়ে মাটির উপর তির্যকভাবে বল প্রয়োগ করি।
+
+ভূমির সমান ও বিপরীত প্রতিক্রিয়া বলের অনুভূমিক অংশ আমাদের সামনে এগিয়ে নেয় এবং উল্লম্ব অংশ শরীরের ওজন সামলায়।
+
+![চিত্র](samples/ch3/ill-walk.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G114$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 314, $q$mcq$q$, 
+  $q$ক্রিকেট খেলায় ব্যাটসম্যান একটি বলকে সজোরে আঘাত করায় বলটি বাউন্ডারির দিকে ছুটে যাচ্ছিল। বল বাউন্ডারি লাইন স্পর্শ করার আগমুহূর্তে ফিল্ডার বলটিকে থামিয়ে উইকেটকিপারের কাছে ফেরত পাঠাল।
+
+ফিল্ডার বলটি থামাতে যে বল প্রয়োগ করেছে, তা—$q$, 
+  $q$["স্পর্শ বল", "অস্পর্শ বল", "দূরবর্তী বল", "সাম্য বল"]$q$::jsonb, 0, $q$ফিল্ডার হাত দিয়ে বলটি স্পর্শ করে থামিয়েছে। প্রত্যক্ষ সংস্পর্শে যে বল কাজ করে, তা স্পর্শ বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G115$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 315, $q$mcq$q$, 
+  $q$ক্রিকেট খেলায় ব্যাটসম্যান একটি বলকে সজোরে আঘাত করায় বলটি বাউন্ডারির দিকে ছুটে যাচ্ছিল। বল বাউন্ডারি লাইন স্পর্শ করার আগমুহূর্তে ফিল্ডার বলটিকে থামিয়ে উইকেটকিপারের কাছে ফেরত পাঠাল।
+
+ফিল্ডার যে ধরনের বল প্রয়োগ করে বলটি থামায়, তার উদাহরণ হলো—
+
+i. সংঘর্ষের ফলে সৃষ্ট বল
+
+ii. চৌম্বক বল
+
+iii. টান বল
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ফিল্ডারের প্রয়োগ করা বলটি স্পর্শ বল।
+
+সংঘর্ষের ফলে সৃষ্ট বল ও টান বলও স্পর্শ বল। তাই i ও iii সঠিক।
+
+চৌম্বক বল স্পর্শ ছাড়াই কাজ করে, তাই এটি অস্পর্শ বল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G116$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 316, $q$mcq$q$, 
+  $q$একজন শ্রমিক অনুভূমিক তলে একটি কয়লার গাড়ি টেনে নিয়ে যাচ্ছেন। কয়লার ওজন $98\ \text{N}$ এবং গাড়ির ওজন $196\ \text{N}$। শ্রমিকটি অনুভূমিক বরাবর $150\ \text{N}$ বল প্রয়োগ করেন।
+
+কয়লাসহ গাড়ির ভর কত?$q$, 
+  $q$["$30\\ \\text{kg}$", "$20\\ \\text{kg}$", "$48\\ \\text{kg}$", "$98\\ \\text{kg}$"]$q$::jsonb, 0, $q$কয়লাসহ গাড়ির ওজন, $W=98+196=294\ \text{N}$
+
+$m=\frac{W}{g}=\frac{294}{9.8}=30\ \text{kg}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G117$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 317, $q$mcq$q$, 
+  $q$একজন শ্রমিক অনুভূমিক তলে একটি কয়লার গাড়ি টেনে নিয়ে যাচ্ছেন। কয়লার ওজন $98\ \text{N}$ এবং গাড়ির ওজন $196\ \text{N}$। শ্রমিকটি অনুভূমিক বরাবর $150\ \text{N}$ বল প্রয়োগ করেন।
+
+তলটি ঘর্ষণহীন বিবেচনা করলে গাড়ির ত্বরণ কত?$q$, 
+  $q$["$0.5\\ \\text{ms}^{-2}$", "$5\\ \\text{ms}^{-2}$", "$25\\ \\text{ms}^{-2}$", "$15\\ \\text{ms}^{-2}$"]$q$::jsonb, 1, $q$কয়লাসহ গাড়ির ভর, $m=\frac{98+196}{9.8}=30\ \text{kg}$
+
+$a=\frac{F}{m}=\frac{150}{30}=5\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G118$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 318, $q$mcq$q$, 
+  $q$লেখচিত্রে একটি গাড়ির বেগ-সময় সম্পর্ক দেখানো হলো।
+
+গাড়িটির ভর $600\ \text{kg}$ হলে BC অংশে বাধাপ্রদানকারী বলের মান কত?$q$, 
+  $q$["$0\\ \\text{N}$", "$100\\ \\text{N}$", "$600\\ \\text{N}$", "$1200\\ \\text{N}$"]$q$::jsonb, 2, $q$BC অংশে $25\ \text{s}$ থেকে $30\ \text{s}$ এর মধ্যে বেগ $10\ \text{ms}^{-1}$ থেকে $5\ \text{ms}^{-1}$ হয়।
+
+$a=\frac{5-10}{30-25}=-1\ \text{ms}^{-2}$
+
+বাধাদানকারী বলের মান, $F=600\times 1=600\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-vt600.png$q$, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G119$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 319, $q$mcq$q$, 
+  $q$লেখচিত্রে একটি গাড়ির বেগ-সময় সম্পর্ক দেখানো হলো।
+
+চিত্রের কোন অংশে গাড়িটি সমবেগে গতিশীল?$q$, 
+  $q$["OA অংশে", "AB অংশে", "BC অংশে", "OA এবং BC অংশে"]$q$::jsonb, 1, $q$AB অংশে লেখটি সময় অক্ষের সমান্তরাল। অর্থাৎ বেগ $10\ \text{ms}^{-1}$ এ অপরিবর্তিত থাকে। তাই এ অংশে গাড়িটি সমবেগে চলে।
+
+OA অংশে বেগ বাড়ে এবং BC অংশে বেগ কমে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-vt600.png$q$, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G120$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 320, $q$mcq$q$, 
+  $q$$20\ \text{kg}$ ভরের একটি স্থির সাইকেলে $60\ \text{N}$ বল $4\ \text{s}$ সময়ের জন্য প্রয়োগ করা হলো।
+
+সাইকেলের ত্বরণ কত?$q$, 
+  $q$["$1\\ \\text{ms}^{-2}$", "$2\\ \\text{ms}^{-2}$", "$3\\ \\text{ms}^{-2}$", "$4\\ \\text{ms}^{-2}$"]$q$::jsonb, 2, $q$$a=\frac{F}{m}=\frac{60}{20}=3\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G121$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 321, $q$mcq$q$, 
+  $q$$20\ \text{kg}$ ভরের একটি স্থির সাইকেলে $60\ \text{N}$ বল $4\ \text{s}$ সময়ের জন্য প্রয়োগ করা হলো।
+
+সাইকেলের শেষবেগ কত?$q$, 
+  $q$["$8\\ \\text{ms}^{-1}$", "$10\\ \\text{ms}^{-1}$", "$12\\ \\text{ms}^{-1}$", "$15\\ \\text{ms}^{-1}$"]$q$::jsonb, 2, $q$$a=\frac{F}{m}=\frac{60}{20}=3\ \text{ms}^{-2}$
+
+$v=u+at=0+3\times 4=12\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G122$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 322, $q$mcq$q$, 
+  $q$$10\ \text{g}$ ভরের একটি মার্বেলকে $10\ \text{ms}^{-1}$ বেগে একটি মেঝেতে ছুঁড়ে দেওয়া হলো। মার্বেলটি $5\ \text{m}$ দূরত্বে গিয়ে থেমে গেল।
+
+মেঝের ঘর্ষণ বল অর্ধেক হলে মার্বেলটির—
+
+i. ত্বরণ হবে $-5\ \text{ms}^{-2}$
+
+ii. সরণ হবে $10\ \text{m}$
+
+iii. থেমে যেতে সময় লাগবে $1.5\ \text{s}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$প্রথমে, $a=-\frac{u^2}{2s}=-\frac{10^2}{2\times 5}=-10\ \text{ms}^{-2}$
+
+i. ঘর্ষণ বল অর্ধেক হলে মন্দনও অর্ধেক হয়। তাই $a=-5\ \text{ms}^{-2}$, অর্থাৎ i সঠিক।
+
+ii. $s=\frac{u^2}{2\times 5}=\frac{100}{10}=10\ \text{m}$, অর্থাৎ ii সঠিক।
+
+iii. $t=\frac{u}{5}=\frac{10}{5}=2\ \text{s}$, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G123$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 323, $q$mcq$q$, 
+  $q$$10\ \text{g}$ ভরের একটি মার্বেলকে $10\ \text{ms}^{-1}$ বেগে একটি মেঝেতে ছুঁড়ে দেওয়া হলো। মার্বেলটি $5\ \text{m}$ দূরত্বে গিয়ে থেমে গেল।
+
+মেঝের ঘর্ষণ বল কত?$q$, 
+  $q$["$-0.1\\ \\text{N}$", "$-0.2\\ \\text{N}$", "$-0.5\\ \\text{N}$", "$-0.16\\ \\text{N}$"]$q$::jsonb, 0, $q$$m=10\ \text{g}=0.01\ \text{kg}$
+
+$a=-\frac{u^2}{2s}=-\frac{10^2}{2\times 5}=-10\ \text{ms}^{-2}$
+
+$F=ma=0.01\times (-10)=-0.1\ \text{N}$
+
+ঋণাত্মক চিহ্ন বোঝায় যে ঘর্ষণ বল গতির বিপরীত দিকে কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G124$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school", "Model test"]$q$::jsonb, 324, $q$mcq$q$, 
+  $q$চিত্রের গাড়িটি $F_1$ বলের দিকে গতিশীল।
+
+গাড়িটির উপর ক্রিয়াশীল লব্ধি বল কত?$q$, 
+  $q$["$450\\ \\text{N}$", "$500\\ \\text{N}$", "$550\\ \\text{N}$", "$1960\\ \\text{N}$"]$q$::jsonb, 0, $q$$F_1$ ও $F_2$ পরস্পর বিপরীত দিকে কাজ করে।
+
+$F=F_1-F_2=500-50=450\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-car.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G125$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school", "Model test"]$q$::jsonb, 325, $q$mcq$q$, 
+  $q$চিত্রের গাড়িটি $F_1$ বলের দিকে গতিশীল।
+
+এক্ষেত্রে—
+
+i. গাড়িটির ভর $200\ \text{kg}$
+
+ii. গাড়িটির ত্বরণ $2.25\ \text{ms}^{-2}$
+
+iii. $F_2$ হলো ঘর্ষণজনিত বল
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. $m=\frac{W}{g}=\frac{1960}{9.8}=200\ \text{kg}$
+
+ii. $a=\frac{F_1-F_2}{m}=\frac{450}{200}=2.25\ \text{ms}^{-2}$
+
+iii. $F_2$ গতির বিপরীত দিকে কাজ করছে, তাই এটি ঘর্ষণজনিত বল।
+
+সুতরাং তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-car.png$q$, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G126$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 326, $q$mcq$q$, 
+  $q$জড়তা কত প্রকার?$q$, 
+  $q$["২", "৩", "৪", "৫"]$q$::jsonb, 0, $q$জড়তা দুই প্রকার।
+
+1. স্থিতি জড়তা: স্থির বস্তুর স্থির থাকতে চাওয়ার প্রবণতা
+2. গতি জড়তা: গতিশীল বস্তুর সমবেগে গতিশীল থাকতে চাওয়ার প্রবণতা$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G127$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 327, $q$mcq$q$, 
+  $q$স্থিতিশীল বস্তুর চিরকাল স্থির থাকতে চাওয়ার প্রবণতাকে বলা হয়—$q$, 
+  $q$["স্থিতি", "গতি", "স্থিতি জড়তা", "গতি জড়তা"]$q$::jsonb, 2, $q$স্থির বস্তুর চিরকাল স্থির থাকতে চাওয়ার যে প্রবণতা, তাকে স্থিতি জড়তা বলে।
+
+গতিশীল বস্তুর সমবেগে গতিশীল থাকতে চাওয়ার প্রবণতা হলো গতি জড়তা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G128$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 328, $q$mcq$q$, 
+  $q$নিচের কোনটি আলাদাভাবে মৌলিক বল নয়?$q$, 
+  $q$["মহাকর্ষ বল", "সবল নিউক্লিয় বল", "দুর্বল নিউক্লিয় বল", "চৌম্বক বল"]$q$::jsonb, 3, $q$মৌলিক বল চারটি: মহাকর্ষ বল, তড়িৎ চৌম্বক বল, দুর্বল নিউক্লিয় বল ও সবল নিউক্লিয় বল।
+
+চৌম্বক বল আলাদা কোনো মৌলিক বল নয়। এটি তড়িৎ চৌম্বক বলেরই একটি রূপ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G129$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 329, $q$mcq$q$, 
+  $q$সৃষ্টিজগতের সবচেয়ে শক্তিশালী বল কোনটি?$q$, 
+  $q$["মহাকর্ষ বল", "তাড়িত চৌম্বক বল", "সবল নিউক্লিয় বল", "দুর্বল নিউক্লিয় বল"]$q$::jsonb, 2, $q$সবলতার ক্রম: সবল নিউক্লিয় > তাড়িত চৌম্বক > দুর্বল নিউক্লিয় > মহাকর্ষ
+
+তাই সবল নিউক্লিয় বল সবচেয়ে শক্তিশালী।
+
+![চিত্র](samples/ch3/ill-four.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G130$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 330, $q$mcq$q$, 
+  $q$দুর্বল নিউক্লিয় বল ও তড়িৎ চৌম্বক বলকে একীভূত করার তত্ত্ব দিয়ে নোবেল পুরস্কার পান কে?$q$, 
+  $q$["আব্দুস সালাম", "হাইগেন", "হুক", "মার্কনি"]$q$::jsonb, 0, $q$আব্দুস সালাম, শেলডন গ্ল্যাশো ও স্টিভেন ওয়াইনবার্গ দেখান যে দুর্বল নিউক্লিয় বল ও তড়িৎ চৌম্বক বল আসলে একই বলের দুটি রূপ।
+
+এর জন্য তাঁরা 1979 সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার পান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G131$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 331, $q$mcq$q$, 
+  $q$চিত্রে একটি দোলকের তিনটি অবস্থান A, B ও C দেখানো হলো। B হলো সাম্যাবস্থান। চিত্রের কোন অবস্থান অসাম্য বলের অবস্থান?$q$, 
+  $q$["অবস্থান A ও C", "অবস্থান B ও C", "অবস্থান A ও B", "সবকটি"]$q$::jsonb, 0, $q$A ও C অবস্থানে সুতা হেলানো থাকে। তাই সুতার টান ও ওজন এক রেখায় থাকে না এবং এদের লব্ধি শূন্য হয় না। এগুলো অসাম্য বলের অবস্থান।
+
+B অবস্থানে স্থির থাকা দোলকের টান ও ওজন সমান ও বিপরীত। এটি সাম্য বলের অবস্থান।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch3/MCQ-G-pend.png$q$, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G132$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 332, $q$mcq$q$, 
+  $q$কোনো স্থির বস্তুর উপর লব্ধি বল শূন্য হলে বস্তুটি কোন অবস্থায় থাকবে?$q$, 
+  $q$["স্থির থাকবে", "অসম বেগে চলতে থাকবে", "বেগ কমতে থাকবে", "বেগ বাড়তে থাকবে"]$q$::jsonb, 0, $q$লব্ধি বল শূন্য হলে ত্বরণও শূন্য। তাই বেগের কোনো পরিবর্তন হয় না।
+
+স্থির বস্তুর বেগ শূন্য, তাই এটি স্থিরই থাকবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G133$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 333, $q$mcq$q$, 
+  $q$ভরবেগের সাথে বলের সম্পর্ক নিউটনের কোন সূত্র হতে পাওয়া যায়?$q$, 
+  $q$["প্রথম সূত্র", "জড়তার সূত্র", "দ্বিতীয় সূত্র", "তৃতীয় সূত্র"]$q$::jsonb, 2, $q$দ্বিতীয় সূত্র: বস্তুর ভরবেগের পরিবর্তনের হার এর উপর প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে ক্রিয়া করে ভরবেগের পরিবর্তনও সেদিকে ঘটে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G134$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 334, $q$mcq$q$, 
+  $q$গাড়ি চালানোর সময় প্রথমেই ড্রাইভার ও আরোহীদের কী করা উচিত?$q$, 
+  $q$["গান শোনা", "ডিভিডি প্লেয়ার চালানো", "সিটবেল্ট বাঁধা", "মোবাইলে কথা বলা"]$q$::jsonb, 2, $q$গাড়ি হঠাৎ থামলে গতি জড়তার কারণে চালক ও আরোহীরা সামনে ছিটকে যেতে পারেন।
+
+সিটবেল্ট তাঁদের আসনে আটকে রাখে। তাই গাড়িতে উঠে প্রথমেই সিটবেল্ট বাঁধা উচিত।
+
+![চিত্র](samples/ch3/ill-seatbelt.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G135$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 335, $q$mcq$q$, 
+  $q$নিউটনের দ্বিতীয় সূত্র হতে কোনটি সম্পর্কে জানা যায়?$q$, 
+  $q$["বল, ভর ও ত্বরণের সম্পর্ক", "বল, ভর ও সরণের সম্পর্ক", "বল, ওজন ও আয়তনের সম্পর্ক", "ক্রিয়া ও প্রতিক্রিয়ার সম্পর্ক"]$q$::jsonb, 0, $q$দ্বিতীয় সূত্র থেকে পাওয়া যায়, $F=ma$। এটি বল, ভর ও ত্বরণের সম্পর্ক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G136$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 336, $q$mcq$q$, 
+  $q$অভিকর্ষজ ত্বরণ হচ্ছে—$q$, 
+  $q$["বস্তু নিরপেক্ষ", "স্থান নিরপেক্ষ", "বস্তু ও স্থান নিরপেক্ষ", "বস্তু ও স্থান নিরপেক্ষ নয়"]$q$::jsonb, 0, $q$$g=\frac{GM}{R^2}$। এ সমীকরণে বস্তুর ভর $m$ নেই। তাই $g$ বস্তু নিরপেক্ষ।
+
+কিন্তু $R$ আছে। পৃথিবীর কেন্দ্র থেকে দূরত্ব সব স্থানে সমান নয়, তাই $g$ স্থান নিরপেক্ষ নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G137$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 337, $q$mcq$q$, 
+  $q$ক্রিয়া বল ও প্রতিক্রিয়া বল সব সময় কাজ করে—$q$, 
+  $q$["একই বস্তুর উপর", "দুটি ভিন্ন বস্তুর উপর", "উপরের কোনোটিই নয়", "উপরের দুটিই"]$q$::jsonb, 1, $q$A বস্তু B এর উপর বল দিলে B-ও A এর উপর সমান ও বিপরীত বল দেয়।
+
+অর্থাৎ ক্রিয়া একটি বস্তুর উপর এবং প্রতিক্রিয়া অন্য বস্তুর উপর কাজ করে। তাই এরা একে অন্যকে নিষ্ক্রিয় করে না।
+
+![চিত্র](samples/ch3/ill-actionwall.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G138$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 338, $q$mcq$q$, 
+  $q$প্রকৃতিতে বল কাজ করে—$q$, 
+  $q$["এককভাবে", "জোড়ায় জোড়ায়", "জোড়-বিজোড় ভাবে", "সর্বদা উপরের দিকে"]$q$::jsonb, 1, $q$নিউটনের তৃতীয় সূত্র অনুসারে, প্রত্যেক ক্রিয়ার একটি সমান ও বিপরীত প্রতিক্রিয়া আছে।
+
+তাই প্রকৃতিতে কোনো বল একা থাকে না, জোড়ায় জোড়ায় কাজ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G139$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 339, $q$mcq$q$, 
+  $q$গাড়ির টায়ারে খাঁজ কাটা হয় কেন?$q$, 
+  $q$["ঘর্ষণ বাড়ানোর জন্য", "ঘর্ষণ কমানোর জন্য", "টায়ার মসৃণ করার জন্য", "কোনোটিই নয়"]$q$::jsonb, 0, $q$খাঁজকাটা টায়ার রাস্তাকে ভালোভাবে আঁকড়ে ধরে। এতে ঘর্ষণ বাড়ে এবং গাড়ি পিছলে যায় না।
+
+![চিত্র](samples/ch3/ill-tyre.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G140$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 340, $q$mcq$q$, 
+  $q$রাস্তা বেশি মসৃণ হলে কী ঘটবে?$q$, 
+  $q$["ঘর্ষণ বল কম হবে", "ঘর্ষণ বল বেশি হবে", "গাড়ি সহজে থামানো যাবে", "গাড়ির ওজন বেড়ে যাবে"]$q$::jsonb, 0, $q$মসৃণ রাস্তায় উঁচু-নিচু খাঁজ কম থাকে। তাই টায়ার ও রাস্তার মধ্যে ঘর্ষণ বল কম হয়।
+
+ঘর্ষণ কম হলে গাড়ি থামানো কঠিন হয়ে পড়ে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G141$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 341, $q$mcq$q$, 
+  $q$ব্রেকের ভূমিকা কী?$q$, 
+  $q$["ত্বরণ বৃদ্ধি", "ঘর্ষণ বৃদ্ধি", "ঘর্ষণ হ্রাস", "গতি বৃদ্ধি"]$q$::jsonb, 1, $q$ব্রেক চাপলে ব্রেক প্যাড চাকার চাকতিকে চেপে ধরে। এতে ঘর্ষণ বাড়ে এবং চাকার ঘূর্ণন কমে যায়।
+
+![চিত্র](samples/ch3/ill-brakepad.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G142$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 342, $q$mcq$q$, 
+  $q$গাড়ির টায়ার ও রাস্তার মধ্যবর্তী কিসের জন্য গাড়ি চালানো সম্ভব হয়েছে?$q$, 
+  $q$["ঘর্ষণ", "অভিকর্ষ", "ত্বরণ", "ভরবেগ"]$q$::jsonb, 0, $q$চাকা ঘোরার সময় টায়ার রাস্তাকে পেছনের দিকে ঠেলে। ঘর্ষণের কারণে রাস্তা টায়ারকে সামনের দিকে ঠেলে, তাই গাড়ি এগিয়ে যায়।
+
+ঘর্ষণ না থাকলে চাকা একই জায়গায় ঘুরতে থাকত।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G143$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 343, $q$mcq$q$, 
+  $q$বল বিয়ারিং কোথায় ব্যবহৃত হয়?$q$, 
+  $q$["সাইকেলের টায়ারে", "সাইকেলের পাম্পারে", "সাইকেলের চাকায়", "সাইকেলের ব্রেকে"]$q$::jsonb, 2, $q$সাইকেলের চাকার অক্ষদণ্ডে বল বিয়ারিং থাকে। এর ছোট ইস্পাতের বলগুলো গড়িয়ে চলে, তাই পিছলানো ঘর্ষণের বদলে অনেক কম আবর্ত ঘর্ষণ কাজ করে।
+
+![চিত্র](samples/ch3/ill-bearing.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G144$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 344, $q$mcq$q$, 
+  $q$কোন ক্ষেত্রে ঘর্ষণ নেই বলে ধরা হয়?$q$, 
+  $q$["হাঁটা", "গাড়ি চালানো", "দালান গড়ে তোলা", "পুরোপুরি মসৃণ তল"]$q$::jsonb, 3, $q$হাঁটা, গাড়ি চালানো ও দালান তৈরি সবই ঘর্ষণের সাহায্যে সম্ভব হয়।
+
+পুরোপুরি মসৃণ তলে উঁচু-নিচু খাঁজ নেই ধরে নেওয়া হয়। তাই সেখানে ঘর্ষণ শূন্য ধরা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G145$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 345, $q$mcq$q$, 
+  $q$জড়তার ক্ষেত্রে—
+
+i. জড়তা বস্তুর একটি প্রাকৃতিক ধর্ম
+
+ii. জড়তার পরিমাপই হচ্ছে বস্তুর ভর
+
+iii. বস্তুর স্থিতি বা গতির অবস্থার পরিবর্তন ঘটাতে বল প্রয়োজন
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. নিজের অবস্থা বজায় রাখতে চাওয়া বস্তুর নিজস্ব ধর্ম।
+
+ii. ভর যত বেশি, জড়তা তত বেশি। তাই ভরই জড়তার পরিমাপ।
+
+iii. বল ছাড়া বস্তুর স্থিতি বা গতির অবস্থা বদলায় না।
+
+তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G146$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 346, $q$mcq$q$, 
+  $q$নিউটনের গতিসূত্রগুলোর গাণিতিক রূপ হলো—
+
+i. $v=u$
+
+ii. $F=ma$
+
+iii. $F_1+F_2=0$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["ii", "i ও ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. প্রথম সূত্র: বল শূন্য হলে বেগ বদলায় না, $v=u$
+
+ii. দ্বিতীয় সূত্র: $F=ma$
+
+iii. তৃতীয় সূত্র: $F_1=-F_2$, অর্থাৎ $F_1+F_2=0$
+
+তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G147$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 347, $q$mcq$q$, 
+  $q$নিউটনের গতির ১ম সূত্র থেকে—
+
+i. জড়তার ধারণা পাওয়া যায়
+
+ii. বলের গুণগত সংজ্ঞা পাওয়া যায়
+
+iii. বলের পরিমাণগত ধারণা পাওয়া যায়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$প্রথম সূত্র জড়তার ধারণা দেয় এবং বল কী কাজ করে তা বলে। এটি বলের গুণগত সংজ্ঞা। তাই i ও ii সঠিক।
+
+বলের পরিমাণ পাওয়া যায় দ্বিতীয় সূত্র ($F=ma$) থেকে। তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খিলগাঁও গার্লস স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G148$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 348, $q$mcq$q$, 
+  $q$মহাকর্ষ হলো—
+
+i. পৃথিবী ও সূর্যের মধ্যে আকর্ষণ
+
+ii. চাঁদ ও সূর্যের মধ্যে আকর্ষণ
+
+iii. বই ও পৃথিবীর মধ্যে আকর্ষণ
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$মহাবিশ্বের যেকোনো দুটি বস্তুর মধ্যকার আকর্ষণই মহাকর্ষ। তাই i, ii ও iii তিনটিই মহাকর্ষ।
+
+দুটি বস্তুর একটি পৃথিবী হলে সে মহাকর্ষকে অভিকর্ষও বলা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G149$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 349, $q$mcq$q$, 
+  $q$দুর্বল নিউক্লিয় বলের কারণে—
+
+i. নিউক্লিয়াসে অস্থিতিশীলতার সৃষ্টি হয়
+
+ii. বিটা ক্ষয় হয়
+
+iii. তেজস্ক্রিয় ভাঙন বিক্রিয়া শুরু হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$দুর্বল নিউক্লিয় বল নিউক্লিয়াসে অস্থিতিশীলতা তৈরি করে।
+
+এর ফলে তেজস্ক্রিয় ভাঙন শুরু হয় এবং নিউক্লিয়াস থেকে বিটা কণা বের হয়ে আসে। তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G150$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 350, $q$mcq$q$, 
+  $q$বন্দুক থেকে গুলি ছুঁড়লে—
+
+i. গুলি ও বন্দুকের ভরবেগ সমমুখী হয়
+
+ii. গুলি ও বন্দুকের ভরবেগ সমমানের হয়
+
+iii. বন্দুকের পশ্চাৎবেগ গুলির তুলনায় কম হয়
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$গুলি ছোঁড়ার আগে মোট ভরবেগ শূন্য, তাই পরেও মোট ভরবেগ শূন্য। অর্থাৎ $MV=-mv$
+
+তাই ভরবেগ দুটির মান সমান, কিন্তু দিক বিপরীত। সুতরাং ii সঠিক, i সঠিক নয়।
+
+বন্দুকের ভর অনেক বেশি বলে এর বেগ অনেক কম। তাই iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}, {"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G151$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Board & school"]$q$::jsonb, 351, $q$mcq$q$, 
+  $q$নিউটনের গতির তৃতীয় সূত্রের প্রয়োগ হয় যখন—
+
+i. আমরা হাঁটাচলা করি
+
+ii. রাস্তায় গাড়ি চলে
+
+iii. দেয়ালে ধাক্কা লেগে পিছিয়ে আসি
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. পা মাটিকে পেছনে ঠেলে, মাটি আমাদের সামনে ঠেলে।
+
+ii. চাকা রাস্তাকে পেছনে ঠেলে, রাস্তা চাকাকে সামনে ঠেলে।
+
+iii. আমরা দেয়ালে ধাক্কা দিলে দেয়ালও আমাদের বিপরীত দিকে ধাক্কা দেয়।
+
+তিনটি ক্ষেত্রেই ক্রিয়া ও প্রতিক্রিয়া কাজ করে। তাই তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G152$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 352, $q$mcq$q$, 
+  $q$বন্দুকের গুলির আঘাত মারাত্মক হলেও এর পশ্চাৎ বল বন্দুক ব্যবহারকারীর জন্য সহনশীল হয়, কারণ—
+
+i. বন্দুকটির ভর বেশি হওয়ায় পশ্চাৎ বেগ কম
+
+ii. বন্দুক ব্যবহারকারীকে বেশি ক্ষেত্রফলে বল প্রয়োগ করে
+
+iii. ক্রিয়া ও প্রতিক্রিয়া বল অসমান
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. $MV=mv$, বন্দুকের ভর বেশি বলে এর বেগ অনেক কম।
+
+ii. বন্দুকের বাঁট কাঁধের বড় জায়গাজুড়ে চাপ দেয়, তাই চাপ কম হয়। গুলির আঘাত পড়ে খুব ছোট জায়গায়।
+
+iii. ক্রিয়া ও প্রতিক্রিয়া বল সব সময় সমান। তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G153$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 353, $q$mcq$q$, 
+  $q$বল বিয়ারিং—
+
+i. বিভিন্ন তলের মধ্যবর্তী ঘর্ষণকে কমায়
+
+ii. সাধারণত ইস্পাতের তৈরি
+
+iii. পিছলানো ঘর্ষণকে আবর্ত ঘর্ষণে রূপান্তরিত করে
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$বল বিয়ারিংয়ে ছোট ছোট ইস্পাতের বল দুটি তলের মাঝে গড়িয়ে চলে।
+
+এতে পিছলানো ঘর্ষণ আবর্ত ঘর্ষণে পরিণত হয় এবং ঘর্ষণ অনেক কমে যায়। তাই তিনটিই সঠিক।
+
+![চিত্র](samples/ch3/ill-bearing.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G154$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 354, $q$mcq$q$, 
+  $q$$5\ \text{kg}$ ভরের একটি বন্দুক থেকে $500\ \text{ms}^{-1}$ বেগে $20\ \text{g}$ ভরের একটি গুলি $0.1\ \text{s}$ ধরে ছোঁড়া হলো।
+
+বন্দুকের পশ্চাৎ বেগের মান কত?$q$, 
+  $q$["$0.5\\ \\text{ms}^{-1}$", "$1\\ \\text{ms}^{-1}$", "$2\\ \\text{ms}^{-1}$", "$4\\ \\text{ms}^{-1}$"]$q$::jsonb, 2, $q$$m=20\ \text{g}=0.02\ \text{kg}$
+
+$V=-\frac{mv}{M}=-\frac{0.02\times 500}{5}=-2\ \text{ms}^{-1}$
+
+$\therefore$ পশ্চাৎ বেগের মান $2\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G155$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 355, $q$mcq$q$, 
+  $q$$5\ \text{kg}$ ভরের একটি বন্দুক থেকে $500\ \text{ms}^{-1}$ বেগে $20\ \text{g}$ ভরের একটি গুলি $0.1\ \text{s}$ ধরে ছোঁড়া হলো।
+
+উক্ত ঘটনায়—
+
+i. গুলির বলের ঘাত $10\ \text{Ns}$
+
+ii. বন্দুকের আদি ভরবেগ = গুলির শেষ ভরবেগ
+
+iii. গুলির উপর বন্দুকের ক্রিয়াবল $100\ \text{N}$
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["ii", "iii", "i ও ii", "i ও iii"]$q$::jsonb, 3, $q$i. বলের ঘাত = ভরবেগের পরিবর্তন $=0.02\times (500-0)=10\ \text{Ns}$, তাই i সঠিক।
+
+ii. বন্দুকের আদি ভরবেগ শূন্য, কিন্তু গুলির শেষ ভরবেগ $10\ \text{kg}\,\text{ms}^{-1}$। তাই ii সঠিক নয়।
+
+iii. $F=\frac{\Delta p}{t}=\frac{10}{0.1}=100\ \text{N}$, তাই iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-MCQ-G156$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 356, $q$mcq$q$, 
+  $q$$6\ \text{kg}$ ভরের একটি বন্দুক হতে $100\ \text{g}$ ভরের একটি বুলেট $300\ \text{ms}^{-1}$ বেগে বের হয়ে এক টুকরা কাঠের মধ্যে $4.5\ \text{cm}$ প্রবেশ করে থেমে গেল।
+
+$4.5\ \text{cm}$ অতিক্রম করতে বুলেটের কত সময় লেগেছিল?$q$, 
+  $q$["$3\\times 10^5\\ \\text{s}$", "$3\\times 10^4\\ \\text{s}$", "$3\\times 10^{-4}\\ \\text{s}$", "$3\\times 10^{-3}\\ \\text{s}$"]$q$::jsonb, 2, $q$$u=300\ \text{ms}^{-1}$, $v=0$, $s=4.5\ \text{cm}=0.045\ \text{m}$
+
+$s=\left(\frac{u+v}{2}\right)t$ থেকে, $t=\frac{2s}{u+v}=\frac{2\times 0.045}{300}=3\times 10^{-4}\ \text{s}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জামালপুর জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-001$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1001, $q$short$q$, 
   $q$বৈদ্যুতিক ফ্যানের সুইচ অফ করার সাথে সাথে ফ্যানের পাখা থেমে যায় না কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গতি জড়তার কারণে এমন হয়।
@@ -945,7 +2185,7 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 তাই সুইচ বন্ধ করলেও পাখাটি আরও কিছুক্ষণ ঘুরতে থাকে। পরে বায়ুর বাধা ও অক্ষের ঘর্ষণের কারণে ধীরে ধীরে থেমে যায়।
 
 ![চিত্র](samples/ch2/ill-fan.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল", "ফেনী সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1002, $q$short$q$, 
+($q$SSC-PHY-03-SQ-002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1002, $q$short$q$, 
   $q$দীর্ঘ লাফ দেওয়ার পূর্বে কিছুদূর দৌড়ে আসতে হয় কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দৌড়ে আসার ফলে প্রতিযোগীর শরীর গতি জড়তা অর্জন করে।
 
@@ -953,7 +2193,7 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 
 স্থির অবস্থা থেকে লাফ দিলে সামনের দিকে কোনো আদিবেগ থাকত না। তাই বেশি দূরত্ব পার হওয়ার জন্য লাফ দেওয়ার আগে কিছুদূর দৌড়ে আসতে হয়।
 
-![চিত্র](samples/ch3/ill-longjump.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-longjump.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-003$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1003, $q$short$q$, 
   $q$চলন্ত বাস থামলে যাত্রী কোন দিকে নামা নিরাপদ এবং কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যাত্রীর জন্য বাসের গতির দিকে, অর্থাৎ সামনের দিকে মুখ করে নামা নিরাপদ।
@@ -983,7 +2223,7 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 **বল:** বস্তুর অবস্থা বদলাতে বাইরে থেকে যা প্রয়োগ করতে হয়, তা-ই বল।
 
 ![চিত্র](samples/ch3/ill-firstlaw.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-006$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1006, $q$short$q$, 
+($q$SSC-PHY-03-SQ-006$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1006, $q$short$q$, 
   $q$নিরাপদ ভ্রমণের জন্য গাড়ির যাত্রীদের সিটবেল্ট বাঁধা জরুরি কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$চলন্ত গাড়ি হঠাৎ ব্রেক করলে বা সংঘর্ষ হলে গাড়ি থেমে যায়। কিন্তু গতি জড়তার কারণে যাত্রীর শরীর আগের বেগেই সামনে এগিয়ে যেতে চায়।
 
@@ -991,8 +2231,8 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 
 সিটবেল্ট যাত্রীকে সিটের সাথে ধরে রাখে এবং শরীরের বেগ একটু বেশি সময় ধরে কমায়। এতে আঘাতের বল কমে যায়। তাই সিটবেল্ট বাঁধা জরুরি।
 
-![চিত্র](samples/ch3/ill-seatbelt.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-007$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1007, $q$short$q$, 
+![চিত্র](samples/ch3/ill-seatbelt.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সৈয়দপুর, নীলফামারী"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-007$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1007, $q$short$q$, 
   $q$ভর হচ্ছে জড়তার পরিমাপক— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তু যে অবস্থায় আছে, সে অবস্থায় থাকতে চাওয়ার প্রবণতা বা ধর্মই জড়তা।
 
@@ -1002,13 +2242,13 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 
 তাই যে বস্তুর ভর যত বেশি, তার জড়তাও তত বেশি। এজন্য ভরকে জড়তার পরিমাপক বলা হয়।
 
-![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা", "ফেনী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা", "ফেনী সরকারি বালিকা উচ্চ বিদ্যালয়", "বগুড়া জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-008$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1008, $q$short$q$, 
   $q$সুষম বল ও অসম বল বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**সুষম বল:** যে বলের মান ও দিক সময়ের সাথে বদলায় না, তাকে সুষম বল বলে। এ বল নির্দিষ্ট ভরের বস্তুতে সুষম ত্বরণ সৃষ্টি করে। যেমন— ভূপৃষ্ঠের কাছাকাছি কোনো বস্তুর উপর অভিকর্ষ বল।
 
 **অসম বল:** যে বলের মান বা দিক অথবা উভয়ই সময়ের সাথে বদলায়, তাকে অসম বল বলে। এ বল অসম ত্বরণ সৃষ্টি করে। যেমন— স্প্রিং বল। স্প্রিং যত বেশি টানা বা চাপা হয়, বল তত বাড়ে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026"]$q$::jsonb, 1009, $q$short$q$, 
+($q$SSC-PHY-03-SQ-009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1009, $q$short$q$, 
   $q$চলন্ত ট্রেন বা বাস থেকে নামার চেষ্টা করলে তুমি কেন সামনের দিকে আছাড় খেয়ে পড়ো?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গতি জড়তার কারণে এমন হয়।
 
@@ -1017,7 +2257,7 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 নামার সময় পা মাটি ছোঁয়ামাত্র ঘর্ষণের কারণে স্থির হয়ে যায়। কিন্তু শরীরের উপরের অংশ গতি জড়তার কারণে আগের বেগে সামনে এগিয়ে যেতে চায়।
 
 শরীরের নিচের অংশ স্থির আর উপরের অংশ গতিশীল থাকায় যাত্রী ভারসাম্য হারিয়ে সামনের দিকে আছাড় খেয়ে পড়ে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1010, $q$short$q$, 
+($q$SSC-PHY-03-SQ-010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1010, $q$short$q$, 
   $q$দুর্বল নিউক্লিয় বলের দুইটি বৈশিষ্ট্য লেখো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লিয়াসের ভেতরে মৌলিক কণাগুলোর মধ্যে যে স্বল্প পাল্লার বল কাজ করে এবং যার কারণে বিটা ক্ষয় হয়, তাকে দুর্বল নিউক্লিয় বল বলে। এর দুইটি বৈশিষ্ট্য:
 
@@ -1025,7 +2265,7 @@ iii. বল বিয়ারিং ঘর্ষণ কমায়। তা�
 2. এ বলের প্রভাবে তেজস্ক্রিয় নিউক্লিয়াসে বিটা ক্ষয় হয়। তখন নিউট্রন ভেঙে প্রোটন ও ইলেকট্রন তৈরি হয়।
 
 ![চিত্র](samples/ch3/ill-beta.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1011, $q$short$q$, 
+($q$SSC-PHY-03-SQ-011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1011, $q$short$q$, 
   $q$দুর্বল নিউক্লিয় বল অপেক্ষা তড়িৎ চুম্বকীয় বল অধিক শক্তিশালী কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মহাকর্ষ বলের মান 1 ধরলে মৌলিক বলগুলোর আপেক্ষিক মান থেকে এদের সবলতা তুলনা করা যায়।
 
@@ -1037,7 +2277,7 @@ $\frac{10^{36}}{10^{25}}=10^{11}$
 
 তাছাড়া তড়িৎ চুম্বকীয় বলের পাল্লা অসীম, আর দুর্বল নিউক্লিয় বল শুধু $10^{-18}\ \text{m}$ দূরত্বের মধ্যে কাজ করে।
 
-![চিত্র](samples/ch3/ill-four.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-four.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$["চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-012$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1012, $q$short$q$, 
   $q$সাম্য বল কেন কোনো স্থির বস্তুকে গতিশীল করতে পারে না?— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর ক্রিয়াশীল একাধিক বলের লব্ধি শূন্য হলে সেগুলোকে সাম্য বল বলে।
@@ -1058,13 +2298,13 @@ $\frac{10^{36}}{10^{25}}=10^{11}$
 অসাম্য বলে সৃষ্ট ত্বরণ লব্ধি বলের মান ও বস্তুর ভরের উপর নির্ভর করে, $a=\frac{F}{m}$।
 
 ![চিত্র](samples/ch3/ill-book.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-014$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1014, $q$short$q$, 
+($q$SSC-PHY-03-SQ-014$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1014, $q$short$q$, 
   $q$অস্পর্শ বল বলতে কী বোঝায়? একটি উদাহরণ দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি বস্তুর প্রত্যক্ষ সংস্পর্শ ছাড়াই যে বল ক্রিয়া করে, তাকে অস্পর্শ বল বলে। বস্তুর ভর, আধান বা চুম্বকত্বের কারণে এ বল সৃষ্টি হয়।
 
 **উদাহরণ:** মহাকর্ষ বল। সূর্য ও পৃথিবী পরস্পর থেকে অনেক দূরে থাকলেও এদের মধ্যে আকর্ষণ বল কাজ করে। তড়িৎ বল ও চৌম্বক বলও অস্পর্শ বল।
 
-![চিত্র](samples/ch3/ill-contact.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-contact.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "পুলিশ লাইনস স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-015$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1015, $q$short$q$, 
   $q$একই বিন্দুতে ক্রিয়াশীল তিনটি বলের ভারসাম্যের শর্তগুলো উল্লেখ করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$একই বিন্দুতে ক্রিয়াশীল তিনটি বল $\vec{F_1}$, $\vec{F_2}$ ও $\vec{F_3}$ ভারসাম্যে থাকার শর্ত:
@@ -1074,12 +2314,12 @@ $\frac{10^{36}}{10^{25}}=10^{11}$
 3. বল তিনটি একই সমতলে থাকতে হবে।
 
 ![চিত্র](samples/ch3/SQ-015.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ হায়ার সেকেন্ডারি স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1016, $q$short$q$, 
+($q$SSC-PHY-03-SQ-016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1016, $q$short$q$, 
   $q$অসাম্য বল কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর প্রযুক্ত বলগুলোর লব্ধি শূন্য না হলে সেগুলোকে অসাম্য বল বলে। এ বল বস্তুর স্থিতি বা গতির অবস্থার পরিবর্তন ঘটায়।
 
-**উদাহরণ:** স্থির একটি বইকে ধাক্কা দিলে বইটি গতিশীল হয়। ধাক্কার বল ঘর্ষণ বলের চেয়ে বেশি হওয়ায় লব্ধি বল শূন্য থাকে না, তাই বইটিতে ত্বরণ হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1017, $q$short$q$, 
+**উদাহরণ:** স্থির একটি বইকে ধাক্কা দিলে বইটি গতিশীল হয়। ধাক্কার বল ঘর্ষণ বলের চেয়ে বেশি হওয়ায় লব্ধি বল শূন্য থাকে না, তাই বইটিতে ত্বরণ হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}, {"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1017, $q$short$q$, 
   $q$সাম্য ও অসাম্য বল বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**সাম্য বল:** কোনো বস্তুর উপর একাধিক বল ক্রিয়া করলে যদি তাদের লব্ধি শূন্য হয়, অর্থাৎ বস্তুর ত্বরণ না হয়, তবে বলগুলোকে সাম্য বল বলে। যেমন— টেবিলের উপর স্থির বইয়ের ওজন ও টেবিলের প্রতিক্রিয়া বল।
 
@@ -1087,7 +2327,7 @@ $\frac{10^{36}}{10^{25}}=10^{11}$
 
 **উদাহরণ:** সুতায় ঝুলানো স্থির দোলকের ওজন ও সুতার টান সাম্য বল। দোলকটিকে একপাশে টেনে ছেড়ে দিলে ওজন ও টান আর এক রেখায় থাকে না। তখন এরা অসাম্য বল এবং দোলকটি দুলতে থাকে।
 
-![চিত্র](samples/ch3/ill-tug.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট সায়েন্স হাই স্কুল, তেজগাঁও, ঢাকা"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-tug.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট সায়েন্স হাই স্কুল, তেজগাঁও, ঢাকা", "নোয়াখালী জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-018$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 1018, $q$short$q$, 
   $q$কাচের জানালায় ঢিল ছুঁড়লে কাচ চৌচির হয়ে ফেটে যায় কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ঢিলের বেগ তুলনামূলকভাবে কম। তাই কাচের সাথে ঢিলের সংঘর্ষ কিছুটা বেশি সময় ধরে চলে।
@@ -1176,7 +2416,7 @@ $\therefore m\frac{v-u}{t}=0$
 বা, $v=u$
 
 অর্থাৎ যেকোনো সময় পর শেষবেগ আদিবেগের সমান থাকে। তাই প্রযুক্ত বল শূন্য হলে গতিশীল বস্তুটি সুষম বেগে গতিশীল থাকে। (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1024, $q$short$q$, 
+($q$SSC-PHY-03-SQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1024, $q$short$q$, 
   $q$ভিন্ন ভরের দুইটি বস্তুর উপর একই পরিমাণ বল প্রয়োগ করলে তাদের অতিক্রান্ত দূরত্ব সমান হয় না কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের দ্বিতীয় সূত্র থেকে, $a=\frac{F}{m}$। প্রযুক্ত বল $F$ সমান হলে যার ভর বেশি তার ত্বরণ কম এবং যার ভর কম তার ত্বরণ বেশি হয়।
 
@@ -1184,8 +2424,8 @@ $\therefore m\frac{v-u}{t}=0$
 
 $F$ ও $t$ সমান হলে $s\propto\frac{1}{m}$। ভর ভিন্ন হওয়ায় একই সময়ে বস্তু দুটির অতিক্রান্ত দূরত্ব সমান হয় না। কম ভরের বস্তুটি বেশি দূরত্ব যায়।
 
-![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 1025, $q$short$q$, 
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1025, $q$short$q$, 
   $q$ঘাত বল কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$খুব অল্প সময়ের জন্য খুব বড় মানের যে বল কোনো বস্তুর উপর ক্রিয়া করে, তাকে ঘাত বল বলে।
 
@@ -1193,7 +2433,7 @@ $F$ ও $t$ সমান হলে $s\propto\frac{1}{m}$। ভর ভিন্�
 
 **উদাহরণ:** ব্যাট দিয়ে ক্রিকেট বলকে আঘাত করা এবং হাতুড়ি দিয়ে পেরেক ঠোকা।
 
-![চিত্র](samples/ch3/ill-hammer.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জামালপুর জিলা স্কুল"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-hammer.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জামালপুর জিলা স্কুল", "সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-026$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1026, $q$short$q$, 
   $q$একটি স্থির বস্তুর উপর $100\ \text{N}$ বল 2 সেকেন্ড সময়ের জন্য প্রয়োগ করা হলো। বস্তুর ভর $50\ \text{kg}$ হলে, এই সময় শেষে বস্তুর বেগ কত হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে,
@@ -1213,7 +2453,7 @@ $F$ ও $t$ সমান হলে $s\propto\frac{1}{m}$। ভর ভিন্�
 **শেষবেগ:** $v=u+at=0+2\times 2=4\ \text{ms}^{-1}$
 
 সুতরাং, এই সময় শেষে বস্তুর বেগ হবে $4\ \text{ms}^{-1}$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1027, $q$short$q$, 
+($q$SSC-PHY-03-SQ-027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1027, $q$short$q$, 
   $q$দেখাও যে, $F=ma$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের গতির দ্বিতীয় সূত্র: বস্তুর ভরবেগের পরিবর্তনের হার তার উপর প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে ক্রিয়া করে, ভরবেগের পরিবর্তনও সেদিকে ঘটে।
 
@@ -1266,7 +2506,7 @@ $\therefore m\frac{v-u}{t}=0$
 $\therefore T=ma=m\times\frac{F}{3m}=\frac{F}{3}$
 
 অর্থাৎ, দড়িটিতে টান $\frac{F}{3}$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 1030, $q$short$q$, 
+($q$SSC-PHY-03-SQ-030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1030, $q$short$q$, 
   $q$নিউটনের গতির ২য় সূত্র হতে দেখাও যে, বস্তুর বলের ঘাত বস্তুর ভরবেগ পরিবর্তনের সমান।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মনে করি, $m$ ভরের একটি বস্তু $u$ আদিবেগে চলছে। বস্তুটির উপর $F$ বল $t$ সময় ধরে প্রয়োগ করায় শেষবেগ হলো $v$।
 
@@ -1278,15 +2518,15 @@ $F=\frac{mv-mu}{t}$
 
 এখানে $Ft$ হলো বলের ঘাত এবং $mv-mu$ হলো ভরবেগের পরিবর্তন।
 
-অতএব, বলের ঘাত = ভরবেগের পরিবর্তন। (দেখানো হলো)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল", "ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1031, $q$short$q$, 
+অতএব, বলের ঘাত = ভরবেগের পরিবর্তন। (দেখানো হলো)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল", "ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1031, $q$short$q$, 
   $q$‘প্রযুক্ত বল শূন্য হলে ত্বরণ শূন্য হয়’— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের দ্বিতীয় সূত্র অনুসারে, $F=ma$। এখানে $F$ বস্তুর উপর প্রযুক্ত লব্ধি বল, $m$ ভর এবং $a$ ত্বরণ।
 
 প্রযুক্ত বল শূন্য হলে, $ma=0$। বস্তুর ভর কখনো শূন্য হতে পারে না, তাই $a=0$।
 
-ত্বরণ শূন্য হওয়ার অর্থ হলো বেগের পরিবর্তন হয় না। তখন বস্তুটি স্থির থাকে অথবা সমবেগে চলতে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1032, $q$short$q$, 
+ত্বরণ শূন্য হওয়ার অর্থ হলো বেগের পরিবর্তন হয় না। তখন বস্তুটি স্থির থাকে অথবা সমবেগে চলতে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1032, $q$short$q$, 
   $q$নিউটনের গতির দ্বিতীয় সূত্র ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**সূত্র:** বস্তুর ভরবেগের পরিবর্তনের হার তার উপর প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে ক্রিয়া করে, ভরবেগের পরিবর্তনও সেদিকে ঘটে।
 
@@ -1300,8 +2540,8 @@ $F\propto\frac{mv-mu}{t}$
 
 এসআই এককে সমানুপাতিক ধ্রুবকের মান 1, তাই $F=ma$।
 
-এ সূত্র থেকে বলের মান পরিমাপ করা যায়। ভর নির্দিষ্ট হলে বল যত বেশি, ত্বরণও তত বেশি হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-033$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026"]$q$::jsonb, 1033, $q$short$q$, 
+এ সূত্র থেকে বলের মান পরিমাপ করা যায়। ভর নির্দিষ্ট হলে বল যত বেশি, ত্বরণও তত বেশি হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}, {"b": "Chattogram", "y": 2017}, {"b": "Barishal", "y": 2023}, {"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["ইস্পাহানি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-033$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1033, $q$short$q$, 
   $q$ভরবেগের সংরক্ষণ সূত্র ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**সূত্র:** একাধিক বস্তুর মধ্যে শুধু ক্রিয়া ও প্রতিক্রিয়া ছাড়া অন্য কোনো বল কাজ না করলে কোনো নির্দিষ্ট দিকে তাদের মোট ভরবেগের কোনো পরিবর্তন হয় না।
 
@@ -1313,8 +2553,8 @@ $F\propto\frac{mv-mu}{t}$
 
 ভরবেগের সংরক্ষণ সূত্র অনুসারে, $m_1u_1+m_2u_2=m_1v_1+m_2v_2$
 
-![চিত্র](samples/ch3/ill-collision.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খাগড়াছড়ি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026"]$q$::jsonb, 1034, $q$short$q$, 
+![চিত্র](samples/ch3/ill-collision.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Jashore", "y": 2017}, {"b": "Cumilla", "y": 2022}, {"b": "Dinajpur", "y": 2023}, {"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["খাগড়াছড়ি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1034, $q$short$q$, 
   $q$স্থির অবস্থায় থাকা $10\ \text{kg}$ ভরের একটি বস্তুর উপর $10\ \text{N}$ বল কাজ করছে। $10\ \text{s}$ পর বিপরীত দিকে আরও একটি $20\ \text{N}$ বল $5\ \text{s}$ কাজ করেছে। বস্তুটি মোট কত দূরত্ব অতিক্রম করেছে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, বস্তুর ভর, $m=10\ \text{kg}$ এবং আদিবেগ, $u=0\ \text{ms}^{-1}$
 
@@ -1346,7 +2586,7 @@ $\therefore W=m\times 0=0$
 অতএব, পৃথিবীর কেন্দ্রে বস্তুর ওজন শূন্য। তবে সেখানেও বস্তুর ভর একই থাকে।
 
 ![চিত্র](samples/ch3/ill-gdepth.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026"]$q$::jsonb, 1036, $q$short$q$, 
+($q$SSC-PHY-03-SQ-036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1036, $q$short$q$, 
   $q$বস্তুর ভর ধ্রুব হলেও ওজন ধ্রুব নয়— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ভর হলো বস্তুতে থাকা পদার্থের পরিমাণ। বস্তুকে যেখানেই নেওয়া হোক, পদার্থের পরিমাণ বদলায় না। তাই ভর ধ্রুব।
 
@@ -1356,7 +2596,7 @@ $\therefore W=m\times 0=0$
 
 $g$ বদলালে ওজনও বদলায়। তাই বস্তুর ভর ধ্রুব হলেও ওজন ধ্রুব নয়।
 
-![চিত্র](samples/ch3/ill-moonmass.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-moonmass.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}, {"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-037$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026"]$q$::jsonb, 1037, $q$short$q$, 
   $q$পৃথিবীর পৃষ্ঠে $g$ এর মান সর্বাধিক হলেও উপরে উঠলে এই মান কমে যায় কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$পৃথিবীর কেন্দ্র থেকে $d$ দূরত্বে অভিকর্ষজ ত্বরণ, $g=\frac{GM}{d^2}$, যেখানে $d$ পৃথিবীর ব্যাসার্ধের সমান বা তার চেয়ে বেশি।
@@ -1390,7 +2630,7 @@ $m_1=m_2=1\ \text{kg}$ এবং $d=1\ \text{m}$ হলে $F=G$ হয়।
 এ মান বস্তুর ভর, দূরত্ব বা মাধ্যমের উপর নির্ভর করে না। তাই $G$ একটি সর্বজনীন ধ্রুবক।
 
 ![চিত্র](samples/ch3/ill-newtong.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1040, $q$short$q$, 
+($q$SSC-PHY-03-SQ-040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1040, $q$short$q$, 
   $q$একটি কাগজকে দলামোচড়া করে ছেড়ে দিলে সেটি নিচে পড়তে কম সময় লাগে কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিচে পড়ার সময় কাগজের উপর অভিকর্ষ বল নিচের দিকে এবং বায়ুর বাধা উপরের দিকে কাজ করে।
 
@@ -1401,7 +2641,7 @@ $m_1=m_2=1\ \text{kg}$ এবং $d=1\ \text{m}$ হলে $F=G$ হয়।
 এ কারণে দলামোচড়া কাগজ নিচে পড়তে কম সময় নেয়।
 
 ![চিত্র](samples/ch2/ill-paper.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ধানমন্ডি গভঃ বয়েজ হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026"]$q$::jsonb, 1041, $q$short$q$, 
+($q$SSC-PHY-03-SQ-041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1041, $q$short$q$, 
   $q$মহাকর্ষ বল একটি অস্পর্শ বল— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি বস্তুর প্রত্যক্ষ সংস্পর্শ ছাড়াই যে বল ক্রিয়া করে, তাকে অস্পর্শ বল বলে।
 
@@ -1423,7 +2663,7 @@ $\therefore g'=\frac{GM'}{r^2}=\frac{4}{3}\pi G\rho r$
 অর্থাৎ $g'\propto r$। যত গভীরে যাওয়া হয়, $r$ তত কমে এবং $g$ এর মানও কমে। পৃথিবীর কেন্দ্রে $r=0$ বলে $g=0$।
 
 ![চিত্র](samples/ch3/ill-gdepth.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-043$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026"]$q$::jsonb, 1043, $q$short$q$, 
+($q$SSC-PHY-03-SQ-043$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1043, $q$short$q$, 
   $q$অধিক ভরযুক্ত বস্তুর ওজন বা বল বেশি হয়। যদি সেটিকে উপর থেকে ছেড়ে দেওয়া হয়, তাহলে সেটির ত্বরণ বেশি হবে— এটা কি সত্যি?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$না, এটা সত্যি নয়।
 
@@ -1436,7 +2676,7 @@ $\therefore g'=\frac{GM'}{r^2}=\frac{4}{3}\pi G\rho r$
 তাই বায়ুর বাধা উপেক্ষা করলে ভারী ও হালকা সব বস্তু একই অভিকর্ষজ ত্বরণে নিচে পড়ে।
 
 ![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026"]$q$::jsonb, 1044, $q$short$q$, 
+($q$SSC-PHY-03-SQ-044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1044, $q$short$q$, 
   $q$নিউটনের গতির ৩য় সূত্রটি লেখো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**নিউটনের গতির তৃতীয় সূত্র:** প্রত্যেক ক্রিয়ারই একটি সমান ও বিপরীত প্রতিক্রিয়া আছে।
 
@@ -1444,8 +2684,8 @@ $\therefore g'=\frac{GM'}{r^2}=\frac{4}{3}\pi G\rho r$
 
 ক্রিয়া ও প্রতিক্রিয়া বল সব সময় দুটি ভিন্ন বস্তুর উপর কাজ করে।
 
-![চিত্র](samples/ch3/ill-actionwall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026"]$q$::jsonb, 1045, $q$short$q$, 
+![চিত্র](samples/ch3/ill-actionwall.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$["শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1045, $q$short$q$, 
   $q$বালুময় মাটির তুলনায় শক্ত মাটিতে হাঁটা সহজ কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$হাঁটার সময় আমরা পা দিয়ে মাটিকে পেছনের দিকে তির্যকভাবে বল দিই। নিউটনের তৃতীয় সূত্র অনুসারে মাটিও আমাদের সমান ও বিপরীত প্রতিক্রিয়া বল দেয়, যা আমাদের সামনে এগিয়ে নেয়।
 
@@ -1455,7 +2695,7 @@ $\therefore g'=\frac{GM'}{r^2}=\frac{4}{3}\pi G\rho r$
 
 তাই বালুময় মাটির তুলনায় শক্ত মাটিতে হাঁটা সহজ।
 
-![চিত্র](samples/ch3/ill-walk.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-walk.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}, {"b": "Dinajpur", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-046$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Test papers 2026"]$q$::jsonb, 1046, $q$short$q$, 
   $q$নৌকা থেকে লাফ দিলে নৌকা ধীর গতিতে পেছনে যায় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$লাফ দেওয়ার সময় আরোহী পা দিয়ে নৌকাকে পেছনের দিকে ধাক্কা দেয়। এটি ক্রিয়া বল। নিউটনের তৃতীয় সূত্র অনুসারে নৌকাও আরোহীকে সামনের দিকে সমান প্রতিক্রিয়া বল দেয়। তাই আরোহী সামনে যায় এবং নৌকা পেছনে সরে।
@@ -1467,7 +2707,7 @@ $\therefore V=-\frac{m}{M}v$
 নৌকার ভর $M$ আরোহীর ভর $m$ এর চেয়ে বেশি, তাই নৌকার বেগ $V$ আরোহীর বেগের চেয়ে কম হয়। এজন্য নৌকা ধীর গতিতে পেছনে যায়।
 
 ![চিত্র](samples/ch3/ill-boatjump.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1047, $q$short$q$, 
+($q$SSC-PHY-03-SQ-047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1047, $q$short$q$, 
   $q$প্যারাসুটে চড়ে নিচে নামার ক্ষেত্রে কোন ধরনের ঘর্ষণ বল কাজ করে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$প্যারাসুটে চড়ে নিচে নামার ক্ষেত্রে প্রবাহী ঘর্ষণ বল কাজ করে।
 
@@ -1476,7 +2716,7 @@ $\therefore V=-\frac{m}{M}v$
 প্যারাসুট বাতাসের ভেতর দিয়ে নামে। বড় পৃষ্ঠের কারণে এর উপর বাতাসের বাধা অনেক বেশি হয়। এ বাধা গতির বিপরীতে, অর্থাৎ উপরের দিকে কাজ করে নামার বেগ কমিয়ে দেয়।
 
 ![চিত্র](samples/ch3/ill-parachute.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-048$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1048, $q$short$q$, 
+($q$SSC-PHY-03-SQ-048$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1048, $q$short$q$, 
   $q$ঘর্ষণ একটি প্রয়োজনীয় উপদ্রব— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**ঘর্ষণ প্রয়োজনীয়:** ঘর্ষণ আছে বলেই আমরা হাঁটতে পারি, গাড়ি চলতে ও থামতে পারে, দেয়ালে পেরেক আটকে থাকে এবং কাগজে কলম দিয়ে লেখা যায়।
 
@@ -1484,7 +2724,7 @@ $\therefore V=-\frac{m}{M}v$
 
 ঘর্ষণ ছাড়া দৈনন্দিন জীবন অচল, আবার ঘর্ষণ আমাদের অনেক ক্ষতিও করে। তাই ঘর্ষণকে একটি প্রয়োজনীয় উপদ্রব বলা হয়।
 
-![চিত্র](samples/ch3/ill-necessary.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী", "রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-necessary.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী", "রংপুর জিলা স্কুল, রংপুর", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "কুমিল্লা জিলা স্কুল, কুমিল্লা", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-049$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1049, $q$short$q$, 
   $q$$50\ \text{kg}$ ভরের একটি বস্তুকে 0.08 ঘর্ষণ সহগ বিশিষ্ট তলে গতিশীল করতে $89.2\ \text{N}$ বল প্রয়োগ করলে কার্যকরী ত্বরণ কত হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে,
@@ -1520,14 +2760,14 @@ $\therefore V=-\frac{m}{M}v$
 তাই স্থিতি ঘর্ষণ গুণাঙ্ক গতি ঘর্ষণ গুণাঙ্কের চেয়ে বেশি, $\mu_s>\mu_k$। এ কারণে গতিশীল বস্তুকে গতিশীল রাখতে কম বল লাগে।
 
 ![চিত্র](samples/ch3/ill-friction.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1052, $q$short$q$, 
+($q$SSC-PHY-03-SQ-052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1052, $q$short$q$, 
   $q$ঘর্ষণ কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$একটি বস্তু অন্য একটি বস্তুর সংস্পর্শে থেকে তার উপর দিয়ে চলতে চাইলে বা চলতে থাকলে, স্পর্শতলে গতির বিরুদ্ধে যে বাধার সৃষ্টি হয়, তাকে ঘর্ষণ বলে।
 
 এ বাধাদানকারী বলকে ঘর্ষণ বল বলে। ঘর্ষণ বল সব সময় গতির বিপরীত দিকে কাজ করে এবং যান্ত্রিক শক্তিকে তাপে রূপান্তরিত করে।
 
-![চিত্র](samples/ch3/ill-friction.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-053$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1053, $q$short$q$, 
+![চিত্র](samples/ch3/ill-friction.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2015}, {"b": "Rajshahi", "y": 2023}, {"b": "Cumilla", "y": 2020}, {"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$["শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-053$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1053, $q$short$q$, 
   $q$একটি কাঠের গুঁড়ি দড়ি দিয়ে টেনে নেওয়ার চেয়ে ঠেলাগাড়িতে তুলে টেনে নেওয়া সহজ কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কাঠের গুঁড়ি দড়ি দিয়ে টানলে এটি মাটির উপর পিছলে চলে। তখন গুঁড়ি ও মাটির মধ্যে গতি বা পিছলানো ঘর্ষণ কাজ করে।
 
@@ -1535,7 +2775,7 @@ $\therefore V=-\frac{m}{M}v$
 
 আবর্ত ঘর্ষণ গতি ঘর্ষণের চেয়ে অনেক কম। তাই ঠেলাগাড়িতে তুলে গুঁড়ি টেনে নিতে কম বল লাগে এবং কাজটি সহজ হয়।
 
-![চিত্র](samples/ch3/ill-logcart.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "কুমিল্লা শিক্ষাবোর্ড সরকারি মডেল কলেজ"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-logcart.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "কুমিল্লা শিক্ষাবোর্ড সরকারি মডেল কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-054$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1054, $q$short$q$, 
   $q$ঘর্ষণের বিরুদ্ধে সম্পন্ন কাজকে অপচয়মূলক ধরা হয় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ বল সব সময় গতির বিপরীত দিকে কাজ করে। তাই বস্তুকে চালাতে হলে বাইরে থেকে শক্তি দিয়ে ঘর্ষণের বিরুদ্ধে কাজ করতে হয়।
@@ -1543,13 +2783,13 @@ $\therefore V=-\frac{m}{M}v$
 এ কাজে ব্যয় হওয়া শক্তি তাপ ও শব্দে রূপান্তরিত হয়ে পরিবেশে ছড়িয়ে পড়ে। একে আর ফিরিয়ে এনে কাজে লাগানো যায় না।
 
 অভিকর্ষের বিরুদ্ধে করা কাজ বিভব শক্তি হিসেবে জমা থাকে, কিন্তু ঘর্ষণের বিরুদ্ধে করা কাজ জমা থাকে না। তাই একে অপচয়মূলক ধরা হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-055$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1055, $q$short$q$, 
+($q$SSC-PHY-03-SQ-055$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1055, $q$short$q$, 
   $q$কেন আমরা কর্দমাক্ত রাস্তায় পিছলে পড়ি? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$হাঁটার সময় পা রাস্তাকে পেছনের দিকে ঠেলে। পা ও রাস্তার মধ্যকার স্থিতি ঘর্ষণ পা-কে পিছলে যেতে দেয় না এবং আমাদের সামনে এগিয়ে নেয়।
 
 কর্দমাক্ত রাস্তায় পা ও রাস্তার মধ্যে কাদা-পানির পিচ্ছিল স্তর তৈরি হয়। এতে ঘর্ষণ বল অনেক কমে যায়।
 
-তখন পা দিয়ে পেছনের দিকে ঠেলা দিলে প্রয়োজনীয় ঘর্ষণ বল পাওয়া যায় না। পা রাস্তার উপর পিছলে যায় এবং আমরা ভারসাম্য হারিয়ে পড়ে যাই।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+তখন পা দিয়ে পেছনের দিকে ঠেলা দিলে প্রয়োজনীয় ঘর্ষণ বল পাওয়া যায় না। পা রাস্তার উপর পিছলে যায় এবং আমরা ভারসাম্য হারিয়ে পড়ে যাই।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}, {"b": "Mymensingh", "y": 2024}, {"b": "Cumilla", "y": 2020}, {"b": "Cumilla", "y": 2019}, {"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-056$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1056, $q$short$q$, 
   $q$চাকা লাগানো স্যুটকেস সহজে টানতে পারার কারণ ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এর কারণ হলো আবর্ত ঘর্ষণ।
@@ -1568,7 +2808,7 @@ $\therefore V=-\frac{m}{M}v$
 আয়তাকার বস্তু গড়াতে পারে না। একে সরাতে হলে তলের উপর দিয়ে পিছলে নিতে হয়, তখন গতি ঘর্ষণ কাজ করে।
 
 ভর সমান হলে দুটির অভিলম্বিক প্রতিক্রিয়াও সমান। কিন্তু আবর্ত ঘর্ষণ গতি ঘর্ষণের চেয়ে অনেক কম। তাই গোলককে নিতে কম বল লাগে, অর্থাৎ গোলককে গড়িয়ে নেওয়া সহজ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1058, $q$short$q$, 
+($q$SSC-PHY-03-SQ-058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1058, $q$short$q$, 
   $q$ঘর্ষণ বল কীভাবে বৃদ্ধি করা যায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ বল বৃদ্ধি করার উপায়:
 
@@ -1578,7 +2818,7 @@ $\therefore V=-\frac{m}{M}v$
 4. গড়িয়ে চলার বদলে পিছলে চলার ব্যবস্থা করা। যেমন— ব্রেক কষে চাকার ঘোরা বন্ধ করা।
 
 ![চিত্র](samples/ch3/ill-tyre.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1059, $q$short$q$, 
+($q$SSC-PHY-03-SQ-059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1059, $q$short$q$, 
   $q$গতির উপর ঘর্ষণের প্রভাব— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ বল সব সময় গতির বিপরীত দিকে কাজ করে, তাই এটি গতিকে বাধা দেয়। আবার ঘর্ষণ ছাড়া গতি শুরু করা বা নিয়ন্ত্রণ করাও যায় না।
 
@@ -1589,7 +2829,7 @@ $\therefore V=-\frac{m}{M}v$
 **ব্রেক:** ব্রেক চাপলে চাকার সাথে ঘর্ষণ বাড়ে। এতে চাকার ঘোরা কমে এবং গাড়িকে নির্দিষ্ট স্থানে থামানো যায়।
 
 ![চিত্র](samples/ch3/ill-tyre.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-060$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1060, $q$short$q$, 
+($q$SSC-PHY-03-SQ-060$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1060, $q$short$q$, 
   $q$দেয়ালে পেরেক ঢুকালে আটকে থাকে কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেয়ালে পেরেক স্থিতি ঘর্ষণ বলের কারণে আটকে থাকে।
 
@@ -1597,8 +2837,8 @@ $\therefore V=-\frac{m}{M}v$
 
 পেরেকের পৃষ্ঠ ও দেয়ালের পৃষ্ঠের খাঁজগুলো একে অন্যের সাথে আটকে যায়। ফলে পেরেক বের হতে চাইলে স্থিতি ঘর্ষণ বাধা দেয়। তাই পেরেক দেয়ালে আটকে থাকে।
 
-![চিত্র](samples/ch3/ill-hammer.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-061$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1061, $q$short$q$, 
+![চিত্র](samples/ch3/ill-hammer.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-061$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1061, $q$short$q$, 
   $q$গাড়ির টায়ারে খাঁজ কাটা হয় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$টায়ার ও রাস্তার মধ্যে প্রয়োজনীয় ঘর্ষণ পাওয়ার জন্য টায়ারে খাঁজ কাটা হয়।
 
@@ -1606,8 +2846,8 @@ $\therefore V=-\frac{m}{M}v$
 
 বৃষ্টির সময় রাস্তার পানি খাঁজ দিয়ে সরে যায়। তাই ভেজা রাস্তাতেও টায়ার রাস্তার সংস্পর্শে থাকে এবং ঘর্ষণ বজায় থাকে।
 
-![চিত্র](samples/ch3/ill-tyre.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026"]$q$::jsonb, 1062, $q$short$q$, 
+![চিত্র](samples/ch3/ill-tyre.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1062, $q$short$q$, 
   $q$প্যারাসুট দিয়ে আরোহী মাটিতে নিরাপদে নামে কীভাবে— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$প্যারাসুটসহ আরোহীর ওজন নিচের দিকে এবং বাতাসের প্রবাহী ঘর্ষণ উপরের দিকে কাজ করে।
 
@@ -1617,7 +2857,1117 @@ $\therefore V=-\frac{m}{M}v$
 
 কম বেগে মাটি ছোঁয়ায় আঘাত লাগে না। এভাবে আরোহী নিরাপদে মাটিতে নামে।
 
-![চিত্র](samples/ch3/ill-parachute.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা"]$q$::jsonb)
+![চিত্র](samples/ch3/ill-parachute.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G001$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 1101, $q$short$q$, 
+  $q$চিত্রে একটি ভরের সাথে লাগানো দুটি সুতা A ও B দেখানো হয়েছে। A সুতাটি হ্যাঁচকা টান দিলে A সুতা ছিঁড়বে, কিন্তু ধীরে ধীরে টান দিলে B সুতা ছিঁড়বে। কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**হ্যাঁচকা টান দিলে:**
+
+ব্লকটির ভর আছে, তাই এর স্থিতি জড়তাও আছে। খুব অল্প সময়ের হ্যাঁচকা টানে ব্লকটি নড়ার সময় পায় না।
+
+ফলে টানটি ব্লক পার হয়ে B সুতায় পৌঁছায় না। পুরো বল A সুতার উপর পড়ে এবং A সুতাটি ছিঁড়ে যায়।
+
+**ধীরে ধীরে টান দিলে:**
+
+বলটি B সুতায় সঞ্চালিত হওয়ার যথেষ্ট সময় পায়। তখন A সুতার টান শুধু হাতের বলের সমান।
+
+কিন্তু B সুতার টান = হাতের বল + ব্লকের ওজন। B সুতায় টান বেশি হওয়ায় B সুতাটি আগে ছিঁড়ে যায়।$q$, $q$[]$q$::jsonb, $q$samples/ch3/SQ-G-twostrings.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G002$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1102, $q$short$q$, 
+  $q$তুমি একটি লিফটের ভেতর ওজন মাপার যন্ত্রের উপর দাঁড়িয়ে আছ। লিফটের ক্যাবল ছিঁড়ে গেল। তোমার ওজন কত দেখাবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ওজন মাপার যন্ত্র আসলে আমার উপর যন্ত্রের প্রতিক্রিয়া বল $R$ দেখায়।
+
+ক্যাবল ছিঁড়ে গেলে লিফট, যন্ত্র ও আমি সবাই একই ত্বরণ $g$ নিয়ে নিচে পড়তে থাকব।
+
+তখন, $mg-R=mg$
+
+$\therefore R=0$
+
+অর্থাৎ যন্ত্রটি আমার ওজন শূন্য দেখাবে।
+
+![চিত্র](samples/ch3/ill-liftfall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G003$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1103, $q$short$q$, 
+  $q$পুরোপুরি ঘর্ষণহীন একটা পৃষ্ঠে একটা পাথরকে দড়ি দিয়ে বেঁধে টেনে নিজের দিকে আনার চেষ্টা করলে কী হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ না থাকায় খুব অল্প বলেই পাথরটির ত্বরণ হবে এবং এটি চলতে শুরু করবে।
+
+একবার গতিশীল হলে টান বন্ধ করলেও পাথরটি থামবে না। গতি জড়তার কারণে সমবেগে চলতেই থাকবে। তাই জোরে টান দিলে এটি দ্রুত এসে আঘাত করতে পারে।
+
+আমার পায়ের নিচের পৃষ্ঠও যদি ঘর্ষণহীন হয়, তবে নিউটনের তৃতীয় সূত্র অনুসারে দড়ি আমাকেও পাথরের দিকে টানবে। তখন আমি ও পাথর দুজনেই পরস্পরের দিকে এগিয়ে যাব।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G004$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1104, $q$short$q$, 
+  $q$জড়তা কাকে বলে? জড়তা কয় প্রকার ও কী কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তু যে অবস্থায় আছে, চিরকাল সে অবস্থায় থাকতে চাওয়ার যে প্রবণতা বা সে অবস্থা বজায় রাখতে চাওয়ার যে ধর্ম, তাকে জড়তা বলে।
+
+জড়তা দুই প্রকার:
+
+1. স্থিতি জড়তা
+2. গতি জড়তা
+
+বস্তুর ভর হলো জড়তার পরিমাপ। তাই হালকা বস্তুর চেয়ে ভারী বস্তুকে গতিশীল করা বা থামানো কঠিন।
+
+![চিত্র](samples/ch3/ill-firstlaw.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Dhaka", "y": 2017}, {"b": "Rajshahi", "y": 2023}, {"b": "Jashore", "y": 2019}, {"b": "Cumilla", "y": 2015}, {"b": "Sylhet", "y": 2022}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G005$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1105, $q$short$q$, 
+  $q$বল কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যা স্থির বস্তুর উপর ক্রিয়া করে তাকে গতিশীল করে বা করতে চায়, অথবা যা গতিশীল বস্তুর উপর ক্রিয়া করে তার গতির পরিবর্তন করে বা করতে চায়, তাকে বল বলে।
+
+নিউটনের প্রথম সূত্র থেকে বলের এ ধারণা পাওয়া যায়। বলের একক নিউটন ($\text{N}$)।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G006$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 1106, $q$short$q$, 
+  $q$ভরবেগ কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর ভর ও বেগের গুণফলকে ভরবেগ বলে।
+
+বস্তুর ভর $m$ ও বেগ $\vec{v}$ হলে, ভরবেগ, $\vec{p}=m\vec{v}$
+
+ভর স্কেলার রাশি এবং বেগ ভেক্টর রাশি। তাই ভরবেগ একটি ভেক্টর রাশি। এর দিক বেগের দিকে।
+
+ভরবেগের একক $\text{kg}\,\text{ms}^{-1}$।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}, {"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G007$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1107, $q$short$q$, 
+  $q$ঘর্ষণ কত প্রকার ও কী কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ চার প্রকার:
+
+1. স্থিতি ঘর্ষণ: দুটি বস্তু পরস্পরের সাপেক্ষে স্থির থাকলে
+2. গতি ঘর্ষণ (পিছলানো বা বিসর্প ঘর্ষণ): একটি বস্তু অন্যটির উপর দিয়ে ঘষে চললে
+3. আবর্ত ঘর্ষণ: একটি বস্তু অন্যটির উপর দিয়ে গড়িয়ে চললে
+4. প্রবাহী ঘর্ষণ: তরল বা বায়বীয় পদার্থের ভেতর দিয়ে চললে
+
+![চিত্র](samples/ch3/ill-frictypes.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G008$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1108, $q$short$q$, 
+  $q$চিত্রে $1\ \text{kg}$ ভরের একটি বস্তুর বেগ-সময় লেখচিত্র দেখানো হয়েছে। এর বল-সময় লেখচিত্র আঁকো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বেগ-সময় লেখের ঢাল হলো ত্বরণ এবং $F=ma$। এখানে $m=1\ \text{kg}$।
+
+| সময় | ত্বরণ, $a$ | বল, $F=ma$ |
+|---|---|---|
+| $0-1\ \text{s}$ | $\frac{25-15}{1}=10\ \text{ms}^{-2}$ | $10\ \text{N}$ |
+| $1-2\ \text{s}$ | $0$ | $0$ |
+| $2-4\ \text{s}$ | $\frac{5-25}{2}=-10\ \text{ms}^{-2}$ | $-10\ \text{N}$ |
+| $4-5\ \text{s}$ | $0$ | $0$ |
+| $5-7\ \text{s}$ | $\frac{25-5}{2}=10\ \text{ms}^{-2}$ | $10\ \text{N}$ |
+| $7-8\ \text{s}$ | $0$ | $0$ |
+
+প্রাপ্ত মানগুলো দিয়ে বল-সময় লেখচিত্রটি হলো:
+
+![](samples/ch3/SQ-G-ft1.png)$q$, $q$[]$q$::jsonb, $q$samples/ch3/SQ-G-vt1.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G009$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1109, $q$short$q$, 
+  $q$স্থির অবস্থায় থাকা $5\ \text{kg}$ ভরের একটি বস্তুর উপর $10\ \text{N}$ বল $2\ \text{s}$ কাজ করেছে। তার $5\ \text{s}$ পরে $20\ \text{N}$ একটি বল $3\ \text{s}$ কাজ করেছে। বস্তুটি কতটুকু দূরত্ব অতিক্রম করেছে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**প্রথম $2\ \text{s}$:**
+
+ত্বরণ, $a_1=\frac{10}{5}=2\ \text{ms}^{-2}$
+
+শেষবেগ, $v=a_1t_1=2\times 2=4\ \text{ms}^{-1}$
+
+দূরত্ব, $s_1=\frac{1}{2}a_1t_1^2=\frac{1}{2}\times 2\times 2^2=4\ \text{m}$
+
+**পরের $5\ \text{s}$ (কোনো বল নেই, তাই সমবেগ):**
+
+$s_2=vt_2=4\times 5=20\ \text{m}$
+
+**শেষ $3\ \text{s}$:**
+
+ত্বরণ, $a_2=\frac{20}{5}=4\ \text{ms}^{-2}$
+
+$s_3=vt_3+\frac{1}{2}a_2t_3^2=4\times 3+\frac{1}{2}\times 4\times 3^2=12+18=30\ \text{m}$
+
+**মোট দূরত্ব:** $s=s_1+s_2+s_3=4+20+30=54\ \text{m}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G010$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1110, $q$short$q$, 
+  $q$একটি নৌকা থেকে তুমি $10\ \text{ms}^{-1}$ বেগে তীরে লাফ দিয়েছ। তোমার ভর $50\ \text{kg}$ এবং নৌকার ভর $100\ \text{kg}$ হলে নৌকাটি কোন দিকে কত বেগে যাবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, আমার ভর, $m=50\ \text{kg}$ এবং লাফ দেওয়ার বেগ, $v=10\ \text{ms}^{-1}$
+
+নৌকার ভর, $M=100\ \text{kg}$ এবং নৌকার শেষবেগ, $V=?$
+
+লাফ দেওয়ার আগে আমি ও নৌকা উভয়ই স্থির। তাই মোট ভরবেগ শূন্য।
+
+ভরবেগের সংরক্ষণ সূত্র অনুসারে, $mv+MV=0$
+
+বা, $50\times 10+100V=0$
+
+$\therefore V=-\frac{500}{100}=-5\ \text{ms}^{-1}$
+
+ঋণাত্মক চিহ্ন বোঝায় যে নৌকার বেগ আমার বেগের বিপরীত দিকে। তাই আমি যেদিকে লাফ দিয়েছি, নৌকাটি তার বিপরীত দিকে $5\ \text{ms}^{-1}$ বেগে যাবে।
+
+![চিত্র](samples/ch3/ill-boatjump.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G011$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1111, $q$short$q$, 
+  $q$মেঝেতে রাখা একটি কাঠের টুকরার ঘর্ষণ সহগ $\mu_s$ এর মান 0.01। কাঠের ভর $10\ \text{kg}$ হলে সেটাকে নাড়াতে কত বল প্রয়োগ করতে হবে? কাঠের উপর $100\ \text{kg}$ ভরের একটি পাথর রাখা হলে কত বল প্রয়োগ করে নাড়ানো সম্ভব? মেঝে ঘর্ষণহীন হলে কী হতো?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**শুধু কাঠের টুকরা:**
+
+অভিলম্ব প্রতিক্রিয়া, $R=mg=10\times 9.8=98\ \text{N}$
+
+প্রয়োজনীয় বল, $F=\mu_sR=0.01\times 98=0.98\ \text{N}$
+
+**পাথরসহ কাঠের টুকরা:**
+
+মোট ভর, $M=10+100=110\ \text{kg}$
+
+প্রয়োজনীয় বল, $F'=\mu_sMg=0.01\times 110\times 9.8=10.78\ \text{N}$
+
+**মেঝে ঘর্ষণহীন হলে:**
+
+যেকোনো ক্ষুদ্র বল প্রয়োগেই কাঠের টুকরা এবং পাথরসহ টুকরা নড়তে শুরু করত।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G012$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1112, $q$short$q$, 
+  $q$নিউটনের গতির প্রথম সূত্রটি বিবৃত ও ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**সূত্র:** বাহ্যিক বল প্রয়োগ না করলে স্থির বস্তু স্থিরই থাকবে এবং গতিশীল বস্তু সমবেগে সরল পথে চলতে থাকবে।
+
+**ব্যাখ্যা:** বস্তু নিজে থেকে তার অবস্থার পরিবর্তন করতে পারে না। অবস্থা বদলাতে হলে বাইরে থেকে বল দিতে হয়।
+
+বস্তুর নিজের অবস্থা বজায় রাখার এ ধর্মই জড়তা। আর যা সে অবস্থার পরিবর্তন ঘটায়, তা-ই বল। তাই এ সূত্র থেকে জড়তা ও বলের ধারণা পাওয়া যায়।
+
+![চিত্র](samples/ch3/ill-firstlaw.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G013$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 1113, $q$short$q$, 
+  $q$সমবেগে চলতে থাকা বস্তু বাস্তবে চিরকাল সমবেগে চলে না কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$প্রথম সূত্র অনুসারে, বল কাজ না করলে গতিশীল বস্তু চিরকাল সমবেগে চলার কথা।
+
+কিন্তু বাস্তবে চলন্ত বস্তুর উপর তলের ঘর্ষণ ও বাতাসের বাধা কাজ করে। এসব বল গতির বিপরীত দিকে কাজ করে বেগ কমিয়ে দেয়।
+
+তাই বস্তুটি একসময় থেমে যায়।
+
+![চিত্র](samples/ch3/ill-friction.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G014$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 1114, $q$short$q$, 
+  $q$হঠাৎ গাড়ি চলতে শুরু করলে আমরা কেন পেছনের দিকে হেলে পড়ি?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$স্থিতি জড়তার কারণে এমনটি হয়।
+
+গাড়ি হঠাৎ চলতে শুরু করলে গাড়ির সাথে লেগে থাকা শরীরের নিচের অংশ গাড়ির সাথে চলতে শুরু করে।
+
+কিন্তু শরীরের উপরের অংশ স্থিতি জড়তার কারণে স্থির থাকতে চায়। তাই নিচের অংশের তুলনায় উপরের অংশ পিছিয়ে পড়ে এবং আমরা পেছনের দিকে হেলে পড়ি।
+
+![চিত্র](samples/ch3/ill-busstart.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G015$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1115, $q$short$q$, 
+  $q$স্থিতি জড়তা কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$স্থির বস্তুর চিরকাল স্থির থাকতে চাওয়ার যে প্রবণতা বা ধর্ম, তাকে স্থিতি জড়তা বলে।
+
+**উদাহরণ:** থেমে থাকা বাস হঠাৎ চলতে শুরু করলে যাত্রীরা পেছনের দিকে হেলে পড়ে।
+
+আবার, একটির উপর একটি রাখা গুটির নিচেরটি দ্রুত সরিয়ে নিলে উপরের গুটিগুলো প্রায় একই জায়গায় থেকে যায়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G016$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1116, $q$short$q$, 
+  $q$গতি জড়তা কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গতিশীল বস্তুর চিরকাল সমবেগে গতিশীল থাকতে চাওয়ার যে প্রবণতা বা ধর্ম, তাকে গতি জড়তা বলে।
+
+**উদাহরণ:** চলন্ত গাড়ি হঠাৎ ব্রেক করলে যাত্রীরা সামনের দিকে ঝুঁকে পড়ে।
+
+আবার, চলন্ত বাস বা ট্রেন থেকে নামতে গিয়ে অনেকে সামনের দিকে আছাড় খেয়ে পড়ে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G017$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Practice"]$q$::jsonb, 1117, $q$short$q$, 
+  $q$চলন্ত বাস ব্রেক করলে যাত্রীরা সামনের দিকে ঝুঁকে পড়ে কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বাস চলার সময় যাত্রীর পুরো শরীর বাসের সমান বেগে গতিশীল থাকে।
+
+বাস হঠাৎ থামলে বাসের সাথে লেগে থাকা শরীরের নিচের অংশও থেমে যায়। কিন্তু গতি জড়তার কারণে উপরের অংশ সামনে এগিয়ে যেতে চায়।
+
+এ কারণে যাত্রীরা সামনের দিকে ঝুঁকে পড়ে।
+
+![চিত্র](samples/ch3/ill-busbrake.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G018$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1118, $q$short$q$, 
+  $q$ক্রিকেট খেলায় বোলার দৌড়ে বল করে কেন? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দৌড়ে আসার সময় বোলারের শরীর ও হাতের ক্রিকেট বল একই বেগে গতিশীল হয়। অর্থাৎ বলটি গতি জড়তা লাভ করে।
+
+বল ছাড়ার মুহূর্তে হাতের ঘূর্ণনের বেগের সাথে দৌড়ের বেগও যোগ হয়।
+
+তাই দৌড়ে এসে বল করলে বোলার বলটিকে অনেক বেশি বেগে ছুঁড়তে পারে।
+
+![চিত্র](samples/ch3/ill-bowler.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G019$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 1119, $q$short$q$, 
+  $q$একটি ক্রিকেট বলকে ব্যাট দ্বারা আঘাত করলে অনেক সময় ছক্কায় পরিণত হয় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ব্যাট দিয়ে আঘাত করলে বলের উপর খুব অল্প সময়ের জন্য অনেক বড় ঘাত বল কাজ করে। এতে ক্রিকেট বলের ভরবেগ ও বেগ হঠাৎ অনেক বেড়ে যায় এবং দিকও বদলে যায়।
+
+আঘাতটি উপরের দিকে তির্যকভাবে হলে বলটি অনেক উঁচুতে উঠে দূরে যেতে পারে।
+
+বলের বেগ যথেষ্ট হলে বলটি মাটি স্পর্শ না করেই সীমানা পার হয়ে যায়। তখন সেটি ছক্কা হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G020$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1120, $q$short$q$, 
+  $q$চলন্ত রিকশা থেকে লাফ দিলে সামনের দিকে দৌড় দিতে হয় কেন? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$রিকশা চলার সময় যাত্রীর পুরো শরীর রিকশার সাথে সামনের দিকে গতিশীল থাকে।
+
+লাফ দিয়ে মাটিতে পা রাখলে শরীরের নিচের অংশ থেমে যায়। কিন্তু গতি জড়তার কারণে উপরের অংশ সামনে এগিয়ে যেতে চায়। তখন যাত্রী পড়ে যেতে পারে।
+
+সামনের দিকে দৌড় দিলে পা-ও শরীরের উপরের অংশের সাথে এগোয়। এতে ভারসাম্য বজায় থাকে এবং যাত্রী নিরাপদে নামতে পারে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G021$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Inertia and Newton's first law$q$, $q$["Board & school"]$q$::jsonb, 1121, $q$short$q$, 
+  $q$গাড়ি ব্রেক করার পরও একটু সামনে গিয়ে থামে কেন? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গতি জড়তার কারণে এমনটি হয়।
+
+গতিশীল বস্তু সব সময় তার গতির অবস্থা বজায় রাখতে চায়। ব্রেক করলে ঘর্ষণ বল গাড়ির গতির বিপরীতে কাজ করে এবং বেগ ধীরে ধীরে কমায়। বেগ সাথে সাথে শূন্য হয় না।
+
+বেগ শূন্য হতে যেটুকু সময় লাগে, সে সময়ে গাড়িটি কিছুটা সামনে এগিয়ে গিয়ে থামে।
+
+![চিত্র](samples/ch3/ill-brakepad.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}, {"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G022$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1122, $q$short$q$, 
+  $q$স্পর্শ বল কাকে বলে? দুটি উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে বল সৃষ্টির জন্য দুটি বস্তুর প্রত্যক্ষ সংস্পর্শের প্রয়োজন হয়, তাকে স্পর্শ বল বলে।
+
+যেমন, আমরা কোনো বস্তুকে ঠেলা বা টানার সময় আমাদের হাত বস্তুটিকে স্পর্শ করে বল প্রয়োগ করে।
+
+**উদাহরণ:** ঘর্ষণ বল, টান বল এবং সংঘর্ষের সময় সৃষ্ট বল।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G023$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1123, $q$short$q$, 
+  $q$স্পর্শ বল ও অস্পর্শ বলের মধ্যে পার্থক্য লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$স্পর্শ বল ও অস্পর্শ বলের মধ্যে পার্থক্য:
+
+| স্পর্শ বল | অস্পর্শ বল |
+|---|---|
+| ১. বস্তুকে স্পর্শ করে এ বল প্রয়োগ করতে হয়। | ১. বস্তুকে স্পর্শ না করেই এ বল কাজ করে। |
+| ২. বস্তু দুটির মধ্যে দূরত্ব থাকলে এ বল কাজ করে না। | ২. বস্তু দুটির মধ্যে দূরত্ব থাকলেও এ বল কাজ করে। |
+| ৩. উদাহরণ: ঘর্ষণ বল, টান বল, ধাক্কা। | ৩. উদাহরণ: মহাকর্ষ বল, চৌম্বক বল, তড়িৎ বল। |
+
+![চিত্র](samples/ch3/ill-contact.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1124, $q$short$q$, 
+  $q$ধাক্কা স্পর্শ বলের উদাহরণ— ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি বস্তুর প্রত্যক্ষ সংস্পর্শে যে বল কাজ করে, তাকে স্পর্শ বল বলে।
+
+কোনো বস্তুকে ধাক্কা দিতে হলে হাত বা অন্য কোনো বস্তু দিয়ে সেটিকে স্পর্শ করতে হয়। স্পর্শ না করে ধাক্কা দেওয়া যায় না।
+
+তাই ধাক্কা স্পর্শ বলের উদাহরণ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1125, $q$short$q$, 
+  $q$মৌলিক বল কাকে বলে? মৌলিক বলগুলো কী কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যেসব বল মূল বা স্বাধীন, অর্থাৎ যেসব বল অন্য কোনো বল থেকে উৎপন্ন হয় না বরং অন্যান্য বল এসব বলের কোনো না কোনো রূপের প্রকাশ, তাদের মৌলিক বল বলে।
+
+মৌলিক বল চারটি:
+
+1. মহাকর্ষ বল
+2. তড়িৎ চৌম্বক বল
+3. দুর্বল নিউক্লিয় বল
+4. সবল নিউক্লিয় বল
+
+![চিত্র](samples/ch3/ill-four.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G026$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1126, $q$short$q$, 
+  $q$মহাকর্ষ বল কাকে বলে? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মহাবিশ্বের যেকোনো দুটি বস্তুর ভরের কারণে তাদের মধ্যে যে পারস্পরিক আকর্ষণ বল কাজ করে, তাকে মহাকর্ষ বল বলে।
+
+এ বলের কারণে গ্যালাক্সির ভেতরে নক্ষত্ররা ঘোরে, সূর্যকে ঘিরে গ্রহ ঘোরে এবং গ্রহকে ঘিরে উপগ্রহ ঘোরে।
+
+চারটি মৌলিক বলের মধ্যে এটি সবচেয়ে দুর্বল, কিন্তু এর পাল্লা অসীম।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G027$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1127, $q$short$q$, 
+  $q$মহাকর্ষ বলের দুটি বৈশিষ্ট্য লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মহাকর্ষ বলের দুটি বৈশিষ্ট্য:
+
+1. এ বল বস্তুর ভরের কারণে ক্রিয়া করে এবং সব সময় আকর্ষণধর্মী।
+2. এর পাল্লা অসীম, কিন্তু মৌলিক বলগুলোর মধ্যে এটি সবচেয়ে দুর্বল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G028$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1128, $q$short$q$, 
+  $q$বিদ্যুতের খুঁটি ও ট্রান্সফর্মারের মধ্যে আকর্ষণ বল কোনটি? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বিদ্যুতের খুঁটি ও ট্রান্সফর্মারের মধ্যে আকর্ষণ বল হলো মহাকর্ষ বল।
+
+মহাবিশ্বের যেকোনো দুটি বস্তু ভরের কারণে পরস্পরকে যে বলে আকর্ষণ করে, তা-ই মহাকর্ষ বল।
+
+খুঁটি ও ট্রান্সফর্মার উভয়েরই ভর আছে। তাই এরা পরস্পরকে মহাকর্ষ বলে আকর্ষণ করে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G029$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1129, $q$short$q$, 
+  $q$তড়িৎ চৌম্বক বল কাকে বলে? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি আহিত বস্তুর মধ্যে অথবা দুটি চৌম্বক মেরুর মধ্যে যে আকর্ষণ বা বিকর্ষণ বল কাজ করে, তাকে তড়িৎ চৌম্বক বল বলে।
+
+তড়িৎ বল ও চৌম্বক বল আলাদা মনে হলেও আসলে একই বলের দুটি রূপ।
+
+সমধর্মী আধান বা সমমেরু পরস্পরকে বিকর্ষণ করে। বিপরীতধর্মী আধান বা বিপরীত মেরু পরস্পরকে আকর্ষণ করে।
+
+![চিত্র](samples/ch3/ill-magnet.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G030$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1130, $q$short$q$, 
+  $q$দুর্বল নিউক্লিয় বল কাকে বলে? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে স্বল্প পাল্লার ও স্বল্প মানের বল নিউক্লিয়াসের অভ্যন্তরস্থ মৌলিক কণাগুলোর মধ্যে ক্রিয়া করে নিউক্লিয়াসে অস্থিতিশীলতা সৃষ্টি করে, তাকে দুর্বল নিউক্লিয় বল বলে।
+
+এ বলের কারণে তেজস্ক্রিয় নিউক্লিয়াস থেকে বিটা ($\beta$) রশ্মি বের হয়।
+
+এটি তড়িৎ চৌম্বক বলের চেয়ে দুর্বল, কিন্তু মহাকর্ষ বলের চেয়ে শক্তিশালী। এর পাল্লা প্রায় $10^{-18}\ \text{m}$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G031$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1131, $q$short$q$, 
+  $q$কোন বলের কারণে তেজস্ক্রিয় নিউক্লিয়াস থেকে বিটা ($\beta$) রশ্মি বের হয়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুর্বল নিউক্লিয় বলের কারণে তেজস্ক্রিয় নিউক্লিয়াস থেকে বিটা ($\beta$) রশ্মি বের হয়।
+
+এ বলের প্রভাবে নিউক্লিয়াসের একটি নিউট্রন প্রোটনে পরিণত হয় এবং একটি ইলেকট্রন বের হয়ে আসে। এ ইলেকট্রনই বিটা রশ্মি।
+
+![চিত্র](samples/ch3/ill-beta.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G032$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1132, $q$short$q$, 
+  $q$মহাকর্ষ বল ও তড়িৎ চৌম্বক বলের মধ্যে পার্থক্য লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মহাকর্ষ বল ও তড়িৎ চৌম্বক বলের মধ্যে পার্থক্য:
+
+| মহাকর্ষ বল | তড়িৎ চৌম্বক বল |
+|---|---|
+| ১. বস্তুর ভরের কারণে সৃষ্টি হয়। | ১. বস্তুর আধান বা চৌম্বক মেরুর কারণে সৃষ্টি হয়। |
+| ২. শুধু আকর্ষণধর্মী। | ২. আকর্ষণ ও বিকর্ষণ উভয়ধর্মী। |
+| ৩. সবচেয়ে দুর্বল মৌলিক বল। | ৩. মহাকর্ষ বলের চেয়ে প্রায় $10^{36}$ গুণ শক্তিশালী। |
+
+**মিল:** উভয় বলের পাল্লা অসীম এবং উভয়ই অস্পর্শ বল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G033$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1133, $q$short$q$, 
+  $q$মৌলিক বলসমূহের পাল্লার তুলনা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মৌলিক বলসমূহের পাল্লা:
+
+| মৌলিক বল | পাল্লা |
+|---|---|
+| ১. মহাকর্ষ বল | অসীম |
+| ২. তড়িৎ চৌম্বক বল | অসীম |
+| ৩. দুর্বল নিউক্লিয় বল | প্রায় $10^{-18}\ \text{m}$ |
+| ৪. সবল নিউক্লিয় বল | প্রায় $10^{-15}\ \text{m}$ |
+
+অর্থাৎ মহাকর্ষ ও তড়িৎ চৌম্বক বল যেকোনো দূরত্বে কাজ করে। নিউক্লিয় বল দুটি শুধু নিউক্লিয়াসের ভেতরে কাজ করে। দুর্বল নিউক্লিয় বলের পাল্লা সবচেয়ে কম।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G034$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1134, $q$short$q$, 
+  $q$মৌলিক বলসমূহকে সবলতার ক্রমানুসারে সাজাও ও ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সবলতার ক্রম:
+
+মহাকর্ষ বল < দুর্বল নিউক্লিয় বল < তড়িৎ চৌম্বক বল < সবল নিউক্লিয় বল
+
+সবল নিউক্লিয় বল সবচেয়ে শক্তিশালী। এটি তড়িৎ চৌম্বক বলের চেয়ে প্রায় 100 গুণ শক্তিশালী।
+
+দুর্বল নিউক্লিয় বল তড়িৎ চৌম্বক বলের চেয়ে দুর্বল, কিন্তু মহাকর্ষ বলের চেয়ে অনেক শক্তিশালী।
+
+মহাকর্ষ বল সবচেয়ে দুর্বল।
+
+![চিত্র](samples/ch3/ill-four.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G035$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1135, $q$short$q$, 
+  $q$দুর্বল নিউক্লিয় বল ও সবল নিউক্লিয় বলের মধ্যে পার্থক্য লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুর্বল নিউক্লিয় বল ও সবল নিউক্লিয় বলের মধ্যে পার্থক্য:
+
+| দুর্বল নিউক্লিয় বল | সবল নিউক্লিয় বল |
+|---|---|
+| ১. এ বল নিউক্লিয়াসকে অস্থিতিশীল করে। | ১. এ বল নিউক্লিয়াসকে স্থিতিশীল রাখে। |
+| ২. এর কারণে তেজস্ক্রিয় নিউক্লিয়াস থেকে বিটা ($\beta$) কণা বের হয়। | ২. এর কারণে নিউক্লিয়াসে প্রোটন ও নিউট্রন একত্রে থাকে। |
+| ৩. পাল্লা প্রায় $10^{-18}\ \text{m}$। | ৩. পাল্লা প্রায় $10^{-15}\ \text{m}$। |$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G036$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Board & school"]$q$::jsonb, 1136, $q$short$q$, 
+  $q$সবল নিউক্লিয় বল ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লিয়াসের ভেতরে প্রোটন ও নিউট্রনকে যে শক্তিশালী বল একত্রে আবদ্ধ রাখে, তাকে সবল নিউক্লিয় বল বলে।
+
+প্রোটনগুলো ধনাত্মক আধানের কারণে পরস্পরকে বিকর্ষণ করে। তবু সবল নিউক্লিয় বল এ বিকর্ষণের চেয়ে অনেক বেশি বলে নিউক্লিয়াস ভেঙে যায় না।
+
+এটি সবচেয়ে শক্তিশালী মৌলিক বল এবং আকর্ষণধর্মী। তবে এর পাল্লা মাত্র $10^{-15}\ \text{m}$, যা নিউক্লিয়াসের আকারের কাছাকাছি।
+
+![চিত্র](samples/ch3/ill-nucleus.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G037$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1137, $q$short$q$, 
+  $q$নিউক্লিয়াসের ভেতরে প্রোটন ও নিউট্রনের মধ্যে কোন বল কাজ করে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লিয়াসের ভেতরে প্রোটন ও নিউট্রনের মধ্যে সবল নিউক্লিয় বল কাজ করে।
+
+এ বল প্রোটন-প্রোটন, প্রোটন-নিউট্রন ও নিউট্রন-নিউট্রন সব জোড়ার মধ্যেই আকর্ষণ সৃষ্টি করে এবং নিউক্লিয়াসকে ধরে রাখে।
+
+বড় নিউক্লিয়াস ভেঙে বা ছোট নিউক্লিয়াস জোড়া লাগিয়ে এ বল থেকেই বিপুল শক্তি পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G038$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1138, $q$short$q$, 
+  $q$কোন বলের কারণে সূর্য থেকে তাপ পাওয়া যায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সবল নিউক্লিয় বলের কারণে সূর্য থেকে আলো ও তাপ পাওয়া যায়।
+
+সূর্যের কেন্দ্রে হাইড্রোজেনের নিউক্লিয়াস জোড়া লেগে হিলিয়াম তৈরি হয়। সবল নিউক্লিয় বল নিউক্লিয়াসগুলোকে জোড়া লাগায় এবং এতে বিপুল শক্তি বের হয়।
+
+এ শক্তিই আলো ও তাপ হিসেবে পৃথিবীতে আসে।
+
+![চিত্র](samples/ch3/ill-sun.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G039$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Nature of forces$q$, $q$["Practice"]$q$::jsonb, 1139, $q$short$q$, 
+  $q$‘ইলেকট্রো উইক ফোর্স’ কোন দুটি বলের সমন্বিত রূপ?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$তড়িৎ চৌম্বক বল ও দুর্বল নিউক্লিয় বলের সমন্বিত রূপ হলো ‘ইলেকট্রো উইক ফোর্স’।
+
+এ দুটি বলকে একই তত্ত্ব দিয়ে ব্যাখ্যা করা সম্ভব হয়েছে। এটি তাত্ত্বিক পদার্থবিজ্ঞানের একটি বড় সাফল্য।
+
+![চিত্র](samples/ch3/ill-electroweak.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G040$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 1140, $q$short$q$, 
+  $q$বলের সাম্যাবস্থা বলতে কী বোঝো?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর একাধিক বল ক্রিয়া করার পর বলগুলোর লব্ধি শূন্য হলে, সে অবস্থাকে বলের সাম্যাবস্থা বলে।
+
+তখন বস্তুর কোনো ত্বরণ হয় না। স্থির বস্তু স্থির থাকে।
+
+**উদাহরণ:** সুতা দিয়ে ঝুলানো বস্তুর উপর দুটি বল কাজ করে: সুতার টান ও বস্তুর ওজন। এ দুটি বল সমান ও বিপরীত হওয়ায় বস্তুটি স্থির থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G041$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 1141, $q$short$q$, 
+  $q$বলের অসাম্যাবস্থা ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর একাধিক বল ক্রিয়া করার পর বলগুলোর লব্ধি শূন্য না হলে, সে অবস্থাকে বলের অসাম্যাবস্থা বলে।
+
+তখন লব্ধি বলের দিকে বস্তুর ত্বরণ হয়।
+
+**উদাহরণ:** সুতায় ঝুলানো একটি বস্তুকে একপাশে টেনে ছেড়ে দিলে সুতার টান ও ওজন এক রেখায় থাকে না। তাই এদের লব্ধি শূন্য হয় না এবং বস্তুটি দুলতে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G042$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 1142, $q$short$q$, 
+  $q$সাম্য বল কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর একাধিক বল ক্রিয়া করলে যদি বলগুলোর লব্ধি শূন্য হয়, অর্থাৎ বস্তুটি সাম্যাবস্থায় থাকে, তবে ঐ বলগুলোকে সাম্য বল বলে।
+
+যেমন, টেবিলের উপর রাখা বইয়ের ওজন ও টেবিলের প্রতিক্রিয়া বল।
+
+![চিত্র](samples/ch3/ill-book.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}, {"b": "Jashore", "y": 2015}, {"b": "Chattogram", "y": 2019}, {"b": "Chattogram", "y": 2020}, {"b": "Barishal", "y": 2017}, {"b": "Barishal", "y": 2019}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G043$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Board & school"]$q$::jsonb, 1143, $q$short$q$, 
+  $q$সাম্য বল ও অসাম্য বলের মধ্যে পার্থক্য লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সাম্য বল ও অসাম্য বলের মধ্যে পার্থক্য:
+
+| সাম্য বল | অসাম্য বল |
+|---|---|
+| ১. বলগুলোর লব্ধি শূন্য হয়। | ১. বলগুলোর লব্ধি শূন্য হয় না। |
+| ২. বস্তুর ত্বরণ হয় না। | ২. বস্তুর ত্বরণ হয়। |
+| ৩. স্থির বস্তু স্থির থাকে এবং গতিশীল বস্তু সমবেগে চলে। | ৩. বস্তুর বেগের মান বা দিক কিংবা উভয়ই বদলায়। |$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G044$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 1144, $q$short$q$, 
+  $q$একটি গতিশীল বস্তুর ত্বরণ শূন্য হলে বস্তুটির উপর বলগুলো সাম্যাবস্থায় থাকবে কি না— ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হ্যাঁ, বলগুলো সাম্যাবস্থায় থাকবে।
+
+ত্বরণ $a=0$ হলে, $F=ma=0$। অর্থাৎ বস্তুর উপর ক্রিয়াশীল বলগুলোর লব্ধি শূন্য। এটিই বলের সাম্যাবস্থার শর্ত।
+
+তবে এর মানে এই নয় যে বস্তুটি স্থির হয়ে যাবে। নিউটনের প্রথম সূত্র অনুসারে, লব্ধি বল শূন্য হলে গতিশীল বস্তু সমবেগে সরলপথে চলতে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G045$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 1145, $q$short$q$, 
+  $q$একটি ভারী বস্তুকে দড়ির মাঝখানে বেঁধে দড়ির দুই প্রান্ত টেনে একেবারে সোজা করা যায় না কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তুটির ওজন $W$ খাড়া নিচের দিকে কাজ করে। একে সামলাতে দড়ির দুই পাশের টান $T$ এর উল্লম্ব অংশের যোগফল $W$ এর সমান হতে হয়।
+
+দড়ি অনুভূমিকের সাথে $\theta$ কোণে থাকলে, $2T\sin\theta=W$
+
+$\therefore T=\frac{W}{2\sin\theta}$
+
+দড়ি একেবারে সোজা হলে $\theta=0$, তাই $\sin\theta=0$ এবং $T$ এর মান অসীম হতে হবে। অসীম বল প্রয়োগ করা সম্ভব নয়।
+
+তাই যত জোরেই টানা হোক, দড়িটি একটু হলেও ঝুলে থাকবে।
+
+![](samples/ch3/SQ-G-rope.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G046$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Balanced and unbalanced forces$q$, $q$["Practice"]$q$::jsonb, 1146, $q$short$q$, 
+  $q$লব্ধি বল কখন শূন্য হয়? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি সমান মানের বল একই রেখা বরাবর পরস্পর বিপরীত দিকে ক্রিয়া করলে লব্ধি বল শূন্য হয়।
+
+দুইয়ের বেশি বল ক্রিয়া করলে, সবগুলো বলের ভেক্টর যোগফল শূন্য হলে লব্ধি বল শূন্য হয়।
+
+যেমন, রশি টানাটানিতে দুই দল সমান বলে টানলে লব্ধি বল শূন্য হয় এবং রশি কোনো দিকে সরে না।
+
+![চিত্র](samples/ch3/ill-tug.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G047$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1147, $q$short$q$, 
+  $q$ভরবেগের মাত্রা বের করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ভরবেগ = ভর × বেগ
+
+$=\text{ভর}\times \frac{\text{সরণ}}{\text{সময়}}$
+
+ভর, সরণ ও সময়ের মাত্রা যথাক্রমে $M$, $L$ ও $T$।
+
+$\therefore$ ভরবেগের মাত্রা $=M\times \frac{L}{T}=MLT^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G048$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1148, $q$short$q$, 
+  $q$একটি $200\ \text{g}$ ভরের বস্তু $5\ \text{ms}^{-1}$ বেগে যাচ্ছে। বস্তুর ভরবেগ কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ভর, $m=200\ \text{g}=0.2\ \text{kg}$
+
+বেগ, $v=5\ \text{ms}^{-1}$
+
+ভরবেগ, $p=mv=0.2\times 5=1\ \text{kg}\,\text{ms}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G049$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1149, $q$short$q$, 
+  $q$$1500\ \text{kg}$ ভরের একটি গাড়ি $72\ \text{kmh}^{-1}$ বেগে গতিশীল হলে এর ভরবেগ কত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ভর, $m=1500\ \text{kg}$
+
+বেগ, $v=72\ \text{kmh}^{-1}=\frac{72\times 1000}{3600}=20\ \text{ms}^{-1}$
+
+ভরবেগ, $p=mv=1500\times 20=3\times 10^4\ \text{kg}\,\text{ms}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G050$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1150, $q$short$q$, 
+  $q$কোনো নির্দিষ্ট বস্তুর বেগের মান পরিবর্তিত হয়ে দ্বিগুণ হলে এর ভরবেগ কীরূপ হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তুর ভর $m$ ও বেগ $v$ হলে, ভরবেগ, $p=mv$
+
+বেগ দ্বিগুণ হলে, $v'=2v$
+
+$\therefore p'=mv'=m(2v)=2mv=2p$
+
+অর্থাৎ ভর স্থির থাকলে বেগ দ্বিগুণ হলে ভরবেগও দ্বিগুণ হবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G051$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1151, $q$short$q$, 
+  $q$একটি $100\ \text{g}$ ভরের টেনিস বলকে $10\ \text{ms}^{-1}$ বেগে দেয়ালে ছুঁড়ে দেওয়ার পর একই দ্রুতিতে ফিরে আসে। বলটির ভরবেগের পরিবর্তন কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ভর, $m=100\ \text{g}=0.1\ \text{kg}$
+
+দেয়ালের দিকে বেগ $v=10\ \text{ms}^{-1}$ ধনাত্মক ধরলে, ফিরে আসার বেগ $-10\ \text{ms}^{-1}$।
+
+আদি ভরবেগ, $p=mv=0.1\times 10=1\ \text{kg}\,\text{ms}^{-1}$
+
+শেষ ভরবেগ, $p'=0.1\times (-10)=-1\ \text{kg}\,\text{ms}^{-1}$
+
+ভরবেগের পরিবর্তনের মান $=p-p'=1-(-1)=2\ \text{kg}\,\text{ms}^{-1}$
+
+![চিত্র](samples/ch3/ill-ballwall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G052$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1152, $q$short$q$, 
+  $q$$5\ \text{kg}$ ভরের একটি বস্তুর উপর $750\ \text{N}$ বল $0.4\ \text{s}$ সময়ব্যাপী কাজ করে। বস্তুর ভরবেগের পরিবর্তন কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, বল, $F=750\ \text{N}$ এবং সময়, $t=0.4\ \text{s}$
+
+$F=ma=\frac{m(v-u)}{t}$
+
+বা, $mv-mu=Ft=750\times 0.4$
+
+$\therefore$ ভরবেগের পরিবর্তন $=300\ \text{kg}\,\text{ms}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G053$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1153, $q$short$q$, 
+  $q$$3\ \text{kg}$ ভরের বস্তুর উপর $4\ \text{s}$ যাবত কত বল প্রযুক্ত হলে ভরবেগের পরিবর্তন $20\ \text{kg}\,\text{ms}^{-1}$ হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, সময়, $t=4\ \text{s}$ এবং ভরবেগের পরিবর্তন, $mv-mu=20\ \text{kg}\,\text{ms}^{-1}$
+
+$F=ma=\frac{mv-mu}{t}=\frac{20}{4}=5\ \text{N}$
+
+$\therefore$ প্রযুক্ত বল $5\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G054$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 1154, $q$short$q$, 
+  $q$বলের ঘাত কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর প্রযুক্ত বল এবং বলের ক্রিয়াকালের গুণফলকে বলের ঘাত বলে।
+
+বল $F$ এবং ক্রিয়াকাল $t$ হলে, বলের ঘাত, $J=Ft$
+
+এর একক $\text{Ns}$ বা $\text{kg}\,\text{ms}^{-1}$। বলের ঘাত ভরবেগের পরিবর্তনের সমান।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G055$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1155, $q$short$q$, 
+  $q$ভরবেগের সংরক্ষণ সূত্রের গাণিতিক রূপ লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $m_1$ ও $m_2$ ভরের দুটি বস্তু একই সরলরেখায় যথাক্রমে $u_1$ ও $u_2$ বেগে চলছে। সংঘর্ষের পর তাদের বেগ যথাক্রমে $v_1$ ও $v_2$।
+
+সংঘর্ষের আগে মোট ভরবেগ $=m_1u_1+m_2u_2$
+
+সংঘর্ষের পরে মোট ভরবেগ $=m_1v_1+m_2v_2$
+
+বাহ্যিক বল কাজ না করলে মোট ভরবেগ একই থাকে।
+
+$\therefore m_1u_1+m_2u_2=m_1v_1+m_2v_2$
+
+এটিই ভরবেগের সংরক্ষণ সূত্রের গাণিতিক রূপ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G056$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1156, $q$short$q$, 
+  $q$ভরবেগের সংরক্ষণ সূত্র ও শক্তির সংরক্ষণ সূত্রের তুলনা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**ভরবেগের সংরক্ষণ সূত্র:** বাহ্যিক বল কাজ না করলে সংঘর্ষের আগে ও পরে বস্তুগুলোর মোট ভরবেগ একই থাকে।
+
+**শক্তির সংরক্ষণ সূত্র:** শক্তির সৃষ্টি বা ধ্বংস নেই, শক্তি শুধু এক রূপ থেকে অন্য রূপে বদলায়। মোট শক্তি সব সময় একই থাকে।
+
+**তুলনা:** সংঘর্ষে মোট ভরবেগ সব সময় সংরক্ষিত থাকে। মোট শক্তিও সংরক্ষিত থাকে, তবে গতিশক্তির কিছু অংশ তাপ বা শব্দে বদলে যেতে পারে। তাই শুধু স্থিতিস্থাপক সংঘর্ষেই গতিশক্তি আলাদাভাবে সংরক্ষিত থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G057$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1157, $q$short$q$, 
+  $q$সংঘর্ষের ক্ষেত্রে গতিশক্তির সংরক্ষণের গাণিতিক রূপ লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $m_1$ ও $m_2$ ভরের দুটি বস্তুর বেগ সংঘর্ষের আগে যথাক্রমে $u_1$ ও $u_2$ এবং সংঘর্ষের পরে $v_1$ ও $v_2$।
+
+সংঘর্ষের আগে মোট গতিশক্তি $=\frac{1}{2}m_1u_1^2+\frac{1}{2}m_2u_2^2$
+
+সংঘর্ষের পরে মোট গতিশক্তি $=\frac{1}{2}m_1v_1^2+\frac{1}{2}m_2v_2^2$
+
+সংঘর্ষে গতিশক্তি অন্য কোনো শক্তিতে না বদলালে, অর্থাৎ স্থিতিস্থাপক সংঘর্ষে,
+
+$\frac{1}{2}m_1u_1^2+\frac{1}{2}m_2u_2^2=\frac{1}{2}m_1v_1^2+\frac{1}{2}m_2v_2^2$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G058$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1158, $q$short$q$, 
+  $q$ভরবেগ এবং সংঘর্ষ পরস্পর কীভাবে সম্পর্কযুক্ত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সংঘর্ষের সময় বস্তু দুটি পরস্পরের উপর সমান ও বিপরীত বল প্রয়োগ করে। এ বলের কারণে প্রত্যেক বস্তুর ভরবেগের পরিবর্তন হয়।
+
+একটি বস্তুর ভরবেগ যতটুকু কমে, অন্যটির ভরবেগ ঠিক ততটুকু বাড়ে। তাই বাহ্যিক বল না থাকলে মোট ভরবেগ অপরিবর্তিত থাকে।
+
+সংঘর্ষে মোট গতিশক্তি বদলাতেও পারে, আবার নাও পারে। মোট গতিশক্তি অপরিবর্তিত থাকলে তাকে স্থিতিস্থাপক সংঘর্ষ বলে।
+
+![চিত্র](samples/ch3/ill-collision.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G059$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Board & school"]$q$::jsonb, 1159, $q$short$q$, 
+  $q$সংঘর্ষ বলতে কী বোঝো?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$একটি গতিশীল বস্তু অন্য একটি স্থির বা গতিশীল বস্তুকে ধাক্কা দিলে বস্তু দুটির মধ্যে সংঘর্ষ হয়।
+
+সংঘর্ষের সময় প্রথম বস্তু দ্বিতীয়টির উপর যে বল দেয় (ক্রিয়া), দ্বিতীয় বস্তুও প্রথমটির উপর ঠিক তত বল বিপরীত দিকে দেয় (প্রতিক্রিয়া)।
+
+এ বল খুব অল্প সময়ের জন্য কাজ করে। বাহ্যিক কোনো বল কাজ না করলে সংঘর্ষের আগে ও পরে মোট ভরবেগ সমান থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ব্লু বার্ড হাই স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G060$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1160, $q$short$q$, 
+  $q$একই বেগে গতিশীল ট্রাক ও সাইকেলের মুখোমুখি সংঘর্ষে কোনটি বেশি ক্ষতিগ্রস্ত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সাইকেল বেশি ক্ষতিগ্রস্ত হবে।
+
+সংঘর্ষের সময় ট্রাক ও সাইকেল পরস্পরের উপর সমান ও বিপরীত বল প্রয়োগ করে।
+
+কিন্তু $a=\frac{F}{m}$। সাইকেলের ভর ট্রাকের তুলনায় অনেক কম, তাই একই বলে সাইকেলের ত্বরণ অনেক বেশি হয়।
+
+ফলে ট্রাকের বেগ প্রায় একই থাকে, কিন্তু সাইকেলের বেগ হঠাৎ অনেক বদলে গিয়ে উল্টো দিকে ছিটকে যায়। তাই সাইকেলের ক্ষতি বেশি হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G061$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1161, $q$short$q$, 
+  $q$$4\ \text{kg}$ ও $6\ \text{kg}$ ভরের দুইটি বস্তু যথাক্রমে $10\ \text{ms}^{-1}$ এবং $5\ \text{ms}^{-1}$ বেগে একই দিকে গতিশীল। ধাক্কা খাওয়ার পর বস্তু দুটি যুক্ত অবস্থায় চলতে থাকলে যুক্ত বস্তুর বেগ কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m_1=4\ \text{kg}$, $m_2=6\ \text{kg}$, $u_1=10\ \text{ms}^{-1}$, $u_2=5\ \text{ms}^{-1}$
+
+ভরবেগের সংরক্ষণ সূত্র অনুসারে, $m_1u_1+m_2u_2=(m_1+m_2)v$
+
+$\therefore v=\frac{m_1u_1+m_2u_2}{m_1+m_2}=\frac{4\times 10+6\times 5}{4+6}=\frac{70}{10}=7\ \text{ms}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G062$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1162, $q$short$q$, 
+  $q$$2000\ \text{kg}$ ভরের একটি গাড়ি $20\ \text{ms}^{-1}$ বেগ নিয়ে বিপরীত দিক থেকে $25\ \text{ms}^{-1}$ বেগে আসা অপর একটি গাড়িকে ধাক্কা দেওয়ায় গাড়ি দুটি স্থির হয়ে গেল। দ্বিতীয় গাড়ির ভর কত ছিল?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m_1=2000\ \text{kg}$, $u_1=20\ \text{ms}^{-1}$, $u_2=-25\ \text{ms}^{-1}$, $v=0\ \text{ms}^{-1}$, $m_2=?$
+
+$m_1u_1+m_2u_2=(m_1+m_2)v$
+
+বা, $2000\times 20+m_2\times (-25)=0$
+
+বা, $25m_2=40000$
+
+$\therefore m_2=1600\ \text{kg}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G063$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Practice"]$q$::jsonb, 1163, $q$short$q$, 
+  $q$একজন শিকারি $2\ \text{kg}$ ভরের বন্দুক থেকে $300\ \text{ms}^{-1}$ বেগে $10\ \text{g}$ ভরের গুলি ছুঁড়লে কী পরিমাণ বেগে ধাক্কা অনুভব করবেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, গুলির ভর, $m_1=10\ \text{g}=0.01\ \text{kg}$ এবং বন্দুকের ভর, $m_2=2\ \text{kg}$
+
+আদিবেগ, $u_1=u_2=0\ \text{ms}^{-1}$ এবং গুলির শেষবেগ, $v_1=300\ \text{ms}^{-1}$
+
+$m_1u_1+m_2u_2=m_1v_1+m_2v_2$
+
+বা, $0+0=0.01\times 300+2v_2$
+
+বা, $2v_2=-3$
+
+$\therefore v_2=-1.5\ \text{ms}^{-1}$
+
+অর্থাৎ শিকারি পেছনের দিকে $1.5\ \text{ms}^{-1}$ বেগে ধাক্কা অনুভব করবেন।
+
+![চিত্র](samples/ch3/ill-gun.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G064$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1164, $q$short$q$, 
+  $q$কোনো বস্তুতে ত্বরণ কীভাবে সৃষ্টি হয়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ত্বরণ সৃষ্টির জন্য বাহ্যিক বল প্রয়োজন।
+
+নিউটনের দ্বিতীয় সূত্র অনুসারে, $F=ma$, অর্থাৎ $a=\frac{F}{m}$
+
+বস্তুর উপর লব্ধি বল কাজ করলে বস্তুর বেগ বদলাতে থাকে। বেগ পরিবর্তনের এ হারই ত্বরণ। তাই বল প্রয়োগেই বস্তুতে ত্বরণ সৃষ্টি হয়।
+
+বল যেদিকে কাজ করে, ত্বরণও সেদিকে হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G065$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1165, $q$short$q$, 
+  $q$বল ও ত্বরণের সম্পর্ক ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$m$ ভরের কোনো বস্তুর উপর $F$ বল প্রযুক্ত হলে যদি ত্বরণ $a$ হয়, তবে নিউটনের দ্বিতীয় সূত্র অনুসারে, $F=ma$
+
+ভর $m$ ধ্রুব থাকলে, $F\propto a$
+
+অর্থাৎ নির্দিষ্ট ভরের বস্তুর ত্বরণ প্রযুক্ত বলের সমানুপাতিক। বল দ্বিগুণ করলে ত্বরণও দ্বিগুণ হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G066$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1166, $q$short$q$, 
+  $q$বস্তুর উপর প্রযুক্ত বল ধ্রুব হলে ত্বরণ কীরূপ হবে এবং কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ত্বরণও ধ্রুব হবে।
+
+$F=ma$ থেকে, $a=\frac{F}{m}$
+
+বস্তুর ভর $m$ ধ্রুব। প্রযুক্ত বল $F$-ও ধ্রুব হলে $\frac{F}{m}$ এর মান বদলায় না।
+
+তাই ত্বরণ ধ্রুব থাকবে, অর্থাৎ বস্তুটি সমত্বরণে চলবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G067$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 1167, $q$short$q$, 
+  $q$বলের মাত্রা $MLT^{-2}$ বলতে কী বোঝায়? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বল একটি লব্ধ রাশি। একে মৌলিক রাশি দিয়ে প্রকাশ করলে,
+
+বল = ভর × ত্বরণ $=\text{ভর}\times \frac{\text{বেগ}}{\text{সময়}}=\text{ভর}\times \frac{\text{সরণ}}{\text{সময়}^2}$
+
+ভর, সরণ ও সময়ের মাত্রা যথাক্রমে $M$, $L$ ও $T$।
+
+$\therefore$ বলের মাত্রা $=\frac{ML}{T^2}=MLT^{-2}$
+
+অর্থাৎ বল রাশিটি ভরের মাত্রা 1, দৈর্ঘ্যের মাত্রা 1 এবং সময়ের মাত্রা $-2$ নিয়ে গঠিত।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G068$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1168, $q$short$q$, 
+  $q$বল প্রয়োগে বস্তুর ঋণাত্মক ত্বরণ কীভাবে হয়— ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের দ্বিতীয় সূত্র অনুসারে, $a=\frac{F}{m}$
+
+গতির দিক ধনাত্মক ধরলে, গতির বিপরীত দিকে প্রযুক্ত বল হবে $-F$।
+
+তখন ত্বরণ, $a=-\frac{F}{m}$, যা ঋণাত্মক।
+
+অর্থাৎ গতির বিপরীত দিকে বল প্রয়োগ করলে বস্তুর বেগ কমতে থাকে এবং ঋণাত্মক ত্বরণ বা মন্দন হয়। যেমন, ব্রেক করলে গাড়ির মন্দন হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G069$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 1169, $q$short$q$, 
+  $q$$10\ \text{N}$ বল বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$10\ \text{N}$ বল বলতে বোঝায়, এ পরিমাণ বল $1\ \text{kg}$ ভরের কোনো বস্তুর উপর ক্রিয়া করলে $10\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি হয়।
+
+অন্যভাবে বলা যায়, এ বল $10\ \text{kg}$ ভরের বস্তুর উপর ক্রিয়া করলে $1\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}, {"b": "Cumilla", "y": 2016}, {"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G070$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 1170, $q$short$q$, 
+  $q$এক নিউটন ($1\ \text{N}$) বল কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে পরিমাণ বল $1\ \text{kg}$ ভরের কোনো বস্তুর উপর ক্রিয়া করে $1\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি করে, তাকে এক নিউটন ($1\ \text{N}$) বল বলে।
+
+$1\ \text{N}=1\ \text{kg}\,\text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G071$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Board & school"]$q$::jsonb, 1171, $q$short$q$, 
+  $q$বিভিন্ন ভরের বস্তুতে একই বল প্রযুক্ত হলে ভর ও ত্বরণের সম্পর্ক ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের দ্বিতীয় সূত্র অনুসারে, $F=ma$, অর্থাৎ $a=\frac{F}{m}$
+
+প্রযুক্ত বল $F$ একই থাকলে, $a\propto\frac{1}{m}$
+
+$m_1$ ও $m_2$ ভরের বস্তুর উপর একই বল প্রয়োগ করলে, $m_1a_1=m_2a_2$
+
+$m_1>m_2$ হলে $a_1<a_2$ হবে। অর্থাৎ যার ভর বেশি তার ত্বরণ কম এবং যার ভর কম তার ত্বরণ বেশি হবে।
+
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G072$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1172, $q$short$q$, 
+  $q$একটি বস্তুর ভর $2\ \text{kg}$ এবং আদিবেগ $5\ \text{ms}^{-1}$। $3\ \text{s}$ পর বস্তুটির বেগ $8\ \text{ms}^{-1}$ হলে বস্তুর উপর প্রযুক্ত বল কত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=2\ \text{kg}$, $u=5\ \text{ms}^{-1}$, $v=8\ \text{ms}^{-1}$, $t=3\ \text{s}$
+
+$F=ma=m\frac{v-u}{t}=2\times \frac{8-5}{3}=2\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G073$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1173, $q$short$q$, 
+  $q$$20\ \text{kg}$ ভরের কোনো বস্তুর উপর $20\ \text{N}$ বল প্রয়োগ করা হলে বস্তুটির ত্বরণ কত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=20\ \text{kg}$ এবং $F=20\ \text{N}$
+
+$F=ma$ থেকে, $a=\frac{F}{m}=\frac{20}{20}=1\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G074$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1174, $q$short$q$, 
+  $q$$150\ \text{g}$ ভরের একটি ক্রিকেট বলকে $1200\ \text{N}$ বলে নিক্ষেপ করা হলে এর ত্বরণ কত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=150\ \text{g}=0.15\ \text{kg}$ এবং $F=1200\ \text{N}$
+
+$a=\frac{F}{m}=\frac{1200}{0.15}=8000\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G075$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1175, $q$short$q$, 
+  $q$একটি $100\ \text{g}$ ভরের বস্তুর ত্বরণ $2\ \text{ms}^{-2}$ হলে তার উপর প্রযুক্ত বলের পরিমাণ বের করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=100\ \text{g}=0.1\ \text{kg}$ এবং $a=2\ \text{ms}^{-2}$
+
+$F=ma=0.1\times 2=0.2\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G076$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1176, $q$short$q$, 
+  $q$$2\ \text{ms}^{-1}$ বেগে চলমান একটি $1\ \text{kg}$ ভরের বস্তুর উপর কী পরিমাণ বল $5\ \text{s}$ যাবৎ প্রয়োগ করলে বস্তুর বেগ $22\ \text{ms}^{-1}$ হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $u=2\ \text{ms}^{-1}$, $v=22\ \text{ms}^{-1}$, $t=5\ \text{s}$, $m=1\ \text{kg}$
+
+ত্বরণ, $a=\frac{v-u}{t}=\frac{22-2}{5}=4\ \text{ms}^{-2}$
+
+বল, $F=ma=1\times 4=4\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G077$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Practice"]$q$::jsonb, 1177, $q$short$q$, 
+  $q$$2\ \text{kg}$ ভরের একটি স্থির বস্তুর উপর $10\ \text{N}$ বল $4\ \text{s}$ যাবৎ প্রয়োগ করা হলো। শুরু থেকে $10\ \text{s}$ পর বস্তুর বেগ বের করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=2\ \text{kg}$, $F=10\ \text{N}$, $u=0\ \text{ms}^{-1}$ এবং বলের ক্রিয়াকাল, $t=4\ \text{s}$
+
+ত্বরণ, $a=\frac{F}{m}=\frac{10}{2}=5\ \text{ms}^{-2}$
+
+$4\ \text{s}$ পর বেগ, $v=u+at=0+5\times 4=20\ \text{ms}^{-1}$
+
+$4\ \text{s}$ এর পর আর কোনো বল কাজ করে না। তাই প্রথম সূত্র অনুসারে বস্তুটি $20\ \text{ms}^{-1}$ সমবেগে চলতে থাকে।
+
+$\therefore 10\ \text{s}$ পর বস্তুর বেগ $20\ \text{ms}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G078$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1178, $q$short$q$, 
+  $q$মহাকর্ষ বল নির্ণয় করার সূত্রটি লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $m_1$ ও $m_2$ ভরের দুটি বস্তুর মধ্যবর্তী দূরত্ব $r$। এদের মধ্যকার মহাকর্ষ বল,
+
+$F=G\frac{m_1m_2}{r^2}$
+
+এখানে $G$ হলো মহাকর্ষীয় ধ্রুবক। $G=6.67\times 10^{-11}\ \text{Nm}^2\text{kg}^{-2}$
+
+অর্থাৎ মহাকর্ষ বল বস্তু দুটির ভরের গুণফলের সমানুপাতিক এবং দূরত্বের বর্গের ব্যস্তানুপাতিক। বস্তু দুটি পরস্পরকে এ বলে আকর্ষণ করে।
+
+![চিত্র](samples/ch3/ill-invsq.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G079$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 1179, $q$short$q$, 
+  $q$অভিকর্ষ বল কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুকে পৃথিবী যে বলে নিজের কেন্দ্রের দিকে আকর্ষণ করে, তাকে অভিকর্ষ বল বলে।
+
+$m$ ভরের বস্তুর উপর অভিকর্ষ বল, $F=mg$। এটিই বস্তুর ওজন।
+
+![চিত্র](samples/ch3/ill-apple.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G080$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1180, $q$short$q$, 
+  $q$প্রমাণ করো: $g=\frac{GM}{R^2}$$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, পৃথিবীর ভর $M$, ব্যাসার্ধ $R$ এবং ভূপৃষ্ঠে রাখা একটি বস্তুর ভর $m$।
+
+মহাকর্ষ সূত্র অনুসারে, বস্তুর উপর পৃথিবীর আকর্ষণ বল, $F=\frac{GMm}{R^2}$ .....(1)
+
+এ বলের কারণে বস্তুর অভিকর্ষজ ত্বরণ $g$ হলে, $F=mg$ .....(2)
+
+(1) ও (2) থেকে, $mg=\frac{GMm}{R^2}$
+
+$\therefore g=\frac{GM}{R^2}$ (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G081$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1181, $q$short$q$, 
+  $q$স্পেস স্টেশনের উচ্চতা যদি পৃথিবীর ব্যাসার্ধের সমান হয় তবে ভূপৃষ্ঠের অভিকর্ষজ ত্বরণ স্পেস স্টেশনের অভিকর্ষজ ত্বরণের কত গুণ হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, পৃথিবীর ভর $M$ এবং ব্যাসার্ধ $R$।
+
+ভূপৃষ্ঠে, $g=\frac{GM}{R^2}$
+
+স্পেস স্টেশন পৃথিবীর কেন্দ্র থেকে $R+R=2R$ দূরে। সেখানে, $g'=\frac{GM}{(2R)^2}=\frac{GM}{4R^2}$
+
+$\frac{g}{g'}=\frac{GM}{R^2}\times \frac{4R^2}{GM}=4$
+
+$\therefore g=4g'$, অর্থাৎ ভূপৃষ্ঠের অভিকর্ষজ ত্বরণ স্পেস স্টেশনের 4 গুণ।
+
+![চিত্র](samples/ch3/ill-gheight.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G082$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1182, $q$short$q$, 
+  $q$দুটি $10\ \text{kg}$ ভরের বস্তু পরস্পর হতে $10\ \text{m}$ দূরে রাখা আছে। তাদের মধ্যকার মহাকর্ষ বলের মান নির্ণয় করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m_1=m_2=10\ \text{kg}$, $r=10\ \text{m}$, $G=6.67\times 10^{-11}\ \text{Nm}^2\text{kg}^{-2}$
+
+$F=\frac{Gm_1m_2}{r^2}=\frac{6.67\times 10^{-11}\times 10\times 10}{10^2}=6.67\times 10^{-11}\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G083$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1183, $q$short$q$, 
+  $q$পৃথিবীর ভর $5.975\times 10^{24}\ \text{kg}$ এবং চন্দ্রের ভর $7.376\times 10^{22}\ \text{kg}$। পৃথিবী ও চন্দ্রের মধ্যবর্তী দূরত্ব $3.378\times 10^5\ \text{km}$ হলে তাদের পারস্পরিক আকর্ষণ বলের মান কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $M=5.975\times 10^{24}\ \text{kg}$, $m=7.376\times 10^{22}\ \text{kg}$
+
+দূরত্ব, $d=3.378\times 10^5\ \text{km}=3.378\times 10^8\ \text{m}$
+
+$F=\frac{GMm}{d^2}=\frac{6.67\times 10^{-11}\times 5.975\times 10^{24}\times 7.376\times 10^{22}}{(3.378\times 10^8)^2}$
+
+$\therefore F\approx2.576\times 10^{20}\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G084$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1184, $q$short$q$, 
+  $q$অসীমে অভিকর্ষজ ত্বরণ $g$ এর মান নির্ণয় করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$অভিকর্ষজ ত্বরণ, $g=\frac{GM}{R^2}$
+
+এখানে, $M$ = পৃথিবীর ভর এবং $R$ = পৃথিবীর কেন্দ্র থেকে বিন্দুটির দূরত্ব।
+
+অসীমে $R=\infty$
+
+$\therefore g=\frac{GM}{(\infty)^2}=0$
+
+অর্থাৎ অসীমে অভিকর্ষজ ত্বরণের মান শূন্য।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G085$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1185, $q$short$q$, 
+  $q$পৃথিবীর ভর $5.98\times 10^{24}\ \text{kg}$ ও ব্যাসার্ধ $6.37\times 10^6\ \text{m}$ হলে পৃথিবীপৃষ্ঠে $g$ এর মান নির্ণয় করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $M=5.98\times 10^{24}\ \text{kg}$, $R=6.37\times 10^6\ \text{m}$, $G=6.67\times 10^{-11}\ \text{Nm}^2\text{kg}^{-2}$
+
+$g=\frac{GM}{R^2}=\frac{6.67\times 10^{-11}\times 5.98\times 10^{24}}{(6.37\times 10^6)^2}\approx9.83\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G086$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1186, $q$short$q$, 
+  $q$পৃথিবীপৃষ্ঠ হতে $150\ \text{km}$ উচ্চতায় $g$ এর মান বের করো। [পৃথিবীর ব্যাসার্ধ $6370\ \text{km}$ এবং পৃথিবীপৃষ্ঠে $g=9.8\ \text{ms}^{-2}$]$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, উচ্চতা, $h=150\ \text{km}$ এবং ব্যাসার্ধ, $R=6370\ \text{km}$
+
+$h$ উচ্চতায়, $g_h=\frac{GM}{(R+h)^2}=\frac{g}{\left(1+\frac{h}{R}\right)^2}$
+
+$g_h=\frac{9.8}{\left(1+\frac{150}{6370}\right)^2}\approx9.35\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G087$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Practice"]$q$::jsonb, 1187, $q$short$q$, 
+  $q$$10\ \text{kg}$ ভরের একটি বস্তুর উপর মধ্যাকর্ষণ বলের মান কত হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=10\ \text{kg}$ এবং $g=9.8\ \text{ms}^{-2}$
+
+$F=mg=10\times 9.8=98\ \text{N}$
+
+$\therefore$ মধ্যাকর্ষণ বল $98\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G088$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 1188, $q$short$q$, 
+  $q$ভর ও ওজন একই ধরনের রাশি নয় কেন? বস্তুর ভর ও ওজন সমান হয় কি না ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তুর মধ্যে পদার্থের পরিমাণ হলো ভর। আর পৃথিবী বস্তুটিকে যে বলে নিজের কেন্দ্রের দিকে টানে, তা হলো ওজন, $W=mg$। তাই এরা ভিন্ন ধরনের রাশি এবং কখনো সমান হতে পারে না।
+
+| ভর | ওজন |
+|---|---|
+| ১. মৌলিক রাশি। | ১. লব্ধ রাশি, এক ধরনের বল। |
+| ২. স্কেলার রাশি। | ২. ভেক্টর রাশি। |
+| ৩. একক কিলোগ্রাম ($\text{kg}$)। | ৩. একক নিউটন ($\text{N}$)। |
+| ৪. সব স্থানে একই থাকে। | ৪. $g$ এর মানের সাথে বদলায়। |
+
+যেমন, $10\ \text{kg}$ ভরের বস্তুর ওজন ভূপৃষ্ঠে $10\times 9.8=98\ \text{N}$।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G089$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 1189, $q$short$q$, 
+  $q$তোমার ওজন পৃথিবীর সকল দেশেই সমান হবে কি? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$না, পৃথিবীর সকল দেশে আমার ওজন সমান হবে না।
+
+ওজন, $W=mg$ এবং $g=\frac{GM}{R^2}$, যেখানে $R$ হলো পৃথিবীর কেন্দ্র থেকে ঐ স্থানের দূরত্ব।
+
+পৃথিবী পুরোপুরি গোলাকার নয়। মেরু অঞ্চলে $R$ সবচেয়ে কম, তাই $g$ সবচেয়ে বেশি। বিষুব অঞ্চলে $R$ সবচেয়ে বেশি, তাই $g$ সবচেয়ে কম।
+
+আমার ভর সব দেশে একই থাকলেও $g$ বদলায়। তাই মেরুর কাছের দেশে আমার ওজন একটু বেশি এবং বিষুবরেখার কাছের দেশে একটু কম হবে।
+
+![চিত্র](samples/ch3/ill-gpole.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G090$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Gravity and weight$q$, $q$["Board & school"]$q$::jsonb, 1190, $q$short$q$, 
+  $q$নভোচারীরা মহাকাশে নভোযানে ভেসে থাকে কেন? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মুক্তভাবে পড়ন্ত সব বস্তুর ত্বরণ একই। এটি বস্তুর ভরের উপর নির্ভর করে না।
+
+পৃথিবীকে ঘিরে ঘুরতে থাকা নভোযান আসলে সব সময় পৃথিবীর দিকে মুক্তভাবে পড়ছে। এর ভেতরের নভোচারী ও অন্যান্য বস্তুও একই ত্বরণে পড়ছে।
+
+তাই নভোযানের মেঝে নভোচারীর উপর কোনো প্রতিক্রিয়া বল দেয় না। ফলে নভোচারী নিজেকে ওজনহীন মনে করে এবং ভেসে থাকে।
+
+![চিত্র](samples/ch3/ill-astronaut.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G091$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 1191, $q$short$q$, 
+  $q$আমাদের হাঁটার সাথে নিউটনের তৃতীয় সূত্রের সম্পর্ক ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হাঁটার সময় আমরা পেছনের পা দিয়ে মাটির উপর তির্যকভাবে পেছনের দিকে বল প্রয়োগ করি। এটি ক্রিয়া বল।
+
+নিউটনের তৃতীয় সূত্র অনুসারে, মাটিও আমাদের পায়ের উপর সমান ও বিপরীত প্রতিক্রিয়া বল দেয়।
+
+এ প্রতিক্রিয়া বলের অনুভূমিক অংশ আমাদের সামনের দিকে এগিয়ে নেয়। তাই আমরা হাঁটতে পারি।
+
+![চিত্র](samples/ch3/ill-walk.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G092$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1192, $q$short$q$, 
+  $q$সাবান পানি দ্বারা পিচ্ছিল মসৃণ মেঝেতে হাঁটা যায় না কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হাঁটতে হলে পা দিয়ে মেঝেকে পেছনের দিকে ঠেলতে হয়। মেঝের প্রতিক্রিয়া বল তখন আমাদের সামনে এগিয়ে নেয়।
+
+সাবান পানি মেঝে ও পায়ের তলার মধ্যে ঘর্ষণ খুব কমিয়ে দেয়। তাই পা মেঝেকে ঠেলতে গেলে পিছলে যায়।
+
+মেঝের উপর বল প্রয়োগ করা না গেলে প্রতিক্রিয়া বলও পাওয়া যায় না। তাই পিচ্ছিল মেঝেতে হাঁটা যায় না।
+
+![চিত্র](samples/ch3/ill-slip.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G093$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 1193, $q$short$q$, 
+  $q$বিমানের মতো ডানা না থাকলেও রকেট কীভাবে আকাশে উড়তে পারে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$রকেট নিউটনের তৃতীয় সূত্র অনুসারে আকাশে ওড়ে।
+
+রকেটের ইঞ্জিনে জ্বালানি পুড়ে উৎপন্ন গ্যাস প্রচণ্ড বেগে নিচের দিকে বের হয়। রকেট গ্যাসের উপর নিচের দিকে বল দেয় (ক্রিয়া)।
+
+গ্যাসও রকেটের উপর সমান বল উপরের দিকে দেয় (প্রতিক্রিয়া)। এ বল রকেটের ওজনের চেয়ে বেশি হলে রকেট উপরে উঠতে থাকে।
+
+তাই রকেটের ডানা বা বাতাসের প্রয়োজন হয় না।
+
+![চিত্র](samples/ch3/ill-rocket.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G094$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 1194, $q$short$q$, 
+  $q$$50\ \text{kg}$ ভরের কোনো ব্যক্তি $100\ \text{kg}$ ভরের পাথরের উপর $50\ \text{N}$ বল প্রয়োগ করলে ব্যক্তি ও পাথরের ত্বরণ নির্ণয় করো। (ঘর্ষণ উপেক্ষা করো)$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, পাথরের ভর, $m_1=100\ \text{kg}$ এবং ব্যক্তির ভর, $m_2=50\ \text{kg}$
+
+পাথরের উপর বল, $F_1=50\ \text{N}$
+
+তৃতীয় সূত্র অনুসারে, ব্যক্তির উপর প্রতিক্রিয়া বল, $F_2=-50\ \text{N}$
+
+পাথরের ত্বরণ, $a_1=\frac{F_1}{m_1}=\frac{50}{100}=0.5\ \text{ms}^{-2}$
+
+ব্যক্তির ত্বরণ, $a_2=\frac{F_2}{m_2}=\frac{-50}{50}=-1\ \text{ms}^{-2}$
+
+ঋণাত্মক চিহ্ন বোঝায় যে ব্যক্তি পাথরের বিপরীত দিকে সরে যাবে।
+
+![চিত্র](samples/ch3/ill-actionwall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G095$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Practice"]$q$::jsonb, 1195, $q$short$q$, 
+  $q$$1\ \text{kg}$ ভরের একটি বস্তুকে অল্প উচ্চতা হতে ছেড়ে দেওয়া হলে পৃথিবীর ত্বরণ কত হবে? [পৃথিবীর ভর $5.98\times 10^{24}\ \text{kg}$]$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তুর উপর পৃথিবীর আকর্ষণ বল, $F=mg$
+
+তৃতীয় সূত্র অনুসারে, বস্তুটিও পৃথিবীকে একই বলে আকর্ষণ করে। পৃথিবীর ভর $M$ ও ত্বরণ $a$ হলে, $F=Ma$
+
+$\therefore Ma=mg$
+
+বা, $a=\frac{m}{M}g=\frac{1}{5.98\times 10^{24}}\times 9.8\approx1.64\times 10^{-24}\ \text{ms}^{-2}$
+
+পৃথিবীর ভর অনেক বেশি বলে ত্বরণটি এত কম যে আমরা তা টের পাই না।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G096$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's third law$q$, $q$["Board & school"]$q$::jsonb, 1196, $q$short$q$, 
+  $q$নিউটনের ৩য় সূত্র হতে কোন সূত্রটি বের করা যায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের তৃতীয় সূত্র থেকে ভরবেগের সংরক্ষণ সূত্র বের করা যায়।
+
+সংঘর্ষের সময় ক্রিয়া ও প্রতিক্রিয়া বল সমান ও বিপরীত এবং একই সময় ধরে কাজ করে। তাই বস্তু দুটির ভরবেগের পরিবর্তনও সমান ও বিপরীত হয় এবং মোট ভরবেগ একই থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G097$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1197, $q$short$q$, 
+  $q$ঘর্ষণ বল কেন উৎপন্ন হয়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর তলকে মসৃণ মনে হলেও আসলে এতে অনেক উঁচু-নিচু খাঁজ থাকে।
+
+একটি বস্তু অন্যটির উপর দিয়ে চললে বা চলতে চেষ্টা করলে দুই তলের খাঁজগুলো পরস্পরের মধ্যে ঢুকে আটকে যায়। এতে গতি বাধা পায় এবং ঘর্ষণ বল উৎপন্ন হয়।
+
+তল যত অমসৃণ হবে এবং তল দুটি যত জোরে চেপে থাকবে, খাঁজগুলো তত বেশি আটকে যাবে এবং ঘর্ষণ তত বেশি হবে।
+
+![চিত্র](samples/ch3/ill-friction.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G098$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1198, $q$short$q$, 
+  $q$বস্তুর ওজনের সাথে ঘর্ষণ বলের সম্পর্ক ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ বল বস্তুর ওজনের সমানুপাতিক।
+
+অনুভূমিক তলে, $f=\mu W$, যেখানে $\mu$ ঘর্ষণ সহগ এবং $W$ বস্তুর ওজন।
+
+ওজন বেশি হলে বস্তুটি তলকে বেশি জোরে চেপে ধরে। এতে দুই তলের উঁচু-নিচু খাঁজগুলো আরও বেশি আটকে যায়। ফলে ঘর্ষণ বলও বেশি হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G099$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1199, $q$short$q$, 
+  $q$স্থিতি ঘর্ষণ বলতে কী বোঝো?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি বস্তু একে অন্যের সাপেক্ষে স্থির থাকা অবস্থায় যে ঘর্ষণ বল কাজ করে, তাকে স্থিতি ঘর্ষণ বলে।
+
+কোনো ভারী বস্তুকে ঠেলেও নড়ানো না গেলে বুঝতে হবে, প্রযুক্ত বলের সমান স্থিতি ঘর্ষণ বিপরীত দিকে কাজ করছে।
+
+স্থিতি ঘর্ষণের কারণে আমাদের জুতার তলা মাটিতে আটকে থাকে, তাই আমরা হাঁটতে পারি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G100$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1200, $q$short$q$, 
+  $q$কোন ঘর্ষণের কারণে আমরা পিছলে পড়ে যাই না? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$স্থিতি ঘর্ষণের কারণে আমরা পিছলে পড়ে যাই না।
+
+হাঁটার সময় পা যখন মাটি স্পর্শ করে থাকে, তখন পায়ের তলা মাটির সাপেক্ষে স্থির থাকে। এ সময় পা ও মাটির মধ্যে স্থিতি ঘর্ষণ কাজ করে।
+
+এ ঘর্ষণ পা-কে মাটিতে আটকে রাখে, তাই পা পিছলে যায় না।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G101$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1201, $q$short$q$, 
+  $q$গতি ঘর্ষণ (পিছলানো ঘর্ষণ বা বিসর্প ঘর্ষণ) কাকে বলে? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$একটি বস্তু অন্য একটি বস্তু বা তলের উপর দিয়ে পিছলিয়ে বা ঘষে চললে যে ঘর্ষণের সৃষ্টি হয়, তাকে গতি ঘর্ষণ বা পিছলানো ঘর্ষণ বা বিসর্প ঘর্ষণ বলে।
+
+গতি ঘর্ষণ বস্তুর ওজনের সমানুপাতিক, $f_k=\mu_kW$
+
+**উদাহরণ:** সাইকেলের ব্রেক চাপলে ব্রেক প্যাড ঘুরন্ত চাকাকে চেপে ধরে এবং গতি ঘর্ষণের কারণে চাকা থেমে যায়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G102$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1202, $q$short$q$, 
+  $q$আবর্ত ঘর্ষণ কাকে বলে? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$একটি বস্তু অপর একটি তলের উপর দিয়ে গড়িয়ে চলার সময় গতির বিরুদ্ধে যে ঘর্ষণ ক্রিয়া করে, তাকে আবর্ত ঘর্ষণ বলে।
+
+তলের উপর দিয়ে মার্বেল গড়িয়ে গেলে বা চাকা ঘুরলে আবর্ত ঘর্ষণ কাজ করে।
+
+সব ধরনের ঘর্ষণের মধ্যে আবর্ত ঘর্ষণের মান সবচেয়ে কম।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G103$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1203, $q$short$q$, 
+  $q$মাঠ বা ঢালু তলের উপর দিয়ে একটি ক্রিকেট বল গড়িয়ে গেলে এর উপর কোন ধরনের ঘর্ষণ বল কাজ করে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ক্রিকেট বলটির উপর আবর্ত ঘর্ষণ কাজ করে।
+
+কোনো বস্তু তলের উপর দিয়ে গড়িয়ে চললে যে ঘর্ষণ হয়, তাকে আবর্ত ঘর্ষণ বলে। মাঠ হোক বা ঢালু তল, বলটি গড়িয়ে চলে। তাই উভয় ক্ষেত্রেই আবর্ত ঘর্ষণ কাজ করে।
+
+আবর্ত ঘর্ষণের মান কম বলে বলটি অনেক দূর পর্যন্ত গড়িয়ে যেতে পারে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G104$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1204, $q$short$q$, 
+  $q$যানবাহনে চাকা লাগানো হয় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ কমানোর জন্য যানবাহনে চাকা লাগানো হয়।
+
+চাকা না থাকলে গাড়িকে রাস্তার উপর দিয়ে ঘষে নিতে হতো। তখন অনেক বেশি মানের পিছলানো ঘর্ষণ কাজ করত।
+
+চাকা রাস্তার উপর দিয়ে গড়িয়ে চলে, তাই আবর্ত ঘর্ষণ কাজ করে। আবর্ত ঘর্ষণের মান সবচেয়ে কম। ফলে অল্প বলেই যানবাহন চালানো যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G105$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1205, $q$short$q$, 
+  $q$প্রবাহী ঘর্ষণ কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তু তরল বা বায়বীয় পদার্থ, অর্থাৎ প্রবাহী পদার্থের মধ্য দিয়ে গতিশীল হলে যে ঘর্ষণ ক্রিয়া করে, তাকে প্রবাহী ঘর্ষণ বলে।
+
+যেমন, বাতাসের মধ্য দিয়ে প্যারাসুট নামার সময় এবং পানিতে নৌকা চলার সময় প্রবাহী ঘর্ষণ কাজ করে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}, {"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G106$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1206, $q$short$q$, 
+  $q$পানিতে সাঁতার কাটার সময় কোন বাধা অতিক্রম করতে হয়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$পানিতে সাঁতার কাটার সময় প্রবাহী ঘর্ষণের বাধা অতিক্রম করতে হয়।
+
+তরল বা বায়বীয় পদার্থের ভেতর দিয়ে কোনো বস্তু চললে যে বাধা অনুভূত হয়, তা প্রবাহী ঘর্ষণ। পানি তরল পদার্থ, তাই সাঁতারুর গতির বিপরীতে এ ঘর্ষণ কাজ করে।
+
+![চিত্র](samples/ch3/ill-swim.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G107$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1207, $q$short$q$, 
+  $q$একটি মার্বেল গ্লিসারিনের মধ্য দিয়ে গেলে কোন বল অনুভব করে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মার্বেলটি প্রবাহী ঘর্ষণ বল অনুভব করে।
+
+গ্লিসারিন একটি তরল, অর্থাৎ প্রবাহী পদার্থ। প্রবাহীর মধ্য দিয়ে চলার সময় বস্তুর গতির বিপরীতে প্রবাহী ঘর্ষণ কাজ করে।
+
+গ্লিসারিন পানির চেয়ে ঘন ও আঠালো। তাই মার্বেলটি গ্লিসারিনের মধ্যে পানির তুলনায় ধীরে নামে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G108$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1208, $q$short$q$, 
+  $q$বোতলের সাথে ছিপির ঘর্ষণ বল বৃদ্ধি করতে কী কী ব্যবস্থা নেওয়া যায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ছিপির ঘর্ষণ বল বাড়াতে নিচের ব্যবস্থাগুলো নেওয়া যায়:
+
+1. বেশি ঘর্ষণ সৃষ্টি করে এমন উপাদান, যেমন রাবার দিয়ে ছিপি তৈরি করা।
+2. ছিপির পৃষ্ঠ খসখসে বা খাঁজযুক্ত করা।
+3. ছিপিটি বোতলের মুখে আরও জোরে চেপে বা পেঁচিয়ে আটকানোর ব্যবস্থা করা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G109$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1209, $q$short$q$, 
+  $q$বোতলের ছিপিতে খাঁজ কাটা থাকে কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হাতের সাথে ছিপির ঘর্ষণ বাড়ানোর জন্য বোতলের ছিপিতে খাঁজ কাটা থাকে।
+
+ছিপি মসৃণ হলে ঘোরানোর সময় হাত পিছলে যেত। খাঁজ থাকায় হাতের আঙুল ও ছিপির মধ্যে ঘর্ষণ অনেক বেশি হয়।
+
+ফলে ছিপিটি শক্ত করে ধরা যায় এবং সহজে ঘুরিয়ে খোলা যায়।
+
+![চিত্র](samples/ch3/ill-bottlecap.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G110$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1210, $q$short$q$, 
+  $q$শীতকালের চেয়ে বর্ষাকালে মহাসড়কে গাড়ি চালানো কঠিন কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বর্ষাকালে বৃষ্টির কারণে মহাসড়ক ভেজা ও পিচ্ছিল থাকে। এতে রাস্তা ও টায়ারের মধ্যে ঘর্ষণ বল কমে যায়।
+
+ঘর্ষণ কম হলে গাড়ি সহজে পিছলে যায়। ব্রেক করলে থামতে বেশি দূরত্ব লাগে এবং মোড় ঘোরানোও কঠিন হয়।
+
+শীতকালে বৃষ্টি কম হওয়ায় রাস্তা শুকনা থাকে, তাই এ সমস্যা হয় না। এ কারণে বর্ষাকালে মহাসড়কে গাড়ি চালানো কঠিন।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G111$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1211, $q$short$q$, 
+  $q$একটি তলের ঘর্ষণ সহগ 0.1। ঐ তলের উপর দিয়ে $10\ \text{kg}$ ভরের কোনো বস্তু গতিশীল হলে ঘর্ষণ বলের মান নির্ণয় করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, গতি ঘর্ষণ সহগ, $\mu_k=0.1$
+
+বস্তুর ওজন, $W=mg=10\times 9.8=98\ \text{N}$
+
+ঘর্ষণ বল, $f_k=\mu_kW=0.1\times 98=9.8\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G112$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1212, $q$short$q$, 
+  $q$একটি $10\ \text{kg}$ ভরের বস্তু চলার সময় $5\ \text{N}$ ঘর্ষণ বল অনুভব করে। গতীয় ঘর্ষণ গুণাঙ্ক কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ভর, $m=10\ \text{kg}$ এবং ঘর্ষণ বল, $f=5\ \text{N}$
+
+$f=\mu W$ থেকে, $\mu=\frac{f}{mg}=\frac{5}{10\times 9.8}\approx0.05$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G113$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1213, $q$short$q$, 
+  $q$একটি গাড়ির ভর $1200\ \text{kg}$ এবং এর ইঞ্জিন $5000\ \text{N}$ বল প্রয়োগ করতে পারে। যদি রাস্তা $3000\ \text{N}$ ঘর্ষণ বল প্রদান করে তবে গাড়িটির ত্বরণ কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $m=1200\ \text{kg}$, $F=5000\ \text{N}$ এবং ঘর্ষণ বল, $F_k=3000\ \text{N}$
+
+$F-F_k=ma$
+
+$\therefore a=\frac{F-F_k}{m}=\frac{5000-3000}{1200}\approx1.67\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G114$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1214, $q$short$q$, 
+  $q$ঘর্ষণ বল $5\ \text{N}$ হলে $5\ \text{kg}$ ভরের একটি বস্তুকে $5\ \text{ms}^{-2}$ ত্বরণ অর্জন করতে কত বল প্রয়োগ করতে হবে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ঘর্ষণ বল, $F_k=5\ \text{N}$, $m=5\ \text{kg}$ এবং $a=5\ \text{ms}^{-2}$
+
+$F-F_k=ma$
+
+$\therefore F=ma+F_k=5\times 5+5=30\ \text{N}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G115$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1215, $q$short$q$, 
+  $q$ঘর্ষণ কোণ ও ঘর্ষণ সহগের মধ্যে সম্পর্ক কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$**ঘর্ষণ কোণ:** একটি তলকে ধীরে ধীরে কাত করতে থাকলে যে কোণে তলের উপর রাখা বস্তুটি নিচে নামার উপক্রম হয়, তাকে এখানে ঘর্ষণ কোণ $\theta$ বলা হয়।
+
+**ঘর্ষণ সহগ:** ঘর্ষণ বল ও অভিলম্ব প্রতিক্রিয়ার অনুপাত, $\mu=\frac{f}{R}$
+
+চলার উপক্রমের সময়, $f=mg\sin\theta$ এবং $R=mg\cos\theta$
+
+$\therefore \mu=\frac{mg\sin\theta}{mg\cos\theta}=\tan\theta$
+
+![চিত্র](samples/ch3/ill-incline.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G116$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1216, $q$short$q$, 
+  $q$গাড়ির ব্রেকিং বলের সাথে ঘর্ষণের সম্পর্ক ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গাড়ির ব্রেক ঘর্ষণ বলের সাহায্যে কাজ করে।
+
+ব্রেকের প্যাডেলে চাপ দিলে সে চাপ চাকার সাথে লাগানো ‘শু’ বা প্যাডে পৌঁছায়। প্যাডটি চাকার চাকতিকে চেপে ধরে।
+
+এতে প্যাড ও চাকতির মধ্যে গতি ঘর্ষণ সৃষ্টি হয়। এ ঘর্ষণ চাকার ঘূর্ণন কমিয়ে দেয় এবং গাড়ির বেগ কমে আসে। প্যাডেলে যত জোরে চাপ দেওয়া হয়, ঘর্ষণ তত বেশি হয়।
+
+![চিত্র](samples/ch3/ill-brakepad.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G117$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1217, $q$short$q$, 
+  $q$জুতার তলায় খাঁজ কাটা থাকে কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$রাস্তার সাথে ঘর্ষণ বাড়ানোর জন্য জুতার তলায় খাঁজ কাটা থাকে।
+
+খাঁজ থাকায় জুতার তলা উঁচু-নিচু হয়। তাই জুতা রাস্তাকে ভালোভাবে আঁকড়ে ধরে এবং ঘর্ষণ বেশি হয়।
+
+ফলে হাঁটার সময় পা পিছলে যায় না এবং আমরা স্বাভাবিকভাবে হাঁটতে পারি।
+
+![চিত্র](samples/ch3/ill-shoe.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G118$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1218, $q$short$q$, 
+  $q$ঘর্ষণ কমানোর উপায়গুলো লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ কমানোর উপায়:
+
+1. তলকে মসৃণ করা।
+2. তেল, মবিল বা গ্রিজের মতো পিচ্ছিলকারী পদার্থ (লুব্রিকেন্ট) ব্যবহার করা।
+3. চাকা ব্যবহার করা।
+4. বল বিয়ারিং ব্যবহার করা।
+5. বস্তু দুটি যেন অল্প জায়গায় ও কম চাপে একে অন্যকে স্পর্শ করে, সে ব্যবস্থা করা।
+
+![চিত্র](samples/ch3/ill-lube.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G119$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1219, $q$short$q$, 
+  $q$বিভিন্ন ইঞ্জিনে মবিল ব্যবহার করা হয় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ কমানোর জন্য ইঞ্জিনে মবিল ব্যবহার করা হয়।
+
+ইঞ্জিন চলার সময় এর যন্ত্রাংশগুলো একে অন্যের সাথে ঘষা খায়। মবিল যন্ত্রাংশের মাঝে একটি পিচ্ছিল স্তর তৈরি করে। এতে ঘর্ষণ অনেক কমে যায়।
+
+মবিল না দিলে তীব্র ঘর্ষণে প্রচুর তাপ তৈরি হতো এবং যন্ত্রাংশ ক্ষয়ে নষ্ট হয়ে যেত।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G120$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1220, $q$short$q$, 
+  $q$ঘর্ষণের সুবিধাগুলো লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণের সুবিধা:
+
+1. ঘর্ষণ আছে বলেই আমরা হাঁটতে পারি।
+2. রাস্তায় গাড়ি চলতে পারে এবং ব্রেক করে থামানো যায়।
+3. কাগজে পেনসিল বা কলম দিয়ে লেখা যায়।
+4. দেয়ালে পেরেক আটকে থাকে এবং দালান গড়ে তোলা যায়।
+5. প্যারাসুট দিয়ে নিরাপদে মাটিতে নামা যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G121$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Practice"]$q$::jsonb, 1221, $q$short$q$, 
+  $q$ঘর্ষণের অসুবিধাগুলো লেখো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণের অসুবিধা:
+
+1. ঘর্ষণে অপ্রয়োজনীয় তাপ তৈরি হয়, তাই শক্তির অপচয় হয়।
+2. ইঞ্জিন ও যন্ত্রপাতি গরম হয়ে যায় এবং যন্ত্রাংশ ক্ষয় হয়।
+3. গাড়ি, প্লেন, জাহাজ ও সাবমেরিনকে ঘর্ষণ অতিক্রম করতে অতিরিক্ত জ্বালানি খরচ করতে হয়।
+4. জুতার তলা ও গাড়ির টায়ার ক্ষয়ে যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G122$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1222, $q$short$q$, 
+  $q$ভাঙা রাস্তার চেয়ে পিচঢালা পথে গাড়ি চালানো বেশি সুবিধাজনক— ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ভাঙা রাস্তা অসমান ও এবড়োখেবড়ো। এখানে চাকা গড়াতে বেশি বাধা পায়, তাই গাড়ি চালাতে বেশি বল ও জ্বালানি লাগে।
+
+পিচঢালা পথ সমান ও মসৃণ। এখানে চাকা সহজে গড়ায় এবং ঘর্ষণজনিত বাধা কম হয়। তাই কম বলেই গাড়ি চলে।
+
+ভাঙা রাস্তার গর্ত, ইট বা পাথরে টায়ারেরও ক্ষতি হয়। তাই পিচঢালা পথে গাড়ি চালানো বেশি সুবিধাজনক।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G123$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1223, $q$short$q$, 
+  $q$কর্দমাক্ত মাটিতে গাড়ির চাকা ঘুরলেও অনেক সময় গাড়ি সামনে অগ্রসর হতে পারে না কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গাড়ি সামনে এগোয় চাকা ও রাস্তার মধ্যকার ঘর্ষণের সাহায্যে। চাকা রাস্তাকে পেছনে ঠেলে, রাস্তা চাকাকে সামনে ঠেলে।
+
+কর্দমাক্ত মাটি পিচ্ছিল, তাই চাকা ও মাটির মধ্যে ঘর্ষণ খুব কম। চাকা মাটিকে যথেষ্ট জোরে ঠেলতে পারে না এবং পিছলে যায়।
+
+ফলে সামনে যাওয়ার মতো প্রতিক্রিয়া বল পাওয়া যায় না। চাকা একই জায়গায় ঘুরতে থাকে, কিন্তু গাড়ি এগোয় না।
+
+![চিত্র](samples/ch3/ill-mudwheel.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G124$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1224, $q$short$q$, 
+  $q$মসৃণ রাস্তায় ব্রেক করলে চলন্ত গাড়ির চাকা পিছলিয়ে যায় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ব্রেক করলে চাকার ঘূর্ণন কমে যায় বা বন্ধ হয়ে যায়। কিন্তু গতি জড়তার কারণে গাড়ি সামনে এগিয়ে যেতে চায়।
+
+চাকা ও রাস্তার মধ্যকার ঘর্ষণ বল গাড়িটিকে থামায়। রাস্তা মসৃণ হলে এ ঘর্ষণ কম হয়।
+
+তাই চাকা রাস্তাকে আঁকড়ে ধরতে পারে না এবং গাড়ি সাথে সাথে না থেমে কিছুটা পিছলিয়ে যায়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G125$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1225, $q$short$q$, 
+  $q$ঘর্ষণ বলযুক্ত সমতল মেঝেতে কোনো বস্তুকে ঠেলে সমবেগে চালানো সম্ভব কি? ব্যাখ্যা করো।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হ্যাঁ, সম্ভব।
+
+ঘর্ষণ বল গতির বিপরীত দিকে কাজ করে। বস্তুটি চলা অবস্থায় ঘর্ষণ বলের ঠিক সমান বল গতির দিকে প্রয়োগ করলে লব্ধি বল শূন্য হয়।
+
+$F-f=0$ হলে, $a=\frac{F-f}{m}=0$
+
+ত্বরণ শূন্য হলে বেগ বদলায় না। তাই বস্তুটি সমবেগে চলতে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-PHY-03-SQ-G126$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Friction$q$, $q$["Board & school"]$q$::jsonb, 1226, $q$short$q$, 
+  $q$গাড়ির চাকায় বল বিয়ারিং ব্যবহার করা হয় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঘর্ষণ কমানোর জন্য গাড়ির চাকায় বল বিয়ারিং ব্যবহার করা হয়।
+
+চাকা অক্ষদণ্ডের উপর সরাসরি ঘুরলে দুটি তল ঘষা খেত এবং পিছলানো ঘর্ষণ কাজ করত।
+
+বল বিয়ারিংয়ের ছোট ইস্পাতের বলগুলো চাকা ও অক্ষদণ্ডের মাঝে গড়িয়ে চলে। তাই পিছলানো ঘর্ষণের বদলে অনেক কম মানের আবর্ত ঘর্ষণ কাজ করে এবং চাকা সহজে ঘোরে।
+
+![চিত্র](samples/ch3/ill-bearing.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,

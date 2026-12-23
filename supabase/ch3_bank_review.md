@@ -1,6 +1,6 @@
 # Chapter 3 bank — questions to check
 
-117 MCQs, 62 short questions and 160 CQs for Chapter 3 (বল), from the SSC test-paper books of 2026 and 2025, with the boards and schools printed with each question. The number in a CQ id is the question's number in the 2026 book; `T` numbers are questions found only in the 2025 book. All diagrams are redrawn, and illustrations are added to many answers. Where a book only says "see question N" the full answer is written out.
+117 MCQs, 62 short questions and 160 CQs for Chapter 3 (বল), from the SSC test-paper books of 2026 and 2025, with the boards and schools printed with each question. Another 156 MCQs and 126 short questions (`G` ids) come from a guide book. The number in a CQ id is the question's number in the 2026 book; `T` numbers are questions found only in the 2025 book. All diagrams are redrawn, and illustrations are added to many answers. Where a book only says "see question N" the full answer is written out.
 
 ## Not included
 
@@ -48,3 +48,26 @@
 - **Keys corrected**: MCQ-091 (খ → ঘ) and MCQ-093 (ঘ → খ, "starts from rest" added).
 - **Reworded so that only one option is right**: 2026 nos. 28, 37, 48, 60, 75, 82 and 2025 nos. 17, 64, 70, 71.
 - **SQ-016, SQ-018, SQ-034, SQ-057, SQ-058**: wording or facts corrected.
+
+## Guide book: MCQs and short questions (`G` ids)
+
+- **Repeats, not added again**: 75 MCQs and 53 short questions are already in this chapter's bank; their boards and schools are added to the kept question. Questions the guide book prints twice are also kept once.
+- **Already in other chapters**: 04-MCQ-023, 04-MCQ-060, 01-MCQ-072, 02-MCQ-G165, 02-MCQ-G166, 10-MCQ-007, 04-SQ-025 and 02-SQ-G111. New tags are in the chapter files and in `fix_ch3_repeat_tags.sql`.
+- The number after "guide" below is the MCQ number in the guide book.
+
+### Keys and printed answers corrected
+
+- **G051 (guide 95) and SQ-G074**: 1200 N on 150 g gives 8000 m/s² (guide 800).
+- **G112 (guide 188)**: 75 kg weighs 735 N (guide 774 N); the time is 9.69 s.
+- **G145 (guide 235) and G151 (guide 243)**: all three statements are true, so the key is ঘ (guide খ).
+- **SQ-G044**: a moving body with zero acceleration does have balanced forces (guide says no).
+- **SQ-G087**: 10 kg weighs 98 N (guide 980 N).
+
+### Reworded so that one option is right
+
+- Guide 39, 54, 61, 107, 119, 136, 140, 204, 217, 218, 219, 224, 234, 238, 247 and 250: missing words, mistyped or repeated options, and signs are fixed.
+
+### Please check
+
+- **MCQ-T002** (Rajshahi 2017) and **MCQ-093**: the bank keeps ii ও iii, as in the test papers; the guide gives i ও ii and i ও iii.
+- **04-SQ-025**: the tag Dhaka 2023 is faint in the recording.

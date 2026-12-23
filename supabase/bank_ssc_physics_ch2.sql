@@ -2686,14 +2686,14 @@ iii. BC অংশে সমমন্দনে গতিশীল
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$OA অংশে বেগ সমান হারে বেড়েছে, তাই সমত্বরণ। AB অংশে বেগ বদলায়নি, তাই সমবেগ। BC অংশে বেগ সমান হারে কমেছে, তাই সমমন্দন।
 
-সুতরাং i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-G-oabc15.png$q$, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+সুতরাং i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-G-oabc15.png$q$, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-02-MCQ-G166$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Other topics in the paper$q$, $q$["Board & school"]$q$::jsonb, 366, $q$mcq$q$, 
   $q$নিচের লেখচিত্রে সময়ের সাথে একটি গাড়ির বেগের পরিবর্তন দেখানো হয়েছে।
 
 গাড়িটির ভর 500 kg হলে BC অংশে বাধাদানকারী বলের মান কত?$q$, 
   $q$["500 N", "400 N", "300 N", "250 N"]$q$::jsonb, 0, $q$BC অংশে মন্দন, $a=\frac{15-5}{30-20}=1\ \text{ms}^{-2}$
 
-বাধাদানকারী বল, $F=ma=500\times 1=500\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-G-oabc15.png$q$, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+বাধাদানকারী বল, $F=ma=500\times 1=500\ \text{N}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-G-oabc15.png$q$, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-02-MCQ-G167$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Board & school"]$q$::jsonb, 367, $q$mcq$q$, 
   $q$নিচের সারণিতে 5 sec পর পর গাড়ির বেগ দেওয়া হলো।
 
@@ -4239,7 +4239,7 @@ $v=u-gt$ থেকে, $t=\frac{u}{g}=\frac{15}{9.8}=1.53\ \text{s}$$q$, $q$[]$q
 
 $g=\frac{GM}{R^2}$, অর্থাৎ পৃথিবীর কেন্দ্র থেকে দূরত্ব যত বেশি, $g$ তত কম। মেরু অঞ্চলে $R$ সবচেয়ে কম, তাই $g$ ও ওজন সবচেয়ে বেশি। বিষুব অঞ্চলে $R$ বেশি, তাই $g$ ও ওজন কম।
 
-আবার পাহাড়ের উপরে বা চাঁদে $g$ কম বলে ওজনও কম হয়। এ কারণে বস্তুর ওজন বিভিন্ন স্থানে বিভিন্ন হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb)
+আবার পাহাড়ের উপরে বা চাঁদে $g$ কম বলে ওজনও কম হয়। এ কারণে বস্তুর ওজন বিভিন্ন স্থানে বিভিন্ন হয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}, {"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
