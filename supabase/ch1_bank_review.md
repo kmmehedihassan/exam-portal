@@ -81,3 +81,7 @@ From the test papers: 114 MCQs, 41 short questions and 121 CQs for Chapter 1 (рж
 - **MCQ-G107**: the guide's key is kept (biology and physical science), but "chemistry and physics" could also be defended.
 - **MCQ-G045** and MCQ-049 are the same conversion in opposite directions, and both are marked Chattogram 2024.
 - The guide's answer to exercise question 7 is the mole; the kept SQ-008 gives the kilogram.
+
+# Scientist cards
+
+64 questions about a scientist show an illustrated card (`samples/ch1/sci-*.png`, 37 scientists) under the explanation or answer, never in the question, so the picture does not give the answer away. The portraits are stylised drawings, not photographs; for ancient and medieval scientists no reliable likeness exists.
