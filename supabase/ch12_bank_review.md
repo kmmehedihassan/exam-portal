@@ -1,12 +1,76 @@
 # Chapter 12 bank — questions to check
 
-47 MCQs and 52 CQs for Chapter 12 (বিদ্যুতের চৌম্বক ক্রিয়া), all from the SSC test-paper book (2025), with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 12 questions to add or to repeat.
+196 MCQs, 89 short questions and 52 CQs for Chapter 12 (বিদ্যুতের চৌম্বক ক্রিয়া), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 12 questions to add or to repeat.
 
-Where the book only says "see question N", a full answer was written for this question's own numbers. Some CQs share a stimulus with another CQ but ask different parts; they are kept as separate questions. The board CQs 53–59 at the end of the chapter are printed only as web links, not as questions, so they are not included.
+Where the book only says "see question N", a full answer was written for this question's own numbers. Some CQs share a stimulus with another CQ but ask different parts; they are kept as separate questions. The board CQs 53–59 at the end of the chapter are printed only as web links, not as questions, so they are not included. Guide MCQs 1–5 are not in the screen recording; send a photo of that page to add them.
 
 ## Merged repeats
 
-- None: no question is printed twice in this chapter.
+- Guide MCQ 11 is the same question as SSC-PHY-12-MCQ-T002; shown once with both sources.
+- Guide MCQ 33 is the same question as SSC-PHY-12-MCQ-T013; shown once with both sources.
+- Guide MCQ 45 is the same question as SSC-PHY-12-MCQ-T017; shown once with both sources.
+- Guide MCQ 50 is the same question as SSC-PHY-12-MCQ-T022; shown once with both sources.
+- Guide MCQ 63 is the same question as SSC-PHY-12-MCQ-T021; shown once with both sources.
+- Guide MCQ 70 is the same question as SSC-PHY-12-MCQ-T029; shown once with both sources.
+- Guide MCQ 73 is the same question as SSC-PHY-12-MCQ-T030; shown once with both sources.
+- Guide MCQ 74 is the same question as SSC-PHY-12-MCQ-T027; shown once with both sources.
+- Guide MCQ 76 is the same question as SSC-PHY-12-MCQ-T031; shown once with both sources.
+- Guide MCQ 85 is the same question as SSC-PHY-12-MCQ-T046; shown once with both sources.
+- Guide MCQ 88 is the same question as SSC-PHY-12-MCQ-T035; shown once with both sources.
+- Guide MCQ 100 is the same question as SSC-PHY-12-MCQ-T009; shown once with both sources.
+- Guide MCQ 101 is the same question as SSC-PHY-12-MCQ-T006; shown once with both sources.
+- Guide MCQ 103 is the same question as SSC-PHY-12-MCQ-T005; shown once with both sources.
+- Guide MCQ 106 is the same question as SSC-PHY-12-MCQ-T037; shown once with both sources.
+- Guide MCQ 151 is the same question as SSC-PHY-12-MCQ-T020; shown once with both sources.
+- Guide MCQ 157 is the same question as SSC-PHY-12-MCQ-T033; shown once with both sources.
+- Guide MCQ 158 is the same question as SSC-PHY-12-MCQ-T047; shown once with both sources.
+- Guide MCQ 401 is the same question as SSC-PHY-12-MCQ-G006; shown once with both sources.
+- Guide MCQ 402 is the same question as SSC-PHY-12-MCQ-T009; shown once with both sources.
+- Guide MCQ 403 is the same question as SSC-PHY-12-MCQ-G118; shown once with both sources.
+- Guide MCQ 404 is the same question as SSC-PHY-12-MCQ-G119; shown once with both sources.
+- Guide MCQ 405 is the same question as SSC-PHY-12-MCQ-G013; shown once with both sources.
+- Guide MCQ 406 is the same question as SSC-PHY-12-MCQ-G018; shown once with both sources.
+- Guide MCQ 407 is the same question as SSC-PHY-12-MCQ-G025; shown once with both sources.
+- Guide MCQ 408 is the same question as SSC-PHY-12-MCQ-G071; shown once with both sources.
+- Guide MCQ 409 is the same question as SSC-PHY-12-MCQ-G109; shown once with both sources.
+- Guide MCQ 410 is the same question as SSC-PHY-12-MCQ-G030; shown once with both sources.
+- Guide MCQ 411 is the same question as SSC-PHY-12-MCQ-T013; shown once with both sources.
+- Guide MCQ 412 is the same question as SSC-PHY-12-MCQ-G037; shown once with both sources.
+- Guide MCQ 413 is the same question as SSC-PHY-12-MCQ-G044; shown once with both sources.
+- Guide MCQ 414 is the same question as SSC-PHY-12-MCQ-G054; shown once with both sources.
+- Guide MCQ 415 is the same question as SSC-PHY-12-MCQ-T026; shown once with both sources.
+- Guide MCQ 416 is the same question as SSC-PHY-12-MCQ-G057; shown once with both sources.
+- Guide MCQ 417 is the same question as SSC-PHY-12-MCQ-G066; shown once with both sources.
+- Guide MCQ 418 is the same question as SSC-PHY-12-MCQ-G090; shown once with both sources.
+- Guide MCQ 419 is the same question as SSC-PHY-12-MCQ-G094; shown once with both sources.
+- Guide MCQ 420 is the same question as SSC-PHY-12-MCQ-G167; shown once with both sources.
+- Guide MCQ 421 is the same question as SSC-PHY-12-MCQ-G096; shown once with both sources.
+- Guide MCQ 422 is the same question as SSC-PHY-12-MCQ-G130; shown once with both sources.
+- Guide MCQ 423 is the same question as SSC-PHY-12-MCQ-G131; shown once with both sources.
+- Guide MCQ 424 is the same question as SSC-PHY-12-MCQ-G139; shown once with both sources.
+- Guide MCQ 425 is the same question as SSC-PHY-12-MCQ-G156; shown once with both sources.
+- Guide short question 204 is the same question as SSC-PHY-12-SQ-G007; shown once with both sources.
+- Guide short question 303 is the same question as SSC-PHY-12-SQ-G101; shown once with both sources.
+- Guide short question 304 is the same question as SSC-PHY-12-SQ-G103; shown once with both sources.
+- Guide short question 305 is the same question as SSC-PHY-12-SQ-G104; shown once with both sources.
+- Guide short question 306 is the same question as SSC-PHY-12-SQ-G113; shown once with both sources.
+- Guide short question 307 is the same question as SSC-PHY-12-SQ-G111; shown once with both sources.
+- Guide short question 308 is the same question as SSC-PHY-12-SQ-G114; shown once with both sources.
+- Guide short question 309 is the same question as SSC-PHY-12-SQ-G115; shown once with both sources.
+- Guide short question 312 is the same question as SSC-PHY-12-SQ-G117; shown once with both sources.
+- Guide short question 313 is the same question as SSC-PHY-12-SQ-G118; shown once with both sources.
+- Guide short question 314 is the same question as SSC-PHY-12-SQ-G119; shown once with both sources.
+- Guide short question 315 is the same question as SSC-PHY-12-SQ-G121; shown once with both sources.
+- Guide short question 316 is the same question as SSC-PHY-12-SQ-G124; shown once with both sources.
+- Guide short question 317 is the same question as SSC-PHY-12-SQ-G123; shown once with both sources.
+- Guide short question 318 is the same question as SSC-PHY-12-SQ-G129; shown once with both sources.
+- Guide short question 319 is the same question as SSC-PHY-12-SQ-G128; shown once with both sources.
+- Guide short question 320 is the same question as SSC-PHY-12-SQ-G009; shown once with both sources.
+- Guide short question 321 is the same question as SSC-PHY-12-SQ-G137; shown once with both sources.
+- Guide short question 323 is the same question as SSC-PHY-12-SQ-G132; shown once with both sources.
+- Guide short question 324 is the same question as SSC-PHY-12-SQ-G133; shown once with both sources.
+- Guide short question 325 is the same question as SSC-PHY-12-SQ-G133; shown once with both sources.
+- Guide short question 328 is the same question as SSC-PHY-12-SQ-G140; shown once with both sources.
 
 ## Notes on the answers
 
@@ -29,7 +93,21 @@ Where the book only says "see question N", a full answer was written for this qu
 - **SSC-PHY-12-CQ-T045**: Part ঘ: the book takes the original secondary voltage as 220 × 4 = 880 V (turns ratio upside down), which contradicts its own 16 A. Corrected to 55 V, so the voltage drops by 51.33 V.
 - **SSC-PHY-12-CQ-T050**: Same data as SSC-PHY-12-CQ-T008 with different parts ক and খ; kept as its own question.
 - **SSC-PHY-12-CQ-T052**: The book draws a battery in the transformer's primary, but a transformer needs AC; the figure here uses an AC source.
+- **SSC-PHY-12-MCQ-G023**: The school tag is blurred in the recording; read as প্রতাপগঞ্জ হাই স্কুল, লক্ষ্মীপুর — please check.
+- **SSC-PHY-12-MCQ-G029**: The school tag is blurred in the recording; read as কিশোর উচ্চ বিদ্যালয়, নোয়াখালী — please check.
+- **SSC-PHY-12-MCQ-T022**: (guide MCQ 50) The board year is blurred in the recording; read as Jashore 2023 — please check.
+- **SSC-PHY-12-MCQ-G087**: The book's figure shows a 12 V battery in the primary, but a transformer needs AC (with DC the answer would be 0). The figure here uses a 12 V AC source so the book's answer, 60 V, holds.
+- **SSC-PHY-12-MCQ-G119**: Key গ as the guide gives it; it assumes the primary current stays the same. The guide's explanation is cut off in the recording, so a short one was written.
+- **Guide MCQ 121 (left out)**: Board question (ব. বো. '১৫) from the same figure: the right answer, 38.5 A, is not among the options (0.29, 3.64, 35, 14000); the guide itself says so.
+- **SSC-PHY-12-MCQ-G143**: Options ক and ঘ say nearly the same thing; key ক as the guide gives it.
+- **SSC-PHY-12-MCQ-G167**: Statement iii is printed as 'পরবর্তী প্রবাহ'; corrected to পর্যাবৃত্ত প্রবাহ.
+- **Guide MCQ 174 (left out)**: Follows 173: 'to meet that demand, how much should the primary turns change with the secondary unchanged?' The demand is never stated, so the guide's key (150) cannot be checked.
+- **SSC-PHY-12-MCQ-G030**: (guide MCQ 410) The model test prints no figure; the answer (upward) follows the textbook's free-wire experiment.
+- **SSC-PHY-12-MCQ-G057**: (guide MCQ 416) Model test question 16 repeats guide question 57; the model test key says ঘ (1800 Ω) but the right answer is খ (50 Ω), as guide 57 gives.
+- **SSC-PHY-12-SQ-G008**: The guide's answer says 'যান্ত্রিক শক্তিকে তাপ শক্তিতে'; corrected to তড়িৎ শক্তিতে.
+- **SSC-PHY-12-SQ-G014**: The guide gets 5B too but says the field turns to the opposite direction; with 100 turns one way and 50 the other, the net 50 turns keep the original direction, so the answer was rewritten.
+- **SSC-PHY-12-SQ-G138**: The question says 8 times but the guide's working uses 4 times (answer 1/4); the working was redone for 8 times (answer 1/8).
 
 ## Diagrams
 
-45 diagram files in samples/ch12/, drawn in colour from the printed figures. Compare important ones with the book.
+63 diagram files in samples/ch12/, drawn in colour from the printed figures. Compare important ones with the book.
