@@ -49,7 +49,7 @@ iii. স্থিতিস্থাপক গুণাঙ্ক
   $q$["0.25 gm/cc", "0.45 gm/cc", "0.99 gm/cc", "2.60 gm/cc"]$q$::jsonb, 2, $q$মানবদেহের ঘনত্ব পানির ঘনত্বের (1 gm/cc) প্রায় সমান, প্রায় 0.99 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T011$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$লোহার ঘনত্ব কোনটি?$q$, 
-  $q$["7.80 gm/cc", "13.69 gm/cc", "19.30 gm/cc", "2.60 gm/cc"]$q$::jsonb, 0, $q$লোহার ঘনত্ব = 7800 kgm⁻³ অথবা 7.8 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Rajshahi", "y": 2020}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["7.80 gm/cc", "13.69 gm/cc", "19.30 gm/cc", "2.60 gm/cc"]$q$::jsonb, 0, $q$লোহার ঘনত্ব = 7800 kgm⁻³ অথবা 7.8 gm/cc।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Rajshahi", "y": 2020}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T012$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$বস্তুর ঘনত্ব কী কী বিষয়ের উপর নির্ভর করে?
 i. বস্তুর উপাদান

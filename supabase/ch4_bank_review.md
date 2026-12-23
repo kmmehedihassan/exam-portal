@@ -1,6 +1,6 @@
 # Chapter 4 bank — questions to check
 
-138 MCQs, 66 short questions and 220 CQs for Chapter 4 (কাজ, ক্ষমতা ও শক্তি), from the SSC test-paper books of 2026 and 2025, with the boards and schools printed with each question. The number in a CQ id is the question's number in the 2026 book; `T` numbers are questions found only in the 2025 book. All diagrams are redrawn, and illustrations are added to many answers.
+138 MCQs, 66 short questions and 220 CQs for Chapter 4 (কাজ, ক্ষমতা ও শক্তি), from the SSC test-paper books of 2026 and 2025, with the boards and schools printed with each question. Another 192 MCQs and 131 short questions (`G` ids) come from a guide book. The number in a CQ id is the question's number in the 2026 book; `T` numbers are questions found only in the 2025 book. All diagrams are redrawn, and illustrations are added to many answers.
 
 ## Not included
 
@@ -44,3 +44,22 @@
 
 - **Reworded so that only one option is right**: MCQ-039, 079, 084, 093, 096, 101 and T071 (700 kg).
 - **SQ-012** premise reworded, **SQ-020** gives the exact 3.96%, **SQ-048** book error fixed, **SQ-058** uses 1 MeV = 1.6 × 10⁻¹³ J.
+
+## Guide-book questions (`G` ids)
+
+- **Textbook MCQs 1 and 3** are not visible in the recording, so they are not included.
+- **Repeats, not added again**: 113 MCQs and 51 short questions are already in this chapter's bank; their boards and schools are added to the kept question. 13 MCQs and 3 short questions are already in other chapters; new boards and schools are added there and in `fix_ch4_repeat_tags.sql`.
+- Number variants of a question (for example 10%, 20% and 30% loss per step) are kept as separate questions.
+- The number after "guide" below is the MCQ number in the guide book.
+
+### Answers corrected
+
+- **G033 (guide 51)**: the key is √3 (guide 9).
+- **G116 (guide 206)**: the work done by the crane is positive, so i is also true and the key is ঘ (guide খ).
+- **G182 (guide 315)**: i and iii are true, so the key is খ (guide গ).
+- **SQ on equal power, different work**: W = Pt gives 2.69 × 10⁶ J and 1.34 × 10⁶ J (guide 4.83 J and 2.4 J).
+- **SQ-G006**: natural uranium is about 99.3% U-238; 1 g of U-235 gives about 8 × 10⁷ kJ.
+
+### Reworded so that only one option is right
+
+- MCQ G020 (guide 29), G022 (guide 31), G053 (guide 88), G068 (guide 113), G075 (guide 125), G093 (guide 160), G097 (guide 166), G103 (guide 175), G142 (guide 251), G150 (guide 257), G159 (guide 274), G165 (guide 290), G180 (guide 313), G189 (guide 326), G190 (guide 327).

@@ -29,7 +29,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-007$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$কোন বস্তু 5 সেকেন্ডে 100টি পূর্ণ স্পন্দন সম্পন্ন করলে কম্পাঙ্ক কত?$q$, 
   $q$["20 Hz", "100 Hz", "25 Hz", "500 Hz"]$q$::jsonb, 0, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কিশোরগঞ্জ সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-008$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 8, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-008$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$স্প্রিং ধ্রুবকের একক কোনটি?$q$, 
   $q$["N m⁻²", "J kg⁻¹", "J m⁻²", "N m² kg⁻²"]$q$::jsonb, 2, $q$J m⁻² = N m⁻¹।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-009$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026"]$q$::jsonb, 9, $q$mcq$q$, 
