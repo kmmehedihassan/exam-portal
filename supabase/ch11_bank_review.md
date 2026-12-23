@@ -150,4 +150,4 @@ Where the book only says "see question N", a full answer was written for this qu
 
 ## Diagrams
 
-229 diagram files in samples/ch11/, cropped from the scanned pages. A few are faint: compare important ones with the book.
+230 diagram files in samples/ch11/, redrawn from the printed figures. A few are faint: compare important ones with the book.

@@ -668,7 +668,9 @@ i. চিত্র i
 ii. চিত্র ii
 iii. চিত্র iii
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "ii ও iii", "ii", "i ও iii"]$q$::jsonb, 2, $q$আঁকাবাঁকা রেখার উপর দিয়ে তীর চিহ্ন পরিবর্তনশীল রোধের প্রতীক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch11/MCQ-G213.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "ii ও iii", "ii", "i ও iii"]$q$::jsonb, 2, $q$আঁকাবাঁকা রেখার উপর দিয়ে তীর চিহ্ন পরিবর্তনশীল রোধের প্রতীক।
+
+![Diagram for the answer](samples/ch11/MCQ-G213x.png)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch11/MCQ-G213.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-11-MCQ-G214$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Series and parallel circuits$q$, $q$["Practice"]$q$::jsonb, 514, $q$mcq$q$, 
   $q$বর্তনীতে তড়িৎ প্রবাহের ক্ষেত্রে—
 i. শ্রেণি বর্তনীতে তড়িৎ প্রবাহ চলার একটি মাত্র পথ থাকে
