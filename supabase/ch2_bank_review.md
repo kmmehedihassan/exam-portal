@@ -37,3 +37,44 @@ From the test papers: 148 MCQs, 56 short questions and 182 CQs for Chapter 2 (�
 - 2026 no. 25 (iii): "14 Zg" is now 14 km.
 - 2026 no. 38: the key says খ; the answer is ঘ.
 - 2026 no. 64: the direction is worded clearly.
+
+# Guide book (screen recording)
+
+173 new MCQs (`MCQ-G…`) and 111 new short questions (`SQ-G…`). Sets: "Board & school" for questions with a board or school, "Practice" for the rest, "Model test" for the guide's 25-question test. All figures are redrawn.
+
+## Repeats, not added again (missing boards and schools were added to the kept question)
+
+- **MCQ** (guide number = id; MT = model test): 1 = MCQ-031, 5 = MCQ-058, 12 = MCQ-007, 13 = MCQ-T008, 17 = MCQ-T004, 21 = MCQ-005, 22 = MCQ-003, 23 = MCQ-009, 24 = MCQ-006, 25 = MCQ-T007, 26 = MCQ-008, 28 = MCQ-013, 29 = MCQ-011, 31 = MCQ-015, 35 = MCQ-024, 37 = MCQ-012, 45 = MCQ-045, 46 = MCQ-018, 48 = MCQ-T013, 50 = MCQ-019, 52 = MCQ-020, 54 = MCQ-017, 56 = MCQ-044, 57 = MCQ-021, 60 = MCQ-022, 66 = MCQ-026, 67 = MCQ-023, 73 = MCQ-039 (MT), 75 = MCQ-027, 82 = MCQ-070, 83 = MCQ-034, 84 = MCQ-032, 85 = MCQ-031 (MT), 86 = MCQ-036, 87 = MCQ-032, 89 = MCQ-040, 92 = MCQ-037, 93 = MCQ-033, 94 = MCQ-050, 97 = MCQ-030 (MT), 98 = MCQ-T036, 107 = MCQ-041, 108 = MCQ-048, 115 = MCQ-049, 116 = MCQ-073, 117 = MCQ-048, 120 = MCQ-T034 (MT), 122 = MCQ-046, 124 = MCQ-T066 (MT), 126 = MCQ-053, 127 = MCQ-067, 128 = MCQ-054 (MT), 129 = MCQ-055, 130 = MCQ-056, 134 = MCQ-060, 135 = MCQ-T066 (MT), 137 = MCQ-069, 139 = MCQ-063, 140 = MCQ-T057, 143 = MCQ-062, 144 = MCQ-T058, 146 = MCQ-061, 153 = MCQ-T059, 154 = MCQ-114, 156 = MCQ-065, 163 = MCQ-079, 165 = MCQ-075, 166 = MCQ-094, 167 = MCQ-074, 169 = MCQ-077, 170 = MCQ-080, 171 = MCQ-078, 172 = MCQ-083, 175 = MCQ-081, 176 = MCQ-084, 181 = MCQ-085, 184 = MCQ-088, 185 = MCQ-086 (MT), 186 = MCQ-T038, 190 = MCQ-089, 192 = MCQ-091, 193 = MCQ-092, 199 = MCQ-116, 200 = MCQ-117, 201 = MCQ-096, 202 = MCQ-097, 205 = MCQ-T042, 206 = MCQ-T043, 207 = MCQ-T044, 212 = MCQ-120, 213 = MCQ-121, 220 = MCQ-118 (MT), 221 = MCQ-119 (MT), 222 = MCQ-104, 223 = MCQ-105, 224 = MCQ-110, 225 = MCQ-111, 232 = MCQ-100, 233 = MCQ-101, 239 = MCQ-112, 240 = MCQ-113, 246 = MCQ-004, 266 = MCQ-057, 268 = MCQ-053, 269 = MCQ-072, 271 = MCQ-071, 272 = MCQ-056, 280 = MCQ-089, 284 = MCQ-093.
+- **MCQ in other chapters**: 20 = 13-MCQ-T002, 112 = 01-MCQ-056, 252 = 01-MCQ-006, 264 = 01-MCQ-057. Every board was already on the kept question.
+- **Short** (E exercise, S short, K knowledge, U comprehension): E1 = SQ-034, U13 = SQ-034, U16 = SQ-034, E2 = SQ-029, S58 = SQ-029, S69 = SQ-029, U9 = SQ-029, E5 = SQ-032, U18 = SQ-032, S1 = SQ-003, S4 = SQ-002, S6 = SQ-001, U1 = SQ-001, S9 = SQ-008, S10 = SQ-007, S12 = SQ-014, S17 = SQ-015, U2 = SQ-015, S19 = SQ-006, U5 = SQ-011, S22 = SQ-012, S24 = SQ-010, S25 = SQ-005, S30 = SQ-021, S31 = SQ-018, S35 = SQ-019, S40 = SQ-019, U8 = SQ-019, S38 = SQ-020, S41 = SQ-020, S39 = SQ-017, S45 = SQ-028, S66 = SQ-024, S68 = SQ-024, S70 = SQ-024, U11 = SQ-024, S77 = SQ-030, S82 = SQ-030, S71 = SQ-038, S91 = SQ-038, S95 = SQ-037, S96 = SQ-053, U10 = SQ-023, U12 = SQ-035, U19 = SQ-047, S113 = SQ-052, K26 = SQ-052, S114 = SQ-046, K27 = SQ-046.
+- **Short in another chapter**: U17 = 01-SQ-014 (Barishal 2024 added there).
+- Repeats inside the guide are also kept once: MCQ 3 = 133, 14 = 248, 33 = 250, 53 = 59, 77 = 260, 96 = 294, 138 = 292, 183 = 283, and the model-test repeats.
+- Short questions that ask the same as an MCQ are kept in both forms, as in Chapter 1.
+
+## Left out
+
+- **MCQ 36** (Jashore 2021): none of its options is right.
+
+## Printed mistakes corrected
+
+- **MCQ-G037** (no. 65): option খ was also a uniform-velocity line, so it is now a curve.
+- **MCQ-G069** (no. 119): option গ was true for a body thrown upwards; its denominator is now g.
+- **MCQ-G088** (no. 158): the text gave the masses the wrong way round.
+- **MCQ-G090** (no. 160): "মহাবিশ্বের সকল গতি" is now "মহাবিশ্বে যেসব গতি দেখা যায়".
+- **MCQ-G117** (no. 211): the time is 0.246 s (book 0.243 s).
+- **MCQ-G118, MCQ-G119** (nos. 214, 215): the graph is displacement–time; the text said velocity–time.
+- **MCQ-G148** (no. 258): option ক (v ∝ at) was also true; it is now v ∝ s.
+- **MCQ-G152** (no. 263): option ঘ repeated option ক; it is now 27/10.
+- **MCQ-G156** (no. 273): two options that made no sense are reworded.
+- **MCQ-G171** (no. 291): option গ was also true; it now says "করবে না".
+- **MCQ-G172** (no. 293): the key says ঘ, but the final velocity is not zero; the answer is i ও iii.
+- **MCQ-G028, MCQ-G091, MCQ-G098, MCQ-G106, MCQ-G173**: reworded so that only one option is right.
+- **SQ-G004, SQ-G005**: in CD of the velocity graph the velocity is positive, not negative; in CD of the position graph the acceleration is positive.
+- **SQ-G041**: average velocity uses displacement; the book's K20 defines average speed.
+- **SQ-G090**: the book gives only air resistance; the change of g with height is added.
+
+## Please check
+
+- **MCQ-G011** (no. 15, Cumilla 2023): the wheel has translation and rotation; only translation is an option, so চলন is the answer.
+- **MCQ-G122** (no. 218): the exact value is 0.0926 m/s²; the option printed is 0.092.
+- **MCQ-079** and **MCQ-077** (guide 163, 169): the guide's key is ঘ for both. The bank keeps খ and গ.
