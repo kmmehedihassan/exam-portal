@@ -1478,13 +1478,13 @@ iii. $s=ut+2at^2$
 গতিশীল কাঠামোর ভেতরে এ স্থিতি শুধু পরস্পরের সাপেক্ষে সত্য। তাই একে আপেক্ষিক স্থিতি বলে।
 
 ![চিত্র](samples/ch2/ill-train.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G008$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Board & school", "Model test"]$q$::jsonb, 208, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G008$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 208, $q$mcq$q$, 
   $q$নিরাপদ ভ্রমণের ক্ষেত্রে নিচের কোনটি মুখ্য ভূমিকা রাখে?$q$, 
   $q$["ভর", "ওজন", "ঘর্ষণ", "গতি"]$q$::jsonb, 3, $q$গাড়ির গতি যত বেশি, থামতে তত বেশি দূরত্ব লাগে এবং দুর্ঘটনার আঘাতও তত বেশি হয়।
 
 ব্রেক কাজ করার জন্য ঘর্ষণ দরকার, তবে চালকের নিয়ন্ত্রণে থাকে গতি। গতি নিয়ন্ত্রণে রাখলে দুর্ঘটনার আশঙ্কা অনেক কমে।
 
-![চিত্র](samples/ch2/ill-speed.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch2/ill-speed.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["কৃষি বিশ্ববিদ্যালয় হাই স্কুল, ময়মনসিংহ", "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "মৌলভীবাজার সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-02-MCQ-G009$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Board & school"]$q$::jsonb, 209, $q$mcq$q$, 
   $q$Milky Way দ্বারা নিচের কোনটি বোঝানো হয়?$q$, 
   $q$["জ্যোতিষ্ক", "গ্যালাক্সি", "কালপুরুষ", "নীহারিকা"]$q$::jsonb, 1, $q$Milky Way বা আকাশগঙ্গা একটি গ্যালাক্সি বা ছায়াপথ। আমাদের সূর্য ও সৌরজগৎ এর অংশ।

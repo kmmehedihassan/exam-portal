@@ -23,7 +23,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ($q$SSC-PHY-07-MCQ-005$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Waves and their types$q$, $q$["Test papers 2026", "Board & school", "Test papers 2025"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$কোন তরঙ্গ সঞ্চালনের জন্য মাধ্যমের প্রয়োজন হয় না?$q$, 
   $q$["শব্দ তরঙ্গ", "যান্ত্রিক তরঙ্গ", "তড়িৎ চৌম্বক তরঙ্গ", "পানির তরঙ্গ"]$q$::jsonb, 2, $q$তাড়িত চৌম্বক তরঙ্গ শূন্য স্থানের মধ্য দিয়েও চলতে পারে, এর জন্য কোনো মাধ্যমের প্রয়োজন হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল"]$q$::jsonb),
-($q$SSC-PHY-07-MCQ-006$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-PHY-07-MCQ-006$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026", "Test papers 2025"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$চাঁদে অভিকর্ষজ ত্বরণ পৃথিবীর এক ষষ্ঠাংশ হলে চাঁদে দোলনকাল কত গুণ বৃদ্ধি পাবে?$q$, 
   $q$["2.45", "1.45", "0.45", "0.17"]$q$::jsonb, 0, $q$T ∝ 1/√g; অনুপাত √6 ≈ 2.45।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-07-MCQ-007$q$, 'SSC', 'Physics', 7, $q$তরঙ্গ ও শব্দ$q$, $q$Pendulum and vibration$q$, $q$["Test papers 2026"]$q$::jsonb, 7, $q$mcq$q$, 
