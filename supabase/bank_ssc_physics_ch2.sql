@@ -1,6 +1,7 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 2 — গতি (Motion): MCQs and short questions
 --  148 MCQs from the 2026 and 2025 test-paper books and 56 short questions from the 2026 book; questions found in both books are kept once.
+--  The CQs are in the bank_ssc_physics_ch2_cq_part files.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
 --  Diagrams are served from samples/ch2/ on the website.

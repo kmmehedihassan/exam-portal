@@ -66,7 +66,7 @@ pre.example { background: var(--bg); padding: 10px; border-radius: 8px; font-siz
 
 /* rich content */
 .rich p { margin: .3em 0; }
-.rich table { border-collapse: collapse; margin: 8px 0; max-width: 100%; }
+.rich table { border-collapse: collapse; margin: 8px 0; display: block; width: max-content; max-width: 100%; overflow-x: auto; } /* wide tables scroll inside themselves on phones */
 .rich th, .rich td { border: 1px solid var(--line); padding: 4px 12px; text-align: center; }
 .rich th { background: var(--bg); }
 .katex { font-size: 1.05em; }
