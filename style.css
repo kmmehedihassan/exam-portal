@@ -787,6 +787,7 @@ dialog.lightbox img { display: block; max-width: 96vw; max-height: calc(96vh - 5
 .qb-answer img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .qb-q .rich img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
 img[src*="/sci-"][src] { display: inline-block; width: 380px; max-width: 100%; height: auto; margin: 4px 6px 4px 0; border-radius: 12px; vertical-align: top; } /* scientist cards */
+img[src*="/ill-"][src] { display: inline-block; width: 380px; max-width: 100%; height: auto; margin: 4px 6px 4px 0; border-radius: 12px; vertical-align: top; } /* illustration cards */
 .qb-parts { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .qb-part { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
 .qb-part-q { display: flex; gap: 10px; align-items: flex-start; }
