@@ -1,6 +1,6 @@
 # Chapter 5 bank — questions to check
 
-80 MCQs and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025), with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter.
+274 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
 
 Where the book only says "see question N", that question's answer is copied in, so every part has a full answer (21 parts). The board CQs 93–117 at the end of the chapter are printed only as web links, not as questions, so they are not included.
 
@@ -10,6 +10,104 @@ Where the book only says "see question N", that question's answer is copied in, 
 - CQ 56 is the same question as SSC-PHY-05-CQ-T033; shown once with both sources.
 - CQ 67 is the same question as SSC-PHY-05-CQ-T004; shown once with both sources.
 - CQ 92 is the same question as SSC-PHY-05-CQ-T019; shown once with both sources.
+- Guide MCQ 8 is the same question as SSC-PHY-05-MCQ-T027; shown once with both sources.
+- Guide MCQ 11 is the same question as SSC-PHY-05-MCQ-T001; shown once with both sources.
+- Guide MCQ 12 is the same question as SSC-PHY-05-MCQ-T003; shown once with both sources.
+- Guide MCQ 21 is the same question as SSC-PHY-05-MCQ-T005; shown once with both sources.
+- Guide MCQ 36 is the same question as SSC-PHY-05-MCQ-T009; shown once with both sources.
+- Guide MCQ 37 is the same question as SSC-PHY-05-MCQ-T010; shown once with both sources.
+- Guide MCQ 41 is the same question as SSC-PHY-05-MCQ-T042; shown once with both sources.
+- Guide MCQ 43 is the same question as SSC-PHY-05-MCQ-T016; shown once with both sources.
+- Guide MCQ 60 is the same question as SSC-PHY-05-MCQ-T019; shown once with both sources.
+- Guide MCQ 62 is the same question as SSC-PHY-05-MCQ-T036; shown once with both sources.
+- Guide MCQ 64 is the same question as SSC-PHY-05-MCQ-T027; shown once with both sources.
+- Guide MCQ 65 is the same question as SSC-PHY-05-MCQ-T038; shown once with both sources.
+- Guide MCQ 74 is the same question as SSC-PHY-05-MCQ-T026; shown once with both sources.
+- Guide MCQ 78 is the same question as SSC-PHY-05-MCQ-G070; shown once with both sources.
+- Guide MCQ 81 is the same question as SSC-PHY-05-MCQ-T037; shown once with both sources.
+- Guide MCQ 88 is the same question as SSC-PHY-05-MCQ-T020; shown once with both sources.
+- Guide MCQ 89 is the same question as SSC-PHY-05-MCQ-T040; shown once with both sources.
+- Guide MCQ 94 is the same question as SSC-PHY-05-MCQ-T045; shown once with both sources.
+- Guide MCQ 95 is the same question as SSC-PHY-05-MCQ-T039; shown once with both sources.
+- Guide MCQ 98 is the same question as SSC-PHY-05-MCQ-T052; shown once with both sources.
+- Guide MCQ 102 is the same question as SSC-PHY-05-MCQ-T056; shown once with both sources.
+- Guide MCQ 104 is the same question as SSC-PHY-05-MCQ-T054; shown once with both sources.
+- Guide MCQ 106 is the same question as SSC-PHY-05-MCQ-T008; shown once with both sources.
+- Guide MCQ 107 is the same question as SSC-PHY-05-MCQ-T062; shown once with both sources.
+- Guide MCQ 112 is the same question as SSC-PHY-05-MCQ-T060; shown once with both sources.
+- Guide MCQ 121 is the same question as SSC-PHY-05-MCQ-T074; shown once with both sources.
+- Guide MCQ 126 is the same question as SSC-PHY-05-MCQ-T069; shown once with both sources.
+- Guide MCQ 143 is the same question as SSC-PHY-05-MCQ-T012; shown once with both sources.
+- Guide MCQ 144 is the same question as SSC-PHY-05-MCQ-T055; shown once with both sources.
+- Guide MCQ 150 is the same question as SSC-PHY-05-MCQ-T002; shown once with both sources.
+- Guide MCQ 152 is the same question as SSC-PHY-05-MCQ-T007; shown once with both sources.
+- Guide MCQ 154 is the same question as SSC-PHY-05-MCQ-T014; shown once with both sources.
+- Guide MCQ 162 is the same question as SSC-PHY-05-MCQ-T059; shown once with both sources.
+- Guide MCQ 166 is the same question as SSC-PHY-05-MCQ-T046; shown once with both sources.
+- Guide MCQ 167 is the same question as SSC-PHY-05-MCQ-T047; shown once with both sources.
+- Guide MCQ 174 is the same question as SSC-PHY-05-MCQ-G048; shown once with both sources.
+- Guide MCQ 184 is the same question as SSC-PHY-05-MCQ-G177; shown once with both sources.
+- Guide MCQ 186 is the same question as SSC-PHY-05-MCQ-T023; shown once with both sources.
+- Guide MCQ 187 is the same question as SSC-PHY-05-MCQ-T024; shown once with both sources.
+- Guide MCQ 191 is the same question as SSC-PHY-05-MCQ-G185; shown once with both sources.
+- Guide MCQ 192 is the same question as SSC-PHY-05-MCQ-G079; shown once with both sources.
+- Guide MCQ 198 is the same question as SSC-PHY-05-MCQ-T057; shown once with both sources.
+- Guide MCQ 199 is the same question as SSC-PHY-05-MCQ-T058; shown once with both sources.
+- Guide MCQ 205 is the same question as SSC-PHY-05-MCQ-T025; shown once with both sources.
+- Guide MCQ 206 is the same question as SSC-PHY-05-MCQ-T043; shown once with both sources.
+- Guide MCQ 217 is the same question as SSC-PHY-05-MCQ-G175; shown once with both sources.
+- Guide MCQ 219 is the same question as SSC-PHY-05-MCQ-T063; shown once with both sources.
+- Guide MCQ 220 is the same question as SSC-PHY-05-MCQ-T006; shown once with both sources.
+- Guide MCQ 221 is the same question as SSC-PHY-05-MCQ-T053; shown once with both sources.
+- Guide MCQ 224 is the same question as SSC-PHY-05-MCQ-T064; shown once with both sources.
+- Guide MCQ 236 is the same question as SSC-PHY-05-MCQ-T080; shown once with both sources.
+- Guide MCQ 245 is the same question as SSC-PHY-05-MCQ-T030; shown once with both sources.
+- Guide MCQ 253 is the same question as SSC-PHY-05-MCQ-T078; shown once with both sources.
+- Guide MCQ 401 is the same question as SSC-PHY-05-MCQ-G125; shown once with both sources.
+- Guide MCQ 402 is the same question as SSC-PHY-05-MCQ-G137; shown once with both sources.
+- Guide MCQ 403 is the same question as SSC-PHY-05-MCQ-G009; shown once with both sources.
+- Guide MCQ 404 is the same question as SSC-PHY-05-MCQ-T012; shown once with both sources.
+- Guide MCQ 405 is the same question as SSC-PHY-05-MCQ-G024; shown once with both sources.
+- Guide MCQ 406 is the same question as SSC-PHY-05-MCQ-G034; shown once with both sources.
+- Guide MCQ 407 is the same question as SSC-PHY-05-MCQ-T042; shown once with both sources.
+- Guide MCQ 408 is the same question as SSC-PHY-05-MCQ-G057; shown once with both sources.
+- Guide MCQ 409 is the same question as SSC-PHY-05-MCQ-G067; shown once with both sources.
+- Guide MCQ 410 is the same question as SSC-PHY-05-MCQ-G086; shown once with both sources.
+- Guide MCQ 411 is the same question as SSC-PHY-05-MCQ-T045; shown once with both sources.
+- Guide MCQ 412 is the same question as SSC-PHY-05-MCQ-G168; shown once with both sources.
+- Guide MCQ 413 is the same question as SSC-PHY-05-MCQ-G169; shown once with both sources.
+- Guide MCQ 414 is the same question as SSC-PHY-05-MCQ-G097; shown once with both sources.
+- Guide MCQ 415 is the same question as SSC-PHY-05-MCQ-T062; shown once with both sources.
+- Guide MCQ 416 is the same question as SSC-PHY-05-MCQ-G119; shown once with both sources.
+- Guide MCQ 417 is the same question as SSC-PHY-05-MCQ-G142; shown once with both sources.
+- Guide MCQ 418 is the same question as SSC-PHY-05-MCQ-G164; shown once with both sources.
+- Guide MCQ 419 is the same question as SSC-PHY-05-MCQ-T063; shown once with both sources.
+- Guide MCQ 420 is the same question as SSC-PHY-05-MCQ-G072; shown once with both sources.
+- Guide MCQ 421 is the same question as SSC-PHY-05-MCQ-G129; shown once with both sources.
+- Guide MCQ 422 is the same question as SSC-PHY-05-MCQ-T037; shown once with both sources.
+- Guide MCQ 423 is the same question as SSC-PHY-05-MCQ-G196; shown once with both sources.
+- Guide MCQ 424 is the same question as SSC-PHY-05-MCQ-G197; shown once with both sources.
+- Guide MCQ 425 is the same question as SSC-PHY-05-MCQ-T016; shown once with both sources.
+- Guide short question 118 is the same question as SSC-PHY-05-SQ-G117; shown once with both sources.
+- Guide short question 120 is the same question as SSC-PHY-05-SQ-G106; shown once with both sources.
+- Guide short question 122 is the same question as SSC-PHY-05-SQ-G006; shown once with both sources.
+- Guide short question 201 is the same question as SSC-PHY-05-SQ-G101; shown once with both sources.
+- Guide short question 204 is the same question as SSC-PHY-05-SQ-G006; shown once with both sources.
+- Guide short question 207 is the same question as SSC-PHY-05-SQ-G143; shown once with both sources.
+- Guide short question 209 is the same question as SSC-PHY-05-SQ-G144; shown once with both sources.
+- Guide short question 210 is the same question as SSC-PHY-05-SQ-G161; shown once with both sources.
+- Guide short question 211 is the same question as SSC-PHY-05-SQ-G007; shown once with both sources.
+- Guide short question 212 is the same question as SSC-PHY-05-SQ-G174; shown once with both sources.
+- Guide short question 215 is the same question as SSC-PHY-05-SQ-G182; shown once with both sources.
+- Guide short question 217 is the same question as SSC-PHY-05-SQ-G181; shown once with both sources.
+- Guide short question 219 is the same question as SSC-PHY-05-SQ-G198; shown once with both sources.
+- Guide short question 306 is the same question as SSC-PHY-05-SQ-G141; shown once with both sources.
+- Guide short question 307 is the same question as SSC-PHY-05-SQ-G140; shown once with both sources.
+- Guide short question 309 is the same question as SSC-PHY-05-SQ-G153; shown once with both sources.
+- Guide short question 315 is the same question as SSC-PHY-05-SQ-G172; shown once with both sources.
+- Guide short question 319 is the same question as SSC-PHY-05-SQ-G180; shown once with both sources.
+- Guide short question 324 is the same question as SSC-PHY-05-SQ-G198; shown once with both sources.
+- Guide short question 325 is the same question as SSC-PHY-05-SQ-G199; shown once with both sources.
 
 ## Notes on the answers
 
@@ -86,7 +184,40 @@ Where the book only says "see question N", that question's answer is copied in, 
 - **SSC-PHY-05-CQ-T089**: The book prints the source as 'মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর (সেট-ক: বেগ)' with no year.
 - **SSC-PHY-05-CQ-T090**: Same data as CQ 10 (different খ); the book refers খ, গ and ঘ to Q12 and Q10.
 - **SSC-PHY-05-CQ-T091**: Same stimulus as CQ 30 (different ক and খ); the book refers গ and ঘ to Q30.
+- **SSC-PHY-05-MCQ-G018**: Option গ is printed 'NCm⁻²' (newton × coulomb per m²), which is not a pressure unit; the book's key গ is kept.
+- **SSC-PHY-05-MCQ-G033**: The options are printed in mg/cc; corrected to gm/cc, which the book's own table uses.
+- **SSC-PHY-05-MCQ-G040**: The book's answer works out to 1041.67 kg m⁻³; option গ (1040) is the nearest.
+- **SSC-PHY-05-MCQ-G071**: The book's key is ক (16.666 kg/m³), but its own working gives 10/(0.6 × 10⁻³) = 16,667 kg/m³, a thousand times larger; keyed ঘ (কোনোটিই নয়).
+- **SSC-PHY-05-MCQ-G073**: The book asks for the kerosene's volume (আয়তন) but the options and working give its mass; changed to ভর and added the density the working uses.
+- **Guide MCQ 85 (left out)**: Guide MCQ 85 (ব. বো. '১৯): options ক, খ and গ are all correct descriptions of the weight lost, and the book's key ঘ (weight minus buoyancy) is the apparent weight, not the weight lost. Left out.
+- **SSC-PHY-05-MCQ-G090**: The book's key is ঘ (50%), but its own working gives 80%; keyed খ.
+- **SSC-PHY-05-MCQ-G110**: The book's key is ঘ (22.8 cm), which is the pressure on Everest, not how much lower it is; keyed গ (76 − 22.8 = 53.2 cm).
+- **Guide MCQ 111 (left out)**: Guide MCQ 111 (fish at 80 m): option গ is printed without its power of ten and unit, and the water pressure there (hρg = 7.84 × 10⁵ Pa) could also be an answer. Left out.
+- **SSC-PHY-05-MCQ-G127**: Option ঘ is printed as a second 'N m⁻¹'; changed to N m² so the four options differ.
+- **SSC-PHY-05-MCQ-G160**: The book's key is খ (ii ও iii), but a floating body's weight always equals its buoyancy; keyed ঘ (iii).
+- **SSC-PHY-05-MCQ-G173**: The book's own working shows all three statements are true; keyed ঘ (i, ii ও iii).
+- **SSC-PHY-05-MCQ-G178**: Option ক is printed as 390 Nm⁻², but the book's key (ক) and its working give 490 Nm⁻²; corrected the option.
+- **SSC-PHY-05-MCQ-G185**: The book says '20 N চাপ'; changed to বল (force), since newton is a unit of force.
+- **SSC-PHY-05-MCQ-G196**: The book's key is ঘ (4900 Pa), which uses water's density, but the vessel holds kerosene; with 800 kg m⁻³ the answer is গ (3920 Pa). Added the kerosene density to the stem.
+- **SSC-PHY-05-MCQ-G223**: The book asks how many times water's density exceeds mercury's, which is backwards (mercury is denser). Reworded to ask how many times mercury's density is water's; the key ক (13.6) is unchanged.
+- **Guide MCQ 226 (left out)**: Hooke's-law question: none of the four options is correct (the law is পীড়ন/বিকৃতি = ধ্রুবক), and the book's key ঘ (বিকৃতি/প্রযুক্ত বল) is not Hooke's law.
+- **Guide MCQ 242 (left out)**: Asks which has no definite shape or volume; both প্লাজমা (book's key গ) and বায়ু (ঘ) fit, so the question has two right answers.
+- **Guide MCQ 257 (left out)**: Asks the force air exerts on the 0.35 m³ body; the buoyant force of air is about 0.35 × 1.29 × 9.8 ≈ 4.4 N, so none of the options (35 × 10³ N … 3.5 × 10⁴ N) is correct.
+- **SSC-PHY-05-SQ-G009**: The guide's answer only shows the air-pressure-vs-height graph; added the liquid relation P = hρg (pressure proportional to depth), which is what the question asks.
+- **SSC-PHY-05-SQ-G129**: The book asks for 'পানির ঘনত্ব'; changed to লবণ পানির ঘনত্ব (the salt solution's density), which is what the working finds.
+- **SSC-PHY-05-SQ-G141**: The book says heating lowers the body's 'আন্তঃআণবিক শক্তি'; reworded to the molecules' kinetic energy rising and molecules moving apart, and noted water's 0–4 °C exception.
+- **SSC-PHY-05-SQ-G152**: The book only says the body floats when its weight is less than the buoyancy; added that it then settles partly submerged with weight equal to buoyancy.
+- **SSC-PHY-05-SQ-G160**: The book's last line says the body sinks 'in water'; corrected to কেরোসিনে, which is what the question asks.
+- **SSC-PHY-05-SQ-G164**: The book gives 1.273 × 10⁵ Pa; 13 × 1000 × 9.8 = 127400 Pa = 1.274 × 10⁵ Pa.
+- **SSC-PHY-05-SQ-G177**: The book says the column rises from 76 cm to 85 cm. Normal mercury barometer readings never reach 85 cm (that is about 113 kPa), so the number was dropped and the question asks about a slow rise above 76 cm.
+- **SSC-PHY-05-SQ-G178**: The book says the force acts 'everywhere in the atmosphere'; corrected to sea level, since pressure falls with height.
+- **SSC-PHY-05-SQ-G195**: Textbook exercise as printed; 15% is far beyond steel's elastic limit, so Hooke's law would not really hold. Kept as a formula exercise.
+- **SSC-PHY-05-SQ-G302**: The book says the force acts 'everywhere in the atmosphere'; changed to 'at that place'.
+- **SSC-PHY-05-SQ-G304**: The book explains this only through temperature and a mistyped 'চায়ুচাপ'; rewritten around P = hρg so the answer explains the density link the question asks for.
+- **SSC-PHY-05-SQ-G305**: The book names the gas as sulphur dioxide (SO₂) and says its density is less than water's; corrected to hydrogen sulphide and to the egg's average density.
+- **SSC-PHY-05-SQ-G310**: The board year is blurred and read as দি. বো. '২১; check against the book.
+- **SSC-PHY-05-SQ-G313**: The book says the gas gives the wall 'a kind of heat'; corrected to force (pressure).
 
 ## Diagrams
 
-37 diagram files in samples/ch5/, drawn in colour from the printed figures. Compare important ones with the book.
+53 diagram files in samples/ch5/, drawn in colour from the printed figures. Compare important ones with the book.
