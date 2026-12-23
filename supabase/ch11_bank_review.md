@@ -151,3 +151,4 @@ Where the book only says "see question N", a full answer was written for this qu
 ## Diagrams
 
 230 diagram files in samples/ch11/, redrawn from the printed figures. A few are faint: compare important ones with the book.
+- **Guide MCQ 324 (Ohm's law graphs):** the key was entered as গ by mistake; the guide marks ঘ (I against V, a straight line through the origin). Fixed. Graph ক (V against I, also a straight line) would be accepted by many teachers too.

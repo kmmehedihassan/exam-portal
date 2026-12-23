@@ -1194,7 +1194,7 @@ iii. রোধদ্বয় শ্রেণিতে থাকলে তুল
   $q$["$I\\propto t$", "$I\\propto t^2$", "$I\\propto\\dfrac{1}{t}$", "$I\\propto\\dfrac{1}{t^2}$"]$q$::jsonb, 2, $q$$I=\dfrac{Q}{t}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-11-MCQ-G324$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Ohm's law$q$, $q$["Board & school"]$q$::jsonb, 624, $q$mcq$q$, 
   $q$ওহমের সূত্রের ক্ষেত্রে কোনটি সঠিক? (চিত্রের লেখচিত্রগুলো দেখো)$q$, 
-  $q$["চিত্র ক", "চিত্র খ", "চিত্র গ", "চিত্র ঘ"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch11/MCQ-G324.png$q$, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+  $q$["চিত্র ক", "চিত্র খ", "চিত্র গ", "চিত্র ঘ"]$q$::jsonb, 3, $q$ওহমের সূত্র অনুযায়ী $I \propto V$, তাই I বনাম V লেখচিত্র মূলবিন্দুগামী সরলরেখা।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch11/MCQ-G324.png$q$, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
 ($q$SSC-PHY-11-MCQ-G326$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Circuit symbols$q$, $q$["Board & school"]$q$::jsonb, 626, $q$mcq$q$, 
   $q$Ω চিহ্নটির নাম কী?$q$, 
   $q$["ফাই", "ও'ম", "সাই", "ডেল্টা"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ, রংপুর"]$q$::jsonb),
