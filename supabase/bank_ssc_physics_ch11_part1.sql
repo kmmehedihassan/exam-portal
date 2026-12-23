@@ -137,9 +137,9 @@ ii. তাপমাত্রার উপর
 iii. উপাদানের উপর
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}, {"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-11-MCQ-T038$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Other topics in the chapter$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-PHY-11-MCQ-T038$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Other topics in the chapter$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$অর্ধ পরিবাহী পদার্থ কোনটি?$q$, 
-  $q$["সিজিয়াম", "জার্মেনিয়াম", "কাঁচ", "প্লাস্টিক"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}, {"b": "Dhaka", "y": 2016}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["সিজিয়াম", "জার্মেনিয়াম", "কাঁচ", "প্লাস্টিক"]$q$::jsonb, 1, $q$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}, {"b": "Dhaka", "y": 2016}, {"b": "Dinajpur", "y": 2016}, {"b": "Dhaka", "y": 2015}, {"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-11-MCQ-T039$q$, 'SSC', 'Physics', 11, $q$চল বিদ্যুৎ$q$, $q$Circuit symbols$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$নিচের কোন চিত্রটি এ.সি তড়িৎ উৎসের প্রতীক?$q$, 
   $q$["চিত্র ক", "চিত্র খ", "চিত্র গ", "চিত্র ঘ"]$q$::jsonb, 2, $q$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch11/MCQ-T039.png$q$, $q$[{"b": "Chattogram", "y": 2022}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),

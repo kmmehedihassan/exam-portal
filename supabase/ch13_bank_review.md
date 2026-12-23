@@ -27,6 +27,80 @@ Where the book only says "see question N", the full answer is written out for th
 ## Please check
 
 - **MCQ-T001**: the tag is slightly blurred; read as Sylhet 2019.
-- **MCQ-T013**: the last tag is blurred; read as Barishal 2015.
-- **MCQ-T037**: the tag is badly blurred; read as Sylhet 2020 (it could be Dinajpur 2020).
 - **MCQ-T051**: the printed answer খ counts "সংগ্রাহক হিসেবে" as a use of a transistor. The collector is a part of the transistor, not a use, but no other option fits better.
+
+---
+
+# Guide book (screen recording)
+
+83 new MCQs (`SSC-PHY-13-MCQ-G…`) and 74 short questions (`SSC-PHY-13-SQ-G…`) from the guide book: its 122 MCQs, the 25-question model test, and the exercise, short-answer, knowledge and comprehension questions.
+
+## Repeats, kept once with every tag
+
+- Guide MCQ 96 = SSC-PHY-13-MCQ-G001
+- Guide MCQ 26 = SSC-PHY-13-MCQ-G002
+- Guide MCQ 92 = SSC-PHY-13-MCQ-G053
+- Guide MCQ 70 = SSC-PHY-11-MCQ-T038
+- Guide MCQ 71 = SSC-PHY-11-MCQ-G025
+- Guide MCQ 111 = SSC-PHY-11-MCQ-G025
+- Guide MCQ 4 = SSC-PHY-13-MCQ-T025
+- Guide MCQ 8 = SSC-PHY-13-MCQ-T007
+- Guide MCQ 13 = SSC-PHY-13-MCQ-T011
+- Guide MCQ 14 = SSC-PHY-13-MCQ-T003
+- Guide MCQ 16 = SSC-PHY-13-MCQ-T016
+- Guide MCQ 22 = SSC-PHY-13-MCQ-T013
+- Guide MCQ 27 = SSC-PHY-13-MCQ-T024
+- Guide MCQ 32 = SSC-PHY-13-MCQ-T018
+- Guide MCQ 39 = SSC-PHY-13-MCQ-T029
+- Guide MCQ 40 = SSC-PHY-13-MCQ-T020
+- Guide MCQ 48 = SSC-PHY-13-MCQ-T060
+- Guide MCQ 54 = SSC-PHY-13-MCQ-T033
+- Guide MCQ 60 = SSC-PHY-13-MCQ-T046
+- Guide MCQ 69 = SSC-PHY-13-MCQ-T046
+- Guide MCQ 72 = SSC-PHY-13-MCQ-T039
+- Guide MCQ 73 = SSC-PHY-13-MCQ-T042
+- Guide MCQ 74 = SSC-PHY-13-MCQ-T043
+- Guide MCQ 77 = SSC-PHY-13-MCQ-T031
+- Guide MCQ 79 = SSC-PHY-13-MCQ-T008
+- Guide MCQ 81 = SSC-PHY-13-MCQ-T004
+- Guide MCQ 82 = SSC-PHY-13-MCQ-T005
+- Guide MCQ 88 = SSC-PHY-13-MCQ-T037
+- Guide MCQ 89 = SSC-PHY-13-MCQ-T026
+- Guide MCQ 90 = SSC-PHY-13-MCQ-T027
+- Guide MCQ 93 = SSC-PHY-13-MCQ-T014
+- Guide MCQ 94 = SSC-PHY-13-MCQ-T015
+- Guide MCQ 95 = SSC-PHY-13-MCQ-T009
+- Guide MCQ 100 = SSC-PHY-13-MCQ-T018
+- Guide MCQ 3 = SSC-PHY-13-MCQ-T058
+- Guide MCQ 106 = SSC-PHY-13-MCQ-T058
+- Guide MCQ 107 = SSC-PHY-13-MCQ-T032
+- Guide MCQ 114 = SSC-PHY-13-MCQ-T040
+- Guide MCQ 120 = SSC-PHY-13-MCQ-T038
+- Guide MCQ (model test 22) = SSC-PHY-13-MCQ-T057
+- The 25 model-test MCQs all repeat other questions; those are marked "Model test".
+- Short questions that ask the same thing in different sections of the guide are kept once (102 printed, 74 kept). "Why does a conductor's resistance rise but a semiconductor's fall with temperature" is already in Chapter 11.
+
+## Tags settled by the guide book
+
+- **MCQ-T037**: Dinajpur 2020 (was read as Sylhet 2020 from a blurred print).
+- **MCQ-T013**: Jashore 2015 (was read as Barishal 2015 from a blurred print).
+
+## Corrected misprints
+
+- **MCQ-T025**: option ঘ is caesium-133, not carbon-133.
+- **MCQ-G006** (guide 9): two options meant the same thing (এক বেকেরেল / বেকেরেল); the others are now এক কুরি and এক কুলম্ব.
+- **MCQ-G007, MCQ-G008** (guide 10, 11): carbon-16 is also a radioactive isotope of carbon, so it was replaced by nitrogen-14 and "কোনোটিই নয়".
+- **MCQ-G022** (guide 31): the printed key is b, c. In the figure, a bends to the positive plate, so it is beta; c bends to the negative plate, so it is alpha. Alpha cannot pass 2 mm of aluminium, so the key is a, b.
+- **MCQ-G060** (guide 85): statement ii said beta passes 0.01 m of aluminium, which the book's own explanation contradicts; changed to 0.001 m. Statement iii made clearer.
+- **MCQ-G061** (guide 86): the speed was printed with a negative power.
+- **MCQ-G066** (guide 99): a Geiger counter detects all the rays listed, so the question now asks for the chargeless radioactive ray.
+- **MCQ-G076** (guide 113): option names corrected (gallium and indium are metals).
+- **MCQ-G078** (guide 116): "কোলোনিয়াম" is not an element; replaced by সেলেনিয়াম.
+- **Guide 120**: the guide's key is i ও iii; audio and video voltages are analog, so MCQ-T038 keeps ii ও iii.
+- **SQ-G022**: the guide gives beta the mass of a hydrogen atom; corrected to the mass of an electron.
+- **SQ-G041**: the guide says alpha or beta can never be emitted without gamma; carbon-14 emits only beta, so the answer was corrected.
+- **SQ-G056**: the guide calls a transistor a rectifier; corrected to amplifier and switch.
+
+## Please check
+
+- **MCQ-G042** (guide 56): the key 1960 follows the textbook; the first working IC was shown in 1958.
