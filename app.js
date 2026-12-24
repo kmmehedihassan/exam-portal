@@ -2103,6 +2103,10 @@ Marks: 1, 2, 3, 4
   const cardsHref = (subject, ch, kind) => `#/cards?${ch ? `ch=${encodeURIComponent(subject + '/' + ch)}&` : ''}kind=${kind}`;
   const press = (sel, val) => $$(sel).forEach(b => { const on = b.dataset.v === String(val); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
 
+  // each chapter has its own accent colour on the Learn and Formulas pages
+  const CH_HUE = ['#5b4cf0', '#0284c7', '#ea580c', '#15803d', '#db2777', '#dc2626', '#7c3aed', '#0d9488', '#4f46e5', '#ca8a04', '#e11d48', '#2563eb', '#9333ea'];
+  const hueOf = ch => `--c:${CH_HUE[(ch - 1) % CH_HUE.length]}`;
+
   // Learn: every chapter's notes
   async function viewLearnHome() {
     const subs = await Promise.all(Object.keys(NOTES).map(async sub => [sub, await noteFile(sub.toLowerCase() + '-index')]));
@@ -2112,12 +2116,11 @@ Marks: 1, 2, 3, 4
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read a little every day 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn</span>
         <h1>📖 Chapter notes</h1><p>Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.</p></div></div>
         <div class="qb-hero-stats"><div><b>${all.length}</b><span>chapters</span></div><div><b>${sum('facts')}</b><span>quick facts</span></div><div><b>${sum('words')}</b><span>words</span></div></div></section>
-      ${now ? `<a class="card ln-cont" href="${learnHref(now.sub, now.no)}"><span class="pt-ic" aria-hidden="true">🔖</span><span><small class="muted">Continue reading</small><b>Chapter ${now.no}: ${esc(now.name)}</b></span><span class="ln-arrow" aria-hidden="true">→</span></a>` : ''}
-      <div class="qb-chapters">${all.map(c => `<a class="card qb-ch has-cover ln-ch" href="${learnHref(c.sub, c.no)}">
-          ${coverOf(c.sub, c.no) ? coverPic(c.sub, c.no, 'class="qb-ch-cover" alt="" loading="lazy"') : ''}
-          <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.no}</span><div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.sub)} · Chapter ${c.no}</span><b class="qb-ch-name">${esc(c.name)}</b></div></div>
-          <div class="qb-ch-types"><span class="qb-type-chip"><b>${c.facts}</b> quick facts</span><span class="qb-type-chip"><b>${c.words}</b> words</span></div>
-          <span class="qb-ch-cta">Read the notes <span aria-hidden="true">→</span></span></a>`).join('')}</div>`;
+      ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>Continue reading</small><b>Chapter ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
+      <div class="ln-hub">${all.map(c => `<a class="card ln-ch" style="${hueOf(c.no)}" href="${learnHref(c.sub, c.no)}">
+          <span class="ln-ch-pic">${coverPic(c.sub, c.no, 'alt="" loading="lazy"')}<span class="ln-ch-no" aria-hidden="true">${c.no}</span></span>
+          <span class="ln-ch-t"><small>Chapter ${c.no}</small><b>${esc(c.name)}</b></span>
+          <span class="ln-ch-f"><span><b>${c.facts}</b> facts</span><span><b>${c.words}</b> words</span><span class="ln-go-btn" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
     window.scrollTo(0, 0);
   }
 
@@ -2133,25 +2136,28 @@ Marks: 1, 2, 3, 4
     let tab = TABS.some(t => t[0] === want) ? want : 'map', hide = false;
     testStore.set('lastLearn', { sub: subject, no: ch });
     app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← All chapters</a></p>
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read first, then practise 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn · Chapter ${ch}</span>
-        <h1>${esc(d.title)}</h1><p>See the whole chapter at a glance, learn the quick facts MCQs are made from, and know the words.</p></div></div>
-        <div class="qb-hero-stats"><div><b>${info.facts}</b><span>quick facts</span></div><div><b>${words.length}</b><span>words</span></div><div><a href="${formulaHref(subject, ch)}"><b>${info.formulas}</b><span>formulas →</span></a></div></div></section>
+      <div class="ln-page" style="${hueOf(ch)}">
+      <section class="dash-hero ln-hero">${Cute.sparkles(6)}<div class="ln-hero-t"><div class="pip-row">${Cute.buddy('happy', 'Read first, then practise 📖', 64, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn · Chapter ${ch}</span>
+        <h1>${esc(d.title)}</h1></div></div>
+        <div class="qb-hero-stats"><div><b>${info.facts}</b><span>quick facts</span></div><div><b>${words.length}</b><span>words</span></div><div><a href="${formulaHref(subject, ch)}"><b>${info.formulas}</b><span>formulas →</span></a></div></div></div>
+        ${coverOf(subject, ch) ? `<figure class="ln-hero-pic">${coverPic(subject, ch, 'alt=""')}</figure>` : ''}</section>
       <div class="seg ln-tabs" id="ln-tabs" role="group" aria-label="Notes">${TABS.map(([k, ic, l]) => `<button type="button" data-v="${k}"><i aria-hidden="true">${ic}</i> ${l}</button>`).join('')}</div>
       <div id="ln-body"></div>
       <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : 'What next?'}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : 'Learn the formulas, remember the words, then answer the MCQs.'}</p></div>
         <div class="ln-go"><a class="btn" href="${formulaHref(subject, ch)}">🧮 Formulas</a><a class="btn" href="${cardsHref(subject, ch, 2)}">🃏 শব্দকোষ cards</a><a class="btn primary" href="${bank}">${teacher ? 'Open the questions' : 'Practise the MCQs'} →</a></div></section>
-      <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← Chapter ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">Chapter ${next.no} →</a>` : ''}</nav>`;
+      <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← Chapter ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">Chapter ${next.no} →</a>` : ''}</nav></div>`;
     const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? '👁 Show answers' : '🙈 Hide answers and test yourself'}</button>`;
     const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">Show answer</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
     const show = () => {
       press('#ln-tabs button', tab);
       if (tab === 'map') { body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`; return; }
       body.innerHTML = tab === 'words' ? `<div class="ln-bar"><span class="muted sm">${words.length} words to know</span>${hideBtn()}</div>
-          <section class="card ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`
-        : `<div class="ln-bar"><label class="ln-jump sm">Go to <select id="ln-jump"><option value="">Choose a section</option>${d.quiz.map((q, i) => `<option value="${i}">${esc(q.n + ' ' + q.t)}</option>`).join('')}</select></label>${hideBtn()}</div>
-          ${d.quiz.map((q, i) => `<section class="card ln-sec" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${renderRich(q.t, true)} <small class="muted">${q.q.length}</small></h2>
+          <section class="ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`
+        : `<div class="ln-bar"><span class="muted sm">${info.facts} facts in ${d.quiz.length} parts</span>${hideBtn()}</div>
+          <nav class="ln-jump" id="ln-jump" aria-label="Parts of this chapter">${d.quiz.map((q, i) => `<button type="button" data-v="${i}"><b>${esc(q.n)}</b> ${renderRich(q.t, true)}</button>`).join('')}</nav>
+          ${d.quiz.map((q, i) => `<section class="ln-sec" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${renderRich(q.t, true)} <small class="muted">${q.q.length}</small></h2>
             <ol>${q.q.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`).join('')}`;
-      if ($('#ln-jump')) $('#ln-jump').onchange = e => { if (e.target.value !== '') $('#ln-' + e.target.value).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }); };
+      $$('#ln-jump button').forEach(b => b.onclick = () => $('#ln-' + b.dataset.v).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }));
       $('#ln-hide').onclick = () => { hide = !hide; show(); $('#ln-hide').focus(); };
       $$('button.ln-ans').forEach(b => b.onclick = () => { const x = document.createElement('b'); x.className = 'ln-ans'; x.tabIndex = -1; x.innerHTML = renderRich(b.dataset.a, true); b.replaceWith(x); x.focus({ preventScroll: true }); });
     };
@@ -2171,22 +2177,22 @@ Marks: 1, 2, 3, 4
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', 'Write each one three times ✍️', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(sub)}</span>
         <h1>🧮 Formulas</h1><p>Every formula in one place: what each letter means and when to use it.</p></div></div>
         <div class="qb-hero-stats"><div><b>${total}</b><span>formulas</span></div><div><b>${index.length}</b><span>chapters</span></div></div></section>
-      <section class="card fm-bar"><label class="fm-find"><span class="vh">Search all formulas</span><input type="search" id="fm-q" placeholder="Search all chapters: বেগ, চাপ, F = ma…" autocomplete="off"></label>
-        <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter">${index.map(c => `<button type="button" data-v="${c.no}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}<button type="button" data-v="all">All</button></div></section>
+      <section class="card fm-bar" id="fm-bar"><label class="fm-find"><span class="vh">Search all formulas</span><span class="fm-ic" aria-hidden="true">🔍</span><input type="search" id="fm-q" placeholder="Search all chapters: বেগ, চাপ, F = ma…" autocomplete="off"></label>
+        <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter"><button type="button" data-v="all">All</button>${index.map(c => `<button type="button" data-v="${c.no}" style="${hueOf(c.no)}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}</div></section>
       <div id="fm-body" aria-live="polite"></div>`;
     const body = $('#fm-body');
-    const cards = L => `<div class="ln-forms">${L.map(f => `<section class="card ln-form"><h3>${renderRich(f.name, true)}</h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">Show formula</button>` : formulaBody(f)}</section>`).join('')}</div>`;
+    const cards = (no, L) => `<div class="ln-forms" style="${hueOf(no)}">${L.map(f => `<section class="card ln-form"><h3><span class="ln-fno" aria-hidden="true">${+f.id.split(':')[1] + 1}</span> <span>${renderRich(f.name, true)}</span></h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">Show formula</button>` : formulaBody(f)}</section>`).join('')}</div>`;
     const list = no => sheet[no].map((f, i) => ({ ...f, id: no + ':' + i }));
     const show = () => {
       const want = flat(find), hits = want ? index.map(c => [c.no, list(c.no).filter((f, i) => bag[c.no][i].includes(want))]).filter(x => x[1].length) : null, n = hits && hits.reduce((x, h) => x + h[1].length, 0);
       press('#fm-chs button', hits ? '' : at);
+      const row = $('#fm-chs'), cur = $('#fm-chs .active'); if (cur) row.scrollLeft = cur.offsetLeft - row.clientWidth / 2 + cur.clientWidth / 2;   // phones show one scrolling row
       const chosen = hits || at === 'all' ? null : at;
       const head = hits ? `<div><h2>${n ? `${n} formula${n > 1 ? 's' : ''} found` : 'No formula found'}</h2><p class="muted sm">${n ? 'From all chapters.' : 'Try a shorter word, or one letter of the formula.'}</p></div>`
         : `<div><h2>${chosen ? `Chapter ${chosen}: ${esc(nameOf[chosen])}` : 'All chapters'}</h2><p class="muted sm">${chosen ? sheet[chosen].length : total} formulas</p></div>`;
-      const groups = hits ? hits.map(([no, L]) => [`Chapter ${no}: ${nameOf[no]}`, '', L]) : chosen ? [['Main formulas', 'Learn these first.', list(chosen).filter(f => !f.use)], ['From the questions', 'Formulas the CQ, MCQ and short-question answers use.', list(chosen).filter(f => f.use)]]
-        : index.map(c => [`Chapter ${c.no}: ${c.name}`, '', list(c.no)]);
+      const groups = hits || (chosen ? [[chosen, list(chosen)]] : index.map(c => [c.no, list(c.no)]));
       body.innerHTML = `<div class="fm-head">${head}${hits && !n ? '' : `<div class="ln-go"><button type="button" class="btn sm" id="fm-hide" aria-pressed="${hide}">${hide ? '👁 Show formulas' : '🙈 Hide formulas and test yourself'}</button>${hits ? '' : `<a class="btn sm primary" href="${cardsHref(sub, chosen, 3)}">🃏 Formula cards</a>`}</div>`}</div>
-        ${groups.filter(g => g[2].length).map(([h, note, L]) => `<div class="ln-fh"><h3>${esc(h)} <small class="muted">${L.length}</small></h3>${note ? `<p class="muted sm">${note}</p>` : ''}</div>${cards(L)}`).join('')}
+        ${groups.map(([no, L]) => `${chosen ? '' : `<h3 class="ln-fh" style="${hueOf(no)}"><span class="ln-fno" aria-hidden="true">${no}</span> ${esc(nameOf[no])} <small class="muted">${L.length}</small></h3>`}${cards(no, L)}`).join('')}
         ${chosen ? `<div class="ln-pn"><a class="btn ghost" href="${learnHref(sub, chosen)}">📖 Chapter notes</a><a class="btn ghost" href="#/bank/${encodeURIComponent(sub)}/${chosen}">Practise this chapter →</a></div>` : ''}`;
       if ($('#fm-hide')) $('#fm-hide').onclick = () => { hide = !hide; show(); $('#fm-hide').focus({ preventScroll: true }); };
       $$('.fm-show').forEach(b => b.onclick = () => { const [no, i] = b.dataset.f.split(':'), x = document.createElement('div'); x.tabIndex = -1; x.className = 'fm-open'; x.innerHTML = formulaBody(sheet[no][i]); b.replaceWith(x); x.focus({ preventScroll: true }); });
@@ -2194,7 +2200,8 @@ Marks: 1, 2, 3, 4
     let wait; $('#fm-q').oninput = e => { clearTimeout(wait); wait = setTimeout(() => { if (!body.isConnected) return; find = e.target.value; show(); }, 180); };
     $$('#fm-chs button').forEach(b => b.onclick = () => {
       at = b.dataset.v === 'all' ? 'all' : +b.dataset.v; find = ''; $('#fm-q').value = ''; clearTimeout(wait); testStore.set('lastFormula', at);
-      history.replaceState(null, '', formulaHref(sub, at)); show();   // a reload or the back button returns to this chapter
+      history.replaceState(null, '', formulaHref(sub, at)); show();
+      const top = $('#fm-bar').offsetTop - 70; if (scrollY > top) window.scrollTo(0, top);   // a reload or the back button returns to this chapter
     });
     show(); window.scrollTo(0, 0);
   }
@@ -2993,9 +3000,9 @@ Marks: 1, 2, 3, 4
           .map(([ic, n, l]) => `<div class="card fc-stat"><span class="pt-ic sm" aria-hidden="true">${ic}</span><span><b>${n}</b><small>${l}</small></span></div>`).join('');
         $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
         [['#fc-kind', kind], ['#fc-count', count]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
-        const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind === '2' ? '' : kind === '3' ? ', main ones first' : ', most asked first';
+        const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind >= '2' ? '' : ', most asked first';
         $('#fc-start').disabled = !n;
-        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? 'There are no cards of this kind for these chapters yet.' : 'Choose at least one chapter.'}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : kind === '3' ? 'Main formulas first' : 'Most asked first'}</span>` : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`
+        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? 'There are no cards of this kind for these chapters yet.' : 'Choose at least one chapter.'}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : kind === '3' ? 'Formulas of the chapters you chose' : 'Most asked first'}</span>` : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`
           : `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">Nothing is due today, so this is extra review.</span>`;
       };
       $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
