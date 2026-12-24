@@ -124,7 +124,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["নিউটন", "জুল", "প্যাসকেল", "ওয়াট"]$q$::jsonb, 2, $q$চাপ = বল/ক্ষেত্রফল = N/m² = Nm⁻² = Pa$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G018$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Practice"]$q$::jsonb, 318, $q$mcq$q$, 
   $q$চাপের একক নয় কোনটি?$q$, 
-  $q$["Nm⁻²", "Pa", "NCm⁻²", "dyne/cm²"]$q$::jsonb, 2, $q$SI পদ্ধতিতে চাপের একক Pa/Nm⁻²; CGS পদ্ধতিতে dyne cm⁻²; FPS পদ্ধতিতে পাউন্ডাল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["Nm⁻²", "Pa", "NCm⁻²", "dyne/cm²"]$q$::jsonb, 2, $q$SI পদ্ধতিতে চাপের একক Pa/Nm⁻²; CGS পদ্ধতিতে dyne cm⁻²; FPS পদ্ধতিতে পাউন্ডাল/ফুট²।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G019$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Board & school"]$q$::jsonb, 319, $q$mcq$q$, 
   $q$1 প্যাসকেল = কত?$q$, 
   $q$["1 N m⁻²", "1 N m⁻¹", "1 N⁻¹ m⁻¹", "1 N m"]$q$::jsonb, 0, $q$প্রতি 1 m² ক্ষেত্রফলের উপর 1 N বল লম্বভাবে ক্রিয়া করলে যে চাপ হয় তাকে 1 Pa বলে। ∴ 1 Pa = 1 Nm⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -278,8 +278,8 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["5580 Pa", "5582 Pa", "5880 Pa", "5889 Pa"]$q$::jsonb, 2, $q$P = hρg = 0.75 m × 800 kg m⁻³ × 9.8 m s⁻² = 5880 Pa$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch5/MCQ-G070.png$q$, $q$[{"b": "Rajshahi", "y": 2022}, {"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G071$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Density$q$, $q$["Board & school"]$q$::jsonb, 371, $q$mcq$q$, 
   $q$একটি সোনার মুকুটের ওজন 10 kg এবং পানিতে ডুবিয়ে দিলে ওজন হয় 9.4 kg। মুকুটের ঘনত্ব কত?$q$, 
-  $q$["16.666 kg/m³", "33.333 kg/m³", "8.333 kg/m³", "কোনোটিই নয়"]$q$::jsonb, 3, $q$মুকুট দ্বারা অপসারিত পানির আয়তন, V = (10 kg − 9.4 kg)/(1000 kg/m³) = 0.6 × 10⁻³ m³
-∴ মুকুটের ঘনত্ব, ρ = 10 kg/(0.6 × 10⁻³ m³) = 16666.7 kg/m³ = 1.67 × 10⁴ kg/m³; এটি কোনো বিকল্পের সাথে মেলে না।
+  $q$["16.67 kg/m³", "33.33 kg/m³", "8.33 kg/m³", "16667 kg/m³"]$q$::jsonb, 3, $q$মুকুট দ্বারা অপসারিত পানির আয়তন, V = (10 kg − 9.4 kg)/(1000 kg/m³) = 0.6 × 10⁻³ m³
+∴ মুকুটের ঘনত্ব, ρ = 10 kg/(0.6 × 10⁻³ m³) = 16666.7 kg/m³ = 1.67 × 10⁴ kg/m³।
 
 ![চিত্র](samples/ch5/ill-crown.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পুলিশ লাইন স্কুল এন্ড কলেজ, রাজশাহী"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G072$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Board & school", "Model test"]$q$::jsonb, 372, $q$mcq$q$, 
@@ -547,9 +547,9 @@ iii. 3.433 × 10³ kg m⁻³
   $q$বস্তুর ঘনত্বের ক্ষেত্রে:
 i. বায়ুর ঘনত্ব 1.29 kgm⁻³
 ii. হাইড্রোজেন গ্যাসের ঘনত্ব বায়ুর ঘনত্বের চেয়ে কম
-iii. সঞ্চয়ী কোষে ব্যবহৃত সালফিউরিক এসিডের ঘনত্ব 1.3 × 10³ kgm⁻³ থেকে 1.5 × 10³ kgm⁻³
+iii. সঞ্চয়ী কোষে ব্যবহৃত সালফিউরিক এসিডের ঘনত্ব 1.1 × 10³ kgm⁻³ থেকে 1.3 × 10³ kgm⁻³
 নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$বায়ুর ঘনত্ব 1.29 kgm⁻³। হাইড্রোজেনের ঘনত্ব বায়ুর ঘনত্বের চেয়ে কম হওয়ায় হাইড্রোজেন গ্যাসভর্তি বেলুন বাতাসে ভাসে। সঞ্চয়ী কোষে ব্যবহৃত সালফিউরিক এসিডের ঘনত্ব 1.3 × 10³ kgm⁻³ থেকে 1.5 × 10³ kgm⁻³।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$বায়ুর ঘনত্ব 1.29 kgm⁻³। হাইড্রোজেনের ঘনত্ব বায়ুর ঘনত্বের চেয়ে কম হওয়ায় হাইড্রোজেন গ্যাসভর্তি বেলুন বাতাসে ভাসে। সঞ্চয়ী কোষে ব্যবহৃত সালফিউরিক এসিডের ঘনত্ব 1.1 × 10³ kgm⁻³ থেকে 1.3 × 10³ kgm⁻³।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G158$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Practice"]$q$::jsonb, 458, $q$mcq$q$, 
   $q$তরলের অভ্যন্তরে চাপ বাড়ে যখন—
 i. গভীরতা বাড়ে
@@ -660,7 +660,7 @@ iii. সমুদ্রে ডুবে থাকবে 48.5%
   $q$চিত্রে একটি পাত্রে 20 cm উচ্চতা পর্যন্ত পানি রাখা আছে।
 
 প্রদর্শিত তরলটির ঘনত্ব কত?$q$, 
-  $q$["1", "1000 gm/cm³", "1000", "1000 kg/m³"]$q$::jsonb, 3, $q$প্রদর্শিত তরলটি পানি, আর পানির ঘনত্ব = 1000 kgm⁻³।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch5/MCQ-G176.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+  $q$["1 kg/m³", "1000 gm/cm³", "100 kg/m³", "1000 kg/m³"]$q$::jsonb, 3, $q$প্রদর্শিত তরলটি পানি, আর পানির ঘনত্ব = 1000 kgm⁻³।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch5/MCQ-G176.png$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G177$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Pressure in liquids$q$, $q$["Board & school"]$q$::jsonb, 477, $q$mcq$q$, 
   $q$চিত্রে একটি পাত্রে 20 cm উচ্চতা পর্যন্ত পানি রাখা আছে।
 

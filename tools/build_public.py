@@ -14,7 +14,7 @@ import collections, glob, hashlib, html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://kmmehedihassan.github.io/exam-portal/'
 PER_CHAPTER, ON_PAGE = 12, 6
-ASSET = '20261226a'
+ASSET = '20261226c'
 # good for practice, but not for a first impression: debatable, needs another question, or too narrow
 SKIP = set('''SSC-PHY-01-MCQ-G068 SSC-PHY-01-MCQ-G029 SSC-PHY-01-MCQ-068 SSC-PHY-02-MCQ-057 SSC-PHY-04-MCQ-G161 SSC-PHY-04-MCQ-007 SSC-PHY-05-MCQ-T046 SSC-PHY-05-MCQ-T047 SSC-PHY-05-MCQ-T027 SSC-PHY-05-MCQ-G128 SSC-PHY-08-MCQ-017 SSC-PHY-08-MCQ-028 SSC-PHY-09-MCQ-G061 SSC-PHY-09-MCQ-T039 SSC-PHY-10-MCQ-T061 SSC-PHY-10-MCQ-007 SSC-PHY-10-MCQ-022 SSC-PHY-11-MCQ-G065 SSC-PHY-11-MCQ-G024 SSC-PHY-06-G069'''.split())
 LBL = 'কখগঘ'

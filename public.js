@@ -2,7 +2,7 @@
    and the small student extras: exam countdown, weekly board, reporting a question.
    app.js calls Public.init(ctx) once and uses what it returns. */
 (function () {
-  const V = '20261226a';                         // bump when data/ changes
+  const V = '20261226c';                         // bump when data/ changes
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
   const home = () => location.origin + location.pathname.replace(/index\.html$/, '');
