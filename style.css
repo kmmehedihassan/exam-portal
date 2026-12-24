@@ -1967,3 +1967,24 @@ picture.mv source { display: none; }
 @media (max-width: 1050px) { .dg { grid-template-columns: 1fr 1fr; } .dg-week { grid-column: 1 / -1; justify-content: space-between; } }
 @media (max-width: 600px) { .dg { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .dg-fire span { animation: none; } }
+
+/* flashcards */
+.fc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+.fc-stat { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 14px; } .fc-stat b { display: block; font-size: 1.3rem; line-height: 1.15; } .fc-stat small { color: var(--muted); }
+.fc-play { max-width: 720px; margin: 0 auto; }
+.fc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; } .fc-top .meter { flex: 1; margin: 0; }
+.fc-card { min-height: 300px; display: flex; flex-direction: column; gap: 14px; padding: 22px; cursor: pointer; border-top: 5px solid var(--primary); animation: fcIn .28s ease-out; }
+.fc-card.open { cursor: default; border-top-color: var(--ok); animation: fcFlip .34s ease-out; }
+@keyframes fcIn { from { opacity: 0; transform: translateX(26px); } }
+@keyframes fcFlip { from { transform: perspective(1100px) rotateY(88deg); } }
+.fc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fc-k { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--primary); color: #fff; font-weight: 700; font-size: 1.1rem; }
+.fc-q { font-size: 1.35rem; line-height: 1.6; font-weight: 600; margin: auto 0; outline: none; } .fc-card.open .fc-q { font-size: 1.12rem; margin: 0; }
+.fc-hint { margin: 0; } .fc-a { margin: 0; }
+.fc-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fc-stem summary { cursor: pointer; padding: 6px 0; color: var(--primary); } .fc-stem summary p { display: inline; }
+.fc-btns { display: flex; justify-content: center; gap: 12px; margin: 16px 0; } .fc-btns .btn { min-width: 160px; justify-content: center; }
+@media (max-width: 760px) { .fc-stats { grid-template-columns: 1fr 1fr; } .fc-keys { display: none; } .fc-btns .btn { flex: 1; min-width: 0; }
+  .fc-play .fc-btns { position: sticky; bottom: 92px; z-index: 5; } }
+@media (hover: none) { .fc-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fc-card, .fc-card.open { animation: none; } }

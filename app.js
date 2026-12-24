@@ -214,6 +214,7 @@
   }
 
   const ICONS = {
+    cards: '<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -237,8 +238,8 @@
     if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
     const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank'], ['#/t/bank', 'layers', 'My questions']]
-                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice'], ['#/test', 'target', 'Tests']];
-    const on = href => href === '#/bank' || href === '#/test' ? h.startsWith(href)
+                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice'], ['#/cards', 'cards', 'Cards'], ['#/test', 'target', 'Tests']];
+    const on = href => href === '#/bank' || href === '#/test' || href === '#/cards' ? h.startsWith(href)
       : href === '#/t/bank' ? h.startsWith('#/t/bank')
       : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis)/.test(h) || h.startsWith('#/result'))
       : (h === '#/' || h === '#/s' || h.startsWith('#/exam') || h.startsWith('#/result'));
@@ -1325,7 +1326,8 @@ Marks: 1, 2, 3, 4
       <section id="daily" hidden></section>
       ${resumeCard()}
       <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
-        <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a></div>
+        <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a>
+        <a class="card pt-mode" href="#/cards"><span class="pt-ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><small id="fc-due">Remember the ক and খ answers.</small></span></a></div>
 
       <section id="practice" hidden></section>
 
@@ -1370,6 +1372,7 @@ Marks: 1, 2, 3, 4
     })();
 
     fillDaily();
+    fillCardsDue();
     fillStudentPractice();
 
     // keep "x min left" on running exams up to date
@@ -2142,7 +2145,7 @@ Marks: 1, 2, 3, 4
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}${!teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
@@ -2674,6 +2677,175 @@ Marks: 1, 2, 3, 4
     draw();
   }
 
+  // ---------- student: flashcards from the ক and খ parts of creative questions ----------
+  // The same question asked by several boards or schools is one card. "Knew it" moves a card to a later day, "Again" brings it back.
+  const CARD_GAP = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
+  const CARD_KIND = [['0', 'ক', 'Knowledge'], ['1', 'খ', 'Understanding']];
+  const cardKey = s => String(s || '').normalize('NFC').replace(/[\s।?？'"‘’“”]+/g, '').replace(/[-–—:.,;]+$/, '');
+  const sameRow = (a, b) => a && b && a.box === b.box && a.due === b.due;
+  async function loadCards() {   // what this student remembers; answers not sent yet wait on this device
+    const { data, error } = await fetchAll(() => sb.from('flash_cards').select('card_id, item_id, box, due').order('card_id'));
+    const wait = testStore.get('cards', {}), list = Object.values(wait);
+    let left = list.length;
+    if (!error && list.length) {
+      const { error: e2 } = await sb.from('flash_cards').upsert(list, { onConflict: 'user_id,card_id' });
+      if (!e2) { testStore.set('cards', null); left = 0; }
+    }
+    return { local: left > 0, rows: Object.fromEntries([...(data || []), ...list].map(r => [r.card_id, r])) };
+  }
+  let cardChain = Promise.resolve();
+  function saveCard(row) {   // one at a time and in order; kept on the device until the database has it
+    testStore.set('cards', { ...testStore.get('cards', {}), [row.card_id]: row });
+    cardChain = cardChain.then(async () => {
+      const { error } = await sb.from('flash_cards').upsert([row], { onConflict: 'user_id,card_id' });
+      if (error) return;
+      const wait = testStore.get('cards', {});
+      if (sameRow(wait[row.card_id], row)) { delete wait[row.card_id]; testStore.set('cards', Object.keys(wait).length ? wait : null); }
+      if (countToday([row.card_id])) { Cute.rain(); toast('🎉 Daily goal reached!', 'ok'); }
+    }).catch(() => {});
+    return cardChain;
+  }
+  async function viewCards() {
+    const qp = new URLSearchParams(location.hash.split('?')[1] || '');
+    const [it, saved] = await Promise.all([
+      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, boards, schools, q0:parts->0->>q, q1:parts->1->>q').eq('qtype', 'cq').order('id')),
+      loadCards(), loadToday()]);
+    if (it.error) throw it.error;
+    const S = saved.rows, today = () => dayOf(Date.now()), chKey = c => c.subject + '/' + c.ch;
+    const parts = [];
+    (it.data || []).forEach(q => [0, 1].forEach(k => { const text = q['q' + k]; if (text && text.trim() && !text.includes('সিলেবাস বহির্ভূত')) parts.push({ id: q.id + ':' + k, item: q.id, k, text, subject: q.subject, ch: q.chapter_no, name: q.chapter_name, tags: [...(q.boards || []).map(boardLabel), ...(q.schools || [])] }); }));
+    const deck = groupBy(parts, p => `${chKey(p)}/${p.k}/${cardKey(p.text)}`).map(g => {
+      const known = g.find(p => S[p.id]);   // keep the memory even if another copy of the question comes first now
+      return { ...(known || g[0]), tags: [...new Set(g.flatMap(p => p.tags))] };
+    });
+    const chapters = groupBy(deck, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].ch, name: g[0].name })).sort((a, b) => a.subject.localeCompare(b.subject) || a.no - b.no);
+    const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
+    if (!sel.size) chapters.forEach(c => sel.add(c.k));
+    let kind = '', count = 10;
+    const isDue = c => S[c.id] && S[c.id].due <= today();
+    const pool = () => deck.filter(c => sel.has(chKey(c)) && (kind === '' || c.k === +kind));
+    const pick = () => {
+      const p = pool(), due = mix(p.filter(isDue)).sort((a, b) => S[a.id].due < S[b.id].due ? -1 : S[a.id].due > S[b.id].due ? 1 : 0);
+      const fresh = mix(p.filter(c => !S[c.id])).sort((a, b) => b.tags.length - a.tags.length);   // most asked first
+      const go = [...due, ...fresh].slice(0, count);
+      return mix(go.length ? go : mix(p).slice(0, count));   // everything is up to date: review early
+    };
+
+    const setup = () => {
+      app.innerHTML = `
+        <section class="dash-hero qb-hero">${Cute.sparkles(6)}
+          <div class="qb-hero-txt pip-row">${Cute.buddy('think', 'What do you remember? 🧠', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Remember more</span>
+            <h1>🃏 Flashcards</h1><p>The <b>ক</b> and <b>খ</b> questions of board and school CQs. Think of the answer, flip the card, then say if you knew it.</p></div></div></section>
+        ${deck.length ? `<section class="dash-stats fc-stats" id="fc-stats" aria-live="polite"></section>
+        <section class="card pt-form">
+          <div class="row-between"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="fc-all">Select all</button> · <button type="button" class="linkish sm" id="fc-none">Clear</button></span></div>
+          <div class="pt-chs">${chapters.map(c => `<button type="button" class="pt-ch" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
+          <div class="pt-two"><div><h2>Questions</h2><div class="seg" id="fc-kind"><button type="button" data-v="">ক and খ</button><button type="button" data-v="0">Only ক</button><button type="button" data-v="1">Only খ</button></div></div>
+            <div><h2>How many</h2><div class="seg" id="fc-count">${[10, 20, 30].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div></div>
+          <div class="pt-go"><p id="fc-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="fc-start">Start cards →</button></div>
+          ${saved.local ? '<p class="muted sm">What you remember is saved on this device only for now.</p>' : ''}
+        </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no creative questions in the bank yet, so there are no cards.</p></div>`}`;
+      window.scrollTo(0, 0);
+      if (!deck.length) return;
+      const draw = () => {
+        const p = pool(), due = p.filter(isDue).length, fresh = p.filter(c => !S[c.id]).length, well = p.filter(c => S[c.id]?.box >= 3).length;
+        $('#fc-stats').innerHTML = [['🔁', due, 'To review today'], ['✨', fresh, 'New cards'], ['🧠', well, 'Know well'], ['🃏', p.length, 'All cards']]
+          .map(([ic, n, l]) => `<div class="card fc-stat"><span class="pt-ic sm" aria-hidden="true">${ic}</span><span><b>${n}</b><small>${l}</small></span></div>`).join('');
+        $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+        [['#fc-kind', kind], ['#fc-count', count]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
+        const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due);
+        $('#fc-start').disabled = !n;
+        $('#fc-sum').innerHTML = !n ? '<span class="muted">Choose at least one chapter.</span>' : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new, most asked first` : ''}</span>`
+          : `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">Nothing is due today, so this is extra review.</span>`;
+      };
+      $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
+      $('#fc-all').onclick = () => { chapters.forEach(c => sel.add(c.k)); draw(); };
+      $('#fc-none').onclick = () => { sel.clear(); draw(); };
+      $$('#fc-kind button').forEach(b => b.onclick = () => { kind = b.dataset.v; draw(); });
+      $$('#fc-count button').forEach(b => b.onclick = () => { count = +b.dataset.v; draw(); });
+      $('#fc-start').onclick = e => { e.target.disabled = true; play(pick()).catch(err => { toast(errMsg(err), 'err'); if ($('#fc-start')) $('#fc-start').disabled = false; }); };
+      draw();
+    };
+
+    async function play(cards) {
+      const Q = {}, ids = [...new Set(cards.map(c => c.item))];
+      const { data, error } = await sb.from('bank_items').select('id, body, image_url, p0:parts->0, p1:parts->1').in('id', ids);
+      if (error) throw error;
+      (data || []).forEach(q => { Q[q.id] = q; });
+      cards = cards.filter(c => Q[c.item]);
+      if (!cards.length) throw new Error('These cards could not be loaded. Try again.');
+      const queue = [...cards], missed = new Set(); let done = 0, open = false;
+      const answer = knew => {
+        const c = queue.shift(), prev = S[c.id], t = today();
+        if (!knew) { missed.add(c.id); queue.push(c); }
+        if (!knew || !prev || prev.due <= t) {   // an early review does not push the card further away
+          const box = knew ? Math.min((prev?.box || 0) + 1, 5) : 0;
+          S[c.id] = { card_id: c.id, item_id: c.item, box, due: dayBefore(t, -CARD_GAP[box]) };
+          saveCard(S[c.id]);
+        }
+        if (knew) done++;
+        open = false; queue.length ? show() : finish();
+      };
+      const show = () => {
+        const c = queue[0], q = Q[c.item], part = q['p' + c.k] || {}, more = c.tags.length - 4;
+        app.innerHTML = `<div class="fc-play">
+          <div class="fc-top"><button type="button" class="btn sm ghost" id="fc-end">✕ Stop</button>
+            <span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${cards.length}" aria-valuenow="${done}"><span style="width:${done / cards.length * 100}%"></span></span><b class="sm">${done} / ${cards.length}</b></div>
+          <section class="card fc-card${open ? ' open' : ''}" id="fc-card">
+            <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="muted sm">${CARD_KIND[c.k][2]} · Chapter ${c.ch}: ${esc(c.name || '')}</span>${missed.has(c.id) ? '<span class="pill">🔁 Again</span>' : ''}</div>
+            <div class="fc-q rich" id="fc-q" tabindex="-1">${renderRich(part.q || c.text)}</div>
+            ${open ? `<div class="qb-answer fc-a"><b>Answer</b><div class="rich">${renderAnswer(part.a || '—')}</div></div>` : '<p class="muted sm fc-hint">Say the answer in your head first.</p>'}
+            ${c.k === 1 && q.body ? `<details class="fc-stem"><summary class="sm">See the stem</summary><div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}</details>` : ''}
+            ${c.tags.length ? `<div class="fc-tags">${c.tags.slice(0, 4).map(t => `<span class="pill source">${esc(t)}</span>`).join(' ')}${more > 0 ? ` <span class="muted sm" title="${esc(c.tags.slice(4).join(', '))}">+${more} more</span>` : ''}</div>` : ''}
+          </section>
+          <div class="fc-btns">${open ? '<button type="button" class="btn lg qb-no" id="fc-no">↺ Again</button><button type="button" class="btn lg qb-yes" id="fc-yes">✓ Knew it</button>'
+            : '<button type="button" class="btn primary lg" id="fc-flip">Flip the card</button>'}</div>
+          <p class="center muted sm fc-keys">Keyboard: <b>Space</b> flips, <b>1</b> Again, <b>2</b> Knew it</p></div>`;
+        if (!open) window.scrollTo(0, 0);
+        $('#fc-q').focus({ preventScroll: true });
+        $('#fc-end').onclick = () => { stop(); done || missed.size ? finish() : setup(); };
+        if (open) { $('#fc-no').onclick = () => answer(false); $('#fc-yes').onclick = () => answer(true); }
+        else {
+          const flip = () => { open = true; show(); };
+          $('#fc-flip').onclick = flip;
+          $('#fc-card').onclick = e => { if (!e.target.closest('details, a, button')) flip(); };
+        }
+      };
+      const keys = e => {
+        if (!$('.fc-play')) return stop();
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('button, a, summary, input, select, dialog') && (e.key === ' ' || e.key === 'Enter')) return;
+        if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); open = true; show(); }
+        else if (open && e.key === '1') answer(false);
+        else if (open && e.key === '2') answer(true);
+      };
+      const stop = () => document.removeEventListener('keydown', keys);
+      const finish = async () => {
+        stop();
+        const seen = cards.filter(c => !queue.includes(c) || missed.has(c.id)), first = seen.filter(c => !missed.has(c.id)).length, pct = seen.length ? Math.round(first / seen.length * 100) : 0;
+        const again = seen.filter(c => missed.has(c.id));
+        app.innerHTML = `<section class="card center fc-end"><div class="empty-pip">${Cute.pip(pct >= 60 ? 'cheer' : 'happy', 92)}</div>
+          <h1>${pct >= 80 ? 'Brilliant memory! 🎉' : pct >= 50 ? 'Good work! 👏' : 'Keep going, it gets easier! 💪'}</h1>
+          <p>You knew <b>${first}</b> of <b>${seen.length}</b> card${seen.length > 1 ? 's' : ''} the first time.</p>
+          <p class="muted sm">Each time you know a card, it waits longer before it comes back.</p>
+          <div class="fc-btns"><button type="button" class="btn lg" id="fc-back">Choose cards</button><button type="button" class="btn primary lg" id="fc-more">Another round →</button></div></section>
+          ${again.length ? `<section class="card"><h2>Look at these again</h2>${again.map(c => `<details class="fc-stem"><summary>${CARD_KIND[c.k][1]}. ${renderRich(c.text, true)}</summary><div class="qb-answer"><div class="rich">${renderAnswer(Q[c.item]['p' + c.k]?.a || '—')}</div></div></details>`).join('')}</section>` : ''}`;
+        window.scrollTo(0, 0);
+        const end = $('.fc-end');
+        $('#fc-back').onclick = setup;
+        $('#fc-more').onclick = e => { e.target.disabled = true; play(pick()).catch(err => { toast(errMsg(err), 'err'); setup(); }); };
+        await cardChain; saved.local = Object.keys(testStore.get('cards', {})).length > 0;
+        if (saved.local && end.isConnected) end.insertAdjacentHTML('beforeend', '<p class="muted sm">Saved on this device only for now.</p>');
+      };
+      document.addEventListener('keydown', keys);
+      show();
+    }
+    setup();
+  }
+  async function fillCardsDue() {
+    const { rows } = await loadCards(), t = dayOf(Date.now()), n = Object.values(rows).filter(r => r.due <= t).length;
+    if (n && $('#fc-due')) $('#fc-due').textContent = `${n} card${n > 1 ? 's' : ''} to review today.`;
+  }
+
   // ---------- student: mock tests and Target Tests, made from the question bank's MCQs ----------
   // A running test is kept on this device, so a refresh or a closed tab loses nothing.
   // Finished tests go to practice_tests; if that fails (no internet, older database) they wait on this device.
@@ -2977,6 +3149,7 @@ Marks: 1, 2, 3, 4
       }
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();
       if (parts[0] === 'exam' && !t) return await viewTakeExam(parts[1]);
+      if (parts[0] === 'cards' && !t) return await viewCards();
       if (parts[0] === 'test' && !t) return await (parts[1] === 'run' ? viewTestRun() : parts[1] === 'result' ? viewTestResult(parts[2]) : viewTests());
       if (parts[0] === 'result') return await viewResult(parts[1], parts[2]);
       location.hash = '#/';
