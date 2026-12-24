@@ -94,3 +94,9 @@ The notes for Chapters 1–13 were typed from guide-book pages. Chapter 14 was w
 - X-rays were discovered in 1895. The 2018 edition of the board textbook prints 1885.
 - The book says the anode of an X-ray tube is usually copper. Medical tubes mostly use tungsten, so the notes only say that the wavelength depends on the anode metal.
 - Extra formulas (echo depth, heart rate from an ECG, X-ray wavelength, isotope left, PET gamma energy, work of the heart) are not in the book's chapter. They use formulas from other chapters.
+
+**Reading note of Chapter 1** (`learn/src/read/ch1.md`: own words, own examples and drawings, in the order of the board textbook)
+- The 2018 edition prints the dimension of velocity as time ÷ distance; it is distance ÷ time.
+- It prints one mole as the atoms in 0.12 kg of carbon-12; the right mass is 0.012 kg. The note gives 6.022 × 10²³ particles.
+- It still defines the kilogram by the cylinder in France. The definition changed in 2019, and the note says so.
+- Years left out because the book and other sources differ: Coulomb's law (book: 1778), radium (1899), Hubble (1924).

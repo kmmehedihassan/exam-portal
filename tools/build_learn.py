@@ -3,6 +3,9 @@
 
   python3 tools/build_learn.py
 
+Also turns the reading notes in learn/src/read/ch<N>.md (optional) into learn/physics-ch<N>-read.json. In those files
+"## 1.1 Title" starts a part, and a box is written as ":::key", ":::ex question" or ":::try question", its text, then ":::".
+
 Writes learn/physics-ch<N>.json (map and quick facts), physics-words.json (vocabulary), physics-formulas.json (formula sheet)
 and physics-index.json (chapter names and counts). A formula or word keeps a student's flashcard memory by its name, so avoid renaming it.
 It stops with a message if a line is written wrongly or a question or word is repeated.
@@ -24,6 +27,31 @@ def math(ch,t):
         if re.search('[ঀ-৿]',m): err(ch,'bangla in math',t)
     out=re.sub(r'\$[^$]+\$','',t)
     if '\\' in out: err(ch,'latex outside $',t)
+def reading(ch,path):   # parts of [kind, text] or [kind, question, text]; returns the parts and the minutes it takes to read
+    parts=[]; box=None; buf=[]
+    def flush():
+        t='\n'.join(buf).strip(); buf.clear()
+        if t: parts[-1]['b'].append(box[:]+[t] if box else ['md',t])
+        elif box: err(ch,'empty box',box)
+    text=open(path,encoding='utf-8').read()
+    for ln in text.split('\n'):
+        ln=ln.rstrip(); m=re.match(r'## (\S+) (.+)',ln); b=re.match(r':::(key|ex|try)\b ?(.*)$',ln)
+        if m and not box:
+            if parts: flush()
+            parts.append({'n':m[1],'t':m[2],'b':[]}); continue
+        if b:
+            if box: err(ch,'box inside box',ln)
+            flush(); box=[b[1]]+([b[2]] if b[1]!='key' else [])
+            if b[1]!='key' and not b[2]: err(ch,'box without a question',ln)
+            math(ch,b[2]); continue
+        if ln==':::': flush(); box=None; continue
+        if ln.startswith(':::') or m: err(ch,'reading',ln)
+        math(ch,ln.replace('$$','$')); buf.append(ln)
+    if box: err(ch,'box not closed',box)
+    flush()
+    for u in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text):
+        if not os.path.exists(os.path.join(os.path.dirname(O.rstrip('/')),u)): err(ch,'no picture',u)
+    return parts,max(1,round(len(text.split())/150))
 for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')):
     d={'title':'','quiz':[],'formulas':[],'practice':[],'map':[],'gloss':[]}; sec=None; stack=[]
     for ln in open(S+f'ch{ch}.txt',encoding='utf-8'):
@@ -67,6 +95,8 @@ for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')
     words[ch]=d.pop('gloss'); main=d.pop('formulas'); sheet[ch]=main+d.pop('practice')   # practice formulas have 'use'
     index.append({'no':ch,'name':d['title'],'facts':sum(len(s['q']) for s in d['quiz']),'formulas':len(sheet[ch]),'words':len(words[ch])})
     files[f'physics-ch{ch}.json']=d
+    if os.path.exists(S+f'read/ch{ch}.md'):
+        parts,index[-1]['read']=reading(ch,S+f'read/ch{ch}.md'); files[f'physics-ch{ch}-read.json']={'title':d['title'],'parts':parts}
 if bad: sys.exit(f'{bad} problems, nothing written')
 files.update({'physics-words.json':words,'physics-formulas.json':sheet,'physics-index.json':index})
 for n,d in files.items(): json.dump(d,open(O+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
