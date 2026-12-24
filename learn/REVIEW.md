@@ -129,3 +129,6 @@ Book mistakes that the notes do not repeat:
 - **Ch 13:** ENIAC is given 1,800 vacuum tubes. It had about 18,000.
 - **Ch 13:** AM is described as changing the receiver wave's height (গ্রাহক). It is the carrier wave (বাহক).
 - **Ch 14:** X-rays are dated 1885. Röntgen found them in 1895. Two sections are both numbered 14.4.5.
+
+## To check: how long an image stays in the eye (Chapter 9)
+The reading note says about 0.03 s. One bank MCQ has 0.1 sec as its answer. The note now gives both. A teacher should confirm which one to keep.
