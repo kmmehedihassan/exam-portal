@@ -44,9 +44,10 @@
   const topicName = t => TOPIC[t] || t;
 
   // how much is solved, for MCQ, short and CQ separately: "MCQ 20/263" with a thin bar each. The same small row wherever a student's work is shown
-  const solvedBars = (items, isTried) => `<span class="sv">${[['mcq', 'MCQ'], ['short', L('সংক্ষিপ্ত', 'Short')], ['cq', L('সৃজনশীল', 'CQ')]].map(([t, name]) => {
-    const all = items.filter(q => (q.qtype || 'mcq') === t), n = all.filter(isTried).length; if (!all.length) return '';
-    return `<span class="sv-i sv-${t}" title="${L(`${name}: ${all.length}টির ${n}টি সমাধান`, `${name}: ${n} of ${all.length} solved`)}"><small>${name} <span><b>${n.toLocaleString('en')}</b>/${all.length.toLocaleString('en')}</span></small><span class="meter" aria-hidden="true"><span style="width:${n ? Math.max(n / all.length * 100, 4).toFixed(1) : 0}%"></span></span></span>`; }).join('')}</span>`;
+  const typeBars = (counts, names = { mcq: 'MCQ', short: L('সংক্ষিপ্ত', 'Short'), cq: L('সৃজনশীল', 'CQ') }, bn = lang() === 'bn') => `<span class="sv">${['mcq', 'short', 'cq'].filter(t => counts[t] && counts[t][1]).map(t => { const [n, all] = counts[t];
+    return `<span class="sv-i sv-${t}" title="${bn ? `${names[t]}: ${all}টির ${n}টি সমাধান` : `${names[t]}: ${n} of ${all} solved`}"><small>${names[t]} <span><b>${n.toLocaleString('en')}</b>/${all.toLocaleString('en')}</span></small><span class="meter" aria-hidden="true"><span style="width:${n ? Math.max(n / all * 100, 4).toFixed(1) : 0}%"></span></span></span>`; }).join('')}</span>`;
+  const solvedBars = (items, isTried) => { const c = {};
+    items.forEach(q => { const e = c[q.qtype || 'mcq'] ||= [0, 0]; e[1]++; if (isTried(q)) e[0]++; }); return typeBars(c); };
 
   function init(ctx) {
     const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
@@ -375,5 +376,5 @@
   }
   const boardName = b => BOARD[b] || b;
   const board = x => (x.b === 'All boards' ? 'সকল বোর্ড' : boardName(x.b) + ' বোর্ড') + (x.y ? ' ' + x.y : '');
-  window.Student = { solvedBars, init, L, lang, board, boardName, topicName };
+  window.Student = { solvedBars, typeBars, init, L, lang, board, boardName, topicName };
 })();

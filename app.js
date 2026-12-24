@@ -518,8 +518,9 @@
 
   // ---- Students: who practises, who needs help ----
   async function viewStudents() {
-    const [st, act, ch] = await Promise.all([sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
-      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name').order('id'))]);
+    const [st, act, ch, ty] = await Promise.all([sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
+      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, qtype').order('id')),
+      fetchAll(() => sb.rpc('bank_student_types').order('student_id').order('qtype'))]);
     if (st.error) { app.innerHTML = `<h1 class="st-h">Students</h1><div class="card"><p>${esc(/function|schema cache/i.test(st.error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(st.error))}</p></div>`; return; }
     const rows = st.data || [], WEEK = 7 * 864e5;
     const chap = {}; (ch.data || []).forEach(c => { chap[c.subject + '/' + c.chapter_no] ||= c; });
@@ -532,10 +533,18 @@
     const SORT = { most: ['Most practised', (a, b) => b.practised - a.practised], worst: ['Lowest score', (a, b) => (acc(a) ?? 101) - (acc(b) ?? 101)], recent: ['Last active', (a, b) => new Date(b.last_active || 0) - new Date(a.last_active || 0)],
       roll: ['Roll', (a, b) => String(a.roll || '~').localeCompare(String(b.roll || '~'), 'bn', { numeric: true })], name: ['Name', () => 0] };
     let show = 'all', sort = 'most', q = '';
+    // MCQ, short and CQ counted separately, for each student and for the class (needs add_solved_by_type.sql)
+    const KINDS = { mcq: 'MCQ', short: 'Short', cq: 'CQ' }, inBank = {}, byStu = {}, klass = {};
+    (ch.data || []).forEach(x => { const t = bankType(x); inBank[t] = (inBank[t] || 0) + 1; });
+    (ty.data || []).forEach(x => { (byStu[x.student_id] ||= {})[x.qtype] = x; const k = klass[x.qtype] ||= { answers: 0, correct: 0 }; k.answers += x.answers; k.correct += x.correct; });
+    const kinds = Object.keys(KINDS).filter(t => inBank[t]), pc = e => Math.round(e.correct / e.answers * 100);
+    const bars = r => !ty.error && r.practised ? window.Student.typeBars(Object.fromEntries(kinds.map(t => [t, [(byStu[r.student_id]?.[t] || {}).answers || 0, inBank[t]]])), KINDS, false) : '';
     const active = rows.filter(r => r.practised).length, answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
     app.innerHTML = `<h1 class="st-h">Students</h1>
       ${!rows.length ? `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No students have joined yet. Share the link of this website with your class.</p></div>` : `
       <p class="muted te-sum"><b>${active}</b> of ${rows.length} have practised · <b>${answers}</b> answers${answers ? ` · <b>${Math.round(right / answers * 100)}%</b> right` : ''}</p>
+      ${ty.error ? '<p class="muted sm">To see MCQ, short and CQ separately, run supabase/add_solved_by_type.sql once in the Supabase SQL Editor.</p>'
+        : answers ? `<div class="te-kinds">${kinds.map(t => { const e = klass[t]; return `<div class="card sv-${t}"><small><i class="sv-dot"></i>${KINDS[t]}</small><b>${(e ? e.answers : 0).toLocaleString('en')} <span>solved</span></b><small class="muted">${e ? `${pc(e)}% right` : 'None yet'}</small></div>`; }).join('')}</div>` : ''}
       ${acts.length ? `<section class="card te-chs"><h2>What the class gets wrong</h2><p class="muted sm">Open a chapter to see the most-missed questions and put them in an exam.</p>
         <div class="st-chips">${acts.map(a => `<a class="st-chip" href="#/bank/${encodeURIComponent(a.subject)}/${a.chapter_no}/students" title="${esc((chap[a.subject + '/' + a.chapter_no] || {}).chapter_name || '')}: ${plural(a.students, 'student')}, ${plural(a.answers, 'answer')}">${new Set(acts.map(x => x.subject)).size > 1 ? esc(a.subject) + ' ' : ''}Chapter ${a.chapter_no} <b>${plural(a.students, 'student')}</b></a>`).join('')}</div></section>` : ''}
       <div class="st-chips te-show" role="group" aria-label="Show">${Object.entries(SHOW).map(([k, [l, f]]) => `<button type="button" class="st-chip" data-show="${k}">${l} <b>${rows.filter(f).length}</b></button>`).join('')}</div>
@@ -546,9 +555,9 @@
       $$('[data-show]').forEach(b => { b.classList.toggle('on', b.dataset.show === show); b.setAttribute('aria-pressed', b.dataset.show === show); });
       const l = rows.filter(SHOW[show][1]).filter(r => !q || [r.full_name, r.username, r.roll].join(' ').toLowerCase().includes(q)).sort((a, b) => SORT[sort][1](a, b) || (a.full_name || '').localeCompare(b.full_name || ''));
       $('#stu-list').innerHTML = l.map(r => { const p = acc(r), w = weak(r);
-        return `<details><summary><span class="te-who"><b>${esc(r.full_name || r.username || 'Student')}</b><small class="muted">${r.roll ? `Roll ${esc(r.roll)} · ` : ''}${seen(r.last_active)}</small></span>
+        return `<details><summary><span class="te-who"><b>${esc(r.full_name || r.username || 'Student')}</b><small class="muted">${r.roll ? `Roll ${esc(r.roll)} · ` : ''}${seen(r.last_active)}</small></span>${bars(r)}
             <span class="te-score">${p == null ? '<span class="muted">–</span>' : `<span class="sp-acc ${cls(p)}">${p}%</span><small class="muted">${plural(r.practised, 'answer')}</small>`}</span></summary>
-          <div class="te-det">${r.username ? `<p class="muted sm">@${esc(r.username)}</p>` : ''}${w.length ? `<p class="sm"><b>Weakest topics first</b></p>${w.map(([t, tp, n]) => `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${cls(tp)}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`).join('')}`
+          <div class="te-det">${r.username ? `<p class="muted sm">@${esc(r.username)}</p>` : ''}${byStu[r.student_id] ? `<p class="sm"><b>Right answers by type</b></p>${kinds.filter(t => byStu[r.student_id][t]).map(t => { const e = byStu[r.student_id][t], tp = pc(e); return `<div class="sp-topic"><span>${KINDS[t]}</span><span class="meter"><span class="${cls(tp)}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${e.answers}</span></span></div>`; }).join('')}` : ''}${w.length ? `<p class="sm"><b>Weakest topics first</b></p>${w.map(([t, tp, n]) => `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${cls(tp)}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`).join('')}`
             : `<p class="muted sm">${r.practised ? 'Too few answers yet to see topics.' : 'Has not practised yet.'}</p>`}</div></details>`; }).join('') || '<p class="muted center">No student here.</p>'; };
     $$('[data-show]').forEach(b => b.onclick = () => { show = b.dataset.show; draw(); });
     $('#stu-q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
