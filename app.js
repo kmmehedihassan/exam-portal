@@ -214,6 +214,8 @@
   }
 
   const ICONS = {
+    learn: '<path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2z"/><path d="M12 6.5v13"/>',
+    sigma: '<path d="M18 7V4H6l7 8-7 8h12v-3"/>',
     cards: '<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -237,16 +239,16 @@
     $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
     if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
-    const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank'], ['#/cards', 'cards', 'Cards'], ['#/t/bank', 'layers', 'My questions']]
-                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice'], ['#/cards', 'cards', 'Cards'], ['#/test', 'target', 'Tests']];
-    const on = href => href === '#/bank' || href === '#/test' || href === '#/cards' ? h.startsWith(href) || (href === '#/bank' && h.startsWith('#/learn'))
+    const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank', 'Bank'], ['#/learn', 'learn', 'Learn'], ['#/formulas', 'sigma', 'Formulas'], ['#/cards', 'cards', 'Cards'], ['#/t/bank', 'layers', 'My questions', 'Mine']]
+                    : [['#/s', 'home', 'Home'], ['#/learn', 'learn', 'Learn'], ['#/formulas', 'sigma', 'Formulas'], ['#/bank', 'book', 'Practice'], ['#/cards', 'cards', 'Cards'], ['#/test', 'target', 'Tests']];
+    const on = href => ['#/bank', '#/test', '#/cards', '#/learn', '#/formulas'].includes(href) ? h.startsWith(href)
       : href === '#/t/bank' ? h.startsWith('#/t/bank')
       : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis|reports)/.test(h) || h.startsWith('#/result'))
       : (h === '#/' || h === '#/s' || /^#\/(exam|result|daily|board)/.test(h));
-    const links = items.map(([href, ic, label]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></a>`).join('');
-    side.innerHTML = `<div class="nav-h">Menu</div>${links}
+    const links = short => items.map(([href, ic, label, few]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}${short && few ? ` aria-label="${label}"` : ''}>${icon(ic)}<span>${short && few || label}</span></a>`).join('');
+    side.innerHTML = `<div class="nav-h">Menu</div>${links(false)}
       <div class="side-tip"><b>${t ? 'Tip' : 'Keep going! 🔥'}</b>${t ? 'Copy questions from the question bank straight into a new exam.' : 'A few questions every day builds a streak and makes exams easier.'}</div>`;
-    tabbar.innerHTML = links;
+    tabbar.innerHTML = links(true);
   }
 
   function viewLogin() {
@@ -1355,7 +1357,7 @@ Marks: 1, 2, 3, 4
       ${resumeCard()}
       <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
         <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a>
-        <a class="card pt-mode" href="#/cards"><span class="pt-ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><small id="fc-due">Remember ক, খ and শব্দকোষ.</small></span></a></div>
+        <a class="card pt-mode" href="#/cards"><span class="pt-ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><small id="fc-due">Remember ক, খ, words and formulas.</small></span></a></div>
 
       <section id="practice" hidden></section>
 
@@ -2086,7 +2088,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '3';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '4';
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
   const learnHref = (subject, ch) => `#/learn/${encodeURIComponent(subject)}/${ch}`;
   const noteFile = name => fetch(`learn/${name}.json?v=${NOTES_VER}`).then(r => { if (!r.ok) throw new Error('Could not load the notes. Check your internet and try again.'); return r.json(); });
@@ -2094,40 +2096,106 @@ Marks: 1, 2, 3, 4
     const m = /^([^$]*?): (.+)$/.exec(text);
     return `<li><span class="ln-node"><b>${renderRich(m ? m[1] : text, true)}</b>${m ? `<small>${renderRich(m[2], true)}</small>` : ''}</span>${kids.length ? `<ul>${kids.map(mapNode).join('')}</ul>` : ''}</li>`;
   };
+  // the body of one formula: the formula itself, what its letters mean, and when to use it. Also the back of a formula card.
+  const formulaBody = f => `<div class="ln-tex">${renderRich('$$' + f.tex + '$$', true)}</div>
+        <dl class="ln-sym">${f.sym.map(([a, b]) => `<div><dt>${renderRich(a.includes('_') && !a.includes('$') ? `$${a}$` : a, true)}</dt><dd>${renderRich(b, true)}</dd></div>`).join('')}</dl>${f.use ? `<p class="ln-use"><span aria-hidden="true">💡</span> <span>${renderRich(f.use, true)}</span></p>` : ''}`;
+  const formulaHref = (subject, ch) => `#/formulas/${encodeURIComponent(subject)}/${ch}`;
+  const cardsHref = (subject, ch, kind) => `#/cards?${ch ? `ch=${encodeURIComponent(subject + '/' + ch)}&` : ''}kind=${kind}`;
+  const press = (sel, val) => $$(sel).forEach(b => { const on = b.dataset.v === String(val); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+
+  // Learn: every chapter's notes
+  async function viewLearnHome() {
+    const subs = await Promise.all(Object.keys(NOTES).map(async sub => [sub, await noteFile(sub.toLowerCase() + '-index')]));
+    const all = subs.flatMap(([sub, L]) => L.map(c => ({ ...c, sub }))), sum = k => all.reduce((x, c) => x + c[k], 0);
+    const last = testStore.get('lastLearn', null), now = last && all.find(c => c.sub === last.sub && c.no === last.no);
+    app.innerHTML = `
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read a little every day 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn</span>
+        <h1>📖 Chapter notes</h1><p>Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.</p></div></div>
+        <div class="qb-hero-stats"><div><b>${all.length}</b><span>chapters</span></div><div><b>${sum('facts')}</b><span>quick facts</span></div><div><b>${sum('words')}</b><span>words</span></div></div></section>
+      ${now ? `<a class="card ln-cont" href="${learnHref(now.sub, now.no)}"><span class="pt-ic" aria-hidden="true">🔖</span><span><small class="muted">Continue reading</small><b>Chapter ${now.no}: ${esc(now.name)}</b></span><span class="ln-arrow" aria-hidden="true">→</span></a>` : ''}
+      <div class="qb-chapters">${all.map(c => `<a class="card qb-ch has-cover ln-ch" href="${learnHref(c.sub, c.no)}">
+          ${coverOf(c.sub, c.no) ? coverPic(c.sub, c.no, 'class="qb-ch-cover" alt="" loading="lazy"') : ''}
+          <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.no}</span><div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.sub)} · Chapter ${c.no}</span><b class="qb-ch-name">${esc(c.name)}</b></div></div>
+          <div class="qb-ch-types"><span class="qb-type-chip"><b>${c.facts}</b> quick facts</span><span class="qb-type-chip"><b>${c.words}</b> words</span></div>
+          <span class="qb-ch-cta">Read the notes <span aria-hidden="true">→</span></span></a>`).join('')}</div>`;
+    window.scrollTo(0, 0);
+  }
+
+  // Learn: one chapter's map, quick facts and words
   async function viewLearn(subject, ch) {
     ch = Number(ch);
-    const teacher = me.role === 'teacher', bank = `#/bank/${encodeURIComponent(subject || '')}/${ch}`, chq = encodeURIComponent(subject + '/' + ch);
-    if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no notes for this chapter yet.</p></div>`; return; }
-    const [d, { data: nm }] = await Promise.all([noteFile(`${subject.toLowerCase()}-ch${ch}`), sb.from('bank_items').select('chapter_name').eq('subject', subject).eq('chapter_no', ch).limit(1)]);
-    const name = nm?.[0]?.chapter_name || 'Chapter ' + ch, nQ = d.quiz.reduce((x, q) => x + q.q.length, 0);
-    const TABS = [['map', '🗺️', 'Chapter map'], ['facts', '⚡', 'Quick facts'], ['formulas', '🧮', 'Formulas']];
-    const want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+    const teacher = me.role === 'teacher', bank = `#/bank/${encodeURIComponent(subject)}/${ch}`, want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+    if (want === 'formulas') { location.replace(formulaHref(subject, ch)); return; }   // links from before the formula page
+    if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← All chapters</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no notes for this chapter yet.</p></div>`; return; }
+    const low = subject.toLowerCase(), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
+    const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
+    const TABS = [['map', '🗺️', 'Chapter map'], ['facts', '⚡', 'Quick facts'], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : 'map', hide = false;
-    app.innerHTML = `<p class="back-row"><a class="back" href="${bank}">← Chapter ${ch}</a></p>
+    testStore.set('lastLearn', { sub: subject, no: ch });
+    app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← All chapters</a></p>
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read first, then practise 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn · Chapter ${ch}</span>
-        <h1>${esc(name)}</h1><p>See the whole chapter at a glance, learn the quick facts MCQs are made from, and check the formulas.</p></div></div>
-        <div class="qb-hero-stats"><div><b>${nQ}</b><span>quick facts</span></div><div><b>${d.formulas.length + (d.practice || []).length}</b><span>formulas</span></div><div><b>${d.words}</b><span>words</span></div></div></section>
+        <h1>${esc(d.title)}</h1><p>See the whole chapter at a glance, learn the quick facts MCQs are made from, and know the words.</p></div></div>
+        <div class="qb-hero-stats"><div><b>${info.facts}</b><span>quick facts</span></div><div><b>${words.length}</b><span>words</span></div><div><a href="${formulaHref(subject, ch)}"><b>${info.formulas}</b><span>formulas →</span></a></div></div></section>
       <div class="seg ln-tabs" id="ln-tabs" role="group" aria-label="Notes">${TABS.map(([k, ic, l]) => `<button type="button" data-v="${k}"><i aria-hidden="true">${ic}</i> ${l}</button>`).join('')}</div>
       <div id="ln-body"></div>
-      <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : 'Ready to practise?'}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : 'Remember the words first, then answer the MCQs.'}</p></div>
-        <div class="ln-go"><a class="btn" href="#/cards?ch=${chq}&kind=2">🃏 শব্দকোষ cards</a><a class="btn primary" href="${bank}">${teacher ? 'Open the questions' : 'Practise the MCQs'} →</a></div></section>`;
-    const body = $('#ln-body');
+      <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : 'What next?'}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : 'Learn the formulas, remember the words, then answer the MCQs.'}</p></div>
+        <div class="ln-go"><a class="btn" href="${formulaHref(subject, ch)}">🧮 Formulas</a><a class="btn" href="${cardsHref(subject, ch, 2)}">🃏 শব্দকোষ cards</a><a class="btn primary" href="${bank}">${teacher ? 'Open the questions' : 'Practise the MCQs'} →</a></div></section>
+      <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← Chapter ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">Chapter ${next.no} →</a>` : ''}</nav>`;
+    const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? '👁 Show answers' : '🙈 Hide answers and test yourself'}</button>`;
+    const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">Show answer</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
     const show = () => {
-      $$('#ln-tabs button').forEach(b => { const on = b.dataset.v === tab; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-      if (tab === 'map') body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`;
-      else if (tab === 'formulas') body.innerHTML = [['Main formulas', 'Learn these first.', d.formulas], ['From the questions', 'Formulas the CQ, MCQ and short-question answers use, and when to use each one.', d.practice || []]].filter(g => g[2].length).map(([h, note, L]) => `<div class="ln-fh"><h2>${h} <small class="muted">${L.length}</small></h2><p class="muted sm">${note}</p></div><div class="ln-forms">${L.map(f => `<section class="card ln-form"><h3>${renderRich(f.name, true)}</h3><div class="ln-tex">${renderRich('$$' + f.tex + '$$', true)}</div>
-        <dl>${f.sym.map(([a, b]) => `<div><dt>${renderRich(a.includes('_') && !a.includes('$') ? `$${a}$` : a, true)}</dt><dd>${renderRich(b, true)}</dd></div>`).join('')}</dl>${f.use ? `<p class="ln-use"><span aria-hidden="true">💡</span> <span>${renderRich(f.use, true)}</span></p>` : ''}</section>`).join('')}</div>`).join('');
-      else {
-        body.innerHTML = `<div class="ln-bar"><label class="ln-jump sm">Go to <select id="ln-jump"><option value="">Choose a section</option>${d.quiz.map((q, i) => `<option value="${i}">${esc(q.n + ' ' + q.t)}</option>`).join('')}</select></label>
-          <button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? '👁 Show answers' : '🙈 Hide answers and test yourself'}</button></div>
+      press('#ln-tabs button', tab);
+      if (tab === 'map') { body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`; return; }
+      body.innerHTML = tab === 'words' ? `<div class="ln-bar"><span class="muted sm">${words.length} words to know</span>${hideBtn()}</div>
+          <section class="card ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`
+        : `<div class="ln-bar"><label class="ln-jump sm">Go to <select id="ln-jump"><option value="">Choose a section</option>${d.quiz.map((q, i) => `<option value="${i}">${esc(q.n + ' ' + q.t)}</option>`).join('')}</select></label>${hideBtn()}</div>
           ${d.quiz.map((q, i) => `<section class="card ln-sec" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${renderRich(q.t, true)} <small class="muted">${q.q.length}</small></h2>
-            <ol>${q.q.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">Show answer</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`}</li>`).join('')}</ol></section>`).join('')}`;
-        $('#ln-jump').onchange = e => { if (e.target.value !== '') $('#ln-' + e.target.value).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }); };
-        $('#ln-hide').onclick = () => { hide = !hide; show(); $('#ln-hide').focus(); };
-        $$('button.ln-ans').forEach(b => b.onclick = () => { const x = document.createElement('b'); x.className = 'ln-ans'; x.tabIndex = -1; x.innerHTML = renderRich(b.dataset.a, true); b.replaceWith(x); x.focus({ preventScroll: true }); });
-      }
+            <ol>${q.q.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`).join('')}`;
+      if ($('#ln-jump')) $('#ln-jump').onchange = e => { if (e.target.value !== '') $('#ln-' + e.target.value).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }); };
+      $('#ln-hide').onclick = () => { hide = !hide; show(); $('#ln-hide').focus(); };
+      $$('button.ln-ans').forEach(b => b.onclick = () => { const x = document.createElement('b'); x.className = 'ln-ans'; x.tabIndex = -1; x.innerHTML = renderRich(b.dataset.a, true); b.replaceWith(x); x.focus({ preventScroll: true }); });
     };
     $$('#ln-tabs button').forEach(b => b.onclick = () => { tab = b.dataset.v; show(); });
+    show(); window.scrollTo(0, 0);
+  }
+
+  // Formulas: one sheet for the whole book, by chapter or by search
+  async function viewFormulas(subject, ch) {
+    const sub = NOTES[subject] ? subject : Object.keys(NOTES)[0], low = sub.toLowerCase();
+    const [sheet, index] = await Promise.all([noteFile(low + '-formulas'), noteFile(low + '-index')]);
+    const nameOf = Object.fromEntries(index.map(c => [c.no, c.name])), total = index.reduce((x, c) => x + c.formulas, 0);
+    let at = ch === 'all' ? 'all' : hasNotes(sub, ch) ? +ch : testStore.get('lastFormula', index[0].no), find = '', hide = false;
+    const flat = t => String(t).normalize('NFC').toLowerCase().replace(/\\(frac|sqrt|left|right|text|quad|times|begin|end)|[\s${}\\_^,;()]/g, '');
+    const bag = {}; index.forEach(c => { bag[c.no] = sheet[c.no].map(f => flat([f.name, f.tex, f.use || '', ...f.sym.flat()].join('|'))); });
+    app.innerHTML = `
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', 'Write each one three times ✍️', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(sub)}</span>
+        <h1>🧮 Formulas</h1><p>Every formula in one place: what each letter means and when to use it.</p></div></div>
+        <div class="qb-hero-stats"><div><b>${total}</b><span>formulas</span></div><div><b>${index.length}</b><span>chapters</span></div></div></section>
+      <section class="card fm-bar"><label class="fm-find"><span class="vh">Search all formulas</span><input type="search" id="fm-q" placeholder="Search all chapters: বেগ, চাপ, F = ma…" autocomplete="off"></label>
+        <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter">${index.map(c => `<button type="button" data-v="${c.no}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}<button type="button" data-v="all">All</button></div></section>
+      <div id="fm-body" aria-live="polite"></div>`;
+    const body = $('#fm-body');
+    const cards = L => `<div class="ln-forms">${L.map(f => `<section class="card ln-form"><h3>${renderRich(f.name, true)}</h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">Show formula</button>` : formulaBody(f)}</section>`).join('')}</div>`;
+    const list = no => sheet[no].map((f, i) => ({ ...f, id: no + ':' + i }));
+    const show = () => {
+      const want = flat(find), hits = want ? index.map(c => [c.no, list(c.no).filter((f, i) => bag[c.no][i].includes(want))]).filter(x => x[1].length) : null, n = hits && hits.reduce((x, h) => x + h[1].length, 0);
+      press('#fm-chs button', hits ? '' : at);
+      const chosen = hits || at === 'all' ? null : at;
+      const head = hits ? `<div><h2>${n ? `${n} formula${n > 1 ? 's' : ''} found` : 'No formula found'}</h2><p class="muted sm">${n ? 'From all chapters.' : 'Try a shorter word, or one letter of the formula.'}</p></div>`
+        : `<div><h2>${chosen ? `Chapter ${chosen}: ${esc(nameOf[chosen])}` : 'All chapters'}</h2><p class="muted sm">${chosen ? sheet[chosen].length : total} formulas</p></div>`;
+      const groups = hits ? hits.map(([no, L]) => [`Chapter ${no}: ${nameOf[no]}`, '', L]) : chosen ? [['Main formulas', 'Learn these first.', list(chosen).filter(f => !f.use)], ['From the questions', 'Formulas the CQ, MCQ and short-question answers use.', list(chosen).filter(f => f.use)]]
+        : index.map(c => [`Chapter ${c.no}: ${c.name}`, '', list(c.no)]);
+      body.innerHTML = `<div class="fm-head">${head}${hits && !n ? '' : `<div class="ln-go"><button type="button" class="btn sm" id="fm-hide" aria-pressed="${hide}">${hide ? '👁 Show formulas' : '🙈 Hide formulas and test yourself'}</button>${hits ? '' : `<a class="btn sm primary" href="${cardsHref(sub, chosen, 3)}">🃏 Formula cards</a>`}</div>`}</div>
+        ${groups.filter(g => g[2].length).map(([h, note, L]) => `<div class="ln-fh"><h3>${esc(h)} <small class="muted">${L.length}</small></h3>${note ? `<p class="muted sm">${note}</p>` : ''}</div>${cards(L)}`).join('')}
+        ${chosen ? `<div class="ln-pn"><a class="btn ghost" href="${learnHref(sub, chosen)}">📖 Chapter notes</a><a class="btn ghost" href="#/bank/${encodeURIComponent(sub)}/${chosen}">Practise this chapter →</a></div>` : ''}`;
+      if ($('#fm-hide')) $('#fm-hide').onclick = () => { hide = !hide; show(); $('#fm-hide').focus({ preventScroll: true }); };
+      $$('.fm-show').forEach(b => b.onclick = () => { const [no, i] = b.dataset.f.split(':'), x = document.createElement('div'); x.tabIndex = -1; x.className = 'fm-open'; x.innerHTML = formulaBody(sheet[no][i]); b.replaceWith(x); x.focus({ preventScroll: true }); });
+    };
+    let wait; $('#fm-q').oninput = e => { clearTimeout(wait); wait = setTimeout(() => { if (!body.isConnected) return; find = e.target.value; show(); }, 180); };
+    $$('#fm-chs button').forEach(b => b.onclick = () => {
+      at = b.dataset.v === 'all' ? 'all' : +b.dataset.v; find = ''; $('#fm-q').value = ''; clearTimeout(wait); testStore.set('lastFormula', at);
+      history.replaceState(null, '', formulaHref(sub, at)); show();   // a reload or the back button returns to this chapter
+    });
     show(); window.scrollTo(0, 0);
   }
 
@@ -2251,7 +2319,7 @@ Marks: 1, 2, 3, 4
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && hasNotes(subject, chNo) ? ` <a class="btn sm" href="${learnHref(subject, chNo)}">📖 Notes</a>` : ''}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && hasNotes(subject, chNo) ? ` <a class="btn sm" href="${learnHref(subject, chNo)}">📖 Notes</a> <a class="btn sm" href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
       ${teacher ? '' : `${resumeCard()}<section class="card cp" id="cp"></section>`}
@@ -2270,7 +2338,7 @@ Marks: 1, 2, 3, 4
       ${teacher ? `<div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
       ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
-        ${hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 Learn</a>` : ''}
+        ${hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 Learn</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}
         <button type="button" data-qt="">All <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
         <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
@@ -2827,14 +2895,14 @@ Marks: 1, 2, 3, 4
     draw();
   }
 
-  // ---------- flashcards from the ক and খ parts of creative questions, and the chapter's words (শব্দকোষ) ----------
-  // A word has no question of its own in the bank. Its row in flash_cards points to the chapter's first creative question,
+  // ---------- flashcards: the ক and খ parts of creative questions, the chapter's words (শব্দকোষ) and its formulas ----------
+  // A word or a formula has no question of its own in the bank. Its row in flash_cards points to the chapter's first creative question,
   // because that column has to name a bank question; it also makes the card count in the chapter's Learn step.
   // The same question asked by several boards or schools is one card. "Knew it" moves a card to a later day, "Again" brings it back.
   const CARD_GAP = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
-  const CARD_KIND = [['0', 'ক', 'Knowledge'], ['1', 'খ', 'Understanding'], ['2', '📖', 'শব্দকোষ']];
+  const CARD_KIND = [['0', 'ক', 'Knowledge'], ['1', 'খ', 'Understanding'], ['2', '📖', 'শব্দকোষ'], ['3', '🧮', 'Formula']];
   const bareTerm = s => cardKey(s).replace(/(কাকেবলে|বলতেকী(বোঝায়|বোঝ|বুঝায়|বুঝ)|এরসংজ্ঞাদাও|সংজ্ঞাদাও|কী|কি)$/, '');
-  const weave = (a, b) => { const out = [], x = [...a], y = [...b]; while (x.length || y.length) out.push(...x.splice(0, 2), ...y.splice(0, 1)); return out; };   // a word after every two questions
+  const weave = (a, b) => { const out = [], x = [...a], y = [...b]; while (x.length || y.length) out.push(...x.splice(0, 2), ...y.splice(0, 1)); return out; };   // a word or formula after every two questions
   const cardKey = s => String(s || '').normalize('NFC').replace(/[\s।?？'"‘’“”]+/g, '').replace(/[-–—:.,;]+$/, '');
   const sameRow = (a, b) => a && b && a.box === b.box && a.due === b.due;
   async function loadCards() {   // what this student remembers; answers not sent yet wait on this device
@@ -2862,10 +2930,11 @@ Marks: 1, 2, 3, 4
   async function viewCards() {
     const teacher = me.role === 'teacher', seenNow = new Set();   // teachers look through the cards; nothing is saved for them
     const qp = new URLSearchParams(location.hash.split('?')[1] || '');
-    const [it, saved, , words] = await Promise.all([
+    const [it, saved, , words, sheets] = await Promise.all([
       fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, boards, schools, q0:parts->0->>q, q1:parts->1->>q').eq('qtype', 'cq').order('id')),
       teacher ? { local: false, rows: {} } : loadCards(), teacher ? null : loadToday(),
-      Promise.all(Object.keys(NOTES).map(sub => noteFile(sub.toLowerCase() + '-words').then(w => [sub, w]))).catch(() => [])]);
+      Promise.all(Object.keys(NOTES).map(sub => noteFile(sub.toLowerCase() + '-words').then(w => [sub, w]))).catch(() => []),
+      Promise.all(Object.keys(NOTES).map(sub => noteFile(sub.toLowerCase() + '-formulas').then(w => [sub, w]))).catch(() => [])]);
     if (it.error) throw it.error;
     const S = saved.rows, today = () => dayOf(Date.now()), chKey = c => c.subject + '/' + c.ch;
     const parts = [];
@@ -2879,13 +2948,17 @@ Marks: 1, 2, 3, 4
     words.forEach(([sub, w]) => Object.entries(w).forEach(([ch, list]) => { const q = firstCq[sub + '/' + ch]; if (!q) return;
       list.forEach(([term, a]) => deck.push({ id: `word:${sub}/${ch}:${cardKey(term)}`.slice(0, 120), item: q.item, k: 2, text: term, a, subject: sub, ch: +ch, name: q.name, tags: [],
         twin: asked1.has(`${sub}/${ch}/${bareTerm(term)}`) })); }));   // twin: a ক card already asks this, so a mixed round leaves the word out
+    sheets.forEach(([sub, F]) => Object.entries(F).forEach(([ch, list]) => { const q = firstCq[sub + '/' + ch]; if (!q) return;
+      list.forEach(f => deck.push({ id: `formula:${sub}/${ch}:${cardKey(f.name)}`.slice(0, 120), item: q.item, k: 3, text: f.name, f, subject: sub, ch: +ch, name: q.name, tags: [] })); }));
     const chapters = groupBy(deck, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].ch, name: g[0].name })).sort((a, b) => a.subject.localeCompare(b.subject) || a.no - b.no);
     const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
     if (!sel.size) chapters.forEach(c => sel.add(c.k));
-    let kind = ['0', '1', '2'].includes(qp.get('kind')) ? qp.get('kind') : '', count = 10;
+    let kind = ['0', '1', '2', '3'].includes(qp.get('kind')) ? qp.get('kind') : '', count = 10;
     const isDue = c => S[c.id] && S[c.id].due <= today();
     const pool = () => deck.filter(c => sel.has(chKey(c)) && (kind === '' ? !c.twin || S[c.id] : c.k === +kind));
-    const newOnes = list => { const l = mix(list).sort((a, b) => b.tags.length - a.tags.length); return weave(l.filter(c => c.k < 2), l.filter(c => c.k === 2)); };   // most asked first
+    const newOnes = list => { const l = mix(list).sort((a, b) => b.tags.length - a.tags.length); const w = l.filter(c => c.k === 2), f = l.filter(c => c.k === 3).sort((a, b) => !!a.f.use - !!b.f.use), extra = [];
+      while (w.length || f.length) extra.push(...f.splice(0, 1), ...w.splice(0, 1));
+      return weave(l.filter(c => c.k < 2), extra); };   // most asked questions and main formulas first
     const pick = () => {
       if (teacher) {   // most asked first, then on to the next ones in each round
         let left = pool().filter(c => !seenNow.has(c.id));
@@ -2902,12 +2975,12 @@ Marks: 1, 2, 3, 4
       app.innerHTML = `
         <section class="dash-hero qb-hero">${Cute.sparkles(6)}
           <div class="qb-hero-txt pip-row">${Cute.buddy('think', teacher ? 'Your students revise with these 🃏' : 'What do you remember? 🧠', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${teacher ? 'Student flashcards' : 'Remember more'}</span>
-            <h1>🃏 Flashcards</h1><p>The <b>ক</b> and <b>খ</b> questions of board and school CQs, and the <b>শব্দকোষ</b> of each chapter. ${teacher ? 'These are the cards your students see. Flip one to check its answer.' : 'Think of the answer, flip the card, then say if you knew it.'}</p></div></div></section>
+            <h1>🃏 Flashcards</h1><p>The <b>ক</b> and <b>খ</b> questions of board and school CQs, and the <b>শব্দকোষ</b> and <b>formulas</b> of each chapter. ${teacher ? 'These are the cards your students see. Flip one to check its answer.' : 'Think of the answer, flip the card, then say if you knew it.'}</p></div></div></section>
         ${deck.length ? `<section class="dash-stats fc-stats" id="fc-stats" aria-live="polite"></section>
         <section class="card pt-form">
           <div class="row-between"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="fc-all">Select all</button> · <button type="button" class="linkish sm" id="fc-none">Clear</button></span></div>
           <div class="pt-chs">${chapters.map(c => `<button type="button" class="pt-ch" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
-          <div class="pt-two"><div><h2>Cards</h2><div class="seg" id="fc-kind"><button type="button" data-v="">All</button><button type="button" data-v="0">ক</button><button type="button" data-v="1">খ</button><button type="button" data-v="2">শব্দকোষ</button></div></div>
+          <div class="pt-two"><div><h2>Cards</h2><div class="seg" id="fc-kind"><button type="button" data-v="">All</button><button type="button" data-v="0">ক</button><button type="button" data-v="1">খ</button><button type="button" data-v="2">শব্দকোষ</button><button type="button" data-v="3">Formulas</button></div></div>
             <div><h2>How many</h2><div class="seg" id="fc-count">${[10, 20, 30].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div></div>
           <div class="pt-go"><p id="fc-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="fc-start">Start cards →</button></div>
           ${saved.local ? '<p class="muted sm">What you remember is saved on this device only for now.</p>' : ''}
@@ -2916,13 +2989,13 @@ Marks: 1, 2, 3, 4
       if (!deck.length) return;
       const draw = () => {
         const p = pool(), due = p.filter(isDue).length, fresh = p.filter(c => !S[c.id]).length, well = p.filter(c => S[c.id]?.box >= 3).length;
-        $('#fc-stats').innerHTML = (teacher ? [['📖', p.filter(c => c.k === 0).length, 'ক cards'], ['💡', p.filter(c => c.k === 1).length, 'খ cards'], ['📚', p.filter(c => c.k === 2).length, 'শব্দকোষ cards'], ['🃏', p.length, 'All cards']] : [['🔁', due, 'To review today'], ['✨', fresh, 'New cards'], ['🧠', well, 'Know well'], ['🃏', p.length, 'All cards']])
+        $('#fc-stats').innerHTML = (teacher ? [['📖', p.filter(c => c.k === 0).length, 'ক cards'], ['💡', p.filter(c => c.k === 1).length, 'খ cards'], ['📚', p.filter(c => c.k === 2).length, 'শব্দকোষ cards'], ['🧮', p.filter(c => c.k === 3).length, 'Formula cards']] : [['🔁', due, 'To review today'], ['✨', fresh, 'New cards'], ['🧠', well, 'Know well'], ['🃏', p.length, 'All cards']])
           .map(([ic, n, l]) => `<div class="card fc-stat"><span class="pt-ic sm" aria-hidden="true">${ic}</span><span><b>${n}</b><small>${l}</small></span></div>`).join('');
         $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
         [['#fc-kind', kind], ['#fc-count', count]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
-        const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind === '2' ? '' : ', most asked first';
+        const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind === '2' ? '' : kind === '3' ? ', main ones first' : ', most asked first';
         $('#fc-start').disabled = !n;
-        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? 'There are no cards of this kind for these chapters yet.' : 'Choose at least one chapter.'}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : 'Most asked first'}</span>` : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`
+        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? 'There are no cards of this kind for these chapters yet.' : 'Choose at least one chapter.'}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : kind === '3' ? 'Main formulas first' : 'Most asked first'}</span>` : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`
           : `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">Nothing is due today, so this is extra review.</span>`;
       };
       $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
@@ -2935,13 +3008,14 @@ Marks: 1, 2, 3, 4
     };
 
     async function play(cards) {
-      const Q = {}, ids = [...new Set(cards.filter(c => c.k < 2).map(c => c.item))], partOf = c => c.k === 2 ? { q: c.text, a: c.a } : Q[c.item]?.['p' + c.k] || {};
+      const Q = {}, ids = [...new Set(cards.filter(c => c.k < 2).map(c => c.item))], partOf = c => c.k >= 2 ? { q: c.text, a: c.a } : Q[c.item]?.['p' + c.k] || {};
       const { data, error } = !ids.length ? {} : await sb.from('bank_items').select('id, body, image_url, p0:parts->0, p1:parts->1').in('id', ids);
       if (error) throw error;
       (data || []).forEach(q => { Q[q.id] = q; });
-      cards = cards.filter(c => c.k === 2 || Q[c.item]);
+      cards = cards.filter(c => c.k >= 2 || Q[c.item]);
       if (!cards.length) throw new Error('These cards could not be loaded. Try again.');
       const queue = [...cards], missed = new Set(); let done = 0, open = false;
+      const back = c => c.f ? `<div class="fc-formula">${formulaBody(c.f)}</div>` : `<div class="rich">${renderAnswer(partOf(c).a || '—')}</div>`;
       const answer = knew => {
         if (teacher) { seenNow.add(queue.shift().id); done++; open = false; return queue.length ? show() : finish(); }
         const c = queue.shift(), prev = S[c.id], t = today();
@@ -2962,7 +3036,7 @@ Marks: 1, 2, 3, 4
           <section class="card fc-card${open ? ' open' : ''}" id="fc-card">
             <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="muted sm">${CARD_KIND[c.k][2]} · Chapter ${c.ch}: ${esc(c.name || '')}</span>${missed.has(c.id) ? '<span class="pill">🔁 Again</span>' : ''}</div>
             <div class="fc-q rich" id="fc-q" tabindex="-1">${renderRich(part.q || c.text)}</div>
-            ${open ? `<div class="qb-answer fc-a"><b>Answer</b><div class="rich">${renderAnswer(part.a || '—')}</div></div>` : '' + (teacher ? '' : `<p class="muted sm fc-hint">${c.k === 2 ? 'What does this word mean?' : 'Say the answer in your head first.'}</p>`) + ''}
+            ${open ? `<div class="qb-answer fc-a"><b>Answer</b>${back(c)}</div>` : '' + (teacher ? '' : `<p class="muted sm fc-hint">${c.k === 3 ? 'Write the formula on paper first.' : c.k === 2 ? 'What does this word mean?' : 'Say the answer in your head first.'}</p>`) + ''}
             ${c.k === 1 && q.body ? `<details class="fc-stem"><summary class="sm">See the stem</summary><div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}</details>` : ''}
             ${c.tags.length ? `<div class="fc-tags">${c.tags.slice(0, 4).map(t => `<span class="pill source">${esc(t)}</span>`).join(' ')}${more > 0 ? ` <span class="muted sm" title="${esc(c.tags.slice(4).join(', '))}">+${more} more</span>` : ''}</div>` : ''}
           </section>
@@ -2997,7 +3071,7 @@ Marks: 1, 2, 3, 4
           <p>You knew <b>${first}</b> of <b>${seen.length}</b> card${seen.length > 1 ? 's' : ''} the first time.</p>
           <p class="muted sm">Each time you know a card, it waits longer before it comes back.</p>`}
           <div class="fc-btns"><button type="button" class="btn lg" id="fc-back">Choose cards</button><button type="button" class="btn primary lg" id="fc-more">${teacher ? (left ? 'Next cards →' : 'Start over →') : 'Another round →'}</button></div></section>
-          ${again.length ? `<section class="card"><h2>Look at these again</h2>${again.map(c => `<details class="fc-stem"><summary>${CARD_KIND[c.k][1]}. ${renderRich(c.text, true)}</summary><div class="qb-answer"><div class="rich">${renderAnswer(partOf(c).a || '—')}</div></div></details>`).join('')}</section>` : ''}`;
+          ${again.length ? `<section class="card"><h2>Look at these again</h2>${again.map(c => `<details class="fc-stem"><summary>${CARD_KIND[c.k][1]}. ${renderRich(c.text, true)}</summary><div class="qb-answer">${back(c)}</div></details>`).join('')}</section>` : ''}`;
         window.scrollTo(0, 0);
         const end = $('.fc-end');
         $('#fc-back').onclick = setup;
@@ -3336,7 +3410,8 @@ Marks: 1, 2, 3, 4
       if (parts[0] === 'daily') return await Pub.viewDaily();
       if (parts[0] === 'try') return await Pub.viewTry(parts[1]);
       if (parts[0] === 'board' && !t) return await Pub.viewBoard();
-      if (parts[0] === 'learn') return await viewLearn(parts[1] && decodeURIComponent(parts[1]), parts[2]);
+      if (parts[0] === 'learn') return await (parts[1] ? viewLearn(decodeURIComponent(parts[1]), parts[2]) : viewLearnHome());
+      if (parts[0] === 'formulas') return await viewFormulas(parts[1] && decodeURIComponent(parts[1]), parts[2]);
       if (parts[0] === 'cards') return await viewCards();
       if (parts[0] === 'test' && !t) return await (parts[1] === 'run' ? viewTestRun() : parts[1] === 'result' ? viewTestResult(parts[2]) : viewTests());
       if (parts[0] === 'result') return await viewResult(parts[1], parts[2]);
