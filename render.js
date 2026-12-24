@@ -4,7 +4,7 @@
   const MATH_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g;
 
   // Bump IMG_VER whenever diagrams in samples/ are redrawn, so browsers drop their cached copies.
-  const IMG_VER = '20261224c';
+  const IMG_VER = '20261224d';
   function imgV(u) {
     if (!u || !/^\/?samples\//.test(u) || /[?#]/.test(u)) return u;
     return u + '?v=' + IMG_VER;
@@ -14,6 +14,8 @@
   // Diagrams with a moving version in samples/anim/ (same folder and name, .svg).
   // Used in answers and explanations only; question pictures stay still.
   const MOVING = {
+    ch10: 'SSC-PHY-10-CQ-011-d SSC-PHY-10-CQ-013-d SSC-PHY-10-CQ-054-d SSC-PHY-10-CQ-072-d SSC-PHY-10-CQ-T021-d SSC-PHY-10-CQ-T039-b SSC-PHY-10-SQ-009-a SSC-PHY-10-SQ-073-a SSC-PHY-10-SQ-075-a SSC-PHY-10-SQ-078-a ill-arrester ill-capacitor ill-comb ill-coulomb ill-induct ill-leaves ill-lightning ill-monitor ill-rubglass ill-rubplastic ill-spray ill-truck',
+    ch6: 'SSC-PHY-06-CQ-012-d SSC-PHY-06-CQ-025-d ill-boilevap ill-clothes ill-cooker ill-crack ill-dew ill-fever ill-flask ill-flow ill-gaspressure ill-latent ill-particles ill-pitcher ill-rail ill-regel ill-sag ill-sametemp ill-sweat',
     ch2: 'ill-brake ill-clock ill-fall ill-fan ill-fork ill-moon ill-orbit ill-path ill-pendulum ill-piston ill-spring ill-swing ill-tangent ill-up ill-wheel',
     ch3: 'ill-ballwall ill-bearing ill-boatjump ill-busbrake ill-collision ill-gun ill-parachute ill-rocket',
     ch4: 'ill-bounce ill-energybars ill-fission ill-fusion ill-hydro ill-springhit ill-waterfall',
