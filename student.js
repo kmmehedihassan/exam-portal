@@ -333,25 +333,25 @@
     const NAV = () => [['#/s', 'home', L('আজ', 'Today')], ['#/bank', 'book', L('অনুশীলন', 'Practice')], ['#/revise', 'cards', L('রিভিশন', 'Revision')], ['#/test', 'target', L('পরীক্ষা', 'Tests')]];
     const navOn = (href, h) => href === '#/bank' ? /^#\/(bank|practise)/.test(h) : href === '#/revise' ? /^#\/(revise|learn|formulas|cards)/.test(h) : href === '#/test' ? h.startsWith('#/test') : h === '#/' || h === '' || /^#\/(s$|exam|result|daily|board|try)/.test(h);
     const TOOLS = ['size-btn', 'theme-btn', 'motion-btn'];
-    // text size, colours and animations stay in the top bar for teachers and visitors; for students they live in the profile menu
+    // text size, colours and animations stay in the top bar for visitors; after login they live in the profile menu
     function toolsBack() { const box = document.getElementById('userbox'); [...TOOLS].reverse().forEach(id => { const b = document.getElementById(id); if (b && b.parentElement !== box.parentElement) box.parentElement.prepend(b); }); }
-    function profile(box, logout) {
-      const me = getMe(), name = me.full_name || me.username || '';
+    function profile(box, logout) {   // the menu behind the picture; teachers get a shorter one, in English
+      const L = window.tx, me = getMe(), T = me.role === 'teacher', name = me.full_name || me.username || '';
       box.innerHTML = `<button type="button" class="me-btn" id="me-btn" aria-haspopup="true" aria-expanded="false" aria-controls="me-menu" aria-label="${L('প্রোফাইল ও সেটিংস', 'Profile and settings')}"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span><span class="who-name">${esc(name)}</span></button>
         <div class="me-menu card" id="me-menu" hidden><p class="me-who"><b>${esc(name)}</b><small class="muted">@${esc(me.username)}${me.roll ? ` · ${L('রোল', 'Roll')} ${esc(me.roll)}` : ''}</small></p>
-          <a href="#/daily">📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</a><a href="#/board">🏆 ${L('সাপ্তাহিক বোর্ড', 'Weekly board')}</a>
+          ${T ? '<a href="#/t/reports">⚑ Question reports</a>' : `<a href="#/daily">📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</a><a href="#/board">🏆 ${L('সাপ্তাহিক বোর্ড', 'Weekly board')}</a>
           <button type="button" data-m="invite">👯 ${L('বন্ধুকে জানাও', 'Tell a friend')}</button><button type="button" data-m="day">⏳ ${L('পরীক্ষার তারিখ', 'Exam date')}</button>
           <button type="button" data-m="install" hidden>📲 ${L('ফোনে অ্যাপের মতো রাখো', 'Add to your phone')}</button>
-          <label class="me-goal">🎯 ${L('দিনে কয়টি প্রশ্ন', 'Questions a day')}<select id="me-goal">${DAY_GOALS.map(g => `<option ${g === dayGoal() ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <label class="me-goal">🎯 ${L('দিনে কয়টি প্রশ্ন', 'Questions a day')}<select id="me-goal">${DAY_GOALS.map(g => `<option ${g === dayGoal() ? 'selected' : ''}>${g}</option>`).join('')}</select></label>`}
           <div class="me-tools" role="group" aria-label="${L('চেহারা', 'Look')}"></div><div class="me-tl" aria-hidden="true"><span>${L('লেখা', 'Text')}</span><span>${L('রং', 'Colours')}</span><span>${L('অ্যানিমেশন', 'Motion')}</span></div>
-          <button type="button" data-m="lang" lang="${L('en', 'bn')}">🌐 ${L('English', 'বাংলা')}</button><button type="button" id="logout">${icon('out')} ${L('লগ আউট', 'Log out')}</button></div>`;
+          ${T ? '' : `<button type="button" data-m="lang" lang="${L('en', 'bn')}">🌐 ${L('English', 'বাংলা')}</button>`}<button type="button" id="logout">${icon('out')} ${L('লগ আউট', 'Log out')}</button></div>`;
       const btn = $('#me-btn'), menu = $('#me-menu'), show = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
       TOOLS.forEach(id => { const b = document.getElementById(id); if (b) $('.me-tools', menu).append(b); });
-      btn.onclick = () => { show(menu.hidden); const i = $('[data-m="install"]', menu); i.hidden = !Pub.canInstall(); };
+      btn.onclick = () => { show(menu.hidden); const i = $('[data-m="install"]', menu); if (i) i.hidden = !Pub.canInstall(); };
       menu.onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m; if (e.target.closest('a, [data-m]')) show(false);
         if (m === 'invite') Pub.invite(); if (m === 'install') Pub.install(); if (m === 'day') Pub.setExamDay(examDay(), drawCount);
         if (m === 'lang') { try { localStorage.setItem('lang', JSON.stringify(L('en', 'bn'))); } catch (err) { /* private mode */ } location.reload(); } };
-      $('#me-goal').onchange = async e => { const g = Number(e.target.value); getMe().daily_goal = g; testStore.set('goal', g); fillGoal(); await sb.rpc('set_daily_goal', { p_goal: g }); };   // on an older database the goal stays on this device
+      if (!T) $('#me-goal').onchange = async e => { const g = Number(e.target.value); getMe().daily_goal = g; testStore.set('goal', g); fillGoal(); await sb.rpc('set_daily_goal', { p_goal: g }); };   // on an older database the goal stays on this device
       $('#logout').onclick = logout;
     }
     document.addEventListener('click', e => { const m = $('#me-menu'); if (m && !m.hidden && !e.composedPath().includes(document.getElementById('userbox'))) $('#me-btn').click(); });

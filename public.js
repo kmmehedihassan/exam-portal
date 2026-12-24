@@ -289,10 +289,10 @@
     }
     async function viewReports() {
       const { data, error } = await fetchAll(() => sb.from('question_reports').select('id, item_id, reason, note, created_at').eq('status', 'open').order('created_at', { ascending: false }).order('id'));
-      if (error) { app.innerHTML = '<p class="back-row"><a class="back" href="#/t">← Home</a></p><div class="card"><h2>Question reports</h2><p class="warn">Run <code>supabase/add_student_extras.sql</code> in the Supabase SQL Editor to switch this on.</p></div>'; return; }
+      if (error) { app.innerHTML = '<p class="back-row"><a class="back" href="#/t">← Exams</a></p><div class="card"><h2>Question reports</h2><p class="warn">Run <code>supabase/add_student_extras.sql</code> in the Supabase SQL Editor to switch this on.</p></div>'; return; }
       const ids = [...new Set(data.map(r => r.item_id))], items = {};
       for (let i = 0; i < ids.length; i += 100) { const { data: q } = await sb.from('bank_items').select('*').in('id', ids.slice(i, i + 100)); (q || []).forEach(x => { items[x.id] = x; }); }
-      app.innerHTML = `<p class="back-row"><a class="back" href="#/t">← Home</a></p><section class="card"><h1>⚑ Question reports</h1><p class="muted sm">Mistakes students found in the question bank. To correct one, edit the row in Supabase (Table Editor → bank_items) and the bank file.</p></section>
+      app.innerHTML = `<p class="back-row"><a class="back" href="#/t">← Exams</a></p><section class="card"><h1>⚑ Question reports</h1><p class="muted sm">Mistakes students found in the question bank. To correct one, edit the row in Supabase (Table Editor → bank_items) and the bank file.</p></section>
         ${ids.length ? ids.map(id => { const q = items[id], rs = data.filter(r => r.item_id === id); if (!q) return '';
           return `<article class="card rep"><div class="row-between"><span class="muted sm"><code>${esc(id)}</code> · Chapter ${q.chapter_no}</span><button type="button" class="btn sm" data-done="${esc(id)}">✓ Mark as checked</button></div>
             <div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(window.imgV(q.image_url))}" alt="" loading="lazy">` : ''}

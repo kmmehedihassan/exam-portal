@@ -141,8 +141,6 @@
   // Call the "checker" edge function. Returns data or throws with a readable message.
   const isPhotoQ = q => q.qtype === 'short' || q.qtype === 'written' || q.qtype === 'cq';
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
-  const TYPE_LABEL = { short: 'Short · photo answer · marked by teacher', written: 'Written · photo answer · auto-marked',
-    cq: 'CQ · photo answer · marked by teacher' };
   const TYPE_NAME = { mcq: 'MCQ', get short() { return tx('সংক্ষিপ্ত', 'Short'); }, get cq() { return tx('সৃজনশীল', 'CQ'); }, get written() { return tx('লিখিত', 'Written'); } };
   const TYPE_SHORT = TYPE_NAME;
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
@@ -221,6 +219,7 @@
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M16 4.2a4 4 0 0 1 0 7.6"/><path d="M19 14.6a6 6 0 0 1 3 5.4v1"/>',
     out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   };
   const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -235,22 +234,18 @@
     const ready = !!(me && me.username);
     document.body.classList.toggle('authed', ready);
     if (!me) { box.innerHTML = /^#\/login/.test(location.hash) ? '' : `<a class="btn sm primary" href="#/login">${tx('লগ ইন', 'Log in')}</a>`; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
-    const name = me.full_name || me.email || '';
-    box.innerHTML = `<span class="who"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span>
-      <span class="who-name">${esc(name)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}</span>
-      <span class="badge ${me.role}">${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></span>
-      <button class="btn ghost sm" id="logout" title="Log out">${icon('out')}<span class="lo-txt">Log out</span></button>`;
-    const logout = $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
-    if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
+    const logout = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
+    if (!ready) {
+      box.innerHTML = `<button class="btn ghost sm" id="logout" title="Log out">${icon('out')}<span class="lo-txt">Log out</span></button>`; $('#logout').onclick = logout;
+      side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
-    if (!t) Student.profile(box, logout);
-    const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank', 'Bank'], ['#/learn', 'learn', 'Learn'], ['#/formulas', 'sigma', 'Formulas'], ['#/cards', 'cards', 'Cards'], ['#/t/bank', 'layers', 'My questions', 'Mine']]
+    Student.profile(box, logout);
+    const items = t ? [['#/t', 'home', 'Exams'], ['#/bank', 'book', 'Question bank', 'Questions'], ['#/t/students', 'users', 'Students'], ['#/learn', 'learn', 'Notes']]
                     : Student.NAV();
-    const on = href => !t ? Student.navOn(href, h) : href !== '#/t' ? h.startsWith(href)
-      : h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis|reports)/.test(h) || h.startsWith('#/result');
+    const on = href => !t ? Student.navOn(href, h) : href === '#/bank' ? /^#\/(bank|t\/bank)/.test(h) : href === '#/learn' ? /^#\/(learn|formulas|cards)/.test(h)
+      : href === '#/t/students' ? h.startsWith(href) : /^#\/(t$|t\/(exam|results|mark|analysis|reports)|result|$)/.test(h);
     const links = short => items.map(([href, ic, label, few]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}${short && few ? ` aria-label="${label}"` : ''}>${icon(ic)}<span>${short && few || label}</span></a>`).join('');
-    side.innerHTML = `<div class="nav-h">${tx('মেনু', 'Menu')}</div>${links(false)}
-      ${t ? '<div class="side-tip"><b>Tip</b>Copy questions from the question bank straight into a new exam.</div>' : ''}`;
+    side.innerHTML = `<div class="nav-h">${tx('মেনু', 'Menu')}</div>${links(false)}`;
     tabbar.innerHTML = links(true);
   }
 
@@ -416,180 +411,151 @@
   }
 
   // ======================= TEACHER =======================
+  // ---- one exam = one page with four tabs: Questions, Settings, Marking, Results ----
+  const examState = e => { const now = Date.now();
+    if (!e.is_published) return { k: 'draft', l: 'Draft', t: 'Students can\'t see it yet' };
+    if (e.starts_at && new Date(e.starts_at) > now) return { k: 'soon', l: 'Scheduled', t: `opens ${fmtDate(e.starts_at)}` };
+    if (e.ends_at && new Date(e.ends_at) < now) return { k: 'closed', l: 'Closed', t: `since ${fmtDate(e.ends_at)}` };
+    return { k: 'open', l: 'Live', t: e.ends_at ? `until ${fmtDate(e.ends_at)}` : 'no closing date' }; };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const examHead = (e, tab, toMark = 0) => { const s = examState(e);
+    const tabs = [['questions', `#/t/exam/${e.id}`, 'Questions'], ['settings', `#/t/exam/${e.id}/settings`, 'Settings'], ['mark', `#/t/mark/${e.id}`, 'Marking'], ['results', `#/t/results/${e.id}`, 'Results']];
+    return `<p class="back-row"><a class="back" href="#/t">← Exams</a></p>
+      <header class="te-head"><div><h1>${esc(e.title)}</h1><p class="sm"><span class="st-pill st-${s.k}"><span class="dot" aria-hidden="true"></span>${s.l}</span> <span class="muted">${esc(s.t)}</span></p></div>
+        ${s.k === 'draft' ? '<button type="button" class="btn primary" id="te-publish">Publish</button>' : s.k === 'closed' ? '' : '<button type="button" class="btn" id="te-share">Tell students</button>'}</header>
+      <nav class="te-tabs" aria-label="This exam">${tabs.map(([k, href, l]) => `<a href="${href}"${k === tab ? ' class="active" aria-current="page"' : ''}>${l}${k === 'mark' && toMark ? ` <b class="te-n" id="te-tomark" title="${toMark} to mark">${toMark}</b>` : ''}</a>`).join('')}</nav>`; };
+  const wireExamHead = e => {
+    const tb = $('.te-tabs'), on = $('.active', tb); if (tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - tb.offsetLeft - 20;
+    if ($('#te-share')) $('#te-share').onclick = async () => {
+      const s = examState(e), text = `${e.title} (${e.duration_minutes} minutes) ${s.k === 'soon' ? s.t : 'is open' + (e.ends_at ? ' ' + s.t : '')}. Log in to take it:`, url = location.href.split('#')[0];
+      try { if (navigator.share) return await navigator.share({ title: e.title, text, url }); } catch (err) { if (err.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Message copied. Paste it in your class group.', 'ok'); } catch (err) { toast(`${text} ${url}`); }
+    };
+    if ($('#te-publish')) $('#te-publish').onclick = async () => {
+      const { data: qs, error } = await sb.from('questions').select('id, qtype, marks').eq('exam_id', e.id);
+      if (error) return toast(errMsg(error), 'err');
+      if (!qs.length) return toast('Add at least one question first', 'err');
+      const { data: keys, error: ek } = await sb.from('answer_keys').select('question_id, correct_index').in('question_id', qs.map(q => q.id));
+      if (ek) return toast(errMsg(ek), 'err');
+      const has = new Set(keys.filter(k => k.correct_index != null).map(k => k.question_id)), noKey = qs.filter(q => q.qtype === 'mcq' && !has.has(q.id)).length;
+      const when = e.starts_at && new Date(e.starts_at) > Date.now() ? `Students can start it from ${fmtDate(e.starts_at)}.` : 'Students can start it right away.';
+      if (!(await ask(`${plural(qs.length, 'question')}, ${fmtNum(qs.reduce((s, q) => s + Number(q.marks), 0))} marks, ${e.duration_minutes} minutes.\n${when}${noKey ? `\n\n⚠ ${plural(noKey, 'MCQ')} with no correct answer set. Everyone will get those wrong.` : ''}`, { title: 'Publish this exam?', ok: 'Publish' }))) return;
+      const { error: ep } = await sb.from('exams').update({ is_published: true }).eq('id', e.id);
+      if (ep) return toast(errMsg(ep), 'err');
+      toast('Published', 'ok'); route();
+    };
+  };
+  const moreMenu = (inner, label = 'More') => `<details class="more"><summary class="btn sm ghost" aria-label="${label}" title="${label}">⋯</summary><div class="more-m card">${inner}</div></details>`;
+  document.addEventListener('click', e => $$('details.more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.more-m button')) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('details.more[open]').forEach(d => { d.open = false; d.firstElementChild.focus(); }); });
+
+  // "New exam": a name and a time, then straight to its questions
+  function newExam() {
+    const d = document.createElement('dialog'); d.className = 'ask';
+    d.innerHTML = `<form><h3>New exam</h3><label>Name<input name="title" required maxlength="200" placeholder="e.g. Chapter 6 weekly test" autocomplete="off"></label>
+      <label>Time (minutes)<input type="number" name="min" min="1" value="30" required></label><p class="muted sm">Students can't see it until you publish it.</p>
+      <div class="actions"><button type="button" class="btn ghost">Cancel</button><button class="btn primary">Create</button></div></form>`;
+    document.body.appendChild(d); d.addEventListener('close', () => d.remove());
+    $('.ghost', d).onclick = () => d.close();
+    $('form', d).onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), b = $('.primary', d); b.disabled = true;
+      const { data, error } = await sb.from('exams').insert({ title: String(f.get('title')).trim() || 'New exam', duration_minutes: +f.get('min') }).select().single();
+      if (error) { b.disabled = false; return toast(errMsg(error), 'err'); }
+      d.close(); location.hash = '#/t/exam/' + data.id; };
+    d.showModal();
+  }
+  // the exam a teacher is choosing questions for, while they look through the question bank
+  const forExam = { get: () => { try { return JSON.parse(sessionStorage.getItem('forExam')); } catch (e) { return null; } },
+    set: v => { try { v ? sessionStorage.setItem('forExam', JSON.stringify(v)) : sessionStorage.removeItem('forExam'); } catch (e) { /* private mode */ } } };
+  const forExamNote = () => { const x = forExam.get(); return x ? `<p class="card te-for">Choosing questions for <b>${esc(x.title)}</b> <a href="#/t/exam/${x.id}">Back to the exam</a></p>` : ''; };
+  // the bar that appears once questions are ticked
+  const copyBar = (exams, targetId) => `<div class="card pick-bar" id="pick-bar" hidden><span><b id="bk-n">0</b> selected</span><button type="button" class="btn sm ghost" id="bk-none">Clear</button>
+      <span class="bank-copy"><select id="bk-target" aria-label="Put them in"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}" ${e.id === targetId ? 'selected' : ''}>${esc(e.title)}</option>`).join('')}</select>
+      <button type="button" class="btn sm primary" id="bk-copy" disabled>Add</button></span></div>`;
+
+  const resultsSeg = (id, k) => `<nav class="te-seg" aria-label="Results"><a href="#/t/results/${id}"${k === 'students' ? ' class="active" aria-current="page"' : ''}>By student</a><a href="#/t/analysis/${id}"${k === 'topics' ? ' class="active" aria-current="page"' : ''}>By topic</a></nav>`;
+  let seeQ = null;   // the question just saved: scroll back to it
+
   async function viewTeacherHome() {
-    const [{ data: exams, error }, counts, studentsRes] = await Promise.all([
-      sb.from('exams').select('*').order('created_at', { ascending: false }),
-      rpc('exam_question_counts'),
-      sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
-    ]);
+    forExam.set(null);
+    const [{ data: exams, error }, counts] = await Promise.all([
+      sb.from('exams').select('*').order('created_at', { ascending: false }), rpc('exam_question_counts')]);
     if (error) throw error;
     const cnt = Object.fromEntries((counts || []).map(c => [c.exam_id, c]));
     // results of every exam (who finished, scores, scripts still to mark)
     const resList = await Promise.all(exams.map(e => rpc('exam_results', { p_exam: e.id }).catch(() => [])));
-    const res = Object.fromEntries(exams.map((e, i) => [e.id, resList[i] || []]));
-    const now = Date.now();
-    const info = e => {
-      const rows = res[e.id], done = rows.filter(r => r.status === 'finished');
-      const pct = done.length ? done.reduce((s, r) => s + (Number(r.total) ? Number(r.score) / Number(r.total) : 0), 0) / done.length * 100 : null;
-      const toMark = rows.reduce((s, r) => s + (r.pending_manual || 0), 0);
-      const toCheck = rows.reduce((s, r) => s + (r.pending_check || 0), 0);
-      let when;
-      if (!e.is_published) when = { k: 'draft', t: 'Draft — students can\'t see it' };
-      else if (e.starts_at && new Date(e.starts_at) > now) when = { k: 'soon', t: `Opens ${fmtDate(e.starts_at)}` };
-      else if (e.ends_at && new Date(e.ends_at) < now) when = { k: 'closed', t: `Closed ${fmtDate(e.ends_at)}` };
-      else when = { k: 'open', t: e.ends_at ? `Open until ${fmtDate(e.ends_at)}` : 'Open now' };
-      return { rows, done, running: rows.length - done.length, pct, toMark, toCheck, when };
-    };
-    const I = Object.fromEntries(exams.map(e => [e.id, info(e)]));
-    const pub = exams.filter(e => e.is_published).length;
-    const finishedAll = exams.reduce((s, e) => s + I[e.id].done.length, 0);
-    const toMarkAll = exams.reduce((s, e) => s + I[e.id].toMark, 0);
-    const attention = exams.filter(e => I[e.id].toMark || I[e.id].toCheck);
-    const hour = new Date().getHours();
-    const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    const list = exams.map((e, i) => { const rows = resList[i] || [], done = rows.filter(r => r.status === 'finished');
+      return { e, s: examState(e), c: cnt[e.id] || {}, done: done.length, running: rows.length - done.length,
+        pct: done.length ? done.reduce((s, r) => s + (Number(r.total) ? Number(r.score) / Number(r.total) : 0), 0) / done.length * 100 : null,
+        toMark: rows.reduce((s, r) => s + (r.pending_manual || 0), 0), toCheck: rows.reduce((s, r) => s + (r.pending_check || 0), 0) }; });
     const firstName = String(me.full_name || me.username || '').split(/\s+/)[0];
-    const pctTxt = v => v == null ? '–' : Math.round(v) + '%';
-    const LABEL = { draft: 'Draft', soon: 'Scheduled', open: 'Live', closed: 'Closed' };
-
-    const card = e => {
-      const x = I[e.id], c = cnt[e.id] || {};
-      return `
-      <article class="card exam-card st-${x.when.k}" data-status="${e.is_published ? 'published' : 'draft'}" data-title="${esc((e.title || '').toLowerCase())}">
-        <div class="ec-top">
-          <span class="st-pill st-${x.when.k}"><span class="dot" aria-hidden="true"></span>${LABEL[x.when.k]}</span>
-          ${x.toMark ? `<span class="pill warn-pill">✍ ${bn(x.toMark)} to mark</span>` : ''}
-        </div>
-        <h3 class="ec-title"><a href="#/t/exam/${e.id}">${esc(e.title)}</a></h3>
-        <p class="ec-when muted sm">${esc(x.when.t)}</p>
-        <div class="ec-meta">
-          <span><b>${bn(c.n || 0)}</b> questions</span><span><b>${fmtNum(c.total || 0)}</b> marks</span><span><b>${bn(e.duration_minutes)}</b> min</span>
-        </div>
-        <div class="ec-stats">
-          <div><div class="v">${bn(x.done.length)}</div><div class="k">submitted</div></div>
-          <div><div class="v">${bn(x.running)}</div><div class="k">in progress</div></div>
-          <div><div class="v">${pctTxt(x.pct)}</div><div class="k">average</div></div>
-        </div>
-        ${x.pct != null ? `<div class="meter" role="img" aria-label="Average score ${pctTxt(x.pct)}"><span style="width:${Math.max(2, Math.min(100, x.pct)).toFixed(1)}%"></span></div>` : ''}
-        <div class="ec-actions">
-          <a class="btn sm" href="#/t/exam/${e.id}">✎ Edit</a>
-          <a class="btn sm" href="#/t/results/${e.id}">Results</a>
-          ${x.toMark ? `<a class="btn sm accent" href="#/t/mark/${e.id}">Mark</a>` : ''}
-          ${x.done.length ? `<a class="btn sm ghost" href="#/t/analysis/${e.id}">📊 Analysis</a>` : ''}
-        </div>
-      </article>`;
-    };
-
+    const row = x => { const { e, s, c } = x, main = s.k === 'draft' ? [`#/t/exam/${e.id}`, c.n ? 'Continue' : 'Add questions'] : x.done || x.running ? [`#/t/results/${e.id}`, 'Results'] : [`#/t/exam/${e.id}`, 'Open'];
+      return `<article class="card te-row" data-title="${esc((e.title || '').toLowerCase())}"><div>
+          <h3><a href="${main[0]}">${esc(e.title)}</a></h3>
+          <p class="sm"><span class="st-pill st-${s.k}"><span class="dot" aria-hidden="true"></span>${s.l}</span> <span class="muted">${s.k === 'draft' ? '' : esc(s.t)}</span></p>
+          <p class="muted sm">${plural(c.n || 0, 'question')} · ${fmtNum(c.total || 0)} marks · ${e.duration_minutes} min${x.done || x.running ? `<br><b>${x.done}</b> submitted${x.pct != null ? ` · average <b>${Math.round(x.pct)}%</b>` : ''}${x.running ? ` · ${x.running} writing now` : ''}` : ''}</p></div>
+        <span class="btn sm" aria-hidden="true">${main[1]}</span></article>`; };
+    const todo = list.filter(x => x.toMark || x.toCheck);
+    const now = list.filter(x => x.s.k === 'open' || x.s.k === 'soon'), drafts = list.filter(x => x.s.k === 'draft'), closed = list.filter(x => x.s.k === 'closed');
+    const group = (title, l) => l.length ? `<section class="te-group"><h2 class="st-sub">${title}</h2><div class="te-list">${l.map(row).join('')}</div></section>` : '';
     app.innerHTML = `
-      <section class="dash-hero">${Cute.sparkles(6)}
-        <div class="hero-main">${Cute.buddy(toMarkAll ? 'think' : 'happy', toMarkAll ? 'Scripts are waiting! ✍️' : 'All marked — yay! 🎉', 84, 'quiet hero-pip')}<div>
-          <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
-          <p class="muted">${exams.length ? (toMarkAll ? `You have ${bn(toMarkAll)} answer script${toMarkAll > 1 ? 's' : ''} waiting for marks.` : 'Everything is marked. Nice work!') : 'Create your first exam to get started.'}</p>
-        </div></div>
-        <div class="actions"><a class="btn" href="#/bank">📚 Question bank</a><a class="btn ghost" href="#/t/bank">My questions</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
-      </section>
+      <div class="st-hello"><h1>Hello${firstName ? ', ' + esc(firstName) : ''}</h1>${exams.length ? '<button type="button" class="btn primary" data-new>+ New exam</button>' : ''}</div>
+      ${todo.map(x => `<a class="card te-todo" href="${x.toMark ? '#/t/mark/' : '#/t/results/'}${x.e.id}"><span aria-hidden="true">${x.toMark ? '✍️' : '⏳'}</span><span><b>${x.toMark ? `${plural(x.toMark, 'answer')} to mark` : `${plural(x.toCheck, 'answer')} waiting for the automatic check`}</b><small class="muted">${esc(x.e.title)}</small></span><span class="btn sm ${x.toMark ? 'primary' : ''}" aria-hidden="true">${x.toMark ? 'Mark' : 'Open'}</span></a>`).join('')}
       <div id="rep-note" hidden></div>
-
-      <section class="dash-stats">
-        <div class="tile"><div class="ic" aria-hidden="true">📝</div><div><div class="v">${bn(exams.length)}</div><div class="k">Exams · ${bn(pub)} published</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">🎓</div><div><div class="v">${studentsRes.count == null ? '–' : bn(studentsRes.count)}</div><div class="k">Students</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">✅</div><div><div class="v">${bn(finishedAll)}</div><div class="k">Exams submitted</div></div></div>
-        <div class="tile ${toMarkAll ? 'tile-warn' : ''}"><div class="ic" aria-hidden="true">✍</div><div><div class="v">${bn(toMarkAll)}</div><div class="k">Scripts to mark</div></div></div>
-      </section>
-
-      ${attention.length ? `<section class="card attention">
-        <h2>Needs your attention</h2>
-        <ul>${attention.map(e => `<li>
-          <span><b>${esc(e.title)}</b><span class="muted sm"> · ${[I[e.id].toMark ? `${bn(I[e.id].toMark)} script(s) to mark` : '', I[e.id].toCheck ? `${bn(I[e.id].toCheck)} being checked` : ''].filter(Boolean).join(' · ')}</span></span>
-          <a class="btn sm ${I[e.id].toMark ? 'accent' : ''}" href="${I[e.id].toMark ? '#/t/mark/' : '#/t/results/'}${e.id}">${I[e.id].toMark ? 'Mark now' : 'Open results'}</a></li>`).join('')}</ul>
-      </section>` : ''}
-
-      <section id="bank-dash" hidden></section>
-
-      <section>
-        <div class="dash-bar">
-          <h2>My exams</h2>
-          ${exams.length ? `<div class="dash-tools">
-            <div class="seg" role="tablist" aria-label="Filter exams">
-              <button class="active" data-f="all">All <span>${bn(exams.length)}</span></button>
-              <button data-f="published">Published <span>${bn(pub)}</span></button>
-              <button data-f="draft">Drafts <span>${bn(exams.length - pub)}</span></button>
-            </div>
-            <input type="search" id="exam-search" placeholder="Search exams…" aria-label="Search exams">
-          </div>` : ''}
-        </div>
-        ${exams.length ? `<div class="grid exam-grid">${exams.map(card).join('')}</div>
-          <p class="muted center" id="no-match" hidden>No exams match.</p>`
-        : `<div class="card empty"><div class="empty-pip">${Cute.pip('wave', 96)}</div><h3>No exams yet</h3>
-            <p class="muted">Make an exam, add questions in Bangla, then publish it for your students.</p>
-            <button class="btn primary" id="new-exam-2">+ Create your first exam</button></div>`}
-      </section>`;
-
-    const create = async () => {
-      const { data, error } = await sb.from('exams').insert({ title: 'New exam', duration_minutes: 30 }).select().single();
-      if (error) return toast(errMsg(error), 'err');
-      location.hash = '#/t/exam/' + data.id;
-    };
-    $('#new-exam').onclick = create;
-    if ($('#new-exam-2')) $('#new-exam-2').onclick = create;
-    let filter = 'all';
-    const apply = () => {
-      const q = ($('#exam-search')?.value || '').trim().toLowerCase();
-      let shown = 0;
-      $$('.exam-grid .exam-card').forEach(c => {
-        const ok = (filter === 'all' || c.dataset.status === filter) && (!q || c.dataset.title.includes(q));
-        c.hidden = !ok; if (ok) shown++;
-      });
-      if ($('#no-match')) $('#no-match').hidden = shown > 0;
-    };
-    $$('.seg button').forEach(b => b.onclick = () => {
-      filter = b.dataset.f; $$('.seg button').forEach(x => x.classList.toggle('active', x === b)); apply();
-    });
-    if ($('#exam-search')) $('#exam-search').oninput = apply;
-    fillBankDash();
+      ${exams.length > 6 ? '<input type="search" id="exam-search" class="te-search" placeholder="Search exams…" aria-label="Search exams">' : ''}
+      ${exams.length ? `${group('Live and coming up', now)}${group('Drafts', drafts)}
+        ${closed.length ? `<details class="st-past te-group" ${now.length + drafts.length < 3 ? 'open' : ''}><summary>Closed exams <span class="muted">${closed.length}</span></summary><div class="te-list">${closed.map(row).join('')}</div></details>` : ''}
+        <p class="muted center" id="no-match" hidden>No exams match.</p>`
+      : `<div class="card empty"><div class="empty-pip">${Cute.pip('wave', 96)}</div><h3>Make your first exam</h3>
+          <p class="muted">1. Give it a name. 2. Choose questions from the question bank. 3. Publish.</p><button type="button" class="btn primary lg-ish" data-new>+ New exam</button></div>`}`;
+    $$('[data-new]').forEach(b => b.onclick = newExam);
+    if ($('#exam-search')) $('#exam-search').oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0;
+      $$('.te-row').forEach(c => { c.hidden = !c.dataset.title.includes(q); if (!c.hidden) n++; });
+      $$('.te-group').forEach(g => { g.hidden = !$('.te-row:not([hidden])', g); if (q && g.tagName === 'DETAILS') g.open = true; });
+      $('#no-match').hidden = n > 0; };
     Pub.reportNote();
   }
 
-  // student dashboard: my question bank practice, per chapter (fills in after the page shows)
-  // teacher dashboard: students' question bank practice (fills in after the page shows)
-  async function fillBankDash() {
-    const [st, act, ch] = await Promise.all([
-      sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
-      fetchAll(() => sb.from('bank_items').select('subject, chapter_no, chapter_name').order('id')),
-    ]);
-    const el = $('#bank-dash');
-    if (!el || st.error || act.error || ch.error || !(ch.data || []).length) return;   // no bank yet, or schema not updated
-    const rows = st.data || [], chapters = {};
-    (ch.data || []).forEach(c => { const k = c.subject + '/' + c.chapter_no; (chapters[k] ||= { ...c, n: 0 }).n++; });
-    const total = Object.values(chapters).reduce((s, c) => s + c.n, 0);
-    const active = rows.filter(r => r.practised > 0), answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
-    const week = rows.filter(r => r.last_active && Date.now() - new Date(r.last_active) < 7 * 864e5).length;
-    const idle = rows.filter(r => !r.practised);
-    const top = [...active].sort((a, b) => b.practised - a.practised).slice(0, 5);
-    const acc = r => r.practised ? Math.round(r.correct / r.practised * 100) : null;
-    const accCls = p => p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
-    const acts = (act.data || []).map(a => ({ ...a, ...(chapters[a.subject + '/' + a.chapter_no] || {}) })).sort((a, b) => b.answers - a.answers);
-    const chLink = c => `#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students`;
-    el.className = 'card bank-dash'; el.hidden = false;
-    el.innerHTML = `
-      <div class="row-between"><h2>📚 Question bank practice</h2><a class="btn sm" href="#/bank">Open question bank</a></div>
-      <div class="bd-stats">
-        <div><b>${active.length}<small> / ${rows.length}</small></b><span>students practising</span></div>
-        <div><b>${answers}</b><span>questions answered</span></div>
-        <div><b>${answers ? Math.round(right / answers * 100) + '%' : '–'}</b><span>class accuracy</span></div>
-        <div><b>${week}</b><span>active this week</span></div>
-      </div>
-      ${top.length ? `<h3>Most practised</h3><ol class="bd-top">${top.map(r => { const p = acc(r);
-          return `<li><span class="bd-name"><b>${esc(r.full_name || r.username || 'Student')}</b>${r.roll ? `<span class="muted sm"> · Roll ${esc(r.roll)}</span>` : ''}</span>
-            <span class="meter" title="${r.practised} of ${total}"><span style="width:${Math.max(2, Math.round(r.practised / total * 100))}%"></span></span>
-            <span class="sm"><b>${r.practised}</b><span class="muted"> / ${total}</span> · <span class="sp-acc ${accCls(p)}">${p}%</span></span></li>`; }).join('')}</ol>`
-        : `<p class="muted">No student has practised yet. Share the 📚 Question bank button on their dashboard with them.</p>`}
-      ${idle.length && active.length ? `<p class="sm bd-idle"><b>${idle.length}</b> student${idle.length > 1 ? 's have' : ' has'} not started: ${idle.slice(0, 6).map(r => esc(r.full_name || r.username || 'Student')).join(', ')}${idle.length > 6 ? ` and ${idle.length - 6} more` : ''}.</p>` : ''}
-      ${acts.length ? `<div class="bd-ch">${acts.map(a => `<a class="pill" href="${chLink(a)}">${esc(a.subject)} Ch ${a.chapter_no}: ${a.students} student${a.students === 1 ? '' : 's'} · ${a.answers} answers</a>`).join('')}</div>` : ''}
-      ${active.length ? `<p class="sm"><a href="${chLink(Object.values(chapters)[0])}">See each student →</a></p>` : ''}`;
+  // ---- Students: who practises, who needs help ----
+  async function viewStudents() {
+    const [st, act, ch] = await Promise.all([sb.rpc('bank_student_stats'), sb.rpc('bank_chapter_activity'),
+      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name').order('id'))]);
+    if (st.error) { app.innerHTML = `<h1 class="st-h">Students</h1><div class="card"><p>${esc(/function|schema cache/i.test(st.error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(st.error))}</p></div>`; return; }
+    const rows = st.data || [], WEEK = 7 * 864e5;
+    const chap = {}; (ch.data || []).forEach(c => { chap[c.subject + '/' + c.chapter_no] ||= c; });
+    const acts = (act.data || []).filter(a => a.answers).sort((a, b) => a.subject.localeCompare(b.subject) || a.chapter_no - b.chapter_no);
+    const acc = r => r.practised ? Math.round(r.correct / r.practised * 100) : null, cls = p => p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
+    const seen = d => { if (!d) return 'Not started'; const n = Math.floor((Date.now() - new Date(d)) / 864e5); return n < 1 ? 'Active today' : n < 2 ? 'Active yesterday' : `Active ${n} days ago`; };
+    const quiet = r => r.last_active && Date.now() - new Date(r.last_active) > WEEK;
+    const weak = r => Object.entries(r.topics || {}).filter(([, [n]]) => n >= 3).map(([t, [n, c]]) => [t, Math.round(c / n * 100), n]).sort((a, b) => a[1] - b[1]);
+    const SHOW = { all: ['All', () => true], low: ['Below 50%', r => r.practised >= 5 && acc(r) < 50], quiet: ['Quiet for a week', quiet], none: ['Not started', r => !r.practised] };
+    const SORT = { most: ['Most practised', (a, b) => b.practised - a.practised], worst: ['Lowest score', (a, b) => (acc(a) ?? 101) - (acc(b) ?? 101)], recent: ['Last active', (a, b) => new Date(b.last_active || 0) - new Date(a.last_active || 0)],
+      roll: ['Roll', (a, b) => String(a.roll || '~').localeCompare(String(b.roll || '~'), 'bn', { numeric: true })], name: ['Name', () => 0] };
+    let show = 'all', sort = 'most', q = '';
+    const active = rows.filter(r => r.practised).length, answers = rows.reduce((s, r) => s + r.practised, 0), right = rows.reduce((s, r) => s + r.correct, 0);
+    app.innerHTML = `<h1 class="st-h">Students</h1>
+      ${!rows.length ? `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No students have joined yet. Share the link of this website with your class.</p></div>` : `
+      <p class="muted te-sum"><b>${active}</b> of ${rows.length} have practised · <b>${answers}</b> answers${answers ? ` · <b>${Math.round(right / answers * 100)}%</b> right` : ''}</p>
+      ${acts.length ? `<section class="card te-chs"><h2>What the class gets wrong</h2><p class="muted sm">Open a chapter to see the most-missed questions and put them in an exam.</p>
+        <div class="st-chips">${acts.map(a => `<a class="st-chip" href="#/bank/${encodeURIComponent(a.subject)}/${a.chapter_no}/students" title="${esc((chap[a.subject + '/' + a.chapter_no] || {}).chapter_name || '')}: ${plural(a.students, 'student')}, ${plural(a.answers, 'answer')}">${new Set(acts.map(x => x.subject)).size > 1 ? esc(a.subject) + ' ' : ''}Chapter ${a.chapter_no} <b>${plural(a.students, 'student')}</b></a>`).join('')}</div></section>` : ''}
+      <div class="st-chips te-show" role="group" aria-label="Show">${Object.entries(SHOW).map(([k, [l, f]]) => `<button type="button" class="st-chip" data-show="${k}">${l} <b>${rows.filter(f).length}</b></button>`).join('')}</div>
+      <div class="te-find"><input type="search" id="stu-q" placeholder="Name, username or roll…" aria-label="Search students"><select id="stu-sort" aria-label="Sort">${Object.entries(SORT).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
+      <div class="card te-stu" id="stu-list"></div>`}`;
+    if (!rows.length) return;
+    const draw = () => {
+      $$('[data-show]').forEach(b => { b.classList.toggle('on', b.dataset.show === show); b.setAttribute('aria-pressed', b.dataset.show === show); });
+      const l = rows.filter(SHOW[show][1]).filter(r => !q || [r.full_name, r.username, r.roll].join(' ').toLowerCase().includes(q)).sort((a, b) => SORT[sort][1](a, b) || (a.full_name || '').localeCompare(b.full_name || ''));
+      $('#stu-list').innerHTML = l.map(r => { const p = acc(r), w = weak(r);
+        return `<details><summary><span class="te-who"><b>${esc(r.full_name || r.username || 'Student')}</b><small class="muted">${r.roll ? `Roll ${esc(r.roll)} · ` : ''}${seen(r.last_active)}</small></span>
+            <span class="te-score">${p == null ? '<span class="muted">–</span>' : `<span class="sp-acc ${cls(p)}">${p}%</span><small class="muted">${plural(r.practised, 'answer')}</small>`}</span></summary>
+          <div class="te-det">${r.username ? `<p class="muted sm">@${esc(r.username)}</p>` : ''}${w.length ? `<p class="sm"><b>Weakest topics first</b></p>${w.map(([t, tp, n]) => `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${cls(tp)}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`).join('')}`
+            : `<p class="muted sm">${r.practised ? 'Too few answers yet to see topics.' : 'Has not practised yet.'}</p>`}</div></details>`; }).join('') || '<p class="muted center">No student here.</p>'; };
+    $$('[data-show]').forEach(b => b.onclick = () => { show = b.dataset.show; draw(); });
+    $('#stu-q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+    $('#stu-sort').onchange = e => { sort = e.target.value; draw(); };
+    draw();
   }
 
-  async function viewExamEditor(examId) {
+  async function viewExamEditor(examId, tab) {
     const [{ data: exam, error }, { data: qs }] = await Promise.all([
       sb.from('exams').select('*').eq('id', examId).single(),
       sb.from('questions').select('*').eq('exam_id', examId).order('position'),
@@ -608,102 +574,93 @@
     const sources = [...new Set((sRows || []).map(r => (r.source || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     const topicCount = {};
     qs.forEach(q => { const t = (q.topic || '').trim(); topicCount[t] = (topicCount[t] || 0) + 1; });
-    const noTopic = topicCount[''] || 0;
     const typeCount = {}; qs.forEach(q => { typeCount[q.qtype] = (typeCount[q.qtype] || 0) + 1; });
 
-    app.innerHTML = `
-      <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
-      <section class="ed-hero">
-        <div class="ed-hero-main pip-row">${Cute.buddy('think', 'Let\'s build a great exam! ✏️', 76, 'quiet head-pip')}<div class="pip-body">
-          <span class="ed-kicker">✏️ Exam editor</span>
-          <span class="ed-status ${exam.is_published ? 'on' : ''}">${exam.is_published ? '● Published' : '○ Draft'}</span>
-          <h1>${esc(exam.title)}</h1>
-          <div class="ed-hero-stats">
-            <span><b>${bn(qs.length)}</b> questions</span><span><b>${fmtNum(total)}</b> marks</span><span><b>${bn(exam.duration_minutes)}</b> min</span>
-            ${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<span><b>${bn(typeCount[t])}</b> ${TYPE_NAME[t]}</span>`).join('')}
-          </div>
-        </div></div>
-        <div class="ed-hero-links">
-          <a class="btn" href="#/t/results/${examId}">📋 Results</a>
-          <a class="btn" href="#/t/mark/${examId}">✍ Mark</a>
-          <a class="btn" href="#/t/analysis/${examId}">📊 Analysis</a>
-        </div>
-      </section>
-      <form class="card ed-form" id="exam-form">
-        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">📝</span><div><h2>Exam details</h2><p class="muted sm">What students see before they start.</p></div></div>
-          <label>Title<input name="title" value="${esc(exam.title)}" required></label>
-          <label>Description / instructions<textarea name="description" rows="2">${esc(exam.description)}</textarea></label></div>
-        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">⏱</span><div><h3>Time &amp; marking</h3><p class="muted sm">Leave the dates empty to keep the exam open.</p></div></div>
-          <div class="cols">
-            <label>Duration (minutes)<input type="number" name="duration_minutes" min="1" value="${exam.duration_minutes}" required></label>
-            <label>Negative marks per wrong answer<input type="number" name="negative_marks" min="0" step="0.05" value="${exam.negative_marks}"></label>
-          </div>
-          <div class="cols">
-            <label>Opens at (optional)<input type="datetime-local" name="starts_at" value="${toLocalInput(exam.starts_at)}"></label>
-            <label>Closes at (optional)<input type="datetime-local" name="ends_at" value="${toLocalInput(exam.ends_at)}"></label>
-          </div></div>
-        <div class="ed-sec"><div class="ed-sec-h"><span class="ed-ic">👁</span><div><h3>What students can see</h3></div></div>
-          <div class="ed-switches">
-            <label class="check switch"><input type="checkbox" name="is_published" ${exam.is_published ? 'checked' : ''}> <span><b>Published</b><small>Students can see and take it</small></span></label>
-            <label class="check switch"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> <span><b>Show right/wrong answers</b><small>After the exam ends</small></span></label>
-            <label class="check switch"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> <span><b>Show explanations</b><small>Under each answer in the result</small></span></label>
-          </div></div>
-        <div class="actions ed-save"><button class="btn primary">💾 Save changes</button>
-          <button type="button" class="btn danger" id="del-exam">Delete exam</button></div>
-      </form>
+    const noKey = qs.filter(q => q.qtype === 'mcq' && (keyMap[q.id] || {}).correct_index == null).length;
+    let toMark = 0; if (exam.is_published) try { toMark = (await rpc('exam_results', { p_exam: examId })).reduce((s, r) => s + (r.pending_manual || 0), 0); } catch (e) { /* the tab works without the number */ }
+    const settings = tab === 'settings';
 
-      <section class="ed-qhead">
-        <div class="row-between"><div><h2>Questions <span class="ed-count">${bn(qs.length)}</span></h2><p class="muted sm">Total marks ${fmtNum(total)}</p></div>
-          <div class="actions"><button class="btn accent" id="scan-btn">📷 Questions from photo/PDF</button>
-          <a class="btn" href="#/t/bank/${examId}">📚 Add from bank</a>
-          <button class="btn" id="bulk-btn">📋 Bulk add</button>
-          <button class="btn primary" id="add-q">+ Add question</button></div></div>
-        ${qs.length ? `<div class="ed-topics"><span class="muted sm">Topics:</span> ${Object.entries(topicCount).filter(([t]) => t).map(([t, n]) => `<span class="ed-topic">${esc(t)} <b>${bn(n)}</b></span>`).join('') || '<span class="muted sm">—</span>'}
-          ${noTopic ? ` <span class="warn">${bn(noTopic)} question(s) have no topic — add one to include them in the analysis</span>` : ''}</div>` : ''}
-      ${qs.length ? `<div class="sel-bar">
-        <span class="muted sm">Select to delete:</span>
-        <button type="button" class="btn sm ghost" data-selall="all">All (${bn(qs.length)})</button>
-        ${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t =>
-          `<button type="button" class="btn sm ghost" data-selall="${t}">All ${TYPE_NAME[t]} (${bn(typeCount[t])})</button>`).join('')}
-        <button type="button" class="btn sm ghost" data-selall="none">None</button>
-        <button type="button" class="btn sm danger" id="del-sel" disabled>Delete selected questions</button>
-      </div>` : ''}
-      ${qs.length > 3 ? `<div class="q-filter">
-        <span class="muted sm">Show:</span>
-        <select id="qf-topic" aria-label="Filter by topic"><option value="">All topics</option>${[...new Set(qs.map(q => (q.topic || '').trim()))].sort().map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select>
-        <select id="qf-source" aria-label="Filter by source"><option value="">All sources</option>${[...new Set(qs.map(q => (q.source || '').trim()))].sort().map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no source)'}</option>`).join('')}</select>
-        <select id="qf-type" aria-label="Filter by type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select>
-        <input type="search" id="qf-q" placeholder="Search text…" aria-label="Search questions">
-        <span class="muted sm" id="qf-n"></span></div>` : ''}
-      </section>
+    const settingsHtml = () => `
+      <form class="card te-form" id="exam-form">
+        <label>Name<input name="title" value="${esc(exam.title)}" required></label>
+        <div class="cols">
+          <label>Time (minutes)<input type="number" name="duration_minutes" min="1" value="${exam.duration_minutes}" required></label>
+          <label>Marks taken off per wrong MCQ<input type="number" name="negative_marks" min="0" step="0.05" value="${exam.negative_marks}"></label>
+        </div>
+        <div class="cols">
+          <label>Opens<input type="datetime-local" name="starts_at" value="${toLocalInput(exam.starts_at)}"></label>
+          <label>Closes<input type="datetime-local" name="ends_at" value="${toLocalInput(exam.ends_at)}"></label>
+        </div><p class="muted sm">Leave the dates empty to keep the exam open.</p>
+        <label>Instructions for students (optional)<textarea name="description" rows="2">${esc(exam.description)}</textarea></label>
+        <label class="check switch"><input type="checkbox" name="show_answers" ${exam.show_answers ? 'checked' : ''}> <span>Show right and wrong answers after the exam</span></label>
+        <label class="check switch"><input type="checkbox" name="show_explanations" ${exam.show_explanations ? 'checked' : ''}> <span>Show explanations too</span></label>
+        <div class="actions"><button class="btn primary">Save</button></div>
+      </form>
+      <div class="te-danger">${exam.is_published ? '<button type="button" class="btn ghost" id="unpublish">Hide from students</button>' : ''}<button type="button" class="btn ghost danger" id="del-exam">Delete exam</button></div>`;
+    const ways = `<div class="te-ways" id="add-ways" ${qs.length ? 'hidden' : ''}>
+        <a class="card" href="#/bank" id="add-bank"><span aria-hidden="true">📚</span><b>Question bank</b><small class="muted">Ready questions, by chapter</small></a>
+        <button type="button" class="card" id="add-q"><span aria-hidden="true">✏️</span><b>Write one</b><small class="muted">MCQ, short or CQ</small></button>
+        <button type="button" class="card" id="scan-btn"><span aria-hidden="true">📷</span><b>Photo or PDF</b><small class="muted">Read from a question paper</small></button>
+        <button type="button" class="card" id="bulk-btn"><span aria-hidden="true">📋</span><b>Paste many</b><small class="muted">From Word or a message</small></button>
+        <a class="card" href="#/t/bank/${examId}"><span aria-hidden="true">🗂</span><b>My older exams</b><small class="muted">Use a question again</small></a></div>`;
+    const opt = (k, none) => [...new Set(qs.map(q => (q[k] || '').trim()))].sort().map(t => `<option value="${esc(t)}">${t ? esc(t) : none}</option>`).join('');
+    const questionsHtml = () => `
+      ${qs.length ? `<div class="row-between te-qbar"><p><b>${plural(qs.length, 'question')}</b> · ${fmtNum(total)} marks</p><button type="button" class="btn primary" id="add-toggle" aria-expanded="false" aria-controls="add-ways">+ Add questions</button></div>` : '<h2 class="st-sub">Add questions</h2>'}
+      ${ways}
+      ${noKey ? `<p class="warn">⚠ ${plural(noKey, 'MCQ')} with no correct answer. Tap Edit and choose it.</p>` : ''}
       <div id="q-editor-slot"></div>
+      ${qs.length > 1 ? `<details class="te-tools" id="q-tools"><summary>Find or delete several</summary>
+        <div class="q-filter">
+          <input type="search" id="qf-q" placeholder="Search text…" aria-label="Search questions">
+          <select id="qf-type" aria-label="Filter by type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].filter(t => typeCount[t]).map(t => `<option value="${t}">${TYPE_NAME[t]} (${typeCount[t]})</option>`).join('')}</select>
+          <select id="qf-topic" aria-label="Filter by topic"><option value="">All topics</option>${opt('topic', '(no topic)')}</select>
+          <select id="qf-source" aria-label="Filter by source"><option value="">All sources</option>${opt('source', '(no source)')}</select>
+        </div>
+        <div class="sel-bar"><button type="button" class="btn sm" data-selall="all">Select all shown</button><button type="button" class="btn sm ghost" data-selall="none">Clear</button><span class="muted sm" id="qf-n"></span>
+          <button type="button" class="btn sm danger" id="del-sel" disabled>Delete selected</button></div>
+        ${topicCount[''] ? `<p class="muted sm">${plural(topicCount[''], 'question')} without a topic. Give each one a topic to see it in the topic results.</p>` : ''}
+      </details>` : ''}
       <div id="q-list">${qs.map((q, i) => questionPreview(q, i, keyMap[q.id])).join('')}</div>`;
 
-    $('#exam-form').onsubmit = async e => {
-      e.preventDefault(); const f = new FormData(e.target);
-      const upd = {
-        title: f.get('title'), description: f.get('description'),
-        duration_minutes: +f.get('duration_minutes'), negative_marks: +f.get('negative_marks') || 0,
-        starts_at: fromLocalInput(f.get('starts_at')), ends_at: fromLocalInput(f.get('ends_at')),
-        is_published: !!f.get('is_published'), show_answers: !!f.get('show_answers'),
-        show_explanations: !!f.get('show_explanations'),
+    app.innerHTML = examHead(exam, settings ? 'settings' : 'questions', toMark) + (settings ? settingsHtml() : questionsHtml());
+    wireExamHead(exam);
+
+    if (settings) {
+      $('#exam-form').onsubmit = async e => {
+        e.preventDefault(); const f = new FormData(e.target);
+        const upd = {
+          title: f.get('title'), description: f.get('description'),
+          duration_minutes: +f.get('duration_minutes'), negative_marks: +f.get('negative_marks') || 0,
+          starts_at: fromLocalInput(f.get('starts_at')), ends_at: fromLocalInput(f.get('ends_at')),
+          show_answers: !!f.get('show_answers'), show_explanations: !!f.get('show_explanations'),
+        };
+        if (upd.starts_at && upd.ends_at && upd.ends_at <= upd.starts_at) return toast('The closing time must be after the opening time', 'err');
+        const { error } = await sb.from('exams').update(upd).eq('id', examId);
+        if (error) return toast(errMsg(error), 'err');
+        toast('Saved', 'ok'); route();
       };
-      const { error } = await sb.from('exams').update(upd).eq('id', examId);
-      if (error) return toast(errMsg(error), 'err');
-      toast('Saved', 'ok');
-      $('.ed-hero h1').textContent = upd.title;
-      const stEl = $('.ed-status'); stEl.classList.toggle('on', upd.is_published); stEl.textContent = upd.is_published ? '● Published' : '○ Draft';
-    };
-    $('#del-exam').onclick = async () => {
-      if (!(await ask('This exam, all its questions and all student results will be deleted.', { title: 'Delete this exam?', ok: 'Delete exam', danger: true }))) return;
-      const { error } = await sb.from('exams').delete().eq('id', examId);
-      if (error) return toast(errMsg(error), 'err');
-      location.hash = '#/t';
-    };
+      if ($('#unpublish')) $('#unpublish').onclick = async () => {
+        if (!(await ask('Students won\'t see this exam until you publish it again. Their results are kept.', { title: 'Hide this exam?', ok: 'Hide' }))) return;
+        const { error } = await sb.from('exams').update({ is_published: false }).eq('id', examId);
+        if (error) return toast(errMsg(error), 'err');
+        toast('Hidden. It is a draft again.', 'ok'); route();
+      };
+      $('#del-exam').onclick = async () => {
+        if (!(await ask('This exam, all its questions and all student results will be deleted.', { title: 'Delete this exam?', ok: 'Delete exam', danger: true }))) return;
+        const { error } = await sb.from('exams').delete().eq('id', examId);
+        if (error) return toast(errMsg(error), 'err');
+        location.hash = '#/t';
+      };
+      return;
+    }
+    if (seeQ) { const c = $(`[data-edit="${seeQ}"]`)?.closest('.q-card'); seeQ = null; if (c) c.scrollIntoView({ block: 'center' }); }   // back to the question just saved
+    $('#add-bank').onclick = () => forExam.set({ id: examId, title: exam.title });
+    if ($('#add-toggle')) $('#add-toggle').onclick = e => { const w = $('#add-ways'); w.hidden = !w.hidden; e.currentTarget.setAttribute('aria-expanded', !w.hidden); };
     const nextPos = qs.length ? Math.max(...qs.map(q => q.position)) + 1 : 0;
-    $('#add-q').onclick = () => openQuestionEditor(examId, null, null, nextPos, topics, sources);
-    $('#bulk-btn').onclick = () => openBulk(examId, nextPos);
-    $('#scan-btn').onclick = () => openScanImport(examId, nextPos, topics, sources);
+    const fold = () => { if (qs.length) { $('#add-ways').hidden = true; $('#add-toggle').setAttribute('aria-expanded', false); } };
+    $('#add-q').onclick = () => { fold(); openQuestionEditor(examId, null, null, nextPos, topics, sources); };
+    $('#bulk-btn').onclick = () => { fold(); openBulk(examId, nextPos); };
+    $('#scan-btn').onclick = () => { fold(); openScanImport(examId, nextPos, topics, sources); };
     $$('[data-edit]').forEach(b => b.onclick = () => {
       const q = qs.find(x => x.id === b.dataset.edit);
       openQuestionEditor(examId, q, keyMap[q.id], q.position, topics, sources);
@@ -716,7 +673,7 @@
       const { error: e2 } = await sb.from('answer_keys').insert({ question_id: data.id, correct_index: k.correct_index ?? null,
         explanation: k.explanation || '', model_answer: k.model_answer || '', part_answers: k.part_answers || [] });
       if (e2) return toast(errMsg(e2), 'err');
-      toast('A copy of the question was added at the end', 'ok'); route();
+      seeQ = data.id; toast('A copy was added at the end', 'ok'); route();
     });
     // delete one or many questions (any type). Students' totals are recalculated by the database.
     const deleteQuestions = async ids => {
@@ -734,7 +691,7 @@
     const refreshSel = () => {
       const n = selBoxes().filter(c => c.checked).length;
       const btn = $('#del-sel'); if (!btn) return;
-      btn.disabled = !n; btn.textContent = n ? `Delete ${bn(n)} selected question${n > 1 ? 's' : ''}` : 'Delete selected questions';
+      btn.disabled = !n; btn.textContent = n ? `Delete ${plural(n, 'question')}` : 'Delete selected';
       selBoxes().forEach(c => c.closest('.q-card').classList.toggle('selected', c.checked));
     };
     selBoxes().forEach(c => c.onchange = refreshSel);
@@ -747,13 +704,12 @@
         const ok = (!$('#qf-topic').selectedIndex || (q.topic || '').trim() === ft) && (!$('#qf-source').selectedIndex || (q.source || '').trim() === fs)
           && (!fy || q.qtype === fy) && (!fq || [q.body, ...(q.options || [])].join(' ').toLowerCase().includes(fq));
         card.hidden = !ok; if (ok) n++; });
-      $('#qf-n').textContent = n === qs.length ? '' : `Showing ${n} of ${qs.length}`;
+      $('#qf-n').textContent = n === qs.length ? '' : `Showing ${n} of ${qs.length}`; refreshSel();
     };
     ['#qf-topic', '#qf-source', '#qf-type', '#qf-q'].forEach(id => { const el = $(id); if (el) el[id === '#qf-q' ? 'oninput' : 'onchange'] = applyQf; });
     $$('[data-selall]').forEach(b => b.onclick = () => {
       const t = b.dataset.selall;
-      selBoxes().filter(c => !c.closest('.q-card').hidden).forEach(c => { const q = qs.find(x => x.id === c.dataset.sel);
-        c.checked = t === 'all' ? true : t === 'none' ? false : (q.qtype === t ? true : c.checked); });
+      selBoxes().filter(c => t === 'none' || !c.closest('.q-card').hidden).forEach(c => { c.checked = t === 'all'; });
       refreshSel();
     });
     const delSel = $('#del-sel'); if (delSel) delSel.onclick = () => deleteQuestions(selBoxes().filter(c => c.checked).map(c => c.dataset.sel));
@@ -764,30 +720,28 @@
         sb.from('questions').update({ position: qs[j].position }).eq('id', qs[i].id),
         sb.from('questions').update({ position: qs[i].position }).eq('id', qs[j].id),
       ]);
-      route();
+      seeQ = qs[i].id; route();
     });
   }
 
   function questionPreview(q, i, key) {
     const qt = q.qtype || q.type; const photo = qt !== 'mcq';
     return `<div class="card q-card qp qp-${qt}">
-      <div class="row-between"><strong class="qp-title"><span class="qp-num">${bn(i + 1)}</span><span class="pill qp-type">${photo ? TYPE_LABEL[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</strong>
+      <div class="row-between"><strong class="qp-title"><span class="qp-num">${bn(i + 1)}</span><span class="pill qp-type">${photo ? TYPE_NAME[qt] : 'MCQ'}</span>${q.topic ? ` <span class="pill topic">${esc(q.topic)}</span>` : ''}${q.source ? ` <span class="pill source">${esc(q.source)}</span>` : ''}</strong>
         <div class="actions sm">
-          <label class="check sel-q" title="Select to delete several at once"><input type="checkbox" data-sel="${q.id}"> Select</label>
-          <span class="muted">Marks: ${fmtNum(q.marks)}</span>
-          <button class="btn sm ghost" data-move="-1" data-i="${i}" title="Move up">↑</button>
-          <button class="btn sm ghost" data-move="1" data-i="${i}" title="Move down">↓</button>
+          <label class="check sel-q"><input type="checkbox" data-sel="${q.id}"> Select</label>
+          <span class="muted">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'}</span>
           <button class="btn sm" data-edit="${q.id}">Edit</button>
-          <button class="btn sm ghost" data-dup="${q.id}" title="Make a copy of this question">Copy</button>
-          <button class="btn sm danger" data-del="${q.id}">Delete</button></div></div>
+          ${moreMenu(`<button type="button" data-move="-1" data-i="${i}">↑ Move up</button><button type="button" data-move="1" data-i="${i}">↓ Move down</button>
+            <button type="button" data-dup="${q.id}">⧉ Make a copy</button><button type="button" class="bad" data-del="${q.id}">🗑 Delete</button>`, `More for question ${i + 1}`)}</div></div>
       <div class="rich">${renderRich(q.body)}</div>
       ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
       ${qt === 'cq' ? cqParts(q, { answers: (key && key.part_answers) || [] })
         : photo
-        ? `<div class="explain"><b>Reference answer:</b><div class="rich">${renderAnswer((key && key.model_answer) || '—')}</div></div>`
+        ? `<details class="explain"><summary><b>Reference answer</b></summary><div class="rich">${renderAnswer((key && key.model_answer) || '—')}</div></details>`
         : `<ol class="opts">${(q.options || []).map((o, k) => `<li class="${key && key.correct_index === k ? 'correct' : ''}">
         <span class="lbl">${OPT_LABELS[k]}.</span> <span>${renderRich(o, true)}</span></li>`).join('')}</ol>`}
-      ${key && key.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(key.explanation, true)}</div>` : ''}
+      ${key && key.explanation ? `<details class="explain"><summary><b>Explanation</b></summary>${renderAnswer(key.explanation, true)}</details>` : ''}
       ${!key && !photo ? '<p class="warn">⚠ Correct answer not set</p>' : ''}
     </div>`;
   }
@@ -805,22 +759,16 @@
       <form class="card editor" id="q-form">
         <h3>${q ? 'Edit question' : 'New question'}</h3>
         <div class="seg" id="qtype">
-          <label><input type="radio" name="qtype" value="mcq" ${qtype === 'mcq' ? 'checked' : ''}> MCQ (multiple choice)</label>
-          <label><input type="radio" name="qtype" value="short" ${qtype === 'short' ? 'checked' : ''}> Short — student uploads a photo, teacher gives marks</label>
-          <label><input type="radio" name="qtype" value="cq" ${qtype === 'cq' ? 'checked' : ''}> CQ (creative) — stem + parts ক/খ/গ/ঘ, teacher marks each part</label>
-          <label><input type="radio" name="qtype" value="written" ${qtype === 'written' ? 'checked' : ''}> Written — student uploads a photo, marked automatically</label>
+          <label><input type="radio" name="qtype" value="mcq" ${qtype === 'mcq' ? 'checked' : ''}> MCQ</label>
+          <label><input type="radio" name="qtype" value="short" ${qtype === 'short' ? 'checked' : ''}> Short</label>
+          <label><input type="radio" name="qtype" value="cq" ${qtype === 'cq' ? 'checked' : ''}> CQ</label>
+          <label><input type="radio" name="qtype" value="written" ${qtype === 'written' ? 'checked' : ''}> Written</label>
         </div>
-        <p class="hint">Tip: write math/formulas inside <code>$...$</code>, e.g. <code>$\\Delta L = \\alpha L \\Delta\\theta$</code>, <code>$20^\\circ\\text{C}$</code>, <code>$\\frac{Q}{mc}$</code>।
-          Bold: <code>**text**</code>. Table: <code>| a | b |</code> line by line.</p>
+        <p class="muted sm" id="type-note"></p>
         <div class="cols">
           <label><span id="body-label">Question</span><textarea name="body" rows="6" required>${esc(q?.body || '')}</textarea></label>
           <div><div class="label">Preview</div><div class="preview rich" id="body-prev"></div></div>
         </div>
-        <div class="img-row">
-          <label>Image (optional)<input type="file" accept="image/*" id="img-file"></label>
-          <label>Or image link<input id="img-url" value="${esc(imageUrl)}" placeholder="https://…"></label>
-        </div>
-        <div id="img-prev"></div>
         <div id="mcq-part">
           <div class="label">Options (click the circle next to the correct answer)</div>
           <div id="opts"></div>
@@ -837,13 +785,21 @@
             <span class="muted sm" id="cq-total"></span></div>
         </div>
         <div class="cols">
-          <label>Topic (for analysis)<input name="topic" list="topic-list" value="${esc(q?.topic || '')}" placeholder="e.g. Latent heat" autocomplete="off"></label>
+          <label>Topic<input name="topic" list="topic-list" value="${esc(q?.topic || '')}" placeholder="e.g. Latent heat" autocomplete="off"></label>
           <label id="marks-field">Marks<input type="number" name="marks" min="0" step="0.25" value="${q ? q.marks : 1}"></label>
         </div>
-        <label>Source (board / school / year)<input name="source" list="source-list" value="${esc(q?.source || '')}" placeholder="e.g. Dhaka Board 2023" autocomplete="off"></label>
         <datalist id="source-list">${sources.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
         <datalist id="topic-list">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
-        <label>Explanation (optional — shown in results if turned on)<input name="explanation" value="${esc(key?.explanation || '')}"></label>
+        <details class="te-more" ${q && (q.image_url || q.source || key?.explanation) ? 'open' : ''}><summary>Picture, explanation, source</summary>
+          <div class="img-row">
+            <label>Picture<input type="file" accept="image/*" id="img-file"></label>
+            <label>Or picture link<input id="img-url" value="${esc(imageUrl)}" placeholder="https://…"></label>
+          </div>
+          <div id="img-prev"></div>
+          <label>Explanation<input name="explanation" value="${esc(key?.explanation || '')}"></label>
+          <label>Source (board, school, year)<input name="source" list="source-list" value="${esc(q?.source || '')}" placeholder="e.g. Dhaka Board 2023" autocomplete="off"></label></details>
+        <details class="te-more"><summary>How to write formulas and tables</summary><p class="sm">Put formulas inside <code>$...$</code>, e.g. <code>$\\Delta L = \\alpha L \\Delta\\theta$</code>, <code>$20^\\circ\\text{C}$</code>, <code>$\\frac{Q}{mc}$</code>.
+          Bold: <code>**text**</code>. Table: <code>| a | b |</code>, one row on each line.</p></details>
         <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn ghost" id="cancel-q">Cancel</button></div>
       </form>`;
     slot.scrollIntoView({ behavior: 'smooth' });
@@ -852,6 +808,7 @@
       $('#written-part').hidden = qtype !== 'short' && qtype !== 'written';
       $('#cq-part').hidden = qtype !== 'cq';
       $('#marks-field').hidden = qtype === 'cq';
+      $('#type-note').textContent = { mcq: 'Marked automatically.', short: 'The student sends a photo of the answer and you give the marks.', cq: 'A stem with parts ক, খ, গ, ঘ. The student sends photos and you mark each part.', written: 'The student sends a photo. It is checked automatically and you can change the marks.' }[qtype];
       $('#body-label').textContent = qtype === 'cq' ? 'Stem (passage / figure / data)' : 'Question';
       $$('#opts .opt-in').forEach(i => (i.required = qtype === 'mcq'));
       $$('#cq-parts .part-in').forEach(i => (i.required = qtype === 'cq'));
@@ -952,7 +909,7 @@
         model_answer: qtype === 'short' || qtype === 'written' ? f.get('model_answer') || '' : '',
         part_answers: qtype === 'cq' ? parts.map(p => p.answer.trim()) : [] });
       if (e2) return toast(errMsg(e2), 'err');
-      toast('Question saved', 'ok'); route();
+      seeQ = qid; toast('Question saved', 'ok'); route();
     };
   }
 
@@ -1142,45 +1099,25 @@ Marks: 1, 2, 3, 4
     const hi = done.length ? Math.max(...done.map(r => Number(r.score))) : null;
     const pending = rows.reduce((s, r) => s + (r.pending_check || 0), 0);
     const manual = rows.reduce((s, r) => s + (r.pending_manual || 0), 0);
-    const { data: photoQs } = await sb.from('questions').select('id').eq('exam_id', examId).in('qtype', ['short', 'written', 'cq']).limit(1);
-    const hasPhotoQs = (photoQs || []).length > 0;
-    app.innerHTML = `
-      <p class="back-row"><a class="back" href="#/t">← All exams</a></p>
-      <div class="row-between"><div class="pip-row">${Cute.buddy('happy', 'Here are the results 📋', 58, 'quiet mini-pip')}<h1>${esc(exam.title)} <span class="h-tag">Results</span></h1></div>
-        <div class="actions">
-          ${hasPhotoQs ? `<a class="btn accent" href="#/t/mark/${examId}">✍ Mark answer scripts${manual ? ` (${bn(manual)} left)` : ''}</a>` : ''}
-          ${pending ? `<button class="btn" id="check-all">⟳ Check ${bn(pending)} remaining written answer(s)</button>` : ''}
-          <a class="btn" href="#/t/analysis/${examId}">📊 Topic analysis</a>
-          <button class="btn" id="csv" ${rows.length ? '' : 'disabled'}>Download Excel (CSV)</button></div></div>
+    const pctOf = r => Number(r.total) ? Number(r.score) / Number(r.total) * 100 : 0;
+    const top = done.length ? Math.max(...done.map(r => Number(r.total) || 0)) : 0;
+    app.innerHTML = `${examHead(exam, 'results', manual)}
+      ${resultsSeg(examId, 'students')}
+      ${!rows.length ? `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${exam.is_published ? 'Nobody has taken this exam yet.' : 'Publish the exam first. Results show here.'}</p></div>` : `
+      ${manual ? `<a class="card te-todo" href="#/t/mark/${examId}"><span aria-hidden="true">✍️</span><span><b>${plural(manual, 'answer')} to mark</b><small class="muted">These marks are not counted yet</small></span><span class="btn sm primary" aria-hidden="true">Mark</span></a>` : ''}
+      ${pending ? `<p><button class="btn" id="check-all">⟳ Check ${plural(pending, 'remaining written answer')}</button></p>` : ''}
       <div id="check-all-msg"></div>
-      <div class="stats">
-        <div class="stat"><div class="v">${bn(rows.length)}</div><div class="k">Started</div></div>
-        <div class="stat"><div class="v">${bn(done.length)}</div><div class="k">Finished</div></div>
-        <div class="stat"><div class="v">${fmtNum(avg)}</div><div class="k">Average</div></div>
-        <div class="stat"><div class="v">${fmtNum(hi)}</div><div class="k">Highest</div></div>
-      </div>
-      ${done.length ? (() => {
-        const items = done.map(r => ({ label: r.full_name || r.username || '—', sub: r.roll ? 'Roll ' + r.roll : '',
-          value: Number(r.total) ? Number(r.score) / Number(r.total) * 100 : 0 })).sort((a, b) => b.value - a.value);
-        const avgPct = items.reduce((s, x) => s + x.value, 0) / items.length;
-        const bins = Array(10).fill(0); items.forEach(x => bins[Math.min(9, Math.max(0, Math.floor(x.value / 10)))]++);
-        return `<div class="card graph-card"><div class="row-between"><h2>Score graph</h2>
-          <span class="muted sm">${bn(done.length)} finished · class average ${Charts.pct(avgPct)}${manual ? ' · marks still pending are not counted yet' : ''}</span></div>
-          ${items.length > 25 ? `<p class="muted sm">How many students scored in each band:</p>${Charts.histogram(bins)}` : Charts.hbars(items, { avg: avgPct })}</div>`;
-      })() : ''}
-      <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Roll</th><th>Score</th><th>Right</th><th>Wrong</th><th>Started</th><th>Submitted</th><th></th></tr></thead>
-        <tbody>${rows.map((r, i) => `<tr>
-          <td>${bn(i + 1)}</td><td>${esc(r.full_name)}</td><td class="muted">${r.username ? '@' + esc(r.username) : ''}</td><td>${esc(r.roll)}</td>
-          <td><b>${r.status === 'finished' ? `${fmtNum(r.score)} / ${fmtNum(r.total)}` : '<span class="pill">In progress</span>'}</b>
-            ${r.pending_manual ? `<br><span class="pill warn-pill" title="Waiting for teacher's marks">Marks pending: ${bn(r.pending_manual)}</span>` : ''}
-            ${r.pending_check ? `<br><span class="pill warn-pill" title="Automatic check pending">Check pending: ${bn(r.pending_check)}</span>` : ''}</td>
-          <td>${fmtNum(r.correct_count)}</td><td>${fmtNum(r.wrong_count)}</td>
-          <td class="sm">${fmtDate(r.started_at)}</td><td class="sm">${fmtDate(r.submitted_at)}</td>
-          <td>${r.status === 'finished' ? `<a class="btn sm" href="#/result/${examId}/${r.student_id}">View script</a>
-              <button class="btn sm ghost" data-reset="${r.student_id}" title="Let the student retake the exam">Reset</button>` : ''}</td>
-        </tr>`).join('') || '<tr><td colspan="10" class="muted">Nobody has taken the exam yet</td></tr>'}</tbody>
-      </table></div>`;
+      <div class="row-between te-qbar"><p><b>${done.length}</b> finished${rows.length > done.length ? ` · <b>${rows.length - done.length}</b> writing now` : ''}${done.length ? ` · average <b>${fmtNum(avg)}</b> · highest <b>${fmtNum(hi)}</b> of ${fmtNum(top)}` : ''}</p>
+        <button class="btn sm" id="csv">⬇ Excel (CSV)</button></div>
+      ${done.length > 25 ? (() => { const bins = Array(10).fill(0); done.forEach(r => bins[Math.min(9, Math.max(0, Math.floor(pctOf(r) / 10)))]++);
+        return `<details class="card graph-card"><summary><b>Score graph</b></summary><p class="muted sm">How many students scored in each band:</p>${Charts.histogram(bins)}</details>`; })() : ''}
+      <ol class="card te-res">${rows.map((r, i) => { const fin = r.status === 'finished', p = Math.round(pctOf(r));
+        return `<li><span class="te-rank">${fin ? i + 1 : '–'}</span>
+          <span class="te-who"><b>${esc(r.full_name || r.username || '—')}</b><small class="muted">${r.roll ? `Roll ${esc(r.roll)} · ` : ''}${fin ? `${fmtNum(r.correct_count)} right, ${fmtNum(r.wrong_count)} wrong` : `started ${fmtDate(r.started_at)}`}</small>
+            ${r.pending_manual ? `<span class="pill warn-pill">${r.pending_manual} to mark</span>` : ''}${r.pending_check ? `<span class="pill warn-pill" title="Automatic check pending">${r.pending_check} being checked</span>` : ''}</span>
+          <span class="te-score">${fin ? `<b>${fmtNum(r.score)}<small class="muted"> / ${fmtNum(r.total)}</small></b><span class="meter" role="img" aria-label="${p}%"><span class="${p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}" style="width:${Math.max(2, p)}%"></span></span>` : '<span class="pill">Writing</span>'}</span>
+          <span class="te-act">${fin ? `<a class="btn sm" href="#/result/${examId}/${r.student_id}">View</a>${moreMenu(`<p class="muted sm">${r.username ? `@${esc(r.username)}<br>` : ''}Started ${fmtDate(r.started_at)}<br>Submitted ${fmtDate(r.submitted_at)}</p><button type="button" data-reset="${r.student_id}">↺ Let them retake it</button>`, `More for ${esc(r.full_name || r.username || 'student')}`)}` : ''}</span></li>`; }).join('')}</ol>`}`;
+    wireExamHead(exam);
     const aiBtn = $('#check-all');
     if (aiBtn) aiBtn.onclick = async () => {
       aiBtn.disabled = true; const msg = $('#check-all-msg');
@@ -1197,7 +1134,7 @@ Marks: 1, 2, 3, 4
       } catch (e) { toast(e.message, 'err'); }
       toast(`${bn(total)} answer(s) checked`, 'ok'); route();
     };
-    $('#csv').onclick = () => {
+    if ($('#csv')) $('#csv').onclick = () => {
       const head = ['Name', 'Username', 'Roll', 'Score', 'Total', 'Correct', tx('ভুল', 'Wrong'), 'Started', 'Submitted'];
       const lines = [head, ...rows.map(r => [r.full_name, r.username, r.roll, r.score, r.total, r.correct_count, r.wrong_count, r.started_at, r.submitted_at])]
         .map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','));
@@ -1731,11 +1668,13 @@ Marks: 1, 2, 3, 4
 
   // ---- teacher: mark photo answers question by question ----
   async function viewMarking(examId) {
-    const [{ data: exam }, { data: qs }, { data: atts }] = await Promise.all([
-      sb.from('exams').select('id, title').eq('id', examId).single(),
+    const [{ data: exam }, { data: qs }, { data: atts }, { data: allIds }] = await Promise.all([
+      sb.from('exams').select('*').eq('id', examId).single(),
       sb.from('questions').select('id, position, qtype, body, image_url, options, marks, part_marks').eq('exam_id', examId).in('qtype', ['short', 'written', 'cq']).order('position'),
       sb.from('attempts').select('id, student_id, submitted_at').eq('exam_id', examId).not('submitted_at', 'is', null),
+      sb.from('questions').select('id').eq('exam_id', examId).order('position'),
     ]);
+    const noOf = Object.fromEntries((allIds || []).map((q, i) => [q.id, i + 1]));   // the same numbers as in the question list
     const qids = (qs || []).map(q => q.id), aids = (atts || []).map(a => a.id);
     const [{ data: keys }, { data: resps }, { data: profs }] = await Promise.all([
       qids.length ? sb.from('answer_keys').select('question_id, model_answer, part_answers').in('question_id', qids) : { data: [] },
@@ -1777,29 +1716,22 @@ Marks: 1, 2, 3, 4
     };
     const refreshCounts = () => {
       const pr = $('#mk-prog'); if (pr) pr.innerHTML = progressHtml();
+      const tm = $('#te-tomark'), left = teacherRows().filter(needsTeacher).length; if (tm) left ? tm.textContent = left : tm.remove();
       (qs || []).forEach(q => {
         const l = qLeft(q);
-        const chip = $(`[data-jump="${q.id}"]`); if (chip) { chip.classList.toggle('done', !l); chip.innerHTML = `Q${bn(q.position)} ${l ? `<b>${bn(l)}</b>` : '✓'}`; }
+        const chip = $(`[data-jump="${q.id}"]`); if (chip) { chip.classList.toggle('done', !l); chip.innerHTML = `Q${noOf[q.id]} ${l ? `<b>${bn(l)}</b>` : '✓'}`; }
         const ql = $(`[data-qleft="${q.id}"]`); if (ql) { ql.className = 'mk-q-left' + (l ? '' : ' done'); ql.textContent = l ? `${bn(l)} to mark` : '✓ All marked'; }
       });
     };
 
     const draw = () => {
       app.innerHTML = `
-        <a class="rs-back back" href="#/t/results/${examId}">← Results</a>
-        <section class="card mk-hero">
-          <div class="mk-hero-main pip-row">${Cute.buddy('think', 'Happy marking! ✍️', 76, 'quiet head-pip')}<div class="pip-body">
-            <div class="mk-kicker">✍ Marking</div>
-            <h1>${esc(exam.title)}</h1>
-            <p class="muted sm">Type marks and press <kbd>Enter</kbd> — it saves and jumps to the next box. Tap a photo to see it large.
-              You can also change automatic marks on written questions here.</p>
-          </div></div>
-          <div class="mk-prog" id="mk-prog">${progressHtml()}</div>
-        </section>
+        ${examHead(exam, 'mark', teacherRows().filter(needsTeacher).length)}
+        ${teacherRows().length ? `<div class="card mk-prog te-prog" id="mk-prog">${progressHtml()}</div>` : ''}
         ${(qs || []).length ? `<div class="mk-toolbar">
           <div class="seg" id="mk-filter"><button data-f="1" class="${onlyPending ? 'active' : ''}">To mark</button><button data-f="0" class="${onlyPending ? '' : 'active'}">All answers</button></div>
-          <nav class="mk-jump" aria-label="Questions">${qs.map(q => { const l = qLeft(q); return `<button type="button" data-jump="${q.id}" class="${l ? '' : 'done'}">Q${bn(q.position)} ${l ? `<b>${bn(l)}</b>` : '✓'}</button>`; }).join('')}</nav>
-        </div>` : '<div class="card empty"><div class="empty-pip">' + Cute.pip('happy', 72) + '</div><p class="muted">This exam has no photo-answer questions (short, CQ or written), so there is nothing to mark by hand.</p></div>'}
+          <nav class="mk-jump" aria-label="Questions">${qs.map(q => { const l = qLeft(q); return `<button type="button" data-jump="${q.id}" class="${l ? '' : 'done'}">Q${noOf[q.id]} ${l ? `<b>${bn(l)}</b>` : '✓'}</button>`; }).join('')}</nav>
+        </div>` : '<div class="card empty"><div class="empty-pip">' + Cute.pip('happy', 72) + '</div><p class="muted">Nothing to mark here. MCQs are marked automatically.</p></div>'}
         ${(qs || []).map(q => {
           const rows = answered.filter(r => r.question_id === q.id)
             .filter(r => !onlyPending || needsTeacher(r))
@@ -1808,7 +1740,7 @@ Marks: 1, 2, 3, 4
           const ref = q.qtype === 'cq' ? cqParts(q, { answers: (keyMap[q.id] || {}).part_answers || [], open: true })
             : `<div class="rich">${renderAnswer((keyMap[q.id] || {}).model_answer || '—')}</div>`;
           return `<section class="card mk-q q-card" id="mkq-${q.id}">
-            <div class="mk-q-head"><span class="rv-num">${bn(q.position)}</span><span class="pill">${TYPE_LABEL[q.qtype]}</span>
+            <div class="mk-q-head"><span class="rv-num">${noOf[q.id]}</span><span class="pill">${TYPE_NAME[q.qtype]}</span>
               <span class="muted sm">Full marks ${fmtNum(q.marks)}</span><span class="mk-q-left${l ? '' : ' done'}" data-qleft="${q.id}">${l ? `${bn(l)} to mark` : '✓ All marked'}</span></div>
             <div class="rich">${renderRich(q.body)}</div>
             ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
@@ -1837,6 +1769,7 @@ Marks: 1, 2, 3, 4
             }).join('')}
           </section>`;
         }).join('')}`;
+      wireExamHead(exam);
       $$('#mk-filter button').forEach(b => b.onclick = () => { onlyPending = b.dataset.f === '1'; draw(); });
       $$('[data-jump]').forEach(b => b.onclick = () => document.getElementById('mkq-' + b.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }));
       $$('[data-zoom]').forEach(b => b.onclick = () => b.dataset.zoom && zoom(b.dataset.zoom));
@@ -1898,41 +1831,21 @@ Marks: 1, 2, 3, 4
       seen[k] = { ...q, inExams: [q.exam_id] }; qs.push(seen[k]); });
     const uniq = k => [...new Set(qs.map(q => (q[k] || '').trim()))].sort((a, b) => a.localeCompare(b));
     const target = exams.find(e => e.id === targetId);
-    const PAGE = 60; let shown = PAGE;
+    const PAGE = 20; let shown = PAGE;
     const picked = new Set();
     app.innerHTML = `
-      <p class="back-row"><a class="back" href="${target ? '#/t/exam/' + target.id : '#/t'}">← ${target ? 'Back to ' + esc(target.title) : 'Dashboard'}</a></p>
-      <section class="mq-hero">
-        <div class="mq-hero-main pip-row">${Cute.buddy('happy', 'So many questions! 📚', 76, 'quiet head-pip')}<div class="pip-body">
-          <span class="mq-kicker">📝 My questions</span>
-          <h1>Your question library</h1>
-          <p>Every question from all your exams. Filter, tick the ones you want and copy them into an exam.</p>
-        </div></div>
-        <div class="mq-stats">
-          <div><b>${bn(qs.length)}</b><span>questions</span></div>
-          <div><b>${bn(exams.length)}</b><span>exams</span></div>
-          <div><b>${bn(uniq('topic').filter(Boolean).length)}</b><span>topics</span></div>
-          <div><b>${bn(uniq('source').filter(Boolean).length)}</b><span>sources</span></div>
-        </div>
-        <div class="mq-types">${['mcq', 'short', 'cq', 'written'].map(t => [t, qs.filter(q => q.qtype === t).length]).filter(([, n]) => n)
-          .map(([t, n]) => `<span class="mq-type t-${t}">${TYPE_NAME[t]} <b>${bn(n)}</b></span>`).join('')}</div>
-      </section>
-      <div class="card bank-filters mq-filters">
+      <p class="back-row"><a class="back" href="${target ? '#/t/exam/' + target.id : '#/bank'}">← ${target ? esc(target.title) : 'Question bank'}</a></p>
+      <h1 class="st-h">Questions from my exams</h1>
+      ${qs.length ? '<p class="muted">Tick the questions you want, then add them to an exam.</p>' : ''}
+      <input type="search" id="bf-q" class="te-search" placeholder="Search words in the question…" aria-label="Search questions">
+      <details class="te-tools"><summary>Filters</summary><div class="bank-filters mq-filters">
         <label>Topic<select id="bf-topic"><option value="*">All topics</option>${uniq('topic').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no topic)'}</option>`).join('')}</select></label>
         <label>Source<select id="bf-source"><option value="*">All sources</option>${uniq('source').map(t => `<option value="${esc(t)}">${t ? esc(t) : '(no source)'}</option>`).join('')}</select></label>
         <label>Type<select id="bf-type"><option value="">All types</option>${['mcq', 'short', 'cq', 'written'].map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join('')}</select></label>
-        <label>From exam<select id="bf-exam"><option value="">All exams</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select></label>
-        <label class="bf-search">Search<input type="search" id="bf-q" placeholder="Words in the question…"></label>
-      </div>
-      <div class="bank-bar card mq-bar">
-        <span class="mq-sel"><b id="bk-n">0</b> selected</span>
-        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
-        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
-        <span class="bank-copy">Copy to
-          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}" ${e.id === targetId ? 'selected' : ''}>${esc(e.title)}</option>`).join('')}</select>
-          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
-      </div>
-      <p class="muted sm" id="bk-count"></p>
+        <label>Exam<select id="bf-exam"><option value="">All exams</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select></label>
+      </div></details>
+      ${copyBar(exams, targetId)}
+      <div class="row-between te-qbar"><p class="muted sm" id="bk-count"></p><button type="button" class="btn sm ghost" id="bk-all">Select all shown</button></div>
       <div id="bk-list"></div>
       <div class="center"><button class="btn" id="bk-more" hidden>Show more</button></div>`;
 
@@ -1954,12 +1867,12 @@ Marks: 1, 2, 3, 4
     const draw = () => {
       const list = matches();
       $('#bk-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'} match.`;
-      $('#bk-list').innerHTML = list.length ? list.slice(0, shown).map(item).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">No questions match these filters.</p></div>`;
+      $('#bk-list').innerHTML = list.length ? list.slice(0, shown).map(item).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">${qs.length ? 'No questions match.' : 'Questions you add to your exams show here, ready to use again.'}</p></div>`;
       $('#bk-more').hidden = list.length <= shown;
       $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick);
         c.closest('.bank-q').classList.toggle('selected-ok', c.checked); count(); });
     };
-    const count = () => { $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
+    const count = () => { $('#pick-bar').hidden = !picked.size; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
     ['#bf-topic', '#bf-source', '#bf-type', '#bf-exam'].forEach(id => ($(id).onchange = () => { shown = PAGE; draw(); }));
     $('#bf-q').oninput = () => { shown = PAGE; draw(); };
     $('#bk-more').onclick = () => { shown += PAGE; draw(); };
@@ -1995,7 +1908,7 @@ Marks: 1, 2, 3, 4
                    model_answer: k.model_answer || '', part_answers: k.part_answers || [] }; });
         const { error: ek2 } = await sb.from('answer_keys').insert(keyRows);
         if (ek2) throw ek2;
-        toast(`Copied ${toCopy.length} question${toCopy.length > 1 ? 's' : ''} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
+        forExam.set(null); toast(`Added ${plural(toCopy.length, 'question')} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
         location.hash = '#/t/exam/' + tid;
       } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
     };
@@ -2041,6 +1954,7 @@ Marks: 1, 2, 3, 4
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', tx('প্রতিদিন একটু পড়ো 📖', 'Read a little every day 📖'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('রিভিশন', 'Learn')}</span>
         <h1>${tx('📖 নোট', '📖 Chapter notes')}</h1><p>${tx('প্রতি অধ্যায়ের ম্যাপ, ছোট ছোট তথ্য আর শব্দকোষ। আগে পড়ো, তারপর অনুশীলন করো।', 'Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.')}</p></div></div>
         <div class="qb-hero-stats"><div><b>${all.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div><div><b>${sum('facts')}</b><span>${tx('তথ্য', 'quick facts')}</span></div><div><b>${sum('words')}</b><span>${tx('শব্দ', 'words')}</span></div></div></section>
+      ${me.role === 'teacher' ? '<p class="st-chips"><a class="st-chip" href="#/formulas">🧮 All formulas</a><a class="st-chip" href="#/cards">🃏 Cards</a></p>' : ''}
       ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>${tx('যেখানে থেমেছিলে', 'Continue reading')}</small><b>${tx('অধ্যায়', 'Chapter')} ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
       <div class="ln-hub">${all.map(c => `<a class="card ln-ch" style="${hueOf(c.no)}" href="${learnHref(c.sub, c.no)}">
           <span class="ln-ch-pic">${coverPic(c.sub, c.no, 'alt="" loading="lazy"')}<span class="ln-ch-no" aria-hidden="true">${c.no}</span></span>
@@ -2165,13 +2079,8 @@ Marks: 1, 2, 3, 4
       const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
       const list = groupBy(rows || [], r => r.subject + '/' + r.chapter_no).map(g => ({ ...g[0], n: g.length, types: Object.fromEntries(BANK_TYPES.map(([t]) => [t, g.filter(r => bankType(r) === t).length])) }));
       app.innerHTML = `
-        <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
-        <section class="dash-hero qb-hero">${Cute.sparkles(6)}
-          <div class="qb-hero-txt pip-row">${Cute.buddy('wave', 'Let\'s practise! 📚', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Practice</span>
-            <h1>📚 Question bank</h1>
-            <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div></div>
-          <div class="qb-hero-stats"><div><b>${list.length}</b><span>chapter${list.length === 1 ? '' : 's'}</span></div><div><b>${(rows || []).length}</b><span>questions</span></div></div>
-        </section>
+        <div class="st-hello"><h1>Question bank</h1><a href="#/t/bank${forExam.get() ? '/' + forExam.get().id : ''}">🗂 Questions from my exams</a></div>
+        ${forExamNote() || '<p class="muted">Open a chapter, tick questions and add them to an exam.</p>'}
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const a = actOf[c.subject + '/' + c.chapter_no], cov = coverOf(c.subject, c.chapter_no);
           return `<div class="qb-ch-wrap"><a class="card qb-ch${cov ? ' has-cover' : ''}" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
             ${cov ? coverPic(c.subject, c.chapter_no, 'class="qb-ch-cover" alt="" loading="lazy"') : ''}
@@ -2179,9 +2088,9 @@ Marks: 1, 2, 3, 4
               <div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
               <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b></div></div>
             <div class="qb-ch-types">${BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `<span class="qb-type-chip qt-${t}"><b>${c.types[t]}</b> ${l}</span>`).join('')}</div>
-            <span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>
+            ${a ? `<span class="qb-ch-act sm">👥 <b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising</span>` : ''}
             <span class="qb-ch-cta">Open chapter <span aria-hidden="true">→</span></span></a>
-            <a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a></div>`; }).join('')}</div>`
+            </div>`; }).join('')}</div>`
           : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty. Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.</p></div>`}`;
       return;
     }
@@ -2219,34 +2128,26 @@ Marks: 1, 2, 3, 4
       exams = data || [];
       if (!ca.error) { classAns = ca.data || []; classAns.forEach(a => { if (!a.is_correct && items.some(q => q.id === a.item_id)) (classWrong[a.item_id] || (classWrong[a.item_id] = new Set())).add(a.student_id); }); }
     }
-    const STATUS = teacher && classAns ? { ...bankStatus(), class: 'Students got wrong' } : bankStatus();
+    const STATUS = teacher ? { '': 'All questions', ...(classAns ? { class: 'Students got wrong' } : {}), saved: 'Bookmarked' } : bankStatus();
     const nWrongQ = Object.keys(classWrong).length;
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="${teacher ? '#/bank' : Student.chapterHref(subject, chNo)}">← ${tx('অধ্যায়ে ফিরে যাও', 'Question bank')}</a></p>
-      ${teacher && coverOf(subject, chNo) ? `<figure class="qb-cover">${coverPic(subject, chNo, `alt="Chapter ${chNo}: ${esc(first.chapter_name || '')}"`)}</figure>` : ''}
+      ${teacher ? `<header class="te-head"><div><h1>Chapter ${chNo}: ${esc(first.chapter_name || '')}</h1>
+          <p class="te-links sm">${hasNotes(subject, chNo) ? `<a href="${learnHref(subject, chNo)}">📖 Notes</a><a href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}${items.some(q => bankType(q) === 'cq') ? `<a href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Cards</a>` : ''}</p></div></header>${forExamNote()}` : `
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', tx('একটা একটা করে 🐢', 'One question at a time 🐢'), 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(tx(subject === 'Physics' ? 'পদার্থবিজ্ঞান' : subject, subject))} · ${tx('অধ্যায়', 'Chapter')} ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && hasNotes(subject, chNo) ? ` <a class="btn sm" href="${learnHref(subject, chNo)}">📖 Notes</a> <a class="btn sm" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${goalChip()}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
-      </section>
+      </section>`}
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
-        <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
-` : ''}
-      ${teacher ? `<div class="bank-bar card">
-        <span><b id="bk-n">0</b> selected</span>
-        <button type="button" class="btn sm ghost" id="bk-all">Select all shown</button>
-        ${nWrongQ ? `<button type="button" class="btn sm ghost" id="bk-missed" title="Select every question at least one student got wrong">🎯 Select students' mistakes <span class="muted">(${nWrongQ})</span></button>` : ''}
-        <button type="button" class="btn sm ghost" id="bk-none">Clear</button>
-        <span class="bank-copy">Copy to
-          <select id="bk-target"><option value="">Choose an exam…</option><option value="__new">+ A new exam</option>${exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
-          <button type="button" class="btn sm primary" id="bk-copy" disabled>Copy</button></span>
-      </div>` : ''}
+        <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' mistakes</button></div>` : ''}
+      ${teacher ? copyBar(exams, (forExam.get() || {}).id) : ''}
       ${teacher ? `<div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
       ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
-        ${hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Learn')}</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}
+        ${!teacher && hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Learn')}</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}
         <button type="button" data-qt="">${tx('সব', 'All')} <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
         <button type="button" class="active" data-t="">${tx('সব টপিক', 'All topics')}</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(topicOf(t))}</button>`).join('')}
@@ -2262,7 +2163,7 @@ Marks: 1, 2, 3, 4
       </div>
       <div class="qb-tools">
         <span class="muted sm" id="qb-count"></span>
-        <span class="qb-tool-btns">
+        <span class="qb-tool-btns">${teacher ? `<button type="button" class="btn sm ghost" id="bk-all">☑ Select all</button>${nWrongQ ? `<button type="button" class="btn sm ghost" id="bk-missed" title="Select every question at least one student got wrong">🎯 Students' mistakes (${nWrongQ})</button>` : ''}` : ''}
           <button type="button" class="btn sm ghost" id="qb-shuffle">🔀 ${tx('এলোমেলো', 'Shuffle')}</button>
           <button type="button" class="btn sm ghost" id="qb-reveal">👁 ${tx('উত্তর দেখাও', 'Show answers')}</button>
           <button type="button" class="btn sm ghost" id="qb-reset" hidden>↺ ${tx('উত্তর মুছো', 'Reset shown')}</button>
@@ -2282,7 +2183,7 @@ Marks: 1, 2, 3, 4
     if (qp.get('show') in STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
     if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
-    const stats = () => {
+    const stats = () => { if (teacher) return;
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
       $('#qb-stats').textContent = tx(`${items.length}টি প্রশ্ন · ${tried.length}টি করা · ${right}টি ঠিক · ${tried.length - right}টি ভুল${saved ? ` · ${saved}টি সেভ` : ''}`, `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`);
@@ -2415,7 +2316,7 @@ Marks: 1, 2, 3, 4
         if (await save(id, { bookmarked: !P[id]?.bookmarked })) redrawOne(id); });
       if (teacher) $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick); count(); });
     }
-    const count = () => { if (!teacher) return; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
+    const count = () => { if (!teacher) return; $('#pick-bar').hidden = !picked.size; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
     let redrawPicks = () => {};
 
     $$('#qb-type [data-qt]').forEach(b => b.onclick = () => { qtype = b.dataset.qt;
@@ -2441,7 +2342,7 @@ Marks: 1, 2, 3, 4
       $('#bk-all').onclick = () => { matches().forEach(q => picked.add(q.id)); draw(); count(); };
       $('#bk-none').onclick = () => { picked.clear(); draw(); count(); redrawPicks(); };
       if ($('#bk-missed')) $('#bk-missed').onclick = () => { const n0 = picked.size; Object.keys(classWrong).forEach(id => picked.add(id)); draw(); count(); redrawPicks();
-        const n = picked.size - n0; toast(n ? `${n} question${n > 1 ? 's' : ''} selected — choose an exam and press Copy` : 'Already selected', 'ok'); };
+        const n = picked.size - n0; toast(n ? `${n} question${n > 1 ? 's' : ''} selected. Now choose an exam below.` : 'Already selected', 'ok'); };
       $('#bk-target').onchange = count;
       $('#bk-copy').onclick = async () => {
         let tid = $('#bk-target').value; if (!tid || !picked.size) return;
@@ -2473,7 +2374,7 @@ Marks: 1, 2, 3, 4
             return { question_id: byPos[start + i], correct_index: t === 'mcq' ? q.correct_index : null, explanation: t === 'mcq' ? q.explanation || '' : '',
               model_answer: t === 'short' ? q.answer || '' : '', part_answers: t === 'cq' ? (q.parts || []).map(x => x.a || '') : [] }; }));
           if (ek) throw ek;
-          toast(`Copied ${toCopy.length} question${toCopy.length > 1 ? 's' : ''} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
+          forExam.set(null); toast(`Added ${plural(toCopy.length, 'question')} to "${tTitle}"${skipped ? ` (${skipped} already there)` : ''}`, 'ok');
           location.hash = '#/t/exam/' + tid;
         } catch (e) { btn.disabled = false; toast(errMsg(e), 'err'); }
       };
@@ -2487,7 +2388,7 @@ Marks: 1, 2, 3, 4
       let rows = null, answers = null, sortBy = 'most', who = '', open = new Set(), openAll = new Set(), missAll = false, missOpen = new Set();
       const showView = v => {
         $$('#qb-view [data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === v));
-        $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's'; $('#bk-all').hidden = v !== 'q';
+        $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's';
         if (v === 'q') draw();
         setHashQuiet(`#/bank/${encodeURIComponent(subject)}/${chNo}${v === 's' ? '/students' : ''}`);
         if (v === 's') loadStudents();
@@ -2557,7 +2458,7 @@ Marks: 1, 2, 3, 4
               <div class="bm-who"><span class="muted sm">Got it wrong:</span> ${e.wrong.map(id => `<span class="chip">${esc(nameOf[id] || 'Student')}</span>`).join('')}</div></div>` : ''}
           </li>`; };
         return `<div class="card bm-card"><div class="bm-cardhead"><h3 class="bm-h">🎯 Most-missed questions</h3>
-            <span class="muted sm">${list.length} question${list.length === 1 ? '' : 's'} with wrong answers · tap one to see who missed it · tick ☐ to select, then copy with the bar above</span>
+            <span class="muted sm">${list.length} question${list.length === 1 ? '' : 's'} with wrong answers · tap one to see who missed it, tick it to put it in an exam</span>
             <button type="button" class="btn sm ghost bm-pickbtn" id="bm-pickall">☑ Select all ${list.length}</button></div>
           <ol class="bm-misslist">${shown.map(li).join('')}</ol>
           ${list.length > 6 ? `<button type="button" class="btn sm ghost" id="bm-missall">${missAll ? 'Show fewer' : `Show all ${list.length}`}</button>` : ''}</div>`;
@@ -2587,12 +2488,7 @@ Marks: 1, 2, 3, 4
               return `<div class="sp-topic"><span>${esc(t)}</span><span class="meter"><span class="${tp >= 80 ? 'hi' : tp >= 50 ? 'mid' : 'lo'}" style="width:${tp}%"></span></span><span class="sm"><b>${tp}%</b> <span class="muted">of ${n}</span></span></div>`; }).join('')}</div>`
               : '<p class="muted sm">Has not answered any question in this chapter yet.</p>'}${studentMistakes(r)}</td></tr>` : ''}`; };
         el.innerHTML = `
-          <div class="dash-stats sp-stats">
-            <div class="tile"><div class="ic" aria-hidden="true">🎓</div><div><div class="v">${active.length}<small class="muted"> / ${rows.length}</small></div><div class="k">Students practising</div></div></div>
-            <div class="tile"><div class="ic" aria-hidden="true">✍️</div><div><div class="v">${nAns}</div><div class="k">Questions answered</div></div></div>
-            <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${nAns ? Math.round(right / nAns * 100) + '%' : '–'}</div><div class="k">Class accuracy</div></div></div>
-            <div class="tile"><div class="ic" aria-hidden="true">📅</div><div><div class="v">${week}</div><div class="k">Active this week</div></div></div>
-          </div>
+          <p class="muted te-sum"><b>${active.length}</b> of ${rows.length} students have practised this chapter${nAns ? ` · <b>${nAns}</b> answers · <b>${Math.round(right / nAns * 100)}%</b> right` : ''}${week ? ` · <b>${week}</b> active this week` : ''}</p>
           ${mostMissed()}
           <div class="sp-tools">
             <input type="search" id="sp-q" placeholder="Search name, username or roll…" value="${esc(who)}" aria-label="Search students">
@@ -2612,7 +2508,7 @@ Marks: 1, 2, 3, 4
         $$('[data-mpick]').forEach(c => { c.onclick = e => e.stopPropagation();
           c.onchange = () => { c.checked ? picked.add(c.dataset.mpick) : picked.delete(c.dataset.mpick); count(); redrawPicks(); }; });
         const pickMany = ids => { const n0 = picked.size; ids.forEach(id => picked.add(id)); count(); redrawPicks(); const n = picked.size - n0;
-          toast(n ? `${n} question${n > 1 ? 's' : ''} selected — choose an exam above and press Copy` : 'Already selected', 'ok'); };
+          toast(n ? `${n} question${n > 1 ? 's' : ''} selected. Now choose an exam below.` : 'Already selected', 'ok'); };
         if ($('#bm-pickall')) $('#bm-pickall').onclick = () => pickMany(Object.keys(classWrong));
         $$('[data-bmpick]').forEach(b => b.onclick = e => { e.stopPropagation();
           pickMany(answers.filter(a => a.student_id === b.dataset.bmpick && !a.is_correct && byId[a.item_id]).map(a => a.item_id)); });
@@ -2630,7 +2526,7 @@ Marks: 1, 2, 3, 4
   // ---- teacher: which topics the class is weak in ----
   async function viewAnalysis(examId) {
     const [{ data: exam }, st] = await Promise.all([
-      sb.from('exams').select('id, title').eq('id', examId).single(),
+      sb.from('exams').select('*').eq('id', examId).single(),
       rpc('topic_stats', { p_exam: examId }),
     ]);
     const N = st.finished || 0;
@@ -2677,22 +2573,11 @@ Marks: 1, 2, 3, 4
     };
 
     app.innerHTML = `
-      <p class="back-row"><a class="back" href="#/t/results/${examId}">← Results</a></p>
-      <section class="an-hero">
-        <div class="an-hero-main pip-row">${Cute.buddy('think', 'Let\'s find the weak topics 🔍', 76, 'quiet head-pip')}<div class="pip-body">
-          <span class="an-kicker">📊 Topic analysis</span>
-          <h1>${esc(exam.title)}</h1>
-          <p>See which topics the class understood and which need re-teaching.</p>
-        </div></div>
-        <div class="an-ring-wrap"><div class="ring an-ring" style="--p:${Math.round((rateOf(sumE, sumP) || 0) * 100)}"><span><b>${pct(rateOf(sumE, sumP))}</b><small>class average</small></span></div></div>
-      </section>
-      <div class="stats an-stats">
-        <div class="stat"><div class="v">${bn(N)}</div><div class="k">Students finished</div></div>
-        <div class="stat"><div class="v">${bn(topics.length)}</div><div class="k">Topics in this exam</div></div>
-        <div class="stat ${weak.length ? 'bad' : 'ok'}"><div class="v">${bn(weak.length)}</div><div class="k">Topics below 50%</div></div>
-      </div>
+      ${examHead(exam, 'results')}
+      ${resultsSeg(examId, 'topics')}
+      ${N ? `<p class="muted te-sum"><b>${plural(N, 'student')}</b> finished · class average <b>${pct(rateOf(sumE, sumP))}</b></p>` : ''}
       ${onlyUntagged ? `<p class="warn">No question in this exam has a topic. Edit the questions and give each one a topic to see results by topic here.</p>` : ''}
-      ${!N ? '<p class="muted">Nobody has finished the exam yet — the analysis appears here once they do.</p>' : `
+      ${!N ? '<p class="muted">Nobody has finished this exam yet. Topic results show here once they do.</p>' : `
       ${weak.length ? `<div class="card an-alert"><div class="an-alert-ic" aria-hidden="true">⚠️</div><div><h3>Needs re-teaching</h3>
         <p class="muted sm">The class averaged below 50% on these topics (weakest first). Tap one to see its details.</p>
         <div class="chips">${weak.map(t => `<a class="chip" href="#" data-jump="${topics.indexOf(t)}">${esc(name(t.topic))} <b>${pct(t.rate)}</b></a>`).join('')}</div></div></div>`
@@ -2700,6 +2585,7 @@ Marks: 1, 2, 3, 4
       <div class="card an-topics"><div class="row-between"><h2>Results by topic</h2><span class="muted sm">Weakest first · unmarked scripts are left out</span></div>
         <div class="tp-list">${topics.map(topicRow).join('')}</div></div>
       ${studentTable()}`}`;
+    wireExamHead(exam);
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('tp-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
@@ -3242,10 +3128,11 @@ Marks: 1, 2, 3, 4
       if (parts[0] === 'revise') return t ? (location.hash = '#/learn') : await Student.viewRevise();
       if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2], parts[3]);
       if (parts[0] === 't' && t) {
-        if (parts[1] === 'exam') return await viewExamEditor(parts[2]);
+        if (parts[1] === 'exam') return await viewExamEditor(parts[2], parts[3]);
         if (parts[1] === 'results') return await viewResults(parts[2]);
         if (parts[1] === 'mark') return await viewMarking(parts[2]);
         if (parts[1] === 'analysis') return await viewAnalysis(parts[2]);
+        if (parts[1] === 'students') return await viewStudents();
         if (parts[1] === 'bank') return await viewBank(parts[2]);
         if (parts[1] === 'reports') return await Pub.viewReports();
         return await viewTeacherHome();
