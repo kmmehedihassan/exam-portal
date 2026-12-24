@@ -9,6 +9,9 @@
 
   // the bank keeps topic names in English; students read them in Bangla
   const TOPIC = {
+    "Biophysics and Jagadish Chandra Bose": "জীবপদার্থবিজ্ঞান ও জগদীশচন্দ্র বসু", "The human body as a machine": "মানবদেহ ও যন্ত্র",
+    "X-ray and CT scan": "এক্স-রে ও সিটি স্ক্যান", "Ultrasonography": "আলট্রাসনোগ্রাফি", "MRI": "এমআরআই", "Angiography and endoscopy": "এনজিওগ্রাফি ও এন্ডোসকপি",
+    "ECG and ETT": "ইসিজি ও ইটিটি", "Radiotherapy and medical isotopes": "রেডিওথেরাপি ও আইসোটোপ",
     "Analog and digital signals": "অ্যানালগ ও ডিজিটাল সংকেত", "Atmospheric pressure and barometer": "বায়ুমণ্ডলীয় চাপ ও ব্যারোমিটার", "Balanced and unbalanced forces": "সাম্য ও অসাম্য বল",
     "Buoyancy, Archimedes' principle and floating": "প্লবতা, আর্কিমিডিসের সূত্র ও ভাসা", "Capacitors": "ধারক", "Change of state and latent heat": "অবস্থার পরিবর্তন ও সুপ্ততাপ",
     "Circuit symbols": "বর্তনীর প্রতীক", "Circuits and resistance (revision)": "বর্তনী ও রোধ (পুনরালোচনা)", "Computers, internet and health": "কম্পিউটার, ইন্টারনেট ও স্বাস্থ্য",

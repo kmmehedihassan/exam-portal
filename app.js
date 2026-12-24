@@ -1929,14 +1929,14 @@ Marks: 1, 2, 3, 4
   const bankStatus = () => ({ '': tx('সব প্রশ্ন', 'All questions'), new: tx('করা হয়নি', 'Not tried'), wrong: tx('ভুল হয়েছে', 'Got wrong / to revise'), right: tx('ঠিক হয়েছে', 'Got right / knew it'), saved: tx('সেভ করা', 'Bookmarked') });
   const BANK_TYPES = ['mcq', 'short', 'cq'].map(t => [t, { toString: () => TYPE_NAME[t] }]);   // the label follows the language
   // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
-  const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 13 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
+  const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 14 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
   // The covers are animated; devices set to reduce motion get the still version.
   const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img ${Motion.pic(coverOf(subject, ch), imgV(`samples/covers/physics-ch${ch}-still.svg`))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '4';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '5';
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
   const learnHref = (subject, ch) => `#/learn/${encodeURIComponent(subject)}/${ch}`;
   const noteFile = name => fetch(`learn/${name}.json?v=${NOTES_VER}`).then(r => { if (!r.ok) throw new Error('Could not load the notes. Check your internet and try again.'); return r.json(); });

@@ -1,6 +1,6 @@
 # Chapter notes: what was changed from the printed source
 
-The notes for all 13 chapters were typed from guide-book pages. Definitions were lightly reworded, and questions that said the same thing were merged. These answers were corrected or made clearer. Please check any you are unsure about.
+The notes for Chapters 1–13 were typed from guide-book pages. Chapter 14 was written from the board textbook, in our own words. Definitions were lightly reworded, and questions that said the same thing were merged. These answers were corrected or made clearer. Please check any you are unsure about.
 
 **Chapter 1**
 - Light is an electromagnetic wave. Radium was discovered by Pierre and Marie Curie.
@@ -89,3 +89,8 @@ The notes for all 13 chapters were typed from guide-book pages. Definitions were
 **Formulas taken from the questions**
 - 137 formulas were collected from the CQ, MCQ and short-question answers (`# practice` in `learn/src/`). Rearranged forms are included only when the answers use them often.
 - Heat exchange (Chapter 6), n equal resistors (Chapter 11) and alpha decay (Chapter 13) are general forms of worked examples in the bank.
+
+**Chapter 14**
+- X-rays were discovered in 1895. The 2018 edition of the board textbook prints 1885.
+- The book says the anode of an X-ray tube is usually copper. Medical tubes mostly use tungsten, so the notes only say that the wavelength depends on the anode metal.
+- Extra formulas (echo depth, heart rate from an ECG, X-ray wavelength, isotope left, PET gamma energy, work of the heart) are not in the book's chapter. They use formulas from other chapters.

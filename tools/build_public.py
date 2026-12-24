@@ -57,11 +57,11 @@ def load():
     return list(out.values())
 
 
-def pick(items):
+def pick(items, boards=True):
     """Board questions that read well alone: no picture needed, no shared passage, a real explanation, topics mixed."""
     def ok(q):
         text = q['body'] + ' '.join(q['options'])
-        return (q['id'] not in SKIP and q['qtype'] == 'mcq' and q['boards'] and len(q['options']) == 4 and len(set(q['options'])) == 4
+        return (q['id'] not in SKIP and q['qtype'] == 'mcq' and (q['boards'] or not boards) and len(q['options']) == 4 and len(set(q['options'])) == 4
                 and q['correct_index'] is not None and not q.get('image_url') and '![' not in text and '$' not in text and '|' not in text
                 and not re.search(r'চিত্র|উদ্দীপক|ছক|লেখচিত্র|নিচের তথ্য|গ্রাফ|উপরের|উক্ত|পাত্রের তলদেশে|প্রশ্নের উত্তর', text)
                 and 14 < len(q['body']) < 230 and max(map(len, q['options'])) < 70
@@ -144,14 +144,15 @@ def main():
     chapters = collections.defaultdict(list)
     for q in load():
         chapters[q['chapter_no']].append(q)
-    stats, nos = [], sorted(chapters)
+    stats, nos, board = [], sorted(chapters), {}
     for no in nos:
         items = chapters[no]
         name = collections.Counter(q['chapter_name'] for q in items).most_common(1)[0][0].strip()
         c = collections.Counter(q['qtype'] for q in items)
-        chosen = pick(items)
+        real = any(q['boards'] for q in items)   # Chapter 14 has no board questions yet
+        chosen = pick(items, real)
         assert len(chosen) >= 10, (no, len(chosen))
-        stats.append({'no': no, 'name': name, 'mcq': c['mcq'], 'short': c['short'], 'cq': c['cq'], 'try': len(chosen)})
+        stats.append({'no': no, 'name': name, 'mcq': c['mcq'], 'short': c['short'], 'cq': c['cq'], 'try': len(chosen)}); board[no] = real
         write(f'data/try/ch{no}.json', json.dumps([{'id': q['id'], 'topic': q['topic'], 'body': q['body'], 'options': q['options'], 'correct_index': q['correct_index'],
                                                     'explanation': q['explanation'], 'boards': q['boards']} for q in chosen], ensure_ascii=False, separators=(',', ':')))
     write('data/stats.json', json.dumps({'chapters': stats, 'total': sum(s['mcq'] + s['short'] + s['cq'] for s in stats)}, ensure_ascii=False, separators=(',', ':')))
@@ -161,7 +162,7 @@ def main():
         chosen = json.load(open(os.path.join(ROOT, f'data/try/ch{no}.json'), encoding='utf-8'))[:ON_PAGE]
         topics = sorted({q['topic'] for q in chapters[no] if q['topic'] and not q['topic'].startswith('Other')})
         title = f'{name} MCQ ও সৃজনশীল প্রশ্ন | SSC পদার্থবিজ্ঞান অধ্যায় {no}'
-        desc = f'SSC পদার্থবিজ্ঞান অধ্যায় {no} ({name}): {s["mcq"]}টি MCQ, {s["short"]}টি সংক্ষিপ্ত ও {s["cq"]}টি সৃজনশীল প্রশ্ন, বোর্ড ও স্কুলের প্রশ্ন উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
+        desc = f'SSC পদার্থবিজ্ঞান অধ্যায় {no} ({name}): {s["mcq"]}টি MCQ, {s["short"]}টি সংক্ষিপ্ত ও {s["cq"]}টি সৃজনশীল প্রশ্ন, {"বোর্ড ও স্কুলের প্রশ্ন " if board[no] else ""}উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
         qs = ''
         for i, q in enumerate(chosen, 1):
             tags = ' '.join(f'<span class="tag">{html.escape("All boards" if b["b"] == "All boards" else b["b"])} {b.get("y") or ""}</span>' for b in q['boards'][:3])
@@ -176,10 +177,10 @@ def main():
         body = f'''    <nav class="crumb"><a href="../">হোম</a> › <a href="./">SSC পদার্থবিজ্ঞান</a> › অধ্যায় {no}</nav>
     <img class="cover" src="../samples/covers/physics-ch{no}-still.svg" alt="{html.escape(name)}" width="720" height="300">
     <h1>{html.escape(name)}</h1>
-    <p class="lead">SSC পদার্থবিজ্ঞান, অধ্যায় {no}। বোর্ড ও স্কুলের প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।</p>
+    <p class="lead">SSC পদার্থবিজ্ঞান, অধ্যায় {no}। {'বোর্ড ও স্কুলের প্রশ্ন' if board[no] else 'পাঠ্যবইয়ের অনুশীলনী ও অনুশীলনের প্রশ্ন'}, উত্তর ও ব্যাখ্যাসহ।</p>
     <ul class="nums"><li><b>{s['mcq']}</b> MCQ</li><li><b>{s['short']}</b> সংক্ষিপ্ত প্রশ্ন</li><li><b>{s['cq']}</b> সৃজনশীল প্রশ্ন</li></ul>
     <p><a class="cta" href="../#/try/{no}">ফ্রি {min(10, s['try'])}টি প্রশ্ন দিয়ে শুরু করো →</a> <span class="note">অ্যাকাউন্ট লাগবে না</span></p>
-    <h2>বোর্ড পরীক্ষার প্রশ্ন</h2>
+    <h2>{'বোর্ড পরীক্ষার প্রশ্ন' if board[no] else 'নমুনা প্রশ্ন'}</h2>
 {qs}    <section class="end"><h2>পুরো অধ্যায় অনুশীলন করো</h2><p>ফ্রি অ্যাকাউন্ট খুললে এই অধ্যায়ের সব {s['mcq'] + s['short'] + s['cq']}টি প্রশ্ন, মডেল টেস্ট ও ফ্ল্যাশকার্ড পাবে। তোমার অগ্রগতিও সংরক্ষিত থাকবে।</p><a class="cta" href="../#/login?new">ফ্রি অ্যাকাউন্ট খোলো</a></section>
     <h2>এই অধ্যায়ের বিষয়গুলো</h2><p class="topics" lang="en">{' '.join(f'<span class="tag">{html.escape(t)}</span>' for t in topics)}</p>
     <nav class="near">{near}</nav>'''
