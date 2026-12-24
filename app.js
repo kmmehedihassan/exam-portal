@@ -141,6 +141,7 @@
   // Call the "checker" edge function. Returns data or throws with a readable message.
   const isPhotoQ = q => q.qtype === 'short' || q.qtype === 'written' || q.qtype === 'cq';
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
+  const SET_BN = { 'Board & school': 'বোর্ড ও স্কুল', 'Test papers 2025': 'টেস্ট পেপার 2025', 'Test papers 2026': 'টেস্ট পেপার 2026', Practice: 'অনুশীলন', 'Model test': 'মডেল টেস্ট', 'Textbook exercise': 'পাঠ্যবইয়ের অনুশীলনী' };
   const TYPE_NAME = { mcq: 'MCQ', get short() { return tx('সংক্ষিপ্ত', 'Short'); }, get cq() { return tx('সৃজনশীল', 'CQ'); }, get written() { return tx('লিখিত', 'Written'); } };
   const TYPE_SHORT = TYPE_NAME;
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
@@ -240,7 +241,7 @@
       side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
     Student.profile(box, logout);
-    const items = t ? [['#/t', 'home', 'Exams'], ['#/bank', 'book', 'Question bank', 'Questions'], ['#/t/students', 'users', 'Students'], ['#/learn', 'learn', 'Notes']]
+    const items = t ? [['#/t', 'home', 'Exams'], ['#/bank', 'layers', 'Question bank', 'Bank'], ['#/t/students', 'users', 'Students'], ['#/learn', 'learn', 'Notes']]
                     : Student.NAV();
     const on = href => !t ? Student.navOn(href, h) : href === '#/bank' ? /^#\/(bank|t\/bank)/.test(h) : href === '#/learn' ? /^#\/(learn|formulas|cards)/.test(h)
       : href === '#/t/students' ? h.startsWith(href) : /^#\/(t$|t\/(exam|results|mark|analysis|reports)|result|$)/.test(h);
@@ -598,7 +599,7 @@
       </form>
       <div class="te-danger">${exam.is_published ? '<button type="button" class="btn ghost" id="unpublish">Hide from students</button>' : ''}<button type="button" class="btn ghost danger" id="del-exam">Delete exam</button></div>`;
     const ways = `<div class="te-ways" id="add-ways" ${qs.length ? 'hidden' : ''}>
-        <a class="card" href="#/bank" id="add-bank"><span aria-hidden="true">📚</span><b>Question bank</b><small class="muted">Ready questions, by chapter</small></a>
+        <a class="card" href="#/bank" id="add-bank"><span aria-hidden="true">📚</span><b>Question bank</b><small class="muted">By chapter, board, school or search</small></a>
         <button type="button" class="card" id="add-q"><span aria-hidden="true">✏️</span><b>Write one</b><small class="muted">MCQ, short or CQ</small></button>
         <button type="button" class="card" id="scan-btn"><span aria-hidden="true">📷</span><b>Photo or PDF</b><small class="muted">Read from a question paper</small></button>
         <button type="button" class="card" id="bulk-btn"><span aria-hidden="true">📋</span><b>Paste many</b><small class="muted">From Word or a message</small></button>
@@ -1597,7 +1598,7 @@ Marks: 1, 2, 3, 4
         : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">' + tx('শিক্ষক এই পরীক্ষার উত্তর লুকিয়ে রেখেছেন।', 'The teacher has hidden the answers for this exam.') + '</p></div>'}
       <div class="rs-actions">
         ${isT ? `<a class="btn" href="#/t/results/${examId}">← All results</a>`
-          : `<a class="btn primary" href="#/bank">${tx('📚 অনুশীলন করো', '📚 Practise in the question bank')}</a><a class="btn" href="#/">${tx('হোমে ফিরে যাও', 'Back to dashboard')}</a>`}
+          : `<a class="btn primary" href="${me.role === 'teacher' ? '#/bank' : '#/chapters'}">${tx('📚 অনুশীলন করো', '📚 Practise in the question bank')}</a><a class="btn" href="#/">${tx('হোমে ফিরে যাও', 'Back to dashboard')}</a>`}
         <button type="button" class="btn ghost" id="rs-print">🖨 ${tx('প্রিন্ট', 'Print')}</button>
       </div>`;
 
@@ -2068,44 +2069,24 @@ Marks: 1, 2, 3, 4
     return { steps, nDone, next: steps.find(s => !s.done) || null, pct: Math.floor(steps.reduce((x, s) => x + (s.done ? 1 : Math.min(s.frac, 1)), 0) / steps.length * 100) };
   }
 
-  async function viewQBank(subject, chapter, view) {
+  // a chapter, or (scope) a list found by board, school, search...
+  async function viewQBank(subject, chapter, view, scope) {
     const teacher = me.role === 'teacher';
-    if (!subject) {
-      const [{ data: rows, error }, { data: act }] = await Promise.all([
-        fetchAll(() => sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')),
-        sb.rpc('bank_chapter_activity'),
-      ]);
-      if (error) throw error;
-      const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
-      const list = groupBy(rows || [], r => r.subject + '/' + r.chapter_no).map(g => ({ ...g[0], n: g.length, types: Object.fromEntries(BANK_TYPES.map(([t]) => [t, g.filter(r => bankType(r) === t).length])) }));
-      app.innerHTML = `
-        <div class="st-hello"><h1>Question bank</h1><a href="#/t/bank${forExam.get() ? '/' + forExam.get().id : ''}">🗂 Questions from my exams</a></div>
-        ${forExamNote() || '<p class="muted">Open a chapter, tick questions and add them to an exam.</p>'}
-        ${list.length ? `<div class="qb-chapters">${list.map(c => { const a = actOf[c.subject + '/' + c.chapter_no], cov = coverOf(c.subject, c.chapter_no);
-          return `<div class="qb-ch-wrap"><a class="card qb-ch${cov ? ' has-cover' : ''}" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
-            ${cov ? coverPic(c.subject, c.chapter_no, 'class="qb-ch-cover" alt="" loading="lazy"') : ''}
-            <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.chapter_no}</span>
-              <div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
-              <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b></div></div>
-            <div class="qb-ch-types">${BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `<span class="qb-type-chip qt-${t}"><b>${c.types[t]}</b> ${l}</span>`).join('')}</div>
-            ${a ? `<span class="qb-ch-act sm">👥 <b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising</span>` : ''}
-            <span class="qb-ch-cta">Open chapter <span aria-hidden="true">→</span></span></a>
-            </div>`; }).join('')}</div>`
-          : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty. Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.</p></div>`}`;
-      return;
-    }
-
-    const chNo = Number(chapter);
+    const chNo = scope ? null : Number(chapter);
     const [{ data: items, error }, { data: prog, error: ep }] = await Promise.all([
-      fetchAll(() => sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').order('id')),
+      scope ? bankByIds(scope.rows.map(q => q.id), '*').then(data => ({ data })) : fetchAll(() => sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').order('id')),
       fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
     ]);
     if (error) throw error; if (ep) throw ep;
-    if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No questions in this chapter yet.</p></div>`; return; }
+    const back = `<p class="back-row"><a class="back" href="${Bank.back()}">← ${tx('প্রশ্নব্যাংক', 'Question bank')}</a></p>`;
+    const nearby = scope && scope.schools && scope.schools.length ? `<div class="st-chips bk-near">${scope.schools.map(x => `<a class="st-chip" href="${esc(Bank.findHref({ school: x.name }))}">🏫 ${esc(x.name)} <b>${x.n}</b></a>`).join('')}</div>` : '';
+    if (!items.length) { app.innerHTML = `${back}${scope ? Bank.searchBox(scope.q) + nearby : ''}<div class="card empty"><div class="empty-pip">${Cute.pip(scope ? 'think' : 'sleep', 80)}</div><p class="muted">${scope ? nearby ? tx('স্কুলের প্রশ্ন দেখতে উপরের নামে চাপো।', 'Tap a school above to see its questions.') : scope.q ? tx(`${esc(scope.title)} দিয়ে কোনো প্রশ্ন পাওয়া যায়নি। ছোট করে বা অন্য শব্দে খোঁজো।`, `No question found for ${esc(scope.title)}. Try a shorter or different word.`) : tx('এখানে কোনো প্রশ্ন নেই।', 'No questions here.') : tx('এই অধ্যায়ে এখনো প্রশ্ন নেই।', 'No questions in this chapter yet.')}</p></div>`; Bank.wireSearch(); return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
     const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(y)));
-    const topics = uniq(items.map(q => q.topic).filter(Boolean));
+    // the row of buttons above the list: topics in a chapter, chapters in any other list
+    const part = q => scope ? String(q.chapter_no) : q.topic, partName = t => scope ? tx('অধ্যায় ', 'Chapter ') + t : topicOf(t);
+    const topics = scope ? [...new Set(items.map(part))].sort((a, b) => a - b) : uniq(items.map(q => q.topic).filter(Boolean));
     const boards = uniq(items.flatMap(q => (q.boards || []).map(b => b.b)));
     const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
     const schools = uniq(items.flatMap(q => q.schools || []));
@@ -2124,7 +2105,7 @@ Marks: 1, 2, 3, 4
     if (teacher) {
       const [{ data }, ca] = await Promise.all([
         sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }),
-        sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo })]);
+        scope ? { error: true } : sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo })]);
       exams = data || [];
       if (!ca.error) { classAns = ca.data || []; classAns.forEach(a => { if (!a.is_correct && items.some(q => q.id === a.item_id)) (classWrong[a.item_id] || (classWrong[a.item_id] = new Set())).add(a.student_id); }); }
     }
@@ -2132,32 +2113,27 @@ Marks: 1, 2, 3, 4
     const nWrongQ = Object.keys(classWrong).length;
 
     app.innerHTML = `
-      <p class="back-row"><a class="back" href="${teacher ? '#/bank' : Student.chapterHref(subject, chNo)}">← ${tx('অধ্যায়ে ফিরে যাও', 'Question bank')}</a></p>
-      ${teacher ? `<header class="te-head"><div><h1>Chapter ${chNo}: ${esc(first.chapter_name || '')}</h1>
-          <p class="te-links sm">${hasNotes(subject, chNo) ? `<a href="${learnHref(subject, chNo)}">📖 Notes</a><a href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}${items.some(q => bankType(q) === 'cq') ? `<a href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Cards</a>` : ''}</p></div></header>${forExamNote()}` : `
-      <section class="qb-head card qb-hero-ch">
-        <div class="pip-row">${Cute.buddy('happy', tx('একটা একটা করে 🐢', 'One question at a time 🐢'), 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(tx(subject === 'Physics' ? 'পদার্থবিজ্ঞান' : subject, subject))} · ${tx('অধ্যায়', 'Chapter')} ${chNo}</span>
-          <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${goalChip()}</div></div>
-        <div class="qb-ring" id="qb-ring"></div>
-      </section>`}
-      ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
+      ${back}${scope && scope.q ? Bank.searchBox(scope.q) + nearby : ''}
+      <header class="te-head"><div><h1>${scope ? esc(scope.title) : `${tx('অধ্যায়', 'Chapter')} ${chNo}: ${esc(first.chapter_name || '')}`}</h1>
+          ${scope ? (scope.note ? `<p class="muted sm">${esc(scope.note)}</p>` : '') : `<p class="te-links sm">${teacher ? '' : `<a href="${Student.chapterHref(subject, chNo)}">🪜 ${tx('ধাপে ধাপে শেখো', 'Learn step by step')}</a>`}${hasNotes(subject, chNo) ? `<a href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Notes')}</a><a href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}${items.some(q => bankType(q) === 'cq') ? `<a href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 ${tx('কার্ড', 'Cards')}</a>` : ''}</p>`}
+          ${teacher ? '' : `<p class="muted sm"><span id="qb-stats"></span> ${goalChip()}</p>`}</div>
+        ${teacher ? '' : `<a class="btn primary" id="qb-go">▶ ${tx(`${Student.SET}টি করে অনুশীলন`, `Practise ${Student.SET} at a time`)}</a>`}</header>${teacher ? forExamNote() : ''}
+      ${teacher && !scope ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' mistakes</button></div>` : ''}
       ${teacher ? copyBar(exams, (forExam.get() || {}).id) : ''}
       ${teacher ? `<div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
       ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
-        ${!teacher && hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Learn')}</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}
         <button type="button" data-qt="">${tx('সব', 'All')} <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
-      <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
-        <button type="button" class="active" data-t="">${tx('সব টপিক', 'All topics')}</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(topicOf(t))}</button>`).join('')}
+      <div class="qb-topics seg" id="qb-topic" role="group" aria-label="${scope ? 'Chapter' : 'Topic'}">
+        <button type="button" class="active" data-t="">${scope ? tx('সব অধ্যায়', 'All chapters') : tx('সব টপিক', 'All topics')}</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(partName(t))}</button>`).join('')}
       </div>
       <button type="button" class="btn sm ghost qb-ftoggle" id="qb-ftoggle" aria-expanded="false" aria-controls="qb-filters">⚙ ${tx('বাছাই করো', 'Filters')} <span id="qb-fn"></span></button>
       <div class="card bank-filters qb-filters" id="qb-filters">
         <label>${tx('বোর্ড', 'Board')}<select id="qf-board"><option value="">${tx('সব বোর্ড', 'All boards')}</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? tx('সকল বোর্ড (একই প্রশ্ন)', 'Common paper (all boards)') : esc(tx(window.Student.boardName(b), b))}</option>`).join('')}</select></label>
         <label>${tx('সাল', 'Year')}<select id="qf-year"><option value="">${tx('সব সাল', 'All years')}</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
         <label>${tx('স্কুল', 'School')}<select id="qf-school"><option value="">${tx('সব স্কুল', 'All schools')}</option><option value="*">${tx('যেকোনো স্কুলের প্রশ্ন', 'Any school question')}</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
-        ${sets.length > 1 ? `<label>Set<select id="qf-set"><option value="">All sets</option>${sets.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
+        ${sets.length > 1 ? `<label>${tx('উৎস', 'Set')}<select id="qf-set"><option value="">${tx('সব উৎস', 'All sets')}</option>${sets.map(s => `<option value="${esc(s)}">${esc(tx(SET_BN[s] || s, s))}</option>`).join('')}</select></label>` : ''}
         <label>${tx('দেখাও', 'Show')}<select id="qf-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}${k === 'class' ? ` (${nWrongQ})` : ''}</option>`).join('')}</select></label>
         <label class="bf-search">${tx('খোঁজো', 'Search')}<input type="search" id="qf-q" placeholder="${tx('প্রশ্নের শব্দ লেখো…', 'Words in the question…')}"></label>
       </div>
@@ -2174,7 +2150,7 @@ Marks: 1, 2, 3, 4
       </div>`;
 
     let topic = '';
-    const qp = new URLSearchParams(location.hash.split('?')[1] || '');
+    const qp = scope ? new URLSearchParams(scope.qp.has('type') || scope.q || scope.mine || scope.most ? { type: scope.qp.get('type') || '' } : {}) : new URLSearchParams(location.hash.split('?')[1] || '');
     // links from the dashboard (wrong answers, a weak topic, bookmarks) open all types; otherwise start with the first type
     let qtype = TYPES.length < 2 ? '' : qp.has('type') ? (TYPES.some(([t]) => t === qp.get('type')) ? qp.get('type') : '')
       : (qp.has('show') || qp.has('topic') ? '' : TYPES[0][0]);
@@ -2187,8 +2163,9 @@ Marks: 1, 2, 3, 4
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
       $('#qb-stats').textContent = tx(`${items.length}টি প্রশ্ন · ${tried.length}টি করা · ${right}টি ঠিক · ${tried.length - right}টি ভুল${saved ? ` · ${saved}টি সেভ` : ''}`, `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`);
-      const pct = Math.round(tried.length / items.length * 100);
-      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><small class="muted">${tx('করা হয়েছে', 'practised')}</small>`;
+      // the button practises what is chosen above: this type and topic
+      const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic);
+      $('#qb-go').href = `#/practise/${scope ? 'find' : `${encodeURIComponent(subject)}/${chNo}`}${[...p].length ? '?' + p : ''}`;
     };
     const matches = () => {
       const fb = $('#qf-board').value, fy = $('#qf-year').value, fs = $('#qf-school').value, fst = $('#qf-status').value;
@@ -2196,7 +2173,7 @@ Marks: 1, 2, 3, 4
       const list = items.filter(q => {
         const p = P[q.id] || {};
         if (qtype && bankType(q) !== qtype) return false;
-        if (topic && q.topic !== topic) return false;
+        if (topic && part(q) !== topic) return false;
         if ((fb || fy) && !(q.boards || []).some(b => (!fb || b.b === fb) && (!fy || String(b.y) === fy))) return false;
         if (fs === '*' ? !(q.schools || []).length : fs && !(q.schools || []).includes(fs)) return false;
         if (fset && !(q.sets || []).includes(fset)) return false;
@@ -2214,7 +2191,7 @@ Marks: 1, 2, 3, 4
     const card = q => {
       const p = P[q.id] || {}, answered = p.picked != null || showAll;
       const nw = teacher && classWrong[q.id] ? classWrong[q.id].size : 0;
-      const tags = [nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
+      const tags = [scope && `<span class="pill">${tx('অধ্যায়', 'Ch')} ${q.chapter_no}</span>`, nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
         q.topic && `<span class="pill topic">${esc(topicOf(q.topic))}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
         ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
@@ -2269,7 +2246,7 @@ Marks: 1, 2, 3, 4
       const on = ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].filter(id => $(id) && $(id).value).length + ($('#qf-q').value.trim() ? 1 : 0);
       $('#qb-fn').textContent = on ? tx(`· ${on}টি`, `· ${on} on`) : '';
       const inType = items.filter(q => !qtype || bankType(q) === qtype);
-      $$('#qb-topic [data-t]').forEach(b => { b.hidden = !!b.dataset.t && !inType.some(q => q.topic === b.dataset.t); });
+      $$('#qb-topic [data-t]').forEach(b => { b.hidden = !!b.dataset.t && !inType.some(q => part(q) === b.dataset.t); });
       $('#qb-count').textContent = tx(`${list.length !== inType.length ? `${inType.length}টির মধ্যে ` : ''}${list.length}টি প্রশ্ন`, `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== inType.length ? ` of ${inType.length}` : ''}`);
       $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">${tx('এমন কোনো প্রশ্ন নেই।', 'No questions match these filters.')}</p></div>`;
       $('#qb-more').hidden = list.length <= shown;
@@ -2326,7 +2303,7 @@ Marks: 1, 2, 3, 4
     ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].forEach(id => { const el = $(id); if (el) el.onchange = () => { shown = PAGE; draw(); }; });
     $('#qf-q').oninput = () => { shown = PAGE; draw(); };
     $('#qb-ftoggle').onclick = () => { const f = $('#qb-filters'), open = !f.classList.contains('open'); f.classList.toggle('open', open); $('#qb-ftoggle').setAttribute('aria-expanded', open); };
-    if ([...qp.keys()].some(k => k !== 'topic')) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
+    if (!scope && [...qp.keys()].some(k => k !== 'topic' && k !== 'type')) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
     $('#qb-more').onclick = () => { shown += PAGE; draw(); };
     $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast(tx('এলোমেলো করা হলো', 'Questions shuffled'), 'ok'); };
     $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? tx('🙈 উত্তর লুকাও', '🙈 Hide answers') : tx('👁 উত্তর দেখাও', '👁 Show answers'); draw(); };
@@ -2352,7 +2329,7 @@ Marks: 1, 2, 3, 4
           let tTitle;
           if (tid === '__new') {
             const mins = chosen.reduce((m, q) => m + ({ mcq: 1, short: 3, cq: 25 })[bankType(q)], 0);
-            const { data, error } = await sb.from('exams').insert({ title: `${subject} Chapter ${chNo} test`, duration_minutes: Math.max(10, mins) }).select().single();
+            const { data, error } = await sb.from('exams').insert({ title: scope ? `Test: ${scope.title.replace(/"/g, '')}` : `${subject} Chapter ${chNo} test`, duration_minutes: Math.max(10, mins) }).select().single();
             if (error) throw error; tid = data.id; tTitle = data.title;
           } else tTitle = exams.find(e => e.id === tid)?.title || '';
           const { data: have } = await sb.from('questions').select('body, position').eq('exam_id', tid);
@@ -2380,7 +2357,7 @@ Marks: 1, 2, 3, 4
       };
     }
     // ---- teacher: how much each student practises in this chapter ----
-    if (teacher) {
+    if (teacher && !scope) {
       const ago = d => { if (!d) return 'Never'; const m = (Date.now() - new Date(d)) / 60000;
         return m < 1 ? 'Just now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago`
           : m < 2880 ? 'Yesterday' : m < 43200 ? `${Math.floor(m / 1440)} days ago` : new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
@@ -2520,7 +2497,7 @@ Marks: 1, 2, 3, 4
       if (view === 'students') showView('s');
     }
     draw();
-    if (!teacher) [...qp.keys()].length ? $('#qb-qview').scrollIntoView() : window.scrollTo(0, 0);   // a link to some of the questions skips the path count();
+    Bank.wireSearch(); window.scrollTo(0, 0);
   }
 
   // ---- teacher: which topics the class is weak in ----
@@ -2961,11 +2938,9 @@ Marks: 1, 2, 3, 4
   }
 
   async function bankByIds(ids, cols = 'id, chapter_no, topic, body, options, correct_index, explanation, image_url') {
-    const by = {};
-    for (let i = 0; i < ids.length; i += 50) {
-      const { data, error } = await sb.from('bank_items').select(cols).in('id', ids.slice(i, i + 50));
-      if (error) throw error; (data || []).forEach(q => { by[q.id] = q; });
-    }
+    const by = {}, parts = [];
+    for (let i = 0; i < ids.length; i += 50) parts.push(ids.slice(i, i + 50));
+    (await Promise.all(parts.map(l => sb.from('bank_items').select(cols).in('id', l)))).forEach(({ data, error }) => { if (error) throw error; (data || []).forEach(q => { by[q.id] = q; }); });
     return ids.map(id => by[id]).filter(Boolean);
   }
 
@@ -3095,7 +3070,9 @@ Marks: 1, 2, 3, 4
   const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
     getMe: () => me, go: h => go(h) });
   const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
-    loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h) });
+    loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h), bankScope: qp => Bank.scope(qp) });
+  const Bank = window.Bank.init({ app, sb, $, $$, esc, tx, getMe: () => me, bankType, TYPE_NAME, coverPic, coverOf, fetchAll, forExam, forExamNote, Student, setHashQuiet: h => setHashQuiet(h), boardName: window.Student.boardName,
+    topicNames: I => [...new Set(I.map(q => q.topic).filter(Boolean))].map(t => [t, window.Student.topicName(t)]) });
   let quietHash = null;
   const go = h => { if (location.hash === h) route(); else location.hash = h; };
   const setHashQuiet = h => { if (location.hash !== h) { quietHash = h; location.hash = h; } };
@@ -3122,10 +3099,14 @@ Marks: 1, 2, 3, 4
     try {
       const t = me.role === 'teacher';
       if (parts[0] === 'login' || !parts.length) { location.hash = t ? '#/t' : '#/s'; return; }
-      if (parts[0] === 'bank' && !t && !parts[2]) return await Student.viewChapters();
-      if (parts[0] === 'bank' && !t && parts[3] !== 'all' && !location.hash.includes('?')) return await Student.viewChapter(decodeURIComponent(parts[1]), parts[2]);   // links with filters open the full list
+      if (parts[0] === 'chapters' && !t) return await (parts[2] ? Student.viewChapter(decodeURIComponent(parts[1]), parts[2]) : Student.viewChapters());
       if (parts[0] === 'practise') return t ? (location.hash = '#/bank') : await Student.viewSet(parts);
       if (parts[0] === 'revise') return t ? (location.hash = '#/learn') : await Student.viewRevise();
+      if (parts[0] === 'bank' && !parts[2]) {
+        if (parts[1] !== 'find') return await Bank.viewHome();
+        const h = location.hash, sc = await Bank.scope(new URLSearchParams(h.split('?')[1] || '')); if (location.hash !== h) return;
+        return await viewQBank('', null, null, sc);
+      }
       if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2], parts[3]);
       if (parts[0] === 't' && t) {
         if (parts[1] === 'exam') return await viewExamEditor(parts[2], parts[3]);

@@ -2313,3 +2313,15 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .qp-title { min-width: 0; } .qp-title .pill, .mk-q-head .pill, .mq-pick .pill { white-space: normal; overflow-wrap: anywhere; }
 .te-form .cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } .te-form .cols > *, .te-form input { min-width: 0; max-width: 100%; }
 .q-filter select, .q-filter input { max-width: 100%; min-width: 0; }
+
+/* ---------- question bank: search and three ways in ---------- */
+.bk-h { justify-content: flex-start; } .bk-tip { margin: 0 0 10px; }
+.bk-search { display: flex; gap: 8px; margin: 0 0 12px; } .bk-search input { flex: 1; min-width: 0; margin: 0; } .bk-search .btn { flex: none; }
+.bk-quick { margin-bottom: 14px; } .bk-near { margin: 0 0 14px; }
+.bk-by { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
+.bk-by button { min-height: 42px; padding: 6px 4px; font: inherit; font-size: .94rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 10px; cursor: pointer; } .bk-by .active { background: var(--card); color: var(--primary); box-shadow: var(--sh-1); }
+.bk-ks { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 3px; font-size: .82rem; color: var(--muted); } .bk-k { white-space: nowrap; } .st-ch-t .bk-k b, .bk-k b { display: inline; font-size: inherit; color: var(--text); }
+.bk-years { margin-bottom: 12px; } .bk-years .st-chip { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; } .bk-years .on { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.bk-grid { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .bk-grid .card { display: block; height: 100%; margin: 0; padding: 12px 14px; color: var(--text); text-decoration: none; } .bk-grid .card:hover { border-color: var(--primary); }
+.bk-schs { list-style: none; margin: 10px 0; padding: 2px 16px; } .bk-schs li + li { border-top: 1px solid var(--line); } .bk-schs a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 0; color: var(--text); text-decoration: none; } .bk-schs a:hover { color: var(--primary); } .bk-schs small { flex: none; }
+@media (max-width: 600px) { .te-head > #qb-go { flex: 1 1 100%; text-align: center; } }

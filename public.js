@@ -130,7 +130,7 @@
         el.innerHTML = `<div class="row-between dq-head"><h2>📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</h2><span class="muted sm">${L('অধ্যায়', 'Chapter')} ${d.ch}</span></div>
           ${mcqHtml(d.q, picked)}
           ${picked != null ? `<div class="actions"><button type="button" class="btn primary" id="dq-share">📤 ${L('বন্ধুকে চ্যালেঞ্জ করো', 'Challenge a friend')}</button>
-            <a class="btn" href="${me ? `#/bank/Physics/${d.ch}` : `#/try/${d.ch}`}">${L('এই অধ্যায়ের আরও প্রশ্ন', 'More from this chapter')}</a></div>
+            <a class="btn" href="${me ? `#/${me.role === 'teacher' ? 'bank' : 'chapters'}/Physics/${d.ch}` : `#/try/${d.ch}`}">${L('এই অধ্যায়ের আরও প্রশ্ন', 'More from this chapter')}</a></div>
             <p class="muted sm">${L('কাল নতুন প্রশ্ন আসবে।', 'A new question comes tomorrow.')}</p>` : ''}`;
         $$('[data-k]', el).forEach(b => b.onclick = async () => {
           const k = Number(b.dataset.k), ok = k === d.q.correct_index, r = b.getBoundingClientRect();
@@ -157,7 +157,7 @@
     async function viewTry(no) {
       no = Number(no);
       if (!(no >= 1 && no <= COUNT)) return go('#/welcome');
-      if (getMe()) { location.replace(`#/bank/Physics/${no}`); return; }
+      if (getMe()) { location.replace(getMe().role === 'teacher' ? `#/bank/Physics/${no}` : `#/chapters/Physics/${no}`); return; }
       const [stats, list] = await Promise.all([getJson('data/stats.json'), getJson(`data/try/ch${no}.json`)]);
       if (!location.hash.startsWith('#/try/' + no)) return;   // left while it was loading
       const ch = stats.chapters.find(c => c.no === no), qs = mix(list).slice(0, 10), picks = []; let i = 0;
