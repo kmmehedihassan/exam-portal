@@ -2105,7 +2105,7 @@ Marks: 1, 2, 3, 4
     if (teacher) {
       const [{ data }, ca] = await Promise.all([
         sb.from('exams').select('id, title, created_at').order('created_at', { ascending: false }),
-        scope ? { error: true } : sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo })]);
+        scope ? { error: true } : fetchAll(() => sb.rpc('bank_answers', { p_subject: subject, p_chapter: chNo }).order('updated_at', { ascending: false }).order('student_id').order('item_id'))]);
       exams = data || [];
       if (!ca.error) { classAns = ca.data || []; classAns.forEach(a => { if (!a.is_correct && items.some(q => q.id === a.item_id)) (classWrong[a.item_id] || (classWrong[a.item_id] = new Set())).add(a.student_id); }); }
     }
@@ -2126,7 +2126,7 @@ Marks: 1, 2, 3, 4
           <small class="bh-no">${scope ? tx('প্রশ্নব্যাংক', 'Question bank') : `${tx('অধ্যায়', 'Chapter')} ${chNo}`} · ${tx(`${items.length}টি প্রশ্ন`, `${items.length} question${items.length === 1 ? '' : 's'}`)}</small>
           <h1>${scope ? esc(scope.title) : esc(first.chapter_name || `${tx('অধ্যায়', 'Chapter')} ${chNo}`)}</h1>
           ${scope && scope.note ? `<p class="muted sm">${esc(scope.note)}</p>` : ''}
-          ${teacher ? '' : `<div class="bh-prog"><span class="meter"><span id="qb-bar"></span></span><b id="qb-pct"></b></div>
+          ${teacher ? (classAns ? (n => `<p class="bh-stats">${n ? `<span class="bh-s">👥 <b>${n}</b> student${n === 1 ? '' : 's'}</span><span class="bh-s"><b>${classAns.length.toLocaleString('en')}</b> solved</span><span class="bh-s ok"><b>${Math.round(classAns.filter(a => a.is_correct).length / classAns.length * 100)}%</b> right</span><button type="button" class="st-chip" id="bh-each">See each student →</button>` : '<span class="muted">No student has started this chapter yet</span>'}</p>`)(new Set(classAns.map(a => a.student_id)).size) : '') : `<div id="qb-solved"></div>
           <p class="bh-stats"><span id="qb-stats"></span>${goalChip()}</p>
           <a class="btn primary" id="qb-go">▶ ${tx(`${Student.SET}টি করে অনুশীলন`, `Practise ${Student.SET} at a time`)}</a>`}
         </div>
@@ -2176,9 +2176,10 @@ Marks: 1, 2, 3, 4
     const stats = () => { if (teacher) return;
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
-      const pct = Math.round(tried.length / items.length * 100), pill = (c, n, l) => `<span class="bh-s ${c}"><b>${n}</b> ${l}</span>`;
-      $('#qb-pct').textContent = `${pct}%`; requestAnimationFrame(() => { const b = $('#qb-bar'); if (b) b.style.width = (tried.length ? Math.max(pct, 2) : 0) + '%'; });
-      $('#qb-stats').innerHTML = tried.length || saved ? pill('', tried.length, tx('করা', 'done')) + pill('ok', right, tx('ঠিক', 'right')) + pill('bad', tried.length - right, tx('ভুল', 'wrong')) + (saved ? pill('sv', saved, tx('সেভ', 'saved')) : '') : `<span class="muted">${tx('এখনো শুরু করোনি', 'Not started yet')}</span>`;
+      const pill = (c, n, l) => `<span class="bh-s ${c}"><b>${n}</b> ${l}</span>`, box = $('#qb-solved');
+      if (!box.firstChild) box.innerHTML = window.Student.solvedBar(tried.length, items.length);
+      else { const b = box.querySelector('.meter > span'); b.style.width = (tried.length ? Math.max(tried.length / items.length * 100, 3) : 0) + '%'; box.querySelector('small b').textContent = tried.length; }
+      $('#qb-stats').innerHTML = tried.length || saved ? pill('ok', right, tx('ঠিক', 'right')) + pill('bad', tried.length - right, tx('ভুল', 'wrong')) + (saved ? pill('sv', saved, tx('সেভ', 'saved')) : '') : `<span class="muted">${tx('এখনো শুরু করোনি', 'Not started yet')}</span>`;
       // the button practises what is chosen above: this type and topic
       const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic);
       $('#qb-go').href = `#/practise/${scope ? 'find' : `${encodeURIComponent(subject)}/${chNo}`}${[...p].length ? '?' + p : ''}`;
@@ -2387,7 +2388,7 @@ Marks: 1, 2, 3, 4
         $('#qb-qview').hidden = v !== 'q'; $('#qb-sview').hidden = v !== 's';
         if (v === 'q') draw();
         setHashQuiet(`#/bank/${encodeURIComponent(subject)}/${chNo}${v === 's' ? '/students' : ''}`);
-        if (v === 's') loadStudents();
+        if (v === 's') return loadStudents();
       };
       const loadStudents = async () => {
         const el = $('#qb-sview');
@@ -2492,7 +2493,7 @@ Marks: 1, 2, 3, 4
               .map(([k, v]) => `<option value="${k}" ${k === sortBy ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
           </div>
           ${rows.length ? `<div class="card table-wrap sp-table"><table>
-            <thead><tr><th>Student</th><th>Practised</th><th>Right · wrong</th><th>Accuracy</th><th>Weakest topic</th><th>Last active</th></tr></thead>
+            <thead><tr><th>Student</th><th>Solved</th><th>Right · wrong</th><th>Accuracy</th><th>Weakest topic</th><th>Last active</th></tr></thead>
             <tbody>${list.map(row).join('') || '<tr><td colspan="6" class="muted">No student matches.</td></tr>'}</tbody></table></div>
             <p class="muted sm">Tap a student to see each topic and every question they got wrong. Counts show the questions a student has answered now — "Try again" and "Reset" in practice clear an answer.</p>`
             : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">No students have joined yet.</p></div>'}`;
@@ -2513,6 +2514,7 @@ Marks: 1, 2, 3, 4
       };
       redrawPicks = () => { $$('[data-mpick]').forEach(c => { c.checked = picked.has(c.dataset.mpick); }); };
       $$('#qb-view [data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
+      if ($('#bh-each')) $('#bh-each').onclick = async () => { await showView('s'); const el = $('#qb-sview .sp-tools') || $('#qb-view'); el.style.scrollMarginTop = '80px'; el.scrollIntoView({ block: 'start', behavior: window.Motion.lite() ? 'auto' : 'smooth' }); };
       if (view === 'students') showView('s');
     }
     draw();

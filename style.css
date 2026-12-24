@@ -2332,7 +2332,6 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .bh-ic { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 2.1rem; border-radius: 20px; background: var(--primary-soft); animation: ringPop .5s .1s cubic-bezier(.3,1.5,.5,1) both; }
 .bh-body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 4px 6px 4px 0; } .bh-body p { margin: 0; }
 .bh-no { font-weight: 700; color: var(--primary); } .bh h1 { margin: 0; font-size: 1.55rem; line-height: 1.3; overflow-wrap: anywhere; }
-.bh-prog { display: flex; align-items: center; gap: 10px; width: 100%; } .bh-prog .meter { flex: 1; height: 10px; } .bh-prog .meter span { width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
 .bh-stats, #qb-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .86rem; }
 .bh-s { padding: 3px 10px; border-radius: 99px; background: var(--bg); color: var(--muted); font-weight: 600; } .bh-s b { color: var(--text); } .bh-s.ok b { color: var(--ok); } .bh-s.bad b { color: var(--bad); }
 .bh #qb-go { margin-top: 2px; }
@@ -2353,3 +2352,17 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
   .bh-tiles { gap: 8px; } .bh-tile { flex-direction: column; gap: 6px; padding: 10px 4px; text-align: center; font-size: .86rem; } .bh-tile small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bh, .bh *, .bh-tile, .bh-tile:hover .bh-tic, .qb-in > * { animation: none; transition: none; } .bh-tile:hover, .bh-tile:active { transform: none; } }
+
+/* how much is solved: one thin line */
+.sv { display: flex; align-items: center; gap: 10px; width: 100%; } .sv .meter { flex: 1; min-width: 32px; height: 6px; margin: 0; } .sv .meter > span { display: block; transition: width .5s; animation: svGrow .9s cubic-bezier(.2,.8,.2,1); } @keyframes svGrow { from { width: 0; } }
+.sv small, .sv-t { flex: none; color: var(--muted); font-size: .8rem; } .sv small b, .sv-t b { display: inline !important; color: var(--text); } .st-ch-t .sv { margin-top: 4px; } .st-ch-t .sv-t { margin-top: 3px; }
+#qb-solved { width: 100%; } .bh .sv .meter { height: 10px; } .bh .sv small { font-size: .9rem; }
+.bh-stats .st-chip { font: inherit; font-weight: 600; cursor: pointer; }
+.sv-h { gap: 4px 18px; } .sv-h .sv { flex: 1 1 190px; max-width: 340px; }
+/* the four steps of a chapter */
+.st-steps > .card { animation: rise .45s ease-out both; } .st-steps > :nth-child(1) { animation-delay: .08s; } .st-steps > :nth-child(2) { animation-delay: .15s; } .st-steps > :nth-child(3) { animation-delay: .22s; } .st-steps > :nth-child(4) { animation-delay: .29s; }
+.sp-learn { --c: #0891b2; } .sp-practise { --c: #6d4aff; } .sp-test { --c: #d97706; } .sp-fix { --c: #db2777; } .st-steps .done .bh-tic { background: var(--ok); color: #fff; font-weight: 800; }
+.bh-all { margin: 12px 0 0; } .bh-all > span:nth-child(2) { flex: 1; } .bh-go { color: var(--c); font-weight: 800; font-size: 1.2rem; transition: transform .18s; } .bh-all:hover .bh-go { transform: translateX(4px); }
+@media (min-width: 900px) { .st-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .bh-all { flex-direction: row; gap: 12px; padding: 12px 14px; text-align: left; font-size: 1rem; } .bh-all small { display: block; } }
+@media (prefers-reduced-motion: reduce) { .st-steps > .card, .sv .meter > span { animation: none; transition: none; } }

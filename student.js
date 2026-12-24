@@ -43,6 +43,10 @@
   };
   const topicName = t => TOPIC[t] || t;
 
+  // "30 / 524 solved" with a thin bar: the same small line wherever a student's work is shown
+  const solvedBar = (n, total) => { const pc = total ? n / total * 100 : 0;
+    return `<span class="sv"><span class="meter" aria-hidden="true"><span style="width:${n ? Math.max(pc, 3).toFixed(1) : 0}%"></span></span><small><b>${n.toLocaleString('en')}</b> / ${total.toLocaleString('en')} ${L('সমাধান', 'solved')}</small></span>`; };
+
   function init(ctx) {
     const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
       chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, bankScope, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub } = ctx;
@@ -99,7 +103,6 @@
           have: '', go: L('ভুলগুলো ঠিক করো', 'Fix the mistakes'), href: s.wrong.length ? setHref(subject, no, 'show=wrong') : '' }),
       }[s.k]();
     };
-    const dots = p => `<span class="st-dots" role="img" aria-label="${L(`${p.steps.length} ধাপের ${p.nDone}টি শেষ`, `${p.nDone} of ${p.steps.length} steps done`)}">${p.steps.map(s => `<i class="${s.done ? 'on' : ''}"></i>`).join('')}</span>`;
 
     // ================= Today =================
     const examDay = () => { const x = testStore.get('examDay', null) || SSC, left = x.date ? Math.round((Date.parse(x.date) - Date.parse(dayOf(Date.now()))) / 864e5) : -1; return { ...x, left }; };
@@ -166,13 +169,13 @@
       const P = byItem(pr), rows = Object.values(cards.rows), chs = groupBy(it.data, q => q.subject + '/' + q.chapter_no);
       const wrong = pr.filter(p => p.picked != null && !p.is_correct).length, saved = pr.filter(p => p.bookmarked).length;
       const many = new Set(it.data.map(q => q.subject)).size > 1;
-      app.innerHTML = `<h1 class="st-h">${L('অনুশীলন', 'Practice')}</h1>
+      app.innerHTML = `<div class="st-hello sv-h"><h1>${L('অনুশীলন', 'Practice')}</h1>${it.data.length ? solvedBar(it.data.filter(q => P[q.id]?.picked != null).length, it.data.length) : ''}</div>
         ${wrong || saved ? `<div class="st-quick">${wrong ? `<a class="card" href="#/practise/mistakes">🔁 <span><b>${L('আমার ভুল', 'My mistakes')}</b><small class="muted">${L(`${wrong}টি প্রশ্ন`, `${wrong} questions`)}</small></span></a>` : ''}
           ${saved ? `<a class="card" href="#/practise/saved">★ <span><b>${L('সেভ করা', 'Saved')}</b><small class="muted">${L(`${saved}টি প্রশ্ন`, `${saved} questions`)}</small></span></a>` : ''}</div>` : ''}
         ${chs.length ? `<p class="muted st-sub">${L('একটি অধ্যায় বেছে নাও', 'Choose a chapter')}</p><ol class="st-chs">${chs.map(g => { const c = g[0], p = chapterSteps(g, P, rows, tests.tests), done = g.filter(q => P[q.id]?.picked != null).length;
           return `<li><a class="card" href="${chapterHref(c.subject, c.chapter_no)}">${coverOf(c.subject, c.chapter_no) ? coverPic(c.subject, c.chapter_no, 'class="st-thumb" alt="" loading="lazy"') : ''}
-            <span class="st-ch-t"><small class="muted">${many ? esc(L(c.subject === 'Physics' ? 'পদার্থবিজ্ঞান' : c.subject, c.subject)) + ' · ' : ''}${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b><small class="muted">${done ? L(`${g.length}টির ${done}টি হয়েছে`, `${done} of ${g.length} done`) : L(`${g.length}টি প্রশ্ন`, `${g.length} questions`)}</small></span>
-            ${p.next ? dots(p) : `<span class="st-ok">✓</span>`}</a></li>`; }).join('')}</ol>`
+            <span class="st-ch-t"><small class="muted">${many ? esc(L(c.subject === 'Physics' ? 'পদার্থবিজ্ঞান' : c.subject, c.subject)) + ' · ' : ''}${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b>${solvedBar(done, g.length)}</span>
+            ${p.next ? '' : `<span class="st-ok" title="${L('অধ্যায় শেষ', 'Chapter complete')}">✓</span>`}</a></li>`; }).join('')}</ol>`
           : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${L('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`}`;
     }
 
@@ -190,19 +193,23 @@
         practise: ['mcq', 'short', 'cq'].filter(count).map(t => chip(setHref(subject, no, 'type=' + t), `${TYPE[t]} <b>${count(t)}</b>`)).join(''),
       };
       const weak = weakTopicsOf(items, P).filter(t => t.topic).slice(0, 3);
+      const cover = coverOf(subject, no), tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length, nx = path.next && stepInfo(path.next, subject, no);
       app.innerHTML = `${back}
-        <header class="st-chh">${coverOf(subject, no) ? coverPic(subject, no, 'class="st-thumb" alt=""') : ''}<div><small class="muted">${L('অধ্যায় ', 'Chapter ')}${no}</small><h1>${chName(items[0])}</h1></div>
-          <div class="ring" style="--p:${path.pct}" role="img" aria-label="${path.pct}%"><span>${path.pct}%</span></div></header>
+        <section class="card bh${cover ? '' : ' bh-plain'}">
+          ${cover ? `<div class="bh-pic">${coverPic(subject, no, 'alt=""')}</div>` : '<span class="bh-ic" aria-hidden="true">✏️</span>'}
+          <div class="bh-body"><small class="bh-no">${L('অধ্যায় ', 'Chapter ')}${no} · ${path.next ? L(`ধাপ ${path.steps.indexOf(path.next) + 1} / ${path.steps.length}`, `Step ${path.steps.indexOf(path.next) + 1} of ${path.steps.length}`) : L('সব ধাপ শেষ! 🎉', 'All steps done! 🎉')}</small>
+            <h1>${chName(items[0])}</h1>
+            ${solvedBar(tried.length, items.length)}
+            ${tried.length ? `<p class="bh-stats"><span class="bh-s ok"><b>${right}</b> ${L('ঠিক', 'right')}</span><span class="bh-s bad"><b>${tried.length - right}</b> ${L('ভুল', 'wrong')}</span></p>` : ''}
+            <a class="btn primary" id="qb-go" href="${nx ? nx.href : setHref(subject, no)}">${nx ? nx.go : L(`আরও ${SET}টি প্রশ্ন`, `${SET} more questions`)} →</a></div></section>
         ${resumeCard()}
         <ol class="st-steps">${path.steps.map((s, i) => { const x = stepInfo(s, subject, no), next = s === path.next;
-          return `<li class="card ${s.done ? 'done' : next ? 'next' : ''}"><div class="st-step"><span class="st-ic" aria-hidden="true">${s.done ? '✓' : i + 1}</span>
-              <div><b>${x.name}</b>${s.done ? `<span class="vh">${L('শেষ', 'Done')}</span>` : ''}<small class="muted">${x.what}</small></div>
+          return `<li class="card sp-${s.k} ${s.done ? 'done' : next ? 'next' : ''}"><div class="st-step"><span class="bh-tic" aria-hidden="true">${s.done ? '✓' : x.ic}</span>
+              <div><b>${i + 1}. ${x.name}</b>${s.done ? `<span class="vh">${L('শেষ', 'Done')}</span>` : ''}<small class="muted">${x.what}</small></div>
               ${x.have && !s.done ? `<small class="st-have">${x.have}</small>` : ''}${!next && s.k !== 'learn' && s.k !== 'practise' && x.href ? chip(x.href, x.go) : ''}</div>
-            ${next && x.href ? `<a class="btn primary lg" href="${x.href}">${x.go} →</a>` : ''}
             ${more[s.k] ? `<div class="st-chips">${more[s.k]}</div>` : ''}</li>`; }).join('')}</ol>
-        ${path.next ? '' : `<div class="card st-all"><b>${L('অধ্যায় শেষ! 🎉', 'Chapter complete! 🎉')}</b> <a class="btn primary" href="${setHref(subject, no)}">${L(`আরও ${SET}টি প্রশ্ন`, `${SET} more questions`)} →</a></div>`}
         ${weak.length ? `<div class="st-weak"><b class="sm">${L('যেসব টপিকে দুর্বল', 'Your weak topics')}</b><div class="st-chips">${weak.map(t => chip(setHref(subject, no, 'topic=' + encodeURIComponent(t.topic)), `${esc(L(topicName(t.topic), t.topic))} <b>${Math.round(t.rate * 100)}%</b>`)).join('')}</div></div>` : ''}
-        <p class="center"><a href="#/bank/${encodeURIComponent(subject)}/${no}">📚 ${L(`প্রশ্নব্যাংকে এই অধ্যায়ের সব প্রশ্ন (${items.length})`, `All questions of this chapter in the bank (${items.length})`)}</a></p>`;
+        <a class="card bh-tile bh-all" href="#/bank/${encodeURIComponent(subject)}/${no}"><span class="bh-tic" aria-hidden="true">📚</span><span><b>${L('এই অধ্যায়ের সব প্রশ্ন', 'All questions of this chapter')}</b><small>${L(`প্রশ্নব্যাংকে ${items.length}টি`, `${items.length} in the question bank`)}</small></span><span class="bh-go" aria-hidden="true">→</span></a>`;
     }
 
     // ================= a practice set: up to 20 questions, one at a time =================
@@ -367,5 +374,5 @@
   }
   const boardName = b => BOARD[b] || b;
   const board = x => (x.b === 'All boards' ? 'সকল বোর্ড' : boardName(x.b) + ' বোর্ড') + (x.y ? ' ' + x.y : '');
-  window.Student = { init, L, lang, board, boardName, topicName };
+  window.Student = { solvedBar, init, L, lang, board, boardName, topicName };
 })();
