@@ -106,3 +106,12 @@ The notes for Chapters 1–13 were typed from guide-book pages. Chapter 14 was w
 - Chapter 3: the unit of G is printed Nm²kg²; it is N m² kg⁻². The space station is put at 100 km; it orbits at about 400 km.
 - Chapter 5: salt water of 1.25 kg in 1200 cc is printed as 1.04 kg/m³; it is about 1040 kg/m³. Mercury at 50 cm depth is printed as 666,400 N m⁻²; it is 66,640 N m⁻².
 - Chapter 6: the copper-rod example subtracts 100 °C in the last line where 20 °C is meant (the answer is right). The unit of R is printed J K⁻¹ mol; it is J K⁻¹ mol⁻¹. Pressure is said to lower the melting point of matter in general; that holds for ice and a few others, so the note says it only of ice.
+
+## Reading notes of Chapters 7–9
+
+Book mistakes that the notes do not repeat:
+
+- **Ch 7:** the period of a mass on a spring is printed as 2π√(k/m). It is 2π√(m/k).
+- **Ch 7:** the speed of sound is called inversely proportional to √T, but the book's own formula is v ∝ √T.
+- **Ch 7:** a wave speed unit is printed "m/s⁻¹". It should be m/s or ms⁻¹.
+- **Ch 8:** 8.8.4 says a car's side mirrors are concave. They are convex.
