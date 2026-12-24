@@ -115,3 +115,17 @@ Book mistakes that the notes do not repeat:
 - **Ch 7:** the speed of sound is called inversely proportional to √T, but the book's own formula is v ∝ √T.
 - **Ch 7:** a wave speed unit is printed "m/s⁻¹". It should be m/s or ms⁻¹.
 - **Ch 8:** 8.8.4 says a car's side mirrors are concave. They are convex.
+
+## Reading notes of Chapters 10–14
+
+Book mistakes that the notes do not repeat:
+
+- **Ch 10:** the hydrogen example puts the electron at 0.5 × 10⁻⁸ m. The real radius is about 0.5 × 10⁻¹⁰ m, so the real force is 10,000 times bigger.
+- **Ch 10:** the Moon's distance is printed 3.84 × 10⁶ km. It is 3.84 × 10⁵ km (the working uses the right value, 3.84 × 10⁸ m).
+- **Ch 11:** the letter Ω is called sigma. It is omega.
+- **Ch 11:** skin resistance is printed "30,00 Ω". It should be 3,000 Ω. The wire example calls 0.1 mm the cross-section but uses it as the radius.
+- **Ch 12:** making voltage with a changing magnetic field is credited to Oersted. Faraday found it; Oersted found the field around a current.
+- **Ch 12:** the current formula is printed I_s = (n_p/n_s) I_s. The right side needs I_p. One question says 10 V AC but its answer uses 12 V.
+- **Ch 13:** ENIAC is given 1,800 vacuum tubes. It had about 18,000.
+- **Ch 13:** AM is described as changing the receiver wave's height (গ্রাহক). It is the carrier wave (বাহক).
+- **Ch 14:** X-rays are dated 1885. Röntgen found them in 1895. Two sections are both numbered 14.4.5.
