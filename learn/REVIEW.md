@@ -131,4 +131,4 @@ Book mistakes that the notes do not repeat:
 - **Ch 14:** X-rays are dated 1885. Röntgen found them in 1895. Two sections are both numbered 14.4.5.
 
 ## To check: how long an image stays in the eye (Chapter 9)
-The reading note says about 0.03 s. One bank MCQ has 0.1 sec as its answer. The note now gives both. A teacher should confirm which one to keep.
+The textbook (page 270) says 0.03 s, and the reading note uses that. Two bank answers use 0.1 s: SSC-PHY-09-MCQ-T050 (its options have no 0.03 s) and one CQ answer (SSC-PHY-09-CQ-069). A teacher should decide whether to change them.
