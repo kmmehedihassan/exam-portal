@@ -4,14 +4,37 @@
   const MATH_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g;
 
   // Bump IMG_VER whenever diagrams in samples/ are redrawn, so browsers drop their cached copies.
-  const IMG_VER = '20261224b';
+  const IMG_VER = '20261224c';
   function imgV(u) {
     if (!u || !/^\/?samples\//.test(u) || /[?#]/.test(u)) return u;
     return u + '?v=' + IMG_VER;
   }
   window.imgV = imgV;
 
-  function renderRich(src, inline) {
+  // Diagrams with a moving version in samples/anim/ (same folder and name, .svg).
+  // Used in answers and explanations only; question pictures stay still.
+  const MOVING = {
+    ch2: 'ill-brake ill-clock ill-fall ill-fan ill-fork ill-moon ill-orbit ill-path ill-pendulum ill-piston ill-spring ill-swing ill-tangent ill-up ill-wheel',
+    ch3: 'ill-ballwall ill-bearing ill-boatjump ill-busbrake ill-collision ill-gun ill-parachute ill-rocket',
+    ch4: 'ill-bounce ill-energybars ill-fission ill-fusion ill-hydro ill-springhit ill-waterfall',
+    ch5: 'ill-bubble ill-heatgas ill-hydraulic ill-pascal ill-plasma ill-states',
+    ch7: 'D091 D099 SSC-PHY-07-CQ-T096-d',
+    ch8: 'SSC-PHY-08-CQ-T026-c SSC-PHY-08-CQ-T026-d SSC-PHY-08-CQ-T030-c SSC-PHY-08-CQ-T032-c SSC-PHY-08-CQ-T034-c SSC-PHY-08-CQ-T036-d SSC-PHY-08-MCQ-027-x SSC-PHY-08-SQ-036-a SSC-PHY-08-SQ-041-a',
+    ch9: 'SSC-PHY-09-CQ-concave-lens SSC-PHY-09-CQ-converging SSC-PHY-09-CQ-convex-f2f SSC-PHY-09-CQ-convex-virtual SSC-PHY-09-CQ-hyperopia SSC-PHY-09-CQ-myopia SSC-PHY-09-CQ-refraction SSC-PHY-09-CQ-tir SSC-PHY-09-SQ-prism',
+    ch11: 'SQ-G013a SQ-G159a',
+    ch12: 'SQ-G001a SQ-G005a SQ-G116a',
+    ch13: 'SQ-edison SQ-penetration amplifier-npn amplifier-pnp rectifier'
+  };
+  const hasMoving = {};
+  Object.keys(MOVING).forEach(c => MOVING[c].split(' ').forEach(n => { hasMoving[c + '/' + n] = 1; }));
+  function movingPic(tag, u) {
+    const m = /^\/?samples\/(ch\d+\/[^/?#]+)\.png$/.exec(u);
+    if (!m || !hasMoving[m[1]]) return tag;
+    const img = tag.replace(imgV(u), imgV('samples/anim/' + m[1] + '.svg'));
+    return `<picture class="mv"><source media="print, (prefers-reduced-motion: reduce)" srcset="${imgV(u)}">${img}</picture>`;
+  }
+
+  function renderRich(src, inline, moving) {
     if (!src) return '';
     const maths = [];
     const text = String(src).replace(MATH_RE, (m, display, inl) => {
@@ -21,7 +44,10 @@
     const md = inline ? marked.parseInline(text, { breaks: true, gfm: true })
                       : marked.parse(text, { breaks: true, gfm: true });
     let html = DOMPurify.sanitize(md);
-    html = html.replace(/(<img\b[^>]*\bsrc=")([^"]+)"/g, (m, a, u) => a + imgV(u) + '"');
+    html = html.replace(/(<img\b[^>]*\bsrc=")([^"]+)("[^>]*>)/g, (m, a, u, z) => {
+      const tag = a + imgV(u) + z;
+      return moving ? movingPic(tag, u) : tag;
+    });
     html = html.replace(/\uE000(\d+)\uE001/g, (m, i) => {
       const { tex, display } = maths[+i];
       try {
@@ -213,6 +239,7 @@
     return lines.join('\n');
   }
 
-  window.Rich = { renderRich, escapeHtml, parseBulk, toBulkText, OPT_LABELS, CQ_DEFAULT_MARKS };
+  const renderAnswer = (src, inline) => renderRich(src, inline, true);
+  window.Rich = { renderRich, renderAnswer, escapeHtml, parseBulk, toBulkText, OPT_LABELS, CQ_DEFAULT_MARKS };
   if (typeof module !== 'undefined') module.exports = window.Rich;
 })();

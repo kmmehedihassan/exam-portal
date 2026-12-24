@@ -1914,3 +1914,7 @@ dialog.ask[open] .ask-pip .pip { animation: ringPop .4s cubic-bezier(.3,1.6,.5,1
 @media print { .qb-cover, .qb-ch-cover { display: none; } }
 @media (prefers-reduced-motion: reduce) { .qb-ch-cover { transition: none; } .qb-ch.has-cover:hover .qb-ch-cover { transform: none; } }
 .qb-cover picture, .qb-ch picture { display: contents; } .qb-ch source, .qb-cover source { display: none; }
+
+/* moving answer diagrams */
+picture.mv { display: contents; }
+picture.mv source { display: none; }

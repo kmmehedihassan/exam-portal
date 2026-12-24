@@ -1,6 +1,6 @@
 /* Online Exam Portal — teacher & student app (Supabase backend) */
 (function () {
-  const { renderRich, escapeHtml: esc, parseBulk, toBulkText, OPT_LABELS, CQ_DEFAULT_MARKS } = window.Rich;
+  const { renderRich, renderAnswer, escapeHtml: esc, parseBulk, toBulkText, OPT_LABELS, CQ_DEFAULT_MARKS } = window.Rich;
   const cfg = window.APP_CONFIG || {};
   const app = document.getElementById('app');
   document.getElementById('brand').textContent = cfg.SITE_NAME || 'Online Exam';
@@ -151,7 +151,7 @@
     return `<ol class="cq-parts">${(q.options || []).map((t, k) => `
       <li><div class="cq-q"><span class="lbl">${OPT_LABELS[k]}.</span><span class="rich">${renderRich(t, true)}</span>
         <span class="cq-m">${given ? `<b>${given[k] == null ? '–' : fmtNum(given[k])}</b>/` : ''}${fmtNum(max[k])}</span></div>
-        ${answers && answers[k] ? `<details class="explain"${open ? ' open' : ''}><summary><b>Reference answer</b></summary><div class="rich">${renderRich(answers[k])}</div></details>` : ''}
+        ${answers && answers[k] ? `<details class="explain"${open ? ' open' : ''}><summary><b>Reference answer</b></summary><div class="rich">${renderAnswer(answers[k])}</div></details>` : ''}
       </li>`).join('')}</ol>`;
   };
   async function callChecker(body) {
@@ -796,10 +796,10 @@
       ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
       ${qt === 'cq' ? cqParts(q, { answers: (key && key.part_answers) || [] })
         : photo
-        ? `<div class="explain"><b>Reference answer:</b><div class="rich">${renderRich((key && key.model_answer) || '—')}</div></div>`
+        ? `<div class="explain"><b>Reference answer:</b><div class="rich">${renderAnswer((key && key.model_answer) || '—')}</div></div>`
         : `<ol class="opts">${(q.options || []).map((o, k) => `<li class="${key && key.correct_index === k ? 'correct' : ''}">
         <span class="lbl">${OPT_LABELS[k]}.</span> <span>${renderRich(o, true)}</span></li>`).join('')}</ol>`}
-      ${key && key.explanation ? `<div class="explain"><b>Explanation:</b> ${renderRich(key.explanation, true)}</div>` : ''}
+      ${key && key.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(key.explanation, true)}</div>` : ''}
       ${!key && !photo ? '<p class="warn">⚠ Correct answer not set</p>' : ''}
     </div>`;
   }
@@ -1621,8 +1621,8 @@ Marks: 1, 2, 3, 4
           `<a href="${esc(urls[p] || '#')}" target="_blank"><img src="${esc(urls[p] || '')}" alt=""></a>`).join('')}</div>` : ''}
         ${q.auto_feedback ? `<div class="explain check-fb"><b>${q.check_status === 'error' ? '⚠' : 'Check'}${q.auto_marks != null ? ` (${fmtNum(q.auto_marks)}/${fmtNum(q.marks)})` : ''}:</b> ${renderRich(q.auto_feedback, true)}</div>` : ''}
         ${q.teacher_marks != null ? `<div class="explain"><b>Teacher's marks: ${fmtNum(q.teacher_marks)}/${fmtNum(q.marks)}</b></div>` : ''}
-        ${q.model_answer && q.qtype !== 'cq' ? `<details class="explain"><summary><b>Reference answer</b></summary><div class="rich">${renderRich(q.model_answer)}</div></details>` : ''}
-        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
+        ${q.model_answer && q.qtype !== 'cq' ? `<details class="explain"><summary><b>Reference answer</b></summary><div class="rich">${renderAnswer(q.model_answer)}</div></details>` : ''}
+        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
         ${isT && imgs.length && q.qtype === 'cq' ? `<div class="override">Marks per part:
           ${(q.part_max || []).map((mx, k) => `<span class="part-in-wrap">${OPT_LABELS[k]} <input type="number" min="0" max="${mx}" step="0.5" value="${(q.part_given || [])[k] ?? ''}" data-cqov="${q.id}"> /${fmtNum(mx)}</span>`).join('')}
           <button class="btn sm" data-cqsave="${q.id}">Save</button></div>` : ''}
@@ -1645,7 +1645,7 @@ Marks: 1, 2, 3, 4
           return `<div class="qb-opt ${cls}"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}${note ? `<small class="rv-note">${note}</small>` : ''}</span>
             ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="wrong">✕</span>' : ''}</div>`;
         }).join('')}</div>
-        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
+        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
       </article>`;
     };
 
@@ -1839,7 +1839,7 @@ Marks: 1, 2, 3, 4
             .sort((a, b) => String(prof[attStudent[a.attempt_id]]?.roll || '').localeCompare(String(prof[attStudent[b.attempt_id]]?.roll || ''), 'bn', { numeric: true }));
           const l = qLeft(q);
           const ref = q.qtype === 'cq' ? cqParts(q, { answers: (keyMap[q.id] || {}).part_answers || [], open: true })
-            : `<div class="rich">${renderRich((keyMap[q.id] || {}).model_answer || '—')}</div>`;
+            : `<div class="rich">${renderAnswer((keyMap[q.id] || {}).model_answer || '—')}</div>`;
           return `<section class="card mk-q q-card" id="mkq-${q.id}">
             <div class="mk-q-head"><span class="rv-num">${bn(q.position)}</span><span class="pill">${TYPE_LABEL[q.qtype]}</span>
               <span class="muted sm">Full marks ${fmtNum(q.marks)}</span><span class="mk-q-left${l ? '' : ' done'}" data-qleft="${q.id}">${l ? `${bn(l)} to mark` : '✓ All marked'}</span></div>
@@ -2237,7 +2237,7 @@ Marks: 1, 2, 3, 4
       let inner = '';
       if (t === 'short') {
         const open = showAll || revealed.has(q.id) || p.picked != null;
-        inner = open ? `<div class="qb-answer"><b>Answer</b><div class="rich">${renderRich(q.answer || '—')}</div></div>${selfCheck()}`
+        inner = open ? `<div class="qb-answer"><b>Answer</b><div class="rich">${renderAnswer(q.answer || '—')}</div></div>${selfCheck()}`
           : `<p class="muted sm qb-think">Think of your answer first, or write it down.</p><button type="button" class="btn sm qb-show" data-show="${esc(q.id)}">👁 Show answer</button>`;
       } else if (t === 'cq') {
         const parts = q.parts || [];
@@ -2245,7 +2245,7 @@ Marks: 1, 2, 3, 4
         const nOpen = parts.filter((x, k) => isOpen(k)).length;
         inner = `<ol class="qb-parts">${parts.map((x, k) => `<li class="qb-part">
             <div class="qb-part-q"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="rich">${renderRich(x.q, true)}</span><span class="qb-pm" title="Marks">${fmtNum(x.marks)}</span></div>
-            ${isOpen(k) ? `<div class="qb-answer"><div class="rich">${renderRich(x.a || '—')}</div></div>`
+            ${isOpen(k) ? `<div class="qb-answer"><div class="rich">${renderAnswer(x.a || '—')}</div></div>`
               : `<button type="button" class="btn sm qb-part-show" data-show="${esc(q.id)}:${k}">Show answer to ${OPT_LABELS[k]}</button>`}</li>`).join('')}</ol>
           ${nOpen < parts.length ? `<button type="button" class="btn sm ghost" data-showcq="${esc(q.id)}">👁 Show all answers</button>` : ''}
           ${nOpen ? selfCheck() : ''}`;
@@ -2261,7 +2261,7 @@ Marks: 1, 2, 3, 4
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
         ${t !== 'mcq' ? inner : `<div class="qb-opts">${(q.options || []).map(opt).join('')}</div>`}
-        ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderRich(q.explanation, true)}</div>` : ''}
+        ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
           ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button>` : ''}</div>` : ''}
       </article>`;
     };
