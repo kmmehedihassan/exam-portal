@@ -1,6 +1,6 @@
 # Chapter notes: what was changed from the printed source
 
-The notes for Chapters 1 to 7 were typed from guide-book pages. Definitions were lightly reworded, and questions that said the same thing were merged. These answers were corrected or made clearer. Please check any you are unsure about.
+The notes for all 13 chapters were typed from guide-book pages. Definitions were lightly reworded, and questions that said the same thing were merged. These answers were corrected or made clearer. Please check any you are unsure about.
 
 **Chapter 1**
 - Light is an electromagnetic wave. Radium was discovered by Pierre and Marie Curie.
@@ -46,3 +46,42 @@ The notes for Chapters 1 to 7 were typed from guide-book pages. Definitions were
 - Ultrasonography turns the echo into an electrical signal first (printed: light energy).
 - In the spring formula, m is the mass on the spring (printed: mass of the spring).
 - Left out: "speed of sound in iron is 3.6 times that in water", which does not match the usual table values.
+
+**Chapter 8**
+- Left out: "a concave mirror always gives a real, magnified image" (wrong), "object size in a concave mirror" (unclear), "a salon mirror is convex" (doubtful), and one question that needs a figure.
+- The two mirrors of a simple periscope are parallel, each at 45° to the tube (printed: 180° between them).
+- Luminous and non-luminous bodies had the same definition. The focal plane is of the mirror, not of a lens.
+
+**Chapter 9**
+- Light is fastest in vacuum (printed: air). Speed in vacuum is about 3 × 10⁸ m/s and in water 2.26 × 10⁸ m/s.
+- Total internal reflection needs an angle larger than the critical angle (printed: smaller).
+- Focal length is measured from the optical centre. A 1 m concave lens has power −1 D.
+- ₐn_b = n_b/n_a = v_a/v_b; the extra "= n_a/n_b" was removed.
+- Left out: "fibre index 1.7" (the same page gives 1.50 and 1.45) and "f = r/2" for lenses, which holds for mirrors.
+
+**Chapter 10**
+- The Moon is 3.84 × 10⁸ m away (printed: 10⁶).
+- Coulomb's law and the electric field both have distance squared.
+- The size of the force depends on the amount of charge; attraction or repulsion depends on its sign.
+- The definition printed for a lightning flash was the one for induction; it was rewritten. E = F/q (printed: E/q).
+
+**Chapter 11**
+- Parallel circuits: the voltage is the same, the current is not, and one failing does not stop the others. The printed chart repeated the series facts.
+- Four times the voltage for the same power means one quarter of the current (printed: four times).
+- Two equal resistors, series to parallel, is 4 : 1 (printed: 1 : 4). Conductivity is in Ω⁻¹ m⁻¹.
+- The bulb carrying 0.45 A is 220 V, 100 W (printed: 200 V, which gives 0.5 A).
+- A fuse wire has a low melting point. Lost volts are a voltage, not energy.
+- Left out: the plug-point breaker rating (30 A), because ratings differ, and questions that need a figure.
+
+**Chapter 12**
+- The south pole of the Earth's magnet is near the geographic north pole.
+- The strength of a solenoid depends on current, turns per metre and the core, not on the thickness of the wire or a longer coil.
+- A generator works by electromagnetic induction. Doubling the primary turns doubles the secondary current only if the primary current stays the same.
+- Left out: "a motor is used in a power station" and two questions that need a figure.
+
+**Chapter 13**
+- The Edison effect was found in 1883 (printed: 1904, the year of the vacuum diode).
+- 1952 is when the idea of the IC was first discussed, not when it was made.
+- A proton turning into a neutron also gives out a neutrino; carbon-14 decay gives out an antineutrino.
+- Left out: the illness Marie Curie died of (sources differ) and "an analogue signal is a sine wave".
+- Added: the half-life formula N = N₀(1/2)^(t/T), which is not printed there.
