@@ -3187,37 +3187,38 @@ Marks: 1, 2, 3, 4
     const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
     if (!sel.size) chapters.forEach(c => sel.add(c.k));
 
+    const pcts = hist.tests.map(testPct), avg = pcts.length ? Math.round(pcts.reduce((x, y) => x + y, 0) / pcts.length) + '%' : '–', best = pcts.length ? Math.max(...pcts) + '%' : '–';
+    const setting = (id, ic, title, opts) => `<div class="card pt-set" id="${id}-box"><h2 id="${id}-h"><span class="pt-ic sm" aria-hidden="true">${ic}</span>${title}</h2><div class="seg" id="${id}" role="group" aria-labelledby="${id}-h">${opts.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`;
     app.innerHTML = `
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}
-        <div class="qb-hero-txt pip-row">${Cute.buddy('cheer', 'Ready, set, go! 🚀', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Test yourself</span>
-          <h1>📝 Make a test</h1><p>Choose a mock test from any chapters, or a Target Test built from what you find hard.</p></div></div></section>
+      <section class="dash-hero fc-hero">${Cute.sparkles(6)}
+        <div class="pip-row">${Cute.buddy('cheer', 'Ready, set, go! 🚀', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Test yourself</span>
+          <h1>Tests</h1><p>Make your own mock test, or let a Target Test work on what you find hard.</p></div></div>
+        <div class="pt-art" aria-hidden="true"><i></i><i></i><i></i><b>⏱️</b></div>
+        <div class="fc-stats">${[[hist.tests.length, hist.tests.length === 1 ? 'test taken' : 'tests taken'], [avg, 'average score'], [best, 'best score'], [weak.length, weak.length === 1 ? 'weak topic' : 'weak topics']].map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div></section>
       ${resumeCard()}
-      ${mcq.length ? `<div class="pt-modes" role="radiogroup" aria-label="Kind of test">
-        <button type="button" class="card pt-mode" data-mode="mock" role="radio"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Mock test</b><small>You choose the chapters, the number of questions and the time.</small></span></button>
-        <button type="button" class="card pt-mode" data-mode="target" role="radio"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Picked for you from your past mistakes and weak topics.</small></span></button></div>
-      <section class="card pt-form">
+      ${mcq.length ? `<section class="pt-form fc-form"><h2 id="pt-kind">What kind of test?</h2>
+        <div class="pt-modes pt-big" role="radiogroup" aria-labelledby="pt-kind">
+          <button type="button" class="pt-mode" data-mode="mock" role="radio" style="--c:#5b4cf0"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Mock test</b><small>You choose the chapters, the number of questions and the time.</small></span><span class="pt-tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="pt-mode" data-mode="target" role="radio" style="--c:#ea580c"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Picked for you from your past mistakes and weak topics.</small></span><span class="pt-tick" aria-hidden="true">✓</span></button></div>
         <div id="pt-mock">
-          <div class="row-between"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="pt-all">Select all</button> · <button type="button" class="linkish sm" id="pt-none">Clear</button></span></div>
-          <div class="pt-chs">${chapters.map(c => `<button type="button" class="pt-ch" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
-          <h2>Questions from</h2>
-          <div class="seg" id="pt-src"><button type="button" data-v="all">All</button><button type="button" data-v="board">Board exams</button><button type="button" data-v="new">Not tried yet</button></div>
+          <div class="row-between fc-h"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="pt-all">Select all</button> · <button type="button" class="linkish sm" id="pt-none">Clear</button></span></div>
+          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
         </div>
-        <div id="pt-target">${ready ? `<h2>What it will work on</h2>
+        <div id="pt-target" class="card pt-aim">${ready ? `<h2>What it will work on</h2>
             <p>${nWrong ? `<b>${nWrong}</b> MCQ${nWrong > 1 ? 's' : ''} you got wrong` : 'No wrong MCQs waiting'}${weak.length ? ` and <b>${weak.length}</b> weak topic${weak.length > 1 ? 's' : ''}:` : '. No weak topics right now, so it adds new questions.'}</p>
-            ${weak.length ? `<div class="pt-weak">${weak.slice(0, 6).map(t => `<span class="pill">Ch ${t.ch} · ${esc(t.topic || 'No topic')} <b>${Math.round(t.rate * 100)}%</b></span>`).join('')}${weak.length > 6 ? `<span class="muted sm">and ${weak.length - 6} more</span>` : ''}</div>` : ''}`
+            ${weak.length ? `<div class="pt-weak">${weak.slice(0, 6).map(t => `<div><span><b>${esc(t.topic || 'No topic')}</b><small>Chapter ${t.ch}</small></span><span class="meter" aria-hidden="true"><span style="width:${Math.max(4, Math.round(t.rate * 100))}%"></span></span><em>${Math.round(t.rate * 100)}%</em></div>`).join('')}</div>${weak.length > 6 ? `<p class="muted sm">and ${weak.length - 6} more</p>` : ''}` : ''}`
           : `<div class="pip-row">${Cute.pip('think', 64)}<div class="pip-body"><h2>Practise a little first</h2>
             <p class="muted">A Target Test needs at least ${MIN_FOR_TARGET} answered questions to find what you find hard. You have ${answered}. A mock test counts too.</p>
             <span class="meter"><span style="width:${answered / MIN_FOR_TARGET * 100}%"></span></span></div></div>`}</div>
-        <div id="pt-common"><div class="pt-two"><div><h2>How many</h2><div class="seg" id="pt-count">${[10, 25, 40, 50].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div>
-          <div><h2>Time</h2><div class="seg" id="pt-pace"><button type="button" data-v="1">1 min each</button><button type="button" data-v="2">2 min each</button><button type="button" data-v="0">No limit</button></div></div></div>
-        <div class="pt-go"><p id="pt-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="pt-start">Start test →</button></div></div>
+        <div id="pt-common" class="pt-sets">${setting('pt-src', '📚', 'Questions from', [['all', 'All'], ['board', 'Boards'], ['new', 'Not tried']])}${setting('pt-count', '🔢', 'How many', [10, 25, 40, 50].map(n => [n, n]))}${setting('pt-pace', '⏱', 'Time for each', [[1, '1 min'], [2, '2 min'], [0, 'No limit']])}</div>
+        <div class="card fc-launch pt-bar" id="pt-bar"><p id="pt-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="pt-start">Start test →</button></div>
       </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty, so there is nothing to make a test from yet.</p></div>`}
-      ${hist.tests.length ? `<section class="card"><h2>Your tests</h2>
+      ${hist.tests.length ? `<section class="fc-form pt-past"><h2>Your tests</h2>
         ${hist.local ? '<p class="muted sm">Saved on this device only for now.</p>' : ''}
-        ${hist.tests.length > 1 ? '<div id="pt-chart"></div>' : ''}
-        <div class="pt-hist">${hist.tests.slice(0, 30).map(t => `<a class="pt-row" href="#/test/result/${esc(t.id)}"><span class="pt-ic sm" aria-hidden="true">${t.kind === 'target' ? '🎯' : t.kind === 'retry' ? '🔁' : '📝'}</span>
-          <span class="pt-grow"><b>${esc(t.title)}</b><small class="muted">${fmtDate(t.finished_at)}</small></span>
-          <span class="sm muted">${t.correct} / ${t.total}</span><span class="sp-acc ${pctCls(testPct(t))}">${testPct(t)}%</span></a>`).join('')}</div></section>` : ''}`;
+        ${hist.tests.length > 1 ? '<div class="card"><div id="pt-chart"></div></div>' : ''}
+        <div class="pt-hist">${hist.tests.slice(0, 30).map(t => `<a class="card pt-row" href="#/test/result/${esc(t.id)}"><span class="pt-ring ${pctCls(testPct(t))}" style="--p:${testPct(t)}"><b>${testPct(t)}%</b></span>
+          <span class="pt-grow"><b>${esc(t.title)}</b><small class="muted">${t.kind === 'target' ? '🎯' : t.kind === 'retry' ? '🔁' : '📝'} ${t.correct} of ${t.total} right · ${fmtDate(t.finished_at)}</small></span>
+          <span class="pt-arrow" aria-hidden="true">→</span></a>`).join('')}</div></section>` : ''}`;
     window.scrollTo(0, 0);
     if ($('#pt-chart')) Charts.line($('#pt-chart'), hist.tests.slice(0, 20).reverse().map((t, i) => ({ label: t.title, short: String(i + 1), date: fmtDate(t.finished_at), you: testPct(t), avg: null, score: `${t.correct} / ${t.total}` })));
     if (!mcq.length) return;
@@ -3225,12 +3226,12 @@ Marks: 1, 2, 3, 4
     const pool = () => mode === 'target' ? mcq : mcq.filter(q => sel.has(chKey(q)) && (src === 'all' || (src === 'board' ? (q.boards || []).length : P[q.id]?.picked == null)));
     const draw = () => {
       $$('[data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
-      $('#pt-mock').hidden = mode !== 'mock'; $('#pt-target').hidden = mode !== 'target'; $('#pt-common').hidden = mode === 'target' && !ready;
+      $('#pt-mock').hidden = mode !== 'mock'; $('#pt-target').hidden = mode !== 'target'; $('#pt-common').hidden = $('#pt-bar').hidden = mode === 'target' && !ready; $('#pt-src-box').hidden = mode === 'target';
       $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
       [['#pt-src', src], ['#pt-count', count], ['#pt-pace', pace]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
       const have = pool().length, n = Math.min(count, have);
       $('#pt-start').disabled = !n;
-      $('#pt-sum').innerHTML = n ? `<b>${n}</b> question${n > 1 ? 's' : ''} · <b>${pace ? n * pace + ' min' : 'no time limit'}</b>${have < count ? `<br><span class="muted sm">Only ${have} question${have > 1 ? 's match' : ' matches'} your choices.</span>` : ''}`
+      $('#pt-sum').innerHTML = n ? `<b>${n}</b> question${n > 1 ? 's' : ''} <br><span class="muted sm">${pace ? n * pace + ' minutes' : 'No time limit'}</span>${have < count ? `<br><span class="muted sm">Only ${have} question${have > 1 ? 's match' : ' matches'} your choices.</span>` : ''}`
         : `<span class="muted">${sel.size ? 'No questions match these choices.' : 'Choose at least one chapter.'}</span>`;
     };
     $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; draw(); });
