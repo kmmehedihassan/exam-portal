@@ -2908,6 +2908,7 @@ Marks: 1, 2, 3, 4
   // The same question asked by several boards or schools is one card. "Knew it" moves a card to a later day, "Again" brings it back.
   const CARD_GAP = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
   const CARD_KIND = [['0', 'ক', 'Knowledge'], ['1', 'খ', 'Understanding'], ['2', '📖', 'শব্দকোষ'], ['3', '🧮', 'Formula']];
+  const KIND_HUE = ['#5b4cf0', '#0284c7', '#0d9488', '#ea580c'];   // each kind of card has its own colour
   const bareTerm = s => cardKey(s).replace(/(কাকেবলে|বলতেকী(বোঝায়|বোঝ|বুঝায়|বুঝ)|এরসংজ্ঞাদাও|সংজ্ঞাদাও|কী|কি)$/, '');
   const weave = (a, b) => { const out = [], x = [...a], y = [...b]; while (x.length || y.length) out.push(...x.splice(0, 2), ...y.splice(0, 1)); return out; };   // a word or formula after every two questions
   const cardKey = s => String(s || '').normalize('NFC').replace(/[\s।?？'"‘’“”]+/g, '').replace(/[-–—:.,;]+$/, '');
@@ -2962,7 +2963,7 @@ Marks: 1, 2, 3, 4
     if (!sel.size) chapters.forEach(c => sel.add(c.k));
     let kind = ['0', '1', '2', '3'].includes(qp.get('kind')) ? qp.get('kind') : '', count = 10;
     const isDue = c => S[c.id] && S[c.id].due <= today();
-    const pool = () => deck.filter(c => sel.has(chKey(c)) && (kind === '' ? !c.twin || S[c.id] : c.k === +kind));
+    const pool = (of = kind) => deck.filter(c => sel.has(chKey(c)) && (of === '' ? !c.twin || S[c.id] : c.k === +of));
     const newOnes = list => { const l = mix(list).sort((a, b) => b.tags.length - a.tags.length); const w = l.filter(c => c.k === 2), f = l.filter(c => c.k === 3).sort((a, b) => !!a.f.use - !!b.f.use), extra = [];
       while (w.length || f.length) extra.push(...f.splice(0, 1), ...w.splice(0, 1));
       return weave(l.filter(c => c.k < 2), extra); };   // most asked questions and main formulas first
@@ -2980,24 +2981,29 @@ Marks: 1, 2, 3, 4
 
     const setup = () => {
       app.innerHTML = `
-        <section class="dash-hero qb-hero">${Cute.sparkles(6)}
-          <div class="qb-hero-txt pip-row">${Cute.buddy('think', teacher ? 'Your students revise with these 🃏' : 'What do you remember? 🧠', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${teacher ? 'Student flashcards' : 'Remember more'}</span>
-            <h1>🃏 Flashcards</h1><p>The <b>ক</b> and <b>খ</b> questions of board and school CQs, and the <b>শব্দকোষ</b> and <b>formulas</b> of each chapter. ${teacher ? 'These are the cards your students see. Flip one to check its answer.' : 'Think of the answer, flip the card, then say if you knew it.'}</p></div></div></section>
-        ${deck.length ? `<section class="dash-stats fc-stats" id="fc-stats" aria-live="polite"></section>
-        <section class="card pt-form">
-          <div class="row-between"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="fc-all">Select all</button> · <button type="button" class="linkish sm" id="fc-none">Clear</button></span></div>
-          <div class="pt-chs">${chapters.map(c => `<button type="button" class="pt-ch" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
-          <div class="pt-two"><div><h2>Cards</h2><div class="seg" id="fc-kind"><button type="button" data-v="">All</button><button type="button" data-v="0">ক</button><button type="button" data-v="1">খ</button><button type="button" data-v="2">শব্দকোষ</button><button type="button" data-v="3">Formulas</button></div></div>
-            <div><h2>How many</h2><div class="seg" id="fc-count">${[10, 20, 30].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div></div>
-          <div class="pt-go"><p id="fc-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="fc-start">Start cards →</button></div>
+        <section class="dash-hero fc-hero">${Cute.sparkles(6)}
+          <div class="pip-row">${Cute.buddy('think', teacher ? 'Your students revise with these 🃏' : 'What do you remember? 🧠', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${teacher ? 'Student flashcards' : 'Remember more'}</span>
+            <h1>Flashcards</h1><p>${teacher ? 'These are the cards your students see. Flip one to check its answer.' : 'Think of the answer, flip the card, then say if you knew it.'}</p></div></div>
+          <div class="fc-fan" aria-hidden="true"><i style="--c:${KIND_HUE[1]}">খ</i><i style="--c:${KIND_HUE[3]}">🧮</i><i style="--c:${KIND_HUE[0]}">ক</i></div>
+          ${deck.length ? '<div class="fc-stats" id="fc-stats" aria-live="polite"></div>' : ''}</section>
+        ${deck.length ? `<section class="fc-form">
+          <h2>What do you want to ${teacher ? 'look at' : 'revise'}?</h2>
+          <div class="fc-kinds" id="fc-kind" role="group" aria-label="Kind of card">${[['', '🃏', 'All cards', 'A mix of everything'], ['0', 'ক', 'ক cards', 'Knowledge'], ['1', 'খ', 'খ cards', 'Understanding'], ['2', '📖', 'শব্দকোষ', 'Words and meanings'], ['3', '🧮', 'Formulas', 'Write from memory']]
+            .map(([v, ic, t, d]) => `<button type="button" data-v="${v}"${v ? ` style="--c:${KIND_HUE[v]}"` : ''}><span class="fc-kic" aria-hidden="true">${ic}</span><span class="fc-kt"><b>${t}</b><small>${d}</small></span><span class="fc-kn"></span></button>`).join('')}</div>
+          <div class="row-between fc-h"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="fc-all">Select all</button> · <button type="button" class="linkish sm" id="fc-none">Clear</button></span></div>
+          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
+          <div class="card fc-launch"><p id="fc-sum" aria-live="polite"></p>
+            <div class="seg" id="fc-count" role="group" aria-label="How many cards">${[10, 20, 30].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div>
+            <button type="button" class="btn primary lg" id="fc-start">Start cards →</button></div>
           ${saved.local ? '<p class="muted sm">What you remember is saved on this device only for now.</p>' : ''}
         </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no creative questions in the bank yet, so there are no cards.</p></div>`}`;
       window.scrollTo(0, 0);
       if (!deck.length) return;
       const draw = () => {
         const p = pool(), due = p.filter(isDue).length, fresh = p.filter(c => !S[c.id]).length, well = p.filter(c => S[c.id]?.box >= 3).length;
-        $('#fc-stats').innerHTML = (teacher ? [['📖', p.filter(c => c.k === 0).length, 'ক cards'], ['💡', p.filter(c => c.k === 1).length, 'খ cards'], ['📚', p.filter(c => c.k === 2).length, 'শব্দকোষ cards'], ['🧮', p.filter(c => c.k === 3).length, 'Formula cards']] : [['🔁', due, 'To review today'], ['✨', fresh, 'New cards'], ['🧠', well, 'Know well'], ['🃏', p.length, 'All cards']])
-          .map(([ic, n, l]) => `<div class="card fc-stat"><span class="pt-ic sm" aria-hidden="true">${ic}</span><span><b>${n}</b><small>${l}</small></span></div>`).join('');
+        $('#fc-stats').innerHTML = (teacher ? [[p.length, 'cards'], [p.filter(c => c.tags.length > 1).length, 'asked more than once'], [sel.size, 'chapters chosen']] : [[due, 'to review today'], [fresh, 'new cards'], [well, 'know well'], [p.length, 'all cards']])
+          .map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('');
+        $$('#fc-kind button').forEach(b => { $('.fc-kn', b).textContent = pool(b.dataset.v).length; });
         $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
         [['#fc-kind', kind], ['#fc-count', count]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
         const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind >= '2' ? '' : ', most asked first';
@@ -3037,16 +3043,17 @@ Marks: 1, 2, 3, 4
       };
       const show = () => {
         const c = queue[0], q = Q[c.item], part = partOf(c), more = c.tags.length - 4;
-        app.innerHTML = `<div class="fc-play">
+        app.innerHTML = `<div class="fc-play" style="--c:${KIND_HUE[c.k]}">
           <div class="fc-top"><button type="button" class="btn sm ghost" id="fc-end">✕ Stop</button>
             <span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${cards.length}" aria-valuenow="${done}"><span style="width:${done / cards.length * 100}%"></span></span><b class="sm">${done} / ${cards.length}</b></div>
-          <section class="card fc-card${open ? ' open' : ''}" id="fc-card">
-            <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="muted sm">${CARD_KIND[c.k][2]} · Chapter ${c.ch}: ${esc(c.name || '')}</span>${missed.has(c.id) ? '<span class="pill">🔁 Again</span>' : ''}</div>
+          <div class="fc-stack s${Math.min(queue.length - 1, 2)}"><section class="card fc-card${open ? ' open' : ''}" id="fc-card">
+            ${c.k < 2 ? `<span class="fc-mark" aria-hidden="true">${CARD_KIND[c.k][1]}</span>` : ''}
+            <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="fc-mt"><b>${CARD_KIND[c.k][2]}</b><small>Chapter ${c.ch}: ${esc(c.name || '')}</small></span>${missed.has(c.id) ? '<span class="pill">🔁 Again</span>' : ''}</div>
             <div class="fc-q rich" id="fc-q" tabindex="-1">${renderRich(part.q || c.text)}</div>
             ${open ? `<div class="qb-answer fc-a"><b>Answer</b>${back(c)}</div>` : '' + (teacher ? '' : `<p class="muted sm fc-hint">${c.k === 3 ? 'Write the formula on paper first.' : c.k === 2 ? 'What does this word mean?' : 'Say the answer in your head first.'}</p>`) + ''}
             ${c.k === 1 && q.body ? `<details class="fc-stem"><summary class="sm">See the stem</summary><div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}</details>` : ''}
             ${c.tags.length ? `<div class="fc-tags">${c.tags.slice(0, 4).map(t => `<span class="pill source">${esc(t)}</span>`).join(' ')}${more > 0 ? ` <span class="muted sm" title="${esc(c.tags.slice(4).join(', '))}">+${more} more</span>` : ''}</div>` : ''}
-          </section>
+          </section></div>
           <div class="fc-btns">${open && teacher ? '<button type="button" class="btn primary lg" id="fc-yes">Next card →</button>' : open ? '<button type="button" class="btn lg qb-no" id="fc-no">↺ Again</button><button type="button" class="btn lg qb-yes" id="fc-yes">✓ Knew it</button>'
             : '<button type="button" class="btn primary lg" id="fc-flip">Flip the card</button>'}</div>
           <p class="center muted sm fc-keys">Keyboard: <b>Space</b> flips, ${teacher ? 'then goes to the next card' : '<b>1</b> Again, <b>2</b> Knew it'}</p></div>`;
@@ -3073,12 +3080,12 @@ Marks: 1, 2, 3, 4
         stop();
         const seen = cards.filter(c => !queue.includes(c) || missed.has(c.id)), first = seen.filter(c => !missed.has(c.id)).length, pct = seen.length ? Math.round(first / seen.length * 100) : 0;
         const again = seen.filter(c => missed.has(c.id)), left = pool().filter(c => !seenNow.has(c.id)).length;
-        app.innerHTML = `<section class="card center fc-end"><div class="empty-pip">${Cute.pip(pct >= 60 ? 'cheer' : 'happy', 92)}</div>
+        app.innerHTML = `<section class="card center fc-end"><div class="fc-endtop"><div class="empty-pip">${Cute.pip(teacher || pct >= 60 ? 'cheer' : 'happy', 92)}</div>${teacher ? '' : `<div class="fc-ring" style="--p:${pct}"><span><b>${pct}%</b><small>first try</small></span></div>`}</div>
           ${teacher ? `<h1>You looked at ${seen.length} card${seen.length > 1 ? 's' : ''}</h1><p class="muted sm">${left ? `${left} more in the chapters you chose.` : 'That was the last one in the chapters you chose.'}</p>` : `<h1>${pct >= 80 ? 'Brilliant memory! 🎉' : pct >= 50 ? 'Good work! 👏' : 'Keep going, it gets easier! 💪'}</h1>
           <p>You knew <b>${first}</b> of <b>${seen.length}</b> card${seen.length > 1 ? 's' : ''} the first time.</p>
           <p class="muted sm">Each time you know a card, it waits longer before it comes back.</p>`}
           <div class="fc-btns"><button type="button" class="btn lg" id="fc-back">Choose cards</button><button type="button" class="btn primary lg" id="fc-more">${teacher ? (left ? 'Next cards →' : 'Start over →') : 'Another round →'}</button></div></section>
-          ${again.length ? `<section class="card"><h2>Look at these again</h2>${again.map(c => `<details class="fc-stem"><summary>${CARD_KIND[c.k][1]}. ${renderRich(c.text, true)}</summary><div class="qb-answer">${back(c)}</div></details>`).join('')}</section>` : ''}`;
+          ${again.length ? `<section class="fc-again"><h2>Look at these again <small class="muted">${again.length}</small></h2>${again.map(c => `<details class="card fc-stem" style="--c:${KIND_HUE[c.k]}"><summary><span class="fc-k" aria-hidden="true">${CARD_KIND[c.k][1]}</span><span>${renderRich(c.text, true)}</span></summary><div class="qb-answer">${back(c)}</div></details>`).join('')}</section>` : ''}`;
         window.scrollTo(0, 0);
         const end = $('.fc-end');
         $('#fc-back').onclick = setup;
