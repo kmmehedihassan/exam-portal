@@ -1,0 +1,22 @@
+{
+  "name": "Online Exam: SSC Physics",
+  "short_name": "Online Exam",
+  "description": "SSC পদার্থবিজ্ঞান প্রশ্নব্যাংক, মডেল টেস্ট ও ফ্ল্যাশকার্ড",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fd",
+  "theme_color": "#5b4ff5",
+  "lang": "bn",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Question of the day", "url": "./#/daily" },
+    { "name": "Practice", "url": "./#/bank" }
+  ]
+}

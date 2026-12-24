@@ -4,7 +4,7 @@
   const cfg = window.APP_CONFIG || {};
   const app = document.getElementById('app');
   document.getElementById('brand').textContent = cfg.SITE_NAME || 'Online Exam';
-  document.title = cfg.SITE_NAME || 'Online Exam';
+  const publicTitle = document.title;   // the longer title in index.html, for people (and search engines) not logged in
 
   // ---- light / dark mode: Auto follows the phone or computer; Light and Dark are fixed and remembered ----
   (function themeSwitch() {
@@ -228,7 +228,7 @@
     const side = document.getElementById('side'), tabbar = document.getElementById('tabbar');
     const ready = !!(me && me.username);
     document.body.classList.toggle('authed', ready);
-    if (!me) { box.innerHTML = ''; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
+    if (!me) { box.innerHTML = /^#\/login/.test(location.hash) ? '' : '<a class="btn sm primary" href="#/login">Log in</a>'; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const name = me.full_name || me.email || '';
     box.innerHTML = `<span class="who"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span>
       <span class="who-name">${esc(name)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}</span>
@@ -241,8 +241,8 @@
                     : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice'], ['#/cards', 'cards', 'Cards'], ['#/test', 'target', 'Tests']];
     const on = href => href === '#/bank' || href === '#/test' || href === '#/cards' ? h.startsWith(href)
       : href === '#/t/bank' ? h.startsWith('#/t/bank')
-      : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis)/.test(h) || h.startsWith('#/result'))
-      : (h === '#/' || h === '#/s' || h.startsWith('#/exam') || h.startsWith('#/result'));
+      : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis|reports)/.test(h) || h.startsWith('#/result'))
+      : (h === '#/' || h === '#/s' || /^#\/(exam|result|daily|board)/.test(h));
     const links = items.map(([href, ic, label]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></a>`).join('');
     side.innerHTML = `<div class="nav-h">Menu</div>${links}
       <div class="side-tip"><b>${t ? 'Tip' : 'Keep going! 🔥'}</b>${t ? 'Copy questions from the question bank straight into a new exam.' : 'A few questions every day builds a streak and makes exams easier.'}</div>`;
@@ -278,6 +278,7 @@
         <label>Email<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
         <label>Password<span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-eye" aria-label="Show password">👁</button></span></label>
         <button class="btn primary block">Log in →</button>
+        <p class="center sm"><button type="button" class="linkish" id="forgot">Forgot your password?</button></p>
       </form>
       <form id="f-up" hidden>
         <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -285,6 +286,7 @@
         <p class="muted sm" id="up-next"></p>
         <button class="btn primary block">Create account</button>
       </form>
+      <p class="center sm auth-try"><a href="#/welcome">See what's inside</a> · <a href="#/try/1">Try 10 questions first</a></p>
     </div>
     </div>`;
     const setRole = r => {
@@ -301,6 +303,15 @@
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
       $('#f-in').hidden = b.dataset.t !== 'in'; $('#f-up').hidden = b.dataset.t !== 'up';
     });
+    if (/\?new$/.test(location.hash)) $('.tab[data-t="up"]').click();   // "Create a free account" links
+    $('#forgot').onclick = async () => {
+      const i = $('#f-in').email, email = i.value.trim();
+      if (!email || !i.checkValidity()) { i.focus(); return toast('Type your email above first, then tap this again', 'err'); }
+      if (!(await ask(`We will send a link to ${email}. Open it on this phone or computer to choose a new password.`, { title: 'Reset your password?', ok: 'Send the link' }))) return;
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) return toast(/rate|limit|seconds/i.test(error.message) ? 'Too many emails were sent just now. Try again in an hour, or ask your teacher.' : errMsg(error), 'err');
+      toast('If this email has an account, a link is on its way. Check Spam too.', 'ok');
+    };
     $('#f-in').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
       const { data, error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
@@ -323,6 +334,20 @@
       lastEmail.set(f.get('email'));
       if (!data.session) return toast('Account created. Confirm your email, then log in.', 'ok');
       me = null; go('#/setup');
+    };
+  }
+
+  // ---- after opening the link in the password email ----
+  let newPassword = false;
+  function viewNewPassword() {
+    app.innerHTML = `<form class="auth card" id="f-newpw">${Cute.buddy('happy', 'Almost there!', 76, 'auth-pip')}<h2 class="center">Choose a new password</h2>
+      <label>New password (at least 6 characters)<input type="password" name="password" minlength="6" required autocomplete="new-password" autofocus></label>
+      <button class="btn primary block">Save password</button></form>`;
+    $('#f-newpw').onsubmit = async e => {
+      e.preventDefault(); const b = $('#f-newpw .btn'); b.disabled = true;
+      const { error } = await sb.auth.updateUser({ password: e.target.password.value });
+      if (error) { b.disabled = false; return toast(errMsg(error), 'err'); }
+      newPassword = false; toast('Your new password is saved', 'ok'); go('#/');
     };
   }
 
@@ -458,6 +483,7 @@
         </div></div>
         <div class="actions"><a class="btn" href="#/bank">📚 Question bank</a><a class="btn ghost" href="#/t/bank">My questions</a><button class="btn primary lg-ish" id="new-exam">+ New exam</button></div>
       </section>
+      <div id="rep-note" hidden></div>
 
       <section class="dash-stats">
         <div class="tile"><div class="ic" aria-hidden="true">📝</div><div><div class="v">${bn(exams.length)}</div><div class="k">Exams · ${bn(pub)} published</div></div></div>
@@ -516,6 +542,7 @@
     });
     if ($('#exam-search')) $('#exam-search').oninput = apply;
     fillBankDash();
+    Pub.reportNote();
   }
 
   // student dashboard: my question bank practice, per chapter (fills in after the page shows)
@@ -1324,6 +1351,7 @@ Marks: 1, 2, 3, 4
       </section>
 
       <section id="daily" hidden></section>
+      <section id="home-extra"></section>
       ${resumeCard()}
       <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
         <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a>
@@ -1372,6 +1400,7 @@ Marks: 1, 2, 3, 4
     })();
 
     fillDaily();
+    Pub.fillHome();
     fillCardsDue();
     fillStudentPractice();
 
@@ -2340,6 +2369,7 @@ Marks: 1, 2, 3, 4
           <span class="qb-num">${t === 'mcq' ? '' : t === 'cq' ? 'CQ ' : 'S '}${numIn[q.id]}</span>
           <div class="qb-tags">${tags}</div>
           <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="Bookmark">${p.bookmarked ? '★' : '☆'}</button>
+          ${teacher ? '' : `<button type="button" class="qb-save qb-report" data-report="${esc(q.id)}" title="Report a mistake" aria-label="Report a mistake in this question">⚑</button>`}
         </div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
@@ -2395,6 +2425,7 @@ Marks: 1, 2, 3, 4
       $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
         [...revealed].filter(k => k === id || k.startsWith(id + ':')).forEach(k => revealed.delete(k));
         await save(id, { picked: null, is_correct: null }); redrawOne(id); });
+      $$('[data-report]').forEach(b => b.onclick = () => Pub.report(b.dataset.report));
       $$('[data-save]').forEach(b => b.onclick = async () => { const id = b.dataset.save;
         if (await save(id, { bookmarked: !P[id]?.bookmarked })) redrawOne(id); });
       if (teacher) $$('[data-pick]').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick); count(); });
@@ -3188,7 +3219,8 @@ Marks: 1, 2, 3, 4
         <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${t.answered ? Math.round(t.correct / t.answered * 100) + '%' : '–'}</div><div class="k">Accuracy</div></div></div></div>
       <section class="card pt-next"><h2>What to do next</h2><div class="actions">
         ${again.length ? `<button type="button" class="btn primary" id="pt-again">🔁 Try the ${again.length} you missed</button>` : ''}
-        <a class="btn ${again.length ? '' : 'primary'}" href="#/test?mode=target">🎯 Target Test</a><a class="btn" href="#/test">📝 New mock test</a></div></section>
+        <a class="btn ${again.length ? '' : 'primary'}" href="#/test?mode=target">🎯 Target Test</a><a class="btn" href="#/test">📝 New mock test</a>
+        ${t.answered ? '<button type="button" class="btn" id="pt-share">📤 Share score</button>' : ''}</div></section>
       ${topics.length ? `<section class="card rs-graphs"><h2>By topic</h2>${Charts.hbars(topics)}<p class="muted sm">Weakest topic first.</p></section>` : ''}
       <div class="dash-bar rs-review-bar"><h2>Answer review</h2>${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
         `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
@@ -3196,24 +3228,37 @@ Marks: 1, 2, 3, 4
     $$('#rv-filter [data-f]').forEach(b => b.onclick = () => { $$('#rv-filter [data-f]').forEach(x => x.classList.toggle('active', x === b));
       $$('#rv-list > .rv').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.st !== b.dataset.f; }); });
     window.scrollTo(0, 0);
+    if ($('#pt-share')) $('#pt-share').onclick = () => Pub.shareTest(t.title, t.correct, t.total);
     if ($('#pt-again')) $('#pt-again').onclick = () => beginTest('retry', 'Second try: ' + t.title.replace(/^(Second try: )+/, ''), mix(again), t.minutes ? Math.ceil(again.length * t.minutes / t.total) : 0);
     if (gr[0] === 'hi' && Date.now() - new Date(t.finished_at) < 15000) setTimeout(() => Cute.rain(), 350);
   }
 
   // ---------- router ----------
   // change the address without drawing the page twice (route() runs once, either here or on hashchange)
+  const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
+    getMe: () => me, go: h => go(h) });
   let quietHash = null;
   const go = h => { if (location.hash === h) route(); else location.hash = h; };
   const setHashQuiet = h => { if (location.hash !== h) { quietHash = h; location.hash = h; } };
   async function route() {
     stopTimer(); window.onbeforeunload = null;
     if (me === null) await loadMe();
+    document.title = me ? cfg.SITE_NAME || 'Online Exam' : publicTitle;
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
     document.body.classList.toggle('focus', parts[0] === 'exam' || (parts[0] === 'test' && parts[1] === 'run'));
-    if (!me) { if (parts[0] !== 'login') setHashQuiet('#/login'); return viewLogin(); }
+    if (newPassword && me) return viewNewPassword();
+    if (!me) {   // pages that need no account; someone who has logged in here before goes straight to the login form
+      const open = parts[0] === 'welcome' || (!parts.length && !lastEmail.get()) ? Pub.viewLanding : parts[0] === 'try' ? () => Pub.viewTry(parts[1]) : parts[0] === 'daily' ? Pub.viewDaily : null;
+      if (open) {
+        app.innerHTML = '<div class="loading">Loading…</div>';
+        try { return await open(); } catch (e) { app.innerHTML = `<div class="card"><p>${esc(errMsg(e))}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`; return; }
+      }
+      if (parts[0] !== 'login') setHashQuiet('#/login'); renderUserbox(); return viewLogin();
+    }
     if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
+    Pub.moveGuestAnswers();
     app.innerHTML = '<div class="loading">Loading…</div>';
     try {
       const t = me.role === 'teacher';
@@ -3225,10 +3270,14 @@ Marks: 1, 2, 3, 4
         if (parts[1] === 'mark') return await viewMarking(parts[2]);
         if (parts[1] === 'analysis') return await viewAnalysis(parts[2]);
         if (parts[1] === 'bank') return await viewBank(parts[2]);
+        if (parts[1] === 'reports') return await Pub.viewReports();
         return await viewTeacherHome();
       }
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();
       if (parts[0] === 'exam' && !t) return await viewTakeExam(parts[1]);
+      if (parts[0] === 'daily') return await Pub.viewDaily();
+      if (parts[0] === 'try') return await Pub.viewTry(parts[1]);
+      if (parts[0] === 'board' && !t) return await Pub.viewBoard();
       if (parts[0] === 'cards') return await viewCards();
       if (parts[0] === 'test' && !t) return await (parts[1] === 'run' ? viewTestRun() : parts[1] === 'result' ? viewTestResult(parts[2]) : viewTests());
       if (parts[0] === 'result') return await viewResult(parts[1], parts[2]);
@@ -3240,6 +3289,10 @@ Marks: 1, 2, 3, 4
   }
 
   window.addEventListener('hashchange', () => { if (quietHash && location.hash === quietHash) { quietHash = null; return; } quietHash = null; route(); });
-  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { me = null; } });
+  sb.auth.onAuthStateChange((ev) => {
+    if (ev === 'SIGNED_OUT') { me = null; }
+    if (ev === 'PASSWORD_RECOVERY') { newPassword = true; setTimeout(route, 0); }   // the link in the password email
+  });
+  if (/[#&]error_code=/.test(location.hash)) { setHashQuiet('#/login'); setTimeout(() => toast('That link has expired. Ask for a new one with "Forgot your password?"', 'err'), 400); }
   route();
 })();

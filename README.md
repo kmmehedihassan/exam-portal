@@ -170,6 +170,11 @@ Marks: 1, 2, 3, 4
 - **Animations and slow devices:** `motion.js` shows still pictures and turns effects off on weak devices (2 GB memory or 2 cores or less, data saver, very slow internet, or slow drawing measured twice). The ✨ button in the top bar sets Auto, Off or On for that device.
 - **Chapter path:** students see four steps on each chapter page (20 flashcards known, 30 questions answered, 70% in a 25-question chapter test, no mistakes left). The targets are in `PATH` in `app.js`.
 - **Flashcards:** run `add_flashcards.sql` once (a fresh `schema.sql` already includes it). Until then, what a student remembers stays on their own device and is sent the next time they open the site after you run it.
+- **Weekly board and question reports:** run `add_student_extras.sql` once, after `add_daily_goal.sql` (a fresh `schema.sql` already includes it). The board lists only students who choose to join, by username. Reports from the ⚑ button on a question show on the teacher's home page.
+- **Without an account:** visitors can open the home page (`#/welcome`), 10 questions per chapter (`#/try/8`) and the question of the day (`#/daily`). These use a small public copy of 12 MCQs per chapter in `data/try/`. Answers stay on the device and move into the account when the visitor signs up there.
+- **After changing the question bank** run `python3 tools/build_public.py`. It refreshes the free questions, the counts on the home page, the search pages in `physics/` and `sitemap.xml`. If `data/` changed, raise the version in `public.js` (`V`) too.
+- **Forgot password** needs your site's address in Supabase: Authentication → URL Configuration → *Site URL*. The free email service sends only a few emails an hour.
+- **Bringing students in:** see `MARKETING.md` and the poster in `marketing/`.
 - **Daily goal and streak:** run `add_daily_goal.sql` once (a fresh `schema.sql` already includes it). Without it the dashboard only estimates past days, and the chosen goal stays on the student's device.
 - **Mock tests and Target Tests:** run `add_practice_tests.sql` once so students' test results are saved to their account (a fresh `schema.sql` already includes it). Until then results stay on the student's own device, and they are sent to the account the next time that student opens Tests.
 - **Chapter 6 and 10 answer pictures:** if you ran the Chapter 6 and 10 bank files before 25 Dec 2026, run the small `add_ch6_ch10_pictures.sql` once. It adds an explainer picture to 140 answers, and running it again is safe.
@@ -188,6 +193,10 @@ supabase/sample_chapter6.sql                          ← sample exam from SSC P
 supabase/functions/checker/index.ts                   ← question scanning + automatic checking of Written answers
 supabase/bank_ssc_physics_ch*.sql                     ← chapter question banks (Chapter 8 is split into three parts)
 404.html                                              ← page shown for a wrong address
+public.js                                             ← pages without login, sharing, countdown, weekly board, question reports
+data/, physics/, sitemap.xml                          ← made by tools/build_public.py, do not edit by hand
+manifest.webmanifest, icons/                          ← "Add to your phone" and the picture shown when a link is shared
+MARKETING.md, marketing/poster.png                    ← plan, ready-to-use posts and a poster with a QR code
 ```
 
 Happy coding!
