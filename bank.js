@@ -93,17 +93,19 @@
     let last = '#/bank';   // the way in used last, for the back link of a list
     async function viewHome() {
       const start = location.hash, teacher = getMe().role === 'teacher', qp = new URLSearchParams(start.split('?')[1] || '');
-      const [I, pr, act] = await Promise.all([index(), ctx.fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')), teacher ? sb.rpc('bank_chapter_activity') : { data: [] }]);
+      const [I, pr, act, byType] = await Promise.all([index(), ctx.fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')), teacher ? sb.rpc('bank_chapter_activity') : { data: [] }, teacher ? sb.rpc('bank_type_activity') : { data: [] }]);
       if (pr.error) throw pr.error;
       if (location.hash !== start) return;
       if (!I.length) { app.innerHTML = `<h1 class="st-h">${tx('প্রশ্নব্যাংক', 'Question bank')}</h1><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${teacher ? 'The question bank is empty. Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : tx('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`; return; }
       const tried = new Set(pr.data.filter(p => p.picked != null).map(p => p.item_id)), wrong = pr.data.filter(p => p.picked != null && !p.is_correct).length, saved = pr.data.filter(p => p.bookmarked).length;
       const studs = Object.fromEntries((act.data || []).map(a => [a.subject + '/' + a.chapter_no, a])), solvedAll = (act.data || []).reduce((n, a) => n + a.answers, 0);
+      // teacher: "40 MCQ · 12 Short"; empty until add_solved_by_type.sql has run, then the total is shown instead
+      const split = c => ['mcq', 'short', 'cq'].map(t => [t, (byType.data || []).find(a => a.subject === c.subject && a.chapter_no === c.chapter_no && a.qtype === t)]).filter(([, a]) => a).map(([t, a]) => `<b>${a.answers.toLocaleString('en')}</b> ${TYPE_NAME[t]}`).join(', ');
       const years = [...new Set(I.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean))].sort((a, b) => b - a);
       const years2 = years.filter(y => I.filter(q => inPaper(q, '', y)).length >= 5);
       let by = ['board', 'school'].includes(qp.get('by')) ? qp.get('by') : 'chapter', year = qp.has('year') ? qp.get('year') : String(years2[0] || ''), find = '', nSch = 20;
       const chip = (href, l) => `<a class="st-chip" href="${href}">${l}</a>`, x = forExam.get();
-      app.innerHTML = `<div class="st-hello ${teacher ? 'bk-h' : 'sv-h'}"><h1>${tx('প্রশ্নব্যাংক', 'Question bank')}</h1>${teacher ? `<span class="muted">${I.length.toLocaleString('en')} questions</span>` : window.Student.solvedBar(I.filter(q => tried.has(q.id)).length, I.length)}</div>
+      app.innerHTML = `<div class="st-hello ${teacher ? 'bk-h' : 'sv-h'}"><h1>${tx('প্রশ্নব্যাংক', 'Question bank')}</h1>${teacher ? `<span class="muted">${I.length.toLocaleString('en')} questions</span>` : window.Student.solvedBars(I, q => tried.has(q.id))}</div>
         ${teacher ? forExamNote() || '<p class="muted bk-tip">Open a list, tick questions and add them to an exam.</p>' : ''}
         ${searchBox()}
         <div class="st-chips bk-quick">${chip(findHref({ most: 1 }), `🔥 ${tx('বারবার আসা', 'Asked again and again')} <b>${I.filter(q => q.papers >= REPEAT).length}</b>`)}
@@ -113,9 +115,9 @@
         <div id="bk-body"></div>`;
       const groups = [...new Set(I.map(q => q.subject + '/' + q.chapter_no))].map(k => I.filter(q => q.subject + '/' + q.chapter_no === k)), many = new Set(I.map(q => q.subject)).size > 1;
       const VIEW = {
-        chapter: () => `<ol class="st-chs bk-chs">${groups.map(g => { const c = g[0], done = g.filter(q => tried.has(q.id)).length, n = studs[c.subject + '/' + c.chapter_no];
+        chapter: () => `<ol class="st-chs bk-chs">${groups.map(g => { const c = g[0], n = studs[c.subject + '/' + c.chapter_no];
           return `<li><a class="card" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">${coverOf(c.subject, c.chapter_no) ? coverPic(c.subject, c.chapter_no, 'class="st-thumb" alt="" loading="lazy"') : ''}
-            <span class="st-ch-t"><small class="muted">${many ? esc(c.subject) + ' · ' : ''}${tx('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${esc(c.chapter_name || tx('অধ্যায় ', 'Chapter ') + c.chapter_no)}</b><span class="bk-ks">${kinds(g)}</span>${teacher ? `<small class="sv-t">👥 ${n && n.answers ? `<b>${n.students}</b> student${n.students === 1 ? '' : 's'} · <b>${n.answers.toLocaleString('en')}</b> solved` : 'Nobody has started'}</small>` : window.Student.solvedBar(done, g.length)}</span></a></li>`; }).join('')}</ol>`,
+            <span class="st-ch-t"><small class="muted">${many ? esc(c.subject) + ' · ' : ''}${tx('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${esc(c.chapter_name || tx('অধ্যায় ', 'Chapter ') + c.chapter_no)}</b>${teacher ? `<span class="bk-ks">${kinds(g)}</span><small class="sv-t">👥 ${n && n.answers ? `<b>${n.students}</b> student${n.students === 1 ? '' : 's'} · solved ${split(c) || `<b>${n.answers.toLocaleString('en')}</b>`}` : 'Nobody has started'}</small></span>` : `</span>${window.Student.solvedBars(g, q => tried.has(q.id))}`}</a></li>`; }).join('')}</ol>`,
         board: () => { const L = BOARDS.map(b => [b, I.filter(q => inPaper(q, b, year) && (q.boards || []).some(z => z.b === b || (year && z.b === 'All boards')))]).filter(([, l]) => l.length), all = I.filter(q => (q.boards || []).length && inPaper(q, '', year));
           return `<div class="st-chips bk-years" role="group" aria-label="${tx('সাল', 'Year')}"><button type="button" class="st-chip" data-y="">${tx('সব সাল', 'All years')}</button>${years2.map(y => `<button type="button" class="st-chip" data-y="${y}">${y}</button>`).join('')}</div>
             <ol class="bk-grid">${[['', all], ...L].map(([b, l]) => `<li><a class="card" href="${findHref({ board: b, year }) === '#/bank/find?' ? '#/bank/find?board=' : findHref({ board: b, year })}"><b>${boardTitle(b, '')}</b><span class="bk-ks">${kinds(l)}</span></a></li>`).filter((h, i) => i || year).join('')}</ol>

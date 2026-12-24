@@ -861,6 +861,18 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.bank_chapter_activity() from public, anon;
 grant execute on function public.bank_chapter_activity() to authenticated;
+-- The same answers, counted for MCQ, short and CQ separately.
+create or replace function public.bank_type_activity()
+returns table (subject text, chapter_no int, qtype text, answers int)
+language sql stable security definer set search_path = public as $$
+  select bi.subject, bi.chapter_no, coalesce(bi.qtype, 'mcq'), count(*)::int
+  from bank_progress bp join bank_items bi on bi.id = bp.item_id
+  join profiles p on p.id = bp.user_id and p.role = 'student'
+  where bp.picked is not null and public.is_teacher()
+  group by 1, 2, 3;
+$$;
+revoke all on function public.bank_type_activity() from public, anon;
+grant execute on function public.bank_type_activity() to authenticated;
 
 -- ---------- Teachers: every student answer in one bank chapter (to see who got what wrong) ----------
 -- Students' own rows stay private to them (bank_progress RLS); only teachers get this list.

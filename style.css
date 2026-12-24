@@ -2354,11 +2354,16 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 @media (prefers-reduced-motion: reduce) { .bh, .bh *, .bh-tile, .bh-tile:hover .bh-tic, .qb-in > * { animation: none; transition: none; } .bh-tile:hover, .bh-tile:active { transform: none; } }
 
 /* how much is solved: one thin line */
-.sv { display: flex; align-items: center; gap: 10px; width: 100%; } .sv .meter { flex: 1; min-width: 32px; height: 6px; margin: 0; } .sv .meter > span { display: block; transition: width .5s; animation: svGrow .9s cubic-bezier(.2,.8,.2,1); } @keyframes svGrow { from { width: 0; } }
-.sv small, .sv-t { flex: none; color: var(--muted); font-size: .8rem; } .sv small b, .sv-t b { display: inline !important; color: var(--text); } .st-ch-t .sv { margin-top: 4px; } .st-ch-t .sv-t { margin-top: 3px; }
-#qb-solved { width: 100%; } .bh .sv .meter { height: 10px; } .bh .sv small { font-size: .9rem; }
+.sv { display: flex; gap: 14px; width: 100%; } .sv-i { flex: 1 1 0; min-width: 0; display: block; }
+.sv-mcq { --k: var(--primary); } .sv-short { --k: #0891b2; } .sv-cq { --k: #d97706; }
+.sv-i small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; margin-bottom: 4px; font-size: .76rem; line-height: 1.35; font-weight: 600; color: var(--muted); } .sv-i small span { white-space: nowrap; font-weight: 500; } .sv-i b { color: var(--text); }
+.sv .meter { display: block; height: 6px; margin: 0; } .sv .meter > span { display: block; background: var(--k); transition: width .5s; animation: svGrow .9s cubic-bezier(.2,.8,.2,1); } @keyframes svGrow { from { width: 0; } }
+.st-chs .card:has(.sv) { flex-wrap: wrap; align-content: flex-start; row-gap: 10px; padding: 10px 14px 13px 10px; } .st-chs .card > .st-ch-t { flex: 1 1 0; } .st-chs .card > .sv { flex: 1 1 100%; padding-left: 4px; }
+.sv-t { color: var(--muted); font-size: .8rem; margin-top: 3px; } .sv-t b { display: inline !important; color: var(--text); }
+#qb-solved { width: 100%; } .bh .sv { padding: 2px 0; } .bh .sv .meter { height: 8px; } .bh .sv-i small { font-size: .84rem; }
+.sv-dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--k); } .sp-kinds { display: block; margin-top: 3px; white-space: nowrap; }
 .bh-stats .st-chip { font: inherit; font-weight: 600; cursor: pointer; }
-.sv-h { gap: 4px 18px; } .sv-h .sv { flex: 1 1 190px; max-width: 340px; }
+.sv-h { gap: 8px 18px; margin-bottom: 14px; } .sv-h .sv { flex: 1 1 300px; max-width: 460px; }
 /* the four steps of a chapter */
 .st-steps > .card { animation: rise .45s ease-out both; } .st-steps > :nth-child(1) { animation-delay: .08s; } .st-steps > :nth-child(2) { animation-delay: .15s; } .st-steps > :nth-child(3) { animation-delay: .22s; } .st-steps > :nth-child(4) { animation-delay: .29s; }
 .sp-learn { --c: #0891b2; } .sp-practise { --c: #6d4aff; } .sp-test { --c: #d97706; } .sp-fix { --c: #db2777; } .st-steps .done .bh-tic { background: var(--ok); color: #fff; font-weight: 800; }

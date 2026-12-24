@@ -2112,6 +2112,8 @@ Marks: 1, 2, 3, 4
     const STATUS = teacher ? { '': 'All questions', ...(classAns ? { class: 'Students got wrong' } : {}), saved: 'Bookmarked' } : bankStatus();
     const nWrongQ = Object.keys(classWrong).length;
 
+    // answers of one or all students, counted for each kind of question
+    const kindOf = Object.fromEntries(items.map(q => [q.id, bankType(q)])), typeCounts = l => TYPES.map(([t]) => [t, l.filter(a => kindOf[a.item_id] === t).length]);
     // what else the chapter has, as buttons under its card
     const tiles = scope ? [] : [
       !teacher && ['steps', Student.chapterHref(subject, chNo), '🪜', tx('ধাপে শেখো', 'Steps'), tx('4টি ধাপ', '4 steps')],
@@ -2126,7 +2128,7 @@ Marks: 1, 2, 3, 4
           <small class="bh-no">${scope ? tx('প্রশ্নব্যাংক', 'Question bank') : `${tx('অধ্যায়', 'Chapter')} ${chNo}`} · ${tx(`${items.length}টি প্রশ্ন`, `${items.length} question${items.length === 1 ? '' : 's'}`)}</small>
           <h1>${scope ? esc(scope.title) : esc(first.chapter_name || `${tx('অধ্যায়', 'Chapter')} ${chNo}`)}</h1>
           ${scope && scope.note ? `<p class="muted sm">${esc(scope.note)}</p>` : ''}
-          ${teacher ? (classAns ? (n => `<p class="bh-stats">${n ? `<span class="bh-s">👥 <b>${n}</b> student${n === 1 ? '' : 's'}</span><span class="bh-s"><b>${classAns.length.toLocaleString('en')}</b> solved</span><span class="bh-s ok"><b>${Math.round(classAns.filter(a => a.is_correct).length / classAns.length * 100)}%</b> right</span><button type="button" class="st-chip" id="bh-each">See each student →</button>` : '<span class="muted">No student has started this chapter yet</span>'}</p>`)(new Set(classAns.map(a => a.student_id)).size) : '') : `<div id="qb-solved"></div>
+          ${teacher ? (classAns ? (n => `<p class="bh-stats">${n ? `<span class="bh-s">👥 <b>${n}</b> student${n === 1 ? '' : 's'}</span><span class="bh-s ok"><b>${Math.round(classAns.filter(a => a.is_correct).length / classAns.length * 100)}%</b> right</span></p><p class="bh-stats"><span class="muted">Solved</span>${typeCounts(classAns).map(([t, k]) => `<span class="bh-s sv-${t}"><i class="sv-dot"></i>${TYPE_NAME[t]} <b>${k.toLocaleString('en')}</b></span>`).join('')}<button type="button" class="st-chip" id="bh-each">See each student →</button>` : '<span class="muted">No student has started this chapter yet</span>'}</p>`)(new Set(classAns.map(a => a.student_id)).size) : '') : `<div id="qb-solved"></div>
           <p class="bh-stats"><span id="qb-stats"></span>${goalChip()}</p>
           <a class="btn primary" id="qb-go">▶ ${tx(`${Student.SET}টি করে অনুশীলন`, `Practise ${Student.SET} at a time`)}</a>`}
         </div>
@@ -2177,8 +2179,10 @@ Marks: 1, 2, 3, 4
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
       const pill = (c, n, l) => `<span class="bh-s ${c}"><b>${n}</b> ${l}</span>`, box = $('#qb-solved');
-      if (!box.firstChild) box.innerHTML = window.Student.solvedBar(tried.length, items.length);
-      else { const b = box.querySelector('.meter > span'); b.style.width = (tried.length ? Math.max(tried.length / items.length * 100, 3) : 0) + '%'; box.querySelector('small b').textContent = tried.length; }
+      const now = document.createElement('div'); now.innerHTML = window.Student.solvedBars(items, q => P[q.id]?.picked != null);
+      if (!box.firstChild) box.innerHTML = now.innerHTML;
+      else [...now.querySelectorAll('.sv-i')].forEach((x, i) => { const old = box.querySelectorAll('.sv-i')[i];   // only the numbers and widths change, so the bars glide
+        old.title = x.title; old.querySelector('small').innerHTML = x.querySelector('small').innerHTML; old.querySelector('.meter > span').style.width = x.querySelector('.meter > span').style.width; });
       $('#qb-stats').innerHTML = tried.length || saved ? pill('ok', right, tx('ঠিক', 'right')) + pill('bad', tried.length - right, tx('ভুল', 'wrong')) + (saved ? pill('sv', saved, tx('সেভ', 'saved')) : '') : `<span class="muted">${tx('এখনো শুরু করোনি', 'Not started yet')}</span>`;
       // the button practises what is chosen above: this type and topic
       const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic);
@@ -2476,7 +2480,7 @@ Marks: 1, 2, 3, 4
           const topics = Object.entries(r.topics || {}).sort((a, b) => b[1][0] - a[1][0]);
           return `<tr class="sp-row ${r.practised ? '' : 'sp-zero'}" data-sid="${r.student_id}" tabindex="0" aria-expanded="${isOpen}">
             <td><b>${esc(r.full_name || '(no name yet)')}</b><div class="muted sm">${r.username ? '@' + esc(r.username) : ''}${r.roll ? ` · Roll ${esc(r.roll)}` : ''}</div></td>
-            <td class="sp-prog"><b>${r.practised}</b><span class="muted sm"> / ${total}</span><span class="meter"><span style="width:${done}%"></span></span></td>
+            <td class="sp-prog"><b>${r.practised}</b><span class="muted sm"> / ${total}</span><span class="meter"><span style="width:${done}%"></span></span>${answers && r.practised ? `<small class="muted sp-kinds">${typeCounts(answers.filter(a => a.student_id === r.student_id)).map(([t, k]) => `${TYPE_NAME[t]} <b>${k}</b>`).join(' · ')}</small>` : ''}</td>
             <td>${r.practised ? `${r.correct} <span class="muted sm">✓</span> · ${r.practised - r.correct} <span class="muted sm">✕</span>` : '–'}</td>
             <td>${p == null ? '–' : `<span class="sp-acc ${p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}">${p}%</span>`}</td>
             <td class="sm">${esc(weakest(r)) || '<span class="muted">–</span>'}</td>
