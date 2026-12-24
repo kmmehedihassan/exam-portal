@@ -24,7 +24,7 @@ def math(ch,t):
     out=re.sub(r'\$[^$]+\$','',t)
     if '\\' in out: err(ch,'latex outside $',t)
 for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')):
-    d={'quiz':[],'formulas':[],'map':[],'gloss':[]}; sec=None; stack=[]
+    d={'quiz':[],'formulas':[],'practice':[],'map':[],'gloss':[]}; sec=None; stack=[]
     for ln in open(S+f'ch{ch}.txt',encoding='utf-8'):
         ln=ln.rstrip()
         if not ln.strip(): continue
@@ -36,14 +36,15 @@ for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')
             if len(p)!=2: err(ch,'quiz',ln); continue
             for x in p: math(ch,x)
             d['quiz'][-1]['q'].append(p)
-        elif sec=='formulas':
+        elif sec in ('formulas','practice'):   # practice lines end with a fourth part: when to use it
             p=[x.strip() for x in ln.split(' | ')]
-            if len(p)!=3: err(ch,'formula',ln); continue
+            if len(p)!=(4 if sec=='practice' else 3): err(ch,'formula',ln); continue
+            for x in p[:1]+p[2:]: math(ch,x)
             sy=[[y.strip() for y in x.split(' = ',1)] for x in p[2].split(';') if x.strip()]
             for x in sy:
                 if len(x)!=2: err(ch,'symbol',ln)
             if '$' in p[1] or p[1].count('{')!=p[1].count('}'): err(ch,'fmath',ln)
-            d['formulas'].append({'name':p[0],'tex':p[1],'sym':sy})
+            d[sec].append({'name':p[0],'tex':p[1],'sym':sy,**({'use':p[3]} if sec=='practice' else {})})
         elif sec=='map':
             ind=len(ln)-len(ln.lstrip()); 
             if ind%2: err(ch,'indent',ln)
@@ -56,11 +57,11 @@ for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')
             for x in p: math(ch,x)
             d['gloss'].append(p)
         else: err(ch,'no section',ln)
-    for nm,L in (('quiz',[q[0] for s in d['quiz'] for q in s['q']]),('gloss',[g[0] for g in d['gloss']]),('formula',[f['tex'] for f in d['formulas']])):
+    for nm,L in (('quiz',[q[0] for s in d['quiz'] for q in s['q']]),('gloss',[g[0] for g in d['gloss']]),('formula',[f['tex'].replace(' ','') for f in d['formulas']+d['practice']])):
         for k,v in collections.Counter(map(norm,L)).items():
             if v>1: err(ch,'dup',nm,k)
     words[ch]=d.pop('gloss'); d['words']=len(words[ch]); files[f'physics-ch{ch}.json']=d
-    print(ch,'quiz',sum(len(s['q']) for s in d['quiz']),'sections',len(d['quiz']),'formulas',len(d['formulas']),'gloss',d['words'],'map',len(d['map']))
+    print(ch,'quiz',sum(len(s['q']) for s in d['quiz']),'sections',len(d['quiz']),'formulas',len(d['formulas']),'practice',len(d['practice']),'gloss',d['words'],'map',len(d['map']))
 if bad: sys.exit(f'{bad} problems, nothing written')
 files['physics-words.json']=words
 for n,d in files.items(): json.dump(d,open(O+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

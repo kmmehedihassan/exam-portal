@@ -2086,7 +2086,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '2';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '3';
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
   const learnHref = (subject, ch) => `#/learn/${encodeURIComponent(subject)}/${ch}`;
   const noteFile = name => fetch(`learn/${name}.json?v=${NOTES_VER}`).then(r => { if (!r.ok) throw new Error('Could not load the notes. Check your internet and try again.'); return r.json(); });
@@ -2106,7 +2106,7 @@ Marks: 1, 2, 3, 4
     app.innerHTML = `<p class="back-row"><a class="back" href="${bank}">← Chapter ${ch}</a></p>
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read first, then practise 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn · Chapter ${ch}</span>
         <h1>${esc(name)}</h1><p>See the whole chapter at a glance, learn the quick facts MCQs are made from, and check the formulas.</p></div></div>
-        <div class="qb-hero-stats"><div><b>${nQ}</b><span>quick facts</span></div><div><b>${d.formulas.length}</b><span>formulas</span></div><div><b>${d.words}</b><span>words</span></div></div></section>
+        <div class="qb-hero-stats"><div><b>${nQ}</b><span>quick facts</span></div><div><b>${d.formulas.length + (d.practice || []).length}</b><span>formulas</span></div><div><b>${d.words}</b><span>words</span></div></div></section>
       <div class="seg ln-tabs" id="ln-tabs" role="group" aria-label="Notes">${TABS.map(([k, ic, l]) => `<button type="button" data-v="${k}"><i aria-hidden="true">${ic}</i> ${l}</button>`).join('')}</div>
       <div id="ln-body"></div>
       <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : 'Ready to practise?'}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : 'Remember the words first, then answer the MCQs.'}</p></div>
@@ -2115,8 +2115,8 @@ Marks: 1, 2, 3, 4
     const show = () => {
       $$('#ln-tabs button').forEach(b => { const on = b.dataset.v === tab; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
       if (tab === 'map') body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`;
-      else if (tab === 'formulas') body.innerHTML = `<div class="ln-forms">${d.formulas.map(f => `<section class="card ln-form"><h3>${renderRich(f.name, true)}</h3><div class="ln-tex">${renderRich('$$' + f.tex + '$$', true)}</div>
-        <dl>${f.sym.map(([a, b]) => `<div><dt>${renderRich(a.includes('_') ? `$${a}$` : a, true)}</dt><dd>${renderRich(b, true)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`;
+      else if (tab === 'formulas') body.innerHTML = [['Main formulas', 'Learn these first.', d.formulas], ['From the questions', 'Formulas the CQ, MCQ and short-question answers use, and when to use each one.', d.practice || []]].filter(g => g[2].length).map(([h, note, L]) => `<div class="ln-fh"><h2>${h} <small class="muted">${L.length}</small></h2><p class="muted sm">${note}</p></div><div class="ln-forms">${L.map(f => `<section class="card ln-form"><h3>${renderRich(f.name, true)}</h3><div class="ln-tex">${renderRich('$$' + f.tex + '$$', true)}</div>
+        <dl>${f.sym.map(([a, b]) => `<div><dt>${renderRich(a.includes('_') && !a.includes('$') ? `$${a}$` : a, true)}</dt><dd>${renderRich(b, true)}</dd></div>`).join('')}</dl>${f.use ? `<p class="ln-use"><span aria-hidden="true">💡</span> <span>${renderRich(f.use, true)}</span></p>` : ''}</section>`).join('')}</div>`).join('');
       else {
         body.innerHTML = `<div class="ln-bar"><label class="ln-jump sm">Go to <select id="ln-jump"><option value="">Choose a section</option>${d.quiz.map((q, i) => `<option value="${i}">${esc(q.n + ' ' + q.t)}</option>`).join('')}</select></label>
           <button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? '👁 Show answers' : '🙈 Hide answers and test yourself'}</button></div>

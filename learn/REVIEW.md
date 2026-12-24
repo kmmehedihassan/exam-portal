@@ -85,3 +85,7 @@ The notes for all 13 chapters were typed from guide-book pages. Definitions were
 - A proton turning into a neutron also gives out a neutrino; carbon-14 decay gives out an antineutrino.
 - Left out: the illness Marie Curie died of (sources differ) and "an analogue signal is a sine wave".
 - Added: the half-life formula N = N₀(1/2)^(t/T), which is not printed there.
+
+**"From the questions" formulas**
+- 137 formulas were collected from the CQ, MCQ and short-question answers (`# practice` in `learn/src/`). Rearranged forms are included only when the answers use them often.
+- Heat exchange (Chapter 6), n equal resistors (Chapter 11) and alpha decay (Chapter 13) are general forms of worked examples in the bank.

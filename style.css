@@ -2105,3 +2105,5 @@ picture.mv source { display: none; }
 .ln-ans { color: var(--ok); font-weight: 600; outline: none; overflow-wrap: anywhere; } button.ln-ans { justify-self: start; font: inherit; font-size: .85rem; font-weight: 600; color: var(--primary); padding: 5px 12px; border: 1px dashed var(--primary); border-radius: 9px; background: transparent; cursor: pointer; } button.ln-ans:focus-visible { outline: 2px solid var(--primary); }
 .ln-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; } .ln-next h2, .ln-next p { margin: 0; } .ln-go { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 640px) { .ln-sec li { grid-template-columns: 26px 1fr; } .ln-ans { grid-column: 2; } .ln-tabs button { font-size: .85rem; padding: 8px 4px; } .ln-tabs i { display: block; } }
+.ln-fh { margin: 22px 0 10px; } .ln-fh:first-child { margin-top: 4px; } .ln-fh h2 { margin: 0; font-size: 1.15rem; } .ln-fh p { margin: 2px 0 0; }
+.ln-use { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .9rem; display: flex; gap: 6px; }
