@@ -214,6 +214,7 @@
   }
 
   const ICONS = {
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
@@ -236,8 +237,8 @@
     if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
     const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank'], ['#/t/bank', 'layers', 'My questions']]
-                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice']];
-    const on = href => href === '#/bank' ? h.startsWith('#/bank')
+                    : [['#/s', 'home', 'Home'], ['#/bank', 'book', 'Practice'], ['#/test', 'target', 'Tests']];
+    const on = href => href === '#/bank' || href === '#/test' ? h.startsWith(href)
       : href === '#/t/bank' ? h.startsWith('#/t/bank')
       : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis)/.test(h) || h.startsWith('#/result'))
       : (h === '#/' || h === '#/s' || h.startsWith('#/exam') || h.startsWith('#/result'));
@@ -1323,6 +1324,10 @@ Marks: 1, 2, 3, 4
         <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
       </section>
 
+      ${resumeCard()}
+      <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
+        <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a></div>
+
       <section id="practice" hidden></section>
 
       ${groups.done.length ? `<section class="card progress-card" id="progress"><h2>Your progress</h2><p class="muted sm">Loading…</p></section>` : ''}
@@ -1593,6 +1598,24 @@ Marks: 1, 2, 3, 4
     tick(); timerHandle = setInterval(tick, 500);
   }
 
+  // one MCQ with the student's answer and the right answer marked (exam results and practice tests)
+  const mcqReview = (q, i, you, st) => {
+    const status = st || (q.selected == null ? 'skip' : (q.selected === q.correct ? 'right' : 'wrong'));
+    const tag = { right: '✓ Right', wrong: '✕ Wrong', skip: '— Not answered' }[status];
+    return `<article class="card q-card rv res-${status}" data-st="${status}">
+      <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
+      <div class="rich">${renderRich(q.body)}</div>
+      ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
+      <div class="qb-opts rv-opts">${q.options.map((o, k) => {
+        const cls = k === q.correct ? 'right' : (k === q.selected ? 'wrong' : 'dim');
+        const note = k === q.correct ? (k === q.selected ? `${you} ✓` : 'Correct answer') : (k === q.selected ? you : '');
+        return `<div class="qb-opt ${cls}"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}${note ? `<small class="rv-note">${note}</small>` : ''}</span>
+          ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="wrong">✕</span>' : ''}</div>`;
+      }).join('')}</div>
+      ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
+    </article>`;
+  };
+
   async function viewResult(examId, studentId, autoGrade = true) {
     const r = await rpc('get_result', { p_exam: examId, p_student: studentId || null });
     const isT = me.role === 'teacher';
@@ -1632,22 +1655,7 @@ Marks: 1, 2, 3, 4
           ${q.teacher_marks != null ? `<button class="btn sm ghost" data-ovclear="${q.id}">${q.qtype === 'short' ? 'Clear marks' : 'Back to automatic marks'}</button>` : ''}</div>` : ''}
       </div>`;
     };
-    const mcqCard = (q, i) => {
-      const status = q.selected == null ? 'skip' : (q.selected === q.correct ? 'right' : 'wrong');
-      const tag = { right: '✓ Right', wrong: '✕ Wrong', skip: '— Not answered' }[status];
-      return `<article class="card q-card rv res-${status}" data-st="${status}">
-        <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
-        <div class="rich">${renderRich(q.body)}</div>
-        ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
-        <div class="qb-opts rv-opts">${q.options.map((o, k) => {
-          const cls = k === q.correct ? 'right' : (k === q.selected ? 'wrong' : 'dim');
-          const note = k === q.correct ? (k === q.selected ? `${you} ✓` : 'Correct answer') : (k === q.selected ? you : '');
-          return `<div class="qb-opt ${cls}"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}${note ? `<small class="rv-note">${note}</small>` : ''}</span>
-            ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="wrong">✕</span>' : ''}</div>`;
-        }).join('')}</div>
-        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
-      </article>`;
-    };
+    const mcqCard = (q, i) => mcqReview(q, i, you);
 
     const gr = pct >= 80 ? ['hi', 'Excellent! 🌟'] : pct >= 60 ? ['mid', 'Good work 👍'] : pct >= 40 ? ['mid', 'Keep going 💪'] : ['lo', 'Keep practising 📚'];
     const mins = r.started_at && r.submitted_at ? Math.max(0, Math.round((new Date(r.submitted_at) - new Date(r.started_at)) / 60000)) : null;
@@ -2132,7 +2140,7 @@ Marks: 1, 2, 3, 4
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p></div></div>
+          <p class="muted sm" id="qb-stats"></p>${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
@@ -2603,6 +2611,278 @@ Marks: 1, 2, 3, 4
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('tp-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
+  // ---------- student: mock tests and Target Tests, made from the question bank's MCQs ----------
+  // A running test is kept on this device, so a refresh or a closed tab loses nothing.
+  // Finished tests go to practice_tests; if that fails (no internet, older database) they wait on this device.
+  const TEST_KIND = { mock: 'Mock test', target: 'Target Test', retry: 'Second try' };
+  const MIN_FOR_TARGET = 10;
+  const testStore = {
+    key: k => `${k}-${me.id}`,
+    get(k, d) { try { return JSON.parse(localStorage.getItem(this.key(k))) ?? d; } catch (e) { return d; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(this.key(k)) : localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+  const runningTest = () => testStore.get('ptest', null);
+  const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const dealOut = groups => { const out = []; for (let i = 0; groups.some(g => g.length > i); i++) groups.forEach(g => g.length > i && out.push(g[i])); return out; };   // one from each group in turn
+  const groupBy = (list, f) => { const m = new Map(); list.forEach(x => { const k = f(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); }); return [...m.values()]; };
+  const weakTopicsOf = (items, P) => groupBy(items.filter(q => P[q.id]?.picked != null), q => `${q.subject}/${q.chapter_no}/${q.topic}`)
+    .map(g => ({ subject: g[0].subject, ch: g[0].chapter_no, topic: g[0].topic, n: g.length, rate: g.filter(q => P[q.id].is_correct).length / g.length }))
+    .filter(t => t.n >= 3 && t.rate < 0.75).sort((a, b) => a.rate - b.rate);
+  const pickMock = (pool, n) => mix(dealOut(mix(groupBy(mix(pool), q => q.subject + q.chapter_no))).slice(0, n));
+  // Target Test: up to half past mistakes, then weak topics, then new questions from chapters already started
+  function pickTarget(mcq, P, weak, n) {
+    const why = {}, out = [];
+    const add = (list, reason, max = n) => { let k = 0; for (const q of list) { if (out.length >= n || k >= max) break; if (!why[q.id]) { why[q.id] = reason; out.push(q.id); k++; } } };
+    const tried = q => P[q.id]?.picked != null;
+    const wrong = mix(mcq.filter(q => tried(q) && !P[q.id].is_correct));
+    const inTopic = t => mcq.filter(q => q.subject === t.subject && q.chapter_no === t.ch && q.topic === t.topic);
+    const started = new Set(mcq.filter(tried).map(q => q.subject + q.chapter_no));
+    add(wrong, 'wrong', Math.ceil(n / 2));
+    add(dealOut(weak.map(t => mix(inTopic(t).filter(q => !tried(q))))), 'weak');
+    add(wrong, 'wrong');
+    add(mix(mcq.filter(q => !tried(q) && started.has(q.subject + q.chapter_no))), 'new');
+    add(mix(mcq.filter(q => !tried(q))), 'new');
+    add(mix(mcq), 'again');
+    return { ids: mix(out), why };
+  }
+  const whyText = why => { const c = {}; Object.values(why || {}).forEach(w => { c[w] = (c[w] || 0) + 1; });
+    return [c.wrong && `${c.wrong} you got wrong before`, c.weak && `${c.weak} from weak topics`, c.new && `${c.new} new`, c.again && `${c.again} to repeat`].filter(Boolean).join(' · '); };
+  const beginTest = async (kind, title, ids, minutes, why) => {
+    const old = runningTest();
+    if (old && !(await ask(`"${old.title}" is not finished. Starting a new test removes it, and its answers are not counted.`, { title: 'Start a new test?', ok: 'Start new test', danger: true }))) return;
+    const now = Date.now();
+    testStore.set('ptest', { id: crypto.randomUUID(), kind, title, ids, why: why || null, minutes, started: now, deadline: minutes ? now + minutes * 60000 : null, picks: {}, flags: {} });
+    if (!runningTest()) return toast('This browser blocks saving on the device, so a test can\'t start here. Try a normal (not private) window.', 'err');
+    go('#/test/run');
+  };
+  async function loadTests() {
+    let waiting = testStore.get('ptests', []);
+    if (waiting.length) {
+      const { error } = await sb.from('practice_tests').upsert(waiting, { onConflict: 'id' });
+      if (!error) { testStore.set('ptests', null); waiting = []; }
+    }
+    const { data, error } = await fetchAll(() => sb.from('practice_tests').select('*').order('finished_at', { ascending: false }).order('id'));
+    const seen = new Set((data || []).map(t => t.id));
+    return { local: !!error, tests: [...waiting.filter(t => !seen.has(t.id)), ...(data || [])].sort((a, b) => new Date(b.finished_at) - new Date(a.finished_at)) };
+  }
+  const testPct = t => t.total ? Math.round(t.correct / t.total * 100) : 0;
+  const pctCls = p => p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
+  const resumeCard = () => {
+    const r = runningTest(); if (!r) return '';
+    const over = r.deadline && r.deadline <= Date.now(), done = Object.keys(r.picks).length;
+    return `<section class="card pt-resume"><div class="pt-ic" aria-hidden="true">⏱</div><div class="pt-grow"><b>${esc(r.title)}</b>
+        <p class="muted sm">${over ? 'Time ran out. Your answers are saved.' : `${done} of ${r.ids.length} answered${r.deadline ? ` · ${Math.ceil((r.deadline - Date.now()) / 60000)} min left` : ' · no time limit'}`}</p></div>
+      <a class="btn primary" href="#/test/run">${over ? 'See result' : 'Continue test'} →</a></section>`;
+  };
+
+  async function viewTests() {
+    const qp = new URLSearchParams(location.hash.split('?')[1] || '');
+    const [it, pr, hist] = await Promise.all([
+      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic, qtype, boards').order('id')),
+      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct').order('item_id')),
+      loadTests(),
+    ]);
+    if (it.error) throw it.error; if (pr.error) throw pr.error;
+    const P = Object.fromEntries((pr.data || []).map(p => [p.item_id, p]));
+    const mcq = (it.data || []).filter(q => bankType(q) === 'mcq');
+    const chKey = q => q.subject + '/' + q.chapter_no;
+    const chapters = groupBy(mcq, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].chapter_no, name: g[0].chapter_name, n: g.length }))
+      .sort((a, b) => a.subject.localeCompare(b.subject) || a.no - b.no);
+    const answered = (it.data || []).filter(q => P[q.id]?.picked != null).length;
+    const weak = weakTopicsOf(it.data || [], P), nWrong = mcq.filter(q => P[q.id]?.picked != null && !P[q.id].is_correct).length;
+    const ready = answered >= MIN_FOR_TARGET;
+    let mode = qp.get('mode') === 'target' ? 'target' : 'mock', src = 'all', count = 25, pace = 1;
+    const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
+    if (!sel.size) chapters.forEach(c => sel.add(c.k));
+
+    app.innerHTML = `
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}
+        <div class="qb-hero-txt pip-row">${Cute.buddy('cheer', 'Ready, set, go! 🚀', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Test yourself</span>
+          <h1>📝 Make a test</h1><p>Choose a mock test from any chapters, or a Target Test built from what you find hard.</p></div></div></section>
+      ${resumeCard()}
+      ${mcq.length ? `<div class="pt-modes" role="radiogroup" aria-label="Kind of test">
+        <button type="button" class="card pt-mode" data-mode="mock" role="radio"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Mock test</b><small>You choose the chapters, the number of questions and the time.</small></span></button>
+        <button type="button" class="card pt-mode" data-mode="target" role="radio"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Picked for you from your past mistakes and weak topics.</small></span></button></div>
+      <section class="card pt-form">
+        <div id="pt-mock">
+          <div class="row-between"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="pt-all">Select all</button> · <button type="button" class="linkish sm" id="pt-none">Clear</button></span></div>
+          <div class="pt-chs">${chapters.map(c => `<button type="button" class="pt-ch" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
+          <h2>Questions from</h2>
+          <div class="seg" id="pt-src"><button type="button" data-v="all">All</button><button type="button" data-v="board">Board exams</button><button type="button" data-v="new">Not tried yet</button></div>
+        </div>
+        <div id="pt-target">${ready ? `<h2>What it will work on</h2>
+            <p>${nWrong ? `<b>${nWrong}</b> MCQ${nWrong > 1 ? 's' : ''} you got wrong` : 'No wrong MCQs waiting'}${weak.length ? ` and <b>${weak.length}</b> weak topic${weak.length > 1 ? 's' : ''}:` : '. No weak topics right now, so it adds new questions.'}</p>
+            ${weak.length ? `<div class="pt-weak">${weak.slice(0, 6).map(t => `<span class="pill">Ch ${t.ch} · ${esc(t.topic || 'No topic')} <b>${Math.round(t.rate * 100)}%</b></span>`).join('')}${weak.length > 6 ? `<span class="muted sm">and ${weak.length - 6} more</span>` : ''}</div>` : ''}`
+          : `<div class="pip-row">${Cute.pip('think', 64)}<div class="pip-body"><h2>Practise a little first</h2>
+            <p class="muted">A Target Test needs at least ${MIN_FOR_TARGET} answered questions to find what you find hard. You have ${answered}. A mock test counts too.</p>
+            <span class="meter"><span style="width:${answered / MIN_FOR_TARGET * 100}%"></span></span></div></div>`}</div>
+        <div id="pt-common"><div class="pt-two"><div><h2>How many</h2><div class="seg" id="pt-count">${[10, 25, 40, 50].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div>
+          <div><h2>Time</h2><div class="seg" id="pt-pace"><button type="button" data-v="1">1 min each</button><button type="button" data-v="2">2 min each</button><button type="button" data-v="0">No limit</button></div></div></div>
+        <div class="pt-go"><p id="pt-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="pt-start">Start test →</button></div></div>
+      </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty, so there is nothing to make a test from yet.</p></div>`}
+      ${hist.tests.length ? `<section class="card"><h2>Your tests</h2>
+        ${hist.local ? '<p class="muted sm">Saved on this device only for now.</p>' : ''}
+        ${hist.tests.length > 1 ? '<div id="pt-chart"></div>' : ''}
+        <div class="pt-hist">${hist.tests.slice(0, 30).map(t => `<a class="pt-row" href="#/test/result/${esc(t.id)}"><span class="pt-ic sm" aria-hidden="true">${t.kind === 'target' ? '🎯' : t.kind === 'retry' ? '🔁' : '📝'}</span>
+          <span class="pt-grow"><b>${esc(t.title)}</b><small class="muted">${fmtDate(t.finished_at)}</small></span>
+          <span class="sm muted">${t.correct} / ${t.total}</span><span class="sp-acc ${pctCls(testPct(t))}">${testPct(t)}%</span></a>`).join('')}</div></section>` : ''}`;
+    window.scrollTo(0, 0);
+    if ($('#pt-chart')) Charts.line($('#pt-chart'), hist.tests.slice(0, 20).reverse().map((t, i) => ({ label: t.title, short: String(i + 1), date: fmtDate(t.finished_at), you: testPct(t), avg: null, score: `${t.correct} / ${t.total}` })));
+    if (!mcq.length) return;
+
+    const pool = () => mode === 'target' ? mcq : mcq.filter(q => sel.has(chKey(q)) && (src === 'all' || (src === 'board' ? (q.boards || []).length : P[q.id]?.picked == null)));
+    const draw = () => {
+      $$('[data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
+      $('#pt-mock').hidden = mode !== 'mock'; $('#pt-target').hidden = mode !== 'target'; $('#pt-common').hidden = mode === 'target' && !ready;
+      $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+      [['#pt-src', src], ['#pt-count', count], ['#pt-pace', pace]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
+      const have = pool().length, n = Math.min(count, have);
+      $('#pt-start').disabled = !n;
+      $('#pt-sum').innerHTML = n ? `<b>${n}</b> question${n > 1 ? 's' : ''} · <b>${pace ? n * pace + ' min' : 'no time limit'}</b>${have < count ? `<br><span class="muted sm">Only ${have} question${have > 1 ? 's match' : ' matches'} your choices.</span>` : ''}`
+        : `<span class="muted">${sel.size ? 'No questions match these choices.' : 'Choose at least one chapter.'}</span>`;
+    };
+    $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; draw(); });
+    $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
+    $('#pt-all').onclick = () => { chapters.forEach(c => sel.add(c.k)); draw(); };
+    $('#pt-none').onclick = () => { sel.clear(); draw(); };
+    $$('#pt-src button').forEach(b => b.onclick = () => { src = b.dataset.v; draw(); });
+    $$('#pt-count button').forEach(b => b.onclick = () => { count = +b.dataset.v; draw(); });
+    $$('#pt-pace button').forEach(b => b.onclick = () => { pace = +b.dataset.v; draw(); });
+    $('#pt-start').onclick = () => {
+      if (mode === 'target') { const t = pickTarget(mcq, P, weak, count); return beginTest('target', 'Target Test', t.ids, t.ids.length * pace, t.why); }
+      const ids = pickMock(pool(), count).map(q => q.id), nos = chapters.filter(c => sel.has(c.k)).map(c => c.no);
+      const what = nos.length === chapters.length ? 'all chapters' : nos.length > 4 ? `${nos.length} chapters` : `Chapter ${nos.join(', ')}`;
+      beginTest('mock', `Mock test: ${what}`, ids, ids.length * pace);
+    };
+    draw();
+  }
+
+  async function bankByIds(ids) {
+    const by = {};
+    for (let i = 0; i < ids.length; i += 50) {
+      const { data, error } = await sb.from('bank_items').select('id, chapter_no, topic, body, options, correct_index, explanation, image_url').in('id', ids.slice(i, i + 50));
+      if (error) throw error; (data || []).forEach(q => { by[q.id] = q; });
+    }
+    return ids.map(id => by[id]).filter(Boolean);
+  }
+
+  async function viewTestRun() {
+    const run = runningTest();
+    if (!run) { location.hash = '#/test'; return; }
+    const qs = await bankByIds(run.ids);
+    if (!location.hash.startsWith('#/test/run')) return;   // left the page while it was loading
+    if (!qs.length) { testStore.set('ptest', null); location.hash = '#/test'; return; }
+    const N = qs.length, saveRun = () => testStore.set('ptest', run);
+    let finished = false;
+    const finish = async auto => {
+      if (finished) return; finished = true; stopTimer(); if (auto) closeAsk(false);
+      const end = run.deadline ? Math.min(Date.now(), run.deadline) : Date.now();
+      const items = qs.map(q => ({ id: q.id, picked: run.picks[q.id] ?? null, ok: run.picks[q.id] === q.correct_index }));
+      const row = { id: run.id, kind: run.kind, title: run.title, minutes: run.minutes || null, items, total: N,
+        correct: items.filter(x => x.ok).length, answered: items.filter(x => x.picked != null).length,
+        started_at: new Date(run.started).toISOString(), finished_at: new Date(end).toISOString() };
+      testStore.set('ptests', [...testStore.get('ptests', []).filter(t => t.id !== row.id), row]);   // sent by loadTests
+      // the answers count as practice too, so weak topics, mistakes and the teacher's view stay up to date
+      const ans = items.filter(x => x.picked != null).map(x => ({ item_id: x.id, picked: x.picked, is_correct: x.ok, updated_at: row.finished_at }));
+      if (ans.length) { const { error } = await sb.from('bank_progress').upsert(ans, { onConflict: 'user_id,item_id' });
+        if (error) toast('Your result is saved, but your practice record could not be updated: ' + errMsg(error), 'err'); }
+      testStore.set('ptest', null);
+      if (auto) toast('Time is up! Here is your result.', 'info');
+      location.hash = '#/test/result/' + run.id;
+    };
+    if (run.deadline && run.deadline <= Date.now()) return finish(true);
+
+    app.innerHTML = `<div class="xm">
+      <header class="xm-bar"><div class="xm-titlebox"><div class="xm-title">${esc(run.title)}</div>
+          <div class="xm-prog"><div class="xm-progbar"><span class="js-fill"></span></div><span class="sm"><b class="js-answered">0</b><span class="muted"> / ${N} answered</span></span></div></div>
+        ${run.deadline ? '<div class="timer" id="timer" role="timer">--:--</div>' : ''}
+        <button type="button" class="btn primary" id="submit">Finish</button>
+        <div class="xm-timebar" aria-hidden="true"><span id="timefill"></span></div></header>
+      ${run.why ? `<p class="hint pt-why">🎯 Picked for you: ${esc(whyText(run.why))}</p>` : ''}
+      <div class="xm-layout"><aside class="xm-side"><div class="xm-panel">
+          <div class="xm-panel-h"><b>Questions</b><span class="muted sm">Tap a number to jump</span></div>
+          <div class="xm-nav">${qs.map((q, i) => `<button type="button" data-nav="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</div>
+          <div class="xm-legend"><span><i class="lg done"></i>Answered</span><span><i class="lg flag"></i>Flagged</span><span><i class="lg"></i>Not yet</span></div>
+          <div class="xm-jump"><button type="button" class="btn sm ghost" id="pt-leave" data-leave>Save and leave</button></div></div></aside>
+        <div class="xm-main">${qs.map((q, i) => `<article class="card q-card xq" id="q-${i}">
+            <div class="xq-head"><span class="xq-num">${i + 1}</span><span class="xq-of muted sm">Question ${i + 1} of ${N}</span>
+              <button type="button" class="xq-flag" data-flag="${i}">⚑ <span>Flag</span></button></div>
+            <div class="rich xq-body">${renderRich(q.body)}</div>
+            ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${i + 1}">` : ''}
+            <div class="choices">${q.options.map((o, k) => `<label class="choice"><input type="radio" name="q-${i}" value="${k}" ${run.picks[q.id] === k ? 'checked' : ''}>
+              <span class="lbl">${OPT_LABELS[k]}</span><span class="txt">${renderRich(o, true)}</span><span class="tick" aria-hidden="true">✓</span></label>`).join('')}</div>
+            <div class="q-foot"><button type="button" class="btn sm ghost" data-clear="${i}">Clear answer</button></div></article>`).join('')}
+          <div class="card xm-end"><div class="empty-pip">${Cute.buddy('happy', 'You can do it! 💪', 84, 'quiet')}</div><h3>End of the test</h3>
+            <p class="muted js-endtxt"></p><button type="button" class="btn primary lg" id="submit2">Finish and see result</button>
+            <p><button type="button" class="linkish sm" data-leave>Save and leave</button></p></div></div></div></div>`;
+    window.scrollTo(0, 0);
+    const count = () => qs.filter(q => run.picks[q.id] != null).length;
+    const refresh = () => {
+      const n = count();
+      $('.js-answered').textContent = n; $('.js-fill').style.width = n / N * 100 + '%';
+      qs.forEach((q, i) => { const nav = $(`[data-nav="${i}"]`), fl = $(`[data-flag="${i}"]`), f = !!run.flags[q.id], a = run.picks[q.id] != null;
+        nav.classList.toggle('done', a); nav.classList.toggle('flag', f); $('#q-' + i).classList.toggle('answered', a);
+        fl.setAttribute('aria-pressed', f); $('span', fl).textContent = f ? 'Flagged' : 'Flag'; });
+      $('.js-endtxt').textContent = n < N ? `${N - n} question${N - n > 1 ? 's are' : ' is'} still empty.` : `All ${N} questions answered.`;
+    };
+    $$('.choice input').forEach(r => r.onchange = () => { if (finished) return; run.picks[qs[+r.name.slice(2)].id] = +r.value; saveRun(); refresh(); });
+    $$('[data-clear]').forEach(b => b.onclick = () => { if (finished) return; delete run.picks[qs[+b.dataset.clear].id]; $$(`[name="q-${b.dataset.clear}"]`).forEach(r => (r.checked = false)); saveRun(); refresh(); });
+    $$('[data-flag]').forEach(b => b.onclick = () => { const id = qs[+b.dataset.flag].id; run.flags[id] ? delete run.flags[id] : (run.flags[id] = true); saveRun(); refresh(); });
+    $$('[data-nav]').forEach(b => b.onclick = () => $('#q-' + b.dataset.nav).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    const askFinish = async () => { const left = N - count();
+      if (await ask(left ? `${left} question${left > 1 ? 's are' : ' is'} not answered yet.` : 'You will see your result and the answers.', { title: left ? 'Finish anyway?' : 'Finish the test?', ok: 'Finish' })) finish(false); };
+    $('#submit').onclick = askFinish; $('#submit2').onclick = askFinish;
+    $$('[data-leave]').forEach(b => b.onclick = async () => { if (!run.deadline || await ask('Your answers are saved, but the clock keeps running.', { title: 'Leave the test?', ok: 'Leave' })) location.hash = '#/test'; });
+    refresh();
+    if (run.deadline) {
+      const tick = () => {
+        const ms = run.deadline - Date.now(); if (ms <= 0) return finish(true);
+        const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), z = x => String(x).padStart(2, '0'), el = $('#timer'), tf = $('#timefill');
+        el.textContent = (h ? h + ':' : '') + z(Math.floor(s % 3600 / 60)) + ':' + z(s % 60);
+        el.classList.toggle('low', ms < 60000); el.classList.toggle('mid', ms >= 60000 && ms < 300000);
+        tf.style.width = ms / (run.minutes * 60000) * 100 + '%'; tf.className = ms < 60000 ? 'low' : ms < 300000 ? 'mid' : '';
+      };
+      tick(); if (!finished) timerHandle = setInterval(tick, 500);
+    }
+  }
+
+  async function viewTestResult(id) {
+    const { tests } = await loadTests(), t = tests.find(x => x.id === id);
+    if (!t) { app.innerHTML = `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 80)}</div><p class="muted">This test was not found.</p><a class="btn" href="#/test">Your tests</a></div>`; return; }
+    const by = Object.fromEntries((await bankByIds(t.items.map(x => x.id))).map(q => [q.id, q]));
+    const rows = t.items.filter(x => by[x.id]).map(x => ({ ...by[x.id], selected: x.picked, correct: by[x.id].correct_index, st: x.picked == null ? 'skip' : x.ok ? 'right' : 'wrong' }));
+    const pct = testPct(t), wrong = t.answered - t.correct, skip = t.total - t.answered;
+    const gr = pct >= 80 ? ['hi', 'Excellent! 🌟'] : pct >= 60 ? ['mid', 'Good work 👍'] : pct >= 40 ? ['mid', 'Keep going 💪'] : ['lo', 'Keep practising 📚'];
+    const mins = Math.max(1, Math.round((new Date(t.finished_at) - new Date(t.started_at)) / 60000));
+    const topics = groupBy(rows, q => q.chapter_no + '/' + q.topic).map(g => { const r = g.filter(q => q.st === 'right').length;
+      return { label: `Ch ${g[0].chapter_no} · ${g[0].topic || 'No topic'}`, value: r / g.length * 100, sub: `${r} / ${g.length}` }; }).sort((a, b) => a.value - b.value);
+    const again = rows.filter(q => q.st !== 'right').map(q => q.id);
+    const filters = [['all', 'All', rows.length], ['wrong', 'Wrong', wrong], ['right', 'Right', t.correct], ['skip', 'Not answered', skip]].filter(([k, , n]) => k === 'all' || n);
+    app.innerHTML = `<p class="rs-back back-row"><a class="back" href="#/test">← Your tests</a></p>
+      <section class="card rs-hero g-${gr[0]}">${Cute.sparkles(gr[0] === 'hi' ? 9 : 5)}
+        <div class="rs-ring"><div class="ring" style="--p:${pct}"><span><b>${pct}%</b><small>${t.correct} / ${t.total}</small></span></div></div>
+        <div class="rs-info"><p class="rs-msg">${gr[1]}</p><h1>${esc(t.title)}</h1>
+          <div class="rs-meta"><span>📅 ${fmtDate(t.finished_at)}</span><span>⏱ ${mins} min${t.minutes ? ` of ${t.minutes}` : ''}</span><span>${TEST_KIND[t.kind] || 'Test'}</span></div></div>
+        ${Cute.buddy(gr[0] === 'hi' ? 'cheer' : gr[0] === 'mid' ? 'happy' : 'oops', gr[0] === 'hi' ? 'You\'re a star! ⭐' : gr[0] === 'mid' ? 'Nice work! 👏' : 'Don\'t give up! 💪', 104, 'rs-pip')}</section>
+      <div class="dash-stats rs-stats">
+        <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${t.correct}</div><div class="k">Right</div></div></div>
+        <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${wrong}</div><div class="k">Wrong</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${skip}</div><div class="k">Not answered</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${t.answered ? Math.round(t.correct / t.answered * 100) + '%' : '–'}</div><div class="k">Accuracy</div></div></div></div>
+      <section class="card pt-next"><h2>What to do next</h2><div class="actions">
+        ${again.length ? `<button type="button" class="btn primary" id="pt-again">🔁 Try the ${again.length} you missed</button>` : ''}
+        <a class="btn ${again.length ? '' : 'primary'}" href="#/test?mode=target">🎯 Target Test</a><a class="btn" href="#/test">📝 New mock test</a></div></section>
+      ${topics.length ? `<section class="card rs-graphs"><h2>By topic</h2>${Charts.hbars(topics)}<p class="muted sm">Weakest topic first.</p></section>` : ''}
+      <div class="dash-bar rs-review-bar"><h2>Answer review</h2>${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
+        `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
+      <div id="rv-list">${rows.map((q, i) => mcqReview(q, i, 'Your answer', q.st)).join('')}</div>`;
+    $$('#rv-filter [data-f]').forEach(b => b.onclick = () => { $$('#rv-filter [data-f]').forEach(x => x.classList.toggle('active', x === b));
+      $$('#rv-list > .rv').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.st !== b.dataset.f; }); });
+    window.scrollTo(0, 0);
+    if ($('#pt-again')) $('#pt-again').onclick = () => beginTest('retry', 'Second try: ' + t.title.replace(/^(Second try: )+/, ''), mix(again), t.minutes ? Math.ceil(again.length * t.minutes / t.total) : 0);
+    if (gr[0] === 'hi' && Date.now() - new Date(t.finished_at) < 15000) setTimeout(() => Cute.rain(), 350);
+  }
+
   // ---------- router ----------
   // change the address without drawing the page twice (route() runs once, either here or on hashchange)
   let quietHash = null;
@@ -2613,7 +2893,7 @@ Marks: 1, 2, 3, 4
     if (me === null) await loadMe();
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
-    document.body.classList.toggle('focus', parts[0] === 'exam');
+    document.body.classList.toggle('focus', parts[0] === 'exam' || (parts[0] === 'test' && parts[1] === 'run'));
     if (!me) { if (parts[0] !== 'login') setHashQuiet('#/login'); return viewLogin(); }
     if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
@@ -2632,6 +2912,7 @@ Marks: 1, 2, 3, 4
       }
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();
       if (parts[0] === 'exam' && !t) return await viewTakeExam(parts[1]);
+      if (parts[0] === 'test' && !t) return await (parts[1] === 'run' ? viewTestRun() : parts[1] === 'result' ? viewTestResult(parts[2]) : viewTests());
       if (parts[0] === 'result') return await viewResult(parts[1], parts[2]);
       location.hash = '#/';
     } catch (e) {
