@@ -2038,6 +2038,8 @@ Marks: 1, 2, 3, 4
   // ---- question bank by chapter: practise with instant answers, filter by topic / board / year / school ----
   const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong / to revise', right: 'Got right / knew it', saved: 'Bookmarked' };
   const BANK_TYPES = [['mcq', 'MCQ'], ['short', 'Short'], ['cq', 'CQ']];
+  // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
+  const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 13 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
   const bankType = q => q.qtype || 'mcq';
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
   async function viewQBank(subject, chapter, view) {
@@ -2071,7 +2073,9 @@ Marks: 1, 2, 3, 4
         </section>
         ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
           const a = actOf[c.subject + '/' + c.chapter_no];
-          return `<div class="qb-ch-wrap"><a class="card qb-ch" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
+          const cov = coverOf(c.subject, c.chapter_no);
+          return `<div class="qb-ch-wrap"><a class="card qb-ch${cov ? ' has-cover' : ''}" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
+            ${cov ? `<img class="qb-ch-cover" src="${cov}" alt="" loading="lazy" width="720" height="300">` : ''}
             <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.chapter_no}</span>
               <div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
               <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b></div></div>
@@ -2122,6 +2126,7 @@ Marks: 1, 2, 3, 4
 
     app.innerHTML = `
       <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
+      ${coverOf(subject, chNo) ? `<figure class="qb-cover"><img src="${coverOf(subject, chNo)}" alt="Chapter ${chNo}: ${esc(first.chapter_name || '')}" width="720" height="300"></figure>` : ''}
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>

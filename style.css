@@ -1899,3 +1899,17 @@ dialog.ask[open] .ask-pip .pip { animation: ringPop .4s cubic-bezier(.3,1.6,.5,1
   .setup-pip .pip { width: 66px; height: 66px; }
 }
 @media (prefers-reduced-motion: reduce) { dialog.ask[open] .ask-pip .pip { animation: none; } }
+
+/* ===== chapter cover pictures ===== */
+.qb-cover { margin: 0 0 14px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow, 0 6px 20px rgba(40,30,90,.1)); background: #fff; }
+.qb-cover img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 300; max-height: 260px; object-fit: cover; }
+.qb-cover + .qb-hero-ch { margin-top: 0; }
+.qb-ch.has-cover { padding: 0 20px 18px !important; }
+.qb-ch-cover { display: block; width: calc(100% + 40px); max-width: none; margin: 0 -20px 2px; aspect-ratio: 720 / 300; height: auto; object-fit: cover; border-bottom: 1px solid var(--line, rgba(0,0,0,.06)); transition: transform .25s; }
+.qb-ch.has-cover:hover .qb-ch-cover { transform: scale(1.03); }
+.qb-ch.has-cover .qb-ch-top { margin-top: -30px; }
+.qb-ch.has-cover .qb-ch-badge { box-shadow: 0 0 0 4px var(--card, #fff), 0 6px 14px rgba(60,40,140,.25); position: relative; }
+.qb-ch.has-cover .qb-ch-titles { padding-top: 30px; }
+@media (max-width: 600px) { .qb-cover { border-radius: 18px; } .qb-cover img { max-height: 180px; } }
+@media print { .qb-cover, .qb-ch-cover { display: none; } }
+@media (prefers-reduced-motion: reduce) { .qb-ch-cover { transition: none; } .qb-ch.has-cover:hover .qb-ch-cover { transform: none; } }
