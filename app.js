@@ -2112,12 +2112,26 @@ Marks: 1, 2, 3, 4
     const STATUS = teacher ? { '': 'All questions', ...(classAns ? { class: 'Students got wrong' } : {}), saved: 'Bookmarked' } : bankStatus();
     const nWrongQ = Object.keys(classWrong).length;
 
+    // what else the chapter has, as buttons under its card
+    const tiles = scope ? [] : [
+      !teacher && ['steps', Student.chapterHref(subject, chNo), '🪜', tx('ধাপে শেখো', 'Steps'), tx('4টি ধাপ', '4 steps')],
+      hasNotes(subject, chNo) && ['notes', learnHref(subject, chNo), '📖', tx('নোট', 'Notes'), tx('সহজ ভাষায়', 'Easy to read')],
+      hasNotes(subject, chNo) && ['form', formulaHref(subject, chNo), '🧮', tx('সূত্র', 'Formulas'), tx('এক নজরে', 'At a glance')],
+      items.some(q => bankType(q) === 'cq') && ['cards', '#/cards?ch=' + encodeURIComponent(subject + '/' + chNo), '🃏', tx('কার্ড', 'Cards'), tx('মনে রাখো', 'To remember')]].filter(Boolean);
     app.innerHTML = `
       ${back}${scope && scope.q ? Bank.searchBox(scope.q) + nearby : ''}
-      <header class="te-head"><div><h1>${scope ? esc(scope.title) : `${tx('অধ্যায়', 'Chapter')} ${chNo}: ${esc(first.chapter_name || '')}`}</h1>
-          ${scope ? (scope.note ? `<p class="muted sm">${esc(scope.note)}</p>` : '') : `<p class="te-links sm">${teacher ? '' : `<a href="${Student.chapterHref(subject, chNo)}">🪜 ${tx('ধাপে ধাপে শেখো', 'Learn step by step')}</a>`}${hasNotes(subject, chNo) ? `<a href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Notes')}</a><a href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}${items.some(q => bankType(q) === 'cq') ? `<a href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 ${tx('কার্ড', 'Cards')}</a>` : ''}</p>`}
-          ${teacher ? '' : `<p class="muted sm"><span id="qb-stats"></span> ${goalChip()}</p>`}</div>
-        ${teacher ? '' : `<a class="btn primary" id="qb-go">▶ ${tx(`${Student.SET}টি করে অনুশীলন`, `Practise ${Student.SET} at a time`)}</a>`}</header>${teacher ? forExamNote() : ''}
+      <section class="card bh${scope || !coverOf(subject, chNo) ? ' bh-plain' : ''}">
+        ${scope || !coverOf(subject, chNo) ? `<span class="bh-ic" aria-hidden="true">${scope ? scope.q ? '🔍' : scope.school ? '🏫' : scope.most ? '🔥' : scope.mine === 'wrong' ? '🔁' : scope.mine ? '⭐' : '📝' : '📚'}</span>` : `<div class="bh-pic">${coverPic(subject, chNo, 'alt=""')}</div>`}
+        <div class="bh-body">
+          <small class="bh-no">${scope ? tx('প্রশ্নব্যাংক', 'Question bank') : `${tx('অধ্যায়', 'Chapter')} ${chNo}`} · ${tx(`${items.length}টি প্রশ্ন`, `${items.length} question${items.length === 1 ? '' : 's'}`)}</small>
+          <h1>${scope ? esc(scope.title) : esc(first.chapter_name || `${tx('অধ্যায়', 'Chapter')} ${chNo}`)}</h1>
+          ${scope && scope.note ? `<p class="muted sm">${esc(scope.note)}</p>` : ''}
+          ${teacher ? '' : `<div class="bh-prog"><span class="meter"><span id="qb-bar"></span></span><b id="qb-pct"></b></div>
+          <p class="bh-stats"><span id="qb-stats"></span>${goalChip()}</p>
+          <a class="btn primary" id="qb-go">▶ ${tx(`${Student.SET}টি করে অনুশীলন`, `Practise ${Student.SET} at a time`)}</a>`}
+        </div>
+      </section>
+      ${tiles.length ? `<nav class="bh-tiles" aria-label="${tx('এই অধ্যায়ে আরও', 'More in this chapter')}">${tiles.map(([k, href, ic, name, sub]) => `<a class="card bh-tile bh-${k}" href="${href}"><span class="bh-tic" aria-hidden="true">${ic}</span><span><b>${name}</b><small>${sub}</small></span></a>`).join('')}</nav>` : ''}${teacher ? forExamNote() : ''}
       ${teacher && !scope ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' mistakes</button></div>` : ''}
       ${teacher ? copyBar(exams, (forExam.get() || {}).id) : ''}
@@ -2162,7 +2176,9 @@ Marks: 1, 2, 3, 4
     const stats = () => { if (teacher) return;
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
-      $('#qb-stats').textContent = tx(`${items.length}টি প্রশ্ন · ${tried.length}টি করা · ${right}টি ঠিক · ${tried.length - right}টি ভুল${saved ? ` · ${saved}টি সেভ` : ''}`, `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`);
+      const pct = Math.round(tried.length / items.length * 100), pill = (c, n, l) => `<span class="bh-s ${c}"><b>${n}</b> ${l}</span>`;
+      $('#qb-pct').textContent = `${pct}%`; requestAnimationFrame(() => { const b = $('#qb-bar'); if (b) b.style.width = (tried.length ? Math.max(pct, 2) : 0) + '%'; });
+      $('#qb-stats').innerHTML = tried.length || saved ? pill('', tried.length, tx('করা', 'done')) + pill('ok', right, tx('ঠিক', 'right')) + pill('bad', tried.length - right, tx('ভুল', 'wrong')) + (saved ? pill('sv', saved, tx('সেভ', 'saved')) : '') : `<span class="muted">${tx('এখনো শুরু করোনি', 'Not started yet')}</span>`;
       // the button practises what is chosen above: this type and topic
       const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic);
       $('#qb-go').href = `#/practise/${scope ? 'find' : `${encodeURIComponent(subject)}/${chNo}`}${[...p].length ? '?' + p : ''}`;
@@ -2252,6 +2268,9 @@ Marks: 1, 2, 3, 4
       $('#qb-more').hidden = list.length <= shown;
       $('#qb-reset').hidden = !list.some(q => P[q.id]?.picked != null);
       $('#qb-reveal').hidden = false;
+      // a new list comes in softly; typing a search or loading more does not move the page
+      const box = $('#qb-list'); box.classList.remove('qb-in');
+      if (shown === PAGE && document.activeElement !== $('#qf-q')) { void box.offsetWidth; box.classList.add('qb-in'); clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove('qb-in'), 900); }
       bindCards(); stats();
     };
     const redrawOne = id => { const el = document.getElementById('qb-' + id); const q = items.find(x => x.id === id);
