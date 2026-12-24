@@ -1,6 +1,6 @@
 # Chapter 5 bank — questions to check
 
-279 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
+273 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
 
 Where the book only says "see question N", that question's answer is copied in, so every part has a full answer (21 parts). The board CQs 93–117 at the end of the chapter are printed only as web links, not as questions, so they are not included.
 
@@ -63,8 +63,14 @@ Where the book only says "see question N", that question's answer is copied in, 
 - Guide MCQ 236 is the same question as SSC-PHY-05-MCQ-T080; shown once with both sources.
 - Guide MCQ 245 is the same question as SSC-PHY-05-MCQ-T030; shown once with both sources.
 - Guide MCQ 253 is the same question as SSC-PHY-05-MCQ-T078; shown once with both sources.
+- Guide MCQ 127 is the same question as SSC-PHY-05-MCQ-T067; shown once with both sources. Students' saved answers move to T067.
+- Guide MCQ 134 is the same question as SSC-PHY-05-MCQ-T072; shown once with both sources. Students' saved answers move to T072.
+- Guide MCQ 136 is the same question as SSC-PHY-05-MCQ-T068; shown once with both sources. Students' saved answers move to T068.
+- Guide MCQ 137 is the same question as SSC-PHY-05-MCQ-T075; shown once with both sources. Students' saved answers move to T075.
+- Guide MCQ 141 is the same question as SSC-PHY-05-MCQ-T079; shown once with both sources. Students' saved answers move to T079.
+- Guide MCQ 146 is the same question as SSC-PHY-05-MCQ-T070; shown once with both sources. Students' saved answers move to T070.
 - Guide MCQ 401 is the same question as SSC-PHY-05-MCQ-G125; shown once with both sources.
-- Guide MCQ 402 is the same question as SSC-PHY-05-MCQ-G137; shown once with both sources.
+- Guide MCQ 402 is the same question as SSC-PHY-05-MCQ-T075; shown once with both sources.
 - Guide MCQ 403 is the same question as SSC-PHY-05-MCQ-G009; shown once with both sources.
 - Guide MCQ 404 is the same question as SSC-PHY-05-MCQ-T012; shown once with both sources.
 - Guide MCQ 405 is the same question as SSC-PHY-05-MCQ-G024; shown once with both sources.
@@ -189,7 +195,6 @@ Where the book only says "see question N", that question's answer is copied in, 
 - **SSC-PHY-05-MCQ-G073**: The book asks for the kerosene's volume (আয়তন) but the options and working give its mass; changed to ভর and added the density the working uses.
 - **SSC-PHY-05-MCQ-G090**: The book's key is ঘ (50%), but its own working gives 80%; keyed খ.
 - **SSC-PHY-05-MCQ-G110**: The book's key is ঘ (22.8 cm), which is the pressure on Everest, not how much lower it is; keyed গ (76 − 22.8 = 53.2 cm).
-- **SSC-PHY-05-MCQ-G127**: Option ঘ is printed as a second 'N m⁻¹'; changed to N m² so the four options differ.
 - **SSC-PHY-05-MCQ-G160**: The book's key is খ (ii ও iii), but a floating body's weight always equals its buoyancy; keyed ঘ (iii).
 - **SSC-PHY-05-MCQ-G173**: The book's own working shows all three statements are true; keyed ঘ (i, ii ও iii).
 - **SSC-PHY-05-MCQ-G178**: Option ক is printed as 390 Nm⁻², but the book's key (ক) and its working give 490 Nm⁻²; corrected the option.

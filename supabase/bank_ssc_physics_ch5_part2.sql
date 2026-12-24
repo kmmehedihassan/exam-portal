@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 5 — পদার্থের অবস্থা ও চাপ (States of matter and pressure) — part 2 of 3
---  The whole chapter: 279 MCQs, 141 short questions and 88 creative questions (CQ)
+--  The whole chapter: 273 MCQs, 141 short questions and 88 creative questions (CQ)
 --  from the 2025 test-paper book, with board or school tags where the books print them.
 --  Run the 3 parts in order, each in the Supabase SQL Editor, AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -428,9 +428,6 @@ m = ρV = 800 kg m⁻³ × 1.5708 × 10⁻³ m³ = 1.25 kg$q$, $q$$q$, $q$[]$q$:
 ($q$SSC-PHY-05-MCQ-G125$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school", "Model test"]$q$::jsonb, 425, $q$mcq$q$, 
   $q$একই একক বিশিষ্ট রাশি যুগল নিচের কোনটি?$q$, 
   $q$["বিকৃতি ও পীড়ন", "চাপ ও বল", "চাপ ও বিকৃতি", "চাপ ও পীড়ন"]$q$::jsonb, 3, $q$চাপের একক Nm⁻² এবং পীড়নের এককও Nm⁻²।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G127$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 427, $q$mcq$q$, 
-  $q$পীড়নের একক কোনটি?$q$, 
-  $q$["N m", "N m⁻¹", "N m⁻²", "N m²"]$q$::jsonb, 2, $q$পীড়নের একক = বলের একক/ক্ষেত্রফলের একক = N/m² = Nm⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G128$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 428, $q$mcq$q$, 
   $q$নিচের কোনটি স্থিতিস্থাপক গুণাঙ্কের একক?$q$, 
   $q$["kg m⁻¹ s⁻²", "kg m² s⁻²", "kg m s⁻²", "kg m² s⁻¹"]$q$::jsonb, 0, $q$স্থিতিস্থাপক গুণাঙ্কের একক = পীড়নের একক/বিকৃতির একক = পীড়নের একক (বিকৃতির কোনো একক নেই) = Nm⁻² = kg m s⁻² m⁻² = kg m⁻¹ s⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}, {"b": "Cumilla", "y": 2020}, {"b": "Cumilla", "y": 2019}, {"b": "Chattogram", "y": 2016}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -454,18 +451,9 @@ m = ρV = 800 kg m⁻³ × 1.5708 × 10⁻³ m³ = 1.25 kg$q$, $q$$q$, $q$[]$q$:
   $q$["Y = πr²l/mgl", "L = πr²Yl/mg", "l = Ymgl/πr²", "l = Ymg/πr²L"]$q$::jsonb, 1, $q$Y = mgL/(πr²l) বা, L = πr²Yl/mg
 
 ![চিত্র](samples/ch5/ill-wire.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G134$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 434, $q$mcq$q$, 
-  $q$একটি তারের উপাদানের ইয়ং এর গুণাঙ্ক 2 × 10¹¹ N m⁻², তারটির দৈর্ঘ্য 15% বৃদ্ধি করতে প্রযুক্ত পীড়ন কত?$q$, 
-  $q$["2 × 10¹¹ N m⁻²", "4 × 10¹¹ N m⁻²", "3 × 10¹⁰ N m⁻²", "10 × 10¹⁰ N m⁻²"]$q$::jsonb, 2, $q$পীড়ন = Y × l/L = Y × 0.15L/L = 2 × 10¹¹ N m⁻² × 0.15 = 3 × 10¹⁰ N m⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ব্লু বার্ড স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G135$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 435, $q$mcq$q$, 
   $q$কোনটির স্থিতিস্থাপকতা সবচেয়ে কম?$q$, 
   $q$["হাড়", "কাঠ", "কাচ", "অ্যালুমিনিয়াম"]$q$::jsonb, 0, $q$স্থিতিস্থাপকতা (GPa): হাড় 9, কাঠ 10, কাচ 50–90, অ্যালুমিনিয়াম 69। তাই হাড়ের স্থিতিস্থাপকতা সবচেয়ে কম।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G136$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 436, $q$mcq$q$, 
-  $q$পীড়নের মাত্রা কোনটি?$q$, 
-  $q$["ML⁻¹T⁻²", "ML²T⁻²", "ML²T⁻³", "ML⁻²T⁻¹"]$q$::jsonb, 0, $q$পীড়নের মাত্রা = চাপের মাত্রা = F/A এর মাত্রা = MLT⁻²/L² = ML⁻¹T⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G137$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school", "Model test"]$q$::jsonb, 437, $q$mcq$q$, 
-  $q$তামার ইয়াং মডুলাস কত?$q$, 
-  $q$["50 GPa", "69 GPa", "117 GPa", "200 GPa"]$q$::jsonb, 2, $q$ইয়ং গুণাঙ্ক (GPa): কাচ 50–90, অ্যালুমিনিয়াম 69, তামা 117, লোহা 200। তাই তামার ইয়ং মডুলাস 117 GPa।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G138$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Kinetic theory and states of matter$q$, $q$["Board & school"]$q$::jsonb, 438, $q$mcq$q$, 
   $q$কোনটিকে পদার্থের সবচেয়ে ছোট একক হিসেবে ধরা যায়?$q$, 
   $q$["পরমাণু", "অণু", "কোয়ার্ক", "নিউক্লিয়াস"]$q$::jsonb, 1, $q$পদার্থের ধর্ম তার অণুতে বজায় থাকে, তাই আমরা অণুকেই পদার্থের সবচেয়ে ছোট একক হিসেবে ধরে নিই। যেমন পানির অণুতে পানির সব ধর্ম আছে, কিন্তু পানিকে তার পরমাণুতে ভেঙে দিলে সেটি আর পানি থাকে না; সেটি হয়ে যায় একটা অক্সিজেন আর দুইটা হাইড্রোজেনের পরমাণু, দুটোই গ্যাস।
@@ -481,9 +469,6 @@ m = ρV = 800 kg m⁻³ × 1.5708 × 10⁻³ m³ = 1.25 kg$q$, $q$$q$, $q$[]$q$:
   $q$["বেড়ে যাবে", "কমে যাবে", "অপরিবর্তিত থাকবে", "কোনোটিই নয়"]$q$::jsonb, 0, $q$অসংখ্য অণু আবদ্ধ পাত্রের দেয়ালে আঘাত করে বল প্রয়োগ করতে থাকে এবং এই সম্মিলিত বলটিই গ্যাসের চাপ হিসেবে দেখা যায়। গ্যাসে তাপ বাড়িয়ে দেওয়া হলে অণুগুলোর গতিশক্তি বেড়ে যাবে এবং সেগুলো আরও জোরে দেয়ালে আঘাত করবে, অর্থাৎ চাপ বেড়ে যাবে।
 
 ![চিত্র](samples/ch5/ill-heatgas.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G141$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Kinetic theory and states of matter$q$, $q$["Board & school"]$q$::jsonb, 441, $q$mcq$q$, 
-  $q$বজ্রপাত হলে যে বিজলির আলো দেখা যায় সেটি পদার্থের কোন অবস্থা?$q$, 
-  $q$["কঠিন", "তরল", "গ্যাসীয়", "প্লাজমা"]$q$::jsonb, 3, $q$প্লাজমা অবস্থা টিউবলাইটের ভেতর, নক্ষত্রের ভেতর তৈরি হয়। বজ্রপাতের সময় দেখা বিজলির আলোও প্লাজমা। এছাড়া ফিউশান পদ্ধতিতে শক্তি তৈরি করার জন্য প্লাজমা ব্যবহারের চেষ্টা করা হয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G142$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Kinetic theory and states of matter$q$, $q$["Board & school", "Model test"]$q$::jsonb, 442, $q$mcq$q$, 
   $q$টিউবলাইটের ভেতর কী তৈরি হয়?$q$, 
   $q$["প্লাজমা", "গ্যাস", "জলীয়বাষ্প", "চৌম্বক ক্ষেত্র"]$q$::jsonb, 0, $q$প্রচণ্ড তাপ দিয়ে কিংবা শক্তিশালী বৈদ্যুতিক ক্ষেত্র প্রয়োগ করে গ্যাসকে প্লাজমা করা যায়। ঘরের টিউবলাইটের ভেতর প্লাজমা তৈরি হয়; নিয়ন লাইটের উজ্জ্বল বিজ্ঞাপন, বজ্রপাতের বিজলি এবং দূর নক্ষত্রের পদার্থও প্লাজমা অবস্থায় আছে।
@@ -498,13 +483,6 @@ iii. 76 cm উঠে থেমে যাবে
   $q$["i", "ii", "iii", "i, ii ও iii"]$q$::jsonb, 1, $q$পানি স্তম্ভের উচ্চতা, h = P/ρg = 101325/(1000 × 9.8) = 10.3 m। পারদ ব্যবহার করলে উচ্চতা h′ = 0.76 m।
 ∴ h/h′ = 10.3/0.76 = 13.6, অর্থাৎ পানির স্তম্ভ পারদ স্তম্ভের 13.6 গুণ হবে, যা 12.6 গুণ বেড়ে যাওয়া (তাই i সঠিক নয়)।
 (ii) পানি 10.3 m উঠে থেমে যাবে; (iii) 76 cm উঠে থেমে যাবে না। অতএব (ii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-G146$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 446, $q$mcq$q$, 
-  $q$ML⁻¹T⁻² এর রাশিটি হলো—
-i. চাপ
-ii. পীড়ন
-iii. স্থিতিস্থাপক গুণাঙ্ক
-নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$চাপের মাত্রা = ML⁻¹T⁻²; পীড়নের মাত্রা = ML⁻¹T⁻²; স্থিতিস্থাপক গুণাঙ্কের মাত্রা = ML⁻¹T⁻²। অতএব (i), (ii) ও (iii) সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-G147$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Board & school"]$q$::jsonb, 447, $q$mcq$q$, 
   $q$কোন দুটি রাশির একক অভিন্ন?
 i. বল ও পীড়ন

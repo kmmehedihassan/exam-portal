@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 5 — পদার্থের অবস্থা ও চাপ (States of matter and pressure) — part 1 of 3
---  The whole chapter: 279 MCQs, 141 short questions and 88 creative questions (CQ)
+--  The whole chapter: 273 MCQs, 141 short questions and 88 creative questions (CQ)
 --  from the 2025 test-paper book, with board or school tags where the books print them.
 --  Run the 3 parts in order, each in the Supabase SQL Editor, AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -311,7 +311,7 @@ iii. বাতাস শুষ্ক হবে
   $q$["পীড়ন", "চাপ", "স্থিতিস্থাপক গুণাংক", "অসহ বল"]$q$::jsonb, 0, $q$বস্তুর ভিতর একক ক্ষেত্রফলে লম্বভাবে উদ্ভূত বিকৃতি প্রতিরোধকারী বলকে পীড়ন বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T067$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 67, $q$mcq$q$, 
   $q$পীড়নের একক কোনটি?$q$, 
-  $q$["Nm", "Nm⁻¹", "Nm⁻²", "Nm⁻³"]$q$::jsonb, 2, $q$পীড়ন = বল/ক্ষেত্রফল, তাই একক Nm⁻²।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গাজীপুর ক্যান্টনমেন্ট বোর্ড আন্তঃ উচ্চ বিদ্যালয়"]$q$::jsonb),
+  $q$["Nm", "Nm⁻¹", "Nm⁻²", "Nm⁻³"]$q$::jsonb, 2, $q$পীড়ন = বল/ক্ষেত্রফল, তাই একক Nm⁻²।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}, {"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$["গাজীপুর ক্যান্টনমেন্ট বোর্ড আন্তঃ উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T068$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 68, $q$mcq$q$, 
   $q$পীড়নের মাত্রা কোনটি?$q$, 
   $q$["ML⁻¹T⁻²", "ML²T⁻²", "ML²T⁻³", "ML⁻²T⁻³"]$q$::jsonb, 0, $q$পীড়ন = বল/ক্ষেত্রফল = MLT⁻²/L² = ML⁻¹T⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["সিভিল এভিয়েশন স্কুল এন্ড কলেজ, কুর্মিটোলা, ঢাকা"]$q$::jsonb),
@@ -330,7 +330,7 @@ iii. স্থিতিস্থাপক গুণাংক
   $q$["হুকের সূত্র", "পৃষ্ঠটান", "স্থিতিস্থাপকতা", "স্থিতিস্থাপক গুণাঙ্ক"]$q$::jsonb, 3, $q$স্থিতিস্থাপক সীমার মধ্যে পীড়ন ও বিকৃতির অনুপাতকে স্থিতিস্থাপক গুণাঙ্ক বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["রংপুর জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T072$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 72, $q$mcq$q$, 
   $q$একটি তারের উপাদানের ইয়ং এর গুণাঙ্ক 2 × 10¹¹ Nm⁻²। তারের দৈর্ঘ্য 15% বৃদ্ধি করতে প্রযুক্ত পীড়নের মান কত?$q$, 
-  $q$["2 × 10¹¹ Nm⁻²", "4 × 10¹¹ Nm⁻²", "3 × 10¹⁰ Nm⁻²", "10 × 10¹⁰ Nm⁻²"]$q$::jsonb, 2, $q$পীড়ন = Y × বিকৃতি = 2 × 10¹¹ × 15/100 = 3 × 10¹⁰ Nm⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা কালেক্টরেট স্কুল ও কলেজ"]$q$::jsonb),
+  $q$["2 × 10¹¹ Nm⁻²", "4 × 10¹¹ Nm⁻²", "3 × 10¹⁰ Nm⁻²", "10 × 10¹⁰ Nm⁻²"]$q$::jsonb, 2, $q$পীড়ন = Y × বিকৃতি = 2 × 10¹¹ × 15/100 = 3 × 10¹⁰ Nm⁻²$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা কালেক্টরেট স্কুল ও কলেজ", "ব্লু বার্ড স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T073$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$স্থিতিস্থাপক গুণাঙ্ক এর একক কোনটি?$q$, 
   $q$["Ws", "Nm⁻²", "Js⁻¹", "kgm⁻³"]$q$::jsonb, 1, $q$স্থিতিস্থাপক গুণাঙ্কের একক = পীড়নের একক = বলের একক/ক্ষেত্রফলের একক = N/m² = kgms⁻²/m² = kgm⁻¹s⁻²
@@ -338,7 +338,7 @@ iii. স্থিতিস্থাপক গুণাংক
 ($q$SSC-PHY-05-MCQ-T074$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$নিচের কোন পদার্থটির স্থিতিস্থাপকতা সর্বাধিক?$q$, 
   $q$["লোহা", "তামা", "কাঠ", "হাড়"]$q$::jsonb, 0, $q$লোহার ইয়াং মডুলাস (প্রায় 200 GPa) তামা (117 GPa), কাঠ বা হাড়ের চেয়ে বেশি, তাই লোহার স্থিতিস্থাপকতা সর্বাধিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["নাসিরাবাদ সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-05-MCQ-T075$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
+($q$SSC-PHY-05-MCQ-T075$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$তামার ইয়াং মডুলাস কত?$q$, 
   $q$["50 G-Pa", "69 G-Pa", "117 G-Pa", "200 G-Pa"]$q$::jsonb, 2, $q$তামার ইয়াং মডুলাস 117 GPa।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-05-MCQ-T076$q$, 'SSC', 'Physics', 5, $q$পদার্থের অবস্থা ও চাপ$q$, $q$Elasticity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
