@@ -2055,13 +2055,37 @@ Marks: 1, 2, 3, 4
   const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img ${Motion.pic(coverOf(subject, ch), imgV(`samples/covers/physics-ch${ch}-still.svg`))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
+  // ---------- student: the four steps of a chapter ----------
+  // Learn (flashcards) → Practise → Test → Fix mistakes. Nothing is locked; small chapters get smaller targets.
+  const PATH = { cards: 20, practise: 30, test: 25, pass: 70 };
+  function chapterSteps(items, P, cardRows, tests) {
+    const ids = new Set(items.map(q => q.id)), nCq = items.filter(q => bankType(q) === 'cq').length, nMcq = items.filter(q => bankType(q) === 'mcq').length;
+    const tried = items.filter(q => P[q.id]?.picked != null), wrong = tried.filter(q => !P[q.id].is_correct), steps = [];
+    if (nCq) {
+      const need = Math.min(PATH.cards, nCq), have = cardRows.filter(r => r.box >= 1 && ids.has(r.item_id)).length;
+      steps.push({ k: 'learn', need, have, done: have >= need, frac: have / need });
+    }
+    const need = Math.min(PATH.practise, items.length), ready = tried.length >= need;
+    steps.push({ k: 'practise', need, have: tried.length, done: ready, frac: tried.length / need });
+    if (nMcq) {   // a full-size test with questions from this chapter only
+      const size = Math.min(PATH.test, nMcq);
+      const own = tests.filter(t => t.kind !== 'retry' && t.total >= size && (t.items || []).length && t.items.every(i => ids.has(i.id)));
+      const best = own.length ? Math.max(...own.map(testPct)) : null;
+      steps.push({ k: 'test', size, best, done: best != null && best >= PATH.pass, frac: (best || 0) / PATH.pass });
+    }
+    steps.push({ k: 'fix', wrong, ready, done: ready && !wrong.length, frac: ready ? 1 - wrong.length / tried.length : 0 });
+    const nDone = steps.filter(s => s.done).length;
+    return { steps, nDone, next: steps.find(s => !s.done) || null, pct: Math.floor(steps.reduce((x, s) => x + (s.done ? 1 : Math.min(s.frac, 1)), 0) / steps.length * 100) };
+  }
+
   async function viewQBank(subject, chapter, view) {
     const teacher = me.role === 'teacher';
     if (!subject) {
-      const [{ data: rows, error }, { data: prog }, { data: act }] = await Promise.all([
+      const [{ data: rows, error }, { data: prog }, { data: act }, myCards, myTests] = await Promise.all([
         fetchAll(() => sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')),
         fetchAll(() => sb.from('bank_progress').select('item_id, is_correct, picked').order('item_id')),
         teacher ? sb.rpc('bank_chapter_activity') : Promise.resolve({ data: [] }),
+        teacher ? null : loadCards(), teacher ? null : loadTests(),
       ]);
       const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
       if (error) throw error;
@@ -2071,6 +2095,9 @@ Marks: 1, 2, 3, 4
         const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0, types: {} };
         c.n++; c.types[bankType(r)] = (c.types[bankType(r)] || 0) + 1; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
       const list = Object.values(chs);
+      const pathOf = {};
+      if (!teacher) { const byId = Object.fromEntries((prog || []).map(p => [p.item_id, p])), cr = Object.values(myCards.rows);
+        groupBy(rows || [], r => r.subject + '/' + r.chapter_no).forEach(g => { pathOf[g[0].subject + '/' + g[0].chapter_no] = chapterSteps(g, byId, cr, myTests.tests); }); }
       const tot = list.reduce((x, c) => x + c.n, 0), tried = list.reduce((x, c) => x + c.tried, 0), right = list.reduce((x, c) => x + c.right, 0);
       app.innerHTML = `
         <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
@@ -2096,7 +2123,8 @@ Marks: 1, 2, 3, 4
             ${teacher ? `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`
               : `<div class="qb-ch-prog"><div class="row-between sm"><span class="muted"><b>${c.tried}</b> / ${c.n} practised</span><span class="qb-ch-pct">${pct}%</span></div>
                  <span class="meter"><span style="width:${pct}%"></span></span>
-                 ${c.tried ? `<span class="muted sm">${Math.round(c.right / c.tried * 100)}% correct so far</span>` : ''}</div>`}
+                 ${c.tried ? `<span class="muted sm">${Math.round(c.right / c.tried * 100)}% correct so far</span>` : ''}
+                 ${(p => `<span class="cp-mini sm">${p.steps.map(s => `<i class="${s.done ? 'on' : ''}" aria-hidden="true"></i>`).join('')} ${p.next ? `<b>${p.nDone}</b> of ${p.steps.length} steps` : '<b>Complete 🎉</b>'}</span>`)(pathOf[c.subject + '/' + c.chapter_no])}</div>`}
             <span class="qb-ch-cta">${teacher ? 'Open chapter' : c.tried ? 'Continue practising' : 'Start practising'} <span aria-hidden="true">→</span></span></a>
             ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
           : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
@@ -2104,11 +2132,13 @@ Marks: 1, 2, 3, 4
     }
 
     const chNo = Number(chapter);
-    const [{ data: items, error }, { data: prog, error: ep }] = await Promise.all([
+    const [{ data: items, error }, { data: prog, error: ep }, myCards, myTests] = await Promise.all([
       fetchAll(() => sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').order('id')),
       fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
+      teacher ? null : loadCards(), teacher ? null : loadTests(),
     ]);
     if (error) throw error; if (ep) throw ep;
+    const cardRows = teacher ? [] : Object.values(myCards.rows), tests = teacher ? [] : myTests.tests;
     if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No questions in this chapter yet.</p></div>`; return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
@@ -2145,9 +2175,10 @@ Marks: 1, 2, 3, 4
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}${items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
+      ${teacher ? '' : `${resumeCard()}<section class="card cp" id="cp"></section>`}
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
 ` : ''}
@@ -2198,10 +2229,49 @@ Marks: 1, 2, 3, 4
     if (qp.get('show') in STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
     if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
+    const drawPath = () => {
+      const el = $('#cp'); if (!el) return;
+      const path = chapterSteps(items, P, cardRows, tests), n = path.next, chq = encodeURIComponent(subject + '/' + chNo), s1 = x => x === 1 ? '' : 's';
+      const mcqWrong = s => s.wrong.filter(q => bankType(q) === 'mcq');
+      const info = {
+        learn: s => ['📖', 'Learn', s.done ? `You know ${s.have} cards` : `Know ${s.need} flashcards`, `${Math.min(s.have, s.need)} / ${s.need}`, s.done ? 'More cards' : 'Open cards', s.have ? `Learn ${s.need - s.have} more card${s1(s.need - s.have)}` : 'Start with the flashcards'],
+        practise: s => ['✏️', 'Practise', s.done ? `You answered ${s.have} questions` : `Answer ${s.need} questions`, `${Math.min(s.have, s.need)} / ${s.need}`, s.done ? 'Practise more' : 'Practise', `Practise ${s.need - s.have}${s.have ? ' more' : ''} question${s1(s.need - s.have)}`],
+        test: s => ['📝', 'Test', `Score ${PATH.pass}% in a ${s.size}-question test`, s.best == null ? 'Not taken yet' : `Best: ${s.best}%`, s.best == null ? 'Take the test' : 'Test again', s.best == null ? 'Take the chapter test' : `Try the test again (best so far ${s.best}%)`],
+        fix: s => ['🔁', 'Fix mistakes', s.wrong.length ? `Retry the ${s.wrong.length} you got wrong` : s.done ? 'No mistakes left' : 'Retry what you get wrong', s.wrong.length ? `${s.wrong.length} left` : s.done ? 'All fixed' : 'Nothing to fix yet', s.wrong.length ? 'Fix them' : '', `Fix ${s.wrong.length} mistake${s1(s.wrong.length)}`],
+      };
+      const go = (s, cls, label) => s.k === 'learn' ? `<a class="${cls}" href="#/cards?ch=${chq}">${label} →</a>` : s.k === 'test' ? `<a class="${cls}" href="#/test?ch=${chq}">${label} →</a>` : `<button type="button" class="${cls}" data-cp="${s.k}">${label} →</button>`;
+      const weak = weakTopicsOf(items, P).filter(t => t.topic).slice(0, 4);
+      el.className = 'card cp' + (n ? '' : ' complete');
+      el.innerHTML = `<div class="cp-top"><div><h2>${n ? 'Your path' : 'Chapter complete! 🎉'}</h2><p class="muted sm">${path.nDone} of ${path.steps.length} steps done</p></div>
+          <div class="cp-next">${n ? `<small class="muted">Do this next</small>${go(n, 'btn primary lg', info[n.k](n)[5])}` : `<small class="muted">Keep it fresh</small><a class="btn primary lg" href="${path.steps[0].k === 'learn' ? '#/cards?ch=' + chq : '#/test?ch=' + chq}">${path.steps[0].k === 'learn' ? 'Review your cards' : 'Take another test'} →</a>`}</div></div>
+        <ol class="cp-steps">${path.steps.map((s, i) => { const [ic, name, what, have, link] = info[s.k](s);
+          return `<li class="${s.done ? 'done' : s === n ? 'next' : ''}"><div class="cp-h"><span class="cp-ic" aria-hidden="true">${s.done ? '✓' : ic}</span><b>${i + 1}. ${name}</b>${s.done ? '<span class="vh">Done</span>' : ''}</div>
+            <p class="sm">${what}</p><span class="meter" aria-hidden="true"><span style="width:${s.done ? 100 : Math.floor(Math.min(s.frac, 1) * 100)}%"></span></span>
+            <div class="cp-f"><small class="muted">${have}</small>${link ? go(s, 'linkish sm', link) : ''}</div></li>`; }).join('')}</ol>
+        ${weak.length ? `<div class="cp-weak"><b class="sm">Your weak topics here</b> ${weak.map(t => `<a class="pill" href="#/bank/${encodeURIComponent(subject)}/${chNo}?topic=${encodeURIComponent(t.topic)}">${esc(t.topic)} <b>${Math.round(t.rate * 100)}%</b></a>`).join(' ')}</div>` : ''}`;
+      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${path.pct}"><span>${path.pct}%</span></div><small class="muted">of the path</small>`;
+      $$('[data-cp]').forEach(b => b.onclick = () => {
+        if (b.dataset.cp === 'practise') return showList('new');
+        const w = mcqWrong(path.steps.find(s => s.k === 'fix'));
+        if (w.length) beginTest('retry', `Fix mistakes: Chapter ${chNo}`, mix(w).slice(0, PATH.test).map(q => q.id), 0);
+        else showList('wrong');   // short questions and CQs are checked in the list
+      });
+    };
+    const showList = status => {   // clear the filters, show these questions and go to them
+      ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-q'].forEach(id => { if ($(id)) $(id).value = ''; });
+      topic = ''; $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', !x.dataset.t));
+      const fits = q => status === 'new' ? P[q.id]?.picked == null : P[q.id]?.picked != null && !P[q.id].is_correct;
+      const some = items.some(fits), has = TYPES.find(([t]) => items.some(q => bankType(q) === t && fits(q)));
+      if (TYPES.length > 1 && !items.some(q => (!qtype || bankType(q) === qtype) && fits(q))) qtype = has ? has[0] : '';
+      $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x.dataset.qt === qtype));
+      $('#qf-status').value = some ? status : ''; shown = PAGE; draw();
+      $('#qb-qview').scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' });
+    };
     const stats = () => {
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
       $('#qb-stats').textContent = `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`;
+      if (!teacher) return drawPath();
       const pct = Math.round(tried.length / items.length * 100);
       $('#qb-ring').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><small class="muted">practised</small>`;
     };
@@ -2537,7 +2607,8 @@ Marks: 1, 2, 3, 4
       $$('#qb-view [data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
       if (view === 'students') showView('s');
     }
-    draw(); count();
+    draw();
+    if (!teacher) [...qp.keys()].length ? $('#qb-qview').scrollIntoView() : window.scrollTo(0, 0);   // a link to some of the questions skips the path count();
   }
 
   // ---- teacher: which topics the class is weak in ----

@@ -4,7 +4,7 @@
   const MATH_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g;
 
   // Bump IMG_VER whenever diagrams in samples/ are redrawn, so browsers drop their cached copies.
-  const IMG_VER = '20261225e';
+  const IMG_VER = '20261225f';
   function imgV(u) {
     if (!u || !/^\/?samples\//.test(u) || /[?#]/.test(u)) return u;
     return u + '?v=' + IMG_VER;
