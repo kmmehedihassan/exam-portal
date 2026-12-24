@@ -2052,7 +2052,7 @@ Marks: 1, 2, 3, 4
   // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
   const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 13 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
   // The covers are animated; devices set to reduce motion get the still version.
-  const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img src="${coverOf(subject, ch)}" width="720" height="300" ${attrs}></picture>`;
+  const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img ${Motion.pic(coverOf(subject, ch), imgV(`samples/covers/physics-ch${ch}-still.svg`))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
   const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
   async function viewQBank(subject, chapter, view) {

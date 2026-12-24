@@ -4,7 +4,7 @@
   const MATH_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g;
 
   // Bump IMG_VER whenever diagrams in samples/ are redrawn, so browsers drop their cached copies.
-  const IMG_VER = '20261225c';
+  const IMG_VER = '20261225d';
   function imgV(u) {
     if (!u || !/^\/?samples\//.test(u) || /[?#]/.test(u)) return u;
     return u + '?v=' + IMG_VER;
@@ -32,7 +32,7 @@
   function movingPic(tag, u) {
     const m = /^\/?samples\/(ch\d+\/[^/?#]+)\.png$/.exec(u);
     if (!m || !hasMoving[m[1]]) return tag;
-    const img = tag.replace(imgV(u), imgV('samples/anim/' + m[1] + '.svg'));
+    const img = tag.replace(`src="${imgV(u)}"`, () => Motion.pic(imgV('samples/anim/' + m[1] + '.svg'), imgV(u)));
     return `<picture class="mv"><source media="print, (prefers-reduced-motion: reduce)" srcset="${imgV(u)}">${img}</picture>`;
   }
 
