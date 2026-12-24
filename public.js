@@ -8,19 +8,19 @@
   const home = () => location.origin + location.pathname.replace(/index\.html$/, '');
 
   // the browser offers installing once; keep the offer for our own button
-  let installOffer = null, onInstall = () => {};
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; onInstall(); });
-  window.addEventListener('appinstalled', () => { installOffer = null; onInstall(); });
+  let installOffer = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; });
+  window.addEventListener('appinstalled', () => { installOffer = null; });
 
   // ---- text size: A, A+, A++ (remembered on this device) ----
   document.addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('size-btn'); if (!b) return;
-    const NAMES = ['Normal', 'Large', 'Extra large'];
+    const bn = read('lang', 'bn') !== 'en', NAMES = bn ? ['সাধারণ', 'বড়', 'আরও বড়'] : ['Normal', 'Large', 'Extra large'], T = bn ? 'লেখার আকার: ' : 'Text size: ';
     const now = () => Number(document.documentElement.dataset.size || 0);
-    const paint = () => { b.setAttribute('aria-label', `Text size: ${NAMES[now()]}. Click to change`); b.title = `Text size: ${NAMES[now()]}`; };
+    const paint = () => { b.setAttribute('aria-label', T + NAMES[now()]); b.title = T + NAMES[now()]; };
     b.onclick = () => { const n = (now() + 1) % 3; if (n) document.documentElement.dataset.size = n; else delete document.documentElement.dataset.size;
       try { n ? localStorage.setItem('textSize', n) : localStorage.removeItem('textSize'); } catch (e) { /* private mode */ }
-      paint(); const t = document.getElementById('toast'); t.textContent = 'Text size: ' + NAMES[n]; t.className = 'toast info'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); };
+      paint(); const t = document.getElementById('toast'); t.textContent = T + NAMES[n]; t.className = 'toast info'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); };
     paint();
   });
 
@@ -30,7 +30,7 @@
     const getJson = (() => { const c = {}; return u => c[u] ||= fetch(`${u}?v=${V}`).then(r => { if (!r.ok) throw new Error('Could not load the questions. Check your internet and try again.'); return r.json(); }).catch(e => { delete c[u]; throw e; }); })();
     const still = () => window.scrollTo(0, 0);
 
-    // ---- language of the public pages (the pages after login stay in English) ----
+    // ---- language of the public pages (student.js uses the same choice after login) ----
     let lang = read('lang', 'bn') === 'en' ? 'en' : 'bn';
     const L = (bn, en) => (lang === 'bn' ? bn : en);
     const langBtn = () => `<button type="button" class="btn sm ghost" id="lang-btn" lang="${lang === 'bn' ? 'en' : 'bn'}">${lang === 'bn' ? 'English' : 'বাংলা'}</button>`;
@@ -97,7 +97,7 @@
         if (error) return;
         const rows = (data || []).map(r => ({ item_id: r.id, picked: g[r.id].picked, is_correct: g[r.id].ok, bookmarked: false, updated_at: g[r.id].at }));
         if (rows.length) { const { error: e2 } = await sb.from('bank_progress').upsert(rows, { onConflict: 'user_id,item_id', ignoreDuplicates: true }); if (e2) return;
-          toast(`Your ${rows.length} earlier answer${rows.length > 1 ? 's are' : ' is'} saved in your account`, 'ok'); }
+          toast(L(`তোমার আগের ${rows.length}টি উত্তর অ্যাকাউন্টে রাখা হলো`, `Your ${rows.length} earlier answer${rows.length > 1 ? 's are' : ' is'} saved in your account`), 'ok'); }
         write('guestAns', null);
       } finally { moving = false; }
     }
@@ -147,7 +147,7 @@
     }
     async function viewDaily() {
       const me = getMe();
-      app.innerHTML = `<p class="back-row row-between"><a class="back" href="${me ? '#/' : '#/welcome'}">← ${L('হোম', 'Home')}</a>${langBtn()}</p><section class="card tq" id="dq"><p class="muted">…</p></section>
+      app.innerHTML = `<p class="back-row row-between"><a class="back" href="${me ? '#/' : '#/welcome'}">← ${L('হোম', 'Home')}</a>${me ? '' : langBtn()}</p><section class="card tq" id="dq"><p class="muted">…</p></section>
         ${me ? '' : `<section class="card tq-join"><div><h2>${L('প্রতিদিন একটু একটু করে এগিয়ে যাও', 'A little every day')}</h2><p class="muted">${L('ফ্রি অ্যাকাউন্টে তোমার উত্তর, স্ট্রিক আর ভুলগুলো সংরক্ষিত থাকে।', 'A free account keeps your answers, streak and mistakes.')}</p></div><a class="btn primary" href="#/login?new">${L('ফ্রি অ্যাকাউন্ট খোলো', 'Create a free account')}</a></section>`}`;
       bindLang(viewDaily); still();
       await drawDaily($('#dq'));
@@ -238,63 +238,48 @@
       drawDaily($('#dq'));
     }
 
-    // ---- student home: question of the day, exam countdown, weekly board, install and invite ----
+    // ---- student extras: exam countdown, install, weekly board ----
     async function weekly() { const { data, error } = await sb.rpc('weekly_board'); return error ? null : data || []; }
-    const store = ctx.testStore;
-    function fillHome() {
-      const el = $('#home-extra'); if (!el) return;
-      const done = dailyDone();
-      el.className = 'hx';
-      el.innerHTML = `<a class="card hx-c" href="#/daily"><span class="pt-ic" aria-hidden="true">📅</span><span><b>Question of the day</b><small>${done ? '✓ Done. A new one comes tomorrow.' : 'One question. Everyone gets the same one.'}</small></span></a>
-        <button type="button" class="card hx-c" id="hx-count"></button>
-        <a class="card hx-c" href="#/board"><span class="pt-ic" aria-hidden="true">🏆</span><span><b>Weekly board</b><small id="hx-board">See who practised most this week.</small></span></a>
-        <button type="button" class="card hx-c" id="hx-invite"><span class="pt-ic" aria-hidden="true">👯</span><span><b>Study with a friend</b><small>Send them a link. They can start without an account.</small></span></button>
-        <button type="button" class="card hx-c" id="hx-install" hidden><span class="pt-ic" aria-hidden="true">📲</span><span><b>Add to your phone</b><small>Open it like an app, in one tap.</small></span></button>`;
-      $('#hx-invite').onclick = invite;
-      const count = () => { const x = store.get('examDay', null), left = x ? Math.round((Date.parse(x.date) - Date.parse(dayOf(Date.now()))) / 864e5) : null;
-        $('#hx-count').innerHTML = `<span class="pt-ic" aria-hidden="true">⏳</span><span>${x && left >= 0 ? `<b>${left === 0 ? 'Today!' : `${left} day${left === 1 ? '' : 's'} left`}</b><small>${esc(x.name)}${left === 0 ? ' · Good luck, you\'ve got this!' : ''}</small>`
-          : `<b>Exam countdown</b><small>${x ? `${esc(x.name)} is over. Set the next one.` : 'Set your exam date and count the days.'}</small>`}</span>`; };
-      count();
-      $('#hx-count').onclick = () => {
-        const x = store.get('examDay', null) || { name: 'SSC Physics', date: '' }, d = document.createElement('dialog'); d.className = 'ask';
-        d.innerHTML = `<form method="dialog"><h3>Exam countdown</h3><label>Exam<input name="n" maxlength="40" required value="${esc(x.name)}"></label><label>Date<input type="date" name="d" required min="${dayOf(Date.now())}" value="${esc(x.date)}"></label>
-          <p class="muted sm">Use the date from your board's routine. It is saved on this device.</p>
-          <div class="actions"><button type="submit" value="off" class="btn ghost" formnovalidate>${x.date ? 'Remove' : 'Cancel'}</button><button type="submit" value="ok" class="btn primary">Save</button></div></form>`;
-        document.body.appendChild(d);
-        d.addEventListener('click', e => { if (e.target === d) d.close(''); });
-        d.addEventListener('close', () => { const fm = $('form', d); if (d.returnValue === 'ok') store.set('examDay', { name: fm.n.value.trim() || 'Exam', date: fm.d.value }); else if (d.returnValue === 'off') store.set('examDay', null); d.remove(); if ($('#hx-count')) count(); });
-        d.showModal();
-      };
-      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), app_ = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-      onInstall = () => { const b = $('#hx-install'); if (b) b.hidden = app_ || !(installOffer || ios); }; onInstall();
-      $('#hx-install').onclick = async () => { if (installOffer) { const o = installOffer; installOffer = null; o.prompt(); await o.userChoice.catch(() => {}); onInstall(); } else toast('In Safari tap Share, then "Add to Home Screen"'); };
-      if (getMe().on_board) weekly().then(rows => { const m = rows && rows.find(r => r.is_me), b = $('#hx-board'); if (m && b) b.textContent = `You are number ${m.place} with ${m.points} this week.`; });
+    function setExamDay(x, done) {   // x: { name, date }; the date is kept on this device
+      const d = document.createElement('dialog'); d.className = 'ask';
+      d.innerHTML = `<form method="dialog"><h3>${L('পরীক্ষার তারিখ', 'Exam date')}</h3><label>${L('পরীক্ষা', 'Exam')}<input name="n" maxlength="40" required value="${esc(x.name)}"></label><label>${L('তারিখ', 'Date')}<input type="date" name="d" required min="${dayOf(Date.now())}" value="${esc(x.date)}"></label>
+        <p class="muted sm">${L('তোমার বোর্ডের রুটিন দেখে তারিখ দাও। এটি এই ফোনেই থাকবে।', "Use the date from your board's routine. It is saved on this device.")}</p>
+        <div class="actions"><button type="submit" value="off" class="btn ghost" formnovalidate>${L('লুকিয়ে রাখো', 'Hide')}</button><button type="submit" value="ok" class="btn primary">${L('সেভ করো', 'Save')}</button></div></form>`;
+      document.body.appendChild(d);
+      d.addEventListener('click', e => { if (e.target === d) d.close(''); });
+      d.addEventListener('close', () => { const fm = $('form', d), name = fm.n.value.trim() || L('পরীক্ষা', 'Exam');
+        if (d.returnValue === 'ok') ctx.testStore.set('examDay', { name, date: fm.d.value }); else if (d.returnValue === 'off') ctx.testStore.set('examDay', { name, date: '' }); d.remove(); done(); });
+      d.showModal();
     }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const canInstall = () => !(matchMedia('(display-mode: standalone)').matches || navigator.standalone) && !!(installOffer || ios);
+    const install = async () => { if (!installOffer) return toast(L('Safari-তে Share চাপো, তারপর "Add to Home Screen"', 'In Safari tap Share, then "Add to Home Screen"')); const o = installOffer; installOffer = null; o.prompt(); await o.userChoice.catch(() => {}); };
 
     async function viewBoard() {
       const me = getMe(), rows = await weekly(), on = !!me.on_board, medal = ['🥇', '🥈', '🥉'];
-      app.innerHTML = `<p class="back-row"><a class="back" href="#/">← Home</a></p>
-        <section class="card wb"><div class="row-between"><div><h1>🏆 Weekly board</h1><p class="muted sm">One point for each different question or flashcard you practise in a day. Right or wrong does not matter. It starts again every Saturday.</p></div></div>
-        ${rows == null ? '<p class="warn">The weekly board is not switched on yet.</p>' : `
-          <div class="wb-join"><p>${on ? `You are on the board as <b>@${esc(me.username)}</b>.` : `You are not on the board. If you join, other students see your username <b>@${esc(me.username)}</b> and your points. Nothing else is shown.`}</p>
-            <button type="button" class="btn ${on ? 'ghost sm' : 'primary'}" id="wb-join">${on ? 'Leave the board' : 'Join the board'}</button></div>
-          ${rows.length ? `<ol class="wb-list">${rows.map(r => `<li class="${r.is_me ? 'me' : ''}"><span class="wb-n">${medal[r.place - 1] || r.place}</span><span class="wb-u">@${esc(r.username)}${r.is_me ? ' <small>(you)</small>' : ''}</span><b>${r.points}</b></li>`).join('')}</ol>`
-            : '<p class="muted center">Nobody is on the board this week yet. Practise a few questions and be the first!</p>'}`}</section>`;
+      app.innerHTML = `<p class="back-row"><a class="back" href="#/">← ${L('হোম', 'Home')}</a></p>
+        <section class="card wb"><div class="row-between"><div><h1>🏆 ${L('সাপ্তাহিক বোর্ড', 'Weekly board')}</h1><p class="muted sm">${L('দিনে যতগুলো আলাদা প্রশ্ন বা কার্ড করবে, তত পয়েন্ট। ঠিক-ভুল যাই হোক। প্রতি শনিবার নতুন করে শুরু।', 'One point for each different question or flashcard you practise in a day. Right or wrong does not matter. It starts again every Saturday.')}</p></div></div>
+        ${rows == null ? `<p class="warn">${L('সাপ্তাহিক বোর্ড এখনো চালু হয়নি।', 'The weekly board is not switched on yet.')}</p>` : `
+          <div class="wb-join"><p>${on ? L(`তুমি <b>@${esc(me.username)}</b> নামে বোর্ডে আছ।`, `You are on the board as <b>@${esc(me.username)}</b>.`) : L(`তুমি বোর্ডে নেই। যোগ দিলে অন্যরা শুধু তোমার ইউজারনেম <b>@${esc(me.username)}</b> আর পয়েন্ট দেখবে।`, `You are not on the board. If you join, other students see your username <b>@${esc(me.username)}</b> and your points. Nothing else is shown.`)}</p>
+            <button type="button" class="btn ${on ? 'ghost sm' : 'primary'}" id="wb-join">${on ? L('বোর্ড থেকে বের হও', 'Leave the board') : L('বোর্ডে যোগ দাও', 'Join the board')}</button></div>
+          ${rows.length ? `<ol class="wb-list">${rows.map(r => `<li class="${r.is_me ? 'me' : ''}"><span class="wb-n">${medal[r.place - 1] || r.place}</span><span class="wb-u">@${esc(r.username)}${r.is_me ? ` <small>(${L('তুমি', 'you')})</small>` : ''}</span><b>${r.points}</b></li>`).join('')}</ol>`
+            : `<p class="muted center">${L('এই সপ্তাহে এখনো কেউ নেই। কয়েকটি প্রশ্ন করে প্রথম হও!', 'Nobody is on the board this week yet. Practise a few questions and be the first!')}</p>`}`}</section>`;
       const b = $('#wb-join'); if (b) b.onclick = async () => { b.disabled = true; const { error } = await sb.rpc('set_on_board', { p_on: !on }); if (error) { b.disabled = false; return toast(errMsg(error), 'err'); } me.on_board = !on; viewBoard(); };
     }
 
     // ---- reporting a mistake in a question ----
     const REASONS = { answer: 'The answer is wrong', text: 'A word, number or formula is wrong', picture: 'The picture is wrong or missing', explain: 'I don\'t understand the explanation', other: 'Something else' };
+    const REASONS_BN = { answer: 'উত্তর ভুল', text: 'কোনো শব্দ, সংখ্যা বা সূত্র ভুল', picture: 'ছবি ভুল বা নেই', explain: 'ব্যাখ্যা বুঝিনি', other: 'অন্য কিছু' };
     function report(id) {
       const d = document.createElement('dialog'); d.className = 'ask';
-      d.innerHTML = `<form><h3>What is wrong with this question?</h3><div class="rp-list">${Object.entries(REASONS).map(([k, v], i) => `<label class="check"><input type="radio" name="r" value="${k}" ${i ? '' : 'checked'}> ${v}</label>`).join('')}</div>
-        <label>Tell us more (optional)<textarea name="n" rows="2" maxlength="500"></textarea></label>
-        <div class="actions"><button type="button" class="btn ghost" data-x>Cancel</button><button class="btn primary">Send to teacher</button></div></form>`;
+      d.innerHTML = `<form><h3>${L('প্রশ্নটিতে কী ভুল?', 'What is wrong with this question?')}</h3><div class="rp-list">${Object.entries(REASONS).map(([k, v], i) => `<label class="check"><input type="radio" name="r" value="${k}" ${i ? '' : 'checked'}> ${L(REASONS_BN[k], v)}</label>`).join('')}</div>
+        <label>${L('আরও লেখো (না লিখলেও চলবে)', 'Tell us more (optional)')}<textarea name="n" rows="2" maxlength="500"></textarea></label>
+        <div class="actions"><button type="button" class="btn ghost" data-x>${L('বাতিল', 'Cancel')}</button><button class="btn primary">${L('শিক্ষককে জানাও', 'Send to teacher')}</button></div></form>`;
       document.body.appendChild(d); d.addEventListener('close', () => d.remove()); $('[data-x]', d).onclick = () => d.close();
       $('form', d).onsubmit = async e => { e.preventDefault(); const fd = new FormData(e.target), b = $('.btn.primary', d); b.disabled = true;
         const { error } = await sb.from('question_reports').insert({ item_id: id, reason: fd.get('r'), note: String(fd.get('n')).trim() });
-        if (!error || error.code === '23505') { d.close(); toast(error ? 'You have already reported this question. Thank you!' : 'Thank you! Your teacher will check it.', 'ok'); }
-        else { b.disabled = false; toast(/question_reports/.test(error.message) ? 'Reporting is not switched on yet.' : errMsg(error), 'err'); } };
+        if (!error || error.code === '23505') { d.close(); toast(error ? L('এটি আগেই জানিয়েছ। ধন্যবাদ!', 'You have already reported this question. Thank you!') : L('ধন্যবাদ! শিক্ষক দেখবেন।', 'Thank you! Your teacher will check it.'), 'ok'); }
+        else { b.disabled = false; toast(/question_reports/.test(error.message) ? L('এটি এখনো চালু হয়নি।', 'Reporting is not switched on yet.') : errMsg(error), 'err'); } };
       d.showModal();
     }
     async function reportNote() {   // teacher home: a line when reports are waiting
@@ -319,7 +304,7 @@
     }
 
     const shareTest = (title, right, total) => share({ text: `আমি মডেল টেস্টে ${total}টির মধ্যে ${right}টি পেরেছি! তুমি কত পারবে?`, url: home(), card: { big: Math.round(right / total * 100) + '%', small: `${right} / ${total}`, title, note: 'তুমি কত পারবে?' } });
-    return { viewLanding, viewTry, viewDaily, viewBoard, viewReports, fillHome, reportNote, report, shareTest, moveGuestAnswers };
+    return { viewLanding, viewTry, viewDaily, viewBoard, viewReports, setExamDay, invite, install, canInstall, reportNote, report, shareTest, moveGuestAnswers };
   }
   window.Public = { init };
 })();

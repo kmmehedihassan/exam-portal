@@ -1,0 +1,365 @@
+/* The student side: Today, the chapter list, a chapter's four steps, practice sets of 20, Revision and the profile menu.
+   app.js calls Student.init(ctx) once and uses what it returns. */
+(function () {
+  const SET = 20;                                                  // questions in one practice set
+  const SSC = { name: 'SSC 2027', date: '2027-03-14' };            // countdown until the student sets another date
+  const lang = () => { try { return JSON.parse(localStorage.getItem('lang')) === 'en' ? 'en' : 'bn'; } catch (e) { return 'bn'; } };
+  const L = (bn, en) => (lang() === 'bn' ? bn : en);
+  const BOARD = { Dhaka: 'ঢাকা', Rajshahi: 'রাজশাহী', Cumilla: 'কুমিল্লা', Jashore: 'যশোর', Chattogram: 'চট্টগ্রাম', Barishal: 'বরিশাল', Sylhet: 'সিলেট', Dinajpur: 'দিনাজপুর', Mymensingh: 'ময়মনসিংহ', Madrasah: 'মাদ্রাসা' };
+
+  // the bank keeps topic names in English; students read them in Bangla
+  const TOPIC = {
+    "Analog and digital signals": "অ্যানালগ ও ডিজিটাল সংকেত", "Atmospheric pressure and barometer": "বায়ুমণ্ডলীয় চাপ ও ব্যারোমিটার", "Balanced and unbalanced forces": "সাম্য ও অসাম্য বল",
+    "Buoyancy, Archimedes' principle and floating": "প্লবতা, আর্কিমিডিসের সূত্র ও ভাসা", "Capacitors": "ধারক", "Change of state and latent heat": "অবস্থার পরিবর্তন ও সুপ্ততাপ",
+    "Circuit symbols": "বর্তনীর প্রতীক", "Circuits and resistance (revision)": "বর্তনী ও রোধ (পুনরালোচনা)", "Computers, internet and health": "কম্পিউটার, ইন্টারনেট ও স্বাস্থ্য",
+    "Conductors, insulators and semiconductors": "পরিবাহী, অপরিবাহী ও অর্ধপরিবাহী", "Conservation and transformation of energy": "শক্তির সংরক্ষণ ও রূপান্তর",
+    "Coulomb's law": "কুলম্বের সূত্র", "Current, charge and potential difference": "প্রবাহ, আধান ও বিভব পার্থক্য", "Density": "ঘনত্ব",
+    "Development of physics and scientists": "পদার্থবিজ্ঞানের বিকাশ ও বিজ্ঞানী", "Dimensions": "মাত্রা", "Early electronics": "ইলেকট্রনিক্সের শুরু", "Echo": "প্রতিধ্বনি",
+    "Efficiency": "কর্মদক্ষতা", "Elasticity": "স্থিতিস্থাপকতা", "Electric charge and electrostatic induction": "আধান ও স্থির বৈদ্যুতিক আবেশ",
+    "Electric field and lines of force": "তড়িৎক্ষেত্র ও বলরেখা", "Electric field, charge and potential (revision)": "তড়িৎক্ষেত্র, আধান ও বিভব (পুনরালোচনা)",
+    "Electric motor": "বৈদ্যুতিক মোটর", "Electric potential": "তড়িৎ বিভব", "Electric power and energy": "তড়িৎ ক্ষমতা ও শক্তি",
+    "Electrical safety and household wiring": "বিদ্যুতের নিরাপত্তা ও বাড়ির ওয়্যারিং", "Electromagnetic induction and generator": "তাড়িতচৌম্বক আবেশ ও জেনারেটর",
+    "Equations of motion": "গতির সমীকরণ", "Errors and accuracy": "ত্রুটি ও নির্ভুলতা", "Expansion": "প্রসারণ",
+    "Eye, vision defects and optical instruments": "চোখ, দৃষ্টির ত্রুটি ও আলোক যন্ত্র", "Falling and thrown bodies": "পড়ন্ত ও নিক্ষিপ্ত বস্তু", "Friction": "ঘর্ষণ",
+    "Gravity and weight": "মহাকর্ষ ও ওজন", "Half-life": "অর্ধায়ু", "Hearing, ultrasound and noise": "শ্রাব্যতা, আল্ট্রাসাউন্ড ও শব্দদূষণ", "Heat and temperature": "তাপ ও তাপমাত্রা",
+    "Image formation and ray diagrams": "প্রতিবিম্ব গঠন ও রশ্মিচিত্র", "Inertia and Newton's first law": "জড়তা ও নিউটনের প্রথম সূত্র", "Kinetic energy": "গতিশক্তি",
+    "Kinetic theory and states of matter": "গতিতত্ত্ব ও পদার্থের অবস্থা", "Laws of reflection": "প্রতিফলনের সূত্র", "Lens image formation": "লেন্সে প্রতিবিম্ব গঠন",
+    "Lens power": "লেন্সের ক্ষমতা", "Lenses: types and terms": "লেন্স: প্রকারভেদ ও সংজ্ঞা", "Light and colour": "আলো ও রং", "Magnetic effect of current": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া",
+    "Magnification": "বিবর্ধন", "Momentum and collisions": "ভরবেগ ও সংঘর্ষ", "Motion graphs": "গতির লেখচিত্র", "Nature of forces": "বলের প্রকৃতি",
+    "Newton's second law": "নিউটনের দ্বিতীয় সূত্র", "Newton's third law": "নিউটনের তৃতীয় সূত্র", "Nuclear energy": "নিউক্লিয় শক্তি",
+    "Nuclear energy and mass-energy": "নিউক্লিয় শক্তি ও ভর-শক্তি", "Ohm's law": "ও'মের সূত্র", "Other topics in the chapter": "অধ্যায়ের অন্যান্য", "Other topics in the paper": "অন্যান্য",
+    "Pascal's law and hydraulic machines": "প্যাসকেলের সূত্র ও হাইড্রলিক যন্ত্র", "Pendulum and vibration": "দোলক ও কম্পন", "Physical quantities and units": "ভৌত রাশি ও একক",
+    "Plane mirror": "সমতল দর্পণ", "Potential energy and springs": "বিভবশক্তি ও স্প্রিং", "Power": "ক্ষমতা", "Prefixes and multiples": "উপসর্গ ও গুণিতক", "Pressure in liquids": "তরলের চাপ",
+    "Radio, television and communication devices": "রেডিও, টেলিভিশন ও যোগাযোগ যন্ত্র", "Radioactivity and radiation": "তেজস্ক্রিয়তা ও বিকিরণ",
+    "Refractive index and laws of refraction": "প্রতিসরণাঙ্ক ও প্রতিসরণের সূত্র", "Resistance, resistivity and conductivity": "রোধ, আপেক্ষিক রোধ ও পরিবাহকত্ব",
+    "Rest and types of motion": "স্থিতি ও গতির প্রকারভেদ", "Scalars, vectors, distance and displacement": "স্কেলার, ভেক্টর, দূরত্ব ও সরণ",
+    "Screw gauge and other instruments": "স্ক্রু গজ ও অন্যান্য যন্ত্র", "Semiconductors and diodes": "অর্ধপরিবাহী ও ডায়োড", "Series and parallel circuits": "শ্রেণি ও সমান্তরাল বর্তনী",
+    "Solenoid and electromagnet": "সলিনয়েড ও তাড়িতচুম্বক", "Sources of energy": "শক্তির উৎস", "Specific heat and calorimetry": "আপেক্ষিক তাপ ও ক্যালরিমিতি", "Speed of sound": "শব্দের বেগ",
+    "Speed, velocity and acceleration": "দ্রুতি, বেগ ও ত্বরণ", "Spherical mirrors: focus and radius": "গোলীয় দর্পণ: ফোকাস ও ব্যাসার্ধ",
+    "Total internal reflection and critical angle": "পূর্ণ অভ্যন্তরীণ প্রতিফলন ও সংকট কোণ", "Transformer": "ট্রান্সফর্মার",
+    "Transistors and integrated circuits": "ট্রানজিস্টর ও সমন্বিত বর্তনী", "Uses and dangers of static electricity": "স্থির বিদ্যুতের ব্যবহার ও বিপদ", "Uses of mirrors": "দর্পণের ব্যবহার",
+    "Uses of total internal reflection": "পূর্ণ অভ্যন্তরীণ প্রতিফলনের ব্যবহার", "Vernier scale and slide calipers": "ভার্নিয়ার স্কেল ও স্লাইড ক্যালিপার্স",
+    "Wave terms: frequency, period, wavelength": "কম্পাঙ্ক, পর্যায়কাল ও তরঙ্গদৈর্ঘ্য", "Waves and their types": "তরঙ্গ ও প্রকারভেদ", "Work": "কাজ",
+  };
+  const topicName = t => TOPIC[t] || t;
+
+  function init(ctx) {
+    const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
+      chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub } = ctx;
+    const Cute = window.Cute;
+    const TYPE = { mcq: 'MCQ', short: L('সংক্ষিপ্ত', 'Short'), cq: L('সৃজনশীল', 'CQ') };
+    const chapterHref = (s, n) => `#/bank/${encodeURIComponent(s)}/${n}`;
+    const setHref = (s, n, q = '') => `#/practise/${encodeURIComponent(s)}/${n}${q ? '?' + q : ''}`;
+    const chName = c => esc(c.chapter_name || L('অধ্যায় ', 'Chapter ') + c.chapter_no);
+    const here = h => location.hash.split('?')[0].startsWith(h);   // still on this page after loading?
+
+    // ---- answers: sent at once; kept on this device and sent again when there is no internet ----
+    let line = Promise.resolve();
+    const flush = () => (line = line.then(async () => {
+      const wait = testStore.get('pwait', []); if (!wait.length) return true;
+      let send = wait, { error } = await sb.from('bank_progress').upsert(send, { onConflict: 'user_id,item_id' });
+      if (error && error.code === '23503') {   // a question was removed from the bank: keep the answers to the others
+        const { data } = await sb.from('bank_items').select('id').in('id', wait.map(r => r.item_id)); if (!data) return false;
+        const have = new Set(data.map(q => q.id)); send = wait.filter(r => have.has(r.item_id));
+        error = send.length ? (await sb.from('bank_progress').upsert(send, { onConflict: 'user_id,item_id' })).error : null;
+      }
+      if (error) return false;
+      const sent = new Set(wait.map(r => r.item_id + r.updated_at));
+      const left = testStore.get('pwait', []).filter(r => !sent.has(r.item_id + r.updated_at));
+      testStore.set('pwait', left.length ? left : null); return true;
+    }).catch(() => false));
+    const keep = row => {
+      row = { ...row, updated_at: new Date().toISOString() }; testStore.set('pwait', [...testStore.get('pwait', []).filter(r => r.item_id !== row.item_id), row]);
+      if (testStore.get('pwait', []).some(r => r.item_id === row.item_id)) return flush();
+      return sb.from('bank_progress').upsert(row, { onConflict: 'user_id,item_id' }).then(r => !r.error, () => false);   // private mode: nothing can be kept here
+    };
+    const progress = async () => { await flush(); const r = await fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')); if (r.error) throw r.error; return r.data; };
+    const byItem = rows => Object.fromEntries(rows.map(p => [p.item_id, p]));
+
+    // one chapter with everything its steps need
+    async function chapterData(subject, no) {
+      const [it, pr, cards, tests] = await Promise.all([
+        fetchAll(() => sb.from('bank_items').select('id, subject, level, chapter_no, chapter_name, topic, qtype').eq('subject', subject).eq('chapter_no', no).order('position').order('id')),
+        progress(), loadCards(), loadTests()]);
+      if (it.error) throw it.error;
+      const P = byItem(pr);
+      return { items: it.data, P, path: it.data.length ? chapterSteps(it.data, P, Object.values(cards.rows), tests.tests) : null };
+    }
+    // what a step asks for, and where its button goes
+    const stepInfo = (s, subject, no) => {
+      const ch = encodeURIComponent(subject + '/' + no), notes = hasNotes(subject, no);
+      return {
+        learn: () => ({ ic: '📖', name: L('শেখো', 'Learn'), what: s.done ? L(`${s.have}টি কার্ড মনে আছে`, `You know ${s.have} cards`) : (notes ? L('নোট পড়ো, ', 'Read the notes, ') : '') + L(`${s.need}টি কার্ড মনে রাখো`, `remember ${s.need} cards`),
+          have: `${Math.min(s.have, s.need)} / ${s.need}`, go: notes && !s.have ? L('নোট পড়ো', 'Read the notes') : L('কার্ড দেখো', 'Open the cards'), href: notes && !s.have ? learnHref(subject, no) : `#/cards?ch=${ch}` }),
+        practise: () => ({ ic: '✏️', name: L('অনুশীলন করো', 'Practise'), what: s.done ? L(`${s.have}টি প্রশ্নের উত্তর দিয়েছ`, `You answered ${s.have} questions`) : L(`${s.need}টি প্রশ্নের উত্তর দাও`, `Answer ${s.need} questions`),
+          have: `${Math.min(s.have, s.need)} / ${s.need}`, go: L('প্রশ্ন শুরু করো', 'Start the questions'), href: setHref(subject, no) }),
+        test: () => ({ ic: '📝', name: L('পরীক্ষা দাও', 'Take a test'), what: L(`${s.size}টি প্রশ্নে 70% পাও`, `Score 70% in ${s.size} questions`),
+          have: s.best == null ? L('এখনো দাওনি', 'Not yet') : L(`সেরা ${s.best}%`, `Best ${s.best}%`), go: L('পরীক্ষা দাও', 'Take the test'), href: `#/test?ch=${ch}` }),
+        fix: () => ({ ic: '🔁', name: L('ভুল ঠিক করো', 'Fix mistakes'), what: s.wrong.length ? L(`${s.wrong.length}টি ভুল আবার করো`, `Try ${s.wrong.length} mistakes again`) : s.done ? L('কোনো ভুল বাকি নেই', 'No mistakes left') : L('যেগুলো ভুল হবে, আবার করবে', 'Try again what you get wrong'),
+          have: '', go: L('ভুলগুলো ঠিক করো', 'Fix the mistakes'), href: s.wrong.length ? setHref(subject, no, 'show=wrong') : '' }),
+      }[s.k]();
+    };
+    const dots = p => `<span class="st-dots" role="img" aria-label="${L(`${p.steps.length} ধাপের ${p.nDone}টি শেষ`, `${p.nDone} of ${p.steps.length} steps done`)}">${p.steps.map(s => `<i class="${s.done ? 'on' : ''}"></i>`).join('')}</span>`;
+
+    // ================= Today =================
+    const examDay = () => { const x = testStore.get('examDay', null) || SSC, left = x.date ? Math.round((Date.parse(x.date) - Date.parse(dayOf(Date.now()))) / 864e5) : -1; return { ...x, left }; };
+    function countLine() {
+      const x = examDay(); if (x.left < 0) return '';
+      return `<button type="button" class="st-count" id="st-count" title="${L('তারিখ বদলাও', 'Change the date')}">⏳ ${x.left ? L(`${esc(x.name)} শুরু হতে <b>${x.left} দিন</b> বাকি`, `<b>${x.left} day${x.left === 1 ? '' : 's'}</b> until ${esc(x.name)}`) : L(`আজ ${esc(x.name)}। শুভকামনা!`, `${esc(x.name)} is today. Good luck!`)}</button>`;
+    }
+    const drawCount = () => { const b = $('#td-count'); if (b) { b.innerHTML = countLine(); if ($('#st-count')) $('#st-count').onclick = () => Pub.setExamDay(examDay(), drawCount); } };
+
+    // the chapter to go on with: the last one opened here, else the one answered last, else the first
+    async function lastChapter() {
+      const kept = testStore.get('lastCh', null); if (kept) return kept;
+      const cols = 'subject, chapter_no', { data: p } = await sb.from('bank_progress').select('item_id, updated_at').order('updated_at', { ascending: false }).limit(1);
+      if (p && p[0]) { const { data } = await sb.from('bank_items').select(cols).eq('id', p[0].item_id).limit(1); if (data && data[0]) return { subject: data[0].subject, no: data[0].chapter_no }; }
+      const { data, error } = await sb.from('bank_items').select(cols).order('subject').order('chapter_no').limit(1);
+      if (error) throw error;
+      return data[0] ? { subject: data[0].subject, no: data[0].chapter_no, fresh: true } : null;
+    }
+    async function fillToday() {
+      const el = $('#today'); if (!el) return;
+      drawCount();
+      const hero = (small, title, what, btn, href, extra = '') => { if (!el.isConnected) return; el.innerHTML = `<section class="st-next"><div class="st-next-pip" aria-hidden="true">${Cute.pip('wave', 74)}</div><small>${small}</small><h2>${title}</h2><p>${what}</p>
+        <a class="btn primary lg" href="${href}">${btn} →</a>${extra}</section>`; };
+      const other = `<a class="st-other" href="#/bank">${L('অন্য অধ্যায় বেছে নাও', 'Choose another chapter')}</a>`;
+      const run = runningTest();
+      if (run) { el.innerHTML = resumeCard(); return; }
+      const set = testStore.get('pset', null);
+      if (set && !set.done && Object.keys(set.res).length) return hero(L('যেখানে থেমেছিলে', 'Where you stopped'), esc(set.title), L(`${set.ids.length}টির মধ্যে ${Object.keys(set.res).length}টি হয়েছে`, `${Object.keys(set.res).length} of ${set.ids.length} done`), L('চালিয়ে যাও', 'Continue'), set.key, other);
+      try {
+        const c = await lastChapter(); if (!c) { el.innerHTML = `<div class="card empty"><p class="muted">${L('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`; return; }
+        const d = await chapterData(c.subject, c.no); if (!d.items.length) { testStore.set('lastCh', null); return hero('', L('অনুশীলন', 'Practice'), L('একটি অধ্যায় বেছে নাও', 'Choose a chapter'), L('অধ্যায় দেখো', 'See the chapters'), '#/bank'); }
+        const learnt = d.path.next, pr = d.path.steps.find(s => s.k === 'practise');
+        const n = learnt && learnt.k === 'learn' && pr.have && !pr.done ? pr : learnt, name = chName(d.items[0]), where = L('অধ্যায় ', 'Chapter ') + c.no;
+        // someone new starts with questions, the quickest thing to begin
+        if (c.fresh) return hero(where, name, L(`${SET}টি প্রশ্ন দিয়ে শুরু করো। উত্তর দিলেই ব্যাখ্যা দেখবে।`, `Start with ${SET} questions. You see why after each answer.`), L('শুরু করো', 'Start'), setHref(c.subject, c.no), other);
+        if (!n) return hero(where, name, L('এই অধ্যায় শেষ! 🎉 এবার আরেকটি ধরো।', 'This chapter is done! 🎉 Pick another one.'), L('পরের অধ্যায়', 'Next chapter'), '#/bank');
+        const s = stepInfo(n, c.subject, c.no);
+        hero(`${where} · ${L(`ধাপ ${d.path.steps.indexOf(n) + 1} / ${d.path.steps.length}`, `Step ${d.path.steps.indexOf(n) + 1} of ${d.path.steps.length}`)}`, name, s.what, s.go, s.href || chapterHref(c.subject, c.no), other);
+      } catch (e) { if (el.isConnected) el.innerHTML = `<div class="card"><p>${esc(errMsg(e))}</p><a class="btn primary" href="#/bank">${L('অধ্যায় দেখো', 'See the chapters')}</a></div>`; }
+    }
+    async function fillGoal() {
+      const { data, error } = await sb.rpc('my_practice_days'), days = {};
+      if (!error) (data || []).forEach(r => { days[r.day] = Number(r.n); });
+      else {   // older database: the last answer time of each question is the best guess
+        const pr = await fetchAll(() => sb.from('bank_progress').select('item_id, picked, updated_at').order('item_id'));
+        (pr.data || []).forEach(p => { if (p.picked != null) { const d = dayOf(p.updated_at); days[d] = (days[d] || 0) + 1; } });
+      }
+      const el = $('#daily'); if (!el) return;
+      const today = dayOf(Date.now()), n = days[today] || 0, goal = dayGoal(), st = streaks(days), loc = lang() === 'bn' ? 'bn-BD' : 'en-GB';
+      const week = Array.from({ length: 7 }, (_, i) => dayBefore(today, 6 - i));
+      el.hidden = false; el.className = 'card st-goal' + (n >= goal ? ' met' : '');
+      el.innerHTML = `<div class="ring" style="--p:${Math.min(100, n / goal * 100).toFixed(1)}"><span>${n}</span></div>
+        <div class="st-goal-t"><b>${n >= goal ? L('আজকের লক্ষ্য পূরণ! 🎉', 'Goal reached! 🎉') : L(`আজ ${goal}টির মধ্যে ${n}টি হয়েছে`, `${n} of ${goal} today`)}</b>
+          <small class="muted">${st.now ? L(`🔥 টানা ${st.now} দিন`, `🔥 ${st.now}-day streak`) : L('আজ শুরু করলে ধারাবাহিকতা গোনা হবে', 'Answer one to start a streak')}</small></div>
+        <ol class="st-week" aria-label="${L('গত 7 দিন', 'Last 7 days')}">${week.map(d => { const c = days[d] || 0, w = new Date(d + 'T00:00:00Z').toLocaleDateString(loc, { weekday: 'short', timeZone: 'UTC' });
+          return `<li class="${c >= goal ? 'full' : c ? 'some' : ''}${d === today ? ' today' : ''}"><small>${w}</small><i>${c >= goal ? '✓' : c || ''}</i></li>`; }).join('')}</ol>`;
+    }
+
+    // ================= Practice: the chapters =================
+    async function viewChapters() {
+      const [it, pr, cards, tests] = await Promise.all([
+        fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')), progress(), loadCards(), loadTests()]);
+      if (it.error) throw it.error;
+      const P = byItem(pr), rows = Object.values(cards.rows), chs = groupBy(it.data, q => q.subject + '/' + q.chapter_no);
+      const wrong = pr.filter(p => p.picked != null && !p.is_correct).length, saved = pr.filter(p => p.bookmarked).length;
+      const many = new Set(it.data.map(q => q.subject)).size > 1;
+      app.innerHTML = `<h1 class="st-h">${L('অনুশীলন', 'Practice')}</h1>
+        ${wrong || saved ? `<div class="st-quick">${wrong ? `<a class="card" href="#/practise/mistakes">🔁 <span><b>${L('আমার ভুল', 'My mistakes')}</b><small class="muted">${L(`${wrong}টি প্রশ্ন`, `${wrong} questions`)}</small></span></a>` : ''}
+          ${saved ? `<a class="card" href="#/practise/saved">★ <span><b>${L('সেভ করা', 'Saved')}</b><small class="muted">${L(`${saved}টি প্রশ্ন`, `${saved} questions`)}</small></span></a>` : ''}</div>` : ''}
+        ${chs.length ? `<p class="muted st-sub">${L('একটি অধ্যায় বেছে নাও', 'Choose a chapter')}</p><ol class="st-chs">${chs.map(g => { const c = g[0], p = chapterSteps(g, P, rows, tests.tests), done = g.filter(q => P[q.id]?.picked != null).length;
+          return `<li><a class="card" href="${chapterHref(c.subject, c.chapter_no)}">${coverOf(c.subject, c.chapter_no) ? coverPic(c.subject, c.chapter_no, 'class="st-thumb" alt="" loading="lazy"') : ''}
+            <span class="st-ch-t"><small class="muted">${many ? esc(L(c.subject === 'Physics' ? 'পদার্থবিজ্ঞান' : c.subject, c.subject)) + ' · ' : ''}${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b><small class="muted">${done ? L(`${g.length}টির ${done}টি হয়েছে`, `${done} of ${g.length} done`) : L(`${g.length}টি প্রশ্ন`, `${g.length} questions`)}</small></span>
+            ${p.next ? dots(p) : `<span class="st-ok">✓</span>`}</a></li>`; }).join('')}</ol>`
+          : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${L('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`}`;
+    }
+
+    // ================= one chapter: four steps =================
+    async function viewChapter(subject, chapter) {
+      const no = Number(chapter), d = await chapterData(subject, no);
+      if (!here(chapterHref(subject, no))) return;
+      const back = `<p class="back-row"><a class="back" href="#/bank">← ${L('সব অধ্যায়', 'All chapters')}</a></p>`;
+      if (!d.items.length) { app.innerHTML = `${back}<div class="card empty"><p class="muted">${L('এই অধ্যায়ে এখনো প্রশ্ন নেই।', 'No questions in this chapter yet.')}</p></div>`; return; }
+      testStore.set('lastCh', { subject, no });
+      const { items, P, path } = d, count = t => items.filter(q => bankType(q) === t).length, ch = encodeURIComponent(subject + '/' + no);
+      const chip = (href, label) => `<a class="st-chip" href="${href}">${label}</a>`;
+      const more = {
+        learn: (hasNotes(subject, no) ? chip(learnHref(subject, no), `📖 ${L('নোট', 'Notes')}`) + chip(formulaHref(subject, no), `🧮 ${L('সূত্র', 'Formulas')}`) : '') + chip(`#/cards?ch=${ch}`, `🃏 ${L('কার্ড', 'Cards')}`),
+        practise: ['mcq', 'short', 'cq'].filter(count).map(t => chip(setHref(subject, no, 'type=' + t), `${TYPE[t]} <b>${count(t)}</b>`)).join(''),
+      };
+      const weak = weakTopicsOf(items, P).filter(t => t.topic).slice(0, 3);
+      app.innerHTML = `${back}
+        <header class="st-chh">${coverOf(subject, no) ? coverPic(subject, no, 'class="st-thumb" alt=""') : ''}<div><small class="muted">${L('অধ্যায় ', 'Chapter ')}${no}</small><h1>${chName(items[0])}</h1></div>
+          <div class="ring" style="--p:${path.pct}" role="img" aria-label="${path.pct}%"><span>${path.pct}%</span></div></header>
+        ${resumeCard()}
+        <ol class="st-steps">${path.steps.map((s, i) => { const x = stepInfo(s, subject, no), next = s === path.next;
+          return `<li class="card ${s.done ? 'done' : next ? 'next' : ''}"><div class="st-step"><span class="st-ic" aria-hidden="true">${s.done ? '✓' : i + 1}</span>
+              <div><b>${x.name}</b>${s.done ? `<span class="vh">${L('শেষ', 'Done')}</span>` : ''}<small class="muted">${x.what}</small></div>
+              ${x.have && !s.done ? `<small class="st-have">${x.have}</small>` : ''}${!next && s.k !== 'learn' && s.k !== 'practise' && x.href ? chip(x.href, x.go) : ''}</div>
+            ${next && x.href ? `<a class="btn primary lg" href="${x.href}">${x.go} →</a>` : ''}
+            ${more[s.k] ? `<div class="st-chips">${more[s.k]}</div>` : ''}</li>`; }).join('')}</ol>
+        ${path.next ? '' : `<div class="card st-all"><b>${L('অধ্যায় শেষ! 🎉', 'Chapter complete! 🎉')}</b> <a class="btn primary" href="${setHref(subject, no)}">${L(`আরও ${SET}টি প্রশ্ন`, `${SET} more questions`)} →</a></div>`}
+        ${weak.length ? `<div class="st-weak"><b class="sm">${L('যেসব টপিকে দুর্বল', 'Your weak topics')}</b><div class="st-chips">${weak.map(t => chip(setHref(subject, no, 'topic=' + encodeURIComponent(t.topic)), `${esc(L(topicName(t.topic), t.topic))} <b>${Math.round(t.rate * 100)}%</b>`)).join('')}</div></div>` : ''}
+        <p class="center"><a href="${chapterHref(subject, no)}/all">${L(`সব প্রশ্ন দেখো ও খোঁজো (${items.length})`, `See and search all questions (${items.length})`)}</a></p>`;
+    }
+
+    // ================= a practice set: up to 20 questions, one at a time =================
+    // The set is kept on this device, so a closed tab or a refresh goes on at the same question.
+    async function buildSet(key, parts, qp) {
+      const kind = parts[1];
+      if (kind === 'mistakes' || kind === 'saved') {
+        const rows = (await progress()).filter(p => kind === 'saved' ? p.bookmarked : p.picked != null && !p.is_correct);
+        return { key, kind, title: kind === 'saved' ? L('সেভ করা প্রশ্ন', 'Saved questions') : L('আমার ভুল', 'My mistakes'), back: '#/bank', ids: mix(rows).slice(0, SET).map(r => r.item_id), res: {} };
+      }
+      const subject = decodeURIComponent(kind || ''), no = Number(parts[2]), { items, P } = await chapterData(subject, no);
+      if (items.length) testStore.set('lastCh', { subject, no });
+      const show = qp.get('show'), topic = qp.get('topic'); let type = qp.get('type');
+      const tried = q => P[q.id]?.picked != null, wrong = q => tried(q) && !P[q.id].is_correct;
+      let pool = items.filter(q => (!topic || q.topic === topic) && (show !== 'wrong' || wrong(q)));
+      if (!type && show !== 'wrong' && !topic) type = ['mcq', 'short', 'cq'].find(t => pool.some(q => bankType(q) === t && !tried(q))) || ['mcq', 'short', 'cq'].find(t => pool.some(q => bankType(q) === t));
+      if (type) pool = pool.filter(q => bankType(q) === type);
+      const spread = l => dealOut(groupBy(l, q => q.topic || ''));   // new questions first, a few from each topic, then earlier mistakes, then the rest
+      const list = [...spread(pool.filter(q => !tried(q))), ...mix(pool.filter(wrong)), ...mix(pool.filter(q => tried(q) && !wrong(q)))].slice(0, SET);
+      const what = show === 'wrong' ? L('ভুল ঠিক করো', 'Fix mistakes') : topic ? L(topicName(topic), topic) : type ? TYPE[type] : L('অনুশীলন', 'Practice');
+      return { key, kind: show === 'wrong' ? 'fix' : 'chapter', subject, no, title: `${L('অধ্যায় ', 'Chapter ')}${no} · ${what}`, back: chapterHref(subject, no), ids: list.map(q => q.id), res: {} };
+    }
+    async function viewSet(parts) {
+      const key = location.hash, qp = new URLSearchParams(key.split('?')[1] || '');
+      let set = testStore.get('pset', null);
+      if (!set || set.key !== key || set.done) { set = await buildSet(key, parts, qp); if (location.hash !== key) return; if (set.ids.length) testStore.set('pset', set); }
+      if (!set.ids.length) {
+        app.innerHTML = `<div class="card empty"><div class="empty-pip">${Cute.pip('cheer', 90)}</div><h2>${set.kind === 'chapter' ? L('এখানে কোনো প্রশ্ন নেই', 'No questions here') : set.kind === 'saved' ? L('কিছু সেভ করা নেই', 'Nothing saved') : L('কোনো ভুল বাকি নেই!', 'No mistakes left!')}</h2><a class="btn primary" href="${set.back}">${L('ফিরে যাও', 'Go back')}</a></div>`; return; }
+      const [found, pr] = await Promise.all([bankByIds(set.ids, '*'), flush().then(() => sb.from('bank_progress').select('item_id, bookmarked').in('item_id', set.ids)), loadToday()]);
+      if (pr.error) throw pr.error;      // never guess: a wrong guess would remove a bookmark
+      if (location.hash !== key) return;
+      const Q = Object.fromEntries(found.map(q => [q.id, q])), saved = Object.fromEntries((pr.data || []).map(p => [p.item_id, !!p.bookmarked]));
+      set.ids = set.ids.filter(id => Q[id]);   // a question may have been removed from the bank
+      if (!set.ids.length) { testStore.set('pset', null); location.hash = set.back; return; }
+      const N = set.ids.length, store = () => testStore.set('pset', set);
+      let at = set.ids.findIndex(id => !set.res[id]), open = new Set(), row = 0;
+      const skipped = new Set();
+
+      const answer = (id, picked, ok, box) => {
+        if (set.res[id]) return;
+        set.res[id] = { picked, ok }; store(); draw();
+        if (ok) { Cute.burst(box.left + box.width / 2, box.top + box.height / 2); if (++row % 5 === 0) toast(L(`🔥 টানা ${row}টি ঠিক!`, `🔥 ${row} in a row!`), 'ok'); } else row = 0;
+        keep({ item_id: id, picked, is_correct: ok, bookmarked: !!saved[id] }).then(sent => { if (!sent) toast(L('ইন্টারনেট নেই। উত্তরটি এই ফোনে রাখা আছে, পরে জমা হবে।', 'No internet. Your answer is kept on this device and sent later.')); });
+        if (countToday([id])) { Cute.rain(); toast(L('🎉 আজকের লক্ষ্য পূরণ!', '🎉 Daily goal reached!'), 'ok'); }
+      };
+      const next = () => {
+        open = new Set();
+        const rest = i => set.ids.findIndex((id, k) => k >= i && !set.res[id] && !skipped.has(id));
+        at = rest(at + 1); if (at < 0) at = rest(0);
+        if (at < 0) return finish();
+        draw(); window.scrollTo(0, 0); $('.ps-body').focus({ preventScroll: true });
+      };
+      const finish = () => { set.done = true; store(); result(); };
+
+      function draw() {
+        const q = Q[set.ids[at]], r = set.res[q.id], t = bankType(q), parts = q.parts || [], nDone = Object.keys(set.res).length;
+        const tags = [...(q.boards || []).map(boardLabel), ...(q.schools || [])];
+        const all = t === 'cq' ? parts.every((x, k) => open.has(k)) : open.has(0);
+        const self = r || !(t === 'cq' ? open.size : open.has(0)) ? '' : `<div class="ps-self"><b>${L('তোমার উত্তরের সাথে মিলিয়ে দেখো। পেরেছ?', 'Compare with your own answer. Did you know it?')}</b><div><button type="button" class="btn ps-no" data-self="0">↺ ${L('পারিনি', 'Not yet')}</button><button type="button" class="btn ps-yes" data-self="1">✓ ${L('পেরেছি', 'I knew it')}</button></div></div>`;
+        const main = t === 'mcq' ? `<div class="qb-opts">${(q.options || []).map((o, k) => { const cls = !r ? '' : k === q.correct_index ? 'right' : k === r.picked ? 'wrong' : 'dim';
+            return `<button type="button" class="qb-opt ${cls}" data-k="${k}" ${r ? 'disabled' : ''}><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}</span>${cls === 'right' ? `<span class="qb-mark" aria-label="${L('ঠিক', 'correct')}">✓</span>` : cls === 'wrong' ? `<span class="qb-mark" aria-label="${L('ভুল', 'wrong')}">✕</span>` : ''}</button>`; }).join('')}</div>`
+          : t === 'cq' ? `<ol class="qb-parts">${parts.map((x, k) => `<li class="qb-part"><div class="qb-part-q"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="rich">${renderRich(x.q, true)}</span><span class="qb-pm">${fmtNum(x.marks)}</span></div>
+              ${r || open.has(k) ? `<div class="qb-answer"><div class="rich">${renderAnswer(x.a || '—')}</div></div>` : `<button type="button" class="btn sm" data-open="${k}">👁 ${L('উত্তর দেখো', 'Show answer')}</button>`}</li>`).join('')}</ol>`
+          : r || open.has(0) ? `<div class="qb-answer"><div class="rich">${renderAnswer(q.answer || '—')}</div></div>` : `<p class="muted">${L('আগে নিজে উত্তরটি ভাবো বা খাতায় লেখো।', 'Think of your answer first, or write it down.')}</p><button type="button" class="btn" data-open="0">👁 ${L('উত্তর দেখো', 'Show answer')}</button>`;
+        const verdict = !r ? '' : `<div class="qb-after" role="status">${r.ok ? `<span class="qb-verdict ok">✓ ${t === 'mcq' ? L('ঠিক হয়েছে!', 'Correct!') : L('পেরেছ!', 'You knew it!')}</span>` : `<span class="qb-verdict bad">${t === 'mcq' ? `✕ ${L('ঠিক উত্তর', 'Answer')}: ${OPT_LABELS[q.correct_index]}` : `↺ ${L('পরে আবার করবে', 'You will try it again')}`}</span>`}
+            ${t === 'mcq' && q.explanation ? `<div class="qb-expl"><b>${L('ব্যাখ্যা', 'Why')}:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}</div>`;
+        app.innerHTML = `<div class="ps">
+          <header class="ps-bar"><a class="ps-x" href="${set.back}" aria-label="${L('বন্ধ করো', 'Close')}" title="${L('বন্ধ করো। যেখানে থেমেছ সেখান থেকেই শুরু হবে।', 'Close. You can go on from here later.')}">✕</a>
+            <span class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${nDone}" aria-label="${esc(set.title)}"><span style="width:${nDone / N * 100}%"></span></span><b>${at + 1} / ${N}</b></header>
+          <article class="card ps-q"><div class="ps-top"><small class="muted">${esc(set.title)}</small><span>
+              <button type="button" class="qb-save ${saved[q.id] ? 'on' : ''}" id="ps-save" aria-pressed="${!!saved[q.id]}" title="${L('সেভ করো', 'Save')}" aria-label="${L('সেভ করো', 'Save')}">${saved[q.id] ? '★' : '☆'}</button>
+              <button type="button" class="qb-save" id="ps-rep" title="${L('ভুল জানাও', 'Report a mistake')}" aria-label="${L('ভুল জানাও', 'Report a mistake')}">⚑</button></span></div>
+            <div class="rich ps-body" tabindex="-1">${renderRich(q.body)}</div>
+            ${q.image_url ? `<img class="q-img" src="${esc(window.imgV(q.image_url))}" alt="${L('প্রশ্নের চিত্র', 'Diagram for the question')}">` : ''}
+            ${main}${self}${verdict}
+            ${tags.length ? `<p class="ps-src muted sm">${tags.length > 2 ? `<details><summary>${esc(tags[0])} +${tags.length - 1}</summary>${tags.slice(1).map(esc).join(' · ')}</details>` : tags.map(esc).join(' · ')}</p>` : ''}</article>
+          <footer class="ps-foot${r ? ' on' : ''}">${r ? `<button type="button" class="btn primary lg" id="ps-next">${nDone + skipped.size >= N ? L('ফলাফল দেখো', 'See the result') : L('পরের প্রশ্ন', 'Next question')} →</button>` : `<button type="button" class="btn ghost" id="ps-skip">${L('বাদ দাও', 'Skip')}</button>`}</footer></div>`;
+        const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+        on('#ps-next', next); on('#ps-skip', () => { skipped.add(q.id); next(); }); on('#ps-rep', () => Pub.report(q.id));
+        on('#ps-save', async () => { const b = !saved[q.id]; const { error } = await sb.from('bank_progress').upsert({ item_id: q.id, bookmarked: b }, { onConflict: 'user_id,item_id' }); if (error) return toast(errMsg(error), 'err'); saved[q.id] = b; const s = $('#ps-save'); if (s) { s.classList.toggle('on', b); s.textContent = b ? '★' : '☆'; s.setAttribute('aria-pressed', b); } });
+        $$('.ps [data-k]').forEach(b => b.onclick = () => answer(q.id, +b.dataset.k, +b.dataset.k === q.correct_index, b.getBoundingClientRect()));
+        $$('.ps [data-open]').forEach(b => b.onclick = () => { open.add(+b.dataset.open); const y = scrollY; draw(); window.scrollTo(0, y); });
+        $$('.ps [data-self]').forEach(b => b.onclick = () => answer(q.id, -1, b.dataset.self === '1', b.getBoundingClientRect()));
+      }
+
+      function result() {
+        const done = set.ids.filter(id => set.res[id]), right = done.filter(id => set.res[id].ok).length, bad = done.filter(id => !set.res[id].ok), pct = done.length ? Math.round(right / done.length * 100) : 0;
+        const again = '#/practise/' + (set.subject ? `${encodeURIComponent(set.subject)}/${set.no}` : 'mistakes'), fix = again + (set.subject ? '?show=wrong' : '');
+        const more = set.kind === 'chapter' ? key : again;
+        const btn = (href, label, cls) => `<a class="btn ${cls}" data-new href="${href}">${label}</a>`;
+        app.innerHTML = `<div class="ps"><section class="card ps-res"><div class="empty-pip">${Cute.pip(pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think', 96)}</div>
+            <h1>${done.length ? L(`${done.length}টির মধ্যে ${right}টি ঠিক`, `${right} of ${done.length} right`) : L('কোনো উত্তর দাওনি', 'No answers yet')}</h1><p class="muted">${esc(set.title)}</p>
+            <span class="meter"><span style="width:${pct}%"></span></span>
+            <div class="ps-acts">${bad.length ? btn(fix, `🔁 ${L(`${bad.length}টি ভুল ঠিক করো`, `Fix ${bad.length} mistake${bad.length === 1 ? '' : 's'}`)} →`, 'primary lg') + (set.kind === 'chapter' ? btn(more, L(`আরও ${SET}টি প্রশ্ন`, `${SET} more questions`), '') : '')
+              : set.kind === 'chapter' ? btn(more, `${L(`আরও ${SET}টি প্রশ্ন`, `${SET} more questions`)} →`, 'primary lg') : ''}
+              <a class="btn ${bad.length || set.kind === 'chapter' ? 'ghost' : 'primary lg'}" href="${set.back}">${set.subject ? L('অধ্যায়ে ফিরে যাও', 'Back to the chapter') : L('ফিরে যাও', 'Go back')}</a></div></section>
+          ${bad.length ? `<h2 class="st-sub">${L('যেগুলো ভুল হয়েছে', 'What you got wrong')}</h2>${bad.map(id => { const q = Q[id], t = bankType(q); return `<details class="card ps-bad"><summary><span class="rich">${renderRich(q.body)}</span></summary>
+            ${q.image_url ? `<img class="q-img" src="${esc(window.imgV(q.image_url))}" alt="" loading="lazy">` : ''}
+            ${t === 'mcq' ? `<p>${L('তোমার উত্তর', 'Your answer')}: <b>${OPT_LABELS[set.res[id].picked]}</b> <span class="rich">${renderRich(q.options[set.res[id].picked], true)}</span></p><p>${L('ঠিক উত্তর', 'Answer')}: <b>${OPT_LABELS[q.correct_index]}</b> <span class="rich">${renderRich(q.options[q.correct_index], true)}</span></p>${q.explanation ? `<div class="qb-expl">${renderAnswer(q.explanation, true)}</div>` : ''}`
+              : t === 'cq' ? (q.parts || []).map((x, k) => `<p><b>${OPT_LABELS[k]}.</b> <span class="rich">${renderRich(x.q, true)}</span></p><div class="qb-answer"><div class="rich">${renderAnswer(x.a || '—')}</div></div>`).join('') : `<div class="qb-answer"><div class="rich">${renderAnswer(q.answer || '—')}</div></div>`}</details>`; }).join('')}` : ''}</div>`;
+        window.scrollTo(0, 0); if (pct >= 80 && done.length >= 10) Cute.rain();
+        $$('[data-new]').forEach(a => a.onclick = async e => { e.preventDefault(); const h = a.getAttribute('href'); await flush(); testStore.set('pset', null); go(h); });
+      }
+      if (set.done || at < 0) finish(); else { draw(); window.scrollTo(0, 0); }
+    }
+    document.addEventListener('keydown', e => {   // computer: 1–4 answers, Enter goes on
+      if (!$('.ps-q') || e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (/^[1-4]$/.test(e.key)) { const b = $(`.ps [data-k="${e.key - 1}"]:not(:disabled)`); if (b) b.click(); }
+      if (e.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName) && $('#ps-next')) { e.preventDefault(); $('#ps-next').click(); }
+    });
+
+    // ================= Revision: notes, formulas and cards in one place =================
+    async function viewRevise() {
+      const [it, cards] = await Promise.all([fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name').eq('qtype', 'cq').order('subject').order('chapter_no').order('id')), loadCards()]);
+      if (it.error) throw it.error;
+      const today = dayOf(Date.now()), due = Object.values(cards.rows).filter(r => r.due <= today).length, chs = groupBy(it.data, q => q.subject + '/' + q.chapter_no).map(g => g[0]);
+      app.innerHTML = `<h1 class="st-h">${L('রিভিশন', 'Revision')}</h1>
+        <div class="st-rev"><a class="card" href="#/cards"><span aria-hidden="true">🃏</span><b>${L('কার্ড', 'Cards')}</b><small class="muted">${due ? L(`আজ ${due}টি দেখো`, `${due} for today`) : L('মনে রাখো', 'Remember')}</small></a>
+          <a class="card" href="#/formulas"><span aria-hidden="true">🧮</span><b>${L('সূত্র', 'Formulas')}</b><small class="muted">${L('সব একসাথে', 'All together')}</small></a>
+          <a class="card" href="#/learn"><span aria-hidden="true">📖</span><b>${L('নোট', 'Notes')}</b><small class="muted">${L('অধ্যায় ধরে', 'By chapter')}</small></a></div>
+        <p class="muted st-sub">${L('অথবা একটি অধ্যায় ধরে', 'Or by chapter')}</p>
+        <ol class="st-rchs">${chs.map(c => `<li class="card"><span><small class="muted">${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b></span><span class="st-chips">
+          ${hasNotes(c.subject, c.chapter_no) ? `<a class="st-chip" href="${learnHref(c.subject, c.chapter_no)}">${L('নোট', 'Notes')}</a><a class="st-chip" href="${formulaHref(c.subject, c.chapter_no)}">${L('সূত্র', 'Formulas')}</a>` : ''}
+          <a class="st-chip" href="#/cards?ch=${encodeURIComponent(c.subject + '/' + c.chapter_no)}">${L('কার্ড', 'Cards')}</a></span></li>`).join('')}</ol>`;
+    }
+
+    // ================= menu =================
+    const NAV = () => [['#/s', 'home', L('আজ', 'Today')], ['#/bank', 'book', L('অনুশীলন', 'Practice')], ['#/revise', 'cards', L('রিভিশন', 'Revision')], ['#/test', 'target', L('পরীক্ষা', 'Tests')]];
+    const navOn = (href, h) => href === '#/bank' ? /^#\/(bank|practise)/.test(h) : href === '#/revise' ? /^#\/(revise|learn|formulas|cards)/.test(h) : href === '#/test' ? h.startsWith('#/test') : h === '#/' || h === '' || /^#\/(s$|exam|result|daily|board|try)/.test(h);
+    const TOOLS = ['size-btn', 'theme-btn', 'motion-btn'];
+    // text size, colours and animations stay in the top bar for teachers and visitors; for students they live in the profile menu
+    function toolsBack() { const box = document.getElementById('userbox'); [...TOOLS].reverse().forEach(id => { const b = document.getElementById(id); if (b && b.parentElement !== box.parentElement) box.parentElement.prepend(b); }); }
+    function profile(box, logout) {
+      const me = getMe(), name = me.full_name || me.username || '';
+      box.innerHTML = `<button type="button" class="me-btn" id="me-btn" aria-haspopup="true" aria-expanded="false" aria-controls="me-menu" aria-label="${L('প্রোফাইল ও সেটিংস', 'Profile and settings')}"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span><span class="who-name">${esc(name)}</span></button>
+        <div class="me-menu card" id="me-menu" hidden><p class="me-who"><b>${esc(name)}</b><small class="muted">@${esc(me.username)}${me.roll ? ` · ${L('রোল', 'Roll')} ${esc(me.roll)}` : ''}</small></p>
+          <a href="#/daily">📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</a><a href="#/board">🏆 ${L('সাপ্তাহিক বোর্ড', 'Weekly board')}</a>
+          <button type="button" data-m="invite">👯 ${L('বন্ধুকে জানাও', 'Tell a friend')}</button><button type="button" data-m="day">⏳ ${L('পরীক্ষার তারিখ', 'Exam date')}</button>
+          <button type="button" data-m="install" hidden>📲 ${L('ফোনে অ্যাপের মতো রাখো', 'Add to your phone')}</button>
+          <label class="me-goal">🎯 ${L('দিনে কয়টি প্রশ্ন', 'Questions a day')}<select id="me-goal">${DAY_GOALS.map(g => `<option ${g === dayGoal() ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <div class="me-tools" role="group" aria-label="${L('চেহারা', 'Look')}"></div><div class="me-tl" aria-hidden="true"><span>${L('লেখা', 'Text')}</span><span>${L('রং', 'Colours')}</span><span>${L('অ্যানিমেশন', 'Motion')}</span></div>
+          <button type="button" data-m="lang" lang="${L('en', 'bn')}">🌐 ${L('English', 'বাংলা')}</button><button type="button" id="logout">${icon('out')} ${L('লগ আউট', 'Log out')}</button></div>`;
+      const btn = $('#me-btn'), menu = $('#me-menu'), show = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
+      TOOLS.forEach(id => { const b = document.getElementById(id); if (b) $('.me-tools', menu).append(b); });
+      btn.onclick = () => { show(menu.hidden); const i = $('[data-m="install"]', menu); i.hidden = !Pub.canInstall(); };
+      menu.onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m; if (e.target.closest('a, [data-m]')) show(false);
+        if (m === 'invite') Pub.invite(); if (m === 'install') Pub.install(); if (m === 'day') Pub.setExamDay(examDay(), drawCount);
+        if (m === 'lang') { try { localStorage.setItem('lang', JSON.stringify(L('en', 'bn'))); } catch (err) { /* private mode */ } location.reload(); } };
+      $('#me-goal').onchange = async e => { const g = Number(e.target.value); getMe().daily_goal = g; testStore.set('goal', g); fillGoal(); await sb.rpc('set_daily_goal', { p_goal: g }); };   // on an older database the goal stays on this device
+      $('#logout').onclick = logout;
+    }
+    document.addEventListener('click', e => { const m = $('#me-menu'); if (m && !m.hidden && !e.composedPath().includes(document.getElementById('userbox'))) $('#me-btn').click(); });
+    document.addEventListener('keydown', e => { const m = $('#me-menu'); if (e.key === 'Escape' && m && !m.hidden) { $('#me-btn').click(); $('#me-btn').focus(); } });
+
+    return { NAV, navOn, toolsBack, profile, fillToday, fillGoal, viewChapters, viewChapter, viewSet, viewRevise, chapterHref, setHref, L };
+  }
+  const boardName = b => BOARD[b] || b;
+  const board = x => (x.b === 'All boards' ? 'সকল বোর্ড' : boardName(x.b) + ' বোর্ড') + (x.y ? ' ' + x.y : '');
+  window.Student = { init, L, lang, board, boardName, topicName };
+})();

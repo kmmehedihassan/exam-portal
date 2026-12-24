@@ -68,7 +68,7 @@
   // In-page confirm box (instead of the browser's own pop-up at the top of the screen).
   // Resolves true for the main button, false for Cancel / Esc / clicking outside.
   let askDone = null;
-  function ask(message, { title = 'Are you sure?', ok = 'OK', danger = false } = {}) {
+  function ask(message, { title = tx('তুমি কি নিশ্চিত?', 'Are you sure?'), ok = tx('ঠিক আছে', 'OK'), danger = false } = {}) {
     closeAsk(false);
     const d = document.createElement('dialog');
     d.className = 'ask';
@@ -76,7 +76,7 @@
       <div class="ask-pip">${Cute.pip(danger ? 'oops' : 'think', 64)}</div>
       <h3>${esc(title)}</h3>
       <div class="ask-msg">${esc(message).replace(/\n/g, '<br>')}</div>
-      <div class="actions"><button value="no" class="btn ghost">Cancel</button>
+      <div class="actions"><button value="no" class="btn ghost">${tx('বাতিল', 'Cancel')}</button>
         <button value="yes" class="btn ${danger ? 'danger-solid' : 'primary'}" autofocus>${esc(ok)}</button></div></form>`;
     document.body.appendChild(d);
     return new Promise(res => {
@@ -96,17 +96,17 @@
   function errMsg(e) {
     const m = (e && (e.message || e.error_description)) || String(e);
     const map = {
-      'Invalid login credentials': 'Wrong email or password',
-      'Exam has not started yet': 'The exam has not started yet',
-      'Exam is closed': 'The exam is closed',
-      'Exam still running': 'The exam is still running',
-      'Time is over': 'Time is up!',
-      'Exam already submitted': 'The exam was already submitted',
-      'Username taken': 'That username is taken — choose another',
-      'Bad username': 'Username must be 3–20 characters: letters, numbers, _ or .',
-      'Name required': 'Enter your name',
+      'Invalid login credentials': tx('ইমেইল বা পাসওয়ার্ড ভুল', 'Wrong email or password'),
+      'Exam has not started yet': tx('পরীক্ষা এখনো শুরু হয়নি', 'The exam has not started yet'),
+      'Exam is closed': tx('পরীক্ষা শেষ হয়ে গেছে', 'The exam is closed'),
+      'Exam still running': tx('পরীক্ষা এখনো চলছে', 'The exam is still running'),
+      'Time is over': tx('সময় শেষ!', 'Time is up!'),
+      'Exam already submitted': tx('পরীক্ষা আগেই জমা হয়েছে', 'The exam was already submitted'),
+      'Username taken': tx('এই ইউজারনেম আগেই নেওয়া। অন্য একটি দাও', 'That username is taken — choose another'),
+      'Bad username': tx('ইউজারনেম 3–20 অক্ষরের হবে: ইংরেজি অক্ষর, সংখ্যা, _ বা .', 'Username must be 3–20 characters: letters, numbers, _ or .'),
+      'Name required': tx('তোমার নাম লেখো', 'Enter your name'),
       'Profile already completed': 'Profile already completed',
-      'User already registered': 'An account with this email already exists — log in instead',
+      'User already registered': tx('এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগ ইন করো', 'An account with this email already exists — log in instead'),
     };
     for (const k in map) if (m.includes(k)) return map[k];
     return m;
@@ -126,7 +126,7 @@
         if (imgs.length && q.teacher_marks == null && (q.qtype !== 'written' || q.check_status !== 'done')) return;   // pending
         earned = imgs.length ? Number(q.teacher_marks ?? q.auto_marks ?? 0) : 0;
       } else earned = q.selected != null && q.selected === q.correct ? Number(q.marks) : 0;
-      const t = (q.topic || '').trim() || 'No topic';
+      const t = topicOf((q.topic || '').trim());
       by[t] = by[t] || { e: 0, m: 0 }; by[t].e += earned; by[t].m += Number(q.marks);
     });
     return Object.entries(by).filter(([, v]) => v.m > 0).map(([t, v]) => ({ label: t, value: v.e / v.m * 100, sub: `${fmtNum(v.e)} / ${fmtNum(v.m)}` }))
@@ -143,15 +143,15 @@
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
   const TYPE_LABEL = { short: 'Short · photo answer · marked by teacher', written: 'Written · photo answer · auto-marked',
     cq: 'CQ · photo answer · marked by teacher' };
-  const TYPE_NAME = { mcq: 'MCQ', short: 'Short', cq: 'CQ', written: 'Written' };
-  const TYPE_SHORT = { short: 'Short', written: 'Written', cq: 'CQ' };
+  const TYPE_NAME = { mcq: 'MCQ', get short() { return tx('সংক্ষিপ্ত', 'Short'); }, get cq() { return tx('সৃজনশীল', 'CQ'); }, get written() { return tx('লিখিত', 'Written'); } };
+  const TYPE_SHORT = TYPE_NAME;
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
   const cqParts = (q, { answers = null, given = null, open = false } = {}) => {
     const max = q.part_marks || q.part_max || [];
     return `<ol class="cq-parts">${(q.options || []).map((t, k) => `
       <li><div class="cq-q"><span class="lbl">${OPT_LABELS[k]}.</span><span class="rich">${renderRich(t, true)}</span>
         <span class="cq-m">${given ? `<b>${given[k] == null ? '–' : fmtNum(given[k])}</b>/` : ''}${fmtNum(max[k])}</span></div>
-        ${answers && answers[k] ? `<details class="explain"${open ? ' open' : ''}><summary><b>Reference answer</b></summary><div class="rich">${renderAnswer(answers[k])}</div></details>` : ''}
+        ${answers && answers[k] ? `<details class="explain"${open ? ' open' : ''}><summary><b>${tx('নমুনা উত্তর', 'Reference answer')}</b></summary><div class="rich">${renderAnswer(answers[k])}</div></details>` : ''}
       </li>`).join('')}</ol>`;
   };
   async function callChecker(body) {
@@ -225,29 +225,32 @@
   };
   const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
+  // text for students, in the language they chose; teachers' pages stay in English
+  const tx = window.tx = (bn, en) => (me && me.role === 'teacher' ? en : window.Student.L(bn, en));
+  const topicOf = t => (t ? tx(window.Student.topicName(t), t) : tx('টপিক নেই', 'No topic'));
   function renderUserbox() {
+    Student.toolsBack();
     const box = document.getElementById('userbox');
     const side = document.getElementById('side'), tabbar = document.getElementById('tabbar');
     const ready = !!(me && me.username);
     document.body.classList.toggle('authed', ready);
-    if (!me) { box.innerHTML = /^#\/login/.test(location.hash) ? '' : '<a class="btn sm primary" href="#/login">Log in</a>'; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
+    if (!me) { box.innerHTML = /^#\/login/.test(location.hash) ? '' : `<a class="btn sm primary" href="#/login">${tx('লগ ইন', 'Log in')}</a>`; side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const name = me.full_name || me.email || '';
     box.innerHTML = `<span class="who"><span class="avatar" aria-hidden="true">${esc((name.trim()[0] || '?').toUpperCase())}</span>
       <span class="who-name">${esc(name)}${me.username ? ` <span class="muted sm">@${esc(me.username)}</span>` : ''}</span>
       <span class="badge ${me.role}">${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></span>
       <button class="btn ghost sm" id="logout" title="Log out">${icon('out')}<span class="lo-txt">Log out</span></button>`;
-    $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
+    const logout = $('#logout').onclick = async () => { await sb.auth.signOut(); me = null; go('#/login'); };
     if (!ready) { side.innerHTML = ''; tabbar.innerHTML = ''; return; }
     const t = me.role === 'teacher', h = location.hash || '#/';
+    if (!t) Student.profile(box, logout);
     const items = t ? [['#/t', 'home', 'Home'], ['#/bank', 'book', 'Question bank', 'Bank'], ['#/learn', 'learn', 'Learn'], ['#/formulas', 'sigma', 'Formulas'], ['#/cards', 'cards', 'Cards'], ['#/t/bank', 'layers', 'My questions', 'Mine']]
-                    : [['#/s', 'home', 'Home'], ['#/learn', 'learn', 'Learn'], ['#/formulas', 'sigma', 'Formulas'], ['#/bank', 'book', 'Practice'], ['#/cards', 'cards', 'Cards'], ['#/test', 'target', 'Tests']];
-    const on = href => ['#/bank', '#/test', '#/cards', '#/learn', '#/formulas'].includes(href) ? h.startsWith(href)
-      : href === '#/t/bank' ? h.startsWith('#/t/bank')
-      : href === '#/t' ? (h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis|reports)/.test(h) || h.startsWith('#/result'))
-      : (h === '#/' || h === '#/s' || /^#\/(exam|result|daily|board)/.test(h));
+                    : Student.NAV();
+    const on = href => !t ? Student.navOn(href, h) : href !== '#/t' ? h.startsWith(href)
+      : h === '#/' || h === '#/t' || /^#\/t\/(exam|results|mark|analysis|reports)/.test(h) || h.startsWith('#/result');
     const links = short => items.map(([href, ic, label, few]) => `<a class="nav-a${on(href) ? ' active' : ''}" href="${href}"${on(href) ? ' aria-current="page"' : ''}${short && few ? ` aria-label="${label}"` : ''}>${icon(ic)}<span>${short && few || label}</span></a>`).join('');
-    side.innerHTML = `<div class="nav-h">Menu</div>${links(false)}
-      <div class="side-tip"><b>${t ? 'Tip' : 'Keep going! 🔥'}</b>${t ? 'Copy questions from the question bank straight into a new exam.' : 'A few questions every day builds a streak and makes exams easier.'}</div>`;
+    side.innerHTML = `<div class="nav-h">${tx('মেনু', 'Menu')}</div>${links(false)}
+      ${t ? '<div class="side-tip"><b>Tip</b>Copy questions from the question bank straight into a new exam.</div>' : ''}`;
     tabbar.innerHTML = links(true);
   }
 
@@ -255,51 +258,51 @@
     app.innerHTML = `
     <div class="auth-wrap">
     <section class="auth-art">${Cute.sparkles(7)}
-      <span class="eyebrow">SSC preparation</span>
-      <h1>Practise smarter.<br>Score higher.</h1>
-      <p>Timed exams, a board-question bank and progress you can see — all in one place.</p>
+      <span class="eyebrow">${tx('SSC প্রস্তুতি', 'SSC preparation')}</span>
+      <h1>${tx('বুঝে অনুশীলন করো।<br>ভালো নম্বর পাও।', 'Practise smarter.<br>Score higher.')}</h1>
+      <p>${tx('বোর্ড প্রশ্ন, নোট আর পরীক্ষা, সব এক জায়গায়।', 'Timed exams, a board-question bank and progress you can see — all in one place.')}</p>
       <ul class="auth-feats">
-        <li><span class="fi">⏱️</span><div><b>Timed exams</b><span>Auto-submit, instant marks and answers.</span></div></li>
-        <li><span class="fi">📚</span><div><b>Question bank</b><span>Board and school questions, chapter by chapter.</span></div></li>
-        <li><span class="fi">📈</span><div><b>Progress graphs</b><span>See your weak topics and how you improve.</span></div></li>
+        <li><span class="fi">⏱️</span><div><b>${tx('সময় ধরে পরীক্ষা', 'Timed exams')}</b><span>${tx('সাথে সাথে নম্বর ও উত্তর।', 'Auto-submit, instant marks and answers.')}</span></div></li>
+        <li><span class="fi">📚</span><div><b>${tx('প্রশ্নব্যাংক', 'Question bank')}</b><span>${tx('অধ্যায় ধরে বোর্ড ও স্কুলের প্রশ্ন।', 'Board and school questions, chapter by chapter.')}</span></div></li>
+        <li><span class="fi">📈</span><div><b>${tx('অগ্রগতি', 'Progress graphs')}</b><span>${tx('কোথায় দুর্বল, কতটা এগোলে দেখো।', 'See your weak topics and how you improve.')}</span></div></li>
       </ul>
       <div class="auth-float" aria-hidden="true">
-        <div class="af-card af-score"><div class="ring" style="--p:86"><span><b>86%</b></span></div><div><b>Great result!</b><small>Chapter 6 · 32 questions</small></div></div>
-        <div class="af-card af-streak"><span>🔥</span><div><b>12 answered today</b><small>Keep the streak going</small></div></div>
+        <div class="af-card af-score"><div class="ring" style="--p:86"><span><b>86%</b></span></div><div><b>${tx('দারুণ ফল!', 'Great result!')}</b><small>${tx('অধ্যায় 6 · 32টি প্রশ্ন', 'Chapter 6 · 32 questions')}</small></div></div>
+        <div class="af-card af-streak"><span>🔥</span><div><b>${tx('আজ 12টি উত্তর', '12 answered today')}</b><small>${tx('প্রতিদিন চালিয়ে যাও', 'Keep the streak going')}</small></div></div>
       </div>
     </section>
     <div class="auth card">
-      ${Cute.buddy('wave', 'Hi there! 👋', 84, 'auth-pip')}
-      <h2 class="center">Welcome</h2>
-      <p class="muted center sm">Once you log in, you stay logged in on this phone/computer.</p>
-      <div class="role-pick" role="radiogroup" aria-label="I am a">
-        <button type="button" data-role="student" role="radio"><span class="rp-ic">🎓</span><span><b>Student</b><small>Take exams &amp; practise</small></span></button>
-        <button type="button" data-role="teacher" role="radio"><span class="rp-ic">🧑‍🏫</span><span><b>Teacher</b><small>Create &amp; mark exams</small></span></button></div>
-      <div class="tabs"><button class="tab active" data-t="in">Log in</button><button class="tab" data-t="up">New account</button></div>
+      ${Cute.buddy('wave', tx('হাই! 👋', 'Hi there! 👋'), 84, 'auth-pip')}
+      <h2 class="center">${tx('স্বাগতম', 'Welcome')}</h2>
+      <p class="muted center sm">${tx('একবার লগ ইন করলে এই ফোনে লগ ইন থাকবে।', 'Once you log in, you stay logged in on this phone/computer.')}</p>
+      <div class="role-pick" role="radiogroup" aria-label="${tx('আমি', 'I am a')}">
+        <button type="button" data-role="student" role="radio"><span class="rp-ic">🎓</span><span><b>${tx('শিক্ষার্থী', 'Student')}</b><small>${tx('অনুশীলন ও পরীক্ষা', 'Take exams &amp; practise')}</small></span></button>
+        <button type="button" data-role="teacher" role="radio"><span class="rp-ic">🧑‍🏫</span><span><b>${tx('শিক্ষক', 'Teacher')}</b><small>${tx('পরীক্ষা নেওয়া ও খাতা দেখা', 'Create &amp; mark exams')}</small></span></button></div>
+      <div class="tabs"><button class="tab active" data-t="in">${tx('লগ ইন', 'Log in')}</button><button class="tab" data-t="up">${tx('নতুন অ্যাকাউন্ট', 'New account')}</button></div>
       <form id="f-in">
-        <label>Email<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
-        <label>Password<span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-eye" aria-label="Show password">👁</button></span></label>
-        <button class="btn primary block">Log in →</button>
-        <p class="center sm"><button type="button" class="linkish" id="forgot">Forgot your password?</button></p>
+        <label>${tx('ইমেইল', 'Email')}<input type="email" name="email" required autocomplete="email" value="${esc(lastEmail.get())}"></label>
+        <label>${tx('পাসওয়ার্ড', 'Password')}<span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-eye" aria-label="${tx('পাসওয়ার্ড দেখাও', 'Show password')}">👁</button></span></label>
+        <button class="btn primary block">${tx('লগ ইন →', 'Log in →')}</button>
+        <p class="center sm"><button type="button" class="linkish" id="forgot">${tx('পাসওয়ার্ড ভুলে গেছ?', 'Forgot your password?')}</button></p>
       </form>
       <form id="f-up" hidden>
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label>Password (at least 6 characters)<span class="pw-wrap"><input type="password" name="password" minlength="6" required autocomplete="new-password"><button type="button" class="pw-eye" aria-label="Show password">👁</button></span></label>
+        <label>${tx('ইমেইল', 'Email')}<input type="email" name="email" required autocomplete="email"></label>
+        <label>${tx('পাসওয়ার্ড (কমপক্ষে 6 অক্ষর)', 'Password (at least 6 characters)')}<span class="pw-wrap"><input type="password" name="password" minlength="6" required autocomplete="new-password"><button type="button" class="pw-eye" aria-label="${tx('পাসওয়ার্ড দেখাও', 'Show password')}">👁</button></span></label>
         <p class="muted sm" id="up-next"></p>
-        <button class="btn primary block">Create account</button>
+        <button class="btn primary block">${tx('অ্যাকাউন্ট খোলো', 'Create account')}</button>
       </form>
-      <p class="center sm auth-try"><a href="#/welcome">See what's inside</a> · <a href="#/try/1">Try 10 questions first</a></p>
+      <p class="center sm auth-try"><a href="#/welcome">${tx('ভেতরে কী আছে দেখো', `See what's inside`)}</a> · <a href="#/try/1">${tx('আগে 10টি প্রশ্ন করে দেখো', 'Try 10 questions first')}</a></p>
     </div>
     </div>`;
     const setRole = r => {
       wantRole.set(r);
       $$('.role-pick button').forEach(b => { const on = b.dataset.role === r; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
-      $('#up-next').textContent = r === 'teacher' ? "Next you'll choose a username, enter your name and the teacher code."
-                                                  : "Next you'll choose a username and enter your name and roll.";
+      $('#up-next').textContent = r === 'teacher' ? tx('এরপর ইউজারনেম, নাম ও শিক্ষক কোড দিতে হবে।', "Next you'll choose a username, enter your name and the teacher code.")
+                                                  : tx('এরপর ইউজারনেম, নাম ও রোল দিতে হবে।', "Next you'll choose a username and enter your name and roll.");
     };
     $$('.role-pick button').forEach(b => b.onclick = () => setRole(b.dataset.role));
     $$('.pw-eye').forEach(b => b.onclick = () => { const i = b.previousElementSibling, show = i.type === 'password';
-      i.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); i.focus(); });
+      i.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? tx('পাসওয়ার্ড লুকাও', 'Hide password') : tx('পাসওয়ার্ড দেখাও', 'Show password')); i.focus(); });
     setRole(wantRole.get());
     $$('.tab').forEach(b => b.onclick = () => {
       $$('.tab').forEach(x => x.classList.toggle('active', x === b));
@@ -308,11 +311,11 @@
     if (/\?new$/.test(location.hash)) $('.tab[data-t="up"]').click();   // "Create a free account" links
     $('#forgot').onclick = async () => {
       const i = $('#f-in').email, email = i.value.trim();
-      if (!email || !i.checkValidity()) { i.focus(); return toast('Type your email above first, then tap this again', 'err'); }
-      if (!(await ask(`We will send a link to ${email}. Open it on this phone or computer to choose a new password.`, { title: 'Reset your password?', ok: 'Send the link' }))) return;
+      if (!email || !i.checkValidity()) { i.focus(); return toast(tx('আগে উপরে তোমার ইমেইল লেখো, তারপর আবার চাপো', 'Type your email above first, then tap this again'), 'err'); }
+      if (!(await ask(tx(`${email} ঠিকানায় একটি লিংক যাবে। সেটি খুলে নতুন পাসওয়ার্ড দাও।`, `We will send a link to ${email}. Open it on this phone or computer to choose a new password.`), { title: tx('পাসওয়ার্ড বদলাবে?', 'Reset your password?'), ok: tx('লিংক পাঠাও', 'Send the link') }))) return;
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      if (error) return toast(/rate|limit|seconds/i.test(error.message) ? 'Too many emails were sent just now. Try again in an hour, or ask your teacher.' : errMsg(error), 'err');
-      toast('If this email has an account, a link is on its way. Check Spam too.', 'ok');
+      if (error) return toast(/rate|limit|seconds/i.test(error.message) ? tx('এখন অনেক ইমেইল গেছে। এক ঘণ্টা পর আবার চেষ্টা করো, বা শিক্ষককে বলো।', 'Too many emails were sent just now. Try again in an hour, or ask your teacher.') : errMsg(error), 'err');
+      toast(tx('এই ইমেইলে অ্যাকাউন্ট থাকলে লিংক যাচ্ছে। Spam-ও দেখো।', 'If this email has an account, a link is on its way. Check Spam too.'), 'ok');
     };
     $('#f-in').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target);
@@ -323,8 +326,8 @@
       const { data: pr } = await sb.from('profiles').select('role, username').eq('id', data.user.id).maybeSingle();
       if (pr && pr.username && pr.role !== wantRole.get()) {
         await sb.auth.signOut();
-        return toast(pr.role === 'teacher' ? 'This is a teacher account — choose Teacher above.'
-                                           : 'This is a student account — choose Student above.', 'err');
+        return toast(pr.role === 'teacher' ? tx('এটি শিক্ষকের অ্যাকাউন্ট। উপরে শিক্ষক বেছে নাও।', 'This is a teacher account — choose Teacher above.')
+                                           : tx('এটি শিক্ষার্থীর অ্যাকাউন্ট। উপরে শিক্ষার্থী বেছে নাও।', 'This is a student account — choose Student above.'), 'err');
       }
       me = null;
       go('#/');
@@ -334,7 +337,7 @@
       const { data, error } = await sb.auth.signUp({ email: f.get('email'), password: f.get('password') });
       if (error) return toast(errMsg(error), 'err');
       lastEmail.set(f.get('email'));
-      if (!data.session) return toast('Account created. Confirm your email, then log in.', 'ok');
+      if (!data.session) return toast(tx('অ্যাকাউন্ট হয়েছে। ইমেইল নিশ্চিত করে লগ ইন করো।', 'Account created. Confirm your email, then log in.'), 'ok');
       me = null; go('#/setup');
     };
   }
@@ -342,14 +345,14 @@
   // ---- after opening the link in the password email ----
   let newPassword = false;
   function viewNewPassword() {
-    app.innerHTML = `<form class="auth card" id="f-newpw">${Cute.buddy('happy', 'Almost there!', 76, 'auth-pip')}<h2 class="center">Choose a new password</h2>
-      <label>New password (at least 6 characters)<input type="password" name="password" minlength="6" required autocomplete="new-password" autofocus></label>
-      <button class="btn primary block">Save password</button></form>`;
+    app.innerHTML = `<form class="auth card" id="f-newpw">${Cute.buddy('happy', tx('প্রায় শেষ!', 'Almost there!'), 76, 'auth-pip')}<h2 class="center">${tx('নতুন পাসওয়ার্ড দাও', 'Choose a new password')}</h2>
+      <label>${tx('নতুন পাসওয়ার্ড (কমপক্ষে 6 অক্ষর)', 'New password (at least 6 characters)')}<input type="password" name="password" minlength="6" required autocomplete="new-password" autofocus></label>
+      <button class="btn primary block">${tx('সেভ করো', 'Save password')}</button></form>`;
     $('#f-newpw').onsubmit = async e => {
       e.preventDefault(); const b = $('#f-newpw .btn'); b.disabled = true;
       const { error } = await sb.auth.updateUser({ password: e.target.password.value });
       if (error) { b.disabled = false; return toast(errMsg(error), 'err'); }
-      newPassword = false; toast('Your new password is saved', 'ok'); go('#/');
+      newPassword = false; toast(tx('নতুন পাসওয়ার্ড সেভ হয়েছে', 'Your new password is saved'), 'ok'); go('#/');
     };
   }
 
@@ -359,37 +362,37 @@
     app.innerHTML = `
     <div class="setup-wrap">
     <section class="setup-side">
-      <span class="eyebrow">Step 2 of 2 · Almost done</span>
-      ${Cute.buddy('wave', 'Nice to meet you! 😊', 84, 'setup-pip')}
-      <h1>Set up your profile</h1>
-      <p>You only do this once. This is how teachers and classmates will see you.</p>
-      <div class="su-steps" aria-hidden="true"><span class="done">✓ Account</span><i></i><span class="now">Profile</span></div>
+      <span class="eyebrow">${tx('ধাপ 2 / 2 · প্রায় শেষ', 'Step 2 of 2 · Almost done')}</span>
+      ${Cute.buddy('wave', tx('পরিচিত হয়ে ভালো লাগল! 😊', 'Nice to meet you! 😊'), 84, 'setup-pip')}
+      <h1>${tx('তোমার প্রোফাইল', 'Set up your profile')}</h1>
+      <p>${tx('একবারই দিতে হবে। শিক্ষক ও সহপাঠীরা তোমাকে এভাবে দেখবে।', 'You only do this once. This is how teachers and classmates will see you.')}</p>
+      <div class="su-steps" aria-hidden="true"><span class="done">${tx('✓ অ্যাকাউন্ট', '✓ Account')}</span><i></i><span class="now">${tx('প্রোফাইল', 'Profile')}</span></div>
       <div class="su-preview" aria-live="polite">
         <div class="su-av" id="su-av">?</div>
-        <div class="su-who"><b id="su-name">Your name</b><span id="su-user">@username</span></div>
-        <span class="su-badge" id="su-role">Student</span>
+        <div class="su-who"><b id="su-name">${tx('তোমার নাম', 'Your name')}</b><span id="su-user">@username</span></div>
+        <span class="su-badge" id="su-role">${tx('শিক্ষার্থী', 'Student')}</span>
       </div>
     </section>
     <form class="auth card setup-form" id="f-setup">
-      <h2>Your details</h2>
-      <p class="muted sm su-email">Logged in as <b>${esc(me.email || '')}</b></p>
-      <label>Username<span class="at-wrap"><span class="at" aria-hidden="true">@</span><input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
+      <h2>${tx('তোমার তথ্য', 'Your details')}</h2>
+      <p class="muted sm su-email">${tx('ইমেইল', 'Logged in as')} <b>${esc(me.email || '')}</b></p>
+      <label>${tx('ইউজারনেম', 'Username')}<span class="at-wrap"><span class="at" aria-hidden="true">@</span><input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}"
         value="${esc(suggest.length >= 3 ? suggest : '')}" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="at-ok" aria-hidden="true">✓</span></span></label>
-      <p class="hint">3–20 characters: letters, numbers, <code>_</code> or <code>.</code> — e.g. <code>rafi_10</code>. If it's taken, choose another.</p>
-      <label>Full name<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
-      <label id="roll-wrap" ${wantRole.get() === 'teacher' ? 'hidden' : ''}>Roll number<input name="roll" placeholder="For students"></label>
-      <label class="check switch su-teacher"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> <span><b>I'm a teacher</b><small>Needs the teacher code from the admin</small></span></label>
-      <label id="tc-wrap" ${wantRole.get() === 'teacher' ? '' : 'hidden'}>Teacher code<input name="teacher_code" autocomplete="off" placeholder="Get it from the admin"></label>
-      <button class="btn primary block">Save and start</button>
-      <button type="button" class="btn ghost block" id="setup-out">Use another account (log out)</button>
+      <p class="hint">${tx('3–20 অক্ষর: ইংরেজি অক্ষর, সংখ্যা, <code>_</code> বা <code>.</code> যেমন <code>rafi_10</code>। আগে কেউ নিলে অন্যটি দাও।', `3–20 characters: letters, numbers, <code>_</code> or <code>.</code> — e.g. <code>rafi_10</code>. If it's taken, choose another.`)}</p>
+      <label>${tx('পুরো নাম', 'Full name')}<input name="full_name" required value="${esc(me.full_name || me.suggested_name || '')}"></label>
+      <label id="roll-wrap" ${wantRole.get() === 'teacher' ? 'hidden' : ''}>${tx('রোল', 'Roll number')}<input name="roll" placeholder="${tx('শিক্ষার্থীদের জন্য', 'For students')}"></label>
+      <label class="check switch su-teacher"><input type="checkbox" id="is-teacher" ${wantRole.get() === 'teacher' ? 'checked' : ''}> <span><b>${tx('আমি শিক্ষক', `I'm a teacher`)}</b><small>${tx('অ্যাডমিনের দেওয়া কোড লাগবে', 'Needs the teacher code from the admin')}</small></span></label>
+      <label id="tc-wrap" ${wantRole.get() === 'teacher' ? '' : 'hidden'}>${tx('শিক্ষক কোড', 'Teacher code')}<input name="teacher_code" autocomplete="off" placeholder="${tx('অ্যাডমিনের কাছ থেকে নাও', 'Get it from the admin')}"></label>
+      <button class="btn primary block">${tx('সেভ করে শুরু করো', 'Save and start')}</button>
+      <button type="button" class="btn ghost block" id="setup-out">${tx('অন্য অ্যাকাউন্ট (লগ আউট)', 'Use another account (log out)')}</button>
     </form>
     </div>`;
     const preview = () => {
       const f = $('#f-setup'), name = f.full_name.value.trim(), user = f.username.value.trim(), t = $('#is-teacher').checked;
       $('#su-av').textContent = (name || user || '?').charAt(0).toUpperCase();
-      $('#su-name').textContent = name || 'Your name';
-      $('#su-user').textContent = '@' + (user || 'username') + (!t && f.roll.value.trim() ? ' · Roll ' + f.roll.value.trim() : '');
-      $('#su-role').textContent = t ? 'Teacher' : 'Student'; $('#su-role').classList.toggle('t', t);
+      $('#su-name').textContent = name || tx('তোমার নাম', 'Your name');
+      $('#su-user').textContent = '@' + (user || 'username') + (!t && f.roll.value.trim() ? tx(' · রোল ', ' · Roll ') + f.roll.value.trim() : '');
+      $('#su-role').textContent = t ? tx('শিক্ষক', 'Teacher') : tx('শিক্ষার্থী', 'Student'); $('#su-role').classList.toggle('t', t);
       $('.at-wrap').classList.toggle('ok', f.username.checkValidity() && !!user);
     };
     $('#f-setup').addEventListener('input', preview);
@@ -400,14 +403,14 @@
       e.preventDefault(); const f = new FormData(e.target);
       const teacher = $('#is-teacher').checked;
       const code = teacher ? String(f.get('teacher_code') || '').trim() : '';
-      if (teacher && !code) return toast('Enter the teacher code', 'err');
+      if (teacher && !code) return toast(tx('শিক্ষক কোড দাও', 'Enter the teacher code'), 'err');
       const btn = e.target.querySelector('button.primary'); btn.disabled = true;
       try {
         const res = await rpc('complete_profile', { p_username: String(f.get('username')).trim(), p_full_name: String(f.get('full_name')).trim(),
           p_roll: teacher ? '' : String(f.get('roll') || '').trim(), p_teacher_code: code || null });
-        if (res && res.error === 'wrong_code') { btn.disabled = false; return toast(`Wrong teacher code — ${res.tries_left} tries left`, 'err'); }
-        if (res && res.error === 'too_many_tries') { btn.disabled = false; return toast('Too many wrong codes. Untick "I\'m a teacher" to continue as a student.', 'err'); }
-        wantRole.set(teacher ? 'teacher' : 'student'); me = null; toast('Welcome!', 'ok'); go('#/');
+        if (res && res.error === 'wrong_code') { btn.disabled = false; return toast(tx(`কোড ভুল। আর ${res.tries_left} বার চেষ্টা করা যাবে`, `Wrong teacher code — ${res.tries_left} tries left`), 'err'); }
+        if (res && res.error === 'too_many_tries') { btn.disabled = false; return toast(tx('অনেকবার ভুল কোড দেওয়া হয়েছে। শিক্ষার্থী হিসেবে চালাতে টিকটি তুলে দাও।', `Too many wrong codes. Untick "I'm a teacher" to continue as a student.`), 'err'); }
+        wantRole.set(teacher ? 'teacher' : 'student'); me = null; toast(tx('স্বাগতম!', 'Welcome!'), 'ok'); go('#/');
       } catch (err) { btn.disabled = false; toast(errMsg(err), 'err'); }
     };
   }
@@ -548,50 +551,6 @@
   }
 
   // student dashboard: my question bank practice, per chapter (fills in after the page shows)
-  async function fillStudentPractice() {
-    const [it, pr] = await Promise.all([
-      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic').order('id')),
-      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
-    ]);
-    const el = $('#practice');
-    if (!el || it.error || !(it.data || []).length) return;
-    const P = Object.fromEntries((pr.data || []).map(p => [p.item_id, p]));
-    const chs = {};
-    (it.data || []).forEach(q => {
-      const k = q.subject + '/' + q.chapter_no, c = chs[k] ||= { subject: q.subject, no: q.chapter_no, name: q.chapter_name, n: 0, done: 0, right: 0, saved: 0, topics: {} };
-      c.n++; const p = P[q.id]; if (!p) return;
-      if (p.bookmarked) c.saved++;
-      if (p.picked == null) return;
-      c.done++; if (p.is_correct) c.right++;
-      const t = c.topics[q.topic] ||= [0, 0]; t[0]++; if (p.is_correct) t[1]++;
-    });
-    const list = Object.values(chs);
-    const done = list.reduce((s, c) => s + c.done, 0), right = list.reduce((s, c) => s + c.right, 0), all = list.reduce((s, c) => s + c.n, 0);
-    const link = (c, q = '') => `#/bank/${encodeURIComponent(c.subject)}/${c.no}${q ? '?' + q : ''}`;
-    const weak = c => { const t = Object.entries(c.topics).filter(([, [n]]) => n >= 3).map(([k, [n, r]]) => [k, r / n]).sort((a, b) => a[1] - b[1])[0];
-      return t && t[1] < 0.75 ? t : null; };
-    el.className = 'card practice-card'; el.hidden = false;
-    el.innerHTML = `
-      <div class="row-between pc-head"><div><h2>📚 Question bank practice</h2>
-        <p class="muted sm">${done ? `You have answered <b>${done}</b> of ${all} questions · <b>${Math.round(right / done * 100)}%</b> correct`
-          : 'Board and school exam questions with instant answers. A few a day adds up!'}</p></div>
-        <a class="btn sm" href="#/bank">All chapters</a></div>
-      <div class="pc-list">${list.map(c => { const wrong = c.done - c.right, w = weak(c);
-        const pr = c.n ? c.right / c.n * 100 : 0, pw = c.n ? wrong / c.n * 100 : 0;
-        return `<div class="pc-ch">
-          <div class="pc-ch-top"><div><span class="qb-ch-no">${esc(c.subject)} · Chapter ${c.no}</span><b class="pc-name">${esc(c.name || 'Chapter ' + c.no)}</b></div>
-            <span class="pc-count"><b>${c.done}</b><span class="muted"> / ${c.n}</span></span></div>
-          <div class="pc-bar" role="img" aria-label="${c.right} right, ${wrong} wrong, ${c.n - c.done} not tried">
-            <span class="r" style="width:${pr}%"></span><span class="w" style="width:${pw}%"></span></div>
-          <div class="pc-legend sm"><span><i class="r"></i>${c.right} right</span><span><i class="w"></i>${wrong} wrong</span><span><i></i>${c.n - c.done} not tried</span>${c.saved ? `<span>★ ${c.saved} saved</span>` : ''}</div>
-          ${w ? `<p class="pc-weak sm">Needs work: <b>${esc(w[0])}</b> (${Math.round(w[1] * 100)}% correct) — <a href="${link(c, 'topic=' + encodeURIComponent(w[0]))}">practise this topic</a></p>` : ''}
-          <div class="pc-actions">
-            <a class="btn sm primary" href="${link(c, c.done < c.n ? 'show=new' : '')}">${c.done ? (c.done < c.n ? 'Continue practising' : 'Practise again') : 'Start practising'} →</a>
-            ${wrong ? `<a class="btn sm" href="${link(c, 'show=wrong')}">Review ${wrong} wrong</a>` : ''}
-            ${c.saved ? `<a class="btn sm ghost" href="${link(c, 'show=saved')}">★ Bookmarked</a>` : ''}
-          </div></div>`; }).join('')}</div>`;
-  }
-
   // teacher dashboard: students' question bank practice (fills in after the page shows)
   async function fillBankDash() {
     const [st, act, ch] = await Promise.all([
@@ -1239,7 +1198,7 @@ Marks: 1, 2, 3, 4
       toast(`${bn(total)} answer(s) checked`, 'ok'); route();
     };
     $('#csv').onclick = () => {
-      const head = ['Name', 'Username', 'Roll', 'Score', 'Total', 'Correct', 'Wrong', 'Started', 'Submitted'];
+      const head = ['Name', 'Username', 'Roll', 'Score', 'Total', 'Correct', tx('ভুল', 'Wrong'), 'Started', 'Submitted'];
       const lines = [head, ...rows.map(r => [r.full_name, r.username, r.roll, r.score, r.total, r.correct_count, r.wrong_count, r.started_at, r.submitted_at])]
         .map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','));
       const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
@@ -1276,45 +1235,39 @@ Marks: 1, 2, 3, 4
     const groups = { running: [], open: [], soon: [], done: [], missed: [] };
     exams.forEach(e => groups[stateOf(e)].push(e));
     groups.soon.sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at));
-    const scores = groups.done.map(e => pctOf(att[e.id])).filter(v => v != null);
-    const avg = scores.length ? scores.reduce((s, v) => s + v, 0) / scores.length : null;
-    const best = scores.length ? Math.max(...scores) : null;
-    const todo = groups.running.length + groups.open.length;
-    const hour = new Date().getHours();
-    const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     const firstName = String(me.full_name || me.username || '').split(/\s+/)[0];
     const pctTxt = v => v == null ? '–' : Math.round(v) + '%';
     const grade = v => v == null ? '' : v >= 80 ? 'g-hi' : v >= 50 ? 'g-mid' : 'g-lo';
-    const leftTxt = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min left` : `${m} min left`; };
+    const leftTxt = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? tx(`আর ${Math.floor(m / 60)} ঘণ্টা ${m % 60} মিনিট`, `${Math.floor(m / 60)} h ${m % 60} min left`) : tx(`আর ${m} মিনিট`, `${m} min left`); };
 
     const meta = e => { const c = cnt[e.id] || {};
-      return `<div class="ec-meta"><span><b>${bn(c.n || 0)}</b> questions</span><span><b>${fmtNum(c.total || 0)}</b> marks</span><span><b>${bn(e.duration_minutes)}</b> min</span>
-        ${Number(e.negative_marks) ? `<span class="neg">−${fmtNum(e.negative_marks)} per wrong</span>` : ''}</div>`; };
+      return `<div class="ec-meta"><span><b>${bn(c.n || 0)}</b> ${tx('প্রশ্ন', 'questions')}</span><span><b>${fmtNum(c.total || 0)}</b> ${tx('নম্বর', 'marks')}</span><span><b>${bn(e.duration_minutes)}</b> ${tx('মিনিট', 'min')}</span>
+        ${Number(e.negative_marks) ? `<span class="neg">${tx(`প্রতি ভুলে −${fmtNum(e.negative_marks)}`, `−${fmtNum(e.negative_marks)} per wrong`)}</span>` : ''}</div>`; };
     const card = (e, st) => {
       const a = att[e.id];
       let badge, body = '', action;
       if (st === 'running') {
-        badge = `<span class="st-pill st-running"><span class="dot" aria-hidden="true"></span>In progress</span>`;
-        body = `<p class="sx-time" data-deadline="${esc(a.deadline || '')}">⏱ ${a.deadline ? leftTxt(new Date(a.deadline) - now) : 'Running'}</p>`;
-        action = `<a class="btn primary block-sm" href="#/exam/${e.id}">Continue exam →</a>`;
+        badge = `<span class="st-pill st-running"><span class="dot" aria-hidden="true"></span>${tx('চলছে', 'In progress')}</span>`;
+        body = `<p class="sx-time" data-deadline="${esc(a.deadline || '')}">⏱ ${a.deadline ? leftTxt(new Date(a.deadline) - now) : tx('চলছে', 'Running')}</p>`;
+        action = `<a class="btn primary block-sm" href="#/exam/${e.id}">${tx('পরীক্ষায় ফিরে যাও →', 'Continue exam →')}</a>`;
       } else if (st === 'open') {
-        badge = `<span class="st-pill st-open"><span class="dot" aria-hidden="true"></span>Open now</span>`;
-        body = e.ends_at ? `<p class="muted sm sx-when">Closes ${fmtDate(e.ends_at)}</p>` : '';
-        action = `<button class="btn primary block-sm" data-start="${e.id}">Start exam</button>`;
+        badge = `<span class="st-pill st-open"><span class="dot" aria-hidden="true"></span>${tx('এখন দেওয়া যাবে', 'Open now')}</span>`;
+        body = e.ends_at ? `<p class="muted sm sx-when">${tx('শেষ', 'Closes')} ${fmtDate(e.ends_at)}</p>` : '';
+        action = `<button class="btn primary block-sm" data-start="${e.id}">${tx('পরীক্ষা শুরু করো', 'Start exam')}</button>`;
       } else if (st === 'soon') {
-        badge = `<span class="st-pill st-soon"><span class="dot" aria-hidden="true"></span>Upcoming</span>`;
-        body = `<p class="muted sm sx-when">Opens ${fmtDate(e.starts_at)}</p>`;
-        action = `<span class="muted sm">You can start it when it opens.</span>`;
+        badge = `<span class="st-pill st-soon"><span class="dot" aria-hidden="true"></span>${tx('আসছে', 'Upcoming')}</span>`;
+        body = `<p class="muted sm sx-when">${tx('শুরু', 'Opens')} ${fmtDate(e.starts_at)}</p>`;
+        action = `<span class="muted sm">${tx('সময় হলে শুরু করতে পারবে।', 'You can start it when it opens.')}</span>`;
       } else if (st === 'done') {
         const v = pctOf(a);
-        badge = `<span class="st-pill st-done">✓ Submitted</span>`;
+        badge = `<span class="st-pill st-done">${tx('✓ জমা হয়েছে', '✓ Submitted')}</span>`;
         body = `<div class="sx-score ${grade(v)}"><div class="ring" style="--p:${v == null ? 0 : Math.max(0, Math.min(100, v)).toFixed(1)}"><span>${pctTxt(v)}</span></div>
           <div><div class="big">${fmtNum(a.score)} <span class="muted">/ ${fmtNum(a.total)}</span></div>
-          <div class="muted sm">Submitted ${fmtDate(a.submitted_at)}</div></div></div>`;
-        action = `<a class="btn block-sm" href="#/result/${e.id}">View result</a>`;
+          <div class="muted sm">${tx('জমা', 'Submitted')} ${fmtDate(a.submitted_at)}</div></div></div>`;
+        action = `<a class="btn block-sm" href="#/result/${e.id}">${tx('ফলাফল দেখো', 'View result')}</a>`;
       } else {
-        badge = `<span class="st-pill st-closed"><span class="dot" aria-hidden="true"></span>Closed</span>`;
-        body = `<p class="muted sm sx-when">Closed ${fmtDate(e.ends_at)} — not taken</p>`;
+        badge = `<span class="st-pill st-closed"><span class="dot" aria-hidden="true"></span>${tx('বন্ধ', 'Closed')}</span>`;
+        body = `<p class="muted sm sx-when">${tx('শেষ', 'Closed')} ${fmtDate(e.ends_at)}</p>`;
         action = '';
       }
       return `<article class="card exam-card sx-card st-${st}">
@@ -1330,54 +1283,28 @@ Marks: 1, 2, 3, 4
         <div class="dash-bar"><h2>${title} <span class="count">${bn(list.length)}</span></h2>${note}</div>
         <div class="grid exam-grid">${list.map(e => card(e, st)).join('')}</div></section>` : '';
 
+    const past = groups.done.length + groups.missed.length;
     app.innerHTML = `
-      <section class="dash-hero">${Cute.sparkles(6)}
-        <div class="hero-main">${Cute.buddy(groups.running.length ? 'think' : todo ? 'wave' : exams.length ? 'happy' : 'sleep',
-          groups.running.length ? 'Your exam is still running! ⏱' : todo ? 'Good luck! 🍀' : exams.length ? 'Great job keeping up! ✨' : 'Zzz… no exams yet', 84, 'quiet hero-pip')}<div>
-          <p class="muted sm dash-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1>${greet}${firstName ? ', ' + esc(firstName) : ''}</h1>
-          <p class="muted">${groups.running.length ? 'You have an exam in progress — the clock is still running.'
-            : todo ? `${bn(todo)} exam${todo > 1 ? 's are' : ' is'} waiting for you. Good luck!`
-            : groups.soon.length ? 'No exams open right now. Check the upcoming ones below.'
-            : exams.length ? 'You\'re all caught up.' : 'No exams yet. Your teacher will publish them here.'}</p>
-        </div></div>
-        <div class="sx-hero-side">${me.roll ? `<div class="roll-chip"><span class="muted sm">Roll</span><b>${esc(me.roll)}</b></div>` : ''}
-          <a class="btn primary" href="#/bank">📚 Practise questions</a></div>
-      </section>
-
-      <section class="dash-stats">
-        <div class="tile ${todo ? 'tile-accent' : ''}"><div class="ic" aria-hidden="true">📝</div><div><div class="v">${bn(todo)}</div><div class="k">To do</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">📅</div><div><div class="v">${bn(groups.soon.length)}</div><div class="k">Upcoming</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">✅</div><div><div class="v">${bn(groups.done.length)}</div><div class="k">Completed</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
-      </section>
-
+      <header class="st-hello"><h1>${tx('হ্যালো', 'Hello')}${firstName ? ', ' + esc(firstName) : ''}!</h1><div id="td-count"></div></header>
+      ${section(tx('পরীক্ষা চলছে', 'Exam running'), groups.running, 'running')}
+      <div id="today"><section class="st-next st-wait" aria-hidden="true"></section></div>
       <section id="daily" hidden></section>
-      <section id="home-extra"></section>
-      ${resumeCard()}
-      <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
-        <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a>
-        <a class="card pt-mode" href="#/cards"><span class="pt-ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><small id="fc-due">Remember ক, খ, words and formulas.</small></span></a></div>
-
-      <section id="practice" hidden></section>
-
-      ${groups.done.length ? `<section class="card progress-card" id="progress"><h2>Your progress</h2><p class="muted sm">Loading…</p></section>` : ''}
-
-      ${section('Continue', groups.running, 'running')}
-      ${section('Open now', groups.open, 'open')}
-      ${section('Upcoming', groups.soon, 'soon')}
-      ${section('Completed', groups.done, 'done')}
-      ${section('Missed', groups.missed, 'missed')}
-      ${exams.length ? '' : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 96)}</div><h3>No exams yet</h3>
-        <p class="muted">When your teacher publishes an exam, it will show up here.</p></div>`}`;
+      ${section(tx('শিক্ষকের পরীক্ষা', 'Exams from your teacher'), groups.open, 'open')}
+      ${section(tx('সামনের পরীক্ষা', 'Coming exams'), groups.soon, 'soon')}
+      ${past ? `<details class="st-past" id="past"><summary>${tx('আগের পরীক্ষা', 'Past exams')} <span class="count">${past}</span></summary>
+        ${groups.done.length ? `<section class="card progress-card" id="progress"><p class="muted sm">${tx('আসছে…', 'Loading…')}</p></section>` : ''}
+        ${section(tx('শেষ হয়েছে', 'Completed'), groups.done, 'done')}${section(tx('দেওয়া হয়নি', 'Missed'), groups.missed, 'missed')}</details>` : ''}`;
+    window.scrollTo(0, 0);
 
     $$('[data-start]').forEach(b => b.onclick = async () => {
       const e = exams.find(x => x.id === b.dataset.start);
-      if (!(await ask(`Time: ${bn(e.duration_minutes)} minutes.\nThe timer can't be paused once started; the exam submits itself when time runs out.`, { title: `Start "${e.title}"?`, ok: 'Start exam' }))) return;
+      if (!(await ask(tx(`সময়: ${bn(e.duration_minutes)} মিনিট।\nশুরু করলে ঘড়ি থামানো যাবে না। সময় শেষ হলে নিজে থেকেই জমা হবে।`, `Time: ${bn(e.duration_minutes)} minutes.\nThe timer can't be paused once started; the exam submits itself when time runs out.`), { title: tx(`"${e.title}" শুরু করবে?`, `Start "${e.title}"?`), ok: tx('শুরু করো', 'Start exam') }))) return;
       location.hash = '#/exam/' + e.id;
     });
     // progress graph: % in each finished exam, in the order taken, with the class average
-    if ($('#progress')) (async () => {
+    if (past) $('#past').ontoggle = async () => {   // drawn when opened, because a closed box has no width
+      if (!$('#progress') || !$('#past').open || $('#progress').dataset.drawn) return;
+      $('#progress').dataset.drawn = 1;
       let rows;
       try { rows = await rpc('my_progress'); }
       catch (e) {   // older database: use my own scores only
@@ -1390,21 +1317,19 @@ Marks: 1, 2, 3, 4
         avg: r.class_avg_pct == null || r.class_n < 2 ? null : Number(r.class_avg_pct), score: `${fmtNum(r.score)} / ${fmtNum(r.total)}` }));
       const last = pts[pts.length - 1], prev = pts[pts.length - 2];
       const diff = last && prev && last.you != null && prev.you != null ? Math.round(last.you - prev.you) : null;
-      box.innerHTML = `<div class="row-between"><h2>Your progress</h2>
-          ${diff == null ? '' : `<span class="trend ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff > 0 ? '▲ ' + diff : diff < 0 ? '▼ ' + -diff : '● 0'} points since your previous exam</span>`}</div>
-        ${pts.length > 1 ? `<div id="progress-chart"></div><p class="muted sm">Exams in the order you took them. Tap or hover a point for details.</p>`
-          : `<p class="muted">Your first result is in: <b>${Charts.pct(last && last.you)}</b>. Take more exams to see your progress over time.</p>`}
-        <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
-          <thead><tr><th>#</th><th>Exam</th><th>Date</th><th>Score</th><th>You</th><th>Class avg</th></tr></thead>
+      box.innerHTML = `<div class="row-between"><h2>${tx('তোমার অগ্রগতি', 'Your progress')}</h2>
+          ${diff == null ? '' : `<span class="trend ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff > 0 ? '▲ ' + diff : diff < 0 ? '▼ ' + -diff : '● 0'} ${tx('আগের পরীক্ষার তুলনায়', 'points since your previous exam')}</span>`}</div>
+        ${pts.length > 1 ? `<div id="progress-chart"></div><p class="muted sm">${tx('যে ক্রমে পরীক্ষা দিয়েছ। বিস্তারিত দেখতে বিন্দুতে চাপো।', 'Exams in the order you took them. Tap or hover a point for details.')}</p>`
+          : `<p class="muted">${tx('প্রথম ফল', 'Your first result is in')}: <b>${Charts.pct(last && last.you)}</b></p>`}
+        <details class="table-view"><summary>${tx('টেবিলে দেখো', 'Show as table')}</summary><div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>${tx('পরীক্ষা', 'Exam')}</th><th>${tx('তারিখ', 'Date')}</th><th>${tx('নম্বর', 'Score')}</th><th>${tx('তুমি', tx('তুমি', 'You'))}</th><th>${tx('ক্লাসের গড়', 'Class avg')}</th></tr></thead>
           <tbody>${pts.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.label)}</td><td>${esc(p.date)}</td><td>${esc(p.score)}</td><td><b>${Charts.pct(p.you)}</b></td><td>${Charts.pct(p.avg)}</td></tr>`).join('')}</tbody>
         </table></div></details>`;
       if (pts.length > 1) Charts.line($('#progress-chart'), pts);
-    })();
+    };
 
-    fillDaily();
-    Pub.fillHome();
-    fillCardsDue();
-    fillStudentPractice();
+    Student.fillToday();
+    Student.fillGoal();
 
     // keep "x min left" on running exams up to date
     if ($('[data-deadline]')) {
@@ -1412,7 +1337,7 @@ Marks: 1, 2, 3, 4
       timerHandle = setInterval(() => $$('[data-deadline]').forEach(el => {
         if (!el.dataset.deadline) return;
         const ms = new Date(el.dataset.deadline) - Date.now();
-        el.textContent = ms > 0 ? '⏱ ' + leftTxt(ms) : '⏱ Time is up — open it to see your result';
+        el.textContent = ms > 0 ? '⏱ ' + leftTxt(ms) : tx('⏱ সময় শেষ। ফল দেখতে খোলো', '⏱ Time is up — open it to see your result');
       }), 15000);
     }
   }
@@ -1445,21 +1370,21 @@ Marks: 1, 2, 3, 4
           <div class="xm-titlebox">
             <div class="xm-title">${esc(exam.title)}</div>
             <div class="xm-prog"><div class="xm-progbar"><span class="js-fill"></span></div>
-              <span class="sm"><b class="js-answered">0</b><span class="muted"> / ${bn(N)} answered</span></span></div>
+              <span class="sm"><b class="js-answered">0</b><span class="muted"> / ${bn(N)} ${tx('উত্তর', 'answered')}</span></span></div>
           </div>
           <div class="timer" id="timer" role="timer">--:--</div>
-          <button class="btn primary" id="submit">Submit</button>
+          <button class="btn primary" id="submit">${tx('জমা দাও', tx('জমা দাও', 'Submit'))}</button>
           <div class="xm-timebar" aria-hidden="true"><span id="timefill"></span></div>
         </header>
         <div class="xm-layout">
           <aside class="xm-side">
             <div class="xm-panel">
-              <div class="xm-panel-h"><b>Questions</b><span class="muted sm">Tap a number to jump</span></div>
+              <div class="xm-panel-h"><b>${tx('প্রশ্ন', 'Questions')}</b><span class="muted sm">${tx('নম্বরে চাপো', 'Tap a number to jump')}</span></div>
               <div class="xm-nav" id="nav">${qs.map((q, i) => `<button type="button" data-nav="${q.id}" data-i="${i}" aria-label="Question ${i + 1}">${bn(i + 1)}</button>`).join('')}</div>
-              <div class="xm-legend"><span><i class="lg done"></i>Answered</span><span><i class="lg flag"></i>Flagged</span><span><i class="lg"></i>Not yet</span></div>
+              <div class="xm-legend"><span><i class="lg done"></i>${tx('উত্তর দেওয়া', 'Answered')}</span><span><i class="lg flag"></i>${tx('চিহ্ন দেওয়া', tx('চিহ্ন দেওয়া', 'Flagged'))}</span><span><i class="lg"></i>${tx('বাকি', 'Not yet')}</span></div>
               <div class="xm-jump">
-                <button type="button" class="btn sm" id="next-empty">Next unanswered ↓ <span class="js-left muted"></span></button>
-                <button type="button" class="btn sm ghost" id="next-flag" hidden>Next flagged ⚑</button>
+                <button type="button" class="btn sm" id="next-empty">${tx('পরের খালি প্রশ্ন', 'Next unanswered')} ↓ <span class="js-left muted"></span></button>
+                <button type="button" class="btn sm ghost" id="next-flag" hidden>${tx('পরের চিহ্ন', 'Next flagged')} ⚑</button>
               </div>
             </div>
           </aside>
@@ -1467,10 +1392,10 @@ Marks: 1, 2, 3, 4
             <article class="card q-card xq" id="q-${i}" data-q="${q.id}">
               <div class="xq-head">
                 <span class="xq-num">${bn(i + 1)}</span>
-                <span class="xq-of muted sm">Question ${bn(i + 1)} of ${bn(N)}</span>
+                <span class="xq-of muted sm">${tx(`প্রশ্ন ${i + 1} / ${N}`, `Question ${i + 1} of ${N}`)}</span>
                 ${q.qtype !== 'mcq' ? `<span class="pill">${TYPE_NAME[q.qtype]}</span>` : ''}
-                <span class="xq-marks">${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'}</span>
-                <button type="button" class="xq-flag" data-flag="${q.id}" aria-pressed="${flags[q.id] ? 'true' : 'false'}" title="Flag this question to come back to it">⚑ <span>${flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
+                <span class="xq-marks">${tx(`${fmtNum(q.marks)} নম্বর`, `${fmtNum(q.marks)} mark${Number(q.marks) === 1 ? '' : 's'}`)}</span>
+                <button type="button" class="xq-flag" data-flag="${q.id}" aria-pressed="${flags[q.id] ? 'true' : 'false'}" title="${tx('পরে দেখার জন্য চিহ্ন দাও', 'Flag this question to come back to it')}">⚑ <span>${flags[q.id] ? tx('চিহ্ন দেওয়া', 'Flagged') : tx('চিহ্ন দাও', 'Flag')}</span></button>
               </div>
               <div class="rich xq-body">${renderRich(q.body)}</div>
               ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
@@ -1478,22 +1403,22 @@ Marks: 1, 2, 3, 4
               ${isPhotoQ(q) ? `
               <div class="upload-box">
                 <div class="thumbs" id="th-${q.id}"></div>
-                <label class="btn upload-btn">📷 Take / upload a photo of your answer
+                <label class="btn upload-btn">📷 ${tx('উত্তরের ছবি তোলো বা দাও', 'Take / upload a photo of your answer')}
                   <input type="file" accept="image/*" multiple data-up="${q.id}" hidden></label>
-                <div class="muted sm">${q.qtype === 'cq' ? 'Write answers to all parts (ক, খ, গ, ঘ) on paper, then' : 'Write your answer on paper, then'} take a photo in good light. Several pages? Add several photos (up to ${bn(maxPhotos(q))}).</div>
+                <div class="muted sm">${tx(`${q.qtype === 'cq' ? 'ক, খ, গ, ঘ সব অংশের উত্তর' : 'উত্তরটি'} খাতায় লিখে আলোতে ছবি তোলো। একাধিক পাতা হলে একাধিক ছবি দাও (সর্বোচ্চ ${maxPhotos(q)}টি)।`, `${q.qtype === 'cq' ? 'Write answers to all parts (ক, খ, গ, ঘ) on paper, then' : 'Write your answer on paper, then'} take a photo in good light. Several pages? Add several photos (up to ${maxPhotos(q)}).`)}</div>
               </div>
               <div class="q-foot"><span></span><span class="saved" id="s-${q.id}"></span></div>` : `
               <div class="choices">${q.options.map((o, k) => `
                 <label class="choice"><input type="radio" name="q-${q.id}" value="${k}" ${answers[q.id] === k ? 'checked' : ''}>
                   <span class="lbl">${OPT_LABELS[k]}</span><span class="txt">${renderRich(o, true)}</span><span class="tick" aria-hidden="true">✓</span></label>`).join('')}
               </div>
-              <div class="q-foot"><button class="btn sm ghost" data-clear="${q.id}">Clear answer</button><span class="saved" id="s-${q.id}"></span></div>`}
+              <div class="q-foot"><button class="btn sm ghost" data-clear="${q.id}">${tx('উত্তর মুছো', 'Clear answer')}</button><span class="saved" id="s-${q.id}"></span></div>`}
             </article>`).join('')}
             <div class="card xm-end">
-              <div class="empty-pip">${Cute.buddy('happy', 'You can do it! 💪', 84, 'quiet')}</div>
-              <h3>End of the exam</h3>
+              <div class="empty-pip">${Cute.buddy('happy', tx('তুমি পারবে! 💪', 'You can do it! 💪'), 84, 'quiet')}</div>
+              <h3>${tx('পরীক্ষা শেষ', 'End of the exam')}</h3>
               <p class="muted js-endtxt"></p>
-              <button class="btn primary lg" id="submit2">Submit exam</button>
+              <button class="btn primary lg" id="submit2">${tx('পরীক্ষা জমা দাও', 'Submit exam')}</button>
             </div>
           </div>
         </div>
@@ -1501,14 +1426,14 @@ Marks: 1, 2, 3, 4
     const saveFlags = () => { try { localStorage.setItem(flagKey, JSON.stringify(flags)); } catch (e) { /* private mode */ } };
     $$('[data-flag]').forEach(b => b.onclick = () => {
       const id = b.dataset.flag; flags[id] = !flags[id]; if (!flags[id]) delete flags[id]; saveFlags();
-      b.setAttribute('aria-pressed', flags[id] ? 'true' : 'false'); b.querySelector('span').textContent = flags[id] ? 'Flagged' : 'Flag';
+      b.setAttribute('aria-pressed', flags[id] ? 'true' : 'false'); b.querySelector('span').textContent = flags[id] ? tx('চিহ্ন দেওয়া', 'Flagged') : tx('চিহ্ন দাও', 'Flag');
       refreshCount();
     });
     $$('[data-nav]').forEach(b => b.onclick = () => $('#q-' + b.dataset.i).scrollIntoView({ behavior: 'smooth', block: 'start' }));
     const jumpNext = test => {   // the next matching question after the one on screen, wrapping round
       const here = Math.max(0, $$('[data-nav]').findIndex(b => b.classList.contains('here')));
       for (let k = 1; k <= N; k++) { const i = (here + k) % N; if (test(qs[i])) { $('#q-' + i).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
-      toast('None left', 'ok');
+      toast(tx('আর বাকি নেই', 'None left'), 'ok');
     };
     $('#next-empty').onclick = () => jumpNext(q => !isAnswered(q));
     $('#next-flag').onclick = () => jumpNext(q => !!flags[q.id]);
@@ -1524,7 +1449,7 @@ Marks: 1, 2, 3, 4
     const refreshCount = () => {
       const n = countAnswered(), left = N - n, nf = Object.keys(flags).length;
       $$('.js-answered').forEach(el => (el.textContent = bn(n)));
-      $$('.js-left').forEach(el => (el.textContent = left ? `· ${left} left` : ''));
+      $$('.js-left').forEach(el => (el.textContent = left ? tx(`· ${left}টি বাকি`, `· ${left} left`) : ''));
       if ($('#next-empty')) $('#next-empty').disabled = !left;
       if ($('#next-flag')) $('#next-flag').hidden = !nf;
       $$('.js-fill').forEach(el => (el.style.width = (N ? n / N * 100 : 0) + '%'));
@@ -1534,13 +1459,13 @@ Marks: 1, 2, 3, 4
       });
       $$('.xq').forEach(c => c.classList.toggle('answered', isAnswered(qs.find(q => q.id === c.dataset.q))));
       const end = $('.js-endtxt');
-      if (end) end.textContent = (left ? `You have answered ${n} of ${N}. ${left} question${left > 1 ? 's are' : ' is'} still empty.` : `All ${N} questions answered.`)
-        + (nf ? ` ${nf} flagged for review.` : '') + ' Check your answers, then submit.';
+      if (end) end.textContent = (left ? tx(`${left}টি প্রশ্ন এখনো খালি।`, `You have answered ${n} of ${N}. ${left} question${left > 1 ? 's are' : ' is'} still empty.`) : tx(`${N}টি প্রশ্নেরই উত্তর দিয়েছ।`, `All ${N} questions answered.`))
+        + (nf ? tx(` ${nf}টিতে চিহ্ন দেওয়া আছে।`, ` ${nf} flagged for review.`) : '') + tx(' উত্তরগুলো দেখে জমা দাও।', ' Check your answers, then submit.');
     };
     const drawThumbs = qid => {
       const box = $('#th-' + qid); if (!box) return;
       box.innerHTML = (photos[qid] || []).map((p, i) => `<div class="thumb"><a href="${esc(photoUrls[p] || '#')}" target="_blank"><img src="${esc(photoUrls[p] || '')}" alt=""></a>
-        <button type="button" class="btn sm danger" data-rmphoto="${qid}" data-i="${i}" title="Remove photo">✕</button></div>`).join('');
+        <button type="button" class="btn sm danger" data-rmphoto="${qid}" data-i="${i}" title="${tx('ছবি সরাও', 'Remove photo')}">✕</button></div>`).join('');
       $$(`[data-rmphoto="${qid}"]`, box).forEach(b => b.onclick = async () => {
         if (finished) return;
         const next = photos[qid].filter((_, i) => i !== +b.dataset.i);
@@ -1548,11 +1473,11 @@ Marks: 1, 2, 3, 4
       });
     };
     async function savePhotos(qid, list) {
-      const s = $('#s-' + qid); s.textContent = 'Saving…'; s.className = 'saved';
+      const s = $('#s-' + qid); s.textContent = tx('সেভ হচ্ছে…', 'Saving…'); s.className = 'saved';
       try {
         await rpc('save_written_answer', { p_attempt: attemptId, p_question: qid, p_paths: list });
         photos[qid] = list; drawThumbs(qid); refreshCount();
-        s.textContent = list.length ? `✓ ${bn(list.length)} photo(s) saved` : 'No photos'; s.className = list.length ? 'saved ok' : 'saved';
+        s.textContent = list.length ? tx(`✓ ${list.length}টি ছবি সেভ হয়েছে`, `✓ ${list.length} photo(s) saved`) : tx('কোনো ছবি নেই', 'No photos'); s.className = list.length ? 'saved ok' : 'saved';
       } catch (e) {
         s.textContent = '✕ ' + errMsg(e); s.className = 'saved err';
         if (/Time is over|already submitted/.test(e.message)) finish(true);
@@ -1566,8 +1491,8 @@ Marks: 1, 2, 3, 4
       const list = [...(photos[qid] || [])];
       const limit = maxPhotos(qs.find(q => q.id === qid));
       for (const f of files) {
-        if (list.length >= limit) { toast(`Up to ${bn(limit)} photos`, 'err'); break; }
-        s.textContent = 'Uploading photo…'; s.className = 'saved';
+        if (list.length >= limit) { toast(tx(`সর্বোচ্চ ${bn(limit)}টি ছবি`, `Up to ${bn(limit)} photos`), 'err'); break; }
+        s.textContent = tx('ছবি আপলোড হচ্ছে…', 'Uploading photo…'); s.className = 'saved';
         try {
           const c = await loadImageToCanvas(f, 1600);
           const blob = await canvasToBlob(c, 'image/jpeg', 0.8);
@@ -1583,10 +1508,10 @@ Marks: 1, 2, 3, 4
     refreshCount();
 
     async function save(qid, val) {
-      const s = $('#s-' + qid); s.textContent = 'Saving…'; s.className = 'saved';
+      const s = $('#s-' + qid); s.textContent = tx('সেভ হচ্ছে…', 'Saving…'); s.className = 'saved';
       try {
         await rpc('save_answer', { p_attempt: attemptId, p_question: qid, p_selected: val });
-        s.textContent = '✓ Saved'; s.className = 'saved ok';
+        s.textContent = tx('✓ সেভ হয়েছে', '✓ Saved'); s.className = 'saved ok';
       } catch (e) {
         s.textContent = '✕ ' + errMsg(e); s.className = 'saved err';
         if (/Time is over|already submitted/.test(e.message)) finish(true);
@@ -1607,14 +1532,14 @@ Marks: 1, 2, 3, 4
       if (finished) return; finished = true; stopTimer();
       window.onbeforeunload = null;
       $$('.choice input, [data-up]').forEach(i => (i.disabled = true));
-      if (auto) toast('Time is up! Submitting…', 'err');
+      if (auto) toast(tx('সময় শেষ! জমা হচ্ছে…', 'Time is up! Submitting…'), 'err');
       try { await rpc('submit_attempt', { p_attempt: attemptId }); } catch (e) { /* server will auto-finalize */ }
       location.hash = '#/result/' + examId;
     }
     const askSubmit = async () => {
       const left = qs.length - countAnswered();
-      if (await ask(left ? `${bn(left)} question(s) not answered yet.` : 'You can\'t change your answers after submitting.',
-                    { title: left ? 'Submit anyway?' : 'Submit the exam?', ok: 'Submit' })) finish(false);
+      if (await ask(left ? tx(`${bn(left)}টি প্রশ্নের উত্তর দেওয়া হয়নি।`, `${bn(left)} question(s) not answered yet.`) : tx('জমা দেওয়ার পর উত্তর বদলানো যাবে না।', `You can't change your answers after submitting.`),
+                    { title: left ? tx('তবুও জমা দেবে?', 'Submit anyway?') : tx('পরীক্ষা জমা দেবে?', 'Submit the exam?'), ok: tx('জমা দাও', 'Submit') })) finish(false);
     };
     $('#submit').onclick = askSubmit; $('#submit2').onclick = askSubmit;
     window.onbeforeunload = () => 'Exam in progress';
@@ -1635,18 +1560,18 @@ Marks: 1, 2, 3, 4
   // one MCQ with the student's answer and the right answer marked (exam results and practice tests)
   const mcqReview = (q, i, you, st) => {
     const status = st || (q.selected == null ? 'skip' : (q.selected === q.correct ? 'right' : 'wrong'));
-    const tag = { right: '✓ Right', wrong: '✕ Wrong', skip: '— Not answered' }[status];
+    const tag = { right: tx('✓ ঠিক', '✓ Right'), wrong: tx('✕ ভুল', '✕ Wrong'), skip: tx('— উত্তর দাওনি', tx('— উত্তর দাওনি', '— Not answered')) }[status];
     return `<article class="card q-card rv res-${status}" data-st="${status}">
-      <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
+      <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span>${q.topic ? `<span class="pill topic">${esc(topicOf(q.topic))}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
       <div class="rich">${renderRich(q.body)}</div>
       ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
       <div class="qb-opts rv-opts">${q.options.map((o, k) => {
         const cls = k === q.correct ? 'right' : (k === q.selected ? 'wrong' : 'dim');
-        const note = k === q.correct ? (k === q.selected ? `${you} ✓` : 'Correct answer') : (k === q.selected ? you : '');
+        const note = k === q.correct ? (k === q.selected ? `${you} ✓` : tx('ঠিক উত্তর', 'Correct answer')) : (k === q.selected ? you : '');
         return `<div class="qb-opt ${cls}"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="qb-otext">${renderRich(o, true)}${note ? `<small class="rv-note">${note}</small>` : ''}</span>
           ${cls === 'right' ? '<span class="qb-mark" aria-label="correct">✓</span>' : cls === 'wrong' ? '<span class="qb-mark" aria-label="wrong">✕</span>' : ''}</div>`;
       }).join('')}</div>
-      ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
+      ${q.explanation ? `<div class="explain"><b>${tx('ব্যাখ্যা', 'Explanation')}:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
     </article>`;
   };
 
@@ -1657,29 +1582,29 @@ Marks: 1, 2, 3, 4
     const qsList = r.questions || [];
     const skipped = qsList.filter(q => isPhotoQ(q) ? !(q.answer_images || []).length : q.selected == null).length;
     const urls = await signedUrls(qsList.flatMap(q => q.answer_images || []));
-    const you = isT ? 'Student\'s answer' : 'Your answer';
+    const you = isT ? 'Student\'s answer' : tx('তোমার উত্তর', 'Your answer');
 
     const writtenCard = (q, i) => {
       const imgs = q.answer_images || [];
       const awarded = q.teacher_marks != null ? q.teacher_marks : q.auto_marks;
       let status, tag;
-      if (!imgs.length) { status = 'skip'; tag = '— Not answered'; }
-      else if (q.teacher_marks == null && q.qtype !== 'written') { status = 'pending'; tag = '⏳ Teacher will mark'; }
-      else if (q.teacher_marks == null && q.check_status !== 'done') { status = 'pending'; tag = q.check_status === 'error' ? '⚠ Check failed' : '⏳ Being checked'; }
+      if (!imgs.length) { status = 'skip'; tag = tx('— উত্তর দাওনি', '— Not answered'); }
+      else if (q.teacher_marks == null && q.qtype !== 'written') { status = 'pending'; tag = tx('⏳ শিক্ষক দেখবেন', '⏳ Teacher will mark'); }
+      else if (q.teacher_marks == null && q.check_status !== 'done') { status = 'pending'; tag = q.check_status === 'error' ? tx('⚠ যাচাই হয়নি', '⚠ Check failed') : tx('⏳ দেখা হচ্ছে', '⏳ Being checked'); }
       else if (Number(awarded) >= Number(q.marks)) { status = 'right'; tag = `✓ ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
-      else if (Number(awarded) > 0) { status = 'partial'; tag = `Partial · ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
+      else if (Number(awarded) > 0) { status = 'partial'; tag = tx('আংশিক', 'Partial') + ` · ${fmtNum(awarded)}/${fmtNum(q.marks)}`; }
       else { status = 'wrong'; tag = `✕ 0/${fmtNum(q.marks)}`; }
       return `<div class="card q-card rv res-${status}" data-st="${status}">
-        <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span><span class="pill">${TYPE_SHORT[q.qtype]}</span>${q.topic ? `<span class="pill topic">${esc(q.topic)}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
+        <div class="rv-head"><span class="rv-num">${bn(i + 1)}</span><span class="pill">${TYPE_SHORT[q.qtype]}</span>${q.topic ? `<span class="pill topic">${esc(topicOf(q.topic))}</span>` : ''}<span class="tag ${status}">${tag}</span></div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}
         ${q.qtype === 'cq' ? cqParts(q, { answers: q.part_answers || [], given: q.part_given || (imgs.length ? [] : null) }) : ''}
         ${imgs.length ? `<div class="label">${you}:</div><div class="thumbs big">${imgs.map(p =>
           `<a href="${esc(urls[p] || '#')}" target="_blank"><img src="${esc(urls[p] || '')}" alt=""></a>`).join('')}</div>` : ''}
-        ${q.auto_feedback ? `<div class="explain check-fb"><b>${q.check_status === 'error' ? '⚠' : 'Check'}${q.auto_marks != null ? ` (${fmtNum(q.auto_marks)}/${fmtNum(q.marks)})` : ''}:</b> ${renderRich(q.auto_feedback, true)}</div>` : ''}
-        ${q.teacher_marks != null ? `<div class="explain"><b>Teacher's marks: ${fmtNum(q.teacher_marks)}/${fmtNum(q.marks)}</b></div>` : ''}
-        ${q.model_answer && q.qtype !== 'cq' ? `<details class="explain"><summary><b>Reference answer</b></summary><div class="rich">${renderAnswer(q.model_answer)}</div></details>` : ''}
-        ${q.explanation ? `<div class="explain"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
+        ${q.auto_feedback ? `<div class="explain check-fb"><b>${q.check_status === 'error' ? '⚠' : tx('যাচাই', 'Check')}${q.auto_marks != null ? ` (${fmtNum(q.auto_marks)}/${fmtNum(q.marks)})` : ''}:</b> ${renderRich(q.auto_feedback, true)}</div>` : ''}
+        ${q.teacher_marks != null ? `<div class="explain"><b>${tx('শিক্ষকের নম্বর', "Teacher's marks")}: ${fmtNum(q.teacher_marks)}/${fmtNum(q.marks)}</b></div>` : ''}
+        ${q.model_answer && q.qtype !== 'cq' ? `<details class="explain"><summary><b>${tx('নমুনা উত্তর', 'Reference answer')}</b></summary><div class="rich">${renderAnswer(q.model_answer)}</div></details>` : ''}
+        ${q.explanation ? `<div class="explain"><b>${tx('ব্যাখ্যা', 'Explanation')}:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
         ${isT && imgs.length && q.qtype === 'cq' ? `<div class="override">Marks per part:
           ${(q.part_max || []).map((mx, k) => `<span class="part-in-wrap">${OPT_LABELS[k]} <input type="number" min="0" max="${mx}" step="0.5" value="${(q.part_given || [])[k] ?? ''}" data-cqov="${q.id}"> /${fmtNum(mx)}</span>`).join('')}
           <button class="btn sm" data-cqsave="${q.id}">Save</button></div>` : ''}
@@ -1691,52 +1616,52 @@ Marks: 1, 2, 3, 4
     };
     const mcqCard = (q, i) => mcqReview(q, i, you);
 
-    const gr = pct >= 80 ? ['hi', 'Excellent! 🌟'] : pct >= 60 ? ['mid', 'Good work 👍'] : pct >= 40 ? ['mid', 'Keep going 💪'] : ['lo', 'Keep practising 📚'];
+    const gr = pct >= 80 ? ['hi', tx('দারুণ! 🌟', 'Excellent! 🌟')] : pct >= 60 ? ['mid', tx('ভালো হয়েছে 👍', 'Good work 👍')] : pct >= 40 ? ['mid', tx('চালিয়ে যাও 💪', 'Keep going 💪')] : ['lo', tx('আরও অনুশীলন করো 📚', 'Keep practising 📚')];
     const mins = r.started_at && r.submitted_at ? Math.max(0, Math.round((new Date(r.submitted_at) - new Date(r.started_at)) / 60000)) : null;
-    const taken = mins == null ? '' : mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
+    const taken = mins == null ? '' : mins >= 60 ? tx(`${Math.floor(mins / 60)} ঘণ্টা ${mins % 60} মিনিট`, `${Math.floor(mins / 60)} h ${mins % 60} min`) : tx(`${mins} মিনিট`, `${mins} min`);
     const tried = Number(r.correct || 0) + Number(r.wrong || 0);
     const statusOf = q => (q.qtype === 'mcq' || !isPhotoQ(q)) ? (q.selected == null ? 'skip' : q.selected === q.correct ? 'right' : 'wrong')
       : (/res-(\w+)/.exec(writtenCard(q, 0)) || [])[1];
     const sts = r.exam.show_answers ? qsList.map(statusOf) : [];
     const nOf = (...k) => sts.filter(x => k.includes(x)).length;
-    const filters = [['all', 'All', sts.length], ['wrong', 'Wrong', nOf('wrong', 'partial')], ['right', 'Right', nOf('right')],
-      ['skip', 'Not answered', nOf('skip')], ['pending', 'To be marked', nOf('pending')]].filter(([k, , n]) => k === 'all' || n);
+    const filters = [['all', tx('সব', 'All'), sts.length], ['wrong', tx('ভুল', 'Wrong'), nOf('wrong', 'partial')], ['right', tx('ঠিক', 'Right'), nOf('right')],
+      ['skip', tx('উত্তর দাওনি', 'Not answered'), nOf('skip')], ['pending', tx('দেখা বাকি', 'To be marked'), nOf('pending')]].filter(([k, , n]) => k === 'all' || n);
 
     app.innerHTML = `
-      <p class="rs-back back-row"><a class="back" href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : 'Dashboard'}</a></p>
+      <p class="rs-back back-row"><a class="back" href="${isT ? '#/t/results/' + examId : '#/'}">← ${isT ? 'All results' : tx('হোম', 'Dashboard')}</a></p>
       <section class="card rs-hero g-${gr[0]}">${Cute.sparkles(gr[0] === 'hi' ? 9 : 5)}
         <div class="rs-ring"><div class="ring" style="--p:${Math.max(0, Math.min(100, pct))}"><span><b>${bn(pct)}%</b><small>${fmtNum(r.score)} / ${fmtNum(r.total)}</small></span></div></div>
         <div class="rs-info">
           <p class="rs-msg">${isT ? 'Result' : gr[1]}</p>
           <h1>${esc(r.exam.title)}</h1>
-          <p class="muted">${esc(r.student?.full_name || '')}${r.student?.roll ? ' · Roll ' + esc(r.student.roll) : ''}</p>
-          <div class="rs-meta"><span>📅 ${fmtDate(r.submitted_at)}</span>${taken ? `<span>⏱ ${taken}</span>` : ''}<span>🧮 ${fmtNum(r.score)} of ${fmtNum(r.total)} marks</span></div>
+          <p class="muted">${esc(r.student?.full_name || '')}${r.student?.roll ? tx(' · রোল ', ' · Roll ') + esc(r.student.roll) : ''}</p>
+          <div class="rs-meta"><span>📅 ${fmtDate(r.submitted_at)}</span>${taken ? `<span>⏱ ${taken}</span>` : ''}<span>🧮 ${tx(`${fmtNum(r.total)} নম্বরে ${fmtNum(r.score)}`, `${fmtNum(r.score)} of ${fmtNum(r.total)} marks`)}</span></div>
         </div>
         ${Cute.buddy(gr[0] === 'hi' ? 'cheer' : gr[0] === 'mid' ? 'happy' : 'oops',
-          isT ? '' : gr[0] === 'hi' ? 'You\'re a star! ⭐' : gr[0] === 'mid' ? 'Nice work! 👏' : 'Don\'t give up! 💪', 104, 'rs-pip')}
+          isT ? '' : gr[0] === 'hi' ? tx('তুমি সেরা! ⭐', `You're a star! ⭐`) : gr[0] === 'mid' ? tx('ভালো হয়েছে! 👏', 'Nice work! 👏') : tx('হাল ছেড়ো না! 💪', `Don't give up! 💪`), 104, 'rs-pip')}
       </section>
       <div class="result-head">
-        ${r.pending_check ? `<div class="hint" id="check-pending">⏳ ${bn(r.pending_check)} written answer(s) still being checked — marks will be added when done.
-          <button class="btn sm accent" id="check-now">Check now</button></div>` : ''}
+        ${r.pending_check ? `<div class="hint" id="check-pending">⏳ ${tx(`${r.pending_check}টি লিখিত উত্তর দেখা হচ্ছে। শেষ হলে নম্বর যোগ হবে।`, `${r.pending_check} written answer(s) still being checked — marks will be added when done.`)}
+          <button class="btn sm accent" id="check-now">${tx('এখনই দেখো', 'Check now')}</button></div>` : ''}
         <div class="dash-stats rs-stats">
-          <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${fmtNum(r.correct)}</div><div class="k">MCQ right</div></div></div>
-          <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${fmtNum(r.wrong)}</div><div class="k">MCQ wrong</div></div></div>
-          <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${r.exam.show_answers ? bn(skipped) : '–'}</div><div class="k">Not answered</div></div></div>
-          <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${tried ? Math.round(r.correct / tried * 100) + '%' : '–'}</div><div class="k">MCQ accuracy</div></div></div>
+          <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${fmtNum(r.correct)}</div><div class="k">${tx('MCQ ঠিক', 'MCQ right')}</div></div></div>
+          <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${fmtNum(r.wrong)}</div><div class="k">${tx('MCQ ভুল', 'MCQ wrong')}</div></div></div>
+          <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${r.exam.show_answers ? bn(skipped) : '–'}</div><div class="k">${tx('উত্তর দাওনি', 'Not answered')}</div></div></div>
+          <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${tried ? Math.round(r.correct / tried * 100) + '%' : '–'}</div><div class="k">${tx('MCQ নির্ভুলতা', 'MCQ accuracy')}</div></div></div>
         </div>
       </div>
-      ${r.pending_manual ? `<div class="hint">⏳ ${bn(r.pending_manual)} short/CQ answer(s) not marked by the teacher yet — they'll be added to the total once marked.</div>` : ''}
+      ${r.pending_manual ? `<div class="hint">⏳ ${tx(`শিক্ষক ${r.pending_manual}টি লিখিত উত্তর এখনো দেখেননি। দেখলে নম্বর যোগ হবে।`, `${r.pending_manual} short/CQ answer(s) not marked by the teacher yet — they'll be added to the total once marked.`)}</div>` : ''}
       <section class="card rs-graphs" id="res-graphs" hidden></section>
-      ${r.exam.show_answers ? `<div class="dash-bar rs-review-bar"><h2>Answer review</h2>
+      ${r.exam.show_answers ? `<div class="dash-bar rs-review-bar"><h2>${tx('উত্তর দেখো', 'Answer review')}</h2>
           ${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
             `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
         <div id="rv-list">${qsList.map((q, i) => isPhotoQ(q) ? writtenCard(q, i) : mcqCard(q, i)).join('')}</div>
-        <p class="muted center" id="rv-none" hidden>No questions here.</p>`
-        : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">The teacher has hidden the answers for this exam.</p></div>'}
+        <p class="muted center" id="rv-none" hidden>${tx('এখানে কোনো প্রশ্ন নেই।', 'No questions here.')}</p>`
+        : '<div class="card empty"><div class="empty-pip">' + Cute.pip('sleep', 72) + '</div><p class="muted">' + tx('শিক্ষক এই পরীক্ষার উত্তর লুকিয়ে রেখেছেন।', 'The teacher has hidden the answers for this exam.') + '</p></div>'}
       <div class="rs-actions">
         ${isT ? `<a class="btn" href="#/t/results/${examId}">← All results</a>`
-          : `<a class="btn primary" href="#/bank">📚 Practise in the question bank</a><a class="btn" href="#/">Back to dashboard</a>`}
-        <button type="button" class="btn ghost" id="rs-print">🖨 Print</button>
+          : `<a class="btn primary" href="#/bank">${tx('📚 অনুশীলন করো', '📚 Practise in the question bank')}</a><a class="btn" href="#/">${tx('হোমে ফিরে যাও', 'Back to dashboard')}</a>`}
+        <button type="button" class="btn ghost" id="rs-print">🖨 ${tx('প্রিন্ট', 'Print')}</button>
       </div>`;
 
     $$('#rv-filter [data-f]').forEach(b => b.onclick = () => {
@@ -1757,18 +1682,18 @@ Marks: 1, 2, 3, 4
       const box = $('#res-graphs'); if (!box) return;
       let cls = null;
       try { cls = await rpc('exam_class_summary', { p_exam: examId }); } catch (e) { /* older database: no class numbers */ }
-      const who = isT ? 'This student' : 'You';
+      const who = isT ? 'This student' : tx('তুমি', 'You');
       const topics = r.exam.show_answers ? topicRates(qsList) : [];
-      const showTopics = topics.length > 1 || (topics.length === 1 && topics[0].label !== 'No topic');
+      const showTopics = topics.length > 1 || (topics.length === 1 && topics[0].label !== tx('টপিক নেই', 'No topic'));
       if (!box.isConnected || (!cls && !showTopics)) return;
       box.hidden = false;
       box.innerHTML = `<div class="res-graphs">
-        ${cls && cls.n ? `<div class="rg-block"><h3>${who} vs the class</h3>
-          ${Charts.hbars([{ label: who, value: pct, you: true }, { label: 'Class average', value: cls.avg_pct }, { label: 'Highest', value: cls.max_pct }])}
-          ${cls.n >= 3 ? `<p class="muted sm rg-note">Scores of all ${bn(cls.n)} students (no names):</p>${Charts.histogram(cls.bins, { mark: pct })}`
-            : `<p class="muted sm rg-note">${bn(cls.n)} student${cls.n > 1 ? 's have' : ' has'} finished so far.</p>`}</div>` : ''}
-        ${showTopics ? `<div class="rg-block"><h3>Marks by topic</h3>${Charts.hbars(topics)}
-          <p class="muted sm rg-note">Weakest topic first${r.pending_manual || r.pending_check ? ' · answers still being marked are left out' : ''}.</p></div>` : ''}
+        ${cls && cls.n ? `<div class="rg-block"><h3>${tx('ক্লাসের তুলনায় তুমি', `${who} vs the class`)}</h3>
+          ${Charts.hbars([{ label: who, value: pct, you: true }, { label: tx('ক্লাসের গড়', 'Class average'), value: cls.avg_pct }, { label: tx('সর্বোচ্চ', 'Highest'), value: cls.max_pct }])}
+          ${cls.n >= 3 ? `<p class="muted sm rg-note">${tx(`${cls.n} জনের নম্বর (নাম ছাড়া):`, `Scores of all ${cls.n} students (no names):`)}</p>${Charts.histogram(cls.bins, { mark: pct })}`
+            : `<p class="muted sm rg-note">${tx(`এ পর্যন্ত ${cls.n} জন দিয়েছে।`, `${cls.n} student${cls.n > 1 ? 's have' : ' has'} finished so far.`)}</p>`}</div>` : ''}
+        ${showTopics ? `<div class="rg-block"><h3>${tx('টপিক ধরে নম্বর', 'Marks by topic')}</h3>${Charts.hbars(topics)}
+          <p class="muted sm rg-note">${tx('সবচেয়ে দুর্বল টপিক আগে।', `Weakest topic first${r.pending_manual || r.pending_check ? ' · answers still being marked are left out' : ''}.`)}</p></div>` : ''}
       </div>`;
     })();
 
@@ -1793,10 +1718,10 @@ Marks: 1, 2, 3, 4
 
     // automatic checking of written answers
     const runCheck = async () => {
-      const box = $('#check-pending'); if (box) box.innerHTML = '⏳ Checking… please wait';
+      const box = $('#check-pending'); if (box) box.innerHTML = tx('⏳ দেখা হচ্ছে… অপেক্ষা করো', '⏳ Checking… please wait');
       try {
         const res = await callChecker({ action: 'grade', attempt_id: r.attempt_id });
-        if (res.quota_error) toast('Today\'s free quota is used up — the teacher will run the check later', 'err');
+        if (res.quota_error) toast(tx('আজ আর যাচাই করা যাচ্ছে না। শিক্ষক পরে করবেন', `Today's free quota is used up — the teacher will run the check later`), 'err');
       } catch (e) { toast(e.message, 'err'); }
       if (location.hash.startsWith('#/result/' + examId)) viewResult(examId, studentId, false);
     };
@@ -2078,14 +2003,14 @@ Marks: 1, 2, 3, 4
   }
 
   // ---- question bank by chapter: practise with instant answers, filter by topic / board / year / school ----
-  const BANK_STATUS = { '': 'All questions', new: 'Not tried', wrong: 'Got wrong / to revise', right: 'Got right / knew it', saved: 'Bookmarked' };
-  const BANK_TYPES = [['mcq', 'MCQ'], ['short', 'Short'], ['cq', 'CQ']];
+  const bankStatus = () => ({ '': tx('সব প্রশ্ন', 'All questions'), new: tx('করা হয়নি', 'Not tried'), wrong: tx('ভুল হয়েছে', 'Got wrong / to revise'), right: tx('ঠিক হয়েছে', 'Got right / knew it'), saved: tx('সেভ করা', 'Bookmarked') });
+  const BANK_TYPES = ['mcq', 'short', 'cq'].map(t => [t, { toString: () => TYPE_NAME[t] }]);   // the label follows the language
   // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
   const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 13 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
   // The covers are animated; devices set to reduce motion get the still version.
   const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img ${Motion.pic(coverOf(subject, ch), imgV(`samples/covers/physics-ch${ch}-still.svg`))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
-  const boardLabel = x => (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : '');
+  const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
   const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }, NOTES_VER = '4';
@@ -2113,47 +2038,47 @@ Marks: 1, 2, 3, 4
     const all = subs.flatMap(([sub, L]) => L.map(c => ({ ...c, sub }))), sum = k => all.reduce((x, c) => x + c[k], 0);
     const last = testStore.get('lastLearn', null), now = last && all.find(c => c.sub === last.sub && c.no === last.no);
     app.innerHTML = `
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read a little every day 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn</span>
-        <h1>📖 Chapter notes</h1><p>Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.</p></div></div>
-        <div class="qb-hero-stats"><div><b>${all.length}</b><span>chapters</span></div><div><b>${sum('facts')}</b><span>quick facts</span></div><div><b>${sum('words')}</b><span>words</span></div></div></section>
-      ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>Continue reading</small><b>Chapter ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', tx('প্রতিদিন একটু পড়ো 📖', 'Read a little every day 📖'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('রিভিশন', 'Learn')}</span>
+        <h1>${tx('📖 নোট', '📖 Chapter notes')}</h1><p>${tx('প্রতি অধ্যায়ের ম্যাপ, ছোট ছোট তথ্য আর শব্দকোষ। আগে পড়ো, তারপর অনুশীলন করো।', 'Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.')}</p></div></div>
+        <div class="qb-hero-stats"><div><b>${all.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div><div><b>${sum('facts')}</b><span>${tx('তথ্য', 'quick facts')}</span></div><div><b>${sum('words')}</b><span>${tx('শব্দ', 'words')}</span></div></div></section>
+      ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>${tx('যেখানে থেমেছিলে', 'Continue reading')}</small><b>${tx('অধ্যায়', 'Chapter')} ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
       <div class="ln-hub">${all.map(c => `<a class="card ln-ch" style="${hueOf(c.no)}" href="${learnHref(c.sub, c.no)}">
           <span class="ln-ch-pic">${coverPic(c.sub, c.no, 'alt="" loading="lazy"')}<span class="ln-ch-no" aria-hidden="true">${c.no}</span></span>
-          <span class="ln-ch-t"><small>Chapter ${c.no}</small><b>${esc(c.name)}</b></span>
-          <span class="ln-ch-f"><span><b>${c.facts}</b> facts</span><span><b>${c.words}</b> words</span><span class="ln-go-btn" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
+          <span class="ln-ch-t"><small>${tx('অধ্যায়', 'Chapter')} ${c.no}</small><b>${esc(c.name)}</b></span>
+          <span class="ln-ch-f"><span><b>${c.facts}</b> ${tx('তথ্য', 'facts')}</span><span><b>${c.words}</b> ${tx('শব্দ', 'words')}</span><span class="ln-go-btn" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
     window.scrollTo(0, 0);
   }
 
   // Learn: one chapter's map, quick facts and words
   async function viewLearn(subject, ch) {
     ch = Number(ch);
-    const teacher = me.role === 'teacher', bank = `#/bank/${encodeURIComponent(subject)}/${ch}`, want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+    const teacher = me.role === 'teacher', bank = teacher ? `#/bank/${encodeURIComponent(subject)}/${ch}` : Student.setHref(subject, ch), want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
     if (want === 'formulas') { location.replace(formulaHref(subject, ch)); return; }   // links from before the formula page
-    if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← All chapters</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no notes for this chapter yet.</p></div>`; return; }
+    if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এই অধ্যায়ের নোট এখনো নেই।', 'There are no notes for this chapter yet.')}</p></div>`; return; }
     const low = subject.toLowerCase(), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
     const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
-    const TABS = [['map', '🗺️', 'Chapter map'], ['facts', '⚡', 'Quick facts'], ['words', '📚', 'শব্দকোষ']];
+    const TABS = [['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : 'map', hide = false;
     testStore.set('lastLearn', { sub: subject, no: ch });
-    app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← All chapters</a></p>
+    app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p>
       <div class="ln-page" style="${hueOf(ch)}">
-      <section class="dash-hero ln-hero">${Cute.sparkles(6)}<div class="ln-hero-t"><div class="pip-row">${Cute.buddy('happy', 'Read first, then practise 📖', 64, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn · Chapter ${ch}</span>
+      <section class="dash-hero ln-hero">${Cute.sparkles(6)}<div class="ln-hero-t"><div class="pip-row">${Cute.buddy('happy', tx('আগে পড়ো, তারপর অনুশীলন 📖', 'Read first, then practise 📖'), 64, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('নোট · অধ্যায়', 'Learn · Chapter')} ${ch}</span>
         <h1>${esc(d.title)}</h1></div></div>
-        <div class="qb-hero-stats"><div><b>${info.facts}</b><span>quick facts</span></div><div><b>${words.length}</b><span>words</span></div><div><a href="${formulaHref(subject, ch)}"><b>${info.formulas}</b><span>formulas →</span></a></div></div></div>
+        <div class="qb-hero-stats"><div><b>${info.facts}</b><span>${tx('তথ্য', 'quick facts')}</span></div><div><b>${words.length}</b><span>${tx('শব্দ', 'words')}</span></div><div><a href="${formulaHref(subject, ch)}"><b>${info.formulas}</b><span>${tx('সূত্র', 'formulas')} →</span></a></div></div></div>
         ${coverOf(subject, ch) ? `<figure class="ln-hero-pic">${coverPic(subject, ch, 'alt=""')}</figure>` : ''}</section>
       <div class="seg ln-tabs" id="ln-tabs" role="group" aria-label="Notes">${TABS.map(([k, ic, l]) => `<button type="button" data-v="${k}"><i aria-hidden="true">${ic}</i> ${l}</button>`).join('')}</div>
       <div id="ln-body"></div>
-      <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : 'What next?'}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : 'Learn the formulas, remember the words, then answer the MCQs.'}</p></div>
-        <div class="ln-go"><a class="btn" href="${formulaHref(subject, ch)}">🧮 Formulas</a><a class="btn" href="${cardsHref(subject, ch, 2)}">🃏 শব্দকোষ cards</a><a class="btn primary" href="${bank}">${teacher ? 'Open the questions' : 'Practise the MCQs'} →</a></div></section>
-      <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← Chapter ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">Chapter ${next.no} →</a>` : ''}</nav></div>`;
-    const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? '👁 Show answers' : '🙈 Hide answers and test yourself'}</button>`;
-    const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">Show answer</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
+      <section class="card ln-next"><div><h2>${teacher ? 'More for this chapter' : tx('এবার কী করবে?', 'What next?')}</h2><p class="muted sm">${teacher ? 'Your students see these after the notes.' : tx('সূত্র ও শব্দ দেখে নাও, তারপর প্রশ্ন করো।', 'Learn the formulas, remember the words, then answer the MCQs.')}</p></div>
+        <div class="ln-go"><a class="btn" href="${formulaHref(subject, ch)}">🧮 ${tx('সূত্র', 'Formulas')}</a><a class="btn" href="${cardsHref(subject, ch, 2)}">🃏 ${tx('শব্দের কার্ড', 'শব্দকোষ cards')}</a><a class="btn primary" href="${bank}">${teacher ? 'Open the questions' : tx('অনুশীলন করো', 'Practise the MCQs')} →</a></div></section>
+      <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← ${tx('অধ্যায়', 'Chapter')} ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">${tx('অধ্যায়', 'Chapter')} ${next.no} →</a>` : ''}</nav></div>`;
+    const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? tx('👁 উত্তর দেখাও', '👁 Show answers') : tx('🙈 উত্তর লুকিয়ে নিজেকে যাচাই করো', '🙈 Hide answers and test yourself')}</button>`;
+    const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">${tx('উত্তর দেখো', 'Show answer')}</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
     const show = () => {
       press('#ln-tabs button', tab);
       if (tab === 'map') { body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`; return; }
-      body.innerHTML = tab === 'words' ? `<div class="ln-bar"><span class="muted sm">${words.length} words to know</span>${hideBtn()}</div>
+      body.innerHTML = tab === 'words' ? `<div class="ln-bar"><span class="muted sm">${tx(`${words.length}টি শব্দ`, `${words.length} words to know`)}</span>${hideBtn()}</div>
           <section class="ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`
-        : `<div class="ln-bar"><span class="muted sm">${info.facts} facts in ${d.quiz.length} parts</span>${hideBtn()}</div>
+        : `<div class="ln-bar"><span class="muted sm">${tx(`${d.quiz.length} অংশে ${info.facts}টি তথ্য`, `${info.facts} facts in ${d.quiz.length} parts`)}</span>${hideBtn()}</div>
           <nav class="ln-jump" id="ln-jump" aria-label="Parts of this chapter">${d.quiz.map((q, i) => `<button type="button" data-v="${i}"><b>${esc(q.n)}</b> ${renderRich(q.t, true)}</button>`).join('')}</nav>
           ${d.quiz.map((q, i) => `<section class="ln-sec" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${renderRich(q.t, true)} <small class="muted">${q.q.length}</small></h2>
             <ol>${q.q.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`).join('')}`;
@@ -2174,26 +2099,26 @@ Marks: 1, 2, 3, 4
     const flat = t => String(t).normalize('NFC').toLowerCase().replace(/\\(frac|sqrt|left|right|text|quad|times|begin|end)|[\s${}\\_^,;()]/g, '');
     const bag = {}; index.forEach(c => { bag[c.no] = sheet[c.no].map(f => flat([f.name, f.tex, f.use || '', ...f.sym.flat()].join('|'))); });
     app.innerHTML = `
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', 'Write each one three times ✍️', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(sub)}</span>
-        <h1>🧮 Formulas</h1><p>Every formula in one place: what each letter means and when to use it.</p></div></div>
-        <div class="qb-hero-stats"><div><b>${total}</b><span>formulas</span></div><div><b>${index.length}</b><span>chapters</span></div></div></section>
-      <section class="card fm-bar" id="fm-bar"><label class="fm-find"><span class="vh">Search all formulas</span><span class="fm-ic" aria-hidden="true">🔍</span><input type="search" id="fm-q" placeholder="Search all chapters: বেগ, চাপ, F = ma…" autocomplete="off"></label>
-        <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter"><button type="button" data-v="all">All</button>${index.map(c => `<button type="button" data-v="${c.no}" style="${hueOf(c.no)}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}</div></section>
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', tx('তিনবার করে লেখো ✍️', 'Write each one three times ✍️'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(sub)}</span>
+        <h1>${tx('🧮 সূত্র', '🧮 Formulas')}</h1><p>${tx('সব সূত্র এক জায়গায়: কোন অক্ষরের মানে কী, কখন লাগে।', 'Every formula in one place: what each letter means and when to use it.')}</p></div></div>
+        <div class="qb-hero-stats"><div><b>${total}</b><span>${tx('সূত্র', 'formulas')}</span></div><div><b>${index.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div></div></section>
+      <section class="card fm-bar" id="fm-bar"><label class="fm-find"><span class="vh">${tx('সূত্র খোঁজো', 'Search all formulas')}</span><span class="fm-ic" aria-hidden="true">🔍</span><input type="search" id="fm-q" placeholder="${tx('খোঁজো', 'Search all chapters')}: বেগ, চাপ, F = ma…" autocomplete="off"></label>
+        <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter"><button type="button" data-v="all">${tx('সব', 'All')}</button>${index.map(c => `<button type="button" data-v="${c.no}" style="${hueOf(c.no)}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}</div></section>
       <div id="fm-body" aria-live="polite"></div>`;
     const body = $('#fm-body');
-    const cards = (no, L) => `<div class="ln-forms" style="${hueOf(no)}">${L.map(f => `<section class="card ln-form"><h3><span class="ln-fno" aria-hidden="true">${+f.id.split(':')[1] + 1}</span> <span>${renderRich(f.name, true)}</span></h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">Show formula</button>` : formulaBody(f)}</section>`).join('')}</div>`;
+    const cards = (no, L) => `<div class="ln-forms" style="${hueOf(no)}">${L.map(f => `<section class="card ln-form"><h3><span class="ln-fno" aria-hidden="true">${+f.id.split(':')[1] + 1}</span> <span>${renderRich(f.name, true)}</span></h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">${tx('সূত্র দেখো', 'Show formula')}</button>` : formulaBody(f)}</section>`).join('')}</div>`;
     const list = no => sheet[no].map((f, i) => ({ ...f, id: no + ':' + i }));
     const show = () => {
       const want = flat(find), hits = want ? index.map(c => [c.no, list(c.no).filter((f, i) => bag[c.no][i].includes(want))]).filter(x => x[1].length) : null, n = hits && hits.reduce((x, h) => x + h[1].length, 0);
       press('#fm-chs button', hits ? '' : at);
       const row = $('#fm-chs'), cur = $('#fm-chs .active'); if (cur) row.scrollLeft = cur.offsetLeft - row.clientWidth / 2 + cur.clientWidth / 2;   // phones show one scrolling row
       const chosen = hits || at === 'all' ? null : at;
-      const head = hits ? `<div><h2>${n ? `${n} formula${n > 1 ? 's' : ''} found` : 'No formula found'}</h2><p class="muted sm">${n ? 'From all chapters.' : 'Try a shorter word, or one letter of the formula.'}</p></div>`
-        : `<div><h2>${chosen ? `Chapter ${chosen}: ${esc(nameOf[chosen])}` : 'All chapters'}</h2><p class="muted sm">${chosen ? sheet[chosen].length : total} formulas</p></div>`;
+      const head = hits ? `<div><h2>${n ? tx(`${n}টি সূত্র পাওয়া গেছে`, `${n} formula${n > 1 ? 's' : ''} found`) : tx('সূত্র পাওয়া যায়নি', 'No formula found')}</h2><p class="muted sm">${n ? tx('সব অধ্যায় থেকে।', 'From all chapters.') : tx('ছোট শব্দ বা একটি অক্ষর দিয়ে খোঁজো।', 'Try a shorter word, or one letter of the formula.')}</p></div>`
+        : `<div><h2>${chosen ? `${tx('অধ্যায়', 'Chapter')} ${chosen}: ${esc(nameOf[chosen])}` : tx('সব অধ্যায়', 'All chapters')}</h2><p class="muted sm">${chosen ? sheet[chosen].length : total} ${tx('টি সূত্র', 'formulas')}</p></div>`;
       const groups = hits || (chosen ? [[chosen, list(chosen)]] : index.map(c => [c.no, list(c.no)]));
-      body.innerHTML = `<div class="fm-head">${head}${hits && !n ? '' : `<div class="ln-go"><button type="button" class="btn sm" id="fm-hide" aria-pressed="${hide}">${hide ? '👁 Show formulas' : '🙈 Hide formulas and test yourself'}</button>${hits ? '' : `<a class="btn sm primary" href="${cardsHref(sub, chosen, 3)}">🃏 Formula cards</a>`}</div>`}</div>
+      body.innerHTML = `<div class="fm-head">${head}${hits && !n ? '' : `<div class="ln-go"><button type="button" class="btn sm" id="fm-hide" aria-pressed="${hide}">${hide ? tx('👁 সূত্র দেখাও', '👁 Show formulas') : tx('🙈 সূত্র লুকিয়ে নিজেকে যাচাই করো', '🙈 Hide formulas and test yourself')}</button>${hits ? '' : `<a class="btn sm primary" href="${cardsHref(sub, chosen, 3)}">🃏 ${tx('সূত্রের কার্ড', 'Formula cards')}</a>`}</div>`}</div>
         ${groups.map(([no, L]) => `${chosen ? '' : `<h3 class="ln-fh" style="${hueOf(no)}"><span class="ln-fno" aria-hidden="true">${no}</span> ${esc(nameOf[no])} <small class="muted">${L.length}</small></h3>`}${cards(no, L)}`).join('')}
-        ${chosen ? `<div class="ln-pn"><a class="btn ghost" href="${learnHref(sub, chosen)}">📖 Chapter notes</a><a class="btn ghost" href="#/bank/${encodeURIComponent(sub)}/${chosen}">Practise this chapter →</a></div>` : ''}`;
+        ${chosen ? `<div class="ln-pn"><a class="btn ghost" href="${learnHref(sub, chosen)}">📖 ${tx('নোট', 'Chapter notes')}</a><a class="btn ghost" href="${me.role === 'teacher' ? `#/bank/${encodeURIComponent(sub)}/${chosen}` : Student.setHref(sub, chosen)}">${tx('এই অধ্যায় অনুশীলন করো', 'Practise this chapter')} →</a></div>` : ''}`;
       if ($('#fm-hide')) $('#fm-hide').onclick = () => { hide = !hide; show(); $('#fm-hide').focus({ preventScroll: true }); };
       $$('.fm-show').forEach(b => b.onclick = () => { const [no, i] = b.dataset.f.split(':'), x = document.createElement('div'); x.tabIndex = -1; x.className = 'fm-open'; x.innerHTML = formulaBody(sheet[no][i]); b.replaceWith(x); x.focus({ preventScroll: true }); });
     };
@@ -2232,64 +2157,41 @@ Marks: 1, 2, 3, 4
   async function viewQBank(subject, chapter, view) {
     const teacher = me.role === 'teacher';
     if (!subject) {
-      const [{ data: rows, error }, { data: prog }, { data: act }, myCards, myTests] = await Promise.all([
+      const [{ data: rows, error }, { data: act }] = await Promise.all([
         fetchAll(() => sb.from('bank_items').select('id, level, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')),
-        fetchAll(() => sb.from('bank_progress').select('item_id, is_correct, picked').order('item_id')),
-        teacher ? sb.rpc('bank_chapter_activity') : Promise.resolve({ data: [] }),
-        teacher ? null : loadCards(), teacher ? null : loadTests(),
+        sb.rpc('bank_chapter_activity'),
       ]);
-      const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
       if (error) throw error;
-      const done = Object.fromEntries((prog || []).filter(p => p.picked != null).map(p => [p.item_id, p.is_correct]));
-      const chs = {};
-      (rows || []).forEach(r => { const k = r.subject + '/' + r.chapter_no;
-        const c = chs[k] ||= { ...r, n: 0, tried: 0, right: 0, types: {} };
-        c.n++; c.types[bankType(r)] = (c.types[bankType(r)] || 0) + 1; if (r.id in done) { c.tried++; if (done[r.id]) c.right++; } });
-      const list = Object.values(chs);
-      const pathOf = {};
-      if (!teacher) { const byId = Object.fromEntries((prog || []).map(p => [p.item_id, p])), cr = Object.values(myCards.rows);
-        groupBy(rows || [], r => r.subject + '/' + r.chapter_no).forEach(g => { pathOf[g[0].subject + '/' + g[0].chapter_no] = chapterSteps(g, byId, cr, myTests.tests); }); }
-      const tot = list.reduce((x, c) => x + c.n, 0), tried = list.reduce((x, c) => x + c.tried, 0), right = list.reduce((x, c) => x + c.right, 0);
+      const actOf = Object.fromEntries((act || []).map(a => [a.subject + '/' + a.chapter_no, a]));
+      const list = groupBy(rows || [], r => r.subject + '/' + r.chapter_no).map(g => ({ ...g[0], n: g.length, types: Object.fromEntries(BANK_TYPES.map(([t]) => [t, g.filter(r => bankType(r) === t).length])) }));
       app.innerHTML = `
         <p class="back-row"><a class="back" href="#/">← Dashboard</a></p>
         <section class="dash-hero qb-hero">${Cute.sparkles(6)}
           <div class="qb-hero-txt pip-row">${Cute.buddy('wave', 'Let\'s practise! 📚', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Practice</span>
             <h1>📚 Question bank</h1>
             <p>Board and school exam questions, chapter by chapter. MCQs show the answer as soon as you tap; short questions and CQs let you check your own answer.</p></div></div>
-          <div class="qb-hero-stats">
-            <div><b>${list.length}</b><span>chapter${list.length === 1 ? '' : 's'}</span></div>
-            <div><b>${tot}</b><span>questions</span></div>
-            ${teacher ? '' : `<div><b>${tried}</b><span>practised</span></div><div><b>${tried ? Math.round(right / tried * 100) + '%' : '–'}</b><span>correct</span></div>`}
-          </div>
+          <div class="qb-hero-stats"><div><b>${list.length}</b><span>chapter${list.length === 1 ? '' : 's'}</span></div><div><b>${(rows || []).length}</b><span>questions</span></div></div>
         </section>
-        ${list.length ? `<div class="qb-chapters">${list.map(c => { const pct = c.n ? Math.round(c.tried / c.n * 100) : 0;
-          const a = actOf[c.subject + '/' + c.chapter_no];
-          const cov = coverOf(c.subject, c.chapter_no);
+        ${list.length ? `<div class="qb-chapters">${list.map(c => { const a = actOf[c.subject + '/' + c.chapter_no], cov = coverOf(c.subject, c.chapter_no);
           return `<div class="qb-ch-wrap"><a class="card qb-ch${cov ? ' has-cover' : ''}" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">
             ${cov ? coverPic(c.subject, c.chapter_no, 'class="qb-ch-cover" alt="" loading="lazy"') : ''}
             <div class="qb-ch-top"><span class="qb-ch-badge" aria-hidden="true">${c.chapter_no}</span>
               <div class="qb-ch-titles"><span class="qb-ch-no">${esc(c.level)} ${esc(c.subject)} · Chapter ${c.chapter_no}</span>
               <b class="qb-ch-name">${esc(c.chapter_name || 'Chapter ' + c.chapter_no)}</b></div></div>
             <div class="qb-ch-types">${BANK_TYPES.filter(([t]) => c.types[t]).map(([t, l]) => `<span class="qb-type-chip qt-${t}"><b>${c.types[t]}</b> ${l}</span>`).join('')}</div>
-            ${teacher ? `<span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>`
-              : `<div class="qb-ch-prog"><div class="row-between sm"><span class="muted"><b>${c.tried}</b> / ${c.n} practised</span><span class="qb-ch-pct">${pct}%</span></div>
-                 <span class="meter"><span style="width:${pct}%"></span></span>
-                 ${c.tried ? `<span class="muted sm">${Math.round(c.right / c.tried * 100)}% correct so far</span>` : ''}
-                 ${(p => `<span class="cp-mini sm">${p.steps.map(s => `<i class="${s.done ? 'on' : ''}" aria-hidden="true"></i>`).join('')} ${p.next ? `<b>${p.nDone}</b> of ${p.steps.length} steps` : '<b>Complete 🎉</b>'}</span>`)(pathOf[c.subject + '/' + c.chapter_no])}</div>`}
-            <span class="qb-ch-cta">${teacher ? 'Open chapter' : c.tried ? 'Continue practising' : 'Start practising'} <span aria-hidden="true">→</span></span></a>
-            ${teacher ? `<a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a>` : ''}</div>`; }).join('')}</div>`
-          : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty.${teacher ? ' Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : ''}</p></div>`}`;
+            <span class="qb-ch-act sm">👥 ${a ? `<b>${a.students}</b> student${a.students === 1 ? '' : 's'} practising · <b>${a.answers}</b> answers` : 'No student has practised yet'}</span>
+            <span class="qb-ch-cta">Open chapter <span aria-hidden="true">→</span></span></a>
+            <a class="qb-ch-link sm" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}/students">See each student →</a></div>`; }).join('')}</div>`
+          : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty. Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.</p></div>`}`;
       return;
     }
 
     const chNo = Number(chapter);
-    const [{ data: items, error }, { data: prog, error: ep }, myCards, myTests] = await Promise.all([
+    const [{ data: items, error }, { data: prog, error: ep }] = await Promise.all([
       fetchAll(() => sb.from('bank_items').select('*').eq('subject', subject).eq('chapter_no', chNo).order('position').order('id')),
       fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
-      teacher ? null : loadCards(), teacher ? null : loadTests(),
     ]);
     if (error) throw error; if (ep) throw ep;
-    const cardRows = teacher ? [] : Object.values(myCards.rows), tests = teacher ? [] : myTests.tests;
     if (!items.length) { app.innerHTML = `<p class="back-row"><a class="back" href="#/bank">← Question bank</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">No questions in this chapter yet.</p></div>`; return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
@@ -2300,7 +2202,7 @@ Marks: 1, 2, 3, 4
     const schools = uniq(items.flatMap(q => q.schools || []));
     const sets = uniq(items.flatMap(q => q.sets || []));
     if (!teacher) await loadToday();
-    const goalCheer = id => { if (countToday([id])) { Cute.rain(); toast('🎉 Daily goal reached!', 'ok'); } };
+    const goalCheer = id => { if (countToday([id])) { Cute.rain(); toast(tx('🎉 আজকের লক্ষ্য পূরণ!', '🎉 Daily goal reached!'), 'ok'); } };
     const TYPES = BANK_TYPES.filter(([t]) => items.some(q => bankType(q) === t));
     const numIn = {}; TYPES.forEach(([t]) => items.filter(q => bankType(q) === t).forEach((q, i) => { numIn[q.id] = i + 1; }));
     const revealed = new Set();
@@ -2317,19 +2219,18 @@ Marks: 1, 2, 3, 4
       exams = data || [];
       if (!ca.error) { classAns = ca.data || []; classAns.forEach(a => { if (!a.is_correct && items.some(q => q.id === a.item_id)) (classWrong[a.item_id] || (classWrong[a.item_id] = new Set())).add(a.student_id); }); }
     }
-    const STATUS = teacher && classAns ? { ...BANK_STATUS, class: 'Students got wrong' } : BANK_STATUS;
+    const STATUS = teacher && classAns ? { ...bankStatus(), class: 'Students got wrong' } : bankStatus();
     const nWrongQ = Object.keys(classWrong).length;
 
     app.innerHTML = `
-      <p class="back-row"><a class="back" href="#/bank">← Question bank</a></p>
-      ${coverOf(subject, chNo) ? `<figure class="qb-cover">${coverPic(subject, chNo, `alt="Chapter ${chNo}: ${esc(first.chapter_name || '')}"`)}</figure>` : ''}
+      <p class="back-row"><a class="back" href="${teacher ? '#/bank' : Student.chapterHref(subject, chNo)}">← ${tx('অধ্যায়ে ফিরে যাও', 'Question bank')}</a></p>
+      ${teacher && coverOf(subject, chNo) ? `<figure class="qb-cover">${coverPic(subject, chNo, `alt="Chapter ${chNo}: ${esc(first.chapter_name || '')}"`)}</figure>` : ''}
       <section class="qb-head card qb-hero-ch">
-        <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
+        <div class="pip-row">${Cute.buddy('happy', tx('একটা একটা করে 🐢', 'One question at a time 🐢'), 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(tx(subject === 'Physics' ? 'পদার্থবিজ্ঞান' : subject, subject))} · ${tx('অধ্যায়', 'Chapter')} ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && hasNotes(subject, chNo) ? ` <a class="btn sm" href="${learnHref(subject, chNo)}">📖 Notes</a> <a class="btn sm" href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${teacher && hasNotes(subject, chNo) ? ` <a class="btn sm" href="${learnHref(subject, chNo)}">📖 Notes</a> <a class="btn sm" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}${teacher && items.some(q => bankType(q) === 'cq') ? ` <a class="btn sm" href="#/cards?ch=${encodeURIComponent(subject + '/' + chNo)}">🃏 Flashcards</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
-      ${teacher ? '' : `${resumeCard()}<section class="card cp" id="cp"></section>`}
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-v="q" role="tab">📝 Questions</button><button type="button" data-v="s" role="tab">👥 Students' practice</button></div>
 ` : ''}
@@ -2345,30 +2246,30 @@ Marks: 1, 2, 3, 4
       ${teacher ? `<div id="qb-sview" hidden></div>` : ''}
       <div id="qb-qview">
       ${TYPES.length > 1 ? `<div class="seg qb-types" id="qb-type" role="group" aria-label="Question type">
-        ${hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 Learn</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 Formulas</a>` : ''}
-        <button type="button" data-qt="">All <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
+        ${hasNotes(subject, chNo) ? `<a class="ln-tab" href="${learnHref(subject, chNo)}">📖 ${tx('নোট', 'Learn')}</a><a class="ln-tab alt" href="${formulaHref(subject, chNo)}">🧮 ${tx('সূত্র', 'Formulas')}</a>` : ''}
+        <button type="button" data-qt="">${tx('সব', 'All')} <span>${items.length}</span></button>${TYPES.map(([t, l]) => `<button type="button" data-qt="${t}">${l} <span>${items.filter(q => bankType(q) === t).length}</span></button>`).join('')}</div>` : ''}
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="Topic">
-        <button type="button" class="active" data-t="">All topics</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+        <button type="button" class="active" data-t="">${tx('সব টপিক', 'All topics')}</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(topicOf(t))}</button>`).join('')}
       </div>
-      <button type="button" class="btn sm ghost qb-ftoggle" id="qb-ftoggle" aria-expanded="false" aria-controls="qb-filters">⚙ Filters <span id="qb-fn"></span></button>
+      <button type="button" class="btn sm ghost qb-ftoggle" id="qb-ftoggle" aria-expanded="false" aria-controls="qb-filters">⚙ ${tx('বাছাই করো', 'Filters')} <span id="qb-fn"></span></button>
       <div class="card bank-filters qb-filters" id="qb-filters">
-        <label>Board<select id="qf-board"><option value="">All boards</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? 'Common paper (all boards)' : esc(b)}</option>`).join('')}</select></label>
-        <label>Year<select id="qf-year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
-        <label>School<select id="qf-school"><option value="">All schools</option><option value="*">Any school question</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
+        <label>${tx('বোর্ড', 'Board')}<select id="qf-board"><option value="">${tx('সব বোর্ড', 'All boards')}</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? tx('সকল বোর্ড (একই প্রশ্ন)', 'Common paper (all boards)') : esc(tx(window.Student.boardName(b), b))}</option>`).join('')}</select></label>
+        <label>${tx('সাল', 'Year')}<select id="qf-year"><option value="">${tx('সব সাল', 'All years')}</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
+        <label>${tx('স্কুল', 'School')}<select id="qf-school"><option value="">${tx('সব স্কুল', 'All schools')}</option><option value="*">${tx('যেকোনো স্কুলের প্রশ্ন', 'Any school question')}</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
         ${sets.length > 1 ? `<label>Set<select id="qf-set"><option value="">All sets</option>${sets.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
-        <label>Show<select id="qf-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}${k === 'class' ? ` (${nWrongQ})` : ''}</option>`).join('')}</select></label>
-        <label class="bf-search">Search<input type="search" id="qf-q" placeholder="Words in the question…"></label>
+        <label>${tx('দেখাও', 'Show')}<select id="qf-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}${k === 'class' ? ` (${nWrongQ})` : ''}</option>`).join('')}</select></label>
+        <label class="bf-search">${tx('খোঁজো', 'Search')}<input type="search" id="qf-q" placeholder="${tx('প্রশ্নের শব্দ লেখো…', 'Words in the question…')}"></label>
       </div>
       <div class="qb-tools">
         <span class="muted sm" id="qb-count"></span>
         <span class="qb-tool-btns">
-          <button type="button" class="btn sm ghost" id="qb-shuffle">🔀 Shuffle</button>
-          <button type="button" class="btn sm ghost" id="qb-reveal">👁 Show answers</button>
-          <button type="button" class="btn sm ghost" id="qb-reset" hidden>↺ Reset shown</button>
+          <button type="button" class="btn sm ghost" id="qb-shuffle">🔀 ${tx('এলোমেলো', 'Shuffle')}</button>
+          <button type="button" class="btn sm ghost" id="qb-reveal">👁 ${tx('উত্তর দেখাও', 'Show answers')}</button>
+          <button type="button" class="btn sm ghost" id="qb-reset" hidden>↺ ${tx('উত্তর মুছো', 'Reset shown')}</button>
         </span>
       </div>
       <div id="qb-list"></div>
-      <div class="center"><button class="btn" id="qb-more" hidden>Show more</button></div>
+      <div class="center"><button class="btn" id="qb-more" hidden>${tx('আরও দেখো', 'Show more')}</button></div>
       </div>`;
 
     let topic = '';
@@ -2381,51 +2282,12 @@ Marks: 1, 2, 3, 4
     if (qp.get('show') in STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
     if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
-    const drawPath = () => {
-      const el = $('#cp'); if (!el) return;
-      const path = chapterSteps(items, P, cardRows, tests), n = path.next, chq = encodeURIComponent(subject + '/' + chNo), s1 = x => x === 1 ? '' : 's';
-      const mcqWrong = s => s.wrong.filter(q => bankType(q) === 'mcq');
-      const info = {
-        learn: s => ['📖', 'Learn', (hasNotes(subject, chNo) ? 'Read the notes. ' : '') + (s.done ? `You know ${s.have} cards` : `Know ${s.need} flashcards`), `${Math.min(s.have, s.need)} / ${s.need}`, s.done ? 'More cards' : 'Open cards', s.have ? `Learn ${s.need - s.have} more card${s1(s.need - s.have)}` : hasNotes(subject, chNo) ? 'Start with the notes' : 'Start with the flashcards'],
-        practise: s => ['✏️', 'Practise', s.done ? `You answered ${s.have} questions` : `Answer ${s.need} questions`, `${Math.min(s.have, s.need)} / ${s.need}`, s.done ? 'Practise more' : 'Practise', `Practise ${s.need - s.have}${s.have ? ' more' : ''} question${s1(s.need - s.have)}`],
-        test: s => ['📝', 'Test', `Score ${PATH.pass}% in a ${s.size}-question test`, s.best == null ? 'Not taken yet' : `Best: ${s.best}%`, s.best == null ? 'Take the test' : 'Test again', s.best == null ? 'Take the chapter test' : `Try the test again (best so far ${s.best}%)`],
-        fix: s => ['🔁', 'Fix mistakes', s.wrong.length ? `Retry the ${s.wrong.length} you got wrong` : s.done ? 'No mistakes left' : 'Retry what you get wrong', s.wrong.length ? `${s.wrong.length} left` : s.done ? 'All fixed' : 'Nothing to fix yet', s.wrong.length ? 'Fix them' : '', `Fix ${s.wrong.length} mistake${s1(s.wrong.length)}`],
-      };
-      const go = (s, cls, label, big) => s.k === 'learn' ? (!hasNotes(subject, chNo) || (big && s.have) ? '' : `<a class="${cls}" href="${learnHref(subject, chNo)}">${big ? label : 'Notes'} →</a>`) + (big && !s.have && hasNotes(subject, chNo) ? '' : `<a class="${cls}" href="#/cards?ch=${chq}">${label} →</a>`) : s.k === 'test' ? `<a class="${cls}" href="#/test?ch=${chq}">${label} →</a>` : `<button type="button" class="${cls}" data-cp="${s.k}">${label} →</button>`;
-      const weak = weakTopicsOf(items, P).filter(t => t.topic).slice(0, 4);
-      el.className = 'card cp' + (n ? '' : ' complete');
-      el.innerHTML = `<div class="cp-top"><div><h2>${n ? 'Your path' : 'Chapter complete! 🎉'}</h2><p class="muted sm">${path.nDone} of ${path.steps.length} steps done</p></div>
-          <div class="cp-next">${n ? `<small class="muted">Do this next</small>${go(n, 'btn primary lg', info[n.k](n)[5], true)}` : `<small class="muted">Keep it fresh</small><a class="btn primary lg" href="${path.steps[0].k === 'learn' ? '#/cards?ch=' + chq : '#/test?ch=' + chq}">${path.steps[0].k === 'learn' ? 'Review your cards' : 'Take another test'} →</a>`}</div></div>
-        <ol class="cp-steps">${path.steps.map((s, i) => { const [ic, name, what, have, link] = info[s.k](s);
-          return `<li class="${s.done ? 'done' : s === n ? 'next' : ''}"><div class="cp-h"><span class="cp-ic" aria-hidden="true">${s.done ? '✓' : ic}</span><b>${i + 1}. ${name}</b>${s.done ? '<span class="vh">Done</span>' : ''}</div>
-            <p class="sm">${what}</p><span class="meter" aria-hidden="true"><span style="width:${s.done ? 100 : Math.floor(Math.min(s.frac, 1) * 100)}%"></span></span>
-            <div class="cp-f"><small class="muted">${have}</small>${link ? go(s, 'linkish sm', link) : ''}</div></li>`; }).join('')}</ol>
-        ${weak.length ? `<div class="cp-weak"><b class="sm">Your weak topics here</b> ${weak.map(t => `<a class="pill" href="#/bank/${encodeURIComponent(subject)}/${chNo}?topic=${encodeURIComponent(t.topic)}">${esc(t.topic)} <b>${Math.round(t.rate * 100)}%</b></a>`).join(' ')}</div>` : ''}`;
-      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${path.pct}"><span>${path.pct}%</span></div><small class="muted">of the path</small>`;
-      $$('[data-cp]').forEach(b => b.onclick = () => {
-        if (b.dataset.cp === 'practise') return showList('new');
-        const w = mcqWrong(path.steps.find(s => s.k === 'fix'));
-        if (w.length) beginTest('retry', `Fix mistakes: Chapter ${chNo}`, mix(w).slice(0, PATH.test).map(q => q.id), 0);
-        else showList('wrong');   // short questions and CQs are checked in the list
-      });
-    };
-    const showList = status => {   // clear the filters, show these questions and go to them
-      ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-q'].forEach(id => { if ($(id)) $(id).value = ''; });
-      topic = ''; $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', !x.dataset.t));
-      const fits = q => status === 'new' ? P[q.id]?.picked == null : P[q.id]?.picked != null && !P[q.id].is_correct;
-      const some = items.some(fits), has = TYPES.find(([t]) => items.some(q => bankType(q) === t && fits(q)));
-      if (TYPES.length > 1 && !items.some(q => (!qtype || bankType(q) === qtype) && fits(q))) qtype = has ? has[0] : '';
-      $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x.dataset.qt === qtype));
-      $('#qf-status').value = some ? status : ''; shown = PAGE; draw();
-      $('#qb-qview').scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' });
-    };
     const stats = () => {
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
-      $('#qb-stats').textContent = `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`;
-      if (!teacher) return drawPath();
+      $('#qb-stats').textContent = tx(`${items.length}টি প্রশ্ন · ${tried.length}টি করা · ${right}টি ঠিক · ${tried.length - right}টি ভুল${saved ? ` · ${saved}টি সেভ` : ''}`, `${items.length} questions · ${tried.length} practised · ${right} correct · ${tried.length - right} wrong${saved ? ` · ${saved} bookmarked` : ''}`);
       const pct = Math.round(tried.length / items.length * 100);
-      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><small class="muted">practised</small>`;
+      $('#qb-ring').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><small class="muted">${tx('করা হয়েছে', 'practised')}</small>`;
     };
     const matches = () => {
       const fb = $('#qf-board').value, fy = $('#qf-year').value, fs = $('#qf-school').value, fst = $('#qf-status').value;
@@ -2452,7 +2314,7 @@ Marks: 1, 2, 3, 4
       const p = P[q.id] || {}, answered = p.picked != null || showAll;
       const nw = teacher && classWrong[q.id] ? classWrong[q.id].size : 0;
       const tags = [nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
-        q.topic && `<span class="pill topic">${esc(q.topic)}</span>`,
+        q.topic && `<span class="pill topic">${esc(topicOf(q.topic))}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
         ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
       const opt = (o, k) => {
@@ -2464,16 +2326,16 @@ Marks: 1, 2, 3, 4
       };
       const t = bankType(q);
       const selfCheck = () => p.picked != null
-        ? `<div class="qb-after">${p.is_correct ? '<span class="qb-verdict ok">✓ You knew this</span>' : '<span class="qb-verdict bad">↺ Marked to revise</span>'}
-            <button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button></div>`
-        : `<div class="qb-self"><span class="sm">${t === 'cq' ? 'Compare with your own answer. Could you answer it?' : 'Compare with your own answer. Did you know it?'}</span>
-            <span class="qb-self-btns"><button type="button" class="btn sm qb-yes" data-self="${esc(q.id)}" data-v="1">✓ Yes, I knew it</button>
-            <button type="button" class="btn sm qb-no" data-self="${esc(q.id)}" data-v="0">↺ Not yet</button></span></div>`;
+        ? `<div class="qb-after">${p.is_correct ? `<span class="qb-verdict ok">${tx('✓ পেরেছ', '✓ You knew this')}</span>` : `<span class="qb-verdict bad">${tx('↺ আবার করবে', '↺ Marked to revise')}</span>`}
+            <button type="button" class="linkish sm" data-again="${esc(q.id)}">${tx('আবার করো', 'Try again')}</button></div>`
+        : `<div class="qb-self"><span class="sm">${t === 'cq' ? tx('তোমার উত্তরের সাথে মেলাও। পেরেছ?', 'Compare with your own answer. Could you answer it?') : tx('তোমার উত্তরের সাথে মেলাও। পেরেছ?', 'Compare with your own answer. Did you know it?')}</span>
+            <span class="qb-self-btns"><button type="button" class="btn sm qb-yes" data-self="${esc(q.id)}" data-v="1">✓ ${tx('পেরেছি', 'Yes, I knew it')}</button>
+            <button type="button" class="btn sm qb-no" data-self="${esc(q.id)}" data-v="0">↺ ${tx('পারিনি', 'Not yet')}</button></span></div>`;
       let inner = '';
       if (t === 'short') {
         const open = showAll || revealed.has(q.id) || p.picked != null;
-        inner = open ? `<div class="qb-answer"><b>Answer</b><div class="rich">${renderAnswer(q.answer || '—')}</div></div>${selfCheck()}`
-          : `<p class="muted sm qb-think">Think of your answer first, or write it down.</p><button type="button" class="btn sm qb-show" data-show="${esc(q.id)}">👁 Show answer</button>`;
+        inner = open ? `<div class="qb-answer"><b>${tx('উত্তর', 'Answer')}</b><div class="rich">${renderAnswer(q.answer || '—')}</div></div>${selfCheck()}`
+          : `<p class="muted sm qb-think">${tx('আগে নিজে ভাবো বা খাতায় লেখো।', 'Think of your answer first, or write it down.')}</p><button type="button" class="btn sm qb-show" data-show="${esc(q.id)}">👁 ${tx('উত্তর দেখো', 'Show answer')}</button>`;
       } else if (t === 'cq') {
         const parts = q.parts || [];
         const isOpen = k => showAll || p.picked != null || revealed.has(q.id + ':' + k);
@@ -2481,34 +2343,34 @@ Marks: 1, 2, 3, 4
         inner = `<ol class="qb-parts">${parts.map((x, k) => `<li class="qb-part">
             <div class="qb-part-q"><span class="qb-lbl">${OPT_LABELS[k]}</span><span class="rich">${renderRich(x.q, true)}</span><span class="qb-pm" title="Marks">${fmtNum(x.marks)}</span></div>
             ${isOpen(k) ? `<div class="qb-answer"><div class="rich">${renderAnswer(x.a || '—')}</div></div>`
-              : `<button type="button" class="btn sm qb-part-show" data-show="${esc(q.id)}:${k}">Show answer to ${OPT_LABELS[k]}</button>`}</li>`).join('')}</ol>
-          ${nOpen < parts.length ? `<button type="button" class="btn sm ghost" data-showcq="${esc(q.id)}">👁 Show all answers</button>` : ''}
+              : `<button type="button" class="btn sm qb-part-show" data-show="${esc(q.id)}:${k}">${tx(`${OPT_LABELS[k]}-এর উত্তর দেখো`, `Show answer to ${OPT_LABELS[k]}`)}</button>`}</li>`).join('')}</ol>
+          ${nOpen < parts.length ? `<button type="button" class="btn sm ghost" data-showcq="${esc(q.id)}">👁 ${tx('সব উত্তর দেখো', 'Show all answers')}</button>` : ''}
           ${nOpen ? selfCheck() : ''}`;
       }
-      const verdict = p.picked != null ? (p.is_correct ? '<span class="qb-verdict ok">✓ Correct</span>' : `<span class="qb-verdict bad">✕ Wrong — answer: ${OPT_LABELS[q.correct_index]}</span>`) : '';
+      const verdict = p.picked != null ? (p.is_correct ? `<span class="qb-verdict ok">✓ ${tx('ঠিক হয়েছে', 'Correct')}</span>` : `<span class="qb-verdict bad">✕ ${tx('ভুল। ঠিক উত্তর', 'Wrong — answer')}: ${OPT_LABELS[q.correct_index]}</span>`) : '';
       return `<article class="card qb-q qb-${t} ${p.picked != null ? (p.is_correct ? 'is-right' : 'is-wrong') : ''}" id="qb-${esc(q.id)}">
         <div class="qb-q-top">
           ${teacher ? `<label class="check"><input type="checkbox" data-pick="${esc(q.id)}" ${picked.has(q.id) ? 'checked' : ''}><span class="sr-only">Select</span></label>` : ''}
-          <span class="qb-num">${t === 'mcq' ? '' : t === 'cq' ? 'CQ ' : 'S '}${numIn[q.id]}</span>
+          <span class="qb-num">${t === 'mcq' ? '' : t === 'cq' ? tx('সৃ ', 'CQ ') : tx('স ', 'S ')}${numIn[q.id]}</span>
           <div class="qb-tags">${tags}</div>
-          <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="Bookmark">${p.bookmarked ? '★' : '☆'}</button>
-          ${teacher ? '' : `<button type="button" class="qb-save qb-report" data-report="${esc(q.id)}" title="Report a mistake" aria-label="Report a mistake in this question">⚑</button>`}
+          <button type="button" class="qb-save ${p.bookmarked ? 'on' : ''}" data-save="${esc(q.id)}" aria-pressed="${!!p.bookmarked}" title="${tx('সেভ করো', 'Bookmark')}">${p.bookmarked ? '★' : '☆'}</button>
+          ${teacher ? '' : `<button type="button" class="qb-save qb-report" data-report="${esc(q.id)}" title="${tx('ভুল জানাও', 'Report a mistake')}" aria-label="${tx('ভুল জানাও', 'Report a mistake in this question')}">⚑</button>`}
         </div>
         <div class="rich">${renderRich(q.body)}</div>
         ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${numIn[q.id]}" loading="lazy">` : ''}
         ${t !== 'mcq' ? inner : `<div class="qb-opts">${(q.options || []).map(opt).join('')}</div>`}
-        ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>Explanation:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
-          ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">Try again</button>` : ''}</div>` : ''}
+        ${t === 'mcq' && answered ? `<div class="qb-after">${verdict}${q.explanation ? `<div class="qb-expl"><b>${tx('ব্যাখ্যা', 'Explanation')}:</b> ${renderAnswer(q.explanation, true)}</div>` : ''}
+          ${p.picked != null ? `<button type="button" class="linkish sm" data-again="${esc(q.id)}">${tx('আবার করো', 'Try again')}</button>` : ''}</div>` : ''}
       </article>`;
     };
     const draw = () => {
       const list = matches();
       const on = ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].filter(id => $(id) && $(id).value).length + ($('#qf-q').value.trim() ? 1 : 0);
-      $('#qb-fn').textContent = on ? `· ${on} on` : '';
+      $('#qb-fn').textContent = on ? tx(`· ${on}টি`, `· ${on} on`) : '';
       const inType = items.filter(q => !qtype || bankType(q) === qtype);
       $$('#qb-topic [data-t]').forEach(b => { b.hidden = !!b.dataset.t && !inType.some(q => q.topic === b.dataset.t); });
-      $('#qb-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== inType.length ? ` of ${inType.length}` : ''}`;
-      $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">No questions match these filters.</p></div>`;
+      $('#qb-count').textContent = tx(`${list.length !== inType.length ? `${inType.length}টির মধ্যে ` : ''}${list.length}টি প্রশ্ন`, `${list.length} question${list.length === 1 ? '' : 's'}${list.length !== inType.length ? ` of ${inType.length}` : ''}`);
+      $('#qb-list').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 72)}</div><p class="muted">${tx('এমন কোনো প্রশ্ন নেই।', 'No questions match these filters.')}</p></div>`;
       $('#qb-more').hidden = list.length <= shown;
       $('#qb-reset').hidden = !list.some(q => P[q.id]?.picked != null);
       $('#qb-reveal').hidden = false;
@@ -2529,7 +2391,7 @@ Marks: 1, 2, 3, 4
       if (!ok) { streak = 0; return; }
       Cute.burst(box.left + box.width / 2, box.top + box.height / 2);
       const c = document.getElementById('qb-' + id), el = c && (c.querySelector('.qb-opt.right') || c); if (el) el.classList.add('pop');
-      if (++streak % 5 === 0) toast(`🔥 ${streak} in a row! Keep it up!`, 'ok');
+      if (++streak % 5 === 0) toast(tx(`🔥 টানা ${streak}টি ঠিক!`, `🔥 ${streak} in a row! Keep it up!`), 'ok');
     };
     function bindCards() {
       $$('[data-opt]').forEach(b => b.onclick = async () => {
@@ -2544,7 +2406,7 @@ Marks: 1, 2, 3, 4
       $$('[data-showcq]').forEach(b => b.onclick = () => { const id = b.dataset.showcq, q = items.find(x => x.id === id);
         (q.parts || []).forEach((x, k) => revealed.add(id + ':' + k)); redrawOne(id); });
       $$('[data-self]').forEach(b => b.onclick = async () => { const id = b.dataset.self, ok = b.dataset.v === '1', box = b.getBoundingClientRect();
-        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); if (ok) cheer(true, box, id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); goalCheer(id); } });
+        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); if (ok) cheer(true, box, id); toast(ok ? tx('দারুণ!', 'Nice — marked as known') : tx('রাখা হলো। "আমার ভুল"-এ পাবে', 'Saved — find it later under "Got wrong / to revise"'), 'ok'); goalCheer(id); } });
       $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
         [...revealed].filter(k => k === id || k.startsWith(id + ':')).forEach(k => revealed.delete(k));
         await save(id, { picked: null, is_correct: null }); redrawOne(id); });
@@ -2565,11 +2427,11 @@ Marks: 1, 2, 3, 4
     $('#qb-ftoggle').onclick = () => { const f = $('#qb-filters'), open = !f.classList.contains('open'); f.classList.toggle('open', open); $('#qb-ftoggle').setAttribute('aria-expanded', open); };
     if ([...qp.keys()].some(k => k !== 'topic')) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
     $('#qb-more').onclick = () => { shown += PAGE; draw(); };
-    $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast('Questions shuffled', 'ok'); };
-    $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? '🙈 Hide answers' : '👁 Show answers'; draw(); };
+    $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast(tx('এলোমেলো করা হলো', 'Questions shuffled'), 'ok'); };
+    $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? tx('🙈 উত্তর লুকাও', '🙈 Hide answers') : tx('👁 উত্তর দেখাও', '👁 Show answers'); draw(); };
     $('#qb-reset').onclick = async () => {
       const ids = matches().filter(q => P[q.id]?.picked != null).map(q => q.id);
-      if (!ids.length || !(await ask(`Clear your answers to ${ids.length} question${ids.length > 1 ? 's' : ''} shown, so you can practise them again? Bookmarks are kept.`, { title: 'Reset practice', ok: 'Reset' }))) return;
+      if (!ids.length || !(await ask(tx(`নিচের ${ids.length}টি প্রশ্নের উত্তর মুছে আবার করবে? সেভ করা প্রশ্ন থাকবে।`, `Clear your answers to ${ids.length} question${ids.length > 1 ? 's' : ''} shown, so you can practise them again? Bookmarks are kept.`), { title: tx('উত্তর মুছবে?', 'Reset practice'), ok: tx('মুছো', 'Reset') }))) return;
       const rows = ids.map(id => ({ item_id: id, picked: null, is_correct: null, bookmarked: !!P[id].bookmarked, updated_at: new Date().toISOString() }));
       const { error } = await sb.from('bank_progress').upsert(rows, { onConflict: 'user_id,item_id' });
       if (error) return toast(errMsg(error), 'err');
@@ -2854,7 +2716,7 @@ Marks: 1, 2, 3, 4
     todayIds = error ? null : { day, user: me.id, ids: new Set((data || []).map(r => r.item_id)) };
     return todayIds;
   }
-  const goalChip = () => todayIds ? (n => `<span class="dg-chip${n >= dayGoal() ? ' met' : ''}" id="dg-chip">${n >= dayGoal() ? '🎉' : '🎯'} <b>${n}</b> / ${dayGoal()} today</span>`)(todayIds.ids.size) : '';
+  const goalChip = () => todayIds ? (n => `<span class="dg-chip${n >= dayGoal() ? ' met' : ''}" id="dg-chip">${n >= dayGoal() ? '🎉' : '🎯'} <b>${n}</b> / ${dayGoal()} ${tx('আজ', 'today')}</span>`)(todayIds.ids.size) : '';
   function countToday(ids) {   // call after answers were saved; true when this reached the daily goal
     if (!todayIds || todayIds.user !== me.id) return false;
     const day = dayOf(Date.now());
@@ -2869,45 +2731,12 @@ Marks: 1, 2, 3, 4
     Object.keys(days).sort().forEach(d => { run = prev && dayBefore(d) === prev ? run + 1 : 1; prev = d; best = Math.max(best, run); });
     return { now, best };
   };
-  async function fillDaily() {
-    const { data, error } = await sb.rpc('my_practice_days');
-    let days = {};
-    if (!error) (data || []).forEach(r => { days[r.day] = Number(r.n); });
-    else {   // older database: the last answer time of each question is the best guess
-      const pr = await fetchAll(() => sb.from('bank_progress').select('item_id, picked, updated_at').order('item_id'));
-      (pr.data || []).forEach(p => { if (p.picked != null) { const d = dayOf(p.updated_at); days[d] = (days[d] || 0) + 1; } });
-    }
-    const draw = () => {
-      const el = $('#daily'); if (!el) return;
-      const today = dayOf(Date.now()), n = days[today] || 0, goal = dayGoal(), met = n >= goal, st = streaks(days);
-      const week = Array.from({ length: 7 }, (_, i) => dayBefore(today, 6 - i));
-      el.className = 'card dg' + (met ? ' met' : ''); el.hidden = false;
-      el.innerHTML = `
-        <div class="dg-goal"><div class="ring" style="--p:${Math.min(100, n / goal * 100).toFixed(1)}"><span><b>${n}</b><small>of ${goal}</small></span></div>
-          <div><h2>${met ? 'Goal reached! 🎉' : 'Today\'s goal'}</h2>
-            <p class="muted sm">${met ? 'Great work today.' : n ? `${goal - n} more question${goal - n > 1 ? 's' : ''} to go.` : `Answer ${goal} questions today.`}</p>
-            <label class="dg-set sm">Daily goal <select id="dg-goal">${DAY_GOALS.map(g => `<option value="${g}" ${g === goal ? 'selected' : ''}>${g} questions</option>`).join('')}</select></label></div></div>
-        <div class="dg-streak"><div class="dg-fire${st.now ? '' : ' off'}"><span aria-hidden="true">🔥</span><b>${st.now}</b></div>
-          <div><h2>${st.now ? `${st.now}-day streak` : 'Start a streak'}</h2>
-            <p class="muted sm">${!st.now ? 'Answer one question today to begin.' : days[today] ? 'You have practised today.' : 'Answer one question today to keep it.'}${st.best > st.now ? ` Best: ${st.best} days.` : ''}</p></div></div>
-        <ol class="dg-week" aria-label="Last 7 days">${week.map(d => { const c = days[d] || 0, dt = new Date(d + 'T00:00:00Z');
-          return `<li class="${c >= goal ? 'full' : c ? 'some' : ''}${d === today ? ' today' : ''}" title="${dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}: ${c} question${c === 1 ? '' : 's'}">
-            <small>${dt.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })}</small><i>${c >= goal ? '✓' : c || ''}</i></li>`; }).join('')}</ol>`;
-      $('#dg-goal').onchange = async e => {
-        const g = Number(e.target.value), old = me.daily_goal; me.daily_goal = g; testStore.set('goal', g); draw();
-        const { error: err } = await sb.rpc('set_daily_goal', { p_goal: g });
-        if (err && !error) { me.daily_goal = old; draw(); toast(errMsg(err), 'err'); }   // on an older database the goal stays on this device
-      };
-    };
-    draw();
-  }
-
   // ---------- flashcards: the ক and খ parts of creative questions, the chapter's words (শব্দকোষ) and its formulas ----------
   // A word or a formula has no question of its own in the bank. Its row in flash_cards points to the chapter's first creative question,
   // because that column has to name a bank question; it also makes the card count in the chapter's Learn step.
   // The same question asked by several boards or schools is one card. "Knew it" moves a card to a later day, "Again" brings it back.
   const CARD_GAP = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
-  const CARD_KIND = [['0', 'ক', 'Knowledge'], ['1', 'খ', 'Understanding'], ['2', '📖', 'শব্দকোষ'], ['3', '🧮', 'Formula']];
+  const CARD_KIND = [['0', 'ক', { toString: () => tx('জ্ঞান', 'Knowledge') }], ['1', 'খ', { toString: () => tx('অনুধাবন', 'Understanding') }], ['2', '📖', 'শব্দকোষ'], ['3', '🧮', { toString: () => tx('সূত্র', 'Formula') }]];
   const KIND_HUE = ['#5b4cf0', '#0284c7', '#0d9488', '#ea580c'];   // each kind of card has its own colour
   const bareTerm = s => cardKey(s).replace(/(কাকেবলে|বলতেকী(বোঝায়|বোঝ|বুঝায়|বুঝ)|এরসংজ্ঞাদাও|সংজ্ঞাদাও|কী|কি)$/, '');
   const weave = (a, b) => { const out = [], x = [...a], y = [...b]; while (x.length || y.length) out.push(...x.splice(0, 2), ...y.splice(0, 1)); return out; };   // a word or formula after every two questions
@@ -2982,34 +2811,34 @@ Marks: 1, 2, 3, 4
     const setup = () => {
       app.innerHTML = `
         <section class="dash-hero fc-hero">${Cute.sparkles(6)}
-          <div class="pip-row">${Cute.buddy('think', teacher ? 'Your students revise with these 🃏' : 'What do you remember? 🧠', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${teacher ? 'Student flashcards' : 'Remember more'}</span>
-            <h1>Flashcards</h1><p>${teacher ? 'These are the cards your students see. Flip one to check its answer.' : 'Think of the answer, flip the card, then say if you knew it.'}</p></div></div>
+          <div class="pip-row">${Cute.buddy('think', teacher ? 'Your students revise with these 🃏' : tx('কী কী মনে আছে? 🧠', 'What do you remember? 🧠'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${teacher ? 'Student flashcards' : tx('মনে রাখো', 'Remember more')}</span>
+            <h1>${tx('কার্ড', 'Flashcards')}</h1><p>${teacher ? 'These are the cards your students see. Flip one to check its answer.' : tx('উত্তর ভাবো, কার্ড উল্টাও, তারপর বলো পেরেছ কি না।', 'Think of the answer, flip the card, then say if you knew it.')}</p></div></div>
           <div class="fc-fan" aria-hidden="true"><i style="--c:${KIND_HUE[1]}">খ</i><i style="--c:${KIND_HUE[3]}">🧮</i><i style="--c:${KIND_HUE[0]}">ক</i></div>
           ${deck.length ? '<div class="fc-stats" id="fc-stats" aria-live="polite"></div>' : ''}</section>
         ${deck.length ? `<section class="fc-form">
-          <h2>What do you want to ${teacher ? 'look at' : 'revise'}?</h2>
-          <div class="fc-kinds" id="fc-kind" role="group" aria-label="Kind of card">${[['', '🃏', 'All cards', 'A mix of everything'], ['0', 'ক', 'ক cards', 'Knowledge'], ['1', 'খ', 'খ cards', 'Understanding'], ['2', '📖', 'শব্দকোষ', 'Words and meanings'], ['3', '🧮', 'Formulas', 'Write from memory']]
+          <h2>${tx('কী দেখবে?', `What do you want to ${teacher ? 'look at' : 'revise'}?`)}</h2>
+          <div class="fc-kinds" id="fc-kind" role="group" aria-label="Kind of card">${[['', '🃏', tx('সব কার্ড', 'All cards'), tx('সব মিলিয়ে', 'A mix of everything')], ['0', 'ক', tx('ক কার্ড', 'ক cards'), tx('জ্ঞান', 'Knowledge')], ['1', 'খ', tx('খ কার্ড', 'খ cards'), tx('অনুধাবন', 'Understanding')], ['2', '📖', 'শব্দকোষ', tx('শব্দ ও অর্থ', 'Words and meanings')], ['3', '🧮', tx('সূত্র', 'Formulas'), tx('মন থেকে লেখো', 'Write from memory')]]
             .map(([v, ic, t, d]) => `<button type="button" data-v="${v}"${v ? ` style="--c:${KIND_HUE[v]}"` : ''}><span class="fc-kic" aria-hidden="true">${ic}</span><span class="fc-kt"><b>${t}</b><small>${d}</small></span><span class="fc-kn"></span></button>`).join('')}</div>
-          <div class="row-between fc-h"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="fc-all">Select all</button> · <button type="button" class="linkish sm" id="fc-none">Clear</button></span></div>
-          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
+          <div class="row-between fc-h"><h2>${tx('অধ্যায়', 'Chapters')}</h2><span><button type="button" class="linkish sm" id="fc-all">${tx('সব নাও', 'Select all')}</button> · <button type="button" class="linkish sm" id="fc-none">${tx('মুছো', 'Clear')}</button></span></div>
+          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || tx('অধ্যায় ', 'Chapter ') + c.no)}</span></button>`).join('')}</div>
           <div class="card fc-launch"><p id="fc-sum" aria-live="polite"></p>
             <div class="seg" id="fc-count" role="group" aria-label="How many cards">${[10, 20, 30].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div>
-            <button type="button" class="btn primary lg" id="fc-start">Start cards →</button></div>
-          ${saved.local ? '<p class="muted sm">What you remember is saved on this device only for now.</p>' : ''}
-        </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">There are no creative questions in the bank yet, so there are no cards.</p></div>`}`;
+            <button type="button" class="btn primary lg" id="fc-start">${tx('কার্ড শুরু করো', 'Start cards')} →</button></div>
+          ${saved.local ? `<p class="muted sm">${tx('আপাতত শুধু এই ফোনে রাখা আছে।', 'What you remember is saved on this device only for now.')}</p>` : ''}
+        </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এখনো কোনো কার্ড নেই।', 'There are no creative questions in the bank yet, so there are no cards.')}</p></div>`}`;
       window.scrollTo(0, 0);
       if (!deck.length) return;
       const draw = () => {
         const p = pool(), due = p.filter(isDue).length, fresh = p.filter(c => !S[c.id]).length, well = p.filter(c => S[c.id]?.box >= 3).length;
-        $('#fc-stats').innerHTML = (teacher ? [[p.length, 'cards'], [p.filter(c => c.tags.length > 1).length, 'asked more than once'], [sel.size, 'chapters chosen']] : [[due, 'to review today'], [fresh, 'new cards'], [well, 'know well'], [p.length, 'all cards']])
+        $('#fc-stats').innerHTML = (teacher ? [[p.length, 'cards'], [p.filter(c => c.tags.length > 1).length, 'asked more than once'], [sel.size, 'chapters chosen']] : [[due, tx('আজ দেখার', 'to review today')], [fresh, tx('নতুন', 'new cards')], [well, tx('ভালো পারো', 'know well')], [p.length, tx('মোট', 'all cards')]])
           .map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('');
         $$('#fc-kind button').forEach(b => { $('.fc-kn', b).textContent = pool(b.dataset.v).length; });
         $$('[data-ch]').forEach(b => { const on = sel.has(b.dataset.ch); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
         [['#fc-kind', kind], ['#fc-count', count]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
         const n = Math.min(count, due + fresh || p.length), d = Math.min(n, due), order = kind >= '2' ? '' : ', most asked first';
         $('#fc-start').disabled = !n;
-        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? 'There are no cards of this kind for these chapters yet.' : 'Choose at least one chapter.'}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : kind === '3' ? 'Formulas of the chapters you chose' : 'Most asked first'}</span>` : due + fresh ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`
-          : `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">Nothing is due today, so this is extra review.</span>`;
+        $('#fc-sum').innerHTML = !n ? `<span class="muted">${sel.size ? tx('এখানে এমন কার্ড নেই।', 'There are no cards of this kind for these chapters yet.') : tx('অন্তত একটি অধ্যায় বেছে নাও।', 'Choose at least one chapter.')}</span>` : teacher ? `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${kind === '2' ? 'Words of the chapters you chose' : kind === '3' ? 'Formulas of the chapters you chose' : 'Most asked first'}</span>` : due + fresh ? tx(`<b>${n}</b>টি কার্ড<br><span class="muted sm">${d ? `${d}টি আবার দেখার` : ''}${d && n > d ? ', ' : ''}${n > d ? `${n - d}টি নতুন` : ''}</span>`, `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">${d ? `${d} to review` : ''}${d && n > d ? ' and ' : ''}${n > d ? `${n - d} new${order}` : ''}</span>`)
+          : tx(`<b>${n}</b>টি কার্ড<br><span class="muted sm">আজ দেখার কিছু বাকি নেই, এটি বাড়তি।</span>`, `<b>${n}</b> card${n > 1 ? 's' : ''}<br><span class="muted sm">Nothing is due today, so this is extra review.</span>`);
       };
       $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
       $('#fc-all').onclick = () => { chapters.forEach(c => sel.add(c.k)); draw(); };
@@ -3026,7 +2855,7 @@ Marks: 1, 2, 3, 4
       if (error) throw error;
       (data || []).forEach(q => { Q[q.id] = q; });
       cards = cards.filter(c => c.k >= 2 || Q[c.item]);
-      if (!cards.length) throw new Error('These cards could not be loaded. Try again.');
+      if (!cards.length) throw new Error(tx('কার্ড আনা যায়নি। আবার চেষ্টা করো।', 'These cards could not be loaded. Try again.'));
       const queue = [...cards], missed = new Set(); let done = 0, open = false;
       const back = c => c.f ? `<div class="fc-formula">${formulaBody(c.f)}</div>` : `<div class="rich">${renderAnswer(partOf(c).a || '—')}</div>`;
       const answer = knew => {
@@ -3044,19 +2873,19 @@ Marks: 1, 2, 3, 4
       const show = () => {
         const c = queue[0], q = Q[c.item], part = partOf(c), more = c.tags.length - 4;
         app.innerHTML = `<div class="fc-play" style="--c:${KIND_HUE[c.k]}">
-          <div class="fc-top"><button type="button" class="btn sm ghost" id="fc-end">✕ Stop</button>
+          <div class="fc-top"><button type="button" class="btn sm ghost" id="fc-end">✕ ${tx('থামো', 'Stop')}</button>
             <span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${cards.length}" aria-valuenow="${done}"><span style="width:${done / cards.length * 100}%"></span></span><b class="sm">${done} / ${cards.length}</b></div>
           <div class="fc-stack s${Math.min(queue.length - 1, 2)}"><section class="card fc-card${open ? ' open' : ''}" id="fc-card">
             ${c.k < 2 ? `<span class="fc-mark" aria-hidden="true">${CARD_KIND[c.k][1]}</span>` : ''}
-            <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="fc-mt"><b>${CARD_KIND[c.k][2]}</b><small>Chapter ${c.ch}: ${esc(c.name || '')}</small></span>${missed.has(c.id) ? '<span class="pill">🔁 Again</span>' : ''}</div>
+            <div class="fc-meta"><span class="fc-k">${CARD_KIND[c.k][1]}</span><span class="fc-mt"><b>${CARD_KIND[c.k][2]}</b><small>${tx('অধ্যায়', 'Chapter')} ${c.ch}: ${esc(c.name || '')}</small></span>${missed.has(c.id) ? `<span class="pill">🔁 ${tx('আবার', 'Again')}</span>` : ''}</div>
             <div class="fc-q rich" id="fc-q" tabindex="-1">${renderRich(part.q || c.text)}</div>
-            ${open ? `<div class="qb-answer fc-a"><b>Answer</b>${back(c)}</div>` : '' + (teacher ? '' : `<p class="muted sm fc-hint">${c.k === 3 ? 'Write the formula on paper first.' : c.k === 2 ? 'What does this word mean?' : 'Say the answer in your head first.'}</p>`) + ''}
-            ${c.k === 1 && q.body ? `<details class="fc-stem"><summary class="sm">See the stem</summary><div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}</details>` : ''}
-            ${c.tags.length ? `<div class="fc-tags">${c.tags.slice(0, 4).map(t => `<span class="pill source">${esc(t)}</span>`).join(' ')}${more > 0 ? ` <span class="muted sm" title="${esc(c.tags.slice(4).join(', '))}">+${more} more</span>` : ''}</div>` : ''}
+            ${open ? `<div class="qb-answer fc-a"><b>${tx('উত্তর', 'Answer')}</b>${back(c)}</div>` : '' + (teacher ? '' : `<p class="muted sm fc-hint">${c.k === 3 ? tx('আগে সূত্রটি খাতায় লেখো।', 'Write the formula on paper first.') : c.k === 2 ? tx('শব্দটির মানে কী?', 'What does this word mean?') : tx('আগে মনে মনে উত্তর দাও।', 'Say the answer in your head first.')}</p>`) + ''}
+            ${c.k === 1 && q.body ? `<details class="fc-stem"><summary class="sm">${tx('উদ্দীপক দেখো', 'See the stem')}</summary><div class="rich">${renderRich(q.body)}</div>${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="">` : ''}</details>` : ''}
+            ${c.tags.length ? `<div class="fc-tags">${c.tags.slice(0, 4).map(t => `<span class="pill source">${esc(t)}</span>`).join(' ')}${more > 0 ? ` <span class="muted sm" title="${esc(c.tags.slice(4).join(', '))}">${tx(`আরও ${more}টি`, `+${more} more`)}</span>` : ''}</div>` : ''}
           </section></div>
-          <div class="fc-btns">${open && teacher ? '<button type="button" class="btn primary lg" id="fc-yes">Next card →</button>' : open ? '<button type="button" class="btn lg qb-no" id="fc-no">↺ Again</button><button type="button" class="btn lg qb-yes" id="fc-yes">✓ Knew it</button>'
-            : '<button type="button" class="btn primary lg" id="fc-flip">Flip the card</button>'}</div>
-          <p class="center muted sm fc-keys">Keyboard: <b>Space</b> flips, ${teacher ? 'then goes to the next card' : '<b>1</b> Again, <b>2</b> Knew it'}</p></div>`;
+          <div class="fc-btns">${open && teacher ? '<button type="button" class="btn primary lg" id="fc-yes">Next card →</button>' : open ? `<button type="button" class="btn lg qb-no" id="fc-no">↺ ${tx('পারিনি', 'Again')}</button><button type="button" class="btn lg qb-yes" id="fc-yes">✓ ${tx('পেরেছি', 'Knew it')}</button>`
+            : `<button type="button" class="btn primary lg" id="fc-flip">${tx('উত্তর দেখো', 'Flip the card')}</button>`}</div>
+          <p class="center muted sm fc-keys">${tx('কিবোর্ড: <b>Space</b> উত্তর, <b>1</b> পারিনি, <b>2</b> পেরেছি', `Keyboard: <b>Space</b> flips, ${teacher ? 'then goes to the next card' : '<b>1</b> Again, <b>2</b> Knew it'}`)}</p></div>`;
         if (!open) window.scrollTo(0, 0);
         $('#fc-q').focus({ preventScroll: true });
         $('#fc-end').onclick = () => { stop(); done || missed.size ? finish() : setup(); };
@@ -3080,33 +2909,28 @@ Marks: 1, 2, 3, 4
         stop();
         const seen = cards.filter(c => !queue.includes(c) || missed.has(c.id)), first = seen.filter(c => !missed.has(c.id)).length, pct = seen.length ? Math.round(first / seen.length * 100) : 0;
         const again = seen.filter(c => missed.has(c.id)), left = pool().filter(c => !seenNow.has(c.id)).length;
-        app.innerHTML = `<section class="card center fc-end"><div class="fc-endtop"><div class="empty-pip">${Cute.pip(teacher || pct >= 60 ? 'cheer' : 'happy', 92)}</div>${teacher ? '' : `<div class="fc-ring" style="--p:${pct}"><span><b>${pct}%</b><small>first try</small></span></div>`}</div>
-          ${teacher ? `<h1>You looked at ${seen.length} card${seen.length > 1 ? 's' : ''}</h1><p class="muted sm">${left ? `${left} more in the chapters you chose.` : 'That was the last one in the chapters you chose.'}</p>` : `<h1>${pct >= 80 ? 'Brilliant memory! 🎉' : pct >= 50 ? 'Good work! 👏' : 'Keep going, it gets easier! 💪'}</h1>
-          <p>You knew <b>${first}</b> of <b>${seen.length}</b> card${seen.length > 1 ? 's' : ''} the first time.</p>
-          <p class="muted sm">Each time you know a card, it waits longer before it comes back.</p>`}
-          <div class="fc-btns"><button type="button" class="btn lg" id="fc-back">Choose cards</button><button type="button" class="btn primary lg" id="fc-more">${teacher ? (left ? 'Next cards →' : 'Start over →') : 'Another round →'}</button></div></section>
-          ${again.length ? `<section class="fc-again"><h2>Look at these again <small class="muted">${again.length}</small></h2>${again.map(c => `<details class="card fc-stem" style="--c:${KIND_HUE[c.k]}"><summary><span class="fc-k" aria-hidden="true">${CARD_KIND[c.k][1]}</span><span>${renderRich(c.text, true)}</span></summary><div class="qb-answer">${back(c)}</div></details>`).join('')}</section>` : ''}`;
+        app.innerHTML = `<section class="card center fc-end"><div class="fc-endtop"><div class="empty-pip">${Cute.pip(teacher || pct >= 60 ? 'cheer' : 'happy', 92)}</div>${teacher ? '' : `<div class="fc-ring" style="--p:${pct}"><span><b>${pct}%</b><small>${tx('প্রথমবারে', 'first try')}</small></span></div>`}</div>
+          ${teacher ? `<h1>You looked at ${seen.length} card${seen.length > 1 ? 's' : ''}</h1><p class="muted sm">${left ? `${left} more in the chapters you chose.` : 'That was the last one in the chapters you chose.'}</p>` : `<h1>${pct >= 80 ? tx('দারুণ মনে আছে! 🎉', 'Brilliant memory! 🎉') : pct >= 50 ? tx('ভালো হয়েছে! 👏', 'Good work! 👏') : tx('চালিয়ে যাও, সহজ হয়ে যাবে! 💪', 'Keep going, it gets easier! 💪')}</h1>
+          <p>${tx(`<b>${seen.length}</b>টির মধ্যে <b>${first}</b>টি প্রথমবারেই পেরেছ।`, `You knew <b>${first}</b> of <b>${seen.length}</b> card${seen.length > 1 ? 's' : ''} the first time.`)}</p>
+          <p class="muted sm">${tx('যে কার্ড পারবে, সেটি আরও দেরিতে ফিরবে।', 'Each time you know a card, it waits longer before it comes back.')}</p>`}
+          <div class="fc-btns"><button type="button" class="btn lg" id="fc-back">${tx('কার্ড বাছাই', 'Choose cards')}</button><button type="button" class="btn primary lg" id="fc-more">${teacher ? (left ? 'Next cards →' : 'Start over →') : tx('আরেক রাউন্ড →', 'Another round →')}</button></div></section>
+          ${again.length ? `<section class="fc-again"><h2>${tx('এগুলো আবার দেখো', 'Look at these again')} <small class="muted">${again.length}</small></h2>${again.map(c => `<details class="card fc-stem" style="--c:${KIND_HUE[c.k]}"><summary><span class="fc-k" aria-hidden="true">${CARD_KIND[c.k][1]}</span><span>${renderRich(c.text, true)}</span></summary><div class="qb-answer">${back(c)}</div></details>`).join('')}</section>` : ''}`;
         window.scrollTo(0, 0);
         const end = $('.fc-end');
         $('#fc-back').onclick = setup;
         $('#fc-more').onclick = e => { e.target.disabled = true; play(pick()).catch(err => { toast(errMsg(err), 'err'); setup(); }); };
         await cardChain; saved.local = Object.keys(testStore.get('cards', {})).length > 0;
-        if (saved.local && end.isConnected) end.insertAdjacentHTML('beforeend', '<p class="muted sm">Saved on this device only for now.</p>');
+        if (saved.local && end.isConnected) end.insertAdjacentHTML('beforeend', `<p class="muted sm">${tx('আপাতত শুধু এই ফোনে রাখা আছে।', 'Saved on this device only for now.')}</p>`);
       };
       document.addEventListener('keydown', keys);
       show();
     }
     setup();
   }
-  async function fillCardsDue() {
-    const { rows } = await loadCards(), t = dayOf(Date.now()), n = Object.values(rows).filter(r => r.due <= t).length;
-    if (n && $('#fc-due')) $('#fc-due').textContent = `${n} card${n > 1 ? 's' : ''} to review today.`;
-  }
-
   // ---------- student: mock tests and Target Tests, made from the question bank's MCQs ----------
   // A running test is kept on this device, so a refresh or a closed tab loses nothing.
   // Finished tests go to practice_tests; if that fails (no internet, older database) they wait on this device.
-  const TEST_KIND = { mock: 'Mock test', target: 'Target Test', retry: 'Second try' };
+  const TEST_KIND = { get mock() { return tx('মডেল টেস্ট', 'Mock test'); }, get target() { return tx('দুর্বল টপিক', 'Target Test'); }, get retry() { return tx('আবার চেষ্টা', 'Second try'); } };
   const MIN_FOR_TARGET = 10;
   const testStore = {
     key: k => `${k}-${me.id}`,
@@ -3138,13 +2962,13 @@ Marks: 1, 2, 3, 4
     return { ids: mix(out), why };
   }
   const whyText = why => { const c = {}; Object.values(why || {}).forEach(w => { c[w] = (c[w] || 0) + 1; });
-    return [c.wrong && `${c.wrong} you got wrong before`, c.weak && `${c.weak} from weak topics`, c.new && `${c.new} new`, c.again && `${c.again} to repeat`].filter(Boolean).join(' · '); };
+    return [c.wrong && tx(`${c.wrong}টি আগে ভুল করেছ`, `${c.wrong} you got wrong before`), c.weak && tx(`${c.weak}টি দুর্বল টপিক থেকে`, `${c.weak} from weak topics`), c.new && tx(`${c.new}টি নতুন`, `${c.new} new`), c.again && tx(`${c.again}টি আবার`, `${c.again} to repeat`)].filter(Boolean).join(' · '); };
   const beginTest = async (kind, title, ids, minutes, why) => {
     const old = runningTest();
-    if (old && !(await ask(`"${old.title}" is not finished. Starting a new test removes it, and its answers are not counted.`, { title: 'Start a new test?', ok: 'Start new test', danger: true }))) return;
+    if (old && !(await ask(tx(`"${old.title}" শেষ হয়নি। নতুন টেস্ট শুরু করলে সেটি মুছে যাবে, উত্তরও গোনা হবে না।`, `"${old.title}" is not finished. Starting a new test removes it, and its answers are not counted.`), { title: tx('নতুন টেস্ট শুরু করবে?', 'Start a new test?'), ok: tx('শুরু করো', 'Start new test'), danger: true }))) return;
     const now = Date.now();
     testStore.set('ptest', { id: crypto.randomUUID(), kind, title, ids, why: why || null, minutes, started: now, deadline: minutes ? now + minutes * 60000 : null, picks: {}, flags: {} });
-    if (!runningTest()) return toast('This browser blocks saving on the device, so a test can\'t start here. Try a normal (not private) window.', 'err');
+    if (!runningTest()) return toast(tx('এই ব্রাউজারে কিছু সেভ করা যাচ্ছে না, তাই টেস্ট শুরু হবে না। সাধারণ (private নয়) উইন্ডোতে খোলো।', `This browser blocks saving on the device, so a test can't start here. Try a normal (not private) window.`), 'err');
     go('#/test/run');
   };
   async function loadTests() {
@@ -3163,8 +2987,8 @@ Marks: 1, 2, 3, 4
     const r = runningTest(); if (!r) return '';
     const over = r.deadline && r.deadline <= Date.now(), done = Object.keys(r.picks).length;
     return `<section class="card pt-resume"><div class="pt-ic" aria-hidden="true">⏱</div><div class="pt-grow"><b>${esc(r.title)}</b>
-        <p class="muted sm">${over ? 'Time ran out. Your answers are saved.' : `${done} of ${r.ids.length} answered${r.deadline ? ` · ${Math.ceil((r.deadline - Date.now()) / 60000)} min left` : ' · no time limit'}`}</p></div>
-      <a class="btn primary" href="#/test/run">${over ? 'See result' : 'Continue test'} →</a></section>`;
+        <p class="muted sm">${over ? tx('সময় শেষ। তোমার উত্তরগুলো রাখা আছে।', 'Time ran out. Your answers are saved.') : tx(`${r.ids.length}টির মধ্যে ${done}টি হয়েছে${r.deadline ? ` · আর ${Math.ceil((r.deadline - Date.now()) / 60000)} মিনিট` : ''}`, `${done} of ${r.ids.length} answered${r.deadline ? ` · ${Math.ceil((r.deadline - Date.now()) / 60000)} min left` : ' · no time limit'}`)}</p></div>
+      <a class="btn primary" href="#/test/run">${over ? tx('ফলাফল দেখো', 'See result') : tx('টেস্ট চালিয়ে যাও', 'Continue test')} →</a></section>`;
   };
 
   async function viewTests() {
@@ -3191,33 +3015,33 @@ Marks: 1, 2, 3, 4
     const setting = (id, ic, title, opts) => `<div class="card pt-set" id="${id}-box"><h2 id="${id}-h"><span class="pt-ic sm" aria-hidden="true">${ic}</span>${title}</h2><div class="seg" id="${id}" role="group" aria-labelledby="${id}-h">${opts.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`;
     app.innerHTML = `
       <section class="dash-hero fc-hero">${Cute.sparkles(6)}
-        <div class="pip-row">${Cute.buddy('cheer', 'Ready, set, go! 🚀', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Test yourself</span>
-          <h1>Tests</h1><p>Make your own mock test, or let a Target Test work on what you find hard.</p></div></div>
+        <div class="pip-row">${Cute.buddy('cheer', tx('শুরু হোক! 🚀', 'Ready, set, go! 🚀'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('নিজেকে যাচাই করো', 'Test yourself')}</span>
+          <h1>${tx('পরীক্ষা', 'Tests')}</h1><p>${tx('নিজের মতো মডেল টেস্ট বানাও, অথবা দুর্বল জায়গাগুলোর টেস্ট দাও।', 'Make your own mock test, or let a Target Test work on what you find hard.')}</p></div></div>
         <div class="pt-art" aria-hidden="true"><i></i><i></i><i></i><b>⏱️</b></div>
-        <div class="fc-stats">${[[hist.tests.length, hist.tests.length === 1 ? 'test taken' : 'tests taken'], [avg, 'average score'], [best, 'best score'], [weak.length, weak.length === 1 ? 'weak topic' : 'weak topics']].map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div></section>
+        <div class="fc-stats">${[[hist.tests.length, tx('টেস্ট দিয়েছ', hist.tests.length === 1 ? 'test taken' : 'tests taken')], [avg, tx('গড়', 'average score')], [best, tx('সেরা', 'best score')], [weak.length, tx('দুর্বল টপিক', weak.length === 1 ? 'weak topic' : 'weak topics')]].map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div></section>
       ${resumeCard()}
-      ${mcq.length ? `<section class="pt-form fc-form"><h2 id="pt-kind">What kind of test?</h2>
+      ${mcq.length ? `<section class="pt-form fc-form"><h2 id="pt-kind">${tx('কোন টেস্ট দেবে?', 'What kind of test?')}</h2>
         <div class="pt-modes pt-big" role="radiogroup" aria-labelledby="pt-kind">
-          <button type="button" class="pt-mode" data-mode="mock" role="radio" style="--c:#5b4cf0"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Mock test</b><small>You choose the chapters, the number of questions and the time.</small></span><span class="pt-tick" aria-hidden="true">✓</span></button>
-          <button type="button" class="pt-mode" data-mode="target" role="radio" style="--c:#ea580c"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Picked for you from your past mistakes and weak topics.</small></span><span class="pt-tick" aria-hidden="true">✓</span></button></div>
+          <button type="button" class="pt-mode" data-mode="mock" role="radio" style="--c:#5b4cf0"><span class="pt-ic" aria-hidden="true">📝</span><span><b>${tx('মডেল টেস্ট', 'Mock test')}</b><small>${tx('অধ্যায়, প্রশ্ন আর সময় তুমি ঠিক করবে।', 'You choose the chapters, the number of questions and the time.')}</small></span><span class="pt-tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="pt-mode" data-mode="target" role="radio" style="--c:#ea580c"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>${tx('দুর্বল টপিকের টেস্ট', 'Target Test')}</b><small>${tx('তোমার ভুল আর দুর্বল টপিক থেকে প্রশ্ন আসবে।', 'Picked for you from your past mistakes and weak topics.')}</small></span><span class="pt-tick" aria-hidden="true">✓</span></button></div>
         <div id="pt-mock">
-          <div class="row-between fc-h"><h2>Chapters</h2><span><button type="button" class="linkish sm" id="pt-all">Select all</button> · <button type="button" class="linkish sm" id="pt-none">Clear</button></span></div>
-          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || 'Chapter ' + c.no)}</span></button>`).join('')}</div>
+          <div class="row-between fc-h"><h2>${tx('অধ্যায়', 'Chapters')}</h2><span><button type="button" class="linkish sm" id="pt-all">${tx('সব নাও', 'Select all')}</button> · <button type="button" class="linkish sm" id="pt-none">${tx('মুছো', 'Clear')}</button></span></div>
+          <div class="pt-chs fc-chs">${chapters.map(c => `<button type="button" class="pt-ch" style="${hueOf(c.no)}" data-ch="${esc(c.k)}"><b>${c.no}</b><span>${esc(c.name || tx('অধ্যায় ', 'Chapter ') + c.no)}</span></button>`).join('')}</div>
         </div>
-        <div id="pt-target" class="card pt-aim">${ready ? `<h2>What it will work on</h2>
-            <p>${nWrong ? `<b>${nWrong}</b> MCQ${nWrong > 1 ? 's' : ''} you got wrong` : 'No wrong MCQs waiting'}${weak.length ? ` and <b>${weak.length}</b> weak topic${weak.length > 1 ? 's' : ''}:` : '. No weak topics right now, so it adds new questions.'}</p>
-            ${weak.length ? `<div class="pt-weak">${weak.slice(0, 6).map(t => `<div><span><b>${esc(t.topic || 'No topic')}</b><small>Chapter ${t.ch}</small></span><span class="meter" aria-hidden="true"><span style="width:${Math.max(4, Math.round(t.rate * 100))}%"></span></span><em>${Math.round(t.rate * 100)}%</em></div>`).join('')}</div>${weak.length > 6 ? `<p class="muted sm">and ${weak.length - 6} more</p>` : ''}` : ''}`
-          : `<div class="pip-row">${Cute.pip('think', 64)}<div class="pip-body"><h2>Practise a little first</h2>
-            <p class="muted">A Target Test needs at least ${MIN_FOR_TARGET} answered questions to find what you find hard. You have ${answered}. A mock test counts too.</p>
+        <div id="pt-target" class="card pt-aim">${ready ? `<h2>${tx('কী কী থাকবে', 'What it will work on')}</h2>
+            <p>${tx(`<b>${nWrong}</b>টি ভুল MCQ${weak.length ? ` আর <b>${weak.length}</b>টি দুর্বল টপিক:` : '। এখন কোনো দুর্বল টপিক নেই, তাই নতুন প্রশ্ন আসবে।'}`, `${nWrong ? `<b>${nWrong}</b> MCQ${nWrong > 1 ? 's' : ''} you got wrong` : 'No wrong MCQs waiting'}${weak.length ? ` and <b>${weak.length}</b> weak topic${weak.length > 1 ? 's' : ''}:` : '. No weak topics right now, so it adds new questions.'}`)}</p>
+            ${weak.length ? `<div class="pt-weak">${weak.slice(0, 6).map(t => `<div><span><b>${esc(topicOf(t.topic))}</b><small>${tx('অধ্যায়', 'Chapter')} ${t.ch}</small></span><span class="meter" aria-hidden="true"><span style="width:${Math.max(4, Math.round(t.rate * 100))}%"></span></span><em>${Math.round(t.rate * 100)}%</em></div>`).join('')}</div>${weak.length > 6 ? `<p class="muted sm">${tx(`আরও ${weak.length - 6}টি`, `and ${weak.length - 6} more`)}</p>` : ''}` : ''}`
+          : `<div class="pip-row">${Cute.pip('think', 64)}<div class="pip-body"><h2>${tx('আগে একটু অনুশীলন করো', 'Practise a little first')}</h2>
+            <p class="muted">${tx(`কোথায় দুর্বল বুঝতে কমপক্ষে ${MIN_FOR_TARGET}টি উত্তর লাগে। তুমি দিয়েছ ${answered}টি।`, `A Target Test needs at least ${MIN_FOR_TARGET} answered questions to find what you find hard. You have ${answered}. A mock test counts too.`)}</p>
             <span class="meter"><span style="width:${answered / MIN_FOR_TARGET * 100}%"></span></span></div></div>`}</div>
-        <div id="pt-common" class="pt-sets">${setting('pt-src', '📚', 'Questions from', [['all', 'All'], ['board', 'Boards'], ['new', 'Not tried']])}${setting('pt-count', '🔢', 'How many', [10, 25, 40, 50].map(n => [n, n]))}${setting('pt-pace', '⏱', 'Time for each', [[1, '1 min'], [2, '2 min'], [0, 'No limit']])}</div>
-        <div class="card fc-launch pt-bar" id="pt-bar"><p id="pt-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="pt-start">Start test →</button></div>
-      </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">The question bank is empty, so there is nothing to make a test from yet.</p></div>`}
-      ${hist.tests.length ? `<section class="fc-form pt-past"><h2>Your tests</h2>
-        ${hist.local ? '<p class="muted sm">Saved on this device only for now.</p>' : ''}
+        <div id="pt-common" class="pt-sets">${setting('pt-src', '📚', tx('কোন প্রশ্ন', 'Questions from'), [['all', tx('সব', 'All')], ['board', tx('বোর্ডের', 'Boards')], ['new', tx('নতুন', 'Not tried')]])}${setting('pt-count', '🔢', tx('কয়টি', 'How many'), [10, 25, 40, 50].map(n => [n, n]))}${setting('pt-pace', '⏱', tx('প্রতিটির সময়', 'Time for each'), [[1, tx('1 মিনিট', '1 min')], [2, tx('2 মিনিট', '2 min')], [0, tx('সীমা নেই', 'No limit')]])}</div>
+        <div class="card fc-launch pt-bar" id="pt-bar"><p id="pt-sum" aria-live="polite"></p><button type="button" class="btn primary lg" id="pt-start">${tx('টেস্ট শুরু করো', 'Start test')} →</button></div>
+      </section>` : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এখনো কোনো প্রশ্ন নেই।', 'The question bank is empty, so there is nothing to make a test from yet.')}</p></div>`}
+      ${hist.tests.length ? `<section class="fc-form pt-past"><h2>${tx('তোমার আগের টেস্ট', 'Your tests')}</h2>
+        ${hist.local ? `<p class="muted sm">${tx('আপাতত শুধু এই ফোনে রাখা আছে।', 'Saved on this device only for now.')}</p>` : ''}
         ${hist.tests.length > 1 ? '<div class="card"><div id="pt-chart"></div></div>' : ''}
         <div class="pt-hist">${hist.tests.slice(0, 30).map(t => `<a class="card pt-row" href="#/test/result/${esc(t.id)}"><span class="pt-ring ${pctCls(testPct(t))}" style="--p:${testPct(t)}"><b>${testPct(t)}%</b></span>
-          <span class="pt-grow"><b>${esc(t.title)}</b><small class="muted">${t.kind === 'target' ? '🎯' : t.kind === 'retry' ? '🔁' : '📝'} ${t.correct} of ${t.total} right · ${fmtDate(t.finished_at)}</small></span>
+          <span class="pt-grow"><b>${esc(t.title)}</b><small class="muted">${t.kind === 'target' ? '🎯' : t.kind === 'retry' ? '🔁' : '📝'} ${tx(`${t.total}টির মধ্যে ${t.correct}টি ঠিক`, `${t.correct} of ${t.total} right`)} · ${fmtDate(t.finished_at)}</small></span>
           <span class="pt-arrow" aria-hidden="true">→</span></a>`).join('')}</div></section>` : ''}`;
     window.scrollTo(0, 0);
     if ($('#pt-chart')) Charts.line($('#pt-chart'), hist.tests.slice(0, 20).reverse().map((t, i) => ({ label: t.title, short: String(i + 1), date: fmtDate(t.finished_at), you: testPct(t), avg: null, score: `${t.correct} / ${t.total}` })));
@@ -3231,8 +3055,8 @@ Marks: 1, 2, 3, 4
       [['#pt-src', src], ['#pt-count', count], ['#pt-pace', pace]].forEach(([id, v]) => $$(id + ' button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }));
       const have = pool().length, n = Math.min(count, have);
       $('#pt-start').disabled = !n;
-      $('#pt-sum').innerHTML = n ? `<b>${n}</b> question${n > 1 ? 's' : ''} <br><span class="muted sm">${pace ? n * pace + ' minutes' : 'No time limit'}</span>${have < count ? `<br><span class="muted sm">Only ${have} question${have > 1 ? 's match' : ' matches'} your choices.</span>` : ''}`
-        : `<span class="muted">${sel.size ? 'No questions match these choices.' : 'Choose at least one chapter.'}</span>`;
+      $('#pt-sum').innerHTML = n ? `${tx(`<b>${n}</b>টি প্রশ্ন`, `<b>${n}</b> question${n > 1 ? 's' : ''}`)} <br><span class="muted sm">${pace ? n * pace + tx(' মিনিট', ' minutes') : tx('সময়ের সীমা নেই', 'No time limit')}</span>${have < count ? `<br><span class="muted sm">${tx(`এমন প্রশ্ন আছে ${have}টি।`, `Only ${have} question${have > 1 ? 's match' : ' matches'} your choices.`)}</span>` : ''}`
+        : `<span class="muted">${sel.size ? tx('এমন কোনো প্রশ্ন নেই।', 'No questions match these choices.') : tx('অন্তত একটি অধ্যায় বেছে নাও।', 'Choose at least one chapter.')}</span>`;
     };
     $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; draw(); });
     $$('[data-ch]').forEach(b => b.onclick = () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); });
@@ -3242,18 +3066,18 @@ Marks: 1, 2, 3, 4
     $$('#pt-count button').forEach(b => b.onclick = () => { count = +b.dataset.v; draw(); });
     $$('#pt-pace button').forEach(b => b.onclick = () => { pace = +b.dataset.v; draw(); });
     $('#pt-start').onclick = () => {
-      if (mode === 'target') { const t = pickTarget(mcq, P, weak, count); return beginTest('target', 'Target Test', t.ids, t.ids.length * pace, t.why); }
+      if (mode === 'target') { const t = pickTarget(mcq, P, weak, count); return beginTest('target', TEST_KIND.target, t.ids, t.ids.length * pace, t.why); }
       const ids = pickMock(pool(), count).map(q => q.id), nos = chapters.filter(c => sel.has(c.k)).map(c => c.no);
-      const what = nos.length === chapters.length ? 'all chapters' : nos.length > 4 ? `${nos.length} chapters` : `Chapter ${nos.join(', ')}`;
-      beginTest('mock', `Mock test: ${what}`, ids, ids.length * pace);
+      const what = nos.length === chapters.length ? tx('সব অধ্যায়', 'all chapters') : nos.length > 4 ? tx(`${nos.length}টি অধ্যায়`, `${nos.length} chapters`) : `${tx('অধ্যায়', 'Chapter')} ${nos.join(', ')}`;
+      beginTest('mock', `${TEST_KIND.mock}: ${what}`, ids, ids.length * pace);
     };
     draw();
   }
 
-  async function bankByIds(ids) {
+  async function bankByIds(ids, cols = 'id, chapter_no, topic, body, options, correct_index, explanation, image_url') {
     const by = {};
     for (let i = 0; i < ids.length; i += 50) {
-      const { data, error } = await sb.from('bank_items').select('id, chapter_no, topic, body, options, correct_index, explanation, image_url').in('id', ids.slice(i, i + 50));
+      const { data, error } = await sb.from('bank_items').select(cols).in('id', ids.slice(i, i + 50));
       if (error) throw error; (data || []).forEach(q => { by[q.id] = q; });
     }
     return ids.map(id => by[id]).filter(Boolean);
@@ -3279,37 +3103,37 @@ Marks: 1, 2, 3, 4
       const ans = items.filter(x => x.picked != null).map(x => ({ item_id: x.id, picked: x.picked, is_correct: x.ok, updated_at: row.finished_at }));
       let goalNow = false;
       if (ans.length) { await loadToday(); const { error } = await sb.from('bank_progress').upsert(ans, { onConflict: 'user_id,item_id' });
-        if (error) toast('Your result is saved, but your practice record could not be updated: ' + errMsg(error), 'err');
+        if (error) toast(tx('ফলাফল রাখা হয়েছে, কিন্তু অনুশীলনের হিসাব আপডেট হয়নি: ', 'Your result is saved, but your practice record could not be updated: ') + errMsg(error), 'err');
         else goalNow = countToday(ans.map(a => a.item_id)); }
       testStore.set('ptest', null);
-      if (auto || goalNow) toast((auto ? 'Time is up! Here is your result.' : '') + (goalNow ? ' 🎉 Daily goal reached!' : ''), goalNow ? 'ok' : 'info');
+      if (auto || goalNow) toast((auto ? tx('সময় শেষ! এই তোমার ফলাফল।', 'Time is up! Here is your result.') : '') + (goalNow ? tx(' 🎉 আজকের লক্ষ্য পূরণ!', ' 🎉 Daily goal reached!') : ''), goalNow ? 'ok' : 'info');
       location.hash = '#/test/result/' + run.id;
     };
     if (run.deadline && run.deadline <= Date.now()) return finish(true);
 
     app.innerHTML = `<div class="xm">
       <header class="xm-bar"><div class="xm-titlebox"><div class="xm-title">${esc(run.title)}</div>
-          <div class="xm-prog"><div class="xm-progbar"><span class="js-fill"></span></div><span class="sm"><b class="js-answered">0</b><span class="muted"> / ${N} answered</span></span></div></div>
+          <div class="xm-prog"><div class="xm-progbar"><span class="js-fill"></span></div><span class="sm"><b class="js-answered">0</b><span class="muted"> / ${N} ${tx('উত্তর', 'answered')}</span></span></div></div>
         ${run.deadline ? '<div class="timer" id="timer" role="timer">--:--</div>' : ''}
-        <button type="button" class="btn primary" id="submit">Finish</button>
+        <button type="button" class="btn primary" id="submit">${tx('শেষ করো', tx('শেষ করো', 'Finish'))}</button>
         <div class="xm-timebar" aria-hidden="true"><span id="timefill"></span></div></header>
-      ${run.why ? `<p class="hint pt-why">🎯 Picked for you: ${esc(whyText(run.why))}</p>` : ''}
+      ${run.why ? `<p class="hint pt-why">🎯 ${tx('তোমার জন্য বাছাই', 'Picked for you')}: ${esc(whyText(run.why))}</p>` : ''}
       <div class="xm-layout"><aside class="xm-side"><div class="xm-panel">
-          <div class="xm-panel-h"><b>Questions</b><span class="muted sm">Tap a number to jump</span></div>
+          <div class="xm-panel-h"><b>${tx('প্রশ্ন', 'Questions')}</b><span class="muted sm">${tx('নম্বরে চাপো', 'Tap a number to jump')}</span></div>
           <div class="xm-nav">${qs.map((q, i) => `<button type="button" data-nav="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</div>
-          <div class="xm-legend"><span><i class="lg done"></i>Answered</span><span><i class="lg flag"></i>Flagged</span><span><i class="lg"></i>Not yet</span></div>
-          <div class="xm-jump"><button type="button" class="btn sm ghost" id="pt-leave" data-leave>Save and leave</button></div></div></aside>
+          <div class="xm-legend"><span><i class="lg done"></i>${tx('উত্তর দেওয়া', 'Answered')}</span><span><i class="lg flag"></i>${tx('চিহ্ন দেওয়া', 'Flagged')}</span><span><i class="lg"></i>${tx('বাকি', 'Not yet')}</span></div>
+          <div class="xm-jump"><button type="button" class="btn sm ghost" id="pt-leave" data-leave>${tx('রেখে বের হও', 'Save and leave')}</button></div></div></aside>
         <div class="xm-main">${qs.map((q, i) => `<article class="card q-card xq" id="q-${i}">
-            <div class="xq-head"><span class="xq-num">${i + 1}</span><span class="xq-of muted sm">Question ${i + 1} of ${N}</span>
-              <button type="button" class="xq-flag" data-flag="${i}">⚑ <span>Flag</span></button></div>
+            <div class="xq-head"><span class="xq-num">${i + 1}</span><span class="xq-of muted sm">${tx(`প্রশ্ন ${i + 1} / ${N}`, `Question ${i + 1} of ${N}`)}</span>
+              <button type="button" class="xq-flag" data-flag="${i}">⚑ <span>${tx('চিহ্ন দাও', 'Flag')}</span></button></div>
             <div class="rich xq-body">${renderRich(q.body)}</div>
             ${q.image_url ? `<img class="q-img" src="${esc(imgV(q.image_url))}" alt="Diagram for question ${i + 1}">` : ''}
             <div class="choices">${q.options.map((o, k) => `<label class="choice"><input type="radio" name="q-${i}" value="${k}" ${run.picks[q.id] === k ? 'checked' : ''}>
               <span class="lbl">${OPT_LABELS[k]}</span><span class="txt">${renderRich(o, true)}</span><span class="tick" aria-hidden="true">✓</span></label>`).join('')}</div>
-            <div class="q-foot"><button type="button" class="btn sm ghost" data-clear="${i}">Clear answer</button></div></article>`).join('')}
-          <div class="card xm-end"><div class="empty-pip">${Cute.buddy('happy', 'You can do it! 💪', 84, 'quiet')}</div><h3>End of the test</h3>
-            <p class="muted js-endtxt"></p><button type="button" class="btn primary lg" id="submit2">Finish and see result</button>
-            <p><button type="button" class="linkish sm" data-leave>Save and leave</button></p></div></div></div></div>`;
+            <div class="q-foot"><button type="button" class="btn sm ghost" data-clear="${i}">${tx('উত্তর মুছো', 'Clear answer')}</button></div></article>`).join('')}
+          <div class="card xm-end"><div class="empty-pip">${Cute.buddy('happy', tx('তুমি পারবে! 💪', 'You can do it! 💪'), 84, 'quiet')}</div><h3>${tx('টেস্ট শেষ', 'End of the test')}</h3>
+            <p class="muted js-endtxt"></p><button type="button" class="btn primary lg" id="submit2">${tx('শেষ করে ফলাফল দেখো', 'Finish and see result')}</button>
+            <p><button type="button" class="linkish sm" data-leave>${tx('রেখে বের হও', 'Save and leave')}</button></p></div></div></div></div>`;
     window.scrollTo(0, 0);
     const count = () => qs.filter(q => run.picks[q.id] != null).length;
     const refresh = () => {
@@ -3317,17 +3141,17 @@ Marks: 1, 2, 3, 4
       $('.js-answered').textContent = n; $('.js-fill').style.width = n / N * 100 + '%';
       qs.forEach((q, i) => { const nav = $(`[data-nav="${i}"]`), fl = $(`[data-flag="${i}"]`), f = !!run.flags[q.id], a = run.picks[q.id] != null;
         nav.classList.toggle('done', a); nav.classList.toggle('flag', f); $('#q-' + i).classList.toggle('answered', a);
-        fl.setAttribute('aria-pressed', f); $('span', fl).textContent = f ? 'Flagged' : 'Flag'; });
-      $('.js-endtxt').textContent = n < N ? `${N - n} question${N - n > 1 ? 's are' : ' is'} still empty.` : `All ${N} questions answered.`;
+        fl.setAttribute('aria-pressed', f); $('span', fl).textContent = f ? tx('চিহ্ন দেওয়া', 'Flagged') : tx('চিহ্ন দাও', 'Flag'); });
+      $('.js-endtxt').textContent = n < N ? tx(`${N - n}টি প্রশ্ন এখনো খালি।`, `${N - n} question${N - n > 1 ? 's are' : ' is'} still empty.`) : tx(`${N}টি প্রশ্নেরই উত্তর দিয়েছ।`, `All ${N} questions answered.`);
     };
     $$('.choice input').forEach(r => r.onchange = () => { if (finished) return; run.picks[qs[+r.name.slice(2)].id] = +r.value; saveRun(); refresh(); });
     $$('[data-clear]').forEach(b => b.onclick = () => { if (finished) return; delete run.picks[qs[+b.dataset.clear].id]; $$(`[name="q-${b.dataset.clear}"]`).forEach(r => (r.checked = false)); saveRun(); refresh(); });
     $$('[data-flag]').forEach(b => b.onclick = () => { const id = qs[+b.dataset.flag].id; run.flags[id] ? delete run.flags[id] : (run.flags[id] = true); saveRun(); refresh(); });
     $$('[data-nav]').forEach(b => b.onclick = () => $('#q-' + b.dataset.nav).scrollIntoView({ behavior: 'smooth', block: 'start' }));
     const askFinish = async () => { const left = N - count();
-      if (await ask(left ? `${left} question${left > 1 ? 's are' : ' is'} not answered yet.` : 'You will see your result and the answers.', { title: left ? 'Finish anyway?' : 'Finish the test?', ok: 'Finish' })) finish(false); };
+      if (await ask(left ? tx(`${left}টি প্রশ্নের উত্তর দেওয়া হয়নি।`, `${left} question${left > 1 ? 's are' : ' is'} not answered yet.`) : tx('এবার ফলাফল ও উত্তর দেখবে।', 'You will see your result and the answers.'), { title: left ? tx('তবুও শেষ করবে?', 'Finish anyway?') : tx('টেস্ট শেষ করবে?', 'Finish the test?'), ok: tx('শেষ করো', 'Finish') })) finish(false); };
     $('#submit').onclick = askFinish; $('#submit2').onclick = askFinish;
-    $$('[data-leave]').forEach(b => b.onclick = async () => { if (!run.deadline || await ask('Your answers are saved, but the clock keeps running.', { title: 'Leave the test?', ok: 'Leave' })) location.hash = '#/test'; });
+    $$('[data-leave]').forEach(b => b.onclick = async () => { if (!run.deadline || await ask(tx('উত্তরগুলো রাখা থাকবে, কিন্তু ঘড়ি চলতে থাকবে।', 'Your answers are saved, but the clock keeps running.'), { title: tx('টেস্ট থেকে বের হবে?', 'Leave the test?'), ok: tx('বের হও', 'Leave') })) location.hash = '#/test'; });
     refresh();
     if (run.deadline) {
       const tick = () => {
@@ -3343,40 +3167,40 @@ Marks: 1, 2, 3, 4
 
   async function viewTestResult(id) {
     const { tests } = await loadTests(), t = tests.find(x => x.id === id);
-    if (!t) { app.innerHTML = `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 80)}</div><p class="muted">This test was not found.</p><a class="btn" href="#/test">Your tests</a></div>`; return; }
+    if (!t) { app.innerHTML = `<div class="card empty"><div class="empty-pip">${Cute.pip('think', 80)}</div><p class="muted">${tx('টেস্টটি পাওয়া যায়নি।', 'This test was not found.')}</p><a class="btn" href="#/test">${tx('পরীক্ষা', 'Your tests')}</a></div>`; return; }
     const by = Object.fromEntries((await bankByIds(t.items.map(x => x.id))).map(q => [q.id, q]));
     const rows = t.items.filter(x => by[x.id]).map(x => ({ ...by[x.id], selected: x.picked, correct: by[x.id].correct_index, st: x.picked == null ? 'skip' : x.ok ? 'right' : 'wrong' }));
     const pct = testPct(t), wrong = t.answered - t.correct, skip = t.total - t.answered;
-    const gr = pct >= 80 ? ['hi', 'Excellent! 🌟'] : pct >= 60 ? ['mid', 'Good work 👍'] : pct >= 40 ? ['mid', 'Keep going 💪'] : ['lo', 'Keep practising 📚'];
+    const gr = pct >= 80 ? ['hi', tx('দারুণ! 🌟', 'Excellent! 🌟')] : pct >= 60 ? ['mid', tx('ভালো হয়েছে 👍', 'Good work 👍')] : pct >= 40 ? ['mid', tx('চালিয়ে যাও 💪', 'Keep going 💪')] : ['lo', tx('আরও অনুশীলন করো 📚', 'Keep practising 📚')];
     const mins = Math.max(1, Math.round((new Date(t.finished_at) - new Date(t.started_at)) / 60000));
     const topics = groupBy(rows, q => q.chapter_no + '/' + q.topic).map(g => { const r = g.filter(q => q.st === 'right').length;
-      return { label: `Ch ${g[0].chapter_no} · ${g[0].topic || 'No topic'}`, value: r / g.length * 100, sub: `${r} / ${g.length}` }; }).sort((a, b) => a.value - b.value);
+      return { label: `${tx('অধ্যায়', 'Ch')} ${g[0].chapter_no} · ${topicOf(g[0].topic)}`, value: r / g.length * 100, sub: `${r} / ${g.length}` }; }).sort((a, b) => a.value - b.value);
     const again = rows.filter(q => q.st !== 'right').map(q => q.id);
-    const filters = [['all', 'All', rows.length], ['wrong', 'Wrong', wrong], ['right', 'Right', t.correct], ['skip', 'Not answered', skip]].filter(([k, , n]) => k === 'all' || n);
-    app.innerHTML = `<p class="rs-back back-row"><a class="back" href="#/test">← Your tests</a></p>
+    const filters = [['all', tx('সব', 'All'), rows.length], ['wrong', tx('ভুল', 'Wrong'), wrong], ['right', tx('ঠিক', 'Right'), t.correct], ['skip', tx('উত্তর দাওনি', 'Not answered'), skip]].filter(([k, , n]) => k === 'all' || n);
+    app.innerHTML = `<p class="rs-back back-row"><a class="back" href="#/test">← ${tx('পরীক্ষা', 'Your tests')}</a></p>
       <section class="card rs-hero g-${gr[0]}">${Cute.sparkles(gr[0] === 'hi' ? 9 : 5)}
         <div class="rs-ring"><div class="ring" style="--p:${pct}"><span><b>${pct}%</b><small>${t.correct} / ${t.total}</small></span></div></div>
         <div class="rs-info"><p class="rs-msg">${gr[1]}</p><h1>${esc(t.title)}</h1>
-          <div class="rs-meta"><span>📅 ${fmtDate(t.finished_at)}</span><span>⏱ ${mins} min${t.minutes ? ` of ${t.minutes}` : ''}</span><span>${TEST_KIND[t.kind] || 'Test'}</span></div></div>
-        ${Cute.buddy(gr[0] === 'hi' ? 'cheer' : gr[0] === 'mid' ? 'happy' : 'oops', gr[0] === 'hi' ? 'You\'re a star! ⭐' : gr[0] === 'mid' ? 'Nice work! 👏' : 'Don\'t give up! 💪', 104, 'rs-pip')}</section>
+          <div class="rs-meta"><span>📅 ${fmtDate(t.finished_at)}</span><span>⏱ ${tx(`${mins} মিনিট`, `${mins} min${t.minutes ? ` of ${t.minutes}` : ''}`)}</span><span>${TEST_KIND[t.kind] || 'Test'}</span></div></div>
+        ${Cute.buddy(gr[0] === 'hi' ? 'cheer' : gr[0] === 'mid' ? 'happy' : 'oops', gr[0] === 'hi' ? tx('তুমি সেরা! ⭐', `You're a star! ⭐`) : gr[0] === 'mid' ? tx('ভালো হয়েছে! 👏', 'Nice work! 👏') : tx('হাল ছেড়ো না! 💪', `Don't give up! 💪`), 104, 'rs-pip')}</section>
       <div class="dash-stats rs-stats">
-        <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${t.correct}</div><div class="k">Right</div></div></div>
-        <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${wrong}</div><div class="k">Wrong</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${skip}</div><div class="k">Not answered</div></div></div>
-        <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${t.answered ? Math.round(t.correct / t.answered * 100) + '%' : '–'}</div><div class="k">Accuracy</div></div></div></div>
-      <section class="card pt-next"><h2>What to do next</h2><div class="actions">
-        ${again.length ? `<button type="button" class="btn primary" id="pt-again">🔁 Try the ${again.length} you missed</button>` : ''}
-        <a class="btn ${again.length ? '' : 'primary'}" href="#/test?mode=target">🎯 Target Test</a><a class="btn" href="#/test">📝 New mock test</a>
-        ${t.answered ? '<button type="button" class="btn" id="pt-share">📤 Share score</button>' : ''}</div></section>
-      ${topics.length ? `<section class="card rs-graphs"><h2>By topic</h2>${Charts.hbars(topics)}<p class="muted sm">Weakest topic first.</p></section>` : ''}
-      <div class="dash-bar rs-review-bar"><h2>Answer review</h2>${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
+        <div class="tile rs-ok"><div class="ic" aria-hidden="true">✓</div><div><div class="v">${t.correct}</div><div class="k">${tx('ঠিক', 'Right')}</div></div></div>
+        <div class="tile rs-bad"><div class="ic" aria-hidden="true">✕</div><div><div class="v">${wrong}</div><div class="k">${tx('ভুল', 'Wrong')}</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">—</div><div><div class="v">${skip}</div><div class="k">${tx('উত্তর দাওনি', 'Not answered')}</div></div></div>
+        <div class="tile"><div class="ic" aria-hidden="true">🎯</div><div><div class="v">${t.answered ? Math.round(t.correct / t.answered * 100) + '%' : '–'}</div><div class="k">${tx('নির্ভুলতা', 'Accuracy')}</div></div></div></div>
+      <section class="card pt-next"><h2>${tx('এবার কী করবে', 'What to do next')}</h2><div class="actions">
+        ${again.length ? `<button type="button" class="btn primary" id="pt-again">🔁 ${tx(`${again.length}টি আবার করো`, `Try the ${again.length} you missed`)}</button>` : ''}
+        <a class="btn ${again.length ? '' : 'primary'}" href="#/test?mode=target">🎯 ${tx('দুর্বল টপিকের টেস্ট', 'Target Test')}</a><a class="btn" href="#/test">📝 ${tx('নতুন মডেল টেস্ট', 'New mock test')}</a>
+        ${t.answered ? '<button type="button" class="btn" id="pt-share">📤 ' + tx('স্কোর শেয়ার করো', 'Share score') + '</button>' : ''}</div></section>
+      ${topics.length ? `<section class="card rs-graphs"><h2>${tx('টপিক ধরে', 'By topic')}</h2>${Charts.hbars(topics)}<p class="muted sm">${tx('সবচেয়ে দুর্বল টপিক আগে।', 'Weakest topic first.')}</p></section>` : ''}
+      <div class="dash-bar rs-review-bar"><h2>${tx('উত্তর দেখো', 'Answer review')}</h2>${filters.length > 1 ? `<div class="seg" id="rv-filter" role="group" aria-label="Show questions">${filters.map(([k, l, n], j) =>
         `<button type="button" data-f="${k}" class="${j ? '' : 'active'}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}</div>
-      <div id="rv-list">${rows.map((q, i) => mcqReview(q, i, 'Your answer', q.st)).join('')}</div>`;
+      <div id="rv-list">${rows.map((q, i) => mcqReview(q, i, tx('তোমার উত্তর', 'Your answer'), q.st)).join('')}</div>`;
     $$('#rv-filter [data-f]').forEach(b => b.onclick = () => { $$('#rv-filter [data-f]').forEach(x => x.classList.toggle('active', x === b));
       $$('#rv-list > .rv').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.st !== b.dataset.f; }); });
     window.scrollTo(0, 0);
     if ($('#pt-share')) $('#pt-share').onclick = () => Pub.shareTest(t.title, t.correct, t.total);
-    if ($('#pt-again')) $('#pt-again').onclick = () => beginTest('retry', 'Second try: ' + t.title.replace(/^(Second try: )+/, ''), mix(again), t.minutes ? Math.ceil(again.length * t.minutes / t.total) : 0);
+    if ($('#pt-again')) $('#pt-again').onclick = () => beginTest('retry', TEST_KIND.retry + ': ' + t.title.replace(/^((Second try|আবার চেষ্টা): )+/, ''), mix(again), t.minutes ? Math.ceil(again.length * t.minutes / t.total) : 0);
     if (gr[0] === 'hi' && Date.now() - new Date(t.finished_at) < 15000) setTimeout(() => Cute.rain(), 350);
   }
 
@@ -3384,6 +3208,8 @@ Marks: 1, 2, 3, 4
   // change the address without drawing the page twice (route() runs once, either here or on hashchange)
   const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
     getMe: () => me, go: h => go(h) });
+  const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
+    loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h) });
   let quietHash = null;
   const go = h => { if (location.hash === h) route(); else location.hash = h; };
   const setHashQuiet = h => { if (location.hash !== h) { quietHash = h; location.hash = h; } };
@@ -3393,12 +3219,12 @@ Marks: 1, 2, 3, 4
     document.title = me ? cfg.SITE_NAME || 'Online Exam' : publicTitle;
     renderUserbox();
     const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
-    document.body.classList.toggle('focus', parts[0] === 'exam' || (parts[0] === 'test' && parts[1] === 'run'));
+    document.body.classList.toggle('focus', parts[0] === 'exam' || parts[0] === 'practise' || (parts[0] === 'test' && parts[1] === 'run'));
     if (newPassword && me) return viewNewPassword();
     if (!me) {   // pages that need no account; someone who has logged in here before goes straight to the login form
       const open = parts[0] === 'welcome' || (!parts.length && !lastEmail.get()) ? Pub.viewLanding : parts[0] === 'try' ? () => Pub.viewTry(parts[1]) : parts[0] === 'daily' ? Pub.viewDaily : null;
       if (open) {
-        app.innerHTML = '<div class="loading">Loading…</div>';
+        app.innerHTML = `<div class="loading">${tx('আসছে…', 'Loading…')}</div>`;
         try { return await open(); } catch (e) { app.innerHTML = `<div class="card"><p>${esc(errMsg(e))}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`; return; }
       }
       if (parts[0] !== 'login') setHashQuiet('#/login'); renderUserbox(); return viewLogin();
@@ -3406,10 +3232,14 @@ Marks: 1, 2, 3, 4
     if (!me.username) { if (parts[0] !== 'setup') setHashQuiet('#/setup'); return viewSetup(); }
     if (parts[0] === 'setup') { location.hash = '#/'; return; }
     Pub.moveGuestAnswers();
-    app.innerHTML = '<div class="loading">Loading…</div>';
+    app.innerHTML = `<div class="loading">${tx('আসছে…', 'Loading…')}</div>`;
     try {
       const t = me.role === 'teacher';
       if (parts[0] === 'login' || !parts.length) { location.hash = t ? '#/t' : '#/s'; return; }
+      if (parts[0] === 'bank' && !t && !parts[2]) return await Student.viewChapters();
+      if (parts[0] === 'bank' && !t && parts[3] !== 'all' && !location.hash.includes('?')) return await Student.viewChapter(decodeURIComponent(parts[1]), parts[2]);   // links with filters open the full list
+      if (parts[0] === 'practise') return t ? (location.hash = '#/bank') : await Student.viewSet(parts);
+      if (parts[0] === 'revise') return t ? (location.hash = '#/learn') : await Student.viewRevise();
       if (parts[0] === 'bank') return await viewQBank(parts[1] && decodeURIComponent(parts[1]), parts[2], parts[3]);
       if (parts[0] === 't' && t) {
         if (parts[1] === 'exam') return await viewExamEditor(parts[2]);
@@ -3433,7 +3263,7 @@ Marks: 1, 2, 3, 4
       location.hash = '#/';
     } catch (e) {
       console.error(e);
-      app.innerHTML = `<div class="card"><h2>Something went wrong</h2><p>${esc(errMsg(e))}</p><a class="btn" href="#/">Back to home</a></div>`;
+      app.innerHTML = `<div class="card"><h2>${tx('কিছু একটা সমস্যা হয়েছে', 'Something went wrong')}</h2><p>${esc(errMsg(e))}</p><a class="btn" href="#/">${tx('হোমে ফিরে যাও', 'Back to home')}</a></div>`;
     }
   }
 
@@ -3442,6 +3272,6 @@ Marks: 1, 2, 3, 4
     if (ev === 'SIGNED_OUT') { me = null; }
     if (ev === 'PASSWORD_RECOVERY') { newPassword = true; setTimeout(route, 0); }   // the link in the password email
   });
-  if (/[#&]error_code=/.test(location.hash)) { setHashQuiet('#/login'); setTimeout(() => toast('That link has expired. Ask for a new one with "Forgot your password?"', 'err'), 400); }
+  if (/[#&]error_code=/.test(location.hash)) { setHashQuiet('#/login'); setTimeout(() => toast(tx('লিংকটির মেয়াদ শেষ। "পাসওয়ার্ড ভুলে গেছ?" চেপে নতুন লিংক নাও।', 'That link has expired. Ask for a new one with "Forgot your password?"'), 'err'), 400); }
   route();
 })();

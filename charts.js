@@ -54,7 +54,7 @@
       .reduce((d, pt, i, arr) => pt ? d + (d && arr[i - 1] ? 'L' : 'M') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1) : d, '');
     const step = Math.max(1, Math.ceil(n / Math.max(4, Math.floor(W / 70))));   // keep x labels apart
     el.innerHTML = `
-      ${hasAvg ? `<div class="lc-legend"><span class="k you"><i></i>You</span><span class="k avg"><i></i>Class average</span></div>` : ''}
+      ${hasAvg ? `<div class="lc-legend"><span class="k you"><i></i>${window.tx('তুমি', 'You')}</span><span class="k avg"><i></i>${window.tx('ক্লাসের গড়', 'Class average')}</span></div>` : ''}
       <div class="lc-wrap">
         <svg viewBox="0 0 ${W} ${H}" class="lc" role="img" aria-label="Your scores over ${n} exam${n > 1 ? 's' : ''}">
           ${[0, 25, 50, 75, 100].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>
@@ -74,8 +74,8 @@
       cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.display = '';
       el.querySelectorAll('.pt').forEach((c, k) => c.classList.toggle('on', k === i));
       tip.innerHTML = `<b>${esc(p.label)}</b>${p.date ? `<span class="muted">${esc(p.date)}</span>` : ''}
-        <div class="row"><span class="sw you"></span>You <b>${pct(p.you)}</b>${p.score ? ` <span class="muted">(${esc(p.score)})</span>` : ''}</div>
-        ${p.avg != null ? `<div class="row"><span class="sw avg"></span>Class average <b>${pct(p.avg)}</b></div>` : ''}`;
+        <div class="row"><span class="sw you"></span>${window.tx('তুমি', 'You')} <b>${pct(p.you)}</b>${p.score ? ` <span class="muted">(${esc(p.score)})</span>` : ''}</div>
+        ${p.avg != null ? `<div class="row"><span class="sw avg"></span>${window.tx('ক্লাসের গড়', 'Class average')} <b>${pct(p.avg)}</b></div>` : ''}`;
       tip.hidden = false;
       const box = svg.getBoundingClientRect(), px = x(i) / W * box.width;
       tip.style.left = Math.min(Math.max(px, 90), box.width - 90) + 'px';
