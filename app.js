@@ -521,13 +521,12 @@
   async function fillStudentPractice() {
     const [it, pr] = await Promise.all([
       fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, topic').order('id')),
-      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked, updated_at').order('item_id')),
+      fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')),
     ]);
     const el = $('#practice');
     if (!el || it.error || !(it.data || []).length) return;
     const P = Object.fromEntries((pr.data || []).map(p => [p.item_id, p]));
-    const chs = {}, today = new Date().toDateString();
-    let todayN = 0;
+    const chs = {};
     (it.data || []).forEach(q => {
       const k = q.subject + '/' + q.chapter_no, c = chs[k] ||= { subject: q.subject, no: q.chapter_no, name: q.chapter_name, n: 0, done: 0, right: 0, saved: 0, topics: {} };
       c.n++; const p = P[q.id]; if (!p) return;
@@ -535,7 +534,6 @@
       if (p.picked == null) return;
       c.done++; if (p.is_correct) c.right++;
       const t = c.topics[q.topic] ||= [0, 0]; t[0]++; if (p.is_correct) t[1]++;
-      if (new Date(p.updated_at).toDateString() === today) todayN++;
     });
     const list = Object.values(chs);
     const done = list.reduce((s, c) => s + c.done, 0), right = list.reduce((s, c) => s + c.right, 0), all = list.reduce((s, c) => s + c.n, 0);
@@ -545,7 +543,7 @@
     el.className = 'card practice-card'; el.hidden = false;
     el.innerHTML = `
       <div class="row-between pc-head"><div><h2>📚 Question bank practice</h2>
-        <p class="muted sm">${done ? `You have answered <b>${done}</b> of ${all} questions · <b>${Math.round(right / done * 100)}%</b> correct${todayN ? ` · <b>${todayN}</b> today 🔥` : ''}`
+        <p class="muted sm">${done ? `You have answered <b>${done}</b> of ${all} questions · <b>${Math.round(right / done * 100)}%</b> correct`
           : 'Board and school exam questions with instant answers. A few a day adds up!'}</p></div>
         <a class="btn sm" href="#/bank">All chapters</a></div>
       <div class="pc-list">${list.map(c => { const wrong = c.done - c.right, w = weak(c);
@@ -1324,6 +1322,7 @@ Marks: 1, 2, 3, 4
         <div class="tile"><div class="ic" aria-hidden="true">📈</div><div><div class="v">${pctTxt(avg)}</div><div class="k">Average${best != null ? ` · best ${pctTxt(best)}` : ''}</div></div></div>
       </section>
 
+      <section id="daily" hidden></section>
       ${resumeCard()}
       <div class="pt-modes"><a class="card pt-mode" href="#/test"><span class="pt-ic" aria-hidden="true">📝</span><span><b>Make a mock test</b><small>Choose chapters, questions and time.</small></span></a>
         <a class="card pt-mode" href="#/test?mode=target"><span class="pt-ic" aria-hidden="true">🎯</span><span><b>Target Test</b><small>Work on your mistakes and weak topics.</small></span></a></div>
@@ -1370,6 +1369,7 @@ Marks: 1, 2, 3, 4
       if (pts.length > 1) Charts.line($('#progress-chart'), pts);
     })();
 
+    fillDaily();
     fillStudentPractice();
 
     // keep "x min left" on running exams up to date
@@ -2115,6 +2115,8 @@ Marks: 1, 2, 3, 4
     const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
     const schools = uniq(items.flatMap(q => q.schools || []));
     const sets = uniq(items.flatMap(q => q.sets || []));
+    if (!teacher) await loadToday();
+    const goalCheer = id => { if (countToday([id])) { Cute.rain(); toast('🎉 Daily goal reached!', 'ok'); } };
     const TYPES = BANK_TYPES.filter(([t]) => items.some(q => bankType(q) === t));
     const numIn = {}; TYPES.forEach(([t]) => items.filter(q => bankType(q) === t).forEach((q, i) => { numIn[q.id] = i + 1; }));
     const revealed = new Set();
@@ -2140,7 +2142,7 @@ Marks: 1, 2, 3, 4
       <section class="qb-head card qb-hero-ch">
         <div class="pip-row">${Cute.buddy('happy', 'One question at a time 🐢', 70, 'quiet head-pip')}<div class="pip-body"><span class="qb-ch-no">${esc(first.level)} ${esc(subject)} · Chapter ${chNo}</span>
           <h1>${esc(first.chapter_name || 'Chapter ' + chNo)}</h1>
-          <p class="muted sm" id="qb-stats"></p>${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}</div></div>
+          <p class="muted sm" id="qb-stats"></p>${teacher ? '' : goalChip() + ' '}${!teacher && items.some(q => bankType(q) === 'mcq') ? `<a class="btn sm" href="#/test?ch=${encodeURIComponent(subject + '/' + chNo)}">📝 Test this chapter</a>` : ''}</div></div>
         <div class="qb-ring" id="qb-ring"></div>
       </section>
       ${teacher ? `<div class="seg qb-view" id="qb-view" role="tablist" aria-label="View">
@@ -2310,13 +2312,13 @@ Marks: 1, 2, 3, 4
         const box = b.getBoundingClientRect(), ok = k === q.correct_index;
         P[id] = { ...(P[id] || {}), picked: k, is_correct: ok }; redrawOne(id);
         cheer(ok, box, id);
-        if (!(await save(id, { picked: k, is_correct: k === q.correct_index }))) redrawOne(id);
+        if (await save(id, { picked: k, is_correct: k === q.correct_index })) goalCheer(id); else redrawOne(id);
       });
       $$('[data-show]').forEach(b => b.onclick = () => { revealed.add(b.dataset.show); redrawOne(b.dataset.show.split(':')[0]); });
       $$('[data-showcq]').forEach(b => b.onclick = () => { const id = b.dataset.showcq, q = items.find(x => x.id === id);
         (q.parts || []).forEach((x, k) => revealed.add(id + ':' + k)); redrawOne(id); });
       $$('[data-self]').forEach(b => b.onclick = async () => { const id = b.dataset.self, ok = b.dataset.v === '1', box = b.getBoundingClientRect();
-        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); if (ok) cheer(true, box, id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); } });
+        if (await save(id, { picked: -1, is_correct: ok })) { redrawOne(id); if (ok) cheer(true, box, id); toast(ok ? 'Nice — marked as known' : 'Saved — find it later under "Got wrong / to revise"', 'ok'); goalCheer(id); } });
       $$('[data-again]').forEach(b => b.onclick = async () => { const id = b.dataset.again;
         [...revealed].filter(k => k === id || k.startsWith(id + ':')).forEach(k => revealed.delete(k));
         await save(id, { picked: null, is_correct: null }); redrawOne(id); });
@@ -2611,6 +2613,67 @@ Marks: 1, 2, 3, 4
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('tp-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
+  // ---------- daily goal and streak ----------
+  // practice_log has one row per question per day (Bangladesh time), filled in by the database when an answer is saved.
+  const DAY_GOALS = [10, 20, 30, 50];
+  const dayOf = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });   // YYYY-MM-DD
+  const dayBefore = (day, n = 1) => new Date(Date.parse(day + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+  const dayGoal = () => { const g = Number(me.daily_goal ?? testStore.get('goal', 20)); return DAY_GOALS.includes(g) ? g : 20; };
+  let todayIds = null;   // { day, user, ids } — questions answered today, for the "goal reached" message
+  async function loadToday() {
+    const day = dayOf(Date.now());
+    const { data, error } = await fetchAll(() => sb.from('practice_log').select('item_id').eq('day', day).order('item_id'));
+    todayIds = error ? null : { day, user: me.id, ids: new Set((data || []).map(r => r.item_id)) };
+    return todayIds;
+  }
+  const goalChip = () => todayIds ? (n => `<span class="dg-chip${n >= dayGoal() ? ' met' : ''}" id="dg-chip">${n >= dayGoal() ? '🎉' : '🎯'} <b>${n}</b> / ${dayGoal()} today</span>`)(todayIds.ids.size) : '';
+  function countToday(ids) {   // call after answers were saved; true when this reached the daily goal
+    if (!todayIds || todayIds.user !== me.id) return false;
+    const day = dayOf(Date.now());
+    if (todayIds.day !== day) todayIds = { day, user: me.id, ids: new Set() };   // midnight passed
+    const before = todayIds.ids.size; ids.forEach(i => todayIds.ids.add(i));
+    if ($('#dg-chip')) $('#dg-chip').outerHTML = goalChip();
+    return before < dayGoal() && todayIds.ids.size >= dayGoal();
+  }
+  const streaks = days => {   // days: { 'YYYY-MM-DD': questions }; today only adds to the streak, a missing today does not break it yet
+    const today = dayOf(Date.now()); let now = 0, best = 0, run = 0, prev = null;
+    for (let d = days[today] ? today : dayBefore(today); days[d]; d = dayBefore(d)) now++;
+    Object.keys(days).sort().forEach(d => { run = prev && dayBefore(d) === prev ? run + 1 : 1; prev = d; best = Math.max(best, run); });
+    return { now, best };
+  };
+  async function fillDaily() {
+    const { data, error } = await sb.rpc('my_practice_days');
+    let days = {};
+    if (!error) (data || []).forEach(r => { days[r.day] = Number(r.n); });
+    else {   // older database: the last answer time of each question is the best guess
+      const pr = await fetchAll(() => sb.from('bank_progress').select('item_id, picked, updated_at').order('item_id'));
+      (pr.data || []).forEach(p => { if (p.picked != null) { const d = dayOf(p.updated_at); days[d] = (days[d] || 0) + 1; } });
+    }
+    const draw = () => {
+      const el = $('#daily'); if (!el) return;
+      const today = dayOf(Date.now()), n = days[today] || 0, goal = dayGoal(), met = n >= goal, st = streaks(days);
+      const week = Array.from({ length: 7 }, (_, i) => dayBefore(today, 6 - i));
+      el.className = 'card dg' + (met ? ' met' : ''); el.hidden = false;
+      el.innerHTML = `
+        <div class="dg-goal"><div class="ring" style="--p:${Math.min(100, n / goal * 100).toFixed(1)}"><span><b>${n}</b><small>of ${goal}</small></span></div>
+          <div><h2>${met ? 'Goal reached! 🎉' : 'Today\'s goal'}</h2>
+            <p class="muted sm">${met ? 'Great work today.' : n ? `${goal - n} more question${goal - n > 1 ? 's' : ''} to go.` : `Answer ${goal} questions today.`}</p>
+            <label class="dg-set sm">Daily goal <select id="dg-goal">${DAY_GOALS.map(g => `<option value="${g}" ${g === goal ? 'selected' : ''}>${g} questions</option>`).join('')}</select></label></div></div>
+        <div class="dg-streak"><div class="dg-fire${st.now ? '' : ' off'}"><span aria-hidden="true">🔥</span><b>${st.now}</b></div>
+          <div><h2>${st.now ? `${st.now}-day streak` : 'Start a streak'}</h2>
+            <p class="muted sm">${!st.now ? 'Answer one question today to begin.' : days[today] ? 'You have practised today.' : 'Answer one question today to keep it.'}${st.best > st.now ? ` Best: ${st.best} days.` : ''}</p></div></div>
+        <ol class="dg-week" aria-label="Last 7 days">${week.map(d => { const c = days[d] || 0, dt = new Date(d + 'T00:00:00Z');
+          return `<li class="${c >= goal ? 'full' : c ? 'some' : ''}${d === today ? ' today' : ''}" title="${dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}: ${c} question${c === 1 ? '' : 's'}">
+            <small>${dt.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })}</small><i>${c >= goal ? '✓' : c || ''}</i></li>`; }).join('')}</ol>`;
+      $('#dg-goal').onchange = async e => {
+        const g = Number(e.target.value), old = me.daily_goal; me.daily_goal = g; testStore.set('goal', g); draw();
+        const { error: err } = await sb.rpc('set_daily_goal', { p_goal: g });
+        if (err && !error) { me.daily_goal = old; draw(); toast(errMsg(err), 'err'); }   // on an older database the goal stays on this device
+      };
+    };
+    draw();
+  }
+
   // ---------- student: mock tests and Target Tests, made from the question bank's MCQs ----------
   // A running test is kept on this device, so a refresh or a closed tab loses nothing.
   // Finished tests go to practice_tests; if that fails (no internet, older database) they wait on this device.
@@ -2784,10 +2847,12 @@ Marks: 1, 2, 3, 4
       testStore.set('ptests', [...testStore.get('ptests', []).filter(t => t.id !== row.id), row]);   // sent by loadTests
       // the answers count as practice too, so weak topics, mistakes and the teacher's view stay up to date
       const ans = items.filter(x => x.picked != null).map(x => ({ item_id: x.id, picked: x.picked, is_correct: x.ok, updated_at: row.finished_at }));
-      if (ans.length) { const { error } = await sb.from('bank_progress').upsert(ans, { onConflict: 'user_id,item_id' });
-        if (error) toast('Your result is saved, but your practice record could not be updated: ' + errMsg(error), 'err'); }
+      let goalNow = false;
+      if (ans.length) { await loadToday(); const { error } = await sb.from('bank_progress').upsert(ans, { onConflict: 'user_id,item_id' });
+        if (error) toast('Your result is saved, but your practice record could not be updated: ' + errMsg(error), 'err');
+        else goalNow = countToday(ans.map(a => a.item_id)); }
       testStore.set('ptest', null);
-      if (auto) toast('Time is up! Here is your result.', 'info');
+      if (auto || goalNow) toast((auto ? 'Time is up! Here is your result.' : '') + (goalNow ? ' 🎉 Daily goal reached!' : ''), goalNow ? 'ok' : 'info');
       location.hash = '#/test/result/' + run.id;
     };
     if (run.deadline && run.deadline <= Date.now()) return finish(true);
