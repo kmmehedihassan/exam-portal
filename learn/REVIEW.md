@@ -100,3 +100,9 @@ The notes for Chapters 1–13 were typed from guide-book pages. Chapter 14 was w
 - It prints one mole as the atoms in 0.12 kg of carbon-12; the right mass is 0.012 kg. The note gives 6.022 × 10²³ particles.
 - It still defines the kilogram by the cylinder in France. The definition changed in 2019, and the note says so.
 - Years left out because the book and other sources differ: Coulomb's law (book: 1778), radium (1899), Hubble (1924).
+
+**Reading notes of Chapters 2–6** (same rules). Printing mistakes of the 2018 edition that the notes do not repeat:
+- Chapter 2: the 60 mph example divides by 60 s although the time is 5 minutes (300 s). Its answer, 0.089 m/s², is right for 300 s.
+- Chapter 3: the unit of G is printed Nm²kg²; it is N m² kg⁻². The space station is put at 100 km; it orbits at about 400 km.
+- Chapter 5: salt water of 1.25 kg in 1200 cc is printed as 1.04 kg/m³; it is about 1040 kg/m³. Mercury at 50 cm depth is printed as 666,400 N m⁻²; it is 66,640 N m⁻².
+- Chapter 6: the copper-rod example subtracts 100 °C in the last line where 20 °C is meant (the answer is right). The unit of R is printed J K⁻¹ mol; it is J K⁻¹ mol⁻¹. Pressure is said to lower the melting point of matter in general; that holds for ice and a few others, so the note says it only of ice.
