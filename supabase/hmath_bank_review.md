@@ -56,3 +56,22 @@ Chapter-wise part, printed pages 29-42. The 2026 book has no Chapter 1 (its chap
 - CQ 6: the rule f(x) = (2x + 2)/(x - 1) is missing in the printed question; it is taken from the printed solution.
 - CQ 13 গ, 21 খ: the book draws the full parabola x² + 4. The inverse of √(x - 4) exists only for x ≥ 0, so we draw that half. The answer (a function) is the same.
 - CQ 1 খ, 10 গ, 24 খ: the condition x ≥ 0 is stated for the inverse, for the same reason.
+
+# Chapter 2 from the 2025 and 2026 test paper books: MCQs and short questions
+
+Printed pages: 2026 book 25-36, 2025 book MCQ part after the CQs. The CQs of both books are not added yet.
+
+- MCQs: 153 printed (89 + 64). 103 added (T018-T120). 14 questions were already in the bank (T001, T003-T011, T013, T015-T017) and only got the missing tags. The rest are the same question printed in both books, or twice in one book; each is kept once with all its board and school tags.
+- Short questions: 69 printed, only in the 2026 book. 68 added (SQ-T001-T068). Questions 16 and 44 are the same question with a different letter, so they are kept once with both schools.
+- Questions with the same first line but different options (for example "which one is a polynomial?") are different questions and are all kept.
+- Five short questions and three MCQs have no school or board name in the book, so they have no tag.
+- All answers were worked out again. All printed answers agree, except the two below.
+
+## Changes from the printed text
+
+- 2026 MCQ 51 (degree 2 over degree 3): the printed options have both "rational" and "proper" as well as "rational and proper", so more than one option is true. The options are now polynomial, proper fraction, improper fraction, constant.
+- 2026 MCQ 79 iii: printed "x^3 + y^3 + z^3 - 3xyz = 0 means x = y = z". That is not always true, because x + y + z = 0 also gives 0. It now says "if x + y + z = 0 then x^3 + y^3 + z^3 - 3xyz = 0". The key stays the same.
+- 2026 MCQ 84-85, 88-89 and 2025 MCQ 57-58, 61-64: questions that shared one stimulus now stand alone.
+- 2025 MCQ 4: "m is not 0" added. 2025 MCQ 14: "polynomial in x" added.
+- Short question 48: the printed solution calls the expression a polynomial. It has negative powers, so our answer calls it only an expression.
+- Short question 53: the printed solution shows one case only. Our answer also says why the other two cases work.
