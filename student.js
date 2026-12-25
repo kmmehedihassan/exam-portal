@@ -43,6 +43,29 @@
     "Transistors and integrated circuits": "ট্রানজিস্টর ও সমন্বিত বর্তনী", "Uses and dangers of static electricity": "স্থির বিদ্যুতের ব্যবহার ও বিপদ", "Uses of mirrors": "দর্পণের ব্যবহার",
     "Uses of total internal reflection": "পূর্ণ অভ্যন্তরীণ প্রতিফলনের ব্যবহার", "Vernier scale and slide calipers": "ভার্নিয়ার স্কেল ও স্লাইড ক্যালিপার্স",
     "Wave terms: frequency, period, wavelength": "কম্পাঙ্ক, পর্যায়কাল ও তরঙ্গদৈর্ঘ্য", "Waves and their types": "তরঙ্গ ও প্রকারভেদ", "Work": "কাজ",
+    // Higher Math
+    "Addition and subtraction of vectors": "ভেক্টরের যোগ ও বিয়োগ", "Angle measure": "কোণের পরিমাপ", "Binomial expansion with other topics": "দ্বিপদী বিস্তৃতির মিশ্র সমস্যা",
+    "Circles touching each other": "পরস্পর স্পর্শকারী বৃত্ত", "Circumcircle and nine-point circle": "পরিবৃত্ত ও নববিন্দু বৃত্ত", "Coin and dice together": "মুদ্রা ও ছক্কা একসাথে",
+    "Coin tosses": "মুদ্রা নিক্ষেপ", "Cylinder and cone": "বেলন ও কোণক", "Discriminant and nature of roots": "নিশ্চায়ক ও মূলের প্রকৃতি",
+    "Distance, slope and equation of a line": "দূরত্ব, ঢাল ও সরলরেখার সমীকরণ", "Dividing a line segment": "রেখাংশের বিভক্তি", "Domain and range of a function": "ফাংশনের ডোমেন ও রেঞ্জ",
+    "Domain, onto functions and graphs": "ডোমেন, সার্বিক ফাংশন ও লেখচিত্র", "Drawing balls without replacement": "ফেরত না দিয়ে বল তোলা", "Equations with square roots": "বর্গমূলযুক্ত সমীকরণ",
+    "Exponential and logarithmic functions": "সূচকীয় ও লগারিদমীয় ফাংশন", "Exponential equations": "সূচক সমীকরণ", "Factors, identities and partial fractions": "উৎপাদক, অভেদ ও আংশিক ভগ্নাংশ",
+    "Finding a coefficient or term": "সহগ বা পদ নির্ণয়", "Finding an angle from a ratio": "অনুপাত থেকে কোণ নির্ণয়", "Homogeneous, symmetric and cyclic expressions": "সমমাত্রিক, প্রতিসম ও চক্রক্রমিক রাশি",
+    "Identities and trigonometric equations": "ত্রিকোণমিতিক অভেদ ও সমীকরণ", "Indices": "সূচক", "Indices, exponential and logarithmic functions": "সূচক, সূচকীয় ও লগারিদমীয় ফাংশন",
+    "Infinite series with a condition": "শর্তযুক্ত অসীম ধারা", "Intercepts of a line": "রেখার ছেদাংশ", "Intersection of lines": "রেখার ছেদবিন্দু",
+    "Logarithms": "লগারিদম", "Logarithms and exponential functions": "লগারিদম ও সূচকীয় ফাংশন", "Medians and Apollonius' theorem": "মধ্যমা ও এপোলোনিয়াসের উপপাদ্য",
+    "Melting and fitting solids": "ঘনবস্তু গলানো ও আবদ্ধ করা", "Melting one solid into another": "গলিয়ে নতুন ঘনবস্তু তৈরি", "Number line": "সংখ্যারেখা",
+    "Number of terms and coefficients": "পদসংখ্যা ও সহগ", "One-one, onto and inverse functions": "এক-এক, সার্বিক ও বিপরীত ফাংশন", "Orthogonal projection": "লম্ব অভিক্ষেপ",
+    "Partial fractions": "আংশিক ভগ্নাংশ", "Polynomials": "বহুপদী", "Position vectors": "অবস্থান ভেক্টর",
+    "Prism and pyramid": "প্রিজম ও পিরামিড", "Probability of a single event": "একক ঘটনার সম্ভাবনা", "Probability tree and mixed problems": "সম্ভাবনা বৃক্ষ ও মিশ্র সমস্যা",
+    "Ptolemy's theorem and cyclic quadrilaterals": "টলেমির উপপাদ্য ও বৃত্তস্থ চতুর্ভুজ", "Pythagoras and its extensions": "পিথাগোরাস ও তার বিস্তৃতি", "Quadrants and general angles": "চতুর্ভাগ ও সাধারণ কোণ",
+    "Quadrilaterals on the coordinate plane": "স্থানাঙ্কে চতুর্ভুজ", "Ratios of negative and large angles": "ঋণাত্মক ও বড় কোণের অনুপাত", "Relations and their graphs": "অন্বয় ও লেখচিত্র",
+    "Remainder and factor theorem": "ভাগশেষ ও উৎপাদক উপপাদ্য", "Sequences and their terms": "অনুক্রম ও পদ", "Sets and Venn diagrams": "সেট ও ভেনচিত্র",
+    "Solids made by rotation": "ঘূর্ণনে উৎপন্ন ঘনবস্তু", "Solids with vector proofs": "ঘনবস্তু ও ভেক্টর প্রমাণ", "Solving inequalities": "অসমতার সমাধান",
+    "Solving quadratic equations": "দ্বিঘাত সমীকরণের সমাধান", "Sphere": "গোলক", "Straight lines and triangles": "সরলরেখা ও ত্রিভুজ",
+    "Sum of special series": "বিশেষ ধারার সমষ্টি", "Sum to infinity": "অসীমতক সমষ্টি", "Terms of a geometric series": "গুণোত্তর ধারার পদ",
+    "Trigonometric ratios and identities": "ত্রিকোণমিতিক অনুপাত ও অভেদ", "Types of vectors": "ভেক্টরের প্রকারভেদ", "Vector proofs and position vectors": "ভেক্টর প্রমাণ ও অবস্থান ভেক্টর",
+    "Vector proofs in geometry": "জ্যামিতিতে ভেক্টর প্রমাণ",
   };
   const topicName = t => TOPIC[t] || t;
 
@@ -54,7 +77,7 @@
 
   function init(ctx) {
     const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
-      chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, bankScope, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub } = ctx;
+      chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, bankScope, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, pickSubject } = ctx;
     const Cute = window.Cute;
     const TYPE = { mcq: 'MCQ', short: L('সংক্ষিপ্ত', 'Short'), cq: L('সৃজনশীল', 'CQ') };
     const chapterHref = (s, n) => `#/chapters/${encodeURIComponent(s)}/${n}`;
@@ -122,7 +145,7 @@
       const kept = testStore.get('lastCh', null); if (kept) return kept;
       const cols = 'subject, chapter_no', { data: p } = await sb.from('bank_progress').select('item_id, updated_at').order('updated_at', { ascending: false }).limit(1);
       if (p && p[0]) { const { data } = await sb.from('bank_items').select(cols).eq('id', p[0].item_id).limit(1); if (data && data[0]) return { subject: data[0].subject, no: data[0].chapter_no }; }
-      const { data, error } = await sb.from('bank_items').select(cols).order('subject').order('chapter_no').limit(1);
+      const { data, error } = await sb.from('bank_items').select(cols).order('subject', { ascending: false }).order('chapter_no').limit(1);   // Physics comes before Higher Math
       if (error) throw error;
       return data[0] ? { subject: data[0].subject, no: data[0].chapter_no, fresh: true } : null;
     }
@@ -171,15 +194,14 @@
       const [it, pr, cards, tests] = await Promise.all([
         fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, qtype').order('subject').order('chapter_no').order('id')), progress(), loadCards(), loadTests()]);
       if (it.error) throw it.error;
-      const P = byItem(pr), rows = Object.values(cards.rows), chs = groupBy(it.data, q => q.subject + '/' + q.chapter_no);
+      const P = byItem(pr), rows = Object.values(cards.rows), sub = pickSubject(it.data), mine = it.data.filter(q => q.subject === sub.cur), chs = groupBy(mine, q => q.chapter_no);
       const wrong = pr.filter(p => p.picked != null && !p.is_correct).length, saved = pr.filter(p => p.bookmarked).length;
-      const many = new Set(it.data.map(q => q.subject)).size > 1;
-      app.innerHTML = `<div class="st-hello sv-h"><h1>${L('অনুশীলন', 'Practice')}</h1>${it.data.length ? solvedBars(it.data, q => P[q.id]?.picked != null) : ''}</div>
+      app.innerHTML = `<div class="st-hello sv-h"><h1>${L('অনুশীলন', 'Practice')}</h1>${mine.length ? solvedBars(mine, q => P[q.id]?.picked != null) : ''}</div>
         ${wrong || saved ? `<div class="st-quick">${wrong ? `<a class="card" href="#/practise/mistakes">🔁 <span><b>${L('আমার ভুল', 'My mistakes')}</b><small class="muted">${L(`${wrong}টি প্রশ্ন`, `${wrong} questions`)}</small></span></a>` : ''}
           ${saved ? `<a class="card" href="#/practise/saved">★ <span><b>${L('সেভ করা', 'Saved')}</b><small class="muted">${L(`${saved}টি প্রশ্ন`, `${saved} questions`)}</small></span></a>` : ''}</div>` : ''}
-        ${chs.length ? `<p class="muted st-sub">${L('একটি অধ্যায় বেছে নাও', 'Choose a chapter')}</p><ol class="st-chs">${chs.map(g => { const c = g[0], p = chapterSteps(g, P, rows, tests.tests);
+        ${sub.bar}${chs.length ? `<p class="muted st-sub">${L('একটি অধ্যায় বেছে নাও', 'Choose a chapter')}</p><ol class="st-chs">${chs.map(g => { const c = g[0], p = chapterSteps(g, P, rows, tests.tests);
           return `<li><a class="card" href="${chapterHref(c.subject, c.chapter_no)}">${coverOf(c.subject, c.chapter_no) ? coverPic(c.subject, c.chapter_no, 'class="st-thumb" alt="" loading="lazy"') : ''}
-            <span class="st-ch-t"><small class="muted">${many ? esc(L(c.subject === 'Physics' ? 'পদার্থবিজ্ঞান' : c.subject, c.subject)) + ' · ' : ''}${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b></span>
+            <span class="st-ch-t"><small class="muted">${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b></span>
             ${p.next ? '' : `<span class="st-ok" title="${L('অধ্যায় শেষ', 'Chapter complete')}">✓</span>`}${solvedBars(g, q => P[q.id]?.picked != null)}</a></li>`; }).join('')}</ol>`
           : `<div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${L('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`}`;
     }
@@ -190,7 +212,7 @@
       if (!here(chapterHref(subject, no))) return;
       const back = `<p class="back-row"><a class="back" href="#/chapters">← ${L('সব অধ্যায়', 'All chapters')}</a></p>`;
       if (!d.items.length) { app.innerHTML = `${back}<div class="card empty"><p class="muted">${L('এই অধ্যায়ে এখনো প্রশ্ন নেই।', 'No questions in this chapter yet.')}</p></div>`; return; }
-      testStore.set('lastCh', { subject, no });
+      testStore.set('lastCh', { subject, no }); testStore.set('subject', subject);
       const { items, P, path } = d, count = t => items.filter(q => bankType(q) === t).length, ch = encodeURIComponent(subject + '/' + no);
       const chip = (href, label) => `<a class="st-chip" href="${href}">${label}</a>`;
       const more = {
@@ -336,12 +358,12 @@
     async function viewRevise() {
       const [it, cards] = await Promise.all([fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name').eq('qtype', 'cq').order('subject').order('chapter_no').order('id')), loadCards()]);
       if (it.error) throw it.error;
-      const today = dayOf(Date.now()), due = Object.values(cards.rows).filter(r => r.due <= today).length, chs = groupBy(it.data, q => q.subject + '/' + q.chapter_no).map(g => g[0]);
+      const today = dayOf(Date.now()), due = Object.values(cards.rows).filter(r => r.due <= today).length, sub = pickSubject(it.data), chs = groupBy(it.data.filter(q => q.subject === sub.cur), q => q.chapter_no).map(g => g[0]);
       app.innerHTML = `<h1 class="st-h">${L('রিভিশন', 'Revision')}</h1>
         <div class="st-rev"><a class="card" href="#/cards"><span aria-hidden="true">🃏</span><b>${L('কার্ড', 'Cards')}</b><small class="muted">${due ? L(`আজ ${due}টি দেখো`, `${due} for today`) : L('মনে রাখো', 'Remember')}</small></a>
           <a class="card" href="#/formulas"><span aria-hidden="true">🧮</span><b>${L('সূত্র', 'Formulas')}</b><small class="muted">${L('সব একসাথে', 'All together')}</small></a>
           <a class="card" href="#/learn"><span aria-hidden="true">📖</span><b>${L('নোট', 'Notes')}</b><small class="muted">${L('অধ্যায় ধরে', 'By chapter')}</small></a></div>
-        <p class="muted st-sub">${L('অথবা একটি অধ্যায় ধরে', 'Or by chapter')}</p>
+        ${sub.bar}<p class="muted st-sub">${L('অথবা একটি অধ্যায় ধরে', 'Or by chapter')}</p>
         <ol class="st-rchs">${chs.map(c => `<li class="card"><span><small class="muted">${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b></span><span class="st-chips">
           ${hasNotes(c.subject, c.chapter_no) ? `<a class="st-chip" href="${learnHref(c.subject, c.chapter_no)}">${L('নোট', 'Notes')}</a><a class="st-chip" href="${formulaHref(c.subject, c.chapter_no)}">${L('সূত্র', 'Formulas')}</a>` : ''}
           <a class="st-chip" href="#/cards?ch=${encodeURIComponent(c.subject + '/' + c.chapter_no)}">${L('কার্ড', 'Cards')}</a></span></li>`).join('')}</ol>`;

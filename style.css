@@ -2396,3 +2396,9 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .rd-open { display: inline-flex; align-items: center; min-height: 40px; margin-top: 10px; padding: 0 14px; border-radius: 11px; font-size: .88rem; font-weight: 600; color: var(--ci); background: color-mix(in srgb, var(--c) 11%, var(--card)); } .rd-try[open] .rd-open { display: none; } .rd-try .rd-s { margin-top: 12px; }
 @media (max-width: 640px) { .rd-part { padding: 18px 16px; border-radius: 18px; } .rd-part img[src*="NOTE-"] { width: calc(100% + 20px); max-width: none; margin-inline: -10px; } .rd-part :is(th, td) { padding: 7px 8px; font-size: .92rem; } .rd-key, .rd-ex, .rd-try { padding: 14px; } }
 .rd-nb { white-space: nowrap; }
+
+/* ---------- choose the subject (shown when the bank has more than one) ---------- */
+.sub-bar { display: flex; gap: 4px; padding: 4px; margin: 14px 0 12px; border-radius: 14px; background: color-mix(in srgb, var(--primary) 9%, var(--card)); }
+.sub-bar button { flex: 1; min-height: 42px; border: 0; border-radius: 11px; background: none; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.sub-bar button:hover { color: var(--text); }
+.sub-bar button.active { background: var(--card); color: var(--primary); box-shadow: var(--sh-1); }

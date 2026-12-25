@@ -524,7 +524,7 @@
     if (st.error) { app.innerHTML = `<h1 class="st-h">Students</h1><div class="card"><p>${esc(/function|schema cache/i.test(st.error.message) ? 'Run the latest supabase/schema.sql in the Supabase SQL Editor to see students\' practice.' : errMsg(st.error))}</p></div>`; return; }
     const rows = st.data || [], WEEK = 7 * 864e5;
     const chap = {}; (ch.data || []).forEach(c => { chap[c.subject + '/' + c.chapter_no] ||= c; });
-    const acts = (act.data || []).filter(a => a.answers).sort((a, b) => a.subject.localeCompare(b.subject) || a.chapter_no - b.chapter_no);
+    const acts = (act.data || []).filter(a => a.answers).sort((a, b) => bySubject(a.subject, b.subject) || a.chapter_no - b.chapter_no);
     const acc = r => r.practised ? Math.round(r.correct / r.practised * 100) : null, cls = p => p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
     const seen = d => { if (!d) return 'Not started'; const n = Math.floor((Date.now() - new Date(d)) / 864e5); return n < 1 ? 'Active today' : n < 2 ? 'Active yesterday' : `Active ${n} days ago`; };
     const quiet = r => r.last_active && Date.now() - new Date(r.last_active) > WEEK;
@@ -1929,10 +1929,24 @@ Marks: 1, 2, 3, 4
   const bankStatus = () => ({ '': tx('সব প্রশ্ন', 'All questions'), new: tx('করা হয়নি', 'Not tried'), wrong: tx('ভুল হয়েছে', 'Got wrong / to revise'), right: tx('ঠিক হয়েছে', 'Got right / knew it'), saved: tx('সেভ করা', 'Bookmarked') });
   const BANK_TYPES = ['mcq', 'short', 'cq'].map(t => [t, { toString: () => TYPE_NAME[t] }]);   // the label follows the language
   // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
-  const coverOf = (subject, ch) => subject === 'Physics' && ch >= 1 && ch <= 14 ? imgV(`samples/covers/physics-ch${ch}.svg`) : '';
+  const COVERS = { Physics: 'physics', 'Higher Math': 'hmath' };
+  const coverOf = (subject, ch) => COVERS[subject] && ch >= 1 && ch <= 14 ? imgV(`samples/covers/${COVERS[subject]}-ch${ch}.svg`) : '';
+  const stillOf = (subject, ch) => subject === 'Physics' ? imgV(`samples/covers/physics-ch${ch}-still.svg`) : coverOf(subject, ch);   // only the Physics covers move
   // The covers are animated; devices set to reduce motion get the still version.
-  const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${imgV(`samples/covers/physics-ch${ch}-still.svg`)}"><img ${Motion.pic(coverOf(subject, ch), imgV(`samples/covers/physics-ch${ch}-still.svg`))} width="720" height="300" ${attrs}></picture>`;
+  const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${stillOf(subject, ch)}"><img ${Motion.pic(coverOf(subject, ch), stillOf(subject, ch))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
+  // ---------- subjects: pages with chapters show one subject at a time; the choice is remembered ----------
+  const SUBJECTS = { Physics: 'পদার্থবিজ্ঞান', 'Higher Math': 'উচ্চতর গণিত' }, SUB_ORDER = Object.keys(SUBJECTS);
+  const subjectName = s => tx(SUBJECTS[s] || s, s);
+  const bySubject = (a, b) => (SUB_ORDER.indexOf(a) + 1 || 99) - (SUB_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b);
+  const pickSubject = (rows, want) => {
+    const all = [...new Set(rows.map(q => q.subject))].sort(bySubject), kept = testStore.get('subject', null);
+    const cur = all.includes(want) ? want : all.includes(kept) ? kept : all[0];
+    return { all, cur, many: all.length > 1, bar: all.length < 2 ? '' : `<div class="sub-bar" role="group" aria-label="${tx('বিষয়', 'Subject')}">${all.map(s => `<button type="button" data-pick-subject="${esc(s)}" aria-pressed="${s === cur}"${s === cur ? ' class="active"' : ''}>${esc(subjectName(s))}</button>`).join('')}</div>` };
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-pick-subject]'); if (!b) return;
+    testStore.set('subject', b.dataset.pickSubject);
+    if (/[?&]ch=/.test(location.hash)) location.hash = location.hash.split('?')[0]; else route(); });
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
@@ -2109,13 +2123,16 @@ Marks: 1, 2, 3, 4
     if (error) throw error; if (ep) throw ep;
     const back = `<p class="back-row"><a class="back" href="${Bank.back()}">← ${tx('প্রশ্নব্যাংক', 'Question bank')}</a></p>`;
     const nearby = scope && scope.schools && scope.schools.length ? `<div class="st-chips bk-near">${scope.schools.map(x => `<a class="st-chip" href="${esc(Bank.findHref({ school: x.name }))}">🏫 ${esc(x.name)} <b>${x.n}</b></a>`).join('')}</div>` : '';
+    if (!scope && items.length) testStore.set('subject', subject);
     if (!items.length) { app.innerHTML = `${back}${scope ? Bank.searchBox(scope.q) + nearby : ''}<div class="card empty"><div class="empty-pip">${Cute.pip(scope ? 'think' : 'sleep', 80)}</div><p class="muted">${scope ? nearby ? tx('স্কুলের প্রশ্ন দেখতে উপরের নামে চাপো।', 'Tap a school above to see its questions.') : scope.q ? tx(`${esc(scope.title)} দিয়ে কোনো প্রশ্ন পাওয়া যায়নি। ছোট করে বা অন্য শব্দে খোঁজো।`, `No question found for ${esc(scope.title)}. Try a shorter or different word.`) : tx('এখানে কোনো প্রশ্ন নেই।', 'No questions here.') : tx('এই অধ্যায়ে এখনো প্রশ্ন নেই।', 'No questions in this chapter yet.')}</p></div>`; Bank.wireSearch(); return; }
     const P = Object.fromEntries((prog || []).map(p => [p.item_id, { ...p }]));
     const num = Object.fromEntries(items.map((q, i) => [q.id, i + 1]));
     const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(y)));
     // the row of buttons above the list: topics in a chapter, chapters in any other list
-    const part = q => scope ? String(q.chapter_no) : q.topic, partName = t => scope ? tx('অধ্যায় ', 'Chapter ') + t : topicOf(t);
-    const topics = scope ? [...new Set(items.map(part))].sort((a, b) => a - b) : uniq(items.map(q => q.topic).filter(Boolean));
+    const mixed = scope && new Set(items.map(q => q.subject)).size > 1;   // a search can find two subjects
+    const part = q => scope ? (mixed ? q.subject + '/' : '') + q.chapter_no : q.topic;
+    const partName = t => scope ? (mixed ? subjectName(t.split('/')[0]) + ' · ' : '') + tx('অধ্যায় ', 'Chapter ') + t.split('/').pop() : topicOf(t);
+    const topics = scope ? [...new Set(items.map(part))].sort((a, b) => (mixed ? bySubject(a.split('/')[0], b.split('/')[0]) : 0) || a.split('/').pop() - b.split('/').pop()) : uniq(items.map(q => q.topic).filter(Boolean));
     const boards = uniq(items.flatMap(q => (q.boards || []).map(b => b.b)));
     const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
     const schools = uniq(items.flatMap(q => q.schools || []));
@@ -2241,7 +2258,7 @@ Marks: 1, 2, 3, 4
     const card = q => {
       const p = P[q.id] || {}, answered = p.picked != null || showAll;
       const nw = teacher && classWrong[q.id] ? classWrong[q.id].size : 0;
-      const tags = [scope && `<span class="pill">${tx('অধ্যায়', 'Ch')} ${q.chapter_no}</span>`, nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
+      const tags = [scope && `<span class="pill">${mixed ? esc(subjectName(q.subject)) + ' · ' : ''}${tx('অধ্যায়', 'Ch')} ${q.chapter_no}</span>`, nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
         q.topic && `<span class="pill topic">${esc(topicOf(q.topic))}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
         ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
@@ -2693,7 +2710,8 @@ Marks: 1, 2, 3, 4
     const S = saved.rows, today = () => dayOf(Date.now()), chKey = c => c.subject + '/' + c.ch;
     const parts = [];
     (it.data || []).forEach(q => [0, 1].forEach(k => { const text = q['q' + k]; if (text && text.trim() && !text.includes('সিলেবাস বহির্ভূত')) parts.push({ id: q.id + ':' + k, item: q.id, k, text, subject: q.subject, ch: q.chapter_no, name: q.chapter_name, tags: [...(q.boards || []).map(boardLabel), ...(q.schools || [])] }); }));
-    const deck = groupBy(parts, p => `${chKey(p)}/${p.k}/${cardKey(p.text)}`).map(g => {
+    const only = qp.get('ch'), sub = pickSubject(parts, only && only.split('/')[0]);
+    let deck = groupBy(parts, p => `${chKey(p)}/${p.k}/${cardKey(p.text)}`).map(g => {
       const known = g.find(p => S[p.id]);   // keep the memory even if another copy of the question comes first now
       return { ...(known || g[0]), tags: [...new Set(g.flatMap(p => p.tags))] };
     });
@@ -2704,8 +2722,9 @@ Marks: 1, 2, 3, 4
         twin: asked1.has(`${sub}/${ch}/${bareTerm(term)}`) })); }));   // twin: a ক card already asks this, so a mixed round leaves the word out
     sheets.forEach(([sub, F]) => Object.entries(F).forEach(([ch, list]) => { const q = firstCq[sub + '/' + ch]; if (!q) return;
       list.forEach(f => deck.push({ id: `formula:${sub}/${ch}:${cardKey(f.name)}`.slice(0, 120), item: q.item, k: 3, text: f.name, f, subject: sub, ch: +ch, name: q.name, tags: [] })); }));
-    const chapters = groupBy(deck, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].ch, name: g[0].name })).sort((a, b) => a.subject.localeCompare(b.subject) || a.no - b.no);
-    const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
+    deck = deck.filter(c => c.subject === sub.cur);
+    const chapters = groupBy(deck, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].ch, name: g[0].name })).sort((a, b) => a.no - b.no);
+    const sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
     if (!sel.size) chapters.forEach(c => sel.add(c.k));
     let kind = ['0', '1', '2', '3'].includes(qp.get('kind')) ? qp.get('kind') : '', count = 10;
     const isDue = c => S[c.id] && S[c.id].due <= today();
@@ -2732,7 +2751,7 @@ Marks: 1, 2, 3, 4
             <h1>${tx('কার্ড', 'Flashcards')}</h1><p>${teacher ? 'These are the cards your students see. Flip one to check its answer.' : tx('উত্তর ভাবো, কার্ড উল্টাও, তারপর বলো পেরেছ কি না।', 'Think of the answer, flip the card, then say if you knew it.')}</p></div></div>
           <div class="fc-fan" aria-hidden="true"><i style="--c:${KIND_HUE[1]}">খ</i><i style="--c:${KIND_HUE[3]}">🧮</i><i style="--c:${KIND_HUE[0]}">ক</i></div>
           ${deck.length ? '<div class="fc-stats" id="fc-stats" aria-live="polite"></div>' : ''}</section>
-        ${deck.length ? `<section class="fc-form">
+        ${sub.bar}${deck.length ? `<section class="fc-form">
           <h2>${tx('কী দেখবে?', `What do you want to ${teacher ? 'look at' : 'revise'}?`)}</h2>
           <div class="fc-kinds" id="fc-kind" role="group" aria-label="Kind of card">${[['', '🃏', tx('সব কার্ড', 'All cards'), tx('সব মিলিয়ে', 'A mix of everything')], ['0', 'ক', tx('ক কার্ড', 'ক cards'), tx('জ্ঞান', 'Knowledge')], ['1', 'খ', tx('খ কার্ড', 'খ cards'), tx('অনুধাবন', 'Understanding')], ['2', '📖', 'শব্দকোষ', tx('শব্দ ও অর্থ', 'Words and meanings')], ['3', '🧮', tx('সূত্র', 'Formulas'), tx('মন থেকে লেখো', 'Write from memory')]]
             .map(([v, ic, t, d]) => `<button type="button" data-v="${v}"${v ? ` style="--c:${KIND_HUE[v]}"` : ''}><span class="fc-kic" aria-hidden="true">${ic}</span><span class="fc-kt"><b>${t}</b><small>${d}</small></span><span class="fc-kn"></span></button>`).join('')}</div>
@@ -2917,15 +2936,16 @@ Marks: 1, 2, 3, 4
     ]);
     if (it.error) throw it.error; if (pr.error) throw pr.error;
     const P = Object.fromEntries((pr.data || []).map(p => [p.item_id, p]));
-    const mcq = (it.data || []).filter(q => bankType(q) === 'mcq');
+    const only = qp.get('ch'), sub = pickSubject(it.data || [], only && only.split('/')[0]), rows = (it.data || []).filter(q => q.subject === sub.cur);
+    const mcq = rows.filter(q => bankType(q) === 'mcq');
     const chKey = q => q.subject + '/' + q.chapter_no;
     const chapters = groupBy(mcq, chKey).map(g => ({ k: chKey(g[0]), subject: g[0].subject, no: g[0].chapter_no, name: g[0].chapter_name, n: g.length }))
-      .sort((a, b) => a.subject.localeCompare(b.subject) || a.no - b.no);
-    const answered = (it.data || []).filter(q => P[q.id]?.picked != null).length;
-    const weak = weakTopicsOf(it.data || [], P), nWrong = mcq.filter(q => P[q.id]?.picked != null && !P[q.id].is_correct).length;
+      .sort((a, b) => a.no - b.no);
+    const answered = rows.filter(q => P[q.id]?.picked != null).length;
+    const weak = weakTopicsOf(rows, P), nWrong = mcq.filter(q => P[q.id]?.picked != null && !P[q.id].is_correct).length;
     const ready = answered >= MIN_FOR_TARGET;
     let mode = qp.get('mode') === 'target' ? 'target' : 'mock', src = 'all', count = 25, pace = 1;
-    const only = qp.get('ch'), sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
+    const sel = new Set(chapters.filter(c => !only || c.k === only).map(c => c.k));
     if (!sel.size) chapters.forEach(c => sel.add(c.k));
 
     const pcts = hist.tests.map(testPct), avg = pcts.length ? Math.round(pcts.reduce((x, y) => x + y, 0) / pcts.length) + '%' : '–', best = pcts.length ? Math.max(...pcts) + '%' : '–';
@@ -2936,7 +2956,7 @@ Marks: 1, 2, 3, 4
           <h1>${tx('পরীক্ষা', 'Tests')}</h1><p>${tx('নিজের মতো মডেল টেস্ট বানাও, অথবা দুর্বল জায়গাগুলোর টেস্ট দাও।', 'Make your own mock test, or let a Target Test work on what you find hard.')}</p></div></div>
         <div class="pt-art" aria-hidden="true"><i></i><i></i><i></i><b>⏱️</b></div>
         <div class="fc-stats">${[[hist.tests.length, tx('টেস্ট দিয়েছ', hist.tests.length === 1 ? 'test taken' : 'tests taken')], [avg, tx('গড়', 'average score')], [best, tx('সেরা', 'best score')], [weak.length, tx('দুর্বল টপিক', weak.length === 1 ? 'weak topic' : 'weak topics')]].map(([n, l]) => `<div class="fc-stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div></section>
-      ${resumeCard()}
+      ${resumeCard()}${sub.bar}
       ${mcq.length ? `<section class="pt-form fc-form"><h2 id="pt-kind">${tx('কোন টেস্ট দেবে?', 'What kind of test?')}</h2>
         <div class="pt-modes pt-big" role="radiogroup" aria-labelledby="pt-kind">
           <button type="button" class="pt-mode" data-mode="mock" role="radio" style="--c:#5b4cf0"><span class="pt-ic" aria-hidden="true">📝</span><span><b>${tx('মডেল টেস্ট', 'Mock test')}</b><small>${tx('অধ্যায়, প্রশ্ন আর সময় তুমি ঠিক করবে।', 'You choose the chapters, the number of questions and the time.')}</small></span><span class="pt-tick" aria-hidden="true">✓</span></button>
@@ -2983,10 +3003,10 @@ Marks: 1, 2, 3, 4
     $$('#pt-count button').forEach(b => b.onclick = () => { count = +b.dataset.v; draw(); });
     $$('#pt-pace button').forEach(b => b.onclick = () => { pace = +b.dataset.v; draw(); });
     $('#pt-start').onclick = () => {
-      if (mode === 'target') { const t = pickTarget(mcq, P, weak, count); return beginTest('target', TEST_KIND.target, t.ids, t.ids.length * pace, t.why); }
+      if (mode === 'target') { const t = pickTarget(mcq, P, weak, count); return beginTest('target', TEST_KIND.target + (sub.many ? ': ' + subjectName(sub.cur) : ''), t.ids, t.ids.length * pace, t.why); }
       const ids = pickMock(pool(), count).map(q => q.id), nos = chapters.filter(c => sel.has(c.k)).map(c => c.no);
       const what = nos.length === chapters.length ? tx('সব অধ্যায়', 'all chapters') : nos.length > 4 ? tx(`${nos.length}টি অধ্যায়`, `${nos.length} chapters`) : `${tx('অধ্যায়', 'Chapter')} ${nos.join(', ')}`;
-      beginTest('mock', `${TEST_KIND.mock}: ${what}`, ids, ids.length * pace);
+      beginTest('mock', `${TEST_KIND.mock}: ${sub.many ? subjectName(sub.cur) + ', ' : ''}${what}`, ids, ids.length * pace);
     };
     draw();
   }
@@ -3124,8 +3144,8 @@ Marks: 1, 2, 3, 4
   const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
     getMe: () => me, go: h => go(h) });
   const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
-    loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h), bankScope: qp => Bank.scope(qp) });
-  const Bank = window.Bank.init({ app, sb, $, $$, esc, tx, getMe: () => me, bankType, TYPE_NAME, coverPic, coverOf, fetchAll, forExam, forExamNote, Student, setHashQuiet: h => setHashQuiet(h), boardName: window.Student.boardName,
+    loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h), pickSubject, bankScope: qp => Bank.scope(qp) });
+  const Bank = window.Bank.init({ app, sb, $, $$, esc, tx, getMe: () => me, bankType, TYPE_NAME, coverPic, coverOf, fetchAll, forExam, forExamNote, Student, pickSubject, setHashQuiet: h => setHashQuiet(h), boardName: window.Student.boardName,
     topicNames: I => [...new Set(I.map(q => q.topic).filter(Boolean))].map(t => [t, window.Student.topicName(t)]) });
   let quietHash = null;
   const go = h => { if (location.hash === h) route(); else location.hash = h; };

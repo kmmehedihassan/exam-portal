@@ -10,7 +10,7 @@
   const enNum = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
   function init(ctx) {
-    const { app, sb, $, $$, esc, tx, getMe, bankType, TYPE_NAME, coverPic, coverOf, topicNames, boardName, setHashQuiet, forExam, forExamNote, Student } = ctx;
+    const { app, sb, $, $$, esc, tx, getMe, bankType, TYPE_NAME, coverPic, coverOf, topicNames, boardName, setHashQuiet, forExam, forExamNote, Student, pickSubject } = ctx;
     const Cute = window.Cute;
 
     // where every question belongs, without its text: small enough to load once per visit
@@ -64,7 +64,7 @@
 
     // the questions behind a #/bank/find?... address
     async function scope(qp) {
-      const I = await index(), g = k => qp.get(k) || '', board = g('board'), year = g('year'), school = g('school'), q = g('q').trim(), mine = g('mine');
+      const g = k => qp.get(k) || '', I = (await index()).filter(x => !g('sub') || x.subject === g('sub')), board = g('board'), year = g('year'), school = g('school'), q = g('q').trim(), mine = g('mine');
       const base = { qp, board, year, school, q, mine, note: '', by: 'chapter' };
       if (q) { const r = await search(q, I); const k = schoolKey(q);
         const names = k.length > 2 ? schools(I).filter(s => s.key.includes(k)).slice(0, 5) : [];
@@ -93,39 +93,43 @@
     let last = '#/bank';   // the way in used last, for the back link of a list
     async function viewHome() {
       const start = location.hash, teacher = getMe().role === 'teacher', qp = new URLSearchParams(start.split('?')[1] || '');
-      const [I, pr, act, byType] = await Promise.all([index(), ctx.fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')), teacher ? sb.rpc('bank_chapter_activity') : { data: [] }, teacher ? sb.rpc('bank_type_activity') : { data: [] }]);
+      let [I, pr, act, byType] = await Promise.all([index(), ctx.fetchAll(() => sb.from('bank_progress').select('item_id, picked, is_correct, bookmarked').order('item_id')), teacher ? sb.rpc('bank_chapter_activity') : { data: [] }, teacher ? sb.rpc('bank_type_activity') : { data: [] }]);
       if (pr.error) throw pr.error;
       if (location.hash !== start) return;
       if (!I.length) { app.innerHTML = `<h1 class="st-h">${tx('প্রশ্নব্যাংক', 'Question bank')}</h1><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${teacher ? 'The question bank is empty. Run a bank file (for example supabase/bank_ssc_physics_ch6.sql) in the Supabase SQL Editor to add questions.' : tx('এখনো কোনো প্রশ্ন নেই।', 'No questions yet.')}</p></div>`; return; }
+      const every = I, sub = pickSubject(every); I = every.filter(q => q.subject === sub.cur);   // one subject at a time
+      const inSub = sub.many ? { sub: sub.cur } : {};
       const tried = new Set(pr.data.filter(p => p.picked != null).map(p => p.item_id)), wrong = pr.data.filter(p => p.picked != null && !p.is_correct).length, saved = pr.data.filter(p => p.bookmarked).length;
       const studs = Object.fromEntries((act.data || []).map(a => [a.subject + '/' + a.chapter_no, a])), solvedAll = (act.data || []).reduce((n, a) => n + a.answers, 0);
       // teacher: "40 MCQ · 12 Short"; empty until add_solved_by_type.sql has run, then the total is shown instead
       const split = c => ['mcq', 'short', 'cq'].map(t => [t, (byType.data || []).find(a => a.subject === c.subject && a.chapter_no === c.chapter_no && a.qtype === t)]).filter(([, a]) => a).map(([t, a]) => `<b>${a.answers.toLocaleString('en')}</b> ${TYPE_NAME[t]}`).join(', ');
       const years = [...new Set(I.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean))].sort((a, b) => b - a);
       const years2 = years.filter(y => I.filter(q => inPaper(q, '', y)).length >= 5);
-      let by = ['board', 'school'].includes(qp.get('by')) ? qp.get('by') : 'chapter', year = qp.has('year') ? qp.get('year') : String(years2[0] || ''), find = '', nSch = 20;
+      const hasSchools = I.some(q => q.keys.length);
+      let by = (hasSchools ? ['board', 'school'] : ['board']).includes(qp.get('by')) ? qp.get('by') : 'chapter', year = qp.has('year') ? qp.get('year') : String(years2[0] || ''), find = '', nSch = 20;
       const chip = (href, l) => `<a class="st-chip" href="${href}">${l}</a>`, x = forExam.get();
-      app.innerHTML = `<div class="st-hello ${teacher ? 'bk-h' : 'sv-h'}"><h1>${tx('প্রশ্নব্যাংক', 'Question bank')}</h1>${teacher ? `<span class="muted">${I.length.toLocaleString('en')} questions</span>` : window.Student.solvedBars(I, q => tried.has(q.id))}</div>
+      app.innerHTML = `<div class="st-hello ${teacher ? 'bk-h' : 'sv-h'}"><h1>${tx('প্রশ্নব্যাংক', 'Question bank')}</h1>${teacher ? `<span class="muted">${every.length.toLocaleString('en')} questions</span>` : window.Student.solvedBars(I, q => tried.has(q.id))}</div>
         ${teacher ? forExamNote() || '<p class="muted bk-tip">Open a list, tick questions and add them to an exam.</p>' : ''}
         ${searchBox()}
-        <div class="st-chips bk-quick">${chip(findHref({ most: 1 }), `🔥 ${tx('বারবার আসা', 'Asked again and again')} <b>${I.filter(q => q.papers >= REPEAT).length}</b>`)}
+        ${sub.bar}
+        <div class="st-chips bk-quick">${chip(findHref({ most: 1, ...inSub }), `🔥 ${tx('বারবার আসা', 'Asked again and again')} <b>${I.filter(q => q.papers >= REPEAT).length}</b>`)}
           ${!teacher && wrong ? chip(findHref({ mine: 'wrong' }), `🔁 ${tx('আমার ভুল', 'My mistakes')} <b>${wrong}</b>`) : ''}${saved ? chip(findHref({ mine: 'saved' }), `★ ${tx('সেভ করা', 'Saved')} <b>${saved}</b>`) : ''}
           ${teacher && solvedAll ? chip('#/t/students', `👥 Students solved <b>${solvedAll.toLocaleString('en')}</b>`) : ''}${teacher ? chip('#/t/bank' + (x ? '/' + x.id : ''), '🗂 From my exams') : ''}</div>
-        <div class="bk-by" role="group" aria-label="${tx('কীভাবে দেখবে', 'Browse by')}">${[['chapter', tx('অধ্যায়', 'Chapter')], ['board', tx('বোর্ড ও সাল', 'Board & year')], ['school', tx('স্কুল', 'School')]].map(([k, l]) => `<button type="button" data-by="${k}">${l}</button>`).join('')}</div>
+        <div class="bk-by" role="group" aria-label="${tx('কীভাবে দেখবে', 'Browse by')}">${[['chapter', tx('অধ্যায়', 'Chapter')], ['board', tx('বোর্ড ও সাল', 'Board & year')], ['school', tx('স্কুল', 'School')]].filter(([k]) => k !== 'school' || hasSchools).map(([k, l]) => `<button type="button" data-by="${k}">${l}</button>`).join('')}</div>
         <div id="bk-body"></div>`;
-      const groups = [...new Set(I.map(q => q.subject + '/' + q.chapter_no))].map(k => I.filter(q => q.subject + '/' + q.chapter_no === k)), many = new Set(I.map(q => q.subject)).size > 1;
+      const groups = [...new Set(I.map(q => q.subject + '/' + q.chapter_no))].map(k => I.filter(q => q.subject + '/' + q.chapter_no === k));
       const VIEW = {
         chapter: () => `<ol class="st-chs bk-chs">${groups.map(g => { const c = g[0], n = studs[c.subject + '/' + c.chapter_no];
           return `<li><a class="card" href="#/bank/${encodeURIComponent(c.subject)}/${c.chapter_no}">${coverOf(c.subject, c.chapter_no) ? coverPic(c.subject, c.chapter_no, 'class="st-thumb" alt="" loading="lazy"') : ''}
-            <span class="st-ch-t"><small class="muted">${many ? esc(c.subject) + ' · ' : ''}${tx('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${esc(c.chapter_name || tx('অধ্যায় ', 'Chapter ') + c.chapter_no)}</b>${teacher ? `<span class="bk-ks">${kinds(g)}</span><small class="sv-t">👥 ${n && n.answers ? `<b>${n.students}</b> student${n.students === 1 ? '' : 's'} · solved ${split(c) || `<b>${n.answers.toLocaleString('en')}</b>`}` : 'Nobody has started'}</small></span>` : `</span>${window.Student.solvedBars(g, q => tried.has(q.id))}`}</a></li>`; }).join('')}</ol>`,
+            <span class="st-ch-t"><small class="muted">${tx('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${esc(c.chapter_name || tx('অধ্যায় ', 'Chapter ') + c.chapter_no)}</b>${teacher ? `<span class="bk-ks">${kinds(g)}</span><small class="sv-t">👥 ${n && n.answers ? `<b>${n.students}</b> student${n.students === 1 ? '' : 's'} · solved ${split(c) || `<b>${n.answers.toLocaleString('en')}</b>`}` : 'Nobody has started'}</small></span>` : `</span>${window.Student.solvedBars(g, q => tried.has(q.id))}`}</a></li>`; }).join('')}</ol>`,
         board: () => { const L = BOARDS.map(b => [b, I.filter(q => inPaper(q, b, year) && (q.boards || []).some(z => z.b === b || (year && z.b === 'All boards')))]).filter(([, l]) => l.length), all = I.filter(q => (q.boards || []).length && inPaper(q, '', year));
           return `<div class="st-chips bk-years" role="group" aria-label="${tx('সাল', 'Year')}"><button type="button" class="st-chip" data-y="">${tx('সব সাল', 'All years')}</button>${years2.map(y => `<button type="button" class="st-chip" data-y="${y}">${y}</button>`).join('')}</div>
-            <ol class="bk-grid">${[['', all], ...L].map(([b, l]) => `<li><a class="card" href="${findHref({ board: b, year }) === '#/bank/find?' ? '#/bank/find?board=' : findHref({ board: b, year })}"><b>${boardTitle(b, '')}</b><span class="bk-ks">${kinds(l)}</span></a></li>`).filter((h, i) => i || year).join('')}</ol>
+            <ol class="bk-grid">${[['', all], ...L].map(([b, l]) => `<li><a class="card" href="${findHref({ board: b, year, ...inSub })}"><b>${boardTitle(b, '')}</b><span class="bk-ks">${kinds(l)}</span></a></li>`).filter((h, i) => i || year).join('')}</ol>
             <p class="muted sm">${tx('এখানে ওই পরীক্ষার যেসব প্রশ্ন প্রশ্নব্যাংকে আছে সেগুলো পাবে, পুরো প্রশ্নপত্র নয়।', 'These are the questions the bank has from each paper, not always the whole paper.')}</p>`; },
         school: () => `<input type="search" id="bk-sch" class="te-search" value="${esc(find)}" placeholder="${tx('স্কুলের নাম লেখো…', 'Type a school\'s name (in Bangla)…')}" aria-label="${tx('স্কুল খোঁজো', 'Search schools')}"><div id="bk-schl"></div>`,
       };
       const drawSchools = () => { const k = schoolKey(find), l = schools(I).filter(s => !k || s.key.includes(k));
-        $('#bk-schl').innerHTML = l.length ? `<ol class="card bk-schs">${l.slice(0, nSch).map(s => `<li><a href="${findHref({ school: s.name })}"><span>${esc(s.name)}</span><small class="muted">${tx(`${s.n}টি প্রশ্ন`, `${s.n} question${s.n === 1 ? '' : 's'}`)}</small></a></li>`).join('')}</ol>${l.length > nSch ? `<p class="center"><button type="button" class="btn" id="bk-schm">${tx('আরও স্কুল', 'More schools')} (${l.length - nSch})</button></p>` : ''}` : `<p class="muted center">${tx('এই নামে কোনো স্কুল নেই।', 'No school with this name.')}</p>`;
+        $('#bk-schl').innerHTML = l.length ? `<ol class="card bk-schs">${l.slice(0, nSch).map(s => `<li><a href="${findHref({ school: s.name, ...inSub })}"><span>${esc(s.name)}</span><small class="muted">${tx(`${s.n}টি প্রশ্ন`, `${s.n} question${s.n === 1 ? '' : 's'}`)}</small></a></li>`).join('')}</ol>${l.length > nSch ? `<p class="center"><button type="button" class="btn" id="bk-schm">${tx('আরও স্কুল', 'More schools')} (${l.length - nSch})</button></p>` : ''}` : `<p class="muted center">${tx('এই নামে কোনো স্কুল নেই।', 'No school with this name.')}</p>`;
         if ($('#bk-schm')) $('#bk-schm').onclick = () => { nSch += 60; drawSchools(); }; };
       const draw = () => {
         $$('[data-by]').forEach(b => { b.classList.toggle('active', b.dataset.by === by); b.setAttribute('aria-pressed', b.dataset.by === by); });
