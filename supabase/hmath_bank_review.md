@@ -75,3 +75,32 @@ Printed pages: 2026 book 25-36, 2025 book MCQ part after the CQs. The CQs of bot
 - 2025 MCQ 4: "m is not 0" added. 2025 MCQ 14: "polynomial in x" added.
 - Short question 48: the printed solution calls the expression a polynomial. It has negative powers, so our answer calls it only an expression.
 - Short question 53: the printed solution shows one case only. Our answer also says why the other two cases work.
+
+# Chapters 3 and 4 from the 2025 test paper book
+
+Printed pages 83-136. The 2026 book has no chapter-wise part for these two chapters. Neither chapter has short questions in the book.
+
+- Chapter 3 MCQs: 71 printed, 70 added (T020-T089). MCQ 18 was already in the bank as T010 and only got the tags Cumilla 2023 and Sylhet 2017.
+- Chapter 3 CQs: 91 printed, 80 added (T009-T088). Eleven are the same as another one, so each is kept once with all its tags: 83 = 4, 50 = 8, 76 = 9, 58 and 88 = 18, 54 and 91 = 23, 73 = 28, 66 = 34, 61 = 53, 60 = 57.
+- Chapter 4 MCQs: 39 printed, 34 added (T007-T040). 6 = 2 and 21 = 17 are merged. 12, 28 and 29 are printed again from Chapter 3 (25, 40, 31), so they are kept only there.
+- Chapter 4 CQs: 16 printed, 14 added (T001-T014). 14 and 16 are the same as 1.
+- CQs with the same picture or text but at least one different part are different questions and are kept (for example 17 and 44, 9 and 46).
+- CQ 92-108 (Chapter 3) and 17-20 (Chapter 4) are only web links in the book, so they are not included.
+- All proofs, constructions and explanations are written by us, and all 205 new drawings are our own.
+
+## Changes from the printed text
+
+- Impossible medians: MCQ 10 and 11 and CQ 4, 5, 19, 71 (and 83) give three medians of a right triangle, such as 3, 4, 5, that no right triangle can have. The questions now give the sum of the squares of the medians. The answers stay the same.
+- CQ 3 গ: printed "chords AC and AD meet at P"; written as AC and BD.
+- CQ 23 খ: the three papers print this relation differently, one of them wrongly (AB² for AC²). We use AC² = AE² + BE² + 2CE².
+- CQ 29 গ: D and E are not defined in the question; "LD perpendicular to MN, ME perpendicular to LN" added.
+- CQ 49 গ: the letter D is used twice; the bisector now meets BC at E.
+- CQ 67: "AC is a diameter" is stated in the text.
+- Chapter 4 MCQ 27: printed option "on the same plane" is also true, so it is now "the same point".
+- Chapter 4 MCQ 33: "with only one side given, a definite figure can be drawn" made clear, because a rhombus also needs an angle.
+- Chapter 4 MCQ 36-37: the printed solution gets 3√10, but the key 6√2 is right (81 - 9 = 72).
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- Hard to read in the scan: the board tags of Chapter 3 MCQ 27 (used: Jashore 2023, Barishal 2022) and MCQ 57-58 (used: Dhaka and Chattogram 2023).

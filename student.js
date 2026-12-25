@@ -44,9 +44,9 @@
     "Uses of total internal reflection": "পূর্ণ অভ্যন্তরীণ প্রতিফলনের ব্যবহার", "Vernier scale and slide calipers": "ভার্নিয়ার স্কেল ও স্লাইড ক্যালিপার্স",
     "Wave terms: frequency, period, wavelength": "কম্পাঙ্ক, পর্যায়কাল ও তরঙ্গদৈর্ঘ্য", "Waves and their types": "তরঙ্গ ও প্রকারভেদ", "Work": "কাজ",
     // Higher Math
-    "Addition and subtraction of vectors": "ভেক্টরের যোগ ও বিয়োগ", "Angle measure": "কোণের পরিমাপ", "Binomial expansion with other topics": "দ্বিপদী বিস্তৃতির মিশ্র সমস্যা",
+    "Addition and subtraction of vectors": "ভেক্টরের যোগ ও বিয়োগ", "Angle measure": "কোণের পরিমাপ", "Angles of a triangle": "ত্রিভুজের কোণ", "Binomial expansion with other topics": "দ্বিপদী বিস্তৃতির মিশ্র সমস্যা",
     "Circles touching each other": "পরস্পর স্পর্শকারী বৃত্ত", "Circumcircle and nine-point circle": "পরিবৃত্ত ও নববিন্দু বৃত্ত", "Coin and dice together": "মুদ্রা ও ছক্কা একসাথে",
-    "Coin tosses": "মুদ্রা নিক্ষেপ", "Cylinder and cone": "বেলন ও কোণক", "Discriminant and nature of roots": "নিশ্চায়ক ও মূলের প্রকৃতি",
+    "Coin tosses": "মুদ্রা নিক্ষেপ", "Constructing triangles": "ত্রিভুজ অঙ্কন", "Cylinder and cone": "বেলন ও কোণক", "Discriminant and nature of roots": "নিশ্চায়ক ও মূলের প্রকৃতি",
     "Distance, slope and equation of a line": "দূরত্ব, ঢাল ও সরলরেখার সমীকরণ", "Dividing a line segment": "রেখাংশের বিভক্তি", "Domain and range of a function": "ফাংশনের ডোমেন ও রেঞ্জ",
     "Domain, onto functions and graphs": "ডোমেন, সার্বিক ফাংশন ও লেখচিত্র", "Drawing balls without replacement": "ফেরত না দিয়ে বল তোলা", "Equations with square roots": "বর্গমূলযুক্ত সমীকরণ",
     "Exponential and logarithmic functions": "সূচকীয় ও লগারিদমীয় ফাংশন", "Exponential equations": "সূচক সমীকরণ", "Factors, identities and partial fractions": "উৎপাদক, অভেদ ও আংশিক ভগ্নাংশ",
@@ -63,7 +63,7 @@
     "Remainder and factor theorem": "ভাগশেষ ও উৎপাদক উপপাদ্য", "Sequences and their terms": "অনুক্রম ও পদ", "Sets and Venn diagrams": "সেট ও ভেনচিত্র",
     "Solids made by rotation": "ঘূর্ণনে উৎপন্ন ঘনবস্তু", "Solids with vector proofs": "ঘনবস্তু ও ভেক্টর প্রমাণ", "Solving inequalities": "অসমতার সমাধান",
     "Solving quadratic equations": "দ্বিঘাত সমীকরণের সমাধান", "Sphere": "গোলক", "Straight lines and triangles": "সরলরেখা ও ত্রিভুজ",
-    "Sum of special series": "বিশেষ ধারার সমষ্টি", "Sum to infinity": "অসীমতক সমষ্টি", "Terms of a geometric series": "গুণোত্তর ধারার পদ",
+    "Sum of special series": "বিশেষ ধারার সমষ্টি", "Sum to infinity": "অসীমতক সমষ্টি", "Tangents and constructing circles": "স্পর্শক ও বৃত্ত অঙ্কন", "Terms of a geometric series": "গুণোত্তর ধারার পদ",
     "Trigonometric ratios and identities": "ত্রিকোণমিতিক অনুপাত ও অভেদ", "Types of vectors": "ভেক্টরের প্রকারভেদ", "Vector proofs and position vectors": "ভেক্টর প্রমাণ ও অবস্থান ভেক্টর",
     "Vector proofs in geometry": "জ্যামিতিতে ভেক্টর প্রমাণ",
   };
