@@ -1,6 +1,6 @@
 # SSC Higher Math bank: review notes
 
-Source of this first part: the nine 2025 board papers (Dhaka, Rajshahi, Cumilla, Jashore, Chattogram, Sylhet, Barishal, Dinajpur, Mymensingh).
+Source of the first part: the nine 2025 board papers (Dhaka, Rajshahi, Cumilla, Jashore, Chattogram, Sylhet, Barishal, Dinajpur, Mymensingh).
 
 - 224 MCQs and 71 creative questions (CQ), sorted into the 14 book chapters. Explanations, answers and drawings are our own.
 - A CQ covering two chapters is stored once, in the chapter of its main part.
@@ -34,3 +34,25 @@ Source of this first part: the nine 2025 board papers (Dhaka, Rajshahi, Cumilla,
 ## Please check
 
 Many geometry, trigonometry and solid geometry parts have no solution in the book (marked outside the 2026 syllabus). Those answers are our own work and were not checked against a printed solution.
+
+# Chapter 1 from the 2025 test paper book
+
+Chapter-wise part, printed pages 29-42. The 2026 book has no Chapter 1 (its chapter-wise part starts at Chapter 2).
+
+- 62 MCQs in the book: 61 added (T022-T082). MCQ 30 was already in the bank as T004, so it only got the tag Dinajpur 2019.
+- 30 CQs in the book: 28 added (T003-T030). CQ 18 is the same as CQ 11, and CQ 26 has the same parts as CQ 2, so each pair is kept once with both tags.
+- CQ 7 and CQ 29 use the same function and share parts ক and গ, but part খ differs, so both are kept.
+- CQ 31-38 are only web links in the book, so they are not included.
+- All 62 printed MCQ keys agree with our own working. 16 drawings are our own.
+
+## Changes from the printed text
+
+- MCQ 4, 14, 51, 52-62: small wording changes; questions that shared one stimulus were rewritten to stand alone.
+- MCQ 8 option গ: printed U\A (no set A in the question); written as C'.
+- MCQ 13 option গ: printed W; written as U. MCQ 23 option গ: printed [0, ∞]; written as [0, ∞).
+- MCQ 11 option গ and MCQ 3 option ঘ: brackets that were printed wrongly were corrected.
+- MCQ 46: statement ii now says "symmetric about the x-axis" and iii "smallest at one point", so that each is clearly true or false.
+- CQ 3: the book writes f : ℝ → ℝ, but f is not defined at x = -3/2. We give only the codomain ℝ.
+- CQ 6: the rule f(x) = (2x + 2)/(x - 1) is missing in the printed question; it is taken from the printed solution.
+- CQ 13 গ, 21 খ: the book draws the full parabola x² + 4. The inverse of √(x - 4) exists only for x ≥ 0, so we draw that half. The answer (a function) is the same.
+- CQ 1 খ, 10 গ, 24 খ: the condition x ≥ 0 is stated for the inverse, for the same reason.

@@ -55,7 +55,7 @@
     "Infinite series with a condition": "শর্তযুক্ত অসীম ধারা", "Intercepts of a line": "রেখার ছেদাংশ", "Intersection of lines": "রেখার ছেদবিন্দু",
     "Logarithms": "লগারিদম", "Logarithms and exponential functions": "লগারিদম ও সূচকীয় ফাংশন", "Medians and Apollonius' theorem": "মধ্যমা ও এপোলোনিয়াসের উপপাদ্য",
     "Melting and fitting solids": "ঘনবস্তু গলানো ও আবদ্ধ করা", "Melting one solid into another": "গলিয়ে নতুন ঘনবস্তু তৈরি", "Number line": "সংখ্যারেখা",
-    "Number of terms and coefficients": "পদসংখ্যা ও সহগ", "One-one, onto and inverse functions": "এক-এক, সার্বিক ও বিপরীত ফাংশন", "Orthogonal projection": "লম্ব অভিক্ষেপ",
+    "Number of terms and coefficients": "পদসংখ্যা ও সহগ", "Power sets and set products": "শক্তি সেট ও সেটের গুণজ", "One-one, onto and inverse functions": "এক-এক, সার্বিক ও বিপরীত ফাংশন", "Orthogonal projection": "লম্ব অভিক্ষেপ",
     "Partial fractions": "আংশিক ভগ্নাংশ", "Polynomials": "বহুপদী", "Position vectors": "অবস্থান ভেক্টর",
     "Prism and pyramid": "প্রিজম ও পিরামিড", "Probability of a single event": "একক ঘটনার সম্ভাবনা", "Probability tree and mixed problems": "সম্ভাবনা বৃক্ষ ও মিশ্র সমস্যা",
     "Ptolemy's theorem and cyclic quadrilaterals": "টলেমির উপপাদ্য ও বৃত্তস্থ চতুর্ভুজ", "Pythagoras and its extensions": "পিথাগোরাস ও তার বিস্তৃতি", "Quadrants and general angles": "চতুর্ভাগ ও সাধারণ কোণ",
