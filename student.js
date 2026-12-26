@@ -59,7 +59,7 @@
     "Partial fractions": "আংশিক ভগ্নাংশ", "Polynomials": "বহুপদী", "Position vectors": "অবস্থান ভেক্টর",
     "Prism and pyramid": "প্রিজম ও পিরামিড", "Probability of a single event": "একক ঘটনার সম্ভাবনা", "Probability tree and mixed problems": "সম্ভাবনা বৃক্ষ ও মিশ্র সমস্যা",
     "Ptolemy's theorem and cyclic quadrilaterals": "টলেমির উপপাদ্য ও বৃত্তস্থ চতুর্ভুজ", "Pythagoras and its extensions": "পিথাগোরাস ও তার বিস্তৃতি", "Quadrants and general angles": "চতুর্ভাগ ও সাধারণ কোণ",
-    "Quadrilaterals on the coordinate plane": "স্থানাঙ্কে চতুর্ভুজ", "Ratios of negative and large angles": "ঋণাত্মক ও বড় কোণের অনুপাত", "Relations and their graphs": "অন্বয় ও লেখচিত্র",
+    "Area and collinear points": "ক্ষেত্রফল ও সমরেখ বিন্দু", "Quadrilaterals on the coordinate plane": "স্থানাঙ্কে চতুর্ভুজ", "Ratios of negative and large angles": "ঋণাত্মক ও বড় কোণের অনুপাত", "Relations and their graphs": "অন্বয় ও লেখচিত্র",
     "Recurring decimals": "আবৃত্ত দশমিক", "Remainder and factor theorem": "ভাগশেষ ও উৎপাদক উপপাদ্য", "Sequences and their terms": "অনুক্রম ও পদ", "Word problems with inequalities": "অসমতার বাস্তব সমস্যা", "Sets and Venn diagrams": "সেট ও ভেনচিত্র",
     "Solids made by rotation": "ঘূর্ণনে উৎপন্ন ঘনবস্তু", "Solids with vector proofs": "ঘনবস্তু ও ভেক্টর প্রমাণ", "Solving inequalities": "অসমতার সমাধান",
     "Solving quadratic equations": "দ্বিঘাত সমীকরণের সমাধান", "Sphere": "গোলক", "Straight lines and triangles": "সরলরেখা ও ত্রিভুজ",

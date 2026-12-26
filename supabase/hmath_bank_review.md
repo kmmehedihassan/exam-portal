@@ -261,3 +261,28 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 ## Please check
 
 - The scan is blurry at the board name or year of 2025 MCQs 17 and 51, and at the power in 2025 MCQ 38 (read as 8). These are the best readings.
+
+# Chapter 11 from the 2025 and 2026 test paper books
+
+- MCQs: 160 added (T024-T183). Questions printed in both books are kept once with all their tags. Those already in the bank only got the book years and, for T005 and T010, one more board tag.
+- Short questions: 79 added (SQ-T001 to SQ-T079).
+- CQs: 198 added (T012-T209). CQs with the same three parts are kept once with all their tags. T001 to T011 were already in the bank and only got the year 2026 (T008 also Dhaka 2021).
+- All answers were worked out again. All the pictures are our own drawings.
+
+## Changes from the printed text
+
+- 2026 MCQ 77: the fourth option is changed to -3/10. 2026 MCQ 116: the fourth option is changed to ax + by = ab.
+- 2026 MCQ 78: the second line is written as y = Qx + s.
+- 2026 MCQ 11: "different points" added. 2026 MCQ 15: "x is acute" added. 2026 MCQ 43: "ab is not 1, different points" added.
+- 2026 MCQ 27: the right answer is parallelogram.
+- 2026 short questions 31, 35 and 52: "different points" or "ab is not 1" added.
+- 2025 CQ 91 ক: a stray word ("perpendicular") left out.
+- "Different points" added in 2025 CQs 55, 89, 101, 102, 104 and 2026 CQs 64, 80, 122. Without it a second answer makes two of the points the same.
+- 2025 CQ 64: x > 0 added. 2026 CQ 97: m > 0 and n is not 0 added.
+- 2025 CQ 130: the vertex O is named L, because O is also the origin.
+- 2025 CQ 71: the figure (a rectangle) and the points in the text are kept as separate data.
+- CQ T005: the 2026 book prints C(6, 7), a misprint. The bank's C(6, -7) is right.
+
+## Please check
+
+- The 2025 scan is blurry at the board or year of MCQs 7, 17, 19, 22, 23, 45, 47, 50, 54, 58, 62, 77 and 78, and at the school of MCQs 6 and 10. These have no tag from that print. MCQs 9 (Barishal 2022) and 53 (Rajshahi 2023) are the best reading.
