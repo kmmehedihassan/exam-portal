@@ -203,3 +203,33 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 ## Please check
 
 - Short questions 18, 19, 20, 60, 70, 71 and 72 of the 2026 book have no board or school name in print, so they have no tag.
+
+# Chapter 9 from the 2025 and 2026 test paper books
+
+- MCQs: 132 added (T019-T150). Questions printed in both books are kept once with all their tags. Sixteen that were already in the bank only got the book years and, for T005 and T008, more board tags.
+- Short questions: 65 added (SQ-T001 to SQ-T065). No. 26 of 2026 is the same as No. 30, so they are merged.
+- CQs: 166 added (T009-T174). CQs with the same three parts are kept once with all their tags. T001, T002, T004, T005, T006 and T007 only got the year 2026. Two printed here were already in other chapters (Chapter 2 T021, Chapter 7 T004) and only got the book year.
+- All answers were worked out again, and the graphs are our own drawings.
+
+## Changes from the printed text
+
+- 2025 CQ 32 খ: F⁻¹(-5) is outside the range of F. It now asks for F⁻¹(5) = 63/25.
+- 2025 CQ 42 খ: only x = (5 + √33)/2 is valid; the other root is outside the domain. 42 গ: the range is all real numbers except 0.
+- 2025 CQ 66 ক: the range is all real numbers except 2.
+- 2025 CQ 67 খ: needs 5b not equal to a, added.
+- 2025 CQ 87 ক: the discriminant is 12, so the roots are real, unequal and irrational.
+- 2025 CQ 8, 16, 34, 72, 73 and 2026 CQ 36 খ, 41 গ, 49, 79: a missing condition (such as r ≥ 0, m > 0, x > y > 0) is added.
+- 2026 CQ 54 and 58: one letter was used for two things, so one of them is now t.
+- 2026 CQ 86 ক: the range is [0, 6], not [4, 6].
+- 2026 CQ 94 ক: "positive consecutive integers" added.
+- 2026 CQ 98 খ: the book calls 2/25 the first term, but it is the middle term. The first term is 1/5 or 4/125.
+- 2026 CQ 103 গ: for -4 ≤ x ≤ 4 the range is [-15, 15/16]. The book gives (-∞, 1).
+- 2025 MCQ 1: "n is odd" added. 2025 MCQ 67: worked out again; its statement iii is also true, so the answer is i, ii and iii (the book has i and ii).
+- 2025 MCQ 48 and a few others: small clean-ups so that only one option is right.
+- Short question 25: needs ab > 1, added.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- The scan is blurry at the board name or year of 2025 MCQs 20, 32, 38, 46, 47, 53, 54, 55, 64, 73, 74, 77 and 78. The tags are the best reading.
+- 2026 MCQ 47: the name cannot be read, so it has no tag.
