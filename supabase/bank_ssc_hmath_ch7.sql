@@ -85,7 +85,7 @@ iii. 16টি পদের যোগফল 32
 হর: $1^2 + 3, 2^2 + 3, 3^2 + 3, 4^2 + 3$
 
 তাই সাধারণ পদ $\frac{n}{n^2 + 3}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 2001, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2001, $q$cq$q$, 
   $q$(i) $(3x + 1)^{-1} + (3x + 1)^{-2} + (3x + 1)^{-3} + \cdots$
 
 (ii) $A = \left(1 + \frac{x}{5}\right)^n$ একটি দ্বিপদী রাশি।$q$, 
@@ -95,7 +95,7 @@ iii. 16টি পদের যোগফল 32
 
 (ii) $6 + 66 + 666 + \cdots$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$2.\\dot{3}\\dot{1}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।", "a": "$2.\\dot{3}\\dot{1} = 2 + 0.31 + 0.0031 + \\cdots$\n\n$0.31 + 0.0031 + \\cdots$ ধারায় $a = 0.31$, $r = 0.01$\nসমষ্টি $= \\frac{0.31}{1 - 0.01} = \\frac{31}{99}$\n\n∴ $2.\\dot{3}\\dot{1} = 2 + \\frac{31}{99} = \\frac{229}{99}$", "marks": 2}, {"q": "(ii) নং ধারার প্রথম $n$ সংখ্যক পদের যোগফল নির্ণয় কর।", "a": "$S_n = 6 + 66 + 666 + \\cdots$ ($n$ পদ)\n$= \\frac{6}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{2}{3}\\{(10 - 1) + (10^2 - 1) + (10^3 - 1) + \\cdots\\}$\n$= \\frac{2}{3}\\{(10 + 10^2 + \\cdots + 10^n) - n\\}$\n$= \\frac{2}{3}\\left\\{\\frac{10(10^n - 1)}{9} - n\\right\\}$\n\n∴ $S_n = \\frac{20}{27}(10^n - 1) - \\frac{2n}{3}$\n\nযাচাই: $n = 1$ হলে $\\frac{20}{27} × 9 - \\frac{2}{3} = 6$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে (i) নং ধারার অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "$a = 1$, $r = \\frac{1}{3x + 2}$\n\nসমষ্টি থাকবে যদি $\\left|\\frac{1}{3x + 2}\\right| < 1$, অর্থাৎ $|3x + 2| > 1$\n\n$3x + 2 > 1$ হলে $x > -\\frac{1}{3}$\n$3x + 2 < -1$ হলে $x < -1$\n\n$S_∞ = \\frac{1}{1 - \\frac{1}{3x + 2}} = \\frac{3x + 2}{3x + 1}$\n\n**উত্তর:** $x > -\\frac{1}{3}$ অথবা $x < -1$; সমষ্টি $\\frac{3x + 2}{3x + 1}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 2003, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2003, $q$cq$q$, 
   $q$(i) $1 + (1 + y)^{-1} + (1 + y)^{-2} + (1 + y)^{-3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা।
 
 (ii) $\left(x + \frac{k}{x}\right)^7$ এর বিস্তৃতিতে $k^5$ এর সহগ 567।$q$, 

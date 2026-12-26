@@ -233,3 +233,31 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 
 - The scan is blurry at the board name or year of 2025 MCQs 20, 32, 38, 46, 47, 53, 54, 55, 64, 73, 74, 77 and 78. The tags are the best reading.
 - 2026 MCQ 47: the name cannot be read, so it has no tag.
+
+# Chapter 10 from the 2025 and 2026 test paper books
+
+- MCQs: 109 added (T015-T123). Questions printed in both books are kept once with all their tags. Eleven that were already in the bank only got the book years and, for T002, T004 and T006, more board or school tags.
+- Short questions: 67 added (SQ-T001 to SQ-T067).
+- CQs: 190 added (T006-T195). CQs with the same three parts are kept once with all their tags. T001 to T005 only got the year 2026. Four printed here were already in other chapters (Chapter 7 T001 and T003, Chapter 9 T003 and T008) and only got the book year.
+- All answers were worked out again. The Pascal's triangles and the number line are our own drawings.
+
+## Changes from the printed text
+
+- 2026 CQ 44 গ: (1.01)^7 needs x = -3.96, which is no use for an approximation. It now asks for (2.01)^7.
+- 2026 CQ 45 গ: (4.998)^7 does not fit the expression. It now asks for (3.002)^7.
+- 2026 CQ 101: (1 + x/24)^8 is a misprint for (1 + x/2)^8.
+- 2026 CQ 112 খ: (1.99)^7 does not fit. It now asks for (1.02)^7.
+- 2026 CQ 121 (2025 CQ 112) খ: (0.085)^6 is a misprint for (0.85)^6, about 0.37.
+- 2026 CQ 43 গ: "n = -∞ to -1" is written as n = -1, -2, -3, ...
+- 2026 CQ 64 গ: the coefficient of x³ is 0.
+- 2025 CQ 48: the condition x ≠ 1/3 should be x ≠ -1/3.
+- 2025 CQ 53 ক: only x = (1 + √5)/2 is valid; the other root is outside the domain.
+- 2025 CQ 67 খ: the term is -252, not 252.
+- 2025 CQ 79 খ: y ≠ 1 added. 2025 CQ 92 গ: a > 1 and x > 0 added.
+- CQs of the form (k - x/4)^7 = p - 112x + ...: both k = 2 and k = -2 work (p = ±128, q = ±42). The 2025 book gives only k = 2.
+- 2025 MCQ 13 and 2026 MCQs 15, 27 and 46: a second option was also right, so one option is changed.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- The scan is blurry at the board name or year of 2025 MCQs 17 and 51, and at the power in 2025 MCQ 38 (read as 8). These are the best readings.
