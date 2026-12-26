@@ -1946,11 +1946,13 @@ Marks: 1, 2, 3, 4
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-pick-subject]'); if (!b) return;
     testStore.set('subject', b.dataset.pickSubject);
-    if (/[?&]ch=/.test(location.hash)) location.hash = location.hash.split('?')[0]; else route(); });
+    if (/[?&]ch=/.test(location.hash)) location.hash = location.hash.split('?')[0]; else if (/^#\/formulas\/./.test(location.hash)) location.hash = '#/formulas'; else route(); });
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '11';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '12';
+  const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
+  const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
   const learnHref = (subject, ch) => `#/learn/${encodeURIComponent(subject)}/${ch}`;
   const noteFile = name => fetch(`learn/${name}.json?v=${NOTES_VER}`).then(r => { if (!r.ok) throw new Error('Could not load the notes. Check your internet and try again.'); return r.json(); });
@@ -1971,14 +1973,13 @@ Marks: 1, 2, 3, 4
 
   // Learn: every chapter's notes
   async function viewLearnHome() {
-    const subs = await Promise.all(Object.keys(NOTES).map(async sub => [sub, await noteFile(sub.toLowerCase() + '-index')]));
-    const all = subs.flatMap(([sub, L]) => L.map(c => ({ ...c, sub }))), sum = k => all.reduce((x, c) => x + c[k], 0);
+    const sub = noteSubjects(), all = (await noteFile(noteKey(sub.cur) + '-index')).map(c => ({ ...c, sub: sub.cur })), sum = k => all.reduce((x, c) => x + c[k], 0);
     const last = testStore.get('lastLearn', null), now = last && all.find(c => c.sub === last.sub && c.no === last.no);
     app.innerHTML = `
       <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', tx('প্রতিদিন একটু পড়ো 📖', 'Read a little every day 📖'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('রিভিশন', 'Learn')}</span>
         <h1>${tx('📖 নোট', '📖 Chapter notes')}</h1><p>${tx('প্রতি অধ্যায়ের ম্যাপ, ছোট ছোট তথ্য আর শব্দকোষ। আগে পড়ো, তারপর অনুশীলন করো।', 'Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.')}</p></div></div>
         <div class="qb-hero-stats"><div><b>${all.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div><div><b>${sum('facts')}</b><span>${tx('তথ্য', 'quick facts')}</span></div><div><b>${sum('words')}</b><span>${tx('শব্দ', 'words')}</span></div></div></section>
-      ${me.role === 'teacher' ? '<p class="st-chips"><a class="st-chip" href="#/formulas">🧮 All formulas</a><a class="st-chip" href="#/cards">🃏 Cards</a></p>' : ''}
+      ${sub.bar}${me.role === 'teacher' ? '<p class="st-chips"><a class="st-chip" href="#/formulas">🧮 All formulas</a><a class="st-chip" href="#/cards">🃏 Cards</a></p>' : ''}
       ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>${tx('যেখানে থেমেছিলে', 'Continue reading')}</small><b>${tx('অধ্যায়', 'Chapter')} ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
       <div class="ln-hub">${all.map(c => `<a class="card ln-ch" style="${hueOf(c.no)}" href="${learnHref(c.sub, c.no)}">
           <span class="ln-ch-pic">${coverPic(c.sub, c.no, 'alt="" loading="lazy"')}<span class="ln-ch-no" aria-hidden="true">${c.no}</span></span>
@@ -2001,11 +2002,11 @@ Marks: 1, 2, 3, 4
     const teacher = me.role === 'teacher', bank = teacher ? `#/bank/${encodeURIComponent(subject)}/${ch}` : Student.setHref(subject, ch), want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
     if (want === 'formulas') { location.replace(formulaHref(subject, ch)); return; }   // links from before the formula page
     if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এই অধ্যায়ের নোট এখনো নেই।', 'There are no notes for this chapter yet.')}</p></div>`; return; }
-    const low = subject.toLowerCase(), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
+    const low = noteKey(subject), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
     const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
     const TABS = [...(info.read ? [['read', '📖', tx('পড়ো', 'Read')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : TABS[0][0], reading = null, hide = false;
-    testStore.set('lastLearn', { sub: subject, no: ch });
+    testStore.set('lastLearn', { sub: subject, no: ch }); testStore.set('subject', subject);   // the way back leads to this subject's chapters
     app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p>
       <div class="ln-page" style="${hueOf(ch)}">
       <section class="dash-hero ln-hero">${Cute.sparkles(6)}<div class="ln-hero-t"><div class="pip-row">${Cute.buddy('happy', tx('আগে পড়ো, তারপর অনুশীলন 📖', 'Read first, then practise 📖'), 64, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('নোট · অধ্যায়', 'Learn · Chapter')} ${ch}</span>
@@ -2050,17 +2051,17 @@ Marks: 1, 2, 3, 4
 
   // Formulas: one sheet for the whole book, by chapter or by search
   async function viewFormulas(subject, ch) {
-    const sub = NOTES[subject] ? subject : Object.keys(NOTES)[0], low = sub.toLowerCase();
+    const pick = noteSubjects(subject), sub = pick.cur, low = noteKey(sub), kept = 'lastFormula' + (sub === 'Physics' ? '' : ':' + low);
     const [sheet, index] = await Promise.all([noteFile(low + '-formulas'), noteFile(low + '-index')]);
     const nameOf = Object.fromEntries(index.map(c => [c.no, c.name])), total = index.reduce((x, c) => x + c.formulas, 0);
-    let at = ch === 'all' ? 'all' : hasNotes(sub, ch) ? +ch : testStore.get('lastFormula', index[0].no), find = '', hide = false;
-    const flat = t => String(t).normalize('NFC').toLowerCase().replace(/\\(frac|sqrt|left|right|text|quad|times|begin|end)|[\s${}\\_^,;()]/g, '');
+    let at = ch === 'all' ? 'all' : hasNotes(sub, ch) ? +ch : testStore.get(kept, index[0].no), find = '', hide = false;
+    const flat = t => String(t).normalize('NFC').toLowerCase().replace(/\\(frac|sqrt|left|right|text|quad|times|begin|end|aligned|operatorname)|[\s${}\\_^,;()&]/g, '');
     const bag = {}; index.forEach(c => { bag[c.no] = sheet[c.no].map(f => flat([f.name, f.tex, f.use || '', ...f.sym.flat()].join('|'))); });
     app.innerHTML = `
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', tx('তিনবার করে লেখো ✍️', 'Write each one three times ✍️'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(sub)}</span>
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('think', tx('তিনবার করে লেখো ✍️', 'Write each one three times ✍️'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${esc(subjectName(sub))}</span>
         <h1>${tx('🧮 সূত্র', '🧮 Formulas')}</h1><p>${tx('সব সূত্র এক জায়গায়: কোন অক্ষরের মানে কী, কখন লাগে।', 'Every formula in one place: what each letter means and when to use it.')}</p></div></div>
         <div class="qb-hero-stats"><div><b>${total}</b><span>${tx('সূত্র', 'formulas')}</span></div><div><b>${index.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div></div></section>
-      <section class="card fm-bar" id="fm-bar"><label class="fm-find"><span class="vh">${tx('সূত্র খোঁজো', 'Search all formulas')}</span><span class="fm-ic" aria-hidden="true">🔍</span><input type="search" id="fm-q" placeholder="${tx('খোঁজো', 'Search all chapters')}: বেগ, চাপ, F = ma…" autocomplete="off"></label>
+      ${pick.bar}<section class="card fm-bar" id="fm-bar"><label class="fm-find"><span class="vh">${tx('সূত্র খোঁজো', 'Search all formulas')}</span><span class="fm-ic" aria-hidden="true">🔍</span><input type="search" id="fm-q" placeholder="${tx('খোঁজো', 'Search all chapters')}: ${sub === 'Physics' ? 'বেগ, চাপ, F = ma…' : 'মধ্যমা, লগ, sin θ…'}" autocomplete="off"></label>
         <div class="fm-chs" id="fm-chs" role="group" aria-label="Chapter"><button type="button" data-v="all">${tx('সব', 'All')}</button>${index.map(c => `<button type="button" data-v="${c.no}" style="${hueOf(c.no)}" title="${esc(c.name)}" aria-label="Chapter ${c.no}: ${esc(c.name)}">${c.no}</button>`).join('')}</div></section>
       <div id="fm-body" aria-live="polite"></div>`;
     const body = $('#fm-body');
@@ -2082,7 +2083,7 @@ Marks: 1, 2, 3, 4
     };
     let wait; $('#fm-q').oninput = e => { clearTimeout(wait); wait = setTimeout(() => { if (!body.isConnected) return; find = e.target.value; show(); }, 180); };
     $$('#fm-chs button').forEach(b => b.onclick = () => {
-      at = b.dataset.v === 'all' ? 'all' : +b.dataset.v; find = ''; $('#fm-q').value = ''; clearTimeout(wait); testStore.set('lastFormula', at);
+      at = b.dataset.v === 'all' ? 'all' : +b.dataset.v; find = ''; $('#fm-q').value = ''; clearTimeout(wait); testStore.set(kept, at);
       history.replaceState(null, '', formulaHref(sub, at)); show();
       const top = $('#fm-bar').offsetTop - 70; if (scrollY > top) window.scrollTo(0, top);   // a reload or the back button returns to this chapter
     });
@@ -2704,8 +2705,8 @@ Marks: 1, 2, 3, 4
     const [it, saved, , words, sheets] = await Promise.all([
       fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, boards, schools, q0:parts->0->>q, q1:parts->1->>q').eq('qtype', 'cq').order('id')),
       teacher ? { local: false, rows: {} } : loadCards(), teacher ? null : loadToday(),
-      Promise.all(Object.keys(NOTES).map(sub => noteFile(sub.toLowerCase() + '-words').then(w => [sub, w]))).catch(() => []),
-      Promise.all(Object.keys(NOTES).map(sub => noteFile(sub.toLowerCase() + '-formulas').then(w => [sub, w]))).catch(() => [])]);
+      Promise.all(Object.keys(NOTES).map(sub => noteFile(noteKey(sub) + '-words').then(w => [sub, w]))).catch(() => []),
+      Promise.all(Object.keys(NOTES).map(sub => noteFile(noteKey(sub) + '-formulas').then(w => [sub, w]))).catch(() => [])]);
     if (it.error) throw it.error;
     const S = saved.rows, today = () => dayOf(Date.now()), chKey = c => c.subject + '/' + c.ch;
     const parts = [];

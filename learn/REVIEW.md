@@ -132,3 +132,15 @@ Book mistakes that the notes do not repeat:
 
 ## To check: how long an image stays in the eye (Chapter 9)
 The textbook (page 270) says 0.03 s, and the reading note uses that. Two bank answers use 0.1 s: SSC-PHY-09-MCQ-T050 (its options have no 0.03 s) and one CQ answer (SSC-PHY-09-CQ-069). A teacher should decide whether to change them.
+
+# Higher Math notes (chapters 1 to 14)
+
+Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same tool builds them: `python3 tools/build_learn.py`.
+
+- The Higher Math textbook was not available. The notes follow the topics of the question bank and the usual SSC syllabus. A teacher should compare the part numbers (1.1, 1.2 …) and the names of the theorems with the textbook.
+- The text, examples and drawings were made for this site. The pictures `samples/hm/n-*.png` are new; the others are the bank's own drawings.
+- The last part of every note, "পরীক্ষায় যেমন আসে", has longer worked problems in the style of the creative questions and a table of common mistakes.
+- Chapter 11 takes the corners of a triangle against the clock for the area formula. Taken the other way the answer is negative; the note says so.
+- Chapter 13 uses "সমগ্রতল" for the area of all faces. The slant height of a pyramid is measured to the middle of a side of the base.
+- Chapter 8 uses `cosec`, as the bank does.
+- Do not rename a formula or a word: a student's flashcard memory is kept by its name.
