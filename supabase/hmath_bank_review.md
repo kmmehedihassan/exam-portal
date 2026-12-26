@@ -124,3 +124,24 @@ Printed pages 83-136. The 2026 book has no chapter-wise part for these two chapt
 ## Please check
 
 - Hard to read in the scan: the board tags of Chapter 3 MCQ 27 (used: Jashore 2023, Barishal 2022) and MCQ 57-58 (used: Dhaka and Chattogram 2023).
+
+# Chapter 5 from the 2025 test paper book
+
+Printed pages 137-148. The 2026 book has no chapter-wise part for this chapter, and there are no short questions in the book.
+
+- MCQs: 42 printed, 41 added (T014-T054). MCQ 25 was already in the bank as T011 and only got the tag Jashore 2020.
+- CQs: 19 printed, 17 added (T001-T017). CQ 17 is the same as CQ 5, so it is kept once with both tags. CQ 4 (Dinajpur 2020) is already in Chapter 2.
+- All answers were worked out again. All 42 printed keys agree with ours. Seven drawings are our own.
+
+## Changes from the printed text
+
+- MCQ 5: the book says only "not a perfect square". A negative value would give no real root, so "positive" and "a, b, c rational" are added.
+- MCQ 14: a stray minus sign is printed before 9^(2x + 2); removed.
+- MCQ 6, 12, 16, 20: conditions such as "a is not 0" and "x > 0" added.
+- MCQ 32: an equation has no graph, so it now asks about y = x^2 - 4x + 4 and how many points it shares with the x-axis.
+- MCQ 34: the printed statements i, ii, iii are three different answers and only {2, 3} is right. It is now a plain four-option question.
+- MCQ 35 ii: "a > 0, a is not 1" added.
+- MCQ 37-42: questions that shared one stimulus now stand alone.
+- CQ 9 ক: "x, y > 0" added. CQ 16 খ: "a is not b" added, because the proof needs it.
+- CQ 11: the first function is called F(x), because the book uses f for two different functions.
+- CQ 14: the book prints the domain of g without 1/2; g is undefined at -1/2, so this is corrected.

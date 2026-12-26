@@ -48,7 +48,7 @@
     "Circles touching each other": "পরস্পর স্পর্শকারী বৃত্ত", "Circumcircle and nine-point circle": "পরিবৃত্ত ও নববিন্দু বৃত্ত", "Coin and dice together": "মুদ্রা ও ছক্কা একসাথে",
     "Coin tosses": "মুদ্রা নিক্ষেপ", "Constructing triangles": "ত্রিভুজ অঙ্কন", "Cylinder and cone": "বেলন ও কোণক", "Discriminant and nature of roots": "নিশ্চায়ক ও মূলের প্রকৃতি",
     "Distance, slope and equation of a line": "দূরত্ব, ঢাল ও সরলরেখার সমীকরণ", "Dividing a line segment": "রেখাংশের বিভক্তি", "Domain and range of a function": "ফাংশনের ডোমেন ও রেঞ্জ",
-    "Domain, onto functions and graphs": "ডোমেন, সার্বিক ফাংশন ও লেখচিত্র", "Drawing balls without replacement": "ফেরত না দিয়ে বল তোলা", "Equations with square roots": "বর্গমূলযুক্ত সমীকরণ",
+    "Domain, onto functions and graphs": "ডোমেন, সার্বিক ফাংশন ও লেখচিত্র", "Drawing balls without replacement": "ফেরত না দিয়ে বল তোলা", "Equations with square roots": "বর্গমূলযুক্ত সমীকরণ", "Systems of equations": "সমীকরণ জোট", "Graphs of equations": "সমীকরণের লেখচিত্র",
     "Exponential and logarithmic functions": "সূচকীয় ও লগারিদমীয় ফাংশন", "Exponential equations": "সূচক সমীকরণ", "Factors, identities and partial fractions": "উৎপাদক, অভেদ ও আংশিক ভগ্নাংশ",
     "Finding a coefficient or term": "সহগ বা পদ নির্ণয়", "Finding an angle from a ratio": "অনুপাত থেকে কোণ নির্ণয়", "Homogeneous, symmetric and cyclic expressions": "সমমাত্রিক, প্রতিসম ও চক্রক্রমিক রাশি",
     "Identities and trigonometric equations": "ত্রিকোণমিতিক অভেদ ও সমীকরণ", "Indices": "সূচক", "Indices, exponential and logarithmic functions": "সূচক, সূচকীয় ও লগারিদমীয় ফাংশন",
