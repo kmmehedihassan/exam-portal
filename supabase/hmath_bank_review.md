@@ -337,3 +337,30 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 ## Please check
 
 - The scan is blurry at some board names. Best reading: MCQ 14 Dinajpur 2020, MCQ 15 Dinajpur 2024, MCQs 51-52 Mymensingh 2020 and Dinajpur 2020. MCQ 15 is the least sure.
+
+# Chapter 14 from the 2025 and 2026 test paper books
+
+- MCQs: 113 added (T015-T127). Thirteen of the printed MCQs were already in the bank (T002-T014), so they only got the new tags or the year 2026.
+- Short questions: 48 added (2026 book; numbers 11 and 48 are the same question). The 2025 book has none.
+- CQs: 171 added (T010-T180). CQs with the same three parts are kept once with all their tags. The nine 2025 board CQs were already in (T001-T009).
+- New topics: probability of journeys, ideas of probability, throwing two dice, probability from data.
+- All answers were worked out again. All the pictures are our own drawings.
+- CQs that the books only offer as a website download (2025: 113-144, 2026: 120-157) are not included.
+
+## Changes from the printed text
+
+- 2025 MCQ 34: the key says 16/49. The question is now clearly "without putting back", as in the book's own working, so the answer is 2/7.
+- 2026 MCQ 95: the key in the book is wrong. The right answer is 11/20.
+- 2025 MCQ 51: reworded so that the first ticket drawn is not the buyer's. Then the answer is 15/569, as in the key.
+- 2025 MCQ 54: the option 8 is changed to 1/8.
+- 2026 short question 7: reworded to "the first is red or blue and the second is pink" (11/36).
+- 2025 CQ 52 গ: three balls of different colours in any order is 5/22. The book has 5/132, which is for one order only.
+- 2026 CQ 118: the book gives three ways to travel with probabilities that add up to more than 1. Only the launch (4/9) is kept.
+- 2026 CQ 32 খ: "at least once" added.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- The scan is blurry at the board name of 2025 MCQ 25, so it has no tag. The school of 2025 MCQ 34 (Barishal Zilla School) is the best reading.
+- 2025 CQs 107 and 108 are practice sets of the Jashore board, so they have no board tag.
+- Some CQs differ in one small thing only (for example 2026 CQs 10 and 42: 6 or 5 on the die; 84 and 109: fruits or balls). They are kept as separate questions.

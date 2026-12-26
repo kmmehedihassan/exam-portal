@@ -57,7 +57,7 @@
     "Melting and fitting solids": "ঘনবস্তু গলানো ও আবদ্ধ করা", "Melting one solid into another": "গলিয়ে নতুন ঘনবস্তু তৈরি", "Number line": "সংখ্যারেখা",
     "Number of terms and coefficients": "পদসংখ্যা ও সহগ", "Power sets and set products": "শক্তি সেট ও সেটের গুণজ", "One-one, onto and inverse functions": "এক-এক, সার্বিক ও বিপরীত ফাংশন", "Orthogonal projection": "লম্ব অভিক্ষেপ",
     "Partial fractions": "আংশিক ভগ্নাংশ", "Polynomials": "বহুপদী", "Position vectors": "অবস্থান ভেক্টর",
-    "Prism and pyramid": "প্রিজম ও পিরামিড", "Probability of a single event": "একক ঘটনার সম্ভাবনা", "Probability tree and mixed problems": "সম্ভাবনা বৃক্ষ ও মিশ্র সমস্যা",
+    "Prism and pyramid": "প্রিজম ও পিরামিড", "Probability of a single event": "একক ঘটনার সম্ভাবনা", "Probability of journeys": "ভ্রমণের সম্ভাবনা", "Ideas of probability": "সম্ভাবনার মৌলিক ধারণা", "Throwing two dice": "দুইটি ছক্কা নিক্ষেপ", "Probability from data": "তথ্য থেকে সম্ভাবনা", "Probability tree and mixed problems": "সম্ভাবনা বৃক্ষ ও মিশ্র সমস্যা",
     "Ptolemy's theorem and cyclic quadrilaterals": "টলেমির উপপাদ্য ও বৃত্তস্থ চতুর্ভুজ", "Pythagoras and its extensions": "পিথাগোরাস ও তার বিস্তৃতি", "Quadrants and general angles": "চতুর্ভাগ ও সাধারণ কোণ",
     "Area and collinear points": "ক্ষেত্রফল ও সমরেখ বিন্দু", "Quadrilaterals on the coordinate plane": "স্থানাঙ্কে চতুর্ভুজ", "Ratios of negative and large angles": "ঋণাত্মক ও বড় কোণের অনুপাত", "Relations and their graphs": "অন্বয় ও লেখচিত্র",
     "Recurring decimals": "আবৃত্ত দশমিক", "Remainder and factor theorem": "ভাগশেষ ও উৎপাদক উপপাদ্য", "Sequences and their terms": "অনুক্রম ও পদ", "Word problems with inequalities": "অসমতার বাস্তব সমস্যা", "Sets and Venn diagrams": "সেট ও ভেনচিত্র",
