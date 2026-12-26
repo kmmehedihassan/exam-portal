@@ -286,3 +286,30 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 ## Please check
 
 - The 2025 scan is blurry at the board or year of MCQs 7, 17, 19, 22, 23, 45, 47, 50, 54, 58, 62, 77 and 78, and at the school of MCQs 6 and 10. These have no tag from that print. MCQs 9 (Barishal 2022) and 53 (Rajshahi 2023) are the best reading.
+
+# Chapter 12 from the 2025 and 2026 test paper books
+
+- MCQs: 64 added (T014-T077). Questions printed in both books are kept once with all their tags. Those already in the bank only got the book years and, for T002, T005 and T007, one more board tag (T002 also one school).
+- Short questions: 42 added (SQ-T001 to SQ-T042).
+- CQs: 116 added (T003-T118). CQs with the same three parts are kept once with all their tags. T001 and T002 were already in the bank and only got the year 2026.
+- CQs that mix vectors with coordinate geometry are under a new topic, "Vectors with coordinate geometry".
+- All answers were worked out again. All the pictures are our own drawings.
+
+## Changes from the printed text
+
+- 2026 MCQs 13, 14, 45, 48 and 58 (2025 MCQ 39 is the same as 48): two printed options were the same or both right, so an option is changed.
+- 2026 MCQ 26: "C is on AB" added.
+- 2025 MCQ 34: the book calls the zero vector a scalar and marks all three statements right. The right answer is i and ii.
+- 2026 short question 10: the book gives 2(DF - DE). The right answer is ½(DF - DE).
+- 2026 CQ 4: "the vertices are taken anticlockwise" added.
+- 2026 CQ 37: BC is a misprint for AC.
+- 2026 CQ 74: the letter P in the coordinates is written as p.
+- 2026 CQ 89: two points that are never used, A(1, 1) and C(4, 8), left out.
+- 2025 CQ 25: XY = ½YZ is a misprint for MN = ½YZ.
+- 2025 CQ 64 ক: medians of 4, 5 and 6 are impossible in a right triangle. They are changed to 5, 2√13 and √73, so the hypotenuse is 10.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- The scan is blurry at the board name of 2025 MCQ 6, so it has no tag from that print.
+- The set name in the tag of 2025 CQ 69 (Jashore board) is the best reading.

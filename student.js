@@ -64,7 +64,7 @@
     "Solids made by rotation": "ঘূর্ণনে উৎপন্ন ঘনবস্তু", "Solids with vector proofs": "ঘনবস্তু ও ভেক্টর প্রমাণ", "Solving inequalities": "অসমতার সমাধান",
     "Solving quadratic equations": "দ্বিঘাত সমীকরণের সমাধান", "Sphere": "গোলক", "Straight lines and triangles": "সরলরেখা ও ত্রিভুজ",
     "Sum of special series": "বিশেষ ধারার সমষ্টি", "Sum to infinity": "অসীমতক সমষ্টি", "Tangents and constructing circles": "স্পর্শক ও বৃত্ত অঙ্কন", "Terms of a geometric series": "গুণোত্তর ধারার পদ",
-    "Trigonometric ratios and identities": "ত্রিকোণমিতিক অনুপাত ও অভেদ", "Types of vectors": "ভেক্টরের প্রকারভেদ", "Vector proofs and position vectors": "ভেক্টর প্রমাণ ও অবস্থান ভেক্টর",
+    "Trigonometric ratios and identities": "ত্রিকোণমিতিক অনুপাত ও অভেদ", "Types of vectors": "ভেক্টরের প্রকারভেদ", "Vectors with coordinate geometry": "ভেক্টর ও স্থানাঙ্ক জ্যামিতি", "Vector proofs and position vectors": "ভেক্টর প্রমাণ ও অবস্থান ভেক্টর",
     "Vector proofs in geometry": "জ্যামিতিতে ভেক্টর প্রমাণ",
   };
   const topicName = t => TOPIC[t] || t;
