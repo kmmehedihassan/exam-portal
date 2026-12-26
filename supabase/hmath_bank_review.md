@@ -145,3 +145,31 @@ Printed pages 137-148. The 2026 book has no chapter-wise part for this chapter, 
 - CQ 9 ক: "x, y > 0" added. CQ 16 খ: "a is not b" added, because the proof needs it.
 - CQ 11: the first function is called F(x), because the book uses f for two different functions.
 - CQ 14: the book prints the domain of g without 1/2; g is undefined at -1/2, so this is corrected.
+
+# Chapters 6 and 7 from the 2025 and 2026 test paper books
+
+Chapter 6 is only in the 2025 book. Chapter 7 is in both.
+
+- Chapter 6 MCQs: 35 printed, 32 added (T009-T040). 11 = 6 and 27 = 13 are merged. MCQ 3 is the bank's T002 with other letters, so T002 only got its tags. MCQ 10 is also printed in the 2026 book (Chapter 7, MCQ 25), so it is kept once with all its tags.
+- Chapter 6 CQs: 5 printed, 5 added (T001-T005).
+- Chapter 7 MCQs: 68 printed in 2025 and 72 in 2026, 97 added (T014-T110). Nine that were already in the bank only got new tags and years: T002-T006, T008, T009, T012, T013.
+- Chapter 7 short questions: 55 printed in 2026, 54 added (T001-T054). No. 34 is left out, because its numbers cannot be read in the scan.
+- Chapter 7 CQs: 49 printed in 2025 and 46 in 2026, 72 added (T006-T077). CQs with the same three parts are kept once with all their tags. T002 and T005 only got the year 2026.
+- CQ 47-61 of the 2026 book are only web links, so they are not included.
+- All answers were worked out again, and the nine new drawings are our own.
+
+## Changes from the printed text
+
+- Chapter 6 CQ 2 খ: the book gives x = 1 and x = -1, but the question says x is not 1. Our answer is x = -1 only.
+- Chapter 7 CQ 16 of 2025 (T021): x = 2/3 makes the first term undefined, so it is left out of the condition.
+- Chapter 7 CQ 35 of 2026: "(6x - 4x)" is a misprint of "(6x - 4)", so it is the same as T021 and only its tag is added.
+- Chapter 7 CQ 33 গ of 2025 (T037): the fraction reduces to (a - 1)/(a^2 + 1) first.
+- Chapter 7 MCQ 38 of 2025 (T050): two printed options are equal (11/9 and 1 2/9). The third option is now 1 4/9, as in the 2026 book.
+- Chapter 7 short question 17: 24 + x + 600 allows x = 120 and x = -120. The book gives only 120; both are shown.
+- Chapter 7 short question 20: a stray minus sign before 0 is removed.
+- Chapter 7 short question 41: the series 2 + 4 + 8 + ... has no sum to infinity, so the answer says this and gives the sum of n terms.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- Short questions 33, 35-39 and 55 of the 2026 book: the school names are cut off or cannot be read, so these have no school tag.
