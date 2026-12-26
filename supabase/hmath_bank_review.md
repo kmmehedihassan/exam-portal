@@ -59,7 +59,7 @@ Chapter-wise part, printed pages 29-42. The 2026 book has no Chapter 1 (its chap
 
 # Chapter 2 from the 2025 and 2026 test paper books: MCQs and short questions
 
-Printed pages: 2026 book 25-36, 2025 book MCQ part after the CQs. The CQs of both books are not added yet.
+Printed pages: 2026 book 25-36, 2025 book MCQ part after the CQs. The CQs are in the next section.
 
 - MCQs: 153 printed (89 + 64). 103 added (T018-T120). 14 questions were already in the bank (T001, T003-T011, T013, T015-T017) and only got the missing tags. The rest are the same question printed in both books, or twice in one book; each is kept once with all its board and school tags.
 - Short questions: 69 printed, only in the 2026 book. 68 added (SQ-T001-T068). Questions 16 and 44 are the same question with a different letter, so they are kept once with both schools.
@@ -75,6 +75,26 @@ Printed pages: 2026 book 25-36, 2025 book MCQ part after the CQs. The CQs of bot
 - 2025 MCQ 4: "m is not 0" added. 2025 MCQ 14: "polynomial in x" added.
 - Short question 48: the printed solution calls the expression a polynomial. It has negative powers, so our answer calls it only an expression.
 - Short question 53: the printed solution shows one case only. Our answer also says why the other two cases work.
+
+# Chapter 2 from the 2025 and 2026 test paper books: CQs
+
+- 188 CQs printed (99 in the 2026 book, 89 in the 2025 book). 152 added (T008-T159). The first seven of the 2026 book are the 2025 board papers, already in the bank as T001-T007. The rest are printed twice, so each is kept once with all its board and school tags.
+- Only identical CQs are merged. If one part differs, both are kept (for example Rajshahi 2020 and Chattogram 2020 differ only in part ক).
+- All answers were worked out again and checked by computer algebra. The web-link CQs after these are not included.
+- Four new drawings of our own: a Venn diagram, two half circles and a parabola.
+
+## Changes from the printed text
+
+- Jashore, Dhaka and other CQs of the type "1/x^3 + 1/y^3 + 1/z^3 = 3/(xyz)": where the book says "and" between the two results, it should be "or" (2026 CQ 20, 28, 93; 2025 CQ 17, 24, 45). Written as "or".
+- 2026 CQ 83 খ: the book proves only a = 2b = 3c. The condition "2ab + 6bc + 3ca is not 0" is added. 2025 CQ 67 খ: the other case is added with "or".
+- 2026 CQ 89 গ: printed 2x^3 + x^3 - x; written as 2x^3 + x^2 - x.
+- 2026 CQ 74 ক: "P(a, b, c) = 0" removed, because the part only asks whether P is cyclic and symmetric. 2026 CQ 68 ক: "or symmetric" is now "and symmetric" (it is both).
+- 2025 CQ 3 গ: the question has x^2 + 2, but the printed solution uses x^2 + 4. We solved the question as printed: 2/(x - 1) - 2x/(x^2 + 2).
+- 2025 CQ 33 খ and 58 গ: the book says the inverse is not one-one. The domain of the inverse is x >= 0 (the range of the first function), and there it is one-one. Our answer says this and also shows what happens without that condition.
+- 2025 CQ 39: "p is not 0" removed, because part গ takes p = q = 0.
+- 2025 CQ 41 ক: the range is now stated for that part only. 2025 CQ 45 ক: x^x - a^x corrected to x^n - a^n. 2025 CQ 47 and 69 খ: the second polynomial is now called h(x).
+- 2025 CQ 53: "F : R to R" removed, because the function is not defined on all of R.
+- 2025 CQ 71 ক: the set in the question is Russell's paradox, so the part now asks whether it can be listed and why.
 
 # Chapters 3 and 4 from the 2025 test paper book
 
