@@ -313,3 +313,27 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 
 - The scan is blurry at the board name of 2025 MCQ 6, so it has no tag from that print.
 - The set name in the tag of 2025 CQ 69 (Jashore board) is the best reading.
+
+# Chapter 13 from the 2025 test paper book
+
+- The 2026 book has no Chapter 13. The 2025 book has no short questions for it.
+- MCQs: 57 added (T018-T074). MCQ 25 was already in the bank as T013, so it only got the tag Dinajpur 2024.
+- CQs: 63 added (T006-T068). CQs with the same three parts are kept once with all their tags.
+- 2025 CQ 21 is the same as SSC-HM-12-CQ-T052, so that one got the tag Barishal 2019 instead. Run `bank_ssc_hmath_ch12.sql` again too.
+- New topics: cube and cuboid, capsule and combined solids, solids with coordinate geometry, solids with geometry proofs and constructions, tents, cones and other solids.
+- All answers were worked out again. All the pictures are our own drawings.
+
+## Changes from the printed text
+
+- CQ 1 গ: the radius is QR = 6, so the surface is 301.59. The book has 452.39.
+- CQ 39 গ: printed as ½(BC - DE). For the midpoints of the two slanting sides it is ½(BC + DE).
+- CQ 27 খ: the book rounds 44/π to 14 and gets 10457.93. The bank has 10470.60.
+- CQ 44: the book rounds in the same way. The bank has 1308.82 and 4158.29.
+- CQ 9 গ: 92.62 (book 91.95). CQ 34 গ: 257697.08 taka (book 257709.38). CQ 36 গ: 505.98 (book 506.7).
+- MCQs 53-54: a regular tetrahedron with edge 2 cannot have height 2/√3, so it is written as a pyramid on an equilateral triangle. The volume is 2/3; the key in the book is wrong.
+- MCQ 32: the printed option 108.90 is changed to 108.91.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- The scan is blurry at some board names. Best reading: MCQ 14 Dinajpur 2020, MCQ 15 Dinajpur 2024, MCQs 51-52 Mymensingh 2020 and Dinajpur 2020. MCQ 15 is the least sure.
