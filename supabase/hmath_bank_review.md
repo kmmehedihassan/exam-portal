@@ -173,3 +173,33 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 ## Please check
 
 - Short questions 33, 35-39 and 55 of the 2026 book: the school names are cut off or cannot be read, so these have no school tag.
+
+# Chapter 8 from the 2025 and 2026 test paper books
+
+- MCQs: 85 printed in 2025 and 98 in 2026, 144 added (T029-T172). Questions printed in both books are kept once with all their tags. Ten that were already in the bank only got the year 2026: T004, T007, T010, T016, T017, T018, T020, T023, T024, T027.
+- Short questions: 78 printed in 2026, 77 added (T001-T077). No. 16 asks only for tan A of No. 6, so it is merged with it and its school tag is kept.
+- CQs: 193 added (T010-T202). CQs with the same three parts are kept once with all their tags. T001-T009 only got the year 2026.
+- All answers were worked out again, and the 42 new drawings are our own.
+
+## Changes from the printed text
+
+- 2025 CQ 8 খ (Jashore 2024): "x sin θ - y sin θ" is a misprint of "x sin θ - y cos θ".
+- 2025 CQ 20 খ (Mymensingh 2022): the two books print different limits. Ours is 0 < α < π/2.
+- 2025 CQ 51 খ: the "±" is not needed and is removed.
+- 2025 CQ 114 গ: a and b are not given in print; a = 1 and b = -1 are added, which leads to the book's equation.
+- 2025 CQ 116 গ and 2026 CQ 80 গ: no angle fits the given limits, and the answers say so.
+- 2025 CQ 119: the wheel turns 43065 times (the book rounds to 43066).
+- 2026 CQ 42 খ: the sign of the product is corrected.
+- 2026 CQ 80 খ: "D is an acute angle" added.
+- 2025 MCQ 58 and 2026 MCQ 49: a second root (cos θ = 2/3, sin θ = 2/3) is also valid but is not an option, so they now ask for "one value of θ".
+- 2025 MCQ 60: the sides AB = √3 and AC = 1 are shown in the drawing, because the statements need the size of the circle.
+- 2026 MCQ 84 ii: the printed cube roots are a misprint of square roots; the statement is false either way.
+- Conditions such as "θ is an acute angle" are added to MCQs and short questions that need them for a single answer.
+- Short question 48: the printed figure does not fix the sign of the angle. It is now the angle from OX to OP in a rectangle, which gives the book's answer 17/13.
+- Short question 55: cos α = √3/2 is impossible for π/2 < α < π, and the answer says so.
+- Short question 72: "smallest positive integer" added, because n has many values.
+- MCQs that shared one stimulus now stand alone.
+
+## Please check
+
+- Short questions 18, 19, 20, 60, 70, 71 and 72 of the 2026 book have no board or school name in print, so they have no tag.
