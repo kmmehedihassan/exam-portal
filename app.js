@@ -1950,7 +1950,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '15';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '16';
   const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
   const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
@@ -1961,8 +1961,11 @@ Marks: 1, 2, 3, 4
     return `<li><span class="ln-node"><b>${renderRich(m ? m[1] : text, true)}</b>${m ? `<small>${renderRich(m[2], true)}</small>` : ''}</span>${kids.length ? `<ul>${kids.map(mapNode).join('')}</ul>` : ''}</li>`;
   };
   // the body of one formula: the formula itself, what its letters mean, and when to use it. Also the back of a formula card.
-  const formulaBody = f => `<div class="ln-tex">${renderRich('$$' + f.tex + '$$', true)}</div>
+  const formulaBody = f => `<div class="ln-tex">${renderRich('$$' + f.tex.split('\\\\&').reduce((x, l, i, all) => x + (/frac/.test(all[i - 1]) ? '\\\\[.9em]&' : '\\\\&') + l) + '$$', true)}</div>
         <dl class="ln-sym">${f.sym.map(([a, b]) => `<div><dt>${renderRich(a.includes('_') && !a.includes('$') ? `$${a}$` : a, true)}</dt><dd>${renderRich(b, true)}</dd></div>`).join('')}</dl>${f.use ? `<p class="ln-use"><span aria-hidden="true">💡</span> <span>${renderRich(f.use, true)}</span></p>` : ''}`;
+  // a formula a little wider than its card gets smaller letters instead of a sideways scroll
+  const fitTex = root => $$('.ln-tex', root).map(e => [e, $('.katex-display', e)]).filter(([, d]) => d && d.scrollWidth > d.clientWidth + 1)
+    .map(([e, d]) => [e, parseFloat(getComputedStyle(e).fontSize) * Math.max(.68, d.clientWidth / d.scrollWidth * .97)]).forEach(([e, px]) => { e.style.fontSize = px + 'px'; });
   const formulaHref = (subject, ch) => `#/formulas/${encodeURIComponent(subject)}/${ch}`;
   const cardsHref = (subject, ch, kind) => `#/cards?${ch ? `ch=${encodeURIComponent(subject + '/' + ch)}&` : ''}kind=${kind}`;
   const press = (sel, val) => $$(sel).forEach(b => { const on = b.dataset.v === String(val); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
@@ -2080,19 +2083,31 @@ Marks: 1, 2, 3, 4
     const body = $('#fm-body');
     const cards = (no, L) => `<div class="ln-forms" style="${hueOf(no)}">${L.map(f => `<section class="card ln-form"><h3><span class="ln-fno" aria-hidden="true">${+f.id.split(':')[1] + 1}</span> <span>${renderRich(f.name, true)}</span></h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">${tx('সূত্র দেখো', 'Show formula')}</button>` : formulaBody(f)}</section>`).join('')}</div>`;
     const list = no => sheet[no].map((f, i) => ({ ...f, id: no + ':' + i }));
+    // the topics of one chapter: the main formulas, the ones for sums, then the headings written in the notes
+    const topics = no => { const m = new Map(); list(no).forEach(f => { const g = f.g || (f.use ? tx('অঙ্কে লাগে', 'Used in sums') : tx('মূল সূত্র', 'Main formulas')); m.has(g) ? m.get(g).push(f) : m.set(g, [f]); }); return [...m]; };
+    let turn = 0;   // a long list is drawn piece by piece, so the page opens at once
     const show = () => {
+      const mine = ++turn;
       const want = flat(find), hits = want ? index.map(c => [c.no, list(c.no).filter((f, i) => bag[c.no][i].includes(want))]).filter(x => x[1].length) : null, n = hits && hits.reduce((x, h) => x + h[1].length, 0);
       press('#fm-chs button', hits ? '' : at);
       const row = $('#fm-chs'), cur = $('#fm-chs .active'); if (cur) row.scrollLeft = cur.offsetLeft - row.clientWidth / 2 + cur.clientWidth / 2;   // phones show one scrolling row
       const chosen = hits || at === 'all' ? null : at;
       const head = hits ? `<div><h2>${n ? tx(`${n}টি সূত্র পাওয়া গেছে`, `${n} formula${n > 1 ? 's' : ''} found`) : tx('সূত্র পাওয়া যায়নি', 'No formula found')}</h2><p class="muted sm">${n ? tx('সব অধ্যায় থেকে।', 'From all chapters.') : tx('ছোট শব্দ বা একটি অক্ষর দিয়ে খোঁজো।', 'Try a shorter word, or one letter of the formula.')}</p></div>`
         : `<div><h2>${chosen ? `${tx('অধ্যায়', 'Chapter')} ${chosen}: ${esc(nameOf[chosen])}` : tx('সব অধ্যায়', 'All chapters')}</h2><p class="muted sm">${chosen ? sheet[chosen].length : total} ${tx('টি সূত্র', 'formulas')}</p></div>`;
-      const groups = hits || (chosen ? [[chosen, list(chosen)]] : index.map(c => [c.no, list(c.no)]));
+      const parts = chosen ? topics(chosen) : [];
+      const pieces = chosen ? parts.map(([g, L], i) => [`<h3 class="ln-fh fm-tp" id="fm-t${i}" tabindex="-1" style="${hueOf(chosen)}">${renderRich(g, true)} <small class="muted">${L.length}</small></h3>`, chosen, L])
+        : (hits || index.map(c => [c.no, list(c.no)])).map(([no, L]) => [`<h3 class="ln-fh" style="${hueOf(no)}"><span class="ln-fno" aria-hidden="true">${no}</span> ${esc(nameOf[no])} <small class="muted">${L.length}</small></h3>`, no, L]);
       body.innerHTML = `<div class="fm-head">${head}${hits && !n ? '' : `<div class="ln-go"><button type="button" class="btn sm" id="fm-hide" aria-pressed="${hide}">${hide ? tx('👁 সূত্র দেখাও', '👁 Show formulas') : tx('🙈 সূত্র লুকিয়ে নিজেকে যাচাই করো', '🙈 Hide formulas and test yourself')}</button>${hits ? '' : `<a class="btn sm primary" href="${cardsHref(sub, chosen, 3)}">🃏 ${tx('সূত্রের কার্ড', 'Formula cards')}</a>`}</div>`}</div>
-        ${groups.map(([no, L]) => `${chosen ? '' : `<h3 class="ln-fh" style="${hueOf(no)}"><span class="ln-fno" aria-hidden="true">${no}</span> ${esc(nameOf[no])} <small class="muted">${L.length}</small></h3>`}${cards(no, L)}`).join('')}
+        ${parts.length > 2 ? `<nav class="fm-jump" style="${hueOf(chosen)}" aria-label="${tx('বিষয়', 'Topics')}">${parts.map(([g, L], i) => `<button type="button" data-i="${i}">${renderRich(g, true)} <b>${L.length}</b></button>`).join('')}</nav>` : ''}
+        <div id="fm-list"></div>
         ${chosen ? `<div class="ln-pn"><a class="btn ghost" href="${learnHref(sub, chosen)}">📖 ${tx('নোট', 'Chapter notes')}</a><a class="btn ghost" href="${me.role === 'teacher' ? `#/bank/${encodeURIComponent(sub)}/${chosen}` : Student.setHref(sub, chosen)}">${tx('এই অধ্যায় অনুশীলন করো', 'Practise this chapter')} →</a></div>` : ''}`;
       if ($('#fm-hide')) $('#fm-hide').onclick = () => { hide = !hide; show(); $('#fm-hide').focus({ preventScroll: true }); };
-      $$('.fm-show').forEach(b => b.onclick = () => { const [no, i] = b.dataset.f.split(':'), x = document.createElement('div'); x.tabIndex = -1; x.className = 'fm-open'; x.innerHTML = formulaBody(sheet[no][i]); b.replaceWith(x); x.focus({ preventScroll: true }); });
+      const box = $('#fm-list'), add = () => { const [h, no, L] = pieces.shift(); box.insertAdjacentHTML('beforeend', h + cards(no, L)); fitTex(box.lastElementChild); };
+      box.onclick = e => { const b = e.target.closest('.fm-show'); if (!b) return; const [no, i] = b.dataset.f.split(':'), x = document.createElement('div'); x.tabIndex = -1; x.className = 'fm-open'; x.innerHTML = formulaBody(sheet[no][i]); b.replaceWith(x); fitTex(x); x.focus({ preventScroll: true }); };
+      const more = () => { if (mine !== turn || !box.isConnected || !pieces.length) return; add(); setTimeout(more, 16); };
+      if (pieces.length) { add(); setTimeout(more, 30); }
+      if (document.fonts) document.fonts.ready.then(() => box.isConnected && fitTex(box));   // measure again once the maths font is here
+      $$('.fm-jump button').forEach(b => b.onclick = () => { while (pieces.length) add(); const h = $('#fm-t' + b.dataset.i); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
     };
     let wait; $('#fm-q').oninput = e => { clearTimeout(wait); wait = setTimeout(() => { if (!body.isConnected) return; find = e.target.value; show(); }, 180); };
     $$('#fm-chs button').forEach(b => b.onclick = () => {
@@ -2836,7 +2851,7 @@ Marks: 1, 2, 3, 4
           <div class="fc-btns">${open && teacher ? '<button type="button" class="btn primary lg" id="fc-yes">Next card →</button>' : open ? `<button type="button" class="btn lg qb-no" id="fc-no">↺ ${tx('পারিনি', 'Again')}</button><button type="button" class="btn lg qb-yes" id="fc-yes">✓ ${tx('পেরেছি', 'Knew it')}</button>`
             : `<button type="button" class="btn primary lg" id="fc-flip">${tx('উত্তর দেখো', 'Flip the card')}</button>`}</div>
           <p class="center muted sm fc-keys">${tx('কিবোর্ড: <b>Space</b> উত্তর, <b>1</b> পারিনি, <b>2</b> পেরেছি', `Keyboard: <b>Space</b> flips, ${teacher ? 'then goes to the next card' : '<b>1</b> Again, <b>2</b> Knew it'}`)}</p></div>`;
-        if (!open) window.scrollTo(0, 0);
+        if (!open) window.scrollTo(0, 0); else fitTex(app);
         $('#fc-q').focus({ preventScroll: true });
         $('#fc-end').onclick = () => { stop(); done || missed.size ? finish() : setup(); };
         if (open) { if (!teacher) $('#fc-no').onclick = () => answer(false); $('#fc-yes').onclick = () => answer(true); }

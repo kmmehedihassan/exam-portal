@@ -94,6 +94,67 @@ $\sin$ ও $\cos$ এর যোগফলের বর্গ | \begin{aligned}&(\
 সাইন ও কোসাইনের সীমা | \begin{aligned}&-1 ≤ \sin θ ≤ 1\\&-1 ≤ \cos θ ≤ 1\end{aligned} | $θ$ = যেকোনো কোণ | অসম্ভব মূল বাদ দিতে
 পূরক কোণ | \begin{aligned}&\sin\left(\frac{π}{2} - θ\right) = \cos θ\\&\tan\left(\frac{π}{2} - θ\right) = \cot θ\end{aligned} | $θ$ = যেকোনো কোণ | দুই কোণের যোগফল $90^\circ$ হলে
 বৃত্তপথে গড় বেগ | v = \frac{rθ}{t} | $r$ = ব্যাসার্ধ; $θ$ = কোণ (রেডিয়ানে); $t$ = সময় | বৃত্তাকার পথে দৌড় বা সাইকেলের অঙ্কে
+== কোণের একক
+ডিগ্রি, মিনিট, সেকেন্ড | \begin{aligned}&1^\circ = 60',\ \ 1' = 60''\\&1^\circ = 3600''\end{aligned} | $1'$ = এক মিনিট; $1''$ = এক সেকেন্ড | ষাটমূলক পদ্ধতির হিসাবে
+মিনিট ও সেকেন্ড ডিগ্রিতে | \begin{aligned}&D^\circ M' S''\\&= \left(D + \frac{M}{60} + \frac{S}{3600}\right)^\circ\end{aligned} | $D, M, S$ = ডিগ্রি, মিনিট, সেকেন্ড | রেডিয়ানে নেওয়ার আগে এক এককে আনতে
+এক ডিগ্রি ও এক রেডিয়ান | \begin{aligned}&1^\circ = \left(\frac{π}{180}\right)^c ≈ 0.01745^c\\&1^c = \left(\frac{180}{π}\right)^\circ ≈ 57.296^\circ\end{aligned} | $c$ = রেডিয়ানের চিহ্ন | এক একক থেকে অন্য এককে
+রেডিয়ান ও সমকোণ | 1^c = \frac{2}{π} × 90^\circ | $π$ = 3.1416 প্রায় | রেডিয়ান ধ্রুব কোণ, এই প্রমাণে
+কেন্দ্রস্থ কোণ | θ = \frac{s}{r} | $s$ = চাপ; $r$ = ব্যাসার্ধ; $θ$ = কোণ (রেডিয়ানে) | চাপ ও ব্যাসার্ধ দেওয়া থাকলে
+বৃত্তের পরিধি | C = 2πr | $r$ = ব্যাসার্ধ | পরিধি ও ব্যাসের অনুপাত সব বৃত্তে $π$
+ত্রিভুজের কোণ রেডিয়ানে | A + B + C = π | $A, B, C$ = তিন কোণ | কোণের অনুপাত দেওয়া থাকলে
+চাকা কতবার ঘুরবে | N = \frac{s}{2πr} | $s$ = দূরত্ব; $r$ = চাকার ব্যাসার্ধ | দূরত্ব দেওয়া, ঘোরার সংখ্যা চাইলে
+চাকার গতিবেগ | v = \frac{2πrN}{t} | $N$ = $t$ সময়ে ঘোরার সংখ্যা; $r$ = ব্যাসার্ধ | প্রতি সেকেন্ডে কতবার ঘোরে বলা থাকলে
+সুষম বহুভুজের এক কোণ | θ = \frac{(n - 2)π}{n} | $n$ = বাহুর সংখ্যা | বহুভুজের কোণ রেডিয়ানে চাইলে
+== ছয়টি অনুপাত
+ত্রিভুজের বাহু থেকে ছয় অনুপাত | \begin{aligned}&\sin θ = \frac{p}{h},\ \operatorname{cosec} θ = \frac{h}{p}\\&\cos θ = \frac{b}{h},\ \sec θ = \frac{h}{b}\\&\tan θ = \frac{p}{b},\ \cot θ = \frac{b}{p}\end{aligned} | $p$ = লম্ব; $b$ = ভূমি; $h$ = অতিভুজ | সমকোণী ত্রিভুজ থাকলে
+স্থানাঙ্ক থেকে বাকি চার অনুপাত | \begin{aligned}&\tan θ = \frac{y}{x},\ \cot θ = \frac{x}{y}\\&\sec θ = \frac{r}{x},\ \operatorname{cosec} θ = \frac{r}{y}\end{aligned} | $(x, y)$ = প্রান্তিক বাহুর বিন্দু; $r$ = $\sqrt{x^2 + y^2}$ | হর শূন্য হলে অনুপাত অসংজ্ঞায়িত
+বিপরীত অনুপাত | \begin{aligned}&\operatorname{cosec} θ = \frac{1}{\sin θ}\\&\sec θ = \frac{1}{\cos θ}\\&\cot θ = \frac{1}{\tan θ}\end{aligned} | $θ$ = কোণ | সব কিছু $\sin$ ও $\cos$ এ নিতে
+কোট্যানজেন্ট | \cot θ = \frac{\cos θ}{\sin θ} | $θ$ = কোণ, $\sin θ ≠ 0$ | সরল করতে
+সাইন ও কোসাইনের বর্গ | \begin{aligned}&\sin^2 θ = 1 - \cos^2 θ\\&\cos^2 θ = 1 - \sin^2 θ\end{aligned} | $θ$ = যেকোনো কোণ | সমীকরণ এক অনুপাতে আনতে
+সেকেন্ট ও কোসেকেন্টের বর্গ | \begin{aligned}&\sec^2 θ = 1 + \tan^2 θ\\&\operatorname{cosec}^2 θ = 1 + \cot^2 θ\end{aligned} | $θ$ = কোণ | একটি থেকে অন্যটি পেতে
+চেনা কোণের মান | \begin{aligned}&\sin 0^\circ = 0 = \cos 90^\circ\\&\sin 30^\circ = \frac{1}{2} = \cos 60^\circ\\&\sin 45^\circ = \frac{1}{\sqrt{2}} = \cos 45^\circ\\&\sin 60^\circ = \frac{\sqrt{3}}{2} = \cos 30^\circ\\&\sin 90^\circ = 1 = \cos 0^\circ\end{aligned} | $\sin, \cos$ = সাইন ও কোসাইন | মান নির্ণয়ের সব অঙ্কে
+ট্যানজেন্টের মান | \begin{aligned}&\tan 0^\circ = 0\\&\tan 30^\circ = \frac{1}{\sqrt{3}}\\&\tan 45^\circ = 1\\&\tan 60^\circ = \sqrt{3}\end{aligned} | $\tan$ = ট্যানজেন্ট | $\tan 90^\circ$ অসংজ্ঞায়িত
+চার চতুর্ভাগে চিহ্ন | \begin{aligned}&\text{I}:\ \sin, \cos, \tan > 0\\&\text{II}:\ \sin > 0\\&\text{III}:\ \tan > 0\\&\text{IV}:\ \cos > 0\end{aligned} | $\text{I}, \text{II}, \text{III}, \text{IV}$ = চতুর্ভাগ | বাকি অনুপাত ঋণাত্মক; বিপরীত অনুপাতের চিহ্ন একই
+সেকেন্ট ও কোসেকেন্টের সীমা | \begin{aligned}&\lvert \sec θ \rvert ≥ 1\\&\lvert \operatorname{cosec} θ \rvert ≥ 1\end{aligned} | $θ$ = কোণ | $\sec θ = \frac{1}{2}$ এর মতো অসম্ভব মান বাদ দিতে
+== যেকোনো কোণে নেওয়া
+$n$টি সমকোণের সাধারণ নিয়ম | n × 90^\circ ± θ | $n$ = পূর্ণসংখ্যা; $θ$ = সূক্ষ্মকোণ | $n$ জোড় হলে অনুপাত একই, বিজোড় হলে $\sin ↔ \cos$, $\tan ↔ \cot$, $\sec ↔ \operatorname{cosec}$; চিহ্ন চতুর্ভাগ দেখে
+$-θ$ কোণের বাকি তিন অনুপাত | \begin{aligned}&\operatorname{cosec}(-θ) = -\operatorname{cosec} θ\\&\sec(-θ) = \sec θ\\&\cot(-θ) = -\cot θ\end{aligned} | $θ$ = যেকোনো কোণ | শুধু $\cos$ ও $\sec$ এ বিয়োগ চিহ্ন মুছে যায়
+$\frac{π}{2} - θ$ কোণের বাকি অনুপাত | \begin{aligned}&\cos\left(\frac{π}{2} - θ\right) = \sin θ\\&\cot\left(\frac{π}{2} - θ\right) = \tan θ\\&\sec\left(\frac{π}{2} - θ\right) = \operatorname{cosec} θ\\&\operatorname{cosec}\left(\frac{π}{2} - θ\right) = \sec θ\end{aligned} | $θ$ = যেকোনো কোণ | পূরক কোণে সব ধনাত্মক
+$\frac{π}{2} + θ$ কোণের বাকি অনুপাত | \begin{aligned}&\tan\left(\frac{π}{2} + θ\right) = -\cot θ\\&\cot\left(\frac{π}{2} + θ\right) = -\tan θ\\&\sec\left(\frac{π}{2} + θ\right) = -\operatorname{cosec} θ\\&\operatorname{cosec}\left(\frac{π}{2} + θ\right) = \sec θ\end{aligned} | $θ$ = যেকোনো কোণ | দ্বিতীয় চতুর্ভাগ, শুধু $\sin$ ও $\operatorname{cosec}$ ধনাত্মক
+$π - θ$ কোণের বাকি অনুপাত | \begin{aligned}&\tan(π - θ) = -\tan θ\\&\cot(π - θ) = -\cot θ\\&\sec(π - θ) = -\sec θ\\&\operatorname{cosec}(π - θ) = \operatorname{cosec} θ\end{aligned} | $θ$ = যেকোনো কোণ | সম্পূরক কোণে
+$π + θ$ কোণের অনুপাত | \begin{aligned}&\sin(π + θ) = -\sin θ\\&\cos(π + θ) = -\cos θ\\&\tan(π + θ) = \tan θ\\&\cot(π + θ) = \cot θ\\&\sec(π + θ) = -\sec θ\\&\operatorname{cosec}(π + θ) = -\operatorname{cosec} θ\end{aligned} | $θ$ = যেকোনো কোণ | তৃতীয় চতুর্ভাগ, শুধু $\tan$ ও $\cot$ ধনাত্মক
+$\frac{3π}{2} - θ$ কোণের অনুপাত | \begin{aligned}&\sin\left(\frac{3π}{2} - θ\right) = -\cos θ\\&\cos\left(\frac{3π}{2} - θ\right) = -\sin θ\\&\tan\left(\frac{3π}{2} - θ\right) = \cot θ\\&\cot\left(\frac{3π}{2} - θ\right) = \tan θ\\&\sec\left(\frac{3π}{2} - θ\right) = -\operatorname{cosec} θ\\&\operatorname{cosec}\left(\frac{3π}{2} - θ\right) = -\sec θ\end{aligned} | $θ$ = যেকোনো কোণ | তৃতীয় চতুর্ভাগ, অনুপাত বদলায়
+$\frac{3π}{2} + θ$ কোণের অনুপাত | \begin{aligned}&\sin\left(\frac{3π}{2} + θ\right) = -\cos θ\\&\cos\left(\frac{3π}{2} + θ\right) = \sin θ\\&\tan\left(\frac{3π}{2} + θ\right) = -\cot θ\\&\cot\left(\frac{3π}{2} + θ\right) = -\tan θ\\&\sec\left(\frac{3π}{2} + θ\right) = \operatorname{cosec} θ\\&\operatorname{cosec}\left(\frac{3π}{2} + θ\right) = -\sec θ\end{aligned} | $θ$ = যেকোনো কোণ | চতুর্থ চতুর্ভাগ, অনুপাত বদলায়
+$2π - θ$ কোণের অনুপাত | \begin{aligned}&\sin(2π - θ) = -\sin θ\\&\cos(2π - θ) = \cos θ\\&\tan(2π - θ) = -\tan θ\end{aligned} | $θ$ = যেকোনো কোণ | $-θ$ কোণের মতোই
+$2π + θ$ কোণের অনুপাত | \begin{aligned}&\sin(2nπ + θ) = \sin θ\\&\cos(2nπ + θ) = \cos θ\\&\tan(2nπ + θ) = \tan θ\end{aligned} | $n$ = পূর্ণসংখ্যা | বড় কোণ থেকে $360^\circ$ বাদ দিতে
+== প্রমাণে লাগে এমন অভেদ
+$\sin$ ও $\cos$ এর অন্তরের বর্গ | \begin{aligned}&(\sin θ - \cos θ)^2\\&= 1 - 2\sin θ \cos θ\end{aligned} | $θ$ = কোণ | $\sin θ - \cos θ$ দেওয়া থাকলে
+$\sin$ ও $\cos$ এর গুণফল | \begin{aligned}&\sin θ \cos θ\\&= \frac{(\sin θ + \cos θ)^2 - 1}{2}\end{aligned} | $θ$ = কোণ | যোগফল থেকে গুণফল পেতে
+$\operatorname{cosec}$ ও $\cot$ এর যোগ থেকে অন্তর | \begin{aligned}&\operatorname{cosec} θ - \cot θ\\&= \frac{1}{\operatorname{cosec} θ + \cot θ}\end{aligned} | $θ$ = কোণ | $\operatorname{cosec} θ + \cot θ$ দেওয়া থাকলে
+চতুর্থ ঘাতের যোগফল | \begin{aligned}&\sin^4 θ + \cos^4 θ\\&= 1 - 2\sin^2 θ \cos^2 θ\end{aligned} | $θ$ = কোণ | চতুর্থ ঘাত থাকলে
+চতুর্থ ঘাতের অন্তর | \begin{aligned}&\sin^4 θ - \cos^4 θ\\&= \sin^2 θ - \cos^2 θ\end{aligned} | $θ$ = কোণ | উৎপাদকে ভাঙলে এক অংশ 1
+ষষ্ঠ ঘাতের যোগফল | \begin{aligned}&\sin^6 θ + \cos^6 θ\\&= 1 - 3\sin^2 θ \cos^2 θ\end{aligned} | $θ$ = কোণ | ষষ্ঠ ঘাত থাকলে
+$\sec$ ও $\tan$ এর চতুর্থ ঘাত | \begin{aligned}&\sec^4 θ - \sec^2 θ\\&= \tan^4 θ + \tan^2 θ\end{aligned} | $θ$ = কোণ | $\sec^2 θ$ সাধারণ নিয়ে প্রমাণ
+$\tan$ ও $\cot$ এর যোগফল | \begin{aligned}&\tan θ + \cot θ\\&= \sec θ \operatorname{cosec} θ\end{aligned} | $θ$ = কোণ | সরল ও প্রমাণে
+বর্গমূল থেকে $\sec - \tan$ | \begin{aligned}&\sqrt{\frac{1 - \sin θ}{1 + \sin θ}}\\&= \sec θ - \tan θ\end{aligned} | $θ$ = সূক্ষ্মকোণ | লব ও হরকে $1 - \sin θ$ দিয়ে গুণ করে
+বর্গমূল থেকে $\operatorname{cosec} + \cot$ | \begin{aligned}&\sqrt{\frac{1 + \cos θ}{1 - \cos θ}}\\&= \operatorname{cosec} θ + \cot θ\end{aligned} | $θ$ = সূক্ষ্মকোণ | লব ও হরকে $1 + \cos θ$ দিয়ে গুণ করে
+$\tan + \sec - 1$ এর ভগ্নাংশ | \begin{aligned}&\frac{\tan θ + \sec θ - 1}{\tan θ - \sec θ + 1}\\&= \tan θ + \sec θ\\&= \frac{1 + \sin θ}{\cos θ}\end{aligned} | $θ$ = কোণ | লবের 1 কে $\sec^2 θ - \tan^2 θ$ লেখো
+$\cot + \operatorname{cosec} - 1$ এর ভগ্নাংশ | \begin{aligned}&\frac{\cot θ + \operatorname{cosec} θ - 1}{\cot θ - \operatorname{cosec} θ + 1}\\&= \cot θ + \operatorname{cosec} θ\\&= \frac{1 + \cos θ}{\sin θ}\end{aligned} | $θ$ = কোণ | লবের 1 কে $\operatorname{cosec}^2 θ - \cot^2 θ$ লেখো
+$a\cos θ - b\sin θ = c$ থেকে | \begin{aligned}&a\sin θ + b\cos θ\\&= ± \sqrt{a^2 + b^2 - c^2}\end{aligned} | $a, b, c$ = ধ্রুবক | দুটির বর্গ যোগ করলে $a^2 + b^2$ হয়
+$\tan θ + \sec θ = x$ থেকে | \begin{aligned}&\sec θ = \frac{x^2 + 1}{2x}\\&\tan θ = \frac{x^2 - 1}{2x}\\&\sin θ = \frac{x^2 - 1}{x^2 + 1}\end{aligned} | $x$ = দেওয়া রাশি | যোগ ও অন্তর মিলিয়ে
+$\cot θ + \operatorname{cosec} θ = x$ থেকে | \begin{aligned}&\operatorname{cosec} θ = \frac{x^2 + 1}{2x}\\&\cot θ = \frac{x^2 - 1}{2x}\\&\cos θ = \frac{x^2 - 1}{x^2 + 1}\end{aligned} | $x$ = দেওয়া রাশি | যোগ ও অন্তর মিলিয়ে
+$a\sin^2 θ + b\cos^2 θ = c$ থেকে | \tan^2 θ = \frac{c - b}{a - c} | $a, b, c$ = ধ্রুবক | $c$ কে $c(\sin^2 θ + \cos^2 θ)$ লিখে
+== দুই কোণের সূত্র (যাচাইয়ের জন্য)
+যোগফলের সাইন ও কোসাইন | \begin{aligned}&\sin(A + B)\\&= \sin A \cos B\\&\quad + \cos A \sin B\\&\cos(A + B)\\&= \cos A \cos B\\&\quad - \sin A \sin B\end{aligned} | $A, B$ = দুই কোণ | $A$ ও $B$ এর মান বসিয়ে যাচাই করতে
+অন্তরের সাইন ও কোসাইন | \begin{aligned}&\sin(A - B)\\&= \sin A \cos B\\&\quad - \cos A \sin B\\&\cos(A - B)\\&= \cos A \cos B\\&\quad + \sin A \sin B\end{aligned} | $A, B$ = দুই কোণ | $A$ ও $B$ এর মান বসিয়ে যাচাই করতে
+যোগফল ও অন্তরের ট্যানজেন্ট | \begin{aligned}&\tan(A + B)\\&\quad = \frac{\tan A + \tan B}{1 - \tan A \tan B}\\&\tan(A - B)\\&\quad = \frac{\tan A - \tan B}{1 + \tan A \tan B}\end{aligned} | $A, B$ = দুই কোণ | $\frac{\tan B - \tan A}{1 + \tan B \tan A}$ চেনার জন্য
+দ্বিগুণ কোণ | \begin{aligned}&\sin 2θ = 2\sin θ \cos θ\\&\quad = \frac{2\tan θ}{1 + \tan^2 θ}\\&\cos 2θ\\&\quad = \cos^2 θ - \sin^2 θ\\&\tan 2θ = \frac{2\tan θ}{1 - \tan^2 θ}\end{aligned} | $θ$ = কোণ | $θ$ এর মান বসিয়ে যাচাই করতে
+তিনগুণ কোণ | \begin{aligned}&\sin 3θ\\&\quad = 3\sin θ - 4\sin^3 θ\\&\cos 3θ\\&\quad = 4\cos^3 θ - 3\cos θ\end{aligned} | $θ$ = কোণ | $θ = \frac{π}{3}$ বসিয়ে যাচাই করতে
+== সমীকরণের সমাধান
+$\sin θ$ জানা থাকলে | \begin{aligned}&\sin θ = \sin α\\&\Rightarrow θ = α,\ π - α\end{aligned} | $α$ = সূক্ষ্মকোণ | $0$ থেকে $2π$ সীমায়, $\sin θ$ ধনাত্মক হলে
+$\cos θ$ জানা থাকলে | \begin{aligned}&\cos θ = \cos α\\&\Rightarrow θ = α,\ 2π - α\end{aligned} | $α$ = সূক্ষ্মকোণ | $0$ থেকে $2π$ সীমায়, $\cos θ$ ধনাত্মক হলে
+$\tan θ$ জানা থাকলে | \begin{aligned}&\tan θ = \tan α\\&\Rightarrow θ = α,\ π + α\end{aligned} | $α$ = সূক্ষ্মকোণ | $0$ থেকে $2π$ সীমায়, $\tan θ$ ধনাত্মক হলে
+অনুপাত শূন্য বা এক হলে | \begin{aligned}&\sin θ = 0:\ θ = 0, π, 2π\\&\cos θ = 0:\ θ = \frac{π}{2}, \frac{3π}{2}\\&\sin θ = 1:\ θ = \frac{π}{2}\\&\cos θ = 1:\ θ = 0, 2π\\&\cos θ = -1:\ θ = π\end{aligned} | $θ$ = $0$ থেকে $2π$ পর্যন্ত কোণ | উৎপাদকে ভাঙার পরের ধাপ
 # map
 কোণ
   ধনাত্মক: ঘড়ির কাঁটার উল্টো দিকে

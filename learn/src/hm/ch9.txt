@@ -84,6 +84,43 @@ $y = \ln(x - 2)$ এর ডোমেন কত? | $(2, ∞)$
 লগের শিকল | \begin{aligned}&\log_a p × \log_p q × \log_q b\\&= \log_a b\end{aligned} | $a, p, q, b$ = 1 নয় এমন ধনাত্মক সংখ্যা | পরপর লগের গুণফলে
 ঘাতে লগ অদলবদল | x^{\log_a y} = y^{\log_a x} | $x, y$ = ধনাত্মক সংখ্যা | লগ ঘাতে থাকলে
 পরম মানের সংজ্ঞা | \begin{aligned}&\lvert x \rvert = x\ \ (x ≥ 0)\\&\lvert x \rvert = -x\ \ (x < 0)\end{aligned} | $x$ = বাস্তব সংখ্যা | পরম মান চিহ্ন তুলতে
+== সূচকের আরও নিয়ম
+ভাগফলের ঘাত | \left(\frac{a}{b}\right)^n = \frac{a^n}{b^n} | $a, b$ = ভিত্তি, $b ≠ 0$ | ভগ্নাংশের ঘাত ভাঙতে
+ভগ্নাংশের ঋণাত্মক ঘাত | \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n | $a, b$ = শূন্য নয় এমন সংখ্যা | ঋণাত্মক ঘাত সরাতে
+বর্গমূল ও $n$-তম মূল | \begin{aligned}&\sqrt{a} = a^{\frac{1}{2}}\\&\sqrt[n]{a} = a^{\frac{1}{n}}\end{aligned} | $a$ = ধনাত্মক সংখ্যা | মূল চিহ্ন সরিয়ে সূচকে নিতে
+মূলের ঘাত | (\sqrt[n]{a})^m = \sqrt[n]{a^m} | $a > 0$ = ভিত্তি; $m$ = পূর্ণসংখ্যা | আগে মূল না আগে ঘাত, দুটিই সমান
+মূল ও ঘাতের সাধারণ গুণক | \sqrt[n]{a^m} = \sqrt[nk]{a^{mk}} | $k$ = ধনাত্মক পূর্ণসংখ্যা | মূলের ক্রম সমান করতে
+মূলের মূল | \sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a} | $m, n$ = মূলের ক্রম | মূলের ভেতর মূল থাকলে
+বর্গের বর্গমূল | \sqrt{a^2} = \lvert a \rvert | $a$ = যেকোনো বাস্তব সংখ্যা | $a$ ঋণাত্মকও হতে পারে
+ঋণাত্মক সংখ্যার বিজোড় মূল | \sqrt[n]{a} = -\sqrt[n]{\lvert a \rvert} | $a < 0$ = ঋণাত্মক সংখ্যা; $n$ = বিজোড় সংখ্যা | $\sqrt[3]{-27} = -3$
+ঘাত 1 হলে | \begin{aligned}&a^x = 1 \Rightarrow x = 0\\&(a ≠ 1)\\&a^x = 1 \Rightarrow a = 1\\&(x ≠ 0)\end{aligned} | $a$ = ধনাত্মক ভিত্তি | $abc = 1$ ধরনের প্রমাণে
+ভিত্তি বা সূচক সমান করা | \begin{aligned}&a^x = a^y \Rightarrow x = y\\&a^x = b^x \Rightarrow a = b\ \ (x ≠ 0)\end{aligned} | $a, b$ = ধনাত্মক ভিত্তি, 1 নয় | সূচক সমীকরণ ও প্রমাণে
+একই ধ্রুবকে তিন রাশি | \begin{aligned}&a^x = b^y = c^z = k\\&\Rightarrow a = k^{\frac{1}{x}},\ b = k^{\frac{1}{y}}\\&\quad c = k^{\frac{1}{z}}\end{aligned} | $k$ = ধ্রুবক | $b^2 = ac$ দেওয়া থাকলে $\frac{1}{x} + \frac{1}{z} = \frac{2}{y}$
+তিন ভগ্নাংশের যোগফল | \begin{aligned}&\frac{1}{1 + a^{y - z} + a^{y - x}}\\&+ \frac{1}{1 + a^{z - x} + a^{z - y}}\\&+ \frac{1}{1 + a^{x - y} + a^{x - z}} = 1\end{aligned} | $a$ = ধনাত্মক সংখ্যা | প্রতিটির লব ও হরে $a^{-y}, a^{-z}, a^{-x}$ গুণ করে
+ঘনমূলের যোগফল | \begin{aligned}&x = \sqrt[3]{p} + \sqrt[3]{q}\\&\Rightarrow x^3 = p + q + 3\sqrt[3]{pq}\,x\end{aligned} | $p, q$ = ঘনমূলের ভেতরের রাশি | $x$ কে ঘন করে প্রমাণ করতে
+== লগের আরও নিয়ম
+ভিত্তির লগ ও 1 এর লগ | \log_a a = 1,\ \ \log_a 1 = 0 | $a$ = ভিত্তি, $a > 0,\ a ≠ 1$ | 1 কে $\log_a a$ লিখতে
+ঘাতের লগ, ভিত্তি একই | \log_a a^x = x | $a$ = ভিত্তি | $\log_2 2^{18} = 18$
+বিপরীত সংখ্যার লগ | \log_a \frac{1}{M} = -\log_a M | $M$ = ধনাত্মক সংখ্যা | ভগ্নাংশের লগে
+মূলের লগ | \log_a \sqrt[n]{M} = \frac{1}{n}\log_a M | $M$ = ধনাত্মক সংখ্যা | মূল চিহ্ন থাকলে
+ভিত্তি ও সংখ্যা দুটিতেই ঘাত | \log_{a^n} M^m = \frac{m}{n}\log_a M | $m, n$ = ঘাত | $\log_8 32 = \frac{5}{3}$
+মূল ভিত্তির লগ | \log_{\sqrt{a}} b = 2\log_a b | $a$ = ধনাত্মক, 1 নয় | তিনটি গুণ করলে $2 × 2 × 2 = 8$ হয়
+$abc$ এর লগের বিপরীত | \begin{aligned}&\frac{1}{\log_a (abc)} + \frac{1}{\log_b (abc)}\\&+ \frac{1}{\log_c (abc)} = 1\end{aligned} | $a, b, c$ = ধনাত্মক, 1 নয় | প্রতিটিকে $\log_{abc}$ এ উল্টে নিয়ে
+এক যোগ করে $abc$ এর লগ | 1 + \log_a (bc) = \log_a (abc) | $a, b, c$ = ধনাত্মক | $x = 1 + \log_a (bc)$ দেওয়া থাকলে
+সমান অনুপাতে লগ | \begin{aligned}&\frac{\log a}{y - z} = \frac{\log b}{z - x} = \frac{\log c}{x - y} = k\\&\Rightarrow a^x b^y c^z = 1\end{aligned} | $k$ = ধ্রুবক | $\log a = k(y - z)$ লিখে যোগ করো
+বর্গের যোগফল থেকে লগ | \begin{aligned}&a^2 + b^2 = (k^2 - 2)ab\\&\Rightarrow \log\frac{a + b}{k}\\&\quad = \frac{1}{2}(\log a + \log b)\end{aligned} | $k$ = সংখ্যা, যেমন 3 হলে $a^2 + b^2 = 7ab$ | দুই পাশে $2ab$ যোগ করে শুরু
+বর্গের যোগফল থেকে লগ (অন্তর) | \begin{aligned}&a^2 + b^2 = (k^2 + 2)ab\\&\Rightarrow \log\frac{a - b}{k}\\&\quad = \frac{1}{2}(\log a + \log b)\end{aligned} | $k$ = সংখ্যা, যেমন 4 হলে $a^2 + b^2 = 18ab$; $a > b$ = ধনাত্মক | দুই পাশ থেকে $2ab$ বিয়োগ করে শুরু
+অনুবন্ধী রাশির লগ | \begin{aligned}&\log_k \frac{x - \sqrt{x^2 - 1}}{x + \sqrt{x^2 - 1}}\\&= 2\log_k\left(x - \sqrt{x^2 - 1}\right)\end{aligned} | $x > 1$ = চলক | হরের অনুবন্ধী দিয়ে লব ও হর গুণ করে
+লগের চিহ্ন, $a > 1$ | \begin{aligned}&x > 1 \Rightarrow \log_a x > 0\\&0 < x < 1 \Rightarrow \log_a x < 0\end{aligned} | $a$ = ভিত্তি | $a < 1$ হলে চিহ্ন উল্টো
+প্রতিলগ | \begin{aligned}&x = \log_a b\\&\iff b = \operatorname{antilog}_a x\end{aligned} | $b$ = $x$ এর প্রতিলগ | লগের মান থেকে সংখ্যা পেতে
+== ফাংশন, ডোমেন ও রেঞ্জ
+সূচকীয় ফাংশনের ডোমেন ও রেঞ্জ | \begin{aligned}&f(x) = a^x\\&D_f = ℝ,\ \ R_f = (0, ∞)\end{aligned} | $a > 0,\ a ≠ 1$ = ভিত্তি | লেখ $(0, 1)$ দিয়ে যায়
+লগ ফাংশনের ডোমেন ও রেঞ্জ | \begin{aligned}&f(x) = \log_a x\\&D_f = (0, ∞),\ \ R_f = ℝ\end{aligned} | $a > 0,\ a ≠ 1$ = ভিত্তি | লেখ $(1, 0)$ দিয়ে যায়
+পরম মান ফাংশনের ডোমেন ও রেঞ্জ | \begin{aligned}&f(x) = \lvert x \rvert\\&D_f = ℝ,\ \ R_f = [0, ∞)\end{aligned} | $x$ = বাস্তব সংখ্যা | লেখ V আকারের
+$\frac{\lvert x \rvert}{x}$ ফাংশন | \begin{aligned}&f(x) = \frac{\lvert x \rvert}{x}\\&D_f = ℝ \setminus \{0\}\\&R_f = \{-1, 1\}\end{aligned} | $x$ = শূন্য নয় এমন বাস্তব সংখ্যা | হর শূন্য হলে অসংজ্ঞায়িত
+$\ln\frac{a + x}{a - x}$ ফাংশন | \begin{aligned}&D_f = (-a, a)\\&R_f = ℝ\\&x = \frac{a(e^y - 1)}{e^y + 1}\end{aligned} | $a$ = ধনাত্মক সংখ্যা; $y$ = $\ln\frac{a + x}{a - x}$ | ডোমেন, রেঞ্জ ও বিপরীত ফাংশনে
+লগ রাশির ডোমেনের শর্ত | \log_a f(x) \Rightarrow f(x) > 0 | $f(x)$ = লগের ভেতরের রাশি | যেকোনো লগ ফাংশনের ডোমেনে
+স্বাভাবিক ও সাধারণ লগ | \begin{aligned}&\ln x = \log_e x\\&\log x = \log_{10} x\end{aligned} | $e$ = 2.71828 প্রায় | ভিত্তি না লেখা থাকলে
 # map
 সূচক
   গুণ: $a^m \cdot a^n = a^{m + n}$

@@ -128,6 +128,16 @@ $\sec^2 θ - \tan^2 θ = 1$
 ∴ $\sin θ = \frac{\tan θ}{\sec θ} = \frac{4}{5}$
 :::
 
+### ছয়টি অনুপাত একসাথে
+
+| অনুপাত | ত্রিভুজে | বিপরীত |
+|---|---|---|
+| $\sin θ$ | লম্ব ÷ অতিভুজ | $\operatorname{cosec} θ = \frac{1}{\sin θ}$ |
+| $\cos θ$ | ভূমি ÷ অতিভুজ | $\sec θ = \frac{1}{\cos θ}$ |
+| $\tan θ$ | লম্ব ÷ ভূমি | $\cot θ = \frac{1}{\tan θ}$ |
+
+$\sin$ ও $\cos$ এর মান $-1$ থেকে $1$ এর মাঝে থাকে। তাই $\sec$ ও $\operatorname{cosec}$ এর মান কখনো $-1$ ও $1$ এর মাঝে হয় না।
+
 ### এক অনুপাত থেকে বাকিগুলো
 
 সমকোণী ত্রিভুজ আঁকো, দেওয়া অনুপাতের দুই বাহু বসাও, পিথাগোরাস দিয়ে তৃতীয়টি বের করো।
@@ -175,6 +185,33 @@ $5\sin^2 θ + 3(1 - \sin^2 θ) = 4$
 $\tan^2 θ = \frac{\sin^2 θ}{\cos^2 θ} = 1$
 ∴ $\tan θ = ±1$ **(দেখানো হলো)**
 :::
+
+### যোগফল দেওয়া থাকলে সবগুলো
+
+| দেওয়া | পাওয়া যায় |
+|---|---|
+| $\sec θ + \tan θ = x$ | $\sec θ = \frac{x^2 + 1}{2x}$, $\tan θ = \frac{x^2 - 1}{2x}$, $\sin θ = \frac{x^2 - 1}{x^2 + 1}$ |
+| $\operatorname{cosec} θ + \cot θ = x$ | $\operatorname{cosec} θ = \frac{x^2 + 1}{2x}$, $\cot θ = \frac{x^2 - 1}{2x}$, $\cos θ = \frac{x^2 - 1}{x^2 + 1}$ |
+| $a\cos θ - b\sin θ = c$ | $a\sin θ + b\cos θ = ± \sqrt{a^2 + b^2 - c^2}$ |
+
+:::ex $a\cos θ - b\sin θ = c$ হলে প্রমাণ কর যে, $a\sin θ + b\cos θ = ± \sqrt{a^2 + b^2 - c^2}$
+$(a\cos θ - b\sin θ)^2 + (a\sin θ + b\cos θ)^2$
+$= a^2(\cos^2 θ + \sin^2 θ) + b^2(\sin^2 θ + \cos^2 θ)$
+$= a^2 + b^2$
+
+মাঝের $2ab\sin θ\cos θ$ পদ দুটি কেটে যায়।
+
+বা, $c^2 + (a\sin θ + b\cos θ)^2 = a^2 + b^2$
+∴ $a\sin θ + b\cos θ = ± \sqrt{a^2 + b^2 - c^2}$ **(প্রমাণিত)**
+:::
+
+### ঘাত বড় হলে
+
+$\sin^2 θ + \cos^2 θ = 1$ কে বর্গ বা ঘন করলেই এগুলো আসে।
+
+- $\sin^4 θ + \cos^4 θ = 1 - 2\sin^2 θ\cos^2 θ$
+- $\sin^6 θ + \cos^6 θ = 1 - 3\sin^2 θ\cos^2 θ$
+- $\sin^4 θ - \cos^4 θ = \sin^2 θ - \cos^2 θ$
 
 ## 8.3 চতুর্ভাগ ও বড় কোণ
 
@@ -271,6 +308,37 @@ $\frac{π}{20} + \frac{9π}{20} = \frac{π}{2}$, তাই $\cot \frac{9π}{20} 
 $\cot$ ও $\tan$ জোড়ায় জোড়ায় গুণ হয়ে 1 হয়।
 
 ∴ মান $= \cot \frac{5π}{20} = \cot \frac{π}{4} = 1$
+:::
+
+### উল্টো তিনটির চিহ্নও একই
+
+$\operatorname{cosec}$ চলে $\sin$ এর সাথে, $\sec$ চলে $\cos$ এর সাথে, $\cot$ চলে $\tan$ এর সাথে।
+
+| কোণ | $\operatorname{cosec}$ | $\sec$ | $\cot$ |
+|---|---|---|---|
+| $-θ$ | $-\operatorname{cosec} θ$ | $\sec θ$ | $-\cot θ$ |
+| $90^\circ - θ$ | $\sec θ$ | $\operatorname{cosec} θ$ | $\tan θ$ |
+| $90^\circ + θ$ | $\sec θ$ | $-\operatorname{cosec} θ$ | $-\tan θ$ |
+| $180^\circ - θ$ | $\operatorname{cosec} θ$ | $-\sec θ$ | $-\cot θ$ |
+| $180^\circ + θ$ | $-\operatorname{cosec} θ$ | $-\sec θ$ | $\cot θ$ |
+| $270^\circ - θ$ | $-\sec θ$ | $-\operatorname{cosec} θ$ | $\tan θ$ |
+| $270^\circ + θ$ | $-\sec θ$ | $\operatorname{cosec} θ$ | $-\tan θ$ |
+
+### মান বসিয়ে যাচাইয়ের সূত্র
+
+এই সূত্রগুলো কোণের মান বসিয়ে যাচাই করতে বলা হয়।
+
+- $\sin(A + B) = \sin A\cos B + \cos A\sin B$
+- $\cos(A + B) = \cos A\cos B - \sin A\sin B$
+- $\tan(A - B) = \frac{\tan A - \tan B}{1 + \tan A\tan B}$
+- $\sin 2θ = 2\sin θ\cos θ$ এবং $\cos 2θ = \cos^2 θ - \sin^2 θ$
+
+:::ex $A = \frac{π}{3}$ ও $B = \frac{π}{6}$ হলে $\cos(A - B) = \cos A\cos B + \sin A\sin B$ যাচাই কর।
+বামপক্ষ $= \cos\left(\frac{π}{3} - \frac{π}{6}\right) = \cos \frac{π}{6} = \frac{\sqrt{3}}{2}$
+
+ডানপক্ষ $= \frac{1}{2} × \frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2} × \frac{1}{2} = \frac{\sqrt{3}}{2}$
+
+∴ বামপক্ষ $=$ ডানপক্ষ **(যাচাই হলো)**
 :::
 
 ## 8.4 ত্রিকোণমিতিক সমীকরণ

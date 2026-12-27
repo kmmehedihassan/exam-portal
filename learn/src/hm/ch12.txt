@@ -72,6 +72,37 @@ $A, B, C$ সমরেখ হওয়ার ভেক্টর শর্ত ক
 বণ্টন সূত্র | \begin{aligned}&(m + n)\vec{u} = m\vec{u} + n\vec{u}\\&m(\vec{u} + \vec{v}) = m\vec{u} + m\vec{v}\end{aligned} | $m, n$ = স্কেলার; $\vec{u}, \vec{v}$ = ভেক্টর | ভেক্টরের রাশি সরল করতে
 সমান্তরাল ভেক্টরের শর্ত | \begin{aligned}&\vec{AB} = m\vec{CD}\\&\lvert m \rvert = \frac{AB}{CD}\end{aligned} | $m$ = অশূন্য স্কেলার | $AB ∥ CD$ দেখাতে
 কর্ণের বিয়োগফল | \vec{AC} - \vec{BD} = 2\vec{AB} | $ABCD$ = সামান্তরিক | বাহুকে কর্ণ দিয়ে প্রকাশে
+== মান, সমতা ও বিপরীত
+ভেক্টরের মান | \begin{aligned}&\lvert \vec{AB} \rvert^2\\&= (x_2 - x_1)^2\\&\quad + (y_2 - y_1)^2\end{aligned} | $(x_1, y_1), (x_2, y_2)$ = $A$ ও $B$ এর স্থানাঙ্ক | মান মানেই রেখাংশের দৈর্ঘ্য
+সমান ভেক্টর | \begin{aligned}&\vec{AB} = \vec{DC}\\&\Rightarrow AB = DC,\ AB ∥ DC\end{aligned} | $\vec{AB}, \vec{DC}$ = একই দিকের দুই ভেক্টর | সামান্তরিক প্রমাণের শেষ ধাপ
+বিপরীত ভেক্টর | -\vec{AB} = \vec{BA} | $\vec{BA}$ = একই মান, উল্টো দিক | দিক উল্টাতে
+শূন্য ভেক্টর | \begin{aligned}&\vec{AB} + \vec{BA} = \vec{AA} = \vec{0}\\&\vec{u} + (-\vec{u}) = \vec{0}\end{aligned} | $\vec{0}$ = মান শূন্য, দিক নেই | যোগফল শূন্য দেখাতে
+== যোগের বিধি
+ভেক্টর যোগের বিনিময় বিধি | \vec{u} + \vec{v} = \vec{v} + \vec{u} | $\vec{u}, \vec{v}$ = দুই ভেক্টর | সামান্তরিক এঁকে প্রমাণ
+ভেক্টর যোগের সংযোগ বিধি | \begin{aligned}&(\vec{u} + \vec{v}) + \vec{w}\\&= \vec{u} + (\vec{v} + \vec{w})\end{aligned} | $\vec{u}, \vec{v}, \vec{w}$ = তিন ভেক্টর | ত্রিভুজ বিধি দুবার লাগিয়ে প্রমাণ
+বর্জন বিধি | \begin{aligned}&\vec{u} + \vec{v} = \vec{u} + \vec{w}\\&\Rightarrow \vec{v} = \vec{w}\end{aligned} | $\vec{u}, \vec{v}, \vec{w}$ = তিন ভেক্টর | দুই পাশ থেকে একই ভেক্টর বাদ দিতে
+বিয়োগের অর্থ | \vec{u} - \vec{v} = \vec{u} + (-\vec{v}) | $-\vec{v}$ = $\vec{v}$ এর বিপরীত ভেক্টর | বিয়োগকে যোগ বানাতে
+একই ক্রমে ঘুরে আসা | \begin{aligned}&\vec{AB} + \vec{BC} + \vec{CA} = \vec{0}\\&\vec{AB} + \vec{BC} + \vec{CD} + \vec{DA} = \vec{0}\end{aligned} | $A, B, C, D$ = বহুভুজের শীর্ষ | বহুভুজের সব বাহু একই ক্রমে নিলে
+== সংখ্যা দিয়ে গুণ
+সংখ্যাগুণিতকের মান | \lvert m\vec{u} \rvert = \lvert m \rvert \lvert \vec{u} \rvert | $m$ = সংখ্যা | $m > 0$ হলে একই দিক, $m < 0$ হলে উল্টো দিক
+সংখ্যাগুণিতকের সংযোগ | m(n\vec{u}) = n(m\vec{u}) = (mn)\vec{u} | $m, n$ = সংখ্যা | পরপর গুণ করতে
+অন্তরের বণ্টন | \begin{aligned}&(m - n)\vec{u} = m\vec{u} - n\vec{u}\\&m(\vec{u} - \vec{v}) = m\vec{u} - m\vec{v}\end{aligned} | $m, n$ = সংখ্যা | সহগ আলাদা করতে
+0, 1 ও $-1$ দিয়ে গুণ | \begin{aligned}&0\vec{u} = \vec{0},\ \ 1\vec{u} = \vec{u}\\&(-1)\vec{u} = -\vec{u}\end{aligned} | $\vec{u}$ = যেকোনো ভেক্টর | ছোট প্রশ্নে আসে
+অসমান্তরাল ভেক্টরের শর্ত | \begin{aligned}&m\vec{a} + n\vec{b} = \vec{0}\\&\Rightarrow m = n = 0\end{aligned} | $\vec{a}, \vec{b}$ = শূন্য নয় ও সমান্তরাল নয় | দুই পাশের সহগ মেলাতে
+তিন বিন্দু সমরেখ হওয়ার শর্ত | \vec{AC} = m\vec{AB} | $A, B, C$ = তিন বিন্দু; $m$ = সংখ্যা | সমরেখ প্রমাণে
+== সামান্তরিক ও ট্রাপিজিয়াম
+কর্ণ দিয়ে সামান্তরিকের বাহু | \begin{aligned}&\vec{AB} = \frac{1}{2}\left(\vec{AC} - \vec{BD}\right)\\&\vec{AD} = \frac{1}{2}\left(\vec{AC} + \vec{BD}\right)\end{aligned} | $AC, BD$ = কর্ণ | বাহুকে কর্ণ দিয়ে লিখতে
+বাহু দিয়ে সামান্তরিকের কর্ণ | \begin{aligned}&\vec{AC} = \vec{AB} + \vec{AD}\\&\vec{BD} = \vec{AD} - \vec{AB}\end{aligned} | $AB, AD$ = পাশাপাশি বাহু | কর্ণকে বাহু দিয়ে লিখতে
+অবস্থান ভেক্টরে সামান্তরিক | \vec{b} - \vec{a} = \vec{c} - \vec{d} | $\vec{a}, \vec{b}, \vec{c}, \vec{d}$ = $A, B, C, D$ এর অবস্থান ভেক্টর | $ABCD$ সামান্তরিক প্রমাণে
+কর্ণ সমদ্বিখণ্ডিত হওয়ার শর্ত | \frac{\vec{a} + \vec{c}}{2} = \frac{\vec{b} + \vec{d}}{2} | $\vec{a}, \vec{b}, \vec{c}, \vec{d}$ = চার শীর্ষের অবস্থান ভেক্টর | দুই কর্ণের মধ্যবিন্দু একই দেখাতে
+ট্রাপিজিয়ামের তির্যক বাহুর মধ্যবিন্দু | \vec{PQ} = \frac{1}{2}\left(\vec{AD} + \vec{BC}\right) | $P, Q$ = $AB$ ও $DC$ এর মধ্যবিন্দু; $AD ∥ BC$ = সমান্তরাল বাহু | সমান্তরাল ও যোগফলের অর্ধেক প্রমাণে
+ট্রাপিজিয়ামের কর্ণের মধ্যবিন্দু | \vec{MN} = \frac{1}{2}\left(\vec{BC} - \vec{AD}\right) | $M, N$ = $BD$ ও $AC$ এর মধ্যবিন্দু; $AD ∥ BC$ = সমান্তরাল বাহু | সমান্তরাল ও বিয়োগফলের অর্ধেক প্রমাণে
+চতুর্ভুজের বাহুর মধ্যবিন্দু | \vec{PQ} = \vec{SR} = \frac{1}{2}\vec{AC} | $P, Q, R, S$ = $AB, BC, CD, DA$ এর মধ্যবিন্দু | মধ্যবিন্দু যোগ করলে সামান্তরিক হয়
+== ত্রিভুজে
+একই অনুপাতে ভাগ করা বাহু | \begin{aligned}&\vec{AD} = k\vec{AB},\ \vec{AE} = k\vec{AC}\\&\Rightarrow \vec{DE} = k\vec{BC}\end{aligned} | $D, E$ = $AB$ ও $AC$ এর বিন্দু; $k$ = অনুপাত | $k = \frac{1}{2}$ হলে মধ্যবিন্দু সংযোগ
+ভরকেন্দ্র থেকে তিন শীর্ষ | \vec{GA} + \vec{GB} + \vec{GC} = \vec{0} | $G$ = ভরকেন্দ্র | ভরকেন্দ্রের প্রমাণে
+মধ্যমায় ভরকেন্দ্র ভেক্টর | \begin{aligned}&\vec{AG} = \frac{2}{3}\vec{AD}\\&= \frac{1}{3}\left(\vec{AB} + \vec{AC}\right)\end{aligned} | $AD$ = মধ্যমা; $G$ = ভরকেন্দ্র | $AG$ কে বাহু দিয়ে লিখতে
+মধ্যমা দিয়ে বাহু | \vec{AB} = -\frac{4}{3}\vec{BE} - \frac{2}{3}\vec{CF} | $BE, CF$ = দুই মধ্যমা | বাহুকে দুই মধ্যমা দিয়ে লিখতে
 # map
 ভেক্টর
   ধারণা
