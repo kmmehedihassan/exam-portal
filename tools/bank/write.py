@@ -20,7 +20,7 @@ def num(x, f='2'):
     d = int(f); s = f'{math.floor(abs(x) * 10 ** d + .5 + 1e-7) / 10 ** d:.{d}f}'
     if '.' in s: s = s.rstrip('0').rstrip('.')
     return ('-' if x < 0 and s != '0' else '') + s
-F = {k: getattr(math, k) for k in ('sqrt', 'pi', 'sin', 'cos', 'radians')}; F['round'] = round; F['ckt'] = circuit.ckt; F['par'] = lambda *r: 1 / sum(1 / x for x in r); F['eq'] = lambda *a: all(math.isclose(a[0], x, rel_tol=1e-5) for x in a[1:])
+F = {k: getattr(math, k) for k in ('sqrt', 'pi', 'sin', 'cos', 'radians', 'asin', 'degrees')}; F['round'] = round; F['ckt'] = circuit.ckt; F['par'] = lambda *r: 1 / sum(1 / x for x in r); F['eq'] = lambda *a: all(math.isclose(a[0], x, rel_tol=1e-5) for x in a[1:])
 def calc(s, V):
     def one(m):
         e, _, f = m[1].partition(':'); return num(eval(e, dict(F), V), f or '2')

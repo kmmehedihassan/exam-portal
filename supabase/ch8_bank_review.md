@@ -333,3 +333,20 @@ Citations that are blurred in the scan were left out. So were boards that look l
 ### Older repeat in the bank (not changed)
 
 MCQ-022 / G060 were in the bank before this book and ask the same thing (G060 names figures in its options).
+
+# 2027 test-paper book
+
+48 new questions (3 MCQs, 17 short questions, 28 CQs) are in `bank_ssc_physics_ch8_2027.sql`, with ids ending in `N001`, `N002` and so on. 67 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- Book CQs 36 and 51 are **09-CQ-012** and **09-CQ-074**, and short question 4 is **13-SQ-G034**: the same questions are already in other chapters.
+- Some CQs are printed more than once in the book: nos. 19 and 42 are both **CQ-019**, nos. 13, 45 and 58 are **CQ-006**, nos. 32 and 64 are **CQ-090**, nos. 15 and 68 are **CQ-009**, nos. 28 and 61 are **CQ-016**, nos. 33 and 47 are **CQ-037**.
+- Eight short questions are already part ক or খ of a CQ.
+
+## Kept as new because a number or a part differs
+
+- **CQ-N026** has a radius of 60 cm; **CQ-098** has 40 cm.
+- **CQ-N028** has the data of **CQ-062**, but part ঘ asks for the real image too.
+- **CQ-N021** has the mirror data of **CQ-108**, but part ঘ is about the power of a car from a graph.
+- **CQ-N012** (18 cm) and **CQ-N002** (12 cm) have different numbers and different parts.
