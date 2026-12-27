@@ -5,7 +5,7 @@ What works on the big exam sites, and how this site uses it:
 | Idea | Seen on | Here |
 |---|---|---|
 | Try before signing up | Chorcha, 10 Minute School, Save My Exams | 10 questions per chapter with no account; the answers move into the account later |
-| Free pages that search engines can find | Physics & Maths Tutor, Save My Exams | `physics/` has one page per chapter, listed in `sitemap.xml` |
+| Free pages that search engines can find | Physics & Maths Tutor, Save My Exams | `physics/` and `higher-math/` have one page per chapter, listed in `sitemap.xml` |
 | A reason to come back | Khan Academy, Chorcha | Question of the day, daily goal, streak, exam countdown |
 | Friendly competition | Seneca, Chorcha | Weekly board. Students choose to join, and points are for practising, not for being right |
 | Students bring students | Save My Exams | Score picture, "Challenge a friend", "Study with a friend" |

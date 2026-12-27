@@ -7,7 +7,7 @@ Reads  supabase/bank_ssc_physics_ch*.sql and supabase/bank_ssc_hmath_ch*.sql
 Writes data/try/ch<N>.json   free practice MCQs in Physics (also used for the question of the day)
        data/try/hm<N>.json   free practice MCQs in Higher Math
        data/stats.json       how many questions each chapter has ("math" holds Higher Math)
-       physics/chapter-<N>.html, physics/index.html, sitemap.xml   pages search engines can read
+       physics/ and higher-math/ (index.html, chapter-<N>.html), sitemap.xml   pages search engines can read
 Run it again after the bank files change, then commit the result.
 """
 import collections, glob, hashlib, html, json, os, re
@@ -19,6 +19,15 @@ ASSET = '20261226c'
 # good for practice, but not for a first impression: debatable, needs another question, or too narrow
 SKIP = set('''SSC-PHY-01-MCQ-G068 SSC-PHY-01-MCQ-G029 SSC-PHY-01-MCQ-068 SSC-PHY-02-MCQ-057 SSC-PHY-04-MCQ-G161 SSC-PHY-04-MCQ-007 SSC-PHY-05-MCQ-T046 SSC-PHY-05-MCQ-T047 SSC-PHY-05-MCQ-T027 SSC-PHY-05-MCQ-G128 SSC-PHY-08-MCQ-017 SSC-PHY-08-MCQ-028 SSC-PHY-09-MCQ-G061 SSC-PHY-09-MCQ-T039 SSC-PHY-10-MCQ-T061 SSC-PHY-10-MCQ-007 SSC-PHY-10-MCQ-022 SSC-PHY-11-MCQ-G065 SSC-PHY-11-MCQ-G024 SSC-PHY-06-G069 SSC-HM-04-MCQ-T035 SSC-HM-06-MCQ-T029 SSC-HM-10-MCQ-T031'''.split())
 LBL = 'কখগঘ'
+KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/'   # same version as index.html
+MATH_HEAD = f'''  <link rel="stylesheet" href="{KATEX}katex.min.css">
+  <style>.katex {{ font-size: 1.08em; }} .q p, .opts li {{ overflow-x: auto; overflow-y: hidden; }} .opts li {{ padding-block: 9px; }}</style>
+  <script defer src="{KATEX}katex.min.js"></script>
+  <script defer src="{KATEX}contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('main'), {{ delimiters: [{{ left: '$', right: '$', display: false }}], throwOnError: false, strict: 'ignore' }})"></script>
+'''
+# folder, Bangla name, cover picture, address of the free practice, extra lines in <head>
+PAGES = {'physics': ('physics', 'পদার্থবিজ্ঞান', 'physics-ch{}-still.svg', '#/try/{}', ''),
+         'hmath': ('higher-math', 'উচ্চতর গণিত', 'hmath-ch{}.svg', '#/try/math/{}', MATH_HEAD)}
 TOKEN = re.compile(r"\$q\$(.*?)\$q\$(?:::jsonb)?|'((?:[^']|'')*)'(?:::jsonb)?|((?i:null|true|false)|-?\d+(?:\.\d+)?)|([(),;])", re.S)   # $q$ is the quote mark, $Q$ is a formula
 
 
@@ -98,7 +107,7 @@ def md(s):
     return ''.join(f'<p>{p.strip().replace(chr(10), "<br>")}</p>' for p in re.split(r'\n\s*\n', s) if p.strip())
 
 
-def page(title, desc, path, body, ld):
+def page(title, desc, path, body, ld, head=''):
     e = lambda s: html.escape(s, quote=True)
     return f'''<!doctype html>
 <html lang="bn">
@@ -121,8 +130,8 @@ def page(title, desc, path, body, ld):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="pages.css?v={ASSET}">
-  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+  <link rel="stylesheet" href="{'' if path.startswith('physics/') else '../physics/'}pages.css?v={ASSET}">
+{head}  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head>
 <body>
   <header><a class="logo" href="../">🎓 Online Exam</a><a class="cta sm" href="../#/login">লগ ইন</a></header>
@@ -168,19 +177,17 @@ def free_set(subject, prefix):
     return chapters, stats, board
 
 
-def main():
-    count = lambda st: sum(s['mcq'] + s['short'] + s['cq'] for s in st)
-    chapters, stats, board = free_set('physics', 'ch')
-    nos = sorted(chapters)
-    math = free_set('hmath', 'hm')[1]
-    write('data/stats.json', json.dumps({'chapters': stats, 'total': count(stats), 'math': {'chapters': math, 'total': count(math)}}, ensure_ascii=False, separators=(',', ':')))
-
+def pages(subject, prefix, chapters, stats, board):
+    """One page per chapter and a list of chapters. Returns their addresses."""
+    folder, sub, cover, free, head = PAGES[subject]
+    sub_of = sub + 'ের'
+    nos = [s['no'] for s in stats]
     for s in stats:
         no, name = s['no'], s['name']
-        chosen = json.load(open(os.path.join(ROOT, f'data/try/ch{no}.json'), encoding='utf-8'))[:ON_PAGE]
+        chosen = json.load(open(os.path.join(ROOT, f'data/try/{prefix}{no}.json'), encoding='utf-8'))[:ON_PAGE]
         topics = sorted({q['topic'] for q in chapters[no] if q['topic'] and not q['topic'].startswith('Other')})
-        title = f'{name} MCQ ও সৃজনশীল প্রশ্ন | SSC পদার্থবিজ্ঞান অধ্যায় {no}'
-        desc = f'SSC পদার্থবিজ্ঞান অধ্যায় {no} ({name}): {s["mcq"]}টি MCQ, {s["short"]}টি সংক্ষিপ্ত ও {s["cq"]}টি সৃজনশীল প্রশ্ন, {"বোর্ড ও স্কুলের প্রশ্ন " if board[no] else ""}উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
+        title = f'{name} MCQ ও সৃজনশীল প্রশ্ন | SSC {sub} অধ্যায় {no}'
+        desc = f'SSC {sub} অধ্যায় {no} ({name}): {s["mcq"]}টি MCQ, {s["short"]}টি সংক্ষিপ্ত ও {s["cq"]}টি সৃজনশীল প্রশ্ন, {"বোর্ড ও স্কুলের প্রশ্ন " if board[no] else ""}উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
         qs = ''
         for i, q in enumerate(chosen, 1):
             tags = ' '.join(f'<span class="tag">{html.escape("All boards" if b["b"] == "All boards" else b["b"])} {b.get("y") or ""}</span>' for b in q['boards'][:3])
@@ -192,33 +199,43 @@ def main():
         i = nos.index(no)
         near = ''.join(f'<a href="chapter-{x["no"]}.html">{a}অধ্যায় {x["no"]}: {html.escape(x["name"])}{z}</a>' for x, a, z in
                        ([(stats[i - 1], '← ', '')] if i else []) + ([(stats[i + 1], '', ' →')] if i + 1 < len(stats) else []))
-        body = f'''    <nav class="crumb"><a href="../">হোম</a> › <a href="./">SSC পদার্থবিজ্ঞান</a> › অধ্যায় {no}</nav>
-    <img class="cover" src="../samples/covers/physics-ch{no}-still.svg" alt="{html.escape(name)}" width="720" height="300">
+        body = f'''    <nav class="crumb"><a href="../">হোম</a> › <a href="./">SSC {sub}</a> › অধ্যায় {no}</nav>
+    <img class="cover" src="../samples/covers/{cover.format(no)}" alt="{html.escape(name)}" width="720" height="300">
     <h1>{html.escape(name)}</h1>
-    <p class="lead">SSC পদার্থবিজ্ঞান, অধ্যায় {no}। {'বোর্ড ও স্কুলের প্রশ্ন' if board[no] else 'পাঠ্যবইয়ের অনুশীলনী ও অনুশীলনের প্রশ্ন'}, উত্তর ও ব্যাখ্যাসহ।</p>
+    <p class="lead">SSC {sub}, অধ্যায় {no}। {'বোর্ড ও স্কুলের প্রশ্ন' if board[no] else 'পাঠ্যবইয়ের অনুশীলনী ও অনুশীলনের প্রশ্ন'}, উত্তর ও ব্যাখ্যাসহ।</p>
     <ul class="nums"><li><b>{s['mcq']}</b> MCQ</li><li><b>{s['short']}</b> সংক্ষিপ্ত প্রশ্ন</li><li><b>{s['cq']}</b> সৃজনশীল প্রশ্ন</li></ul>
-    <p><a class="cta" href="../#/try/{no}">ফ্রি {min(10, s['try'])}টি প্রশ্ন দিয়ে শুরু করো →</a> <span class="note">অ্যাকাউন্ট লাগবে না</span></p>
+    <p><a class="cta" href="../{free.format(no)}">ফ্রি {min(10, s['try'])}টি প্রশ্ন দিয়ে শুরু করো →</a> <span class="note">অ্যাকাউন্ট লাগবে না</span></p>
     <h2>{'বোর্ড পরীক্ষার প্রশ্ন' if board[no] else 'নমুনা প্রশ্ন'}</h2>
 {qs}    <section class="end"><h2>পুরো অধ্যায় অনুশীলন করো</h2><p>ফ্রি অ্যাকাউন্ট খুললে এই অধ্যায়ের সব {s['mcq'] + s['short'] + s['cq']}টি প্রশ্ন, মডেল টেস্ট ও ফ্ল্যাশকার্ড পাবে। তোমার অগ্রগতিও সংরক্ষিত থাকবে।</p><a class="cta" href="../#/login?new">ফ্রি অ্যাকাউন্ট খোলো</a></section>
     <h2>এই অধ্যায়ের বিষয়গুলো</h2><p class="topics" lang="en">{' '.join(f'<span class="tag">{html.escape(t)}</span>' for t in topics)}</p>
     <nav class="near">{near}</nav>'''
-        path = f'physics/chapter-{no}.html'
+        path = f'{folder}/chapter-{no}.html'
         write(path, page(title, desc, path, body, {'@context': 'https://schema.org', '@graph': [
-            crumbs(('হোম', ''), ('SSC পদার্থবিজ্ঞান', 'physics/'), (name, path)),
+            crumbs(('হোম', ''), (f'SSC {sub}', f'{folder}/'), (name, path)),
             {'@type': 'LearningResource', 'name': title, 'description': desc, 'inLanguage': 'bn', 'learningResourceType': 'Practice problem',
-             'educationalLevel': 'SSC', 'isAccessibleForFree': True, 'url': SITE + path, 'about': name}]}))
+             'educationalLevel': 'SSC', 'isAccessibleForFree': True, 'url': SITE + path, 'about': name}]}, head))
     total = sum(s['mcq'] + s['short'] + s['cq'] for s in stats)
-    title = 'SSC পদার্থবিজ্ঞান প্রশ্নব্যাংক: অধ্যায়ভিত্তিক MCQ ও সৃজনশীল'
-    desc = f'SSC পদার্থবিজ্ঞানের {len(stats)}টি অধ্যায়ের {total}টি বোর্ড ও স্কুলের প্রশ্ন, উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
-    cards = ''.join(f'''<a class="ch" href="chapter-{s['no']}.html"><img src="../samples/covers/physics-ch{s['no']}-still.svg" alt="" loading="lazy" width="720" height="300"><small>অধ্যায় {s['no']}</small><b>{html.escape(s['name'])}</b><span>{s['mcq']} MCQ · {s['short']} সংক্ষিপ্ত · {s['cq']} সৃজনশীল</span></a>''' for s in stats)
-    write('physics/index.html', page(title, desc, 'physics/', f'''    <nav class="crumb"><a href="../">হোম</a> › SSC পদার্থবিজ্ঞান</nav>
-    <h1>SSC পদার্থবিজ্ঞান প্রশ্নব্যাংক</h1><p class="lead">{len(stats)}টি অধ্যায়, {total}টি প্রশ্ন। একটি অধ্যায় বেছে নাও।</p>
-    <div class="chs">{cards}</div>''', {'@context': 'https://schema.org', '@graph': [crumbs(('হোম', ''), ('SSC পদার্থবিজ্ঞান', 'physics/'))]}))
-    urls = ['', 'physics/'] + [f'physics/chapter-{n}.html' for n in nos]
+    title = f'SSC {sub} প্রশ্নব্যাংক: অধ্যায়ভিত্তিক MCQ ও সৃজনশীল'
+    desc = f'SSC {sub_of} {len(stats)}টি অধ্যায়ের {total}টি বোর্ড ও স্কুলের প্রশ্ন, উত্তর ও ব্যাখ্যাসহ। ফ্রি অনুশীলন করো।'
+    cards = ''.join(f'''<a class="ch" href="chapter-{s['no']}.html"><img src="../samples/covers/{cover.format(s['no'])}" alt="" loading="lazy" width="720" height="300"><small>অধ্যায় {s['no']}</small><b>{html.escape(s['name'])}</b><span>{s['mcq']} MCQ · {s['short']} সংক্ষিপ্ত · {s['cq']} সৃজনশীল</span></a>''' for s in stats)
+    write(f'{folder}/index.html', page(title, desc, f'{folder}/', f'''    <nav class="crumb"><a href="../">হোম</a> › SSC {sub}</nav>
+    <h1>SSC {sub} প্রশ্নব্যাংক</h1><p class="lead">{len(stats)}টি অধ্যায়, {total}টি প্রশ্ন। একটি অধ্যায় বেছে নাও।</p>
+    <div class="chs">{cards}</div>''', {'@context': 'https://schema.org', '@graph': [crumbs(('হোম', ''), (f'SSC {sub}', f'{folder}/'))]}, head))
+    return [f'{folder}/'] + [f'{folder}/chapter-{n}.html' for n in nos]
+
+
+def main():
+    count = lambda st: sum(s['mcq'] + s['short'] + s['cq'] for s in st)
+    chapters, stats, board = free_set('physics', 'ch')
+    math_set = free_set('hmath', 'hm')
+    math = math_set[1]
+    write('data/stats.json', json.dumps({'chapters': stats, 'total': count(stats), 'math': {'chapters': math, 'total': count(math)}}, ensure_ascii=False, separators=(',', ':')))
+
+    urls = [''] + pages('physics', 'ch', chapters, stats, board) + pages('hmath', 'hm', *math_set)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     for s in stats + math:
         print(s)
-    print('total', total, '+', count(math))
+    print('total', count(stats), '+', count(math))
 
 
 if __name__ == '__main__':

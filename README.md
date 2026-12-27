@@ -180,7 +180,7 @@ Marks: 1, 2, 3, 4
 - **Flashcards:** run `add_flashcards.sql` once (a fresh `schema.sql` already includes it). Until then, what a student remembers stays on their own device and is sent the next time they open the site after you run it.
 - **Weekly board and question reports:** run `add_student_extras.sql` once, after `add_daily_goal.sql` (a fresh `schema.sql` already includes it). The board lists only students who choose to join, by username. Reports from the ⚑ button on a question show on the teacher's Exams page and in the profile menu.
 - **Without an account:** visitors can open the home page (`#/welcome`), 10 questions per chapter (`#/try/8` for Physics, `#/try/math/8` for Higher Math) and the question of the day (`#/daily`). These use a small public copy of 12 MCQs per chapter in `data/try/`. Answers stay on the device and move into the account when the visitor signs up there.
-- **After changing the question bank** run `python3 tools/build_public.py`. It refreshes the free questions, the counts on the home page (Physics and Higher Math), the search pages in `physics/` and `sitemap.xml`. If `data/` changed, raise the version in `public.js` (`V`) too.
+- **After changing the question bank** run `python3 tools/build_public.py`. It refreshes the free questions, the counts on the home page (Physics and Higher Math), the search pages in `physics/` and `higher-math/` and `sitemap.xml`. If `data/` changed, raise the version in `public.js` (`V`) too.
 - **Forgot password** needs your site's address in Supabase: Authentication → URL Configuration → *Site URL*. The free email service sends only a few emails an hour.
 - **Bringing students in:** see `MARKETING.md` and the poster in `marketing/`.
 - **Daily goal and streak:** run `add_daily_goal.sql` once (a fresh `schema.sql` already includes it). Without it the dashboard only estimates past days, and the chosen goal stays on the student's device.
@@ -207,7 +207,7 @@ supabase/bank_ssc_hmath_ch*.sql                       ← Higher Math question b
 public.js                                             ← pages without login, sharing, countdown, weekly board, question reports
 bank.js                                               ← question bank: search, and browse by chapter, board and year, or school
 student.js                                            ← student pages: Today, chapters, practice sets, Read page, profile menu
-data/, physics/, sitemap.xml                          ← made by tools/build_public.py, do not edit by hand
+data/, physics/, higher-math/, sitemap.xml            ← made by tools/build_public.py, do not edit by hand
 manifest.webmanifest, icons/                          ← "Add to your phone" and the picture shown when a link is shared
 MARKETING.md, marketing/poster.png                    ← plan, ready-to-use posts and a poster with a QR code
 ```
