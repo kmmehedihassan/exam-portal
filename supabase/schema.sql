@@ -791,6 +791,7 @@ create index if not exists bank_items_chapter_idx on public.bank_items (subject,
 alter table public.bank_items add column if not exists qtype  text  not null default 'mcq';
 alter table public.bank_items add column if not exists answer text  not null default '';
 alter table public.bank_items add column if not exists parts  jsonb not null default '[]';
+alter table public.bank_items add column if not exists school_years jsonb not null default '{}';   -- {"school name": [2026, 2025]}, filled by add_school_years.sql
 alter table public.bank_items alter column correct_index drop not null;
 alter table public.bank_items alter column options set default '[]';
 do $$ begin

@@ -5,8 +5,10 @@
   const REPEAT = 3;                  // "came again and again": in this many papers or more
   const MAX_FOUND = 300;             // a search stops here
   const BOARDS = ['Dhaka', 'Rajshahi', 'Cumilla', 'Jashore', 'Chattogram', 'Barishal', 'Sylhet', 'Dinajpur', 'Mymensingh', 'Madrasah'];
-  // the same school is written in several ways in the papers ("এন্ড", "অ্যান্ড", with or without commas): they count as one
-  const schoolKey = s => s.normalize('NFC').replace(/(^|\s)(এন্ড|এণ্ড|অ্যান্ড|এ্যান্ড|অ্যাণ্ড|ও|&)(?=\s)/g, ' ').replace(/ী/g, 'ি').replace(/[\s,.\-–—'’()।\u200c\u200d]/g, '');
+  // the same school is written in several ways in the papers ("এন্ড", "অ্যান্ড", with or without commas): they count as one.
+  // A town after the comma says nothing new when the name already has it: "বগুড়া জিলা স্কুল, বগুড়া" = "বগুড়া জিলা স্কুল"
+  const noTown = s => { const p = s.split(/\s*,\s*/), town = p[p.length - 1]; return p.length > 1 && town && p[0].split(/\s+/).includes(town) ? p.slice(0, -1).join(', ') : s; };
+  const schoolKey = s => noTown(s.normalize('NFC').trim()).replace(/(^|\s)(এন্ড|এণ্ড|অ্যান্ড|এ্যান্ড|অ্যাণ্ড|ও|&)(?=\s)/g, ' ').replace(/ী/g, 'ি').replace(/[\s,.\-–—'’()।\u200c\u200d]/g, '');
   const enNum = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
   function init(ctx) {
@@ -142,7 +144,7 @@
       $$('[data-by]').forEach(b => b.onclick = () => { by = b.dataset.by; draw(); });
       wireSearch(); draw();
     }
-    return { index, scope, viewHome, searchBox, wireSearch, findHref, back: () => last };
+    return { schoolKey, index, scope, viewHome, searchBox, wireSearch, findHref, back: () => last };
   }
-  window.Bank = { init };
+  window.Bank = { init, schoolKey };
 })();

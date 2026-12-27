@@ -1949,6 +1949,8 @@ Marks: 1, 2, 3, 4
   document.addEventListener('click', e => { const b = e.target.closest('[data-pick-subject]'); if (!b) return;
     testStore.set('subject', b.dataset.pickSubject);
     if (/[?&]ch=/.test(location.hash)) location.hash = location.hash.split('?')[0]; else if (/^#\/formulas\/./.test(location.hash)) location.hash = '#/formulas'; else route(); });
+  // a school with the exam years its question came in: "রাজশাহী ক্যাডেট কলেজ (2026, 2025)"; only the name where the year is not known
+  const schoolLabels = q => (q.schools || []).map(s => { const y = (q.school_years || {})[s]; return y && y.length ? `${s} (${y.join(', ')})` : s; });
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
@@ -2209,8 +2211,10 @@ Marks: 1, 2, 3, 4
     const partName = t => scope ? (mixed ? subjectName(t.split('/')[0]) + ' · ' : '') + tx('অধ্যায় ', 'Chapter ') + t.split('/').pop() : topicOf(t);
     const topics = scope ? [...new Set(items.map(part))].sort((a, b) => (mixed ? bySubject(a.split('/')[0], b.split('/')[0]) : 0) || a.split('/').pop() - b.split('/').pop()) : uniq(items.map(q => q.topic).filter(Boolean));
     const boards = uniq(items.flatMap(q => (q.boards || []).map(b => b.b)));
-    const years = uniq(items.flatMap(q => (q.boards || []).map(b => b.y)).filter(Boolean)).reverse();
-    const schools = uniq(items.flatMap(q => q.schools || []));
+    const hasSchoolYears = items.some(q => Object.keys(q.school_years || {}).length);
+    const years = uniq(items.flatMap(q => [...(q.boards || []).map(b => b.y), ...Object.values(q.school_years || {}).flat()]).filter(Boolean)).reverse();
+    const schoolBy = {}; items.forEach(q => (q.schools || []).forEach(s => { const c = schoolBy[Bank.schoolKey(s)] ||= {}; c[s] = (c[s] || 0) + 1; }));   // one entry per school, under its most used spelling
+    const schools = Object.entries(schoolBy).map(([k, c]) => [k, Object.entries(c).sort((a, b) => b[1] - a[1])[0][0]]).sort((a, b) => a[1].localeCompare(b[1], 'bn'));
     const sets = uniq(items.flatMap(q => q.sets || []));
     if (!teacher) await loadToday();
     const goalCheer = id => { if (countToday([id])) { Cute.rain(); toast(tx('🎉 আজকের লক্ষ্য পূরণ!', '🎉 Daily goal reached!'), 'ok'); } };
@@ -2269,7 +2273,7 @@ Marks: 1, 2, 3, 4
       <div class="card bank-filters qb-filters" id="qb-filters">
         <label>${tx('বোর্ড', 'Board')}<select id="qf-board"><option value="">${tx('সব বোর্ড', 'All boards')}</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? tx('সকল বোর্ড (একই প্রশ্ন)', 'Common paper (all boards)') : esc(tx(window.Student.boardName(b), b))}</option>`).join('')}</select></label>
         <label>${tx('সাল', 'Year')}<select id="qf-year"><option value="">${tx('সব সাল', 'All years')}</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label>
-        <label>${tx('স্কুল', 'School')}<select id="qf-school"><option value="">${tx('সব স্কুল', 'All schools')}</option><option value="*">${tx('যেকোনো স্কুলের প্রশ্ন', 'Any school question')}</option>${schools.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
+        <label>${tx('স্কুল', 'School')}<select id="qf-school"><option value="">${tx('সব স্কুল', 'All schools')}</option><option value="*">${tx('যেকোনো স্কুলের প্রশ্ন', 'Any school question')}</option>${schools.map(([k, s]) => `<option value="${esc(k)}">${esc(s)}</option>`).join('')}</select></label>
         ${sets.length > 1 ? `<label>${tx('উৎস', 'Set')}<select id="qf-set"><option value="">${tx('সব উৎস', 'All sets')}</option>${sets.map(s => `<option value="${esc(s)}">${esc(tx(SET_BN[s] || s, s))}</option>`).join('')}</select></label>` : ''}
         <label>${tx('দেখাও', 'Show')}<select id="qf-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}${k === 'class' ? ` (${nWrongQ})` : ''}</option>`).join('')}</select></label>
         <label class="bf-search">${tx('খোঁজো', 'Search')}<input type="search" id="qf-q" placeholder="${tx('প্রশ্নের শব্দ লেখো…', 'Words in the question…')}"></label>
@@ -2316,8 +2320,11 @@ Marks: 1, 2, 3, 4
         const p = P[q.id] || {};
         if (qtype && bankType(q) !== qtype) return false;
         if (topic && part(q) !== topic) return false;
-        if ((fb || fy) && !(q.boards || []).some(b => (!fb || b.b === fb) && (!fy || String(b.y) === fy))) return false;
-        if (fs === '*' ? !(q.schools || []).length : fs && !(q.schools || []).includes(fs)) return false;
+        const ofSchool = s => fs === '*' || Bank.schoolKey(s) === fs;
+        if (fs && !(q.schools || []).some(ofSchool)) return false;
+        const boardOk = (q.boards || []).some(b => (!fb || b.b === fb) && (!fy || String(b.y) === fy));
+        const schoolOk = !!fy && Object.entries(q.school_years || {}).some(([s, l]) => (!fs || ofSchool(s)) && l.includes(+fy));
+        if (fb ? !boardOk : fy && !(fs && hasSchoolYears ? schoolOk : boardOk || schoolOk)) return false;   // a year alone finds board and school papers; with a school chosen it is that school's paper
         if (fset && !(q.sets || []).includes(fset)) return false;
         if (fst === 'new' && p.picked != null) return false;
         if (fst === 'wrong' && !(p.picked != null && !p.is_correct)) return false;
@@ -2336,7 +2343,7 @@ Marks: 1, 2, 3, 4
       const tags = [scope && `<span class="pill">${mixed ? esc(subjectName(q.subject)) + ' · ' : ''}${tx('অধ্যায়', 'Ch')} ${q.chapter_no}</span>`, nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
         q.topic && `<span class="pill topic">${esc(topicOf(q.topic))}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
-        ...(q.schools || []).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
+        ...schoolLabels(q).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
       const opt = (o, k) => {
         let cls = '';
         if (answered) { if (k === q.correct_index) cls = 'right'; else if (k === p.picked) cls = 'wrong'; else cls = 'dim'; }
@@ -2483,7 +2490,7 @@ Marks: 1, 2, 3, 4
           const skipped = chosen.length - toCopy.length;
           if (!toCopy.length) { btn.disabled = false; return toast('Those questions are already in that exam', 'err'); }
           const start = Math.max(0, ...(have || []).map(h => h.position)) + 1;
-          const srcOf = q => [...(q.boards || []).map(boardLabel), ...(q.schools || [])].join('; ');
+          const srcOf = q => [...(q.boards || []).map(boardLabel), ...schoolLabels(q)].join('; ');
           const rows = toCopy.map((q, i) => { const t = bankType(q), pm = t === 'cq' ? (q.parts || []).map(x => Number(x.marks) || 0) : [];
             return fitRow({ exam_id: tid, position: start + i, body: q.body, qtype: t,
               options: t === 'mcq' ? q.options : t === 'cq' ? (q.parts || []).map(x => x.q) : [],
@@ -2777,14 +2784,17 @@ Marks: 1, 2, 3, 4
     const teacher = me.role === 'teacher', seenNow = new Set();   // teachers look through the cards; nothing is saved for them
     const qp = new URLSearchParams(location.hash.split('?')[1] || '');
     const [it, saved, , words, sheets] = await Promise.all([
-      fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name, boards, schools, q0:parts->0->>q, q1:parts->1->>q').eq('qtype', 'cq').order('id')),
+      (async () => {
+        const get = more => fetchAll(() => sb.from('bank_items').select(`id, subject, chapter_no, chapter_name, boards, schools${more}, q0:parts->0->>q, q1:parts->1->>q`).eq('qtype', 'cq').order('id'));
+        const r = await get(', school_years'); return r.error && r.error.code === '42703' ? get('') : r;   // add_school_years.sql has not run yet
+      })(),
       teacher ? { local: false, rows: {} } : loadCards(), teacher ? null : loadToday(),
       Promise.all(Object.keys(NOTES).map(sub => noteFile(noteKey(sub) + '-words').then(w => [sub, w]))).catch(() => []),
       Promise.all(Object.keys(NOTES).map(sub => noteFile(noteKey(sub) + '-formulas').then(w => [sub, w]))).catch(() => [])]);
     if (it.error) throw it.error;
     const S = saved.rows, today = () => dayOf(Date.now()), chKey = c => c.subject + '/' + c.ch;
     const parts = [];
-    (it.data || []).forEach(q => [0, 1].forEach(k => { const text = q['q' + k]; if (text && text.trim() && !text.includes('সিলেবাস বহির্ভূত')) parts.push({ id: q.id + ':' + k, item: q.id, k, text, subject: q.subject, ch: q.chapter_no, name: q.chapter_name, tags: [...(q.boards || []).map(boardLabel), ...(q.schools || [])] }); }));
+    (it.data || []).forEach(q => [0, 1].forEach(k => { const text = q['q' + k]; if (text && text.trim() && !text.includes('সিলেবাস বহির্ভূত')) parts.push({ id: q.id + ':' + k, item: q.id, k, text, subject: q.subject, ch: q.chapter_no, name: q.chapter_name, tags: [...(q.boards || []).map(boardLabel), ...schoolLabels(q)] }); }));
     const only = qp.get('ch'), sub = pickSubject(parts, only && only.split('/')[0]);
     let deck = groupBy(parts, p => `${chKey(p)}/${p.k}/${cardKey(p.text)}`).map(g => {
       const known = g.find(p => S[p.id]);   // keep the memory even if another copy of the question comes first now
@@ -3218,7 +3228,7 @@ Marks: 1, 2, 3, 4
   // change the address without drawing the page twice (route() runs once, either here or on hashchange)
   const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
     getMe: () => me, go: h => go(h) });
-  const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
+  const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, schoolLabels, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
     loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h), pickSubject, bankScope: qp => Bank.scope(qp) });
   const Bank = window.Bank.init({ app, sb, $, $$, esc, tx, getMe: () => me, bankType, TYPE_NAME, coverPic, coverOf, fetchAll, forExam, forExamNote, Student, pickSubject, setHashQuiet: h => setHashQuiet(h), boardName: window.Student.boardName,
     topicNames: I => [...new Set(I.map(q => q.topic).filter(Boolean))].map(t => [t, window.Student.topicName(t)]) });

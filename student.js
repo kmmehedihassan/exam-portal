@@ -76,7 +76,7 @@
     items.forEach(q => { const e = c[q.qtype || 'mcq'] ||= [0, 0]; e[1]++; if (isTried(q)) e[0]++; }); return typeBars(c); };
 
   function init(ctx) {
-    const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
+    const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, schoolLabels, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
       chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, bankScope, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, pickSubject } = ctx;
     const Cute = window.Cute;
     const TYPE = { mcq: 'MCQ', short: L('সংক্ষিপ্ত', 'Short'), cq: L('সৃজনশীল', 'CQ') };
@@ -309,7 +309,7 @@
 
       function draw() {
         const q = Q[set.ids[at]], r = set.res[q.id], t = bankType(q), parts = q.parts || [], nDone = Object.keys(set.res).length;
-        const tags = [...(q.boards || []).map(boardLabel), ...(q.schools || [])];
+        const tags = [...(q.boards || []).map(boardLabel), ...schoolLabels(q)];
         const all = t === 'cq' ? parts.every((x, k) => open.has(k)) : open.has(0);
         const self = r || !(t === 'cq' ? open.size : open.has(0)) ? '' : `<div class="ps-self"><b>${L('তোমার উত্তরের সাথে মিলিয়ে দেখো। পেরেছ?', 'Compare with your own answer. Did you know it?')}</b><div><button type="button" class="btn ps-no" data-self="0">↺ ${L('পারিনি', 'Not yet')}</button><button type="button" class="btn ps-yes" data-self="1">✓ ${L('পেরেছি', 'I knew it')}</button></div></div>`;
         const main = t === 'mcq' ? `<div class="qb-opts">${(q.options || []).map((o, k) => { const cls = !r ? '' : k === q.correct_index ? 'right' : k === r.picked ? 'wrong' : 'dim';
