@@ -2406,3 +2406,12 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .rd table { position: relative; }
 .rd-more { margin-top: 6px; } .rd-more:last-child { margin-bottom: 0; } .rd-exh { margin: 4px 2px 14px; } .rd-exh h2 { margin: 0 0 4px; font-size: 1.25rem; } .rd-exh p { margin: 0; }
 .rd-part h2:focus { outline: none; }
+/* step-by-step drawings (draw.js) */
+.dw-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 560px; min-height: 46px; margin: 8px auto 16px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border: 1.5px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+.dw { max-width: 560px; margin: 14px auto 18px; padding: 12px; border-radius: 18px; background: var(--card); border: 1.5px solid color-mix(in srgb, var(--primary) 30%, var(--line)); }
+.dw-pic { border-radius: 12px; background: #fff; overflow: hidden; } .dw-pic svg { display: block; width: 100%; height: auto; font-family: Arial, 'Noto Sans Bengali', sans-serif; }
+.dw-say { display: grid; margin: 12px 2px 8px; } .dw-say p { grid-area: 1 / 1; margin: 0; visibility: hidden; line-height: 1.65; } .dw-say p.on { visibility: visible; } .dw-say b { display: inline-block; margin-right: 4px; padding: 0 9px; border-radius: 99px; font-size: .82rem; color: #fff; background: var(--primary); }
+.dw-dots { display: flex; justify-content: center; } .dw-dots button { width: 34px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; } .dw-dots button::before { content: ''; display: block; width: 10px; height: 10px; margin: auto; border-radius: 9px; background: var(--line); transition: width .2s; } .dw-dots button.on::before { background: var(--primary); } .dw-dots button[aria-current]::before { width: 24px; }
+.dw-bar { display: flex; gap: 8px; margin-top: 8px; } .dw-bar .btn { flex: 1; min-height: 44px; padding-inline: 6px; justify-content: center; white-space: nowrap; } .dw-bar .dw-play { flex: 1.3; } .dw { container-type: inline-size; scroll-margin-top: 80px; } @container (max-width: 19em) { .dw-bar { flex-wrap: wrap; } .dw-bar .dw-play { order: -1; flex: 1 1 100%; } .dw-dots button { width: 26px; } }
+@media screen { img.dw-off { display: none !important; } }
+@media print { .dw, .dw-open { display: none !important; } }

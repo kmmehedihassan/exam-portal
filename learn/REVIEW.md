@@ -152,3 +152,4 @@ Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same too
 - Chapter 13 uses "সমগ্রতল" for the area of all faces. The slant height of a pyramid is measured to the middle of a side of the base.
 - Chapter 8 uses `cosec`, as the bank does.
 - Do not rename a formula or a word: a student's flashcard memory is kept by its name.
+- Chapter 4 has step-by-step drawings (`draw.js`). A picture whose name is in `SCENES` there gets the button "ধাপে ধাপে আঁকা দেখো", in the notes and in the question bank. The letters and steps must match the text next to the picture.
