@@ -137,7 +137,15 @@ The textbook (page 270) says 0.03 s, and the reading note uses that. Two bank an
 
 Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same tool builds them: `python3 tools/build_learn.py`.
 
-- The Higher Math textbook was not available. The notes follow the topics of the question bank and the usual SSC syllabus. A teacher should compare the part numbers (1.1, 1.2 …) and the names of the theorems with the textbook.
+- Chapters 1 to 14 were compared with the NCTB Higher Math book (class 9-10, 2026 edition), page by page. Definitions, theorem proofs, constructions and problem types that were missing were added in new words, with new numbers and new drawings. No exercise was copied.
+- The part numbers (1.1, 1.2 …) are the site's own; the book numbers its parts differently.
+- Places where the book itself looks wrong. The notes use the correct form, and students do not see these remarks:
+  - Chapter 8, example 2: the working writes -540° where -520° is meant.
+  - Chapter 9, page 199: the sign of the odd root of a negative number has one minus too many.
+  - Chapter 9, page 214: the letters for domain and range of log₂x are swapped.
+  - Chapter 9 calls x^x an exponential function. In y = a^x the base must be a constant.
+  - Chapter 10, opening text: it speaks of positive or negative powers, but only whole powers from 0 are treated.
+  - Chapter 12, exercise 2: AB = CD and AB ∥ CD alone do not fix the direction, so the two vectors can also be opposite.
 - The text, examples and drawings were made for this site. The pictures `samples/hm/n-*.png` are new; the others are the bank's own drawings.
 - The last part of every note, "পরীক্ষায় যেমন আসে", has longer worked problems in the style of the creative questions and a table of common mistakes.
 - Chapter 11 takes the corners of a triangle against the clock for the area formula. Taken the other way the answer is negative; the note says so.

@@ -47,7 +47,7 @@ def reading(ch,path):   # parts of [kind, text] or [kind, question, text]; retur
             math(ch,b[2]); continue
         if ln==':::': flush(); box=None; continue
         if ln.startswith(':::') or m: err(ch,'reading',ln)
-        math(ch,ln.replace('$$','$')); buf.append(ln if '$$' in ln else re.sub(r'(\$[^$]{1,24}\$[।,;:?)])',r'<span class="rd-nb">\1</span>',ln))   # keeps a full stop on the line of its formula
+        math(ch,ln.replace('$$','$')); buf.append(ln if '$$' in ln else re.sub(r'\$([^$]+)\$([।,;:?)]?)',lambda m:f'<span class="rd-nb">{m[0]}</span>' if m[2] and len(m[1])<25 else m[0],ln))   # keeps a full stop on the line of its formula
     if box: err(ch,'box not closed',box)
     flush()
     for u in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text):
