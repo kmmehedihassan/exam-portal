@@ -9,6 +9,10 @@ Also turns the reading notes in learn/src/read/ch<N>.md (optional) into learn/ph
 the text and go to the page's own Examples section, under the same part and heading.
 The Higher Math files are named learn/higher-math-… in the same way.
 
+learn/src/hm/work/ch<N>.md (optional) holds the textbook's own tasks (কাজ) and exercises (অনুশীলনী) with solutions, under the parts
+of the reading note. A question is written as ":::q অনুশীলনী ১.১ · প্রশ্ন ৬", the question, "---", the solution, then ":::". When one question is
+printed in two places, join the two names with " + ".
+
 In "# quiz" (the quick facts), "== 1.1 Title" starts a part and "-- topic" puts a small heading over the facts that follow it.
 
 Writes learn/physics-ch<N>.json (map and quick facts), physics-words.json (vocabulary), physics-formulas.json (formula sheet)
@@ -84,6 +88,52 @@ def split(p):   # moves the worked examples of a part from 'b' to 'ex', with the
     if ex: p['ex']=ex
     m=b and len(b)==1 and re.match(r'### (.+)\n+',b[0][1])
     if m: p['rt']=m[1]; b[0][1]=b[0][1][m.end():]   # only one heading is left: it becomes the title of the part
+def breaks(m):   # a long list of members may go to the next line after a comma, so it fits a phone
+    x=m[1]
+    if len(x)<24: return m[0]
+    out,g,r='',0,0
+    for i,c in enumerate(x):
+        esc=i and x[i-1]=='\\'
+        if not esc: g+=(c=='{')-(c=='}'); r+=(c=='(')-(c==')')
+        out+=c+('\\allowbreak ' if c==',' and g==0 and r==0 else '')
+    return '$'+out+'$'
+def work(ch,path,parts):   # the textbook's tasks and exercises: parts of ['md',text] or ['q',name,question,solution], and the same questions in the order of the book
+    out=[]; box=None; buf=[]; text=open(path,encoding='utf-8').read(); title={p['n']:p['t'] for p in parts}
+    def flush():
+        t='\n'.join(buf).strip(); buf.clear()
+        if box:
+            x=re.split(r'\n---\n',t)
+            if len(x)!=2 or not all(y.strip() for y in x): err(ch,'needs a question, --- and a solution',box); return
+            out[-1]['b'].append(['q',box]+[y.strip() for y in x])
+        elif t: out[-1]['b'].append(['md',t])
+    for ln in text.split('\n'):
+        ln=ln.rstrip(); m=re.match(r'## (\S+) (.+)',ln); b=re.match(r':::q (.+)$',ln)
+        if m and not box:
+            if out: flush()
+            if title.get(m[1])!=m[2]: err(ch,'not a part of the note',ln)
+            out.append({'n':m[1],'t':m[2],'b':[]}); continue
+        if b:
+            if box: err(ch,'box inside box',ln)
+            flush(); box=b[1]; continue
+        if ln==':::': flush(); box=None; continue
+        if ln.startswith(':::') or m: err(ch,'work',ln)
+        math(ch,ln); buf.append(re.sub(r'\$([^$]+)\$',breaks,ln))
+    if box: err(ch,'box not closed',box)
+    flush()
+    for u in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text):
+        if not os.path.exists(os.path.join(os.path.dirname(O.rstrip('/')),u)): err(ch,'no picture',u)
+    sets={}
+    for i,p in enumerate(out):
+        for j,x in enumerate(p['b']):
+            if x[0]!='q': continue
+            for name in x[1].split(' + '):
+                k=re.match(r'(.+?) · (\D+?([০-৯]+).*)$',name)
+                if not k: err(ch,'name of the question',name); continue
+                L=sets.setdefault(k[1],[]); key=(int(k[3]),k[2])
+                if key in [y[0] for y in L]: err(ch,'question twice',name)
+                L.append((key,[i,j]))
+    order=sorted(sets,key=lambda k:(k=='কাজ',k))
+    return {'parts':out,'sets':[{'n':f'e{i+1}','t':k,'q':[y[1] for y in sorted(sets[k])]} for i,k in enumerate(order)]}
 for slug, S in SUBJECTS:
     print(slug); words, sheet, index = {}, {}, []
     for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')):
@@ -134,6 +184,11 @@ for slug, S in SUBJECTS:
         files[f'{slug}-ch{ch}.json']=d
         if os.path.exists(S+f'read/ch{ch}.md'):
             parts,index[-1]['read']=reading(ch,S+f'read/ch{ch}.md'); files[f'{slug}-ch{ch}-read.json']={'title':d['title'],'parts':parts}
+            if os.path.exists(S+f'work/ch{ch}.md'):
+                w=files[f'{slug}-ch{ch}-work.json']=work(ch,S+f'work/ch{ch}.md',parts); num={p['n']:sum(b[0]=='q' for b in p['b']) for p in w['parts']}
+                for p in parts:
+                    if num.get(p['n']): p['w']=num[p['n']]
+                index[-1]['work']=sum(num.values()); print('  work',num,{s['t']:len(s['q']) for s in w['sets']})
     files.update({f'{slug}-words.json':words,f'{slug}-formulas.json':sheet,f'{slug}-index.json':index})
 if bad: sys.exit(f'{bad} problems, nothing written')
 for n,d in files.items(): json.dump(d,open(O+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

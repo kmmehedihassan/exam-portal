@@ -137,7 +137,7 @@ The textbook (page 270) says 0.03 s, and the reading note uses that. Two bank an
 
 Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same tool builds them: `python3 tools/build_learn.py`.
 
-- Chapters 1 to 14 were compared with the NCTB Higher Math book (class 9-10, 2026 edition), page by page. Definitions, theorem proofs, constructions and problem types that were missing were added in new words, with new numbers and new drawings. No exercise was copied.
+- Chapters 1 to 14 were compared with the NCTB Higher Math book (class 9-10, 2026 edition), page by page. Definitions, theorem proofs, constructions and problem types that were missing were added in new words, with new numbers and new drawings. The worked examples of the notes are the site's own.
 - The part numbers (1.1, 1.2 …) are the site's own; the book numbers its parts differently.
 - Places where the book itself looks wrong. The notes use the correct form, and students do not see these remarks:
   - Chapter 8, example 2: the working writes -540° where -520° is meant.
@@ -153,3 +153,16 @@ Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same too
 - Chapter 8 uses `cosec`, as the bank does.
 - Do not rename a formula or a word: a student's flashcard memory is kept by its name.
 - Chapter 4 has step-by-step drawings (`draw.js`). A picture whose name is in `SCENES` there gets the button "ধাপে ধাপে আঁকা দেখো", in the notes and in the question bank. The letters and steps must match the text next to the picture.
+
+## Textbook exercises (chapter 1)
+
+Source: `learn/src/hm/work/ch1.md`. It has all of exercise 1.1 (30 questions) and 1.2 (17), and the class tasks (কাজ) of pages 2 to 33 (37). The questions are the textbook's; the solutions and drawings are the site's own. Exercise 1.1 question 12 and the task on page 15 (ঘ) are the same question, so it is shown once with both names. The textbook's own worked examples (উদাহরণ) are not included yet.
+
+Points a teacher may want to look at, because other solution books often give something else:
+- **1.1, question 29 (the mason):** answered as a contradiction: no such mason can exist.
+- **1.1, question 30:** answered as "no such set exists". It is not the empty set.
+- **1.2, question 9 (খ):** F(a² + 1) = |a|, not a.
+- **1.2, question 14 (খ):** the curve passes through (±4, −7), below the x-axis.
+- **1.2, question 17 (গ):** f⁻¹(x) = x² + 4 only for x ≥ 0, so its graph is half a parabola.
+- **Task, page 10 (খ):** each condition is proved in both directions.
+- **Task, page 15 (ঙ):** the match is n ↔ 3ⁿ⁻¹, because the set starts from 3⁰ = 1.
