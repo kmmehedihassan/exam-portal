@@ -71,3 +71,32 @@
 
 - **MCQ-T002** (Rajshahi 2017) and **MCQ-093**: the bank keeps ii ও iii, as in the test papers; the guide gives i ও ii and i ও iii.
 - **04-SQ-025**: the tag Dhaka 2023 is faint in the recording.
+
+# 2027 test-paper book
+
+66 new questions (3 MCQs, 19 short questions, 44 CQs) are in `bank_ssc_physics_ch3_2027.sql`, with ids ending in `N001`, `N002` and so on. 70 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Missing pages
+
+- Pages 148 and 149 of the PDF are missing. CQ nos. 10 and 11 could not be read and are not in the bank. No. 9 is printed again as no. 41 and is already **03-CQ-001**. The heading and stem of no. 12 are also on those pages, so its board or school is not known.
+
+## Counted as repeats
+
+- Two pairs are printed twice in the book (no. 38 = 19, 53 = 27), and no. 74 = 23. Each is kept once with all its sources.
+- No. 32 is the same as no. 4. It is **CQ-N004**, with both sources.
+- Seven short questions of the book (6, 24, 35, 37, 38, 39, 48) are already parts ক or খ of CQs in the bank.
+- **CQ-N016** has the same two cars as **CQ-077**, but its second picture and part ঘ are different, so both are kept.
+
+## Printed mistakes and choices
+
+- **MCQ-N001** (no. 10): the book marks two of the three statements. All three are action and reaction pairs, so the answer here is ঘ.
+- **CQ-N002**: the unused electron data (charge printed as 1.67 × 10⁻¹⁹) are left out.
+- **CQ-N006**: the answer uses the speed at 12 mm to find where the bullet stops.
+- **CQ-N007 (ঘ)**: the book says both cars are damaged equally. The forces are equal, but the lighter car changes speed more, so the answer is A.
+- **CQ-N008**, **CQ-N026**: the mass of the earth was not printed. It is added to the stem.
+- **CQ-N009**: with the printed speeds the kinetic energy grows after the collision. The answer says so.
+- **CQ-N020**: the time axis in the book ends at 20 s. The motion ends at 22 s.
+- **CQ-N028**: the book puts the 10 kg body, with the air drag, below. Then the string would be slack. The 10 kg body is above here, which gives the same 9.657 m/s² and a real tension of 0.572 N.
+- **CQ-N033**: the stem now says that the box slides at a steady speed, which the answer needs.
+- **CQ-N039 (ঘ)**: the coefficient of friction is printed as 2, which is not realistic. 0.2 is used. The answer (cannot go 100 m) is the same.
+- **CQ-N044**: the 454 m hole does not fit the 3 N friction, so part গ asks for the distance without friction in the 10 s.
