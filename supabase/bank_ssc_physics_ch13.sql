@@ -13,7 +13,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["20টি", "14টি", "8টি", "6টি"]$q$::jsonb, 2, $q$$^{14}_{6}$C এর ভরসংখ্যা, A = 14 এবং পারমাণবিক সংখ্যা, Z = 6।
 
 নিউট্রন সংখ্যা = A − Z = 14 − 6 = 8টি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-13-MCQ-T002$q$, 'SSC', 'Physics', 13, $q$আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স$q$, $q$Radioactivity and radiation$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 2, $q$mcq$q$, 
+($q$SSC-PHY-13-MCQ-T002$q$, 'SSC', 'Physics', 13, $q$আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স$q$, $q$Radioactivity and radiation$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$বাতাসে আলফা কণার গতিপথ কীরূপ?$q$, 
   $q$["সর্পিলাকার", "সরলরৈখিক", "এলোমেলো", "বৃত্তাকার"]$q$::jsonb, 1, $q$আলফা কণা ভারী বলে বাতাসের অণু-পরমাণুর সাথে সংঘর্ষেও সহজে দিক বদলায় না। তাই বাতাসে এর গতিপথ সরলরেখার মতো।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-13-MCQ-T003$q$, 'SSC', 'Physics', 13, $q$আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স$q$, $q$Radioactivity and radiation$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 

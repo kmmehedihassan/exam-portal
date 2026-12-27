@@ -898,7 +898,7 @@ $=\frac{0.85}{0.05}=17$
 ($q$SSC-PHY-01-MCQ-G027$q$, 'SSC', 'Physics', 1, $q$ভৌত রাশি এবং তাদের পরিমাপ$q$, $q$Development of physics and scientists$q$, $q$["Board & school"]$q$::jsonb, 227, $q$mcq$q$, 
   $q$বাংলাদেশের কোথায় নিউক্লিয়ার বিদ্যুৎ কেন্দ্র তৈরি হবে?$q$, 
   $q$["সুন্দরবন", "রামপাল", "রূপপুর", "বিজয়নগর"]$q$::jsonb, 2, $q$পাবনা জেলার ঈশ্বরদী উপজেলার রূপপুরে বাংলাদেশের নিউক্লিয়ার বিদ্যুৎ কেন্দ্রের স্থান নির্ধারণ করা হয়েছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-01-MCQ-G028$q$, 'SSC', 'Physics', 1, $q$ভৌত রাশি এবং তাদের পরিমাপ$q$, $q$Physical quantities and units$q$, $q$["Board & school"]$q$::jsonb, 228, $q$mcq$q$, 
+($q$SSC-PHY-01-MCQ-G028$q$, 'SSC', 'Physics', 1, $q$ভৌত রাশি এবং তাদের পরিমাপ$q$, $q$Physical quantities and units$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 228, $q$mcq$q$, 
   $q$নিচের কোন রাশিদ্বয় ভেক্টর রাশি?$q$, 
   $q$["ত্বরণ, দ্রুতি", "ভর, সময়", "সরণ, বেগ", "চাপ, দীপন তীব্রতা"]$q$::jsonb, 2, $q$যে রাশির মান ও দিক উভয়ই আছে, তাকে ভেক্টর রাশি বলে। সরণ, বেগ ও ত্বরণ ভেক্টর রাশি।
 

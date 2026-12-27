@@ -33,7 +33,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 বাক্সটি না উল্টিয়ে সরে গেলে তার সকল কণা একসাথে একই দিকে সরে। তাই এটি চলন গতি।
 
 ![চিত্র](samples/ch2/ill-box.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}, {"b": "Jashore", "y": 2015}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-005$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 5, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-005$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$বৈদ্যুতিক পাখার গতি কী রকম গতি?$q$, 
   $q$["রৈখিক গতি", "ঘূর্ণন গতি", "উপবৃত্তাকার গতি", "স্পন্দন গতি"]$q$::jsonb, 1, $q$পাখার ব্লেডগুলো একটি নির্দিষ্ট অক্ষকে কেন্দ্র করে ঘোরে এবং অক্ষ থেকে প্রতিটি কণার দূরত্ব অপরিবর্তিত থাকে। তাই এটি ঘূর্ণন গতি।
 
@@ -110,7 +110,7 @@ $\therefore$ পার্থক্য $=28-12=16\ \text{m}$
 $\therefore$ সরণ $=2r=2\times 100=200\ \text{m}$
 
 ![চিত্র](samples/ch2/ill-halfcircle.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-018$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-018$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$এক ব্যক্তি 100 m ব্যাসার্ধের একটি বৃত্তাকার মাঠ 2.5 পাক ঘুরলে তার সরণ কত হবে?$q$, 
   $q$["785.4 m", "250 m", "200 m", "150 m"]$q$::jsonb, 2, $q$প্রথম 2 পাক শেষে ব্যক্তি শুরুর বিন্দুতে ফিরে আসে, তাই ঐ সময়ের সরণ শূন্য। বাকি অর্ধেক পাক শেষে সে ঠিক বিপরীত প্রান্তে থাকে।
 
@@ -157,7 +157,7 @@ $\therefore$ বেগের মাত্রা $=\frac{L}{T}=LT^{-1}$$q$, $q$$q
   $q$["বেগ", "দ্রুতি", "সরণ", "ত্বরণ"]$q$::jsonb, 1, $q$দ্রুতির শুধু মান আছে, দিক নেই। তাই দ্রুতি স্কেলার রাশি। বেগ, সরণ ও ত্বরণের মান ও দিক উভয়ই আছে।
 
 ![চিত্র](samples/ch2/ill-vector.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-026$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-026$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$অতিক্রান্ত দূরত্ব পরিবর্তনের হারকে কী বলে?$q$, 
   $q$["সরণ", "বেগ", "দ্রুতি", "ত্বরণ"]$q$::jsonb, 2, $q$একক সময়ে অতিক্রান্ত দূরত্বই হলো দ্রুতি। অর্থাৎ দূরত্ব পরিবর্তনের হার দ্রুতি, আর সরণ পরিবর্তনের হার বেগ।
 
@@ -261,7 +261,7 @@ $=2\ \text{ms}^{-1}$
 4 s পরে বেগ, $v=u+at=4+2\times 4$
 
 $=12\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-040$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-040$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$কোনো স্থির বস্তুতে $2\ \text{ms}^{-2}$ ত্বরণ সৃষ্টি করলে কত সময় পর $20\ \text{ms}^{-1}$ বেগ প্রাপ্ত হবে?$q$, 
   $q$["0.1 s", "10 s", "18 s", "40 s"]$q$::jsonb, 1, $q$এখানে, $u=0$, $a=2\ \text{ms}^{-2}$ এবং $v=20\ \text{ms}^{-1}$
 
@@ -433,7 +433,7 @@ $25=\frac{1}{2}a\times 5^2$, তাই $a=2\ \text{ms}^{-2}$
 6 s এ দূরত্ব, $h_6=\frac{1}{2}\times 2\times 6^2=36\ \text{m}$
 
 $\therefore$ ৬ষ্ঠ সেকেন্ডে দূরত্ব $=h_6-h_5=36-25=11\ \text{m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}, {"b": "Dinajpur", "y": 2021}, {"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "কুমিল্লা কালেক্টরেট স্কুল ও কলেজ", "পাবনা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-062$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 61, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-062$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$একটি বস্তুকে খাড়া উপরের দিকে কত বেগে নিক্ষেপ করলে তা 10 s পর ভূপৃষ্ঠে পতিত হবে?$q$, 
   $q$["$4.9\\ \\text{ms}^{-1}$", "$9.8\\ \\text{ms}^{-1}$", "$49\\ \\text{ms}^{-1}$", "$98\\ \\text{ms}^{-1}$"]$q$::jsonb, 2, $q$বিচরণকাল, $T=\frac{2u}{g}$
 
@@ -454,7 +454,7 @@ $T=\frac{2u}{g}=\frac{2\times 49}{9.8}$
 $=10\ \text{s}$
 
 ![চিত্র](samples/ch2/ill-up.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-065$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-065$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$50 m উচ্চতা থেকে বস্তুকে নিচে ফেলে দেয়া হলে কত মি./সে. বেগে ভূমিকে আঘাত করবে? [$g=9.8\ \text{m/s}^2$]$q$, 
   $q$["22.13", "31.3", "100", "980"]$q$::jsonb, 1, $q$এখানে, $u=0$ এবং $h=50\ \text{m}$
 
@@ -611,7 +611,7 @@ iii. স্পন্দন
 পর্যায়কালের অর্ধেক সময় একদিকে এবং বাকি অর্ধেক সময় বিপরীত দিকে চলে, তাই এটি স্পন্দন গতিও। অতএব ii ও iii সঠিক।
 
 ![চিত্র](samples/ch2/ill-piston.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-080$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 79, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-080$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$পর্যাবৃত্ত গতি হচ্ছে—
 
 i. সরল দোলকের গতি
@@ -697,7 +697,7 @@ iii. ভেক্টর রাশি
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$ত্বরণ দৈর্ঘ্য ও সময় থেকে পাওয়া যায় (মাত্রা $LT^{-2}$), তাই এটি লব্ধ রাশি। ত্বরণের মান ও দিক উভয়ই আছে, তাই এটি ভেক্টর রাশি।
 
 অতএব i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-086$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 85, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-086$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$একই একক সংবলিত রাশি হলো—
 
 i. দ্রুতি ও বেগ
@@ -845,7 +845,7 @@ iii. নিক্ষেপের মুহূর্তে গতির দিক
 নিক্ষেপের মুহূর্তে বস্তু উপরের দিকে চলে, আর অভিকর্ষ নিচের দিকে কাজ করে। তাই iii সঠিক নয়।
 
 ![চিত্র](samples/ch2/ill-up.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট প্লাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-096$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 95, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-096$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 95, $q$mcq$q$, 
   $q$একজন ছেলে 20 m ব্যাসার্ধের একটি মাঠে পরিধি বরাবর পরিধির $\frac{3}{4}$ অংশ গমন করে।
 
 ছেলেটির সরণ কত?$q$, 
@@ -856,7 +856,7 @@ $\therefore$ সরণ, $AD=\sqrt{OA^2+OD^2}=\sqrt{20^2+20^2}$
 $=28.28\ \text{m}$
 
 ![চিত্র](samples/ch2/MCQ-096.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-097$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 96, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-097$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 96, $q$mcq$q$, 
   $q$একজন ছেলে 20 m ব্যাসার্ধের একটি মাঠে পরিধি বরাবর পরিধির $\frac{3}{4}$ অংশ গমন করে।
 
 ঘটনাটিতে ছেলেটির—
@@ -1149,14 +1149,14 @@ $x=\sqrt{2as}=\sqrt{2\times 4\times 10^5\times 40.5\times 10^{-3}}=180\ \text{ms
 $t_P=\frac{180}{4\times 10^5}=4.5\times 10^{-4}\ \text{s}$ এবং $t_Q=\frac{200}{4\times 10^5}=5\times 10^{-4}\ \text{s}$। সময় সমান নয়, তাই iii সঠিক নয়।
 
 ![চিত্র](samples/ch2/ill-bullet.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর", "পাঁচবিবি নছির মন্ডল সরকারি বালিকা উচ্চ বিদ্যালয়, জয়পুরহাট"]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-118$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 117, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-118$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 117, $q$mcq$q$, 
   $q$চিত্রে একটি গাড়ির বেগ-সময় লেখচিত্র দেওয়া হলো।
 
 প্রথম 10 সেকেন্ডে গাড়িটির ত্বরণ কত?$q$, 
   $q$["$0.8\\ \\text{m/s}^2$", "$0.6\\ \\text{m/s}^2$", "$0.4\\ \\text{m/s}^2$", "$0.2\\ \\text{m/s}^2$"]$q$::jsonb, 2, $q$OA অংশে $u=0$, $v=4\ \text{ms}^{-1}$ এবং $t=10\ \text{s}$
 
 $a=\frac{v-u}{t}=\frac{4-0}{10}=0.4\ \text{ms}^{-2}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-118.png$q$, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-119$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 118, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-119$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 118, $q$mcq$q$, 
   $q$চিত্রে একটি গাড়ির বেগ-সময় লেখচিত্র দেওয়া হলো।
 
 সুষম বেগে গাড়িটির অতিক্রান্ত দূরত্ব কত?$q$, 
@@ -1456,7 +1456,7 @@ iii. $s=ut+2at^2$
   $q$["i", "ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সমত্বরণে গড়বেগ $=\frac{u+v}{2}$, তাই $s=\left(\frac{u+v}{2}\right)t$। সুতরাং i সঠিক।
 
 সঠিক সমীকরণটি $s=ut+\frac{1}{2}at^2$। ii-এ $t$ এর বর্গ নেই এবং iii-এ $\frac{1}{2}$ এর বদলে 2 আছে। তাই ii ও iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G004$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Board & school"]$q$::jsonb, 204, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G004$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 204, $q$mcq$q$, 
   $q$স্থির বস্তুর অবস্থাকে কী বলে?$q$, 
   $q$["স্থিতি", "গতি", "চলমান", "জড়তা"]$q$::jsonb, 0, $q$সময়ের সাথে পারিপার্শ্বিকের সাপেক্ষে বস্তুর অবস্থানের পরিবর্তন না হলে বস্তুটি স্থির। বস্তুর এ অবস্থাকে স্থিতি বলে।
 
@@ -1540,7 +1540,7 @@ iii. $s=ut+2at^2$
   $q$["কাজ, ক্ষমতা", "বেগ, ভরবেগ", "সরণ, বল", "ত্বরণ, প্লবতা"]$q$::jsonb, 0, $q$কাজ ও ক্ষমতার শুধু মান আছে, দিক নেই। তাই এরা স্কেলার রাশি।
 
 বেগ, ভরবেগ, সরণ, বল, ত্বরণ ও প্লবতার মান ও দিক উভয়ই আছে। তাই এরা ভেক্টর রাশি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G018$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Board & school"]$q$::jsonb, 218, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G018$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 218, $q$mcq$q$, 
   $q$নিচের কোনটি ভেক্টর রাশি?$q$, 
   $q$["সরণ", "দূরত্ব", "সময়", "দ্রুতি"]$q$::jsonb, 0, $q$সরণের মান ও দিক উভয়ই আছে, তাই এটি ভেক্টর রাশি।
 
@@ -1641,7 +1641,7 @@ iii. $s=ut+2at^2$
   $q$["সমমন্দন", "সমত্বরণ", "সমবেগ", "অসমত্বরণ"]$q$::jsonb, 0, $q$লেখচিত্রে সময়ের সাথে বেগ সমান হারে কমে শূন্য হয়েছে। বেগ সমান হারে কমলে তাকে সমমন্দন বলে।
 
 বেগ-সময় লেখের ঢাল এখানে ঋণাত্মক ও ধ্রুব।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch2/MCQ-G-vt-down.png$q$, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G035$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Board & school"]$q$::jsonb, 235, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G035$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 235, $q$mcq$q$, 
   $q$$72\ \text{kmh}^{-1}$ বেগে গতিশীল কোনো বস্তু প্রতি মিনিটে কত দূরত্ব অতিক্রম করবে?$q$, 
   $q$["20 m", "72 m", "1200 m", "4320 m"]$q$::jsonb, 2, $q$বেগ, $v=72\ \text{kmh}^{-1}=\frac{72\times 1000}{3600}=20\ \text{ms}^{-1}$
 
@@ -1790,7 +1790,7 @@ $v=\sqrt{1600}=40\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::
   $q$["$27\\ \\text{ms}^{-1}$", "$12\\ \\text{ms}^{-1}$", "$9\\ \\text{ms}^{-1}$", "$3\\ \\text{ms}^{-1}$"]$q$::jsonb, 1, $q$মন্দন হওয়ায়, $v=u-at=18-2\times 3=12\ \text{ms}^{-1}$
 
 ![চিত্র](samples/ch2/ill-brake.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G064$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Board & school"]$q$::jsonb, 264, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G064$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 264, $q$mcq$q$, 
   $q$স্থির অবস্থান হতে $0.2\ \text{ms}^{-2}$ ত্বরণে গতিশীল বস্তুর 2000 cm দূরত্ব অতিক্রমের পর বেগ কত হবে?$q$, 
   $q$["$2.82\\ \\text{ms}^{-1}$", "$8\\ \\text{ms}^{-1}$", "$28.28\\ \\text{ms}^{-1}$", "$800\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$দূরত্ব, $s=2000\ \text{cm}=20\ \text{m}$
 
@@ -1875,7 +1875,7 @@ $v=\sqrt{1960}=44.27\ \text{ms}^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b
 ($q$SSC-PHY-02-MCQ-G079$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Board & school"]$q$::jsonb, 279, $q$mcq$q$, 
   $q$একটি বস্তুকে 19.6 m/s বেগে খাড়া উপরের দিকে নিক্ষেপ করলে বস্তুটি সর্বোচ্চ কত উচ্চতায় উঠবে?$q$, 
   $q$["2 m", "4.9 m", "9.8 m", "19.6 m"]$q$::jsonb, 3, $q$$h=\frac{u^2}{2g}=\frac{(19.6)^2}{2\times 9.8}=19.6\ \text{m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-MCQ-G080$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Board & school"]$q$::jsonb, 280, $q$mcq$q$, 
+($q$SSC-PHY-02-MCQ-G080$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 280, $q$mcq$q$, 
   $q$মুক্তভাবে পড়ন্ত বস্তু 3 s এ 44.1 m দূরত্ব অতিক্রম করলে 7 s এ কত দূরত্ব অতিক্রম করবে?$q$, 
   $q$["240.1 m", "102.9 m", "151.5 m", "251.5 m"]$q$::jsonb, 0, $q$$h\propto t^2$, তাই $\frac{h_2}{h_1}=\frac{t_2^2}{t_1^2}$
 
@@ -2811,7 +2811,7 @@ y অক্ষের সাথে কোণ বা মূলবিন্দু�
 **পর্যাবৃত্ত গতি:** সমান হারে ঘুরলে ব্লেডের প্রতিটি কণা নির্দিষ্ট সময় পর পর একটি নির্দিষ্ট বিন্দুকে একই দিক থেকে অতিক্রম করে।
 
 ![চিত্র](samples/ch2/ill-fan.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-005$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1005, $q$short$q$, 
+($q$SSC-PHY-02-SQ-005$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1005, $q$short$q$, 
   $q$ঘড়ির কাঁটার গতি স্পন্দন গতি নয় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$স্পন্দন গতিতে বস্তু পর্যায়কালের অর্ধেক সময় একদিকে এবং বাকি অর্ধেক সময় বিপরীত দিকে চলে।
 
@@ -2819,7 +2819,7 @@ y অক্ষের সাথে কোণ বা মূলবিন্দু�
 
 তবে কাঁটাগুলো নির্দিষ্ট সময় (সেকেন্ডের কাঁটা 60 s, মিনিটের কাঁটা 1 ঘণ্টা, ঘণ্টার কাঁটা 12 ঘণ্টা) পর পর একই বিন্দুকে একই দিক থেকে অতিক্রম করে। তাই এর গতি পর্যাবৃত্ত গতি।
 
-![চিত্র](samples/ch2/ill-clock.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল"]$q$::jsonb),
+![চিত্র](samples/ch2/ill-clock.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2026}]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল", "কুমিল্লা জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-006$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Rest and types of motion$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1006, $q$short$q$, 
   $q$স্পন্দন গতি এক ধরনের পর্যাবৃত্ত গতি— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তু তার গতিপথের একটি নির্দিষ্ট বিন্দুকে নির্দিষ্ট সময় পর পর একই দিক থেকে অতিক্রম করলে তার গতিকে পর্যাবৃত্ত গতি বলে।
@@ -2957,13 +2957,13 @@ $\therefore$ পার্থক্য $=1.571-1.414=0.157$ একক
 |বস্তু আদি অবস্থানে ফিরে এলে সরণ শূন্য হয়।|গতিশীল বস্তুর দূরত্ব কখনো শূন্য হয় না।|
 
 ![চিত্র](samples/ch2/ill-path.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-019$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1019, $q$short$q$, 
+($q$SSC-PHY-02-SQ-019$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1019, $q$short$q$, 
   $q$গতিশীল একটি বস্তুর সরণ শূন্য হলেও দূরত্ব শূন্য হয় না— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গতিশীল বস্তু চলার পথে মোট যে দৈর্ঘ্য অতিক্রম করে, তা-ই দূরত্ব। বস্তু চললেই কিছু না কিছু পথ অতিক্রম করে, তাই গতিশীল বস্তুর দূরত্ব শূন্য হয় না।
 
 সরণ হলো আদি ও শেষ অবস্থানের সরলরৈখিক দূরত্ব। বস্তু ঘুরে আবার আদি অবস্থানে ফিরে এলে এ দূরত্ব শূন্য হয়।
 
-যেমন— $r$ ব্যাসার্ধের বৃত্তাকার মাঠ একবার ঘুরে এলে সরণ শূন্য, কিন্তু দূরত্ব $2\pi r$।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["সেন্ট গ্রেগরী হাই স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর", "কুমিল্লা শিক্ষাবোর্ড সরকারি মডেল কলেজ"]$q$::jsonb),
+যেমন— $r$ ব্যাসার্ধের বৃত্তাকার মাঠ একবার ঘুরে এলে সরণ শূন্য, কিন্তু দূরত্ব $2\pi r$।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2026}, {"b": "Mymensingh", "y": 2020}, {"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["সেন্ট গ্রেগরী হাই স্কুল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর", "কুমিল্লা শিক্ষাবোর্ড সরকারি মডেল কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "খুলনা জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-020$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1020, $q$short$q$, 
   $q$সরণ বস্তুর গতিপথের উপর নির্ভর করে না— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সরণ একটি ভেক্টর রাশি। এর মান আদি ও শেষ অবস্থানের মধ্যবর্তী সরলরৈখিক দূরত্বের সমান এবং দিক আদি অবস্থান থেকে শেষ অবস্থানের দিকে।
@@ -2999,7 +2999,7 @@ $\therefore$ পার্থক্য $=d-s=3.1416-2.8284$
 $=0.3132$ একক
 
 ![চিত্র](samples/ch2/ill-quarter.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-023$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1023, $q$short$q$, 
+($q$SSC-PHY-02-SQ-023$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1023, $q$short$q$, 
   $q$বস্তুর গড় বেগ শূন্য হলেও গড় দ্রুতি শূন্য হয় না— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গড় বেগ $=\frac{\text{মোট সরণ}}{\text{মোট সময়}}$ এবং গড় দ্রুতি $=\frac{\text{মোট দূরত্ব}}{\text{মোট সময়}}$
 
@@ -3009,7 +3009,7 @@ $=0.3132$ একক
 
 ![চিত্র](samples/ch2/SQ-023.png)
 
-চিত্রে বস্তুটি ABCDA পথে ঘুরে A বিন্দুতে ফিরে এলে সরণ শূন্য, কিন্তু দূরত্ব $=10+25+12+35=82\ \text{m}$। তাই গড় বেগ শূন্য হলেও গড় দ্রুতি শূন্য নয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}, {"b": "Barishal", "y": 2020}, {"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী", "বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
+চিত্রে বস্তুটি ABCDA পথে ঘুরে A বিন্দুতে ফিরে এলে সরণ শূন্য, কিন্তু দূরত্ব $=10+25+12+35=82\ \text{m}$। তাই গড় বেগ শূন্য হলেও গড় দ্রুতি শূন্য নয়।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Sylhet", "y": 2021}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী", "বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ", "ভোলা সরকারি উচ্চ বিদ্যালয়, ভোলা"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-024$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1024, $q$short$q$, 
   $q$বৃত্তাকার পথে ঘূর্ণায়মান বস্তুর বেগ সুষম নয়— বুঝিয়ে লেখো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বেগ একটি ভেক্টর রাশি। বেগ সুষম হতে হলে এর মান ও দিক উভয়ই অপরিবর্তিত থাকতে হয়।
@@ -3035,7 +3035,7 @@ $=0.3132$ একক
 সমবেগে চলমান বস্তু নির্দিষ্ট দিকে সমান সময়ে সমান দূরত্ব অতিক্রম করে। বেগের পরিবর্তন নেই বলে ত্বরণ শূন্য হয়।
 
 যেমন— একটি নির্দিষ্ট মাধ্যমে শব্দের বেগ সমবেগ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-027$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Test papers 2026"]$q$::jsonb, 1027, $q$short$q$, 
+($q$SSC-PHY-02-SQ-027$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Test papers 2026", "Test papers 2027"]$q$::jsonb, 1027, $q$short$q$, 
   $q$দেখাও যে, স্থির অবস্থান থেকে সুষম ত্বরণে চলমান বস্তুর বেগ সময়ের সমানুপাতিক।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গতির সমীকরণ থেকে জানি, $v=u+at$
 
@@ -3047,7 +3047,7 @@ $\therefore v=at$
 
 সুষম ত্বরণের ক্ষেত্রে $a$ ধ্রুবক। তাই $v=\text{ধ্রুবক}\times t$
 
-অর্থাৎ $v\propto t$ (দেখানো হলো)।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+অর্থাৎ $v\propto t$ (দেখানো হলো)।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম", "ইস্পাহানী পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-028$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1028, $q$short$q$, 
   $q$কোনো গাড়ির দ্রুতি $80\ \text{kmh}^{-1}$ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$একক সময়ে বস্তুর অতিক্রান্ত দূরত্বকে দ্রুতি বলে।
@@ -3112,7 +3112,7 @@ $a$ ধ্রুবক, তাই $v\propto\sqrt{s}$
 ![চিত্র](samples/ch2/SQ-033.png)
 
 শুরুতে লেখচিত্রটি খাড়াভাবে ওঠে, পরে ধীরে ধীরে সমতলের দিকে বাঁকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-034$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1034, $q$short$q$, 
+($q$SSC-PHY-02-SQ-034$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1034, $q$short$q$, 
   $q$একটি বস্তুর বেগ শূন্য হলেও তার ত্বরণ শূন্য নাও হতে পারে— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ত্বরণ হলো বেগের পরিবর্তনের হার। কোনো মুহূর্তে বেগ শূন্য হলেও বেগ বদলাতে থাকলে ত্বরণ থাকে।
 
@@ -3122,7 +3122,7 @@ $a$ ধ্রুবক, তাই $v\propto\sqrt{s}$
 
 তাই বেগ শূন্য হলেও ত্বরণ শূন্য নাও হতে পারে।
 
-![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "নওগাঁ কে.ডি. সরকারি উচ্চ বিদ্যালয়, নওগাঁ"]$q$::jsonb),
+![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "নওগাঁ কে.ডি. সরকারি উচ্চ বিদ্যালয়, নওগাঁ", "যশোর জিলা স্কুল", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-035$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1035, $q$short$q$, 
   $q$সকল ধরনের বেগের পরিবর্তনে সুষম ত্বরণ হবে কি? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$না, সকল ধরনের বেগের পরিবর্তনে সুষম ত্বরণ হয় না।
@@ -3145,7 +3145,7 @@ $a$ ধ্রুবক, তাই $v\propto\sqrt{s}$
 পৃথিবীর কোনো নির্দিষ্ট স্থানে $g$ এর মান ও দিক অপরিবর্তিত থাকে। তাই অভিকর্ষজ ত্বরণ সুষম ত্বরণের একটি প্রকৃষ্ট উদাহরণ।
 
 ![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-038$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1038, $q$short$q$, 
+($q$SSC-PHY-02-SQ-038$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1038, $q$short$q$, 
   $q$বৃত্তাকার পথে সমদ্রুতিতে ঘূর্ণনশীল বস্তুর ত্বরণ থাকে কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বেগ ভেক্টর রাশি। এর মান বা দিকের যেকোনো একটি বদলালেই বেগ বদলায়, আর বেগ বদলালে ত্বরণ থাকে।
 
@@ -3153,7 +3153,7 @@ $a$ ধ্রুবক, তাই $v\propto\sqrt{s}$
 
 তাই বেগের পরিবর্তন ঘটে এবং বস্তুর ত্বরণ থাকে।
 
-![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "ঝিনাইদহ ক্যাডেট কলেজ", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর"]$q$::jsonb),
+![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2026}]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "ঝিনাইদহ ক্যাডেট কলেজ", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর", "মাইলস্টোন কলেজ, ঢাকা", "ফরিদপুর জিলা স্কুল", "নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়", "বরিশাল জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-039$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Test papers 2026"]$q$::jsonb, 1039, $q$short$q$, 
   $q$“সুষম ত্বরণে গতিশীল কোনো বস্তুর একটি নির্দিষ্ট সময়কালের গড়বেগ ঐ সময়কালের ঠিক মাঝামাঝি সময়ের বেগের সমান”— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, আদিবেগ $u$, সুষম ত্বরণ $a$ এবং $t$ সময় পরে শেষবেগ $v=u+at$
@@ -3261,7 +3261,7 @@ $\therefore$ ৫ম সেকেন্ডে দূরত্ব $=h_5-h_4=122.5-
 $=44.1\ \text{m}$
 
 ![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-046$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1046, $q$short$q$, 
+($q$SSC-PHY-02-SQ-046$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1046, $q$short$q$, 
   $q$পড়ন্ত বস্তুর ৩য় সূত্রটি বর্ণনা ও ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**সূত্র:** স্থির অবস্থান থেকে বিনা বাধায় পড়ন্ত বস্তু নির্দিষ্ট সময়ে যে দূরত্ব অতিক্রম করে, তা ঐ সময়ের বর্গের সমানুপাতিক।
 
@@ -3273,8 +3273,8 @@ $\frac{h_1}{t_1^2}=\frac{h_2}{t_2^2}=\frac{h_3}{t_3^2}$ = ধ্রুবক
 
 যেমন— 1 s, 2 s ও 3 s এ অতিক্রান্ত দূরত্বের অনুপাত 1 : 4 : 9।
 
-![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}, {"b": "Chattogram", "y": 2023}, {"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "মানিকগঞ্জ সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-047$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1047, $q$short$q$, 
+![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}, {"b": "Chattogram", "y": 2020}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "মানিকগঞ্জ সরকারি উচ্চ বিদ্যালয়", "ইস্পাহানী পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-02-SQ-047$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1047, $q$short$q$, 
   $q$খাড়া উপরের দিকে নিক্ষিপ্ত বস্তুর বেগ ক্রমান্বয়ে হ্রাস পায় কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$খাড়া উপরের দিকে নিক্ষিপ্ত বস্তুর উপর পৃথিবীর অভিকর্ষ বল নিচের দিকে, অর্থাৎ গতির বিপরীত দিকে কাজ করে।
 
@@ -3282,7 +3282,7 @@ $\frac{h_1}{t_1^2}=\frac{h_2}{t_2^2}=\frac{h_3}{t_3^2}$ = ধ্রুবক
 
 এছাড়া বাতাসের বাধাও গতির বিপরীতে কাজ করে বেগ কিছুটা কমায়। এভাবে কমতে কমতে সর্বোচ্চ উচ্চতায় বেগ শূন্য হয়।
 
-![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
+![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-048$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026"]$q$::jsonb, 1048, $q$short$q$, 
   $q$“বেশি উচ্চতা থেকে কোনো বস্তুকে ফেললে সেটি অধিক বেগে মাটিতে আঘাত করে।”— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$পড়ন্ত বস্তুর ক্ষেত্রে, $v^2=u^2+2gh$
@@ -3367,7 +3367,7 @@ $\frac{v_1}{t_1}=\frac{v_2}{t_2}=\frac{v_3}{t_3}$ = ধ্রুবক
 গতির দিককে ধনাত্মক ধরলে বিপরীতমুখী ত্বরণ ঋণাত্মক হয়, $a=-g$। তাই উপরে ওঠার সময় বস্তুর বেগ প্রতি সেকেন্ডে $9.8\ \text{ms}^{-1}$ করে কমে।
 
 ![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ব্লু বার্ড হাই স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-PHY-02-SQ-054$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026"]$q$::jsonb, 1054, $q$short$q$, 
+($q$SSC-PHY-02-SQ-054$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Motion graphs$q$, $q$["Test papers 2026", "Test papers 2027"]$q$::jsonb, 1054, $q$short$q$, 
   $q$লেখচিত্রের সাহায্যে খাড়া উপরের দিকে নিক্ষিপ্ত বস্তুর গতি ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$খাড়া উপরের দিকে নিক্ষিপ্ত বস্তুর উচ্চতা, $h=ut-\frac{1}{2}gt^2$
 
@@ -3379,7 +3379,7 @@ $\frac{v_1}{t_1}=\frac{v_2}{t_2}=\frac{v_3}{t_3}$ = ধ্রুবক
 
 1. নিক্ষেপের পর উচ্চতা বাড়ে, কিন্তু ঢাল কমতে থাকে। অর্থাৎ বেগ কমে।
 2. সর্বোচ্চ উচ্চতায় ঢাল শূন্য, অর্থাৎ বেগ শূন্য। তখন $t=\frac{u}{g}$
-3. এরপর উচ্চতা কমে এবং বেগের মান বাড়ে। $t=\frac{2u}{g}$ সময়ে বস্তুটি নিক্ষেপের সমান বেগে ভূমিতে ফিরে আসে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল"]$q$::jsonb),
+3. এরপর উচ্চতা কমে এবং বেগের মান বাড়ে। $t=\frac{2u}{g}$ সময়ে বস্তুটি নিক্ষেপের সমান বেগে ভূমিতে ফিরে আসে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, রাজশাহী"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-055$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Test papers 2026"]$q$::jsonb, 1055, $q$short$q$, 
   $q$পড়ন্ত বস্তুর প্রথম ও তৃতীয় সূত্র লেখো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**প্রথম সূত্র:** স্থির অবস্থান ও একই উচ্চতা থেকে বিনা বাধায় পড়ন্ত সকল বস্তু সমান সময়ে সমান পথ অতিক্রম করে।
@@ -3631,13 +3631,13 @@ CD অংশে বস্তুটি আদি অবস্থানের দ�
 সরণ ভেক্টর রাশি, এর মান ও দিক উভয়ই আছে। A থেকে B এবং B থেকে A— দুই ক্ষেত্রে সরণের মান সমান, কারণ মধ্যবর্তী সরলরৈখিক দূরত্ব একই। কিন্তু দিক পরস্পর বিপরীত।
 
 তাই $\overrightarrow{AB}=-\overrightarrow{BA}$, অর্থাৎ সরণ দুটি এক নয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-SQ-G028$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Practice"]$q$::jsonb, 1128, $q$short$q$, 
+($q$SSC-PHY-02-SQ-G028$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1128, $q$short$q$, 
   $q$একটি বিন্দুর সাপেক্ষে কোনো বস্তুর দূরত্বের পরিবর্তন না হলেও অবস্থানের পরিবর্তন হতে পারে— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর অবস্থান নির্দিষ্ট বিন্দু থেকে দূরত্ব ও দিক উভয়ের উপর নির্ভর করে। দূরত্ব একই থেকে শুধু দিক বদলালেও অবস্থান বদলায়।
 
 যেমন— কোনো বস্তু বৃত্তাকার পথে চললে বৃত্তের কেন্দ্র থেকে এর দূরত্ব সব সময় ব্যাসার্ধের সমান থাকে। কিন্তু কেন্দ্রের সাপেক্ষে এর দিক প্রতি মুহূর্তে বদলায়, তাই অবস্থানও বদলায়।
 
-![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-G029$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Scalars, vectors, distance and displacement$q$, $q$["Practice"]$q$::jsonb, 1129, $q$short$q$, 
   $q$বৃত্তাকার পথে এক পাক ঘুরলে সরণ কত হবে? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বৃত্তাকার পথে এক পাক ঘুরলে সরণ শূন্য হবে।
@@ -3717,13 +3717,13 @@ $60\ \text{kmh}^{-1}=\frac{60\times 1000}{3600}=16.67\ \text{ms}^{-1}$, অর�
   $q$[]$q$::jsonb, null, $q$$q$, $q$এর অর্থ হলো বস্তুটি একটি নির্দিষ্ট দিকে প্রতি সেকেন্ডে 10 m করে যায় এবং চলার সময় বেগের মান ও দিক কোনোটিই বদলায় না।
 
 অর্থাৎ বস্তুটি একই সরলরেখা বরাবর 1 s এ 10 m, 2 s এ 20 m এবং 5 s এ 50 m যাবে। এর ত্বরণ শূন্য।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-SQ-G039$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Practice"]$q$::jsonb, 1139, $q$short$q$, 
+($q$SSC-PHY-02-SQ-G039$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1139, $q$short$q$, 
   $q$বস্তুর ত্বরণ শূন্য হলে বেগ কীরূপ হবে? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ত্বরণ হলো বেগ পরিবর্তনের হার, $a=\frac{v-u}{t}$।
 
 $a=0$ হলে $v-u=0$, অর্থাৎ $v=u$। তাই বস্তুর বেগের মান ও দিক অপরিবর্তিত থাকে, অর্থাৎ বস্তুটি সমবেগে চলে।
 
-বস্তুটি স্থির থাকলেও ত্বরণ শূন্য হয়। তখন বেগ সব সময় শূন্য থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+বস্তুটি স্থির থাকলেও ত্বরণ শূন্য হয়। তখন বেগ সব সময় শূন্য থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-G040$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Board & school"]$q$::jsonb, 1140, $q$short$q$, 
   $q$গড় দ্রুতি কাকে বলে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো গতিশীল বস্তুর মোট অতিক্রান্ত দূরত্বকে মোট সময় দিয়ে ভাগ করলে যে দ্রুতি পাওয়া যায়, তাকে গড় দ্রুতি বলে।
@@ -3816,7 +3816,7 @@ $a=0$ হলে $v-u=0$, অর্থাৎ $v=u$। তাই বস্তু�
 বাস্তবে বাতাসের বাধা ও অভিকর্ষ বল কাজ করে। তাই পাথরটির বেগ বদলায় এবং তা বাঁকা পথে মাটিতে পড়ে।
 
 ![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-SQ-G053$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Practice"]$q$::jsonb, 1153, $q$short$q$, 
+($q$SSC-PHY-02-SQ-G053$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1153, $q$short$q$, 
   $q$সমবেগ হলে সমদ্রুতি হতেই হবে কিন্তু সমদ্রুতি হলেই যে সমবেগ হতে হবে, তার কোনো নিশ্চয়তা নেই— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমবেগে চলা বস্তুর বেগের মান ও দিক উভয়ই অপরিবর্তিত থাকে।
 
@@ -3826,7 +3826,7 @@ $a=0$ হলে $v-u=0$, অর্থাৎ $v=u$। তাই বস্তু�
 
 অর্থাৎ সমবেগ হলে সমদ্রুতি হবেই, কিন্তু সমদ্রুতি হলে সমবেগ নাও হতে পারে।
 
-![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch2/ill-tangent.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সামসুল হক খান স্কুল অ্যান্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-G054$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Speed, velocity and acceleration$q$, $q$["Practice"]$q$::jsonb, 1154, $q$short$q$, 
   $q$পানিপূর্ণ বোতল বেশ কয়েকবার ঘুরিয়ে এর ছিপি হঠাৎ খুললে বোতলটি দ্রুত খালি হয় কীভাবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সোজাভাবে বোতল উপুড় করলে মুখ দিয়ে একই সাথে পানি বের হয় এবং বাতাস ঢোকে। তাই পানি থেমে থেমে বের হয় এবং সময় বেশি লাগে।
@@ -3951,13 +3951,13 @@ $a=\frac{v-u}{t}=\frac{59-10}{7}=7\ \text{ms}^{-2}$$q$, $q$[]$q$::jsonb, null, $
 এরপর বস্তুটি নিচে নামার সময় বেগ একই হারে বাড়ে এবং দিকও উল্টে যায়। বেগের মান ও দিক বদলায় বলে এ বেগ সুষম নয়।
 
 ![চিত্র](samples/ch2/ill-up.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-SQ-G071$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Practice"]$q$::jsonb, 1171, $q$short$q$, 
+($q$SSC-PHY-02-SQ-G071$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1171, $q$short$q$, 
   $q$কোনো স্থানে অভিকর্ষজ ত্বরণ $9.8\ \text{ms}^{-2}$ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এর অর্থ হলো ভূপৃষ্ঠের কাছে মুক্তভাবে পড়ন্ত বস্তুর বেগ প্রতি সেকেন্ডে $9.8\ \text{ms}^{-1}$ করে বৃদ্ধি পায়।
 
 যেমন— স্থির অবস্থান থেকে পড়লে 1 s পরে বেগ $9.8\ \text{ms}^{-1}$, 2 s পরে $19.6\ \text{ms}^{-1}$ এবং 3 s পরে $29.4\ \text{ms}^{-1}$ হবে।
 
-![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-G072$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Equations of motion$q$, $q$["Practice"]$q$::jsonb, 1172, $q$short$q$, 
   $q$প্রমাণ করো যে, $v=u+at$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, একটি বস্তু $u$ আদিবেগে $a$ সমত্বরণে চলে $t$ সময় পরে $v$ শেষবেগ প্রাপ্ত হলো।
@@ -4080,7 +4080,7 @@ $h_2=\frac{7^2}{3^2}\times 44.1=240.1\ \text{m}$$q$, $q$[]$q$::jsonb, null, $q$[
 বস্তু ছেড়ে দিলে অভিকর্ষ বল ছাড়া একে ধরে রাখার মতো কোনো বল থাকে না। তাই অভিকর্ষ বলের প্রভাবে বস্তুটি ত্বরণ নিয়ে নিচের দিকে পড়ে।
 
 ![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-02-SQ-G088$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Practice"]$q$::jsonb, 1188, $q$short$q$, 
+($q$SSC-PHY-02-SQ-G088$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1188, $q$short$q$, 
   $q$মুক্তভাবে পড়ন্ত বস্তুর সরণের পরিবর্তনের হার একই থাকে না কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সরণের পরিবর্তনের হারই হলো বেগ। মুক্তভাবে পড়ন্ত বস্তুর উপর অভিকর্ষজ ত্বরণ কাজ করে, তাই এর বেগ প্রতি সেকেন্ডে $9.8\ \text{ms}^{-1}$ করে বাড়ে।
 
@@ -4088,7 +4088,7 @@ $v=gt$ অনুসারে সময় বাড়লে বেগও বা
 
 অর্থাৎ সরণের পরিবর্তনের হার একই থাকে না, ক্রমশ বাড়ে।
 
-![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch2/ill-fall.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2026}, {"b": "Chattogram", "y": 2026}, {"b": "Cumilla", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-02-SQ-G089$q$, 'SSC', 'Physics', 2, $q$গতি$q$, $q$Falling and thrown bodies$q$, $q$["Practice"]$q$::jsonb, 1189, $q$short$q$, 
   $q$একই উচ্চতার ছাদ থেকে ফেলে দেওয়া একই ভরের একটি খোলা কাগজের তুলনায় একটি মোচড়ানো কাগজ ভূমিতে আগে পৌঁছায় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দুটি কাগজের ভর সমান, তাই এদের উপর অভিকর্ষ বলও সমান। পার্থক্য হয় বাতাসের বাধায়।

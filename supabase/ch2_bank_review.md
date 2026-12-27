@@ -78,3 +78,27 @@ From the test papers: 148 MCQs, 56 short questions and 182 CQs for Chapter 2 (�
 - **MCQ-G011** (no. 15, Cumilla 2023): the wheel has translation and rotation; only translation is an option, so চলন is the answer.
 - **MCQ-G122** (no. 218): the exact value is 0.0926 m/s²; the option printed is 0.092.
 - **MCQ-079** and **MCQ-077** (guide 163, 169): the guide's key is ঘ for both. The bank keeps খ and গ.
+
+# 2027 test-paper book
+
+73 new questions (6 MCQs, 18 short questions, 49 CQs) are in `bank_ssc_physics_ch2_2027.sql`, with ids ending in `N001`, `N002` and so on. 77 questions of the book were already in the bank; they only got the 2027 set and any new board or school.
+
+## Counted as repeats although one or two small parts differ
+
+- Three CQs are printed twice in the book (no. 71 = 38, 48 = 39, 92 = 42). Each is kept once with both sources; parts ক and খ of no. 92 are **SQ-N017** and **SQ-N018**.
+- No. 87 = **03-CQ-073**: it asks for the 7th second, the bank for the 6th. The body moves uniformly in both, so the answer is the same (20 m).
+- Parts ক of nos. 64 and 101 were not in the bank. They are **SQ-N015** and **SQ-N016**.
+- Short questions 5, 6, 9, 11 and 16 of the book are already parts of 04-CQ-024, 07-CQ-T061, 04-CQ-T096, 02-CQ-007 and 02-CQ-T057.
+- **CQ-N040** and **CQ-047** have the same 16 m and 8 m/s. Parts ক, খ and গ are different, so both are kept.
+
+## Printed mistakes and choices
+
+- **CQ-N008** (nos. 39, 48): the book says the bullet goes on for 1 s more. At this retardation it stops in 0.0016 s, so the words are left out.
+- **CQ-N009 (ঘ)** (nos. 42, 92): the book compares only the starting kinetic energies. The answer here gives the change for both cars.
+- **CQ-N026 (খ)**: printed as uniform speed; uniform velocity is meant, because a body on a circle has acceleration at uniform speed.
+- **CQ-N030**: "গড়বেগে 1 min" is now "সমবেগে 1 min".
+- **CQ-N032**: the name of the pistol is left out and 1 ft = 0.3048 m is given. Part ঘ asks whether the vest can protect the soldier.
+- **CQ-N040**: the book prints the same flat line for both graphs. Its answer needs the bus to go from 0 to 8 m/s in 4 s, so the bus graph is a sloping line.
+- **CQ-N041 (গ)**: the car stops at 8 s and then moves back, so 7.5 m is its displacement. The question now asks for displacement.
+- **CQ-N048 (ঘ)**: no accident if the train is shorter than about 472 m; the book does not mention the length.
+- **CQ-N014**: the length is 525 m, counted from the moment the car touches the flyover.

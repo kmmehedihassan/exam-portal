@@ -2416,7 +2416,7 @@ $\therefore m\frac{v-u}{t}=0$
 বা, $v=u$
 
 অর্থাৎ যেকোনো সময় পর শেষবেগ আদিবেগের সমান থাকে। তাই প্রযুক্ত বল শূন্য হলে গতিশীল বস্তুটি সুষম বেগে গতিশীল থাকে। (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
-($q$SSC-PHY-03-SQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1024, $q$short$q$, 
+($q$SSC-PHY-03-SQ-024$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Newton's second law$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1024, $q$short$q$, 
   $q$ভিন্ন ভরের দুইটি বস্তুর উপর একই পরিমাণ বল প্রয়োগ করলে তাদের অতিক্রান্ত দূরত্ব সমান হয় না কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউটনের দ্বিতীয় সূত্র থেকে, $a=\frac{F}{m}$। প্রযুক্ত বল $F$ সমান হলে যার ভর বেশি তার ত্বরণ কম এবং যার ভর কম তার ত্বরণ বেশি হয়।
 
@@ -2424,7 +2424,7 @@ $\therefore m\frac{v-u}{t}=0$
 
 $F$ ও $t$ সমান হলে $s\propto\frac{1}{m}$। ভর ভিন্ন হওয়ায় একই সময়ে বস্তু দুটির অতিক্রান্ত দূরত্ব সমান হয় না। কম ভরের বস্তুটি বেশি দূরত্ব যায়।
 
-![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
+![চিত্র](samples/ch3/ill-massinertia.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["যশোর জিলা স্কুল", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
 ($q$SSC-PHY-03-SQ-025$q$, 'SSC', 'Physics', 3, $q$বল$q$, $q$Momentum and collisions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1025, $q$short$q$, 
   $q$ঘাত বল কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$খুব অল্প সময়ের জন্য খুব বড় মানের যে বল কোনো বস্তুর উপর ক্রিয়া করে, তাকে ঘাত বল বলে।
