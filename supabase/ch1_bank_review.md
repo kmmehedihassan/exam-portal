@@ -85,3 +85,23 @@ From the test papers: 114 MCQs, 41 short questions and 121 CQs for Chapter 1 (�
 # Scientist cards
 
 64 questions about a scientist show an illustrated card (`samples/ch1/sci-*.png`, 37 scientists) under the explanation or answer, never in the question, so the picture does not give the answer away. The portraits are stylised drawings, not photographs; for ancient and medieval scientists no reliable likeness exists.
+
+# 2027 test-paper book
+
+28 new questions (4 MCQs, 5 short questions, 19 CQs) are in `bank_ssc_physics_ch1_2027.sql`, with ids ending in `N001`, `N002` and so on. 58 questions of the book were already in the bank; they only got the 2027 set and any new board or school.
+
+## Counted as repeats although one or two small parts differ
+
+- Barishal 2026 CQ = **CQ-075** (same stimulus, গ and ঘ). Its ক and খ are in the bank as other questions.
+- The Holy Cross CQ = **CQ-023**, the Mymensingh Zilla School CQ = **CQ-012**, and the Bhola CQ = **CQ-T027** (9.876 cm printed instead of 9.87 cm).
+- Short questions 7, 13 and 19 of the book are already parts of CQ-T045, CQ-048 and CQ-T027.
+
+## Printed mistakes and choices
+
+- **MCQ 11** (volume error for R = 5.3 ± 0.1): the book prints 5.67%; the bank keeps 5.66%.
+- **MCQ-N002**: the volume in statement ii is really 0.157 cm³, so i and iii are correct.
+- **CQ-N004 (ঘ)**: the exact error is 3.03%, so "three times" is approximate.
+- **CQ-N007 (ঘ)**: the error is half of the smallest main-scale division (5.97%). With half the vernier constant it would be about 0.3% and acceptable; the book uses the first.
+- **CQ-N009 to CQ-N019**: missing data such as "smallest main-scale division = 1 mm" is now stated in the question.
+- **CQ-N019 (গ)**: 33.1%. The book treats 3 cm as the lower reading and gives two values.
+- **CQ-N019 (ঘ)**: "water resistance is negligible" is added, because 428.75 m is only possible without it.
