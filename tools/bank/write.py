@@ -1,6 +1,7 @@
 """Turns a short text file of answers into finished questions. Numbers between « » are calculated here, never typed.
   «expr» 2 decimals, «expr:3» 3 decimals, «expr:e2» 1.23×10^n; a line starting with ~ sets values; =ID uses an answer that is in the bank.
   FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h | PRESS F A1 A2 d(cm) cq|mq (work of both pistons) | BALL r(cm) (volume, sets r and V)
+  COUL q1 q2 r A B (force of two charges) | ZERO q1 q2 d A B P unit [picture] (point of zero field, sets x)
   ICE | THETA | MAXI  mw Tw mi Ti L [vessel:mass:s] (does the ice melt | final temperature | the most ice that melts) : worked answers for common types."""
 import json, math, os, re, sys
 sys.dont_write_bytecode = True
@@ -8,7 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 import build_public as bp
 UNIT = [('@mq', r'\ \text{m}^2'), ('@mc', r'\ \text{m}^3'), ('@cq', r'\ \text{cm}^2'), ('@cc', r'\ \text{cm}^3'), ('@pa', r'\ \text{Pa}'), ('@d', r'\ \text{kgm}^{-3}'), ('@n', r'\ \text{Nm}^{-2}'), ('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
         ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}'),
-        ('@L', r'\ \text{Jkg}^{-1}'), ('@c', r'\ \text{Jkg}^{-1}\text{K}^{-1}'), ('@H', r'\ \text{JK}^{-1}'), ('@i', r'\ \text{K}^{-1}'), ('@K', r'\ \text{K}'), ('@C', r'^\circ\text{C}'), ('@F', r'^\circ\text{F}')]
+        ('@L', r'\ \text{Jkg}^{-1}'), ('@c', r'\ \text{Jkg}^{-1}\text{K}^{-1}'), ('@H', r'\ \text{JK}^{-1}'), ('@i', r'\ \text{K}^{-1}'), ('@K', r'\ \text{K}'), ('@C', r'^\circ\text{C}'), ('@F', r'^\circ\text{F}'),
+        ('@Q', r'\ \text{C}'), ('@E', r'\ \text{NC}^{-1}'), ('@V', r'\ \text{V}'), ('@f', r'\ \text{F}'), ('@U', r'\ \text{Nm}^2\text{C}^{-2}')]
 J = lambda v: json.loads(v) if isinstance(v, str) else (v or [])
 def num(x, f='2'):
     if f[0] == 'e':
@@ -123,7 +125,26 @@ def MAXI(a, V):   # the most ice that can melt
 ${'m(s_i' + chr(92) + 'Delta T+L_f)' if t else 'mL_f'}=Q$
 বা, ${f"m(2100{chr(92)}times{num(-V['Ti'])}+«L»)" if t else 'm{chr(92)}times«L»'}=«Q»$
 =>$m=\\frac{{«Q»}}{{«{'2100*-Ti+' if t else ''}L»}}=«X:4»@kg$'''
-KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL ICE THETA MAXI'.split()}
+_q = lambda q: num(abs(q)) if abs(q) >= .01 else num(abs(q), 'e2')
+def COUL(a, V):   # q1 q2 r(m) A B : force between two charges
+    x, y, r, A, B = a.split(); A, B = A.replace('_', ' '), B.replace('_', ' '); x, y, r = eval(x), eval(y), eval(r); V.update(F=9e9 * abs(x * y) / r ** 2, r=r); s = lambda q: ('+' if q > 0 else '-') + _q(q)
+    return f"""এখানে, {A} এর আধান, $q_1={s(x)}@Q$ এবং {B} এর আধান, $q_2={s(y)}@Q$
+আধান দুটির মধ্যবর্তী দূরত্ব, $r={num(r, '4')}@m$ এবং কুলম্ব ধ্রুবক, $k=9\\times10^9@U$
+কুলম্বের সূত্রানুসারে বলের মান,
+$F=k\\frac{{q_1q_2}}{{r^2}}=9\\times10^9\\times\\frac{{{_q(x)}\\times{_q(y)}}}{{({num(r, '4')})^2}}=«F:{'e3' if V['F'] >= 1e3 else '4'}»@N$
+অতএব, আধান দুটির মধ্যে ক্রিয়াশীল বলের মান $«F:{'e3' if V['F'] >= 1e3 else '4'}»@N$। আধান দুটি {'সমধর্মী, তাই এটি বিকর্ষণ' if x * y > 0 else 'বিপরীতধর্মী, তাই এটি আকর্ষণ'} বল।"""
+def ZERO(a, V):   # q1 q2 d A B P unit [picture] : where the field of two charges is zero, x from the smaller charge
+    x, y, d, A, B, P, u, *im = a.split(); x, y, d = eval(x), eval(y), eval(d); sm, lg, a_, b_ = (x, y, A, B) if abs(x) < abs(y) else (y, x, B, A); v = math.sqrt(abs(lg / sm)); like = x * y > 0
+    V['x'] = X = d / (v + 1) if like else d / (v - 1); V['z'] = d - X; D = num(d, '4'); c = lambda q: ('+' if q > 0 else '−') + (num(abs(q)) + ' C' if abs(q) >= .01 else f'${_q(q)}@Q$'); o = '+' if like else '-'; T = f'({D}-x)' if like else f'({D}+x)'
+    return (f'আধান দুটি সমধর্মী। এদের মাঝখানের কোনো বিন্দুতে দুই আধানের প্রাবল্য বিপরীত দিকে কাজ করে, তাই সেখানেই লব্ধি প্রাবল্য শূন্য হতে পারে।' if like else
+            f'আধান দুটি বিপরীতধর্মী। মাঝখানে দুই আধানের প্রাবল্য একই দিকে কাজ করে, তাই সেখানে লব্ধি শূন্য হয় না। প্রাবল্য শূন্য হবে সংযোগ রেখার বর্ধিতাংশে, ছোট আধানটির বাইরের দিকে।') + f"""
+ধরি, {c(sm)} আধান ({a_}) থেকে {'' if like else 'বাইরের দিকে '}$x$ {u} দূরে {P} বিন্দুতে লব্ধি প্রাবল্য শূন্য। তাহলে {c(lg)} আধান ({b_}) থেকে {P} এর দূরত্ব ${T}$ {u}।
+""" + (f'IMG {im[0]}\n' if im else '') + f"""{P} বিন্দুতে প্রাবল্য দুটির মান সমান ও দিক বিপরীত।
+$k\\frac{{{_q(sm)}}}{{x^2}}=k\\frac{{{_q(lg)}}}{{{T}^2}}$
+বা, $\\frac{{{T[1:-1]}}}{{x}}=\\sqrt{{\\frac{{{_q(lg)}}}{{{_q(sm)}}}}}={num(v, '4')}$
+বা, $\\frac{{{D}}}{{x}}={num(v, '4')}{o if like else '-'}1={num(v + 1 if like else v - 1, '4')}$
+=>$x=\\frac{{{D}}}{{{num(v + 1 if like else v - 1, '4')}}}=«x»$ {u}"""
+KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL ICE THETA MAXI COUL ZERO'.split()}
 
 def rich(s, V, pic):
     out = []
@@ -134,7 +155,7 @@ def rich(s, V, pic):
             for a in l[1:].split(';'): k, e = a.split('=', 1); V[k.strip()] = eval(e, dict(F), V)
             continue
         w, _, a = l.partition(' ')
-        out += KIND[w](a, V).split('\n') if w in KIND else [f'![চিত্র]({pic}/{a}.png)'] if w == 'IMG' else [l]
+        out += [f'![চিত্র]({pic}/{y[4:]}.png)' if y[:4] == 'IMG ' else y for y in KIND[w](a, V).split('\n')] if w in KIND else [f'![চিত্র]({pic}/{a}.png)'] if w == 'IMG' else [l]
     o = ''
     for i, l in enumerate(out):
         l = calc(l, V).replace('=>$', r'$\therefore ')

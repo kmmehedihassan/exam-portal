@@ -82,3 +82,22 @@ MCQ-007, MCQ-049 (second board), MCQ-005 (first school), MCQ-045 (board), MCQ-T0
 
 - **MCQ-G123**: key গ is kept. **MCQ-G152**: the smallest particle is taken as the atom, as in the book. **MCQ-G205**: statement i is accepted.
 - **MCQ-G153, G157, G161** and **SQ-134** belong to other chapters but are printed in this one.
+
+# 2027 test-paper book
+
+47 new questions (7 MCQs, 21 short questions, 19 CQs) are in `bank_ssc_physics_ch10_2027.sql`, with ids ending in `N001`, `N002` and so on. 50 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- No. 25 is the same as no. 4 (**CQ-N004**). In no. 25 the 20 m line is drawn to the far side of Q; the reading of no. 4 (surface to surface) is used.
+- No. 17 and no. 40 are both **CQ-012**, and no. 23 and no. 35 are both **CQ-017**.
+- Short questions 15 and 20 are one question, and so are 13 and 23 (F = qE). 6 short questions are already part খ of a CQ, and one is part খ of a new CQ (**CQ-N003**).
+- Kept as new because the data differ: **CQ-N009** (B is not earthed, unlike **CQ-T017**), **CQ-N016** (5 m between point charges; **CQ-T053** has 5 m between surfaces) and **CQ-N019** (q₂ = −1 C; **CQ-049** has −2 C).
+
+## Printed mistakes and choices
+
+- **CQ-N009 (ঘ)**: the two bodies are taken as identical, so the charge is shared equally.
+- **CQ-N011**: 30 cm is taken between the centres.
+- **CQ-N012**: only the sizes of the charges are given; the forces are attractions, so neighbours have opposite signs. C and D are compared at the same distance (5 m).
+- **CQ-N018 (গ)**: the answer (+8 C) is the charge A already has.
+- **MCQ-N006**: the change in force is 3.24×10¹³ N, so statement iii (1.62×10¹³ N) is wrong.
