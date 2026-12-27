@@ -1,12 +1,14 @@
 """Turns a short text file of answers into finished questions. Numbers between « » are calculated here, never typed.
   «expr» 2 decimals, «expr:3» 3 decimals, «expr:e2» 1.23×10^n; a line starting with ~ sets values; =ID uses an answer that is in the bank.
-  FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h | PRESS F A1 A2 d(cm) cq|mq (work of both pistons) | BALL r(cm) (volume, sets r and V) : worked answers for common types."""
+  FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h | PRESS F A1 A2 d(cm) cq|mq (work of both pistons) | BALL r(cm) (volume, sets r and V)
+  ICE | THETA | MAXI  mw Tw mi Ti L [vessel:mass:s] (does the ice melt | final temperature | the most ice that melts) : worked answers for common types."""
 import json, math, os, re, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import build_public as bp
 UNIT = [('@mq', r'\ \text{m}^2'), ('@mc', r'\ \text{m}^3'), ('@cq', r'\ \text{cm}^2'), ('@cc', r'\ \text{cm}^3'), ('@pa', r'\ \text{Pa}'), ('@d', r'\ \text{kgm}^{-3}'), ('@n', r'\ \text{Nm}^{-2}'), ('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
-        ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}')]
+        ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}'),
+        ('@L', r'\ \text{Jkg}^{-1}'), ('@c', r'\ \text{Jkg}^{-1}\text{K}^{-1}'), ('@H', r'\ \text{JK}^{-1}'), ('@i', r'\ \text{K}^{-1}'), ('@K', r'\ \text{K}'), ('@C', r'^\circ\text{C}'), ('@F', r'^\circ\text{F}')]
 J = lambda v: json.loads(v) if isinstance(v, str) else (v or [])
 def num(x, f='2'):
     if f[0] == 'e':
@@ -96,7 +98,32 @@ def BALL(a, V):
     V['r'] = float(a) / 100; V['V'] = 4 / 3 * math.pi * V['r'] ** 3
     return '''ব্যাসার্ধ, $r=«r*100»@cm=«r:4»@m$
 আয়তন, $V=\\frac{4}{3}\\pi r^3=\\frac{4}{3}\\times3.1416\\times(«r:4»)^3=«V:e4»@mc$'''
-KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL'.split()}
+def _ice(a, V):   # mw Tw mi Ti L [name:mass:s of the vessel]
+    a = a.split(); mw, Tw, mi, Ti, L = (eval(x, dict(F), V) for x in a[:5]); v = a[5].split(':') if len(a) > 5 else None; n = lambda x: num(x, '4'); vm, vs = (eval(v[1]), eval(v[2])) if v else (0, 0)
+    C = mw * 4200 + vm * vs; V.update(mw=mw, Tw=Tw, mi=mi, Ti=Ti, L=L, C=C, Q=C * Tw, A=mi * 2100 * -Ti, B=mi * L); V['N'] = V['A'] + V['B']; V['x'] = (V['Q'] - V['A']) / L; V['T'] = (V['Q'] - V['N']) / (C + mi * 4200); V['X'] = V['Q'] / (2100 * -Ti + L)
+    return v, n, (f'({n(mw)}\\times4200+{n(vm)}\\times{n(vs)})' if v else f'{n(mw)}\\times4200'), ('পানি ও ' + v[0].replace('_', ' ') if v else 'পানি')
+def _hot(V, v, c, who): return f'{who} $«Tw»@C$ থেকে $0@C$ এ নামলে সর্বোচ্চ বর্জিত তাপ, $Q={"(m_ws_w+m_cs_c)" if v else "m_ws_w"}\\Delta T={c}\\times«Tw»=«Q»@J$\n'
+def ICE(a, V):    # does all the ice melt
+    v, n, c, who = _ice(a, V); o = _hot(V, v, c, who); t = V['Ti'] < 0
+    if t: o += f'বরফের তাপমাত্রা $«Ti»@C$ থেকে $0@C$ এ আনতে তাপ, $Q_1=m_is_i\\Delta T={n(V["mi"])}\\times2100\\times{num(-V["Ti"])}=«A»@J$\n'
+    o += f'$0@C$ তাপমাত্রার সব বরফ গলাতে তাপ, $Q_2=m_iL_f={n(V["mi"])}\\times«L»=«B»@J$\n' + ("মোট প্রয়োজনীয় তাপ, $Q'=Q_1+Q_2=«A»+«B»=«N»@J$\n" if t else ''); k = "Q'" if t else 'Q_2'
+    if V['Q'] > V['N']: return o + f'এখানে, $Q>{k}$, তাই সব বরফ গলার মতো যথেষ্ট তাপ আছে।'
+    return o + f"এখানে, $Q<{k}$, তাই সব বরফ গলবে না।\nগলিত বরফের ভর $m'$ হলে, ${'Q_1+' if t else ''}m'L_f=Q$\n=>$m'=\\frac{{{'«Q»-«A»' if t else '«Q»'}}}{{«L»}}=«x:4»@kg$\nঅগলিত বরফ $={n(V['mi'])}-«x:4»=«mi-x:4»@kg$ এবং মিশ্রণের তাপমাত্রা $0@C$।"
+def THETA(a, V):  # final temperature when all the ice melts
+    v, n, c, who = _ice(a, V); t = V['Ti'] < 0; m = n(V['mi']); assert V['Q'] > V['N']; s = f'{m}\\times2100\\times{num(-V["Ti"])}+' if t else ''
+    return f'''ধরি, সব বরফ গলার পর মিশ্রণের তাপমাত্রা $T$।
+ক্যালরিমিতির মূলনীতি অনুসারে, {who} যে তাপ বর্জন করে, বরফ সেই তাপ গ্রহণ করে।
+${c}\\times(«Tw»-T)={s}{m}\\times«L»+{m}\\times4200\\times T$
+বা, $«Q»-«C»T={'«A»+' if t else ''}«B»+«mi*4200»T$
+বা, $«C+mi*4200»T=«Q-N»$
+=>$T=\\frac{{«Q-N»}}{{«C+mi*4200»}}=«T»@C$'''
+def MAXI(a, V):   # the most ice that can melt
+    v, n, c, who = _ice(a, V); t = V['Ti'] < 0
+    return _hot(V, v, c, who) + f'''ধরি, এ তাপে সর্বোচ্চ $m$ kg বরফ গলে $0@C$ তাপমাত্রার পানি হয়।
+${'m(s_i' + chr(92) + 'Delta T+L_f)' if t else 'mL_f'}=Q$
+বা, ${f"m(2100{chr(92)}times{num(-V['Ti'])}+«L»)" if t else 'm{chr(92)}times«L»'}=«Q»$
+=>$m=\\frac{{«Q»}}{{«{'2100*-Ti+' if t else ''}L»}}=«X:4»@kg$'''
+KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL ICE THETA MAXI'.split()}
 
 def rich(s, V, pic):
     out = []
@@ -127,7 +154,7 @@ def load(paths, chapter, subject='PHY'):
                 q, a = re.split(r'^= ', t, maxsplit=1, flags=re.M); assert int(n[1:]) not in S; S[int(n[1:])] = (tp, rich(q, V, pic), rich(a, V, pic))
             elif n[0] == 'M':
                 q, o, e = re.fullmatch(r'(.*?)\n\( (.*?) \)\n(.*)', t.strip(), re.S).groups(); o = o.split(' | '); i = [k for k, x in enumerate(o) if x[-1] == '*']; assert len(i) == 1, n
-                M[int(n[1:])] = (tp, q.replace('\\n', '\n'), [x.rstrip('*') for x in o], i[0], rich(e, V, pic))
+                u = lambda x: [x := x.replace(a, b) for a, b in UNIT][-1]; M[int(n[1:])] = (tp, u(q).replace('\\n', '\n'), [u(x).rstrip('*') for x in o], i[0], rich(e, V, pic))
             else:
                 body, *P = re.split(r'^([কখগঘ])(\??) ', t, flags=re.M); assert P[0::3] == list('কখগঘ'), (n, P[0::3]); R = []
                 for c, g, x in zip(P[0::3], P[1::3], P[2::3]):

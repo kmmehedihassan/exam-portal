@@ -66,7 +66,7 @@ rows = [(f'{P}MCQ-N{k:03d}', TOPIC[t], 900 + k, 'mcq', b, o, i, e, '', [], [], [
 rows += [(f'{P}SQ-N{k:03d}', TOPIC[S[n][0]], 1900 + k, 'short', S[n][1], [], None, '', S[n][2], [], *SRC['sq'][n]) for k, n in enumerate(sorted(S), 1)]
 rows += [(f'{P}CQ-N{k:03d}', TOPIC[Q[n][0]], 2900 + k, 'cq', Q[n][1], [], None, '', '', [{'q': a or K[n][j], 'a': b, 'marks': j + 1} for j, (a, b) in enumerate(Q[n][2])], *SRC['cq'][n]) for k, n in enumerate(sorted(Q), 1)]
 for r in rows:
-    t = js(r); w = [x for x in (r[4], r[7], r[8], *[p['q'] + p['a'] for p in r[9]]) if x.count('$') % 2 or re.search(r'nan|«|»|@[a-zA-Z]|=>|বি\.দ্র|দ্রষ্টব্য|অনুরূপ', x)]; assert not w, (r[0], w)
+    t = js(r); w = [x for x in (r[4], r[7], r[8], *[p['q'] + p['a'] for p in r[9]]) if x.count('$') % 2 or re.search(r'nan|«|»|@[a-zA-Z]|=>|বি\.দ্র|দ্রষ্টব্য|অনুরূপ', x) or any(m[1].count('|') != m[2].count('|') for m in re.finditer(r'(?m)^(\|.*)\n(\|[-:|\s]+\|)$', x))]; assert not w, (r[0], w)
     for p in re.findall(r'\]\((samples[^)]*)\)', t): assert os.path.exists(os.path.dirname(R[:-1]) + '/' + p), p
 c = collections.Counter(r[3] for r in rows)
 out = f"""-- =====================================================================

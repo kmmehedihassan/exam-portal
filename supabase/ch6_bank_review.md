@@ -146,3 +146,27 @@ Citations that are blurred in the scan were left out. So were boards that look l
   - **G329** (Comprehension question 29): The guide's question says a gas's 'melting point' rises under pressure; reworded to the liquefaction (boiling) temperature, which is what its answer explains.
   - **G331** (Comprehension question 31): Two of the guide's three differences are wrong (it says evaporation cools vapour into liquid, and that molecules leave the surface only in evaporation); the answer keeps its first, correct difference and adds the standard ones.
   - **G332** (Comprehension question 32): The guide ends with 'raising the pressure lowers the boiling point'; corrected to lowering the pressure.
+
+# 2027 test-paper book
+
+65 new questions (6 MCQs, 11 short questions, 48 CQs) are in `bank_ssc_physics_ch6_2027.sql`, with ids ending in `N001`, `N002` and so on. 44 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- No. 45 and no. 73 are the same as no. 34, and no. 50 and no. 63 are the same as no. 43. Each is one question with all its sources. No. 73 prints 336000 J/kg in place of 334000.
+- No. 9 is **CQ-003** and no. 11 is **CQ-005**. The book changed the hot body's temperature from the board's data; the bank keeps the board's.
+- 7 short questions are already part খ or গ of a CQ, and one is part খ of a new CQ (**CQ-N006**), so they are not added again.
+- **CQ-N027** has 132 °C where **CQ-003** has 200 °C, **CQ-N037** starts from 35 °C where **CQ-018** starts from 30 °C, and **CQ-N046** has 0.307 cm³ where **CQ-031** has 0.207 cm³. **CQ-N003** and **CQ-N022** have the same rail but another temperature rise. All are kept.
+
+## Printed mistakes and choices
+
+- **CQ-N005, N023, N039**: the latent heat of ice is not given; 334000 J/kg is used.
+- **CQ-N006 (ঘ)**: the water's temperature is not given. The answer finds how much hotter than the water the iron must be (25.33 °C).
+- **CQ-N009 (ঘ)**: the specific heat of iron is not given; 450 is used.
+- **CQ-N010**: the first digits of the temperature are blurred and read as 200 °C, the value used in part ঘ.
+- **CQ-N012**: the room temperature (25 °C) and the density of air (1.29 kg/m³) were missing, so they are added to the stem.
+- **CQ-N017**: the specific heats come out larger than usual (1783 and 5350) because of the printed data.
+- **CQ-N029**: the hole is taken as a cylinder 6 cm long, so the mass is a little low.
+- **CQ-N031 (ঘ)**: the kettle's own expansion decides the answer; the water just does not spill.
+- **CQ-N040**: a copper ball of 10 mm cannot have a mass of 150 g; the printed data are kept. The mass of the steam is not given, so the heat is found for 1 kg.
+- **CQ-N045 (ঘ)**: the printed 35 °C does not agree with the principle of calorimetry; the right value is 29.66 °C.
