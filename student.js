@@ -1,4 +1,4 @@
-/* The student side: Today, the chapter list, a chapter's four steps, practice sets of 20, Revision and the profile menu.
+/* The student side: Today, the chapter list, a chapter's four steps, practice sets of 20, the Read page and the profile menu.
    app.js calls Student.init(ctx) once and uses what it returns. */
 (function () {
   const SET = 20;                                                  // questions in one practice set
@@ -76,7 +76,7 @@
     items.forEach(q => { const e = c[q.qtype || 'mcq'] ||= [0, 0]; e[1]++; if (isTried(q)) e[0]++; }); return typeBars(c); };
 
   function init(ctx) {
-    const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
+    const { app, sb, $, $$, esc, toast, go, getMe, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll,
       chapterSteps, weakTopicsOf, loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, bankScope, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, pickSubject } = ctx;
     const Cute = window.Cute;
     const TYPE = { mcq: 'MCQ', short: L('সংক্ষিপ্ত', 'Short'), cq: L('সৃজনশীল', 'CQ') };
@@ -121,7 +121,7 @@
     const stepInfo = (s, subject, no) => {
       const ch = encodeURIComponent(subject + '/' + no), notes = hasNotes(subject, no);
       return {
-        learn: () => ({ ic: '📖', name: L('শেখো', 'Learn'), what: s.done ? L(`${s.have}টি কার্ড মনে আছে`, `You know ${s.have} cards`) : (notes ? L('নোট পড়ো, ', 'Read the notes, ') : '') + L(`${s.need}টি কার্ড মনে রাখো`, `remember ${s.need} cards`),
+        learn: () => ({ ic: '📖', name: L('পড়ো', 'Read'), what: s.done ? L(`${s.have}টি কার্ড মনে আছে`, `You know ${s.have} cards`) : (notes ? L('নোট পড়ো, ', 'Read the notes, ') : '') + L(`${s.need}টি কার্ড মনে রাখো`, `remember ${s.need} cards`),
           have: `${Math.min(s.have, s.need)} / ${s.need}`, go: notes && !s.have ? L('নোট পড়ো', 'Read the notes') : L('কার্ড দেখো', 'Open the cards'), href: notes && !s.have ? learnHref(subject, no) : `#/cards?ch=${ch}` }),
         practise: () => ({ ic: '✏️', name: L('অনুশীলন করো', 'Practise'), what: s.done ? L(`${s.have}টি প্রশ্নের উত্তর দিয়েছ`, `You answered ${s.have} questions`) : L(`${s.need}টি প্রশ্নের উত্তর দাও`, `Answer ${s.need} questions`),
           have: `${Math.min(s.have, s.need)} / ${s.need}`, go: L('প্রশ্ন শুরু করো', 'Start the questions'), href: setHref(subject, no) }),
@@ -149,7 +149,17 @@
       if (error) throw error;
       return data[0] ? { subject: data[0].subject, no: data[0].chapter_no, fresh: true } : null;
     }
-    async function fillToday() {
+    // the note to go on with, under the main card; left out when that card already opens it
+    async function fillRead() {
+      const el = $('#td-read'); if (!el) return;
+      const last = testStore.get('lastLearn', null), ch = testStore.get('lastCh', null), at = last || (ch && hasNotes(ch.subject, ch.no) ? { sub: ch.subject, no: ch.no } : { sub: noteSubjects().cur, no: 1 });
+      const href = learnHref(at.sub, at.no), c = (await noteFile(noteKey(at.sub) + '-index').catch(() => [])).find(x => x.no === at.no);
+      if (!c || !el.isConnected) return;
+      const again = $(`#today a[href="${href}"]`);
+      el.innerHTML = `<a class="card st-read" href="${again ? '#/revise' : href}"><span class="st-read-ic" aria-hidden="true">📖</span><span class="st-ch-t"><small class="muted">${again ? L('নোট, সূত্র ও কার্ড', 'Notes, formulas and cards') : last ? L('নোট পড়া চালিয়ে যাও', 'Continue reading') : L('নোট পড়ো', 'Read the notes')}</small><b>${again ? L('সব অধ্যায়ের নোট', 'Notes of all chapters') : `${L('অধ্যায় ', 'Chapter ')}${at.no}: ${esc(c.name)}`}</b></span><span class="st-go" aria-hidden="true">→</span></a>`;
+    }
+    const fillToday = () => drawToday().then(fillRead);
+    async function drawToday() {
       const el = $('#today'); if (!el) return;
       drawCount();
       const hero = (small, title, what, btn, href, extra = '') => { if (!el.isConnected) return; el.innerHTML = `<section class="st-next"><div class="st-next-pip" aria-hidden="true">${Cute.pip('wave', 74)}</div><small>${small}</small><h2>${title}</h2><p>${what}</p>
@@ -354,23 +364,24 @@
       if (e.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName) && $('#ps-next')) { e.preventDefault(); $('#ps-next').click(); }
     });
 
-    // ================= Revision: notes, formulas and cards in one place =================
+    // ================= Read: a chapter opens its notes; its formulas and cards are beside it =================
     async function viewRevise() {
-      const [it, cards] = await Promise.all([fetchAll(() => sb.from('bank_items').select('id, subject, chapter_no, chapter_name').eq('qtype', 'cq').order('subject').order('chapter_no').order('id')), loadCards()]);
-      if (it.error) throw it.error;
-      const today = dayOf(Date.now()), due = Object.values(cards.rows).filter(r => r.due <= today).length, sub = pickSubject(it.data), chs = groupBy(it.data.filter(q => q.subject === sub.cur), q => q.chapter_no).map(g => g[0]);
-      app.innerHTML = `<h1 class="st-h">${L('রিভিশন', 'Revision')}</h1>
-        <div class="st-rev"><a class="card" href="#/cards"><span aria-hidden="true">🃏</span><b>${L('কার্ড', 'Cards')}</b><small class="muted">${due ? L(`আজ ${due}টি দেখো`, `${due} for today`) : L('মনে রাখো', 'Remember')}</small></a>
-          <a class="card" href="#/formulas"><span aria-hidden="true">🧮</span><b>${L('সূত্র', 'Formulas')}</b><small class="muted">${L('সব একসাথে', 'All together')}</small></a>
-          <a class="card" href="#/learn"><span aria-hidden="true">📖</span><b>${L('নোট', 'Notes')}</b><small class="muted">${L('অধ্যায় ধরে', 'By chapter')}</small></a></div>
-        ${sub.bar}<p class="muted st-sub">${L('অথবা একটি অধ্যায় ধরে', 'Or by chapter')}</p>
-        <ol class="st-rchs">${chs.map(c => `<li class="card"><span><small class="muted">${L('অধ্যায় ', 'Chapter ')}${c.chapter_no}</small><b>${chName(c)}</b></span><span class="st-chips">
-          ${hasNotes(c.subject, c.chapter_no) ? `<a class="st-chip" href="${learnHref(c.subject, c.chapter_no)}">${L('নোট', 'Notes')}</a><a class="st-chip" href="${formulaHref(c.subject, c.chapter_no)}">${L('সূত্র', 'Formulas')}</a>` : ''}
-          <a class="st-chip" href="#/cards?ch=${encodeURIComponent(c.subject + '/' + c.chapter_no)}">${L('কার্ড', 'Cards')}</a></span></li>`).join('')}</ol>`;
+      const sub = noteSubjects(), [index, it, cards] = await Promise.all([noteFile(noteKey(sub.cur) + '-index'),
+        fetchAll(() => sb.from('bank_items').select('id, chapter_no').eq('subject', sub.cur).eq('qtype', 'cq').order('id')), loadCards()]);
+      const today = dayOf(Date.now()), due = Object.values(cards.rows).filter(r => r.due <= today).length, withCards = new Set((it.data || []).map(q => q.chapter_no));   // cards need a CQ of their chapter in the bank
+      const last = testStore.get('lastLearn', null), now = last && last.sub === sub.cur && index.find(c => c.no === last.no);
+      app.innerHTML = `<h1 class="st-h">${L('পড়ো', 'Read')}</h1>
+        ${sub.bar}
+        <p class="st-chips"><a class="st-chip" href="#/formulas">🧮 ${L('সব সূত্র', 'All formulas')}</a><a class="st-chip" href="#/cards">🃏 ${L('কার্ড', 'Cards')}${due ? ` <b>${L(`আজ ${due}টি`, `${due} today`)}</b>` : ''}</a></p>
+        ${now ? `<a class="card st-read now" href="${learnHref(sub.cur, now.no)}"><span class="st-read-ic" aria-hidden="true">📖</span><span class="st-ch-t"><small class="muted">${L('যেখানে থেমেছিলে', 'Continue reading')}</small><b>${L('অধ্যায় ', 'Chapter ')}${now.no}: ${esc(now.name)}</b></span><span class="st-go" aria-hidden="true">→</span></a>` : ''}
+        <h2 class="st-h2">📖 ${L('অধ্যায়ের নোট', 'Chapter notes')}</h2>
+        <ol class="st-rchs">${index.map(c => `<li class="card" style="${hueOf(c.no)}"><a class="st-note" href="${learnHref(sub.cur, c.no)}">${coverPic(sub.cur, c.no, 'class="st-thumb" alt="" loading="lazy"')}
+            <span class="st-ch-t"><small class="muted">${L('অধ্যায় ', 'Chapter ')}${c.no}${c.read ? ` · ${L(`${c.read} মিনিট`, `${c.read} min read`)}` : ''}</small><b>${esc(c.name)}</b></span></a>
+          <span class="st-chips"><a class="st-chip on" href="${learnHref(sub.cur, c.no)}">📖 ${L('নোট', 'Notes')}</a><a class="st-chip" href="${formulaHref(sub.cur, c.no)}">🧮 ${L('সূত্র', 'Formulas')} <b>${c.formulas}</b></a>${withCards.has(c.no) ? `<a class="st-chip" href="#/cards?ch=${encodeURIComponent(sub.cur + '/' + c.no)}">🃏 ${L('কার্ড', 'Cards')}</a>` : ''}</span></li>`).join('')}</ol>`;
     }
 
     // ================= menu =================
-    const NAV = () => [['#/s', 'home', L('আজ', 'Today')], ['#/chapters', 'book', L('অনুশীলন', 'Practice')], ['#/bank', 'layers', L('প্রশ্নব্যাংক', 'Question bank'), L('প্রশ্নব্যাংক', 'Bank')], ['#/revise', 'cards', L('রিভিশন', 'Revision')], ['#/test', 'target', L('পরীক্ষা', 'Tests')]];
+    const NAV = () => [['#/s', 'home', L('আজ', 'Today')], ['#/revise', 'learn', L('পড়ো', 'Read')], ['#/chapters', 'pen', L('অনুশীলন', 'Practice')], ['#/bank', 'layers', L('প্রশ্নব্যাংক', 'Question bank'), L('প্রশ্নব্যাংক', 'Bank')], ['#/test', 'target', L('পরীক্ষা', 'Tests')]];
     const navOn = (href, h) => href === '#/chapters' ? /^#\/(chapters|practise)/.test(h) : href === '#/bank' ? h.startsWith('#/bank') : href === '#/revise' ? /^#\/(revise|learn|formulas|cards)/.test(h) : href === '#/test' ? h.startsWith('#/test') : h === '#/' || h === '' || /^#\/(s$|exam|result|daily|board|try)/.test(h);
     const TOOLS = ['size-btn', 'theme-btn', 'motion-btn'];
     // text size, colours and animations stay in the top bar for visitors; after login they live in the profile menu

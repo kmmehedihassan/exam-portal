@@ -214,6 +214,7 @@
 
   const ICONS = {
     learn: '<path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2z"/><path d="M12 6.5v13"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     sigma: '<path d="M18 7V4H6l7 8-7 8h12v-3"/>',
     cards: '<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
@@ -1235,6 +1236,7 @@ Marks: 1, 2, 3, 4
       <header class="st-hello"><h1>${tx('হ্যালো', 'Hello')}${firstName ? ', ' + esc(firstName) : ''}!</h1><div id="td-count"></div></header>
       ${section(tx('পরীক্ষা চলছে', 'Exam running'), groups.running, 'running')}
       <div id="today"><section class="st-next st-wait" aria-hidden="true"></section></div>
+      <div id="td-read"></div>
       <section id="daily" hidden></section>
       ${section(tx('শিক্ষকের পরীক্ষা', 'Exams from your teacher'), groups.open, 'open')}
       ${section(tx('সামনের পরীক্ষা', 'Coming exams'), groups.soon, 'soon')}
@@ -1974,20 +1976,20 @@ Marks: 1, 2, 3, 4
   const CH_HUE = ['#5b4cf0', '#0284c7', '#ea580c', '#15803d', '#db2777', '#dc2626', '#7c3aed', '#0d9488', '#4f46e5', '#ca8a04', '#e11d48', '#2563eb', '#9333ea', '#be123c'];
   const hueOf = ch => `--c:${CH_HUE[(ch - 1) % CH_HUE.length]}`;
 
-  // Learn: every chapter's notes
+  // Notes: every chapter, for teachers. Students have the Read page in student.js.
   async function viewLearnHome() {
     const sub = noteSubjects(), all = (await noteFile(noteKey(sub.cur) + '-index')).map(c => ({ ...c, sub: sub.cur })), sum = k => all.reduce((x, c) => x + c[k], 0);
     const last = testStore.get('lastLearn', null), now = last && all.find(c => c.sub === last.sub && c.no === last.no);
     app.innerHTML = `
-      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', tx('প্রতিদিন একটু পড়ো 📖', 'Read a little every day 📖'), 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">${tx('রিভিশন', 'Learn')}</span>
-        <h1>${tx('📖 নোট', '📖 Chapter notes')}</h1><p>${tx('প্রতি অধ্যায়ের ম্যাপ, ছোট ছোট তথ্য আর শব্দকোষ। আগে পড়ো, তারপর অনুশীলন করো।', 'Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.')}</p></div></div>
-        <div class="qb-hero-stats"><div><b>${all.length}</b><span>${tx('অধ্যায়', 'chapters')}</span></div><div><b>${sum('facts')}</b><span>${tx('তথ্য', 'quick facts')}</span></div><div><b>${sum('words')}</b><span>${tx('শব্দ', 'words')}</span></div></div></section>
-      ${sub.bar}${me.role === 'teacher' ? '<p class="st-chips"><a class="st-chip" href="#/formulas">🧮 All formulas</a><a class="st-chip" href="#/cards">🃏 Cards</a></p>' : ''}
-      ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>${tx('যেখানে থেমেছিলে', 'Continue reading')}</small><b>${tx('অধ্যায়', 'Chapter')} ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
+      <section class="dash-hero qb-hero">${Cute.sparkles(6)}<div class="qb-hero-txt pip-row">${Cute.buddy('happy', 'Read a little every day 📖', 76, 'quiet head-pip')}<div class="pip-body"><span class="dash-date">Learn</span>
+        <h1>📖 Chapter notes</h1><p>Each chapter has a map, quick facts and its শব্দকোষ. Read them first, then practise.</p></div></div>
+        <div class="qb-hero-stats"><div><b>${all.length}</b><span>chapters</span></div><div><b>${sum('facts')}</b><span>quick facts</span></div><div><b>${sum('words')}</b><span>words</span></div></div></section>
+      ${sub.bar}<p class="st-chips"><a class="st-chip" href="#/formulas">🧮 All formulas</a><a class="st-chip" href="#/cards">🃏 Cards</a></p>
+      ${now ? `<a class="card ln-cont" style="${hueOf(now.no)}" href="${learnHref(now.sub, now.no)}">${coverPic(now.sub, now.no, 'class="ln-cont-pic" alt=""')}<span class="ln-cont-t"><small>Continue reading</small><b>Chapter ${now.no}: ${esc(now.name)}</b></span><span class="ln-go-btn" aria-hidden="true">→</span></a>` : ''}
       <div class="ln-hub">${all.map(c => `<a class="card ln-ch" style="${hueOf(c.no)}" href="${learnHref(c.sub, c.no)}">
           <span class="ln-ch-pic">${coverPic(c.sub, c.no, 'alt="" loading="lazy"')}<span class="ln-ch-no" aria-hidden="true">${c.no}</span></span>
-          <span class="ln-ch-t"><small>${tx('অধ্যায়', 'Chapter')} ${c.no}${c.read ? ` · 📖 ${tx(`${c.read} মিনিটের নোট`, `${c.read} min read`)}` : ''}</small><b>${esc(c.name)}</b></span>
-          <span class="ln-ch-f"><span><b>${c.facts}</b> ${tx('তথ্য', 'facts')}</span><span><b>${c.words}</b> ${tx('শব্দ', 'words')}</span><span class="ln-go-btn" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
+          <span class="ln-ch-t"><small>Chapter ${c.no}${c.read ? ` · 📖 ${c.read} min read` : ''}</small><b>${esc(c.name)}</b></span>
+          <span class="ln-ch-f"><span><b>${c.facts}</b> facts</span><span><b>${c.words}</b> words</span><span class="ln-go-btn" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
     window.scrollTo(0, 0);
   }
 
@@ -2016,7 +2018,7 @@ Marks: 1, 2, 3, 4
     if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এই অধ্যায়ের নোট এখনো নেই।', 'There are no notes for this chapter yet.')}</p></div>`; return; }
     const low = noteKey(subject), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
     const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
-    const TABS = [...(info.read ? [['read', '📖', tx('পড়ো', 'Read')], ['ex', '✏️', tx('উদাহরণ', 'Examples')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
+    const TABS = [...(info.read ? [['read', '📖', tx('নোট', 'Notes')], ['ex', '✏️', tx('উদাহরণ', 'Examples')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : TABS[0][0], reading = null, hide = false;
     testStore.set('lastLearn', { sub: subject, no: ch }); testStore.set('subject', subject);   // the way back leads to this subject's chapters
     app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p>
@@ -3172,7 +3174,7 @@ Marks: 1, 2, 3, 4
   // change the address without drawing the page twice (route() runs once, either here or on hashchange)
   const Pub = window.Public.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, boardLabel, dayOf, fetchAll, mix, loadToday, countToday, errMsg, fmtDate, testStore,
     getMe: () => me, go: h => go(h) });
-  const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
+  const Student = window.Student.init({ app, sb, $, $$, esc, toast, renderRich, renderAnswer, OPT_LABELS, coverPic, coverOf, hasNotes, hueOf, noteFile, noteKey, noteSubjects, learnHref, formulaHref, bankType, boardLabel, dayOf, dayBefore, fetchAll, chapterSteps, weakTopicsOf,
     loadCards, loadTests, bankByIds, groupBy, dealOut, mix, streaks, dayGoal, DAY_GOALS, loadToday, countToday, runningTest, resumeCard, testStore, errMsg, fmtNum, icon, Pub, getMe: () => me, go: h => go(h), pickSubject, bankScope: qp => Bank.scope(qp) });
   const Bank = window.Bank.init({ app, sb, $, $$, esc, tx, getMe: () => me, bankType, TYPE_NAME, coverPic, coverOf, fetchAll, forExam, forExamNote, Student, pickSubject, setHashQuiet: h => setHashQuiet(h), boardName: window.Student.boardName,
     topicNames: I => [...new Set(I.map(q => q.topic).filter(Boolean))].map(t => [t, window.Student.topicName(t)]) });
@@ -3226,7 +3228,7 @@ Marks: 1, 2, 3, 4
       if (parts[0] === 'daily') return await Pub.viewDaily();
       if (parts[0] === 'try') return await Pub.viewTry(parts[1]);
       if (parts[0] === 'board' && !t) return await Pub.viewBoard();
-      if (parts[0] === 'learn') return await (parts[1] ? viewLearn(decodeURIComponent(parts[1]), parts[2]) : viewLearnHome());
+      if (parts[0] === 'learn') return await (parts[1] ? viewLearn(decodeURIComponent(parts[1]), parts[2]) : t ? viewLearnHome() : Student.viewRevise());
       if (parts[0] === 'formulas') return await viewFormulas(parts[1] && decodeURIComponent(parts[1]), parts[2]);
       if (parts[0] === 'cards') return await viewCards();
       if (parts[0] === 'test' && !t) return await (parts[1] === 'run' ? viewTestRun() : parts[1] === 'result' ? viewTestResult(parts[2]) : viewTests());
