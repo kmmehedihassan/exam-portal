@@ -3244,7 +3244,7 @@ Marks: 1, 2, 3, 4
     document.body.classList.toggle('focus', parts[0] === 'exam' || parts[0] === 'practise' || (parts[0] === 'test' && parts[1] === 'run'));
     if (newPassword && me) return viewNewPassword();
     if (!me) {   // pages that need no account; someone who has logged in here before goes straight to the login form
-      const open = parts[0] === 'welcome' || (!parts.length && !lastEmail.get()) ? Pub.viewLanding : parts[0] === 'try' ? () => Pub.viewTry(parts[1]) : parts[0] === 'daily' ? Pub.viewDaily : null;
+      const open = parts[0] === 'welcome' || (!parts.length && !lastEmail.get()) ? Pub.viewLanding : parts[0] === 'try' ? () => Pub.viewTry(parts[1], parts[2]) : parts[0] === 'daily' ? Pub.viewDaily : null;
       if (open) {
         app.innerHTML = `<div class="loading">${tx('আসছে…', 'Loading…')}</div>`;
         try { return await open(); } catch (e) { app.innerHTML = `<div class="card"><p>${esc(errMsg(e))}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`; return; }
@@ -3280,7 +3280,7 @@ Marks: 1, 2, 3, 4
       if (parts[0] === 's') return t ? (location.hash = '#/t') : await viewStudentHome();
       if (parts[0] === 'exam' && !t) return await viewTakeExam(parts[1]);
       if (parts[0] === 'daily') return await Pub.viewDaily();
-      if (parts[0] === 'try') return await Pub.viewTry(parts[1]);
+      if (parts[0] === 'try') return await Pub.viewTry(parts[1], parts[2]);
       if (parts[0] === 'board' && !t) return await Pub.viewBoard();
       if (parts[0] === 'learn') return await (parts[1] ? viewLearn(decodeURIComponent(parts[1]), parts[2]) : t ? viewLearnHome() : Student.viewRevise());
       if (parts[0] === 'formulas') return await viewFormulas(parts[1] && decodeURIComponent(parts[1]), parts[2]);

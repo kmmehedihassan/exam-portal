@@ -2078,6 +2078,7 @@ picture.mv source { display: none; }
 .lp-nums { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; color: var(--muted); }
 .lp-nums b { display: block; font-size: 1.7rem; line-height: 1.2; color: var(--primary); }
 .lp-h { font-size: 1.5rem; margin: 0 0 4px; } .lp-sub { margin: 0 0 12px; }
+.lp-subs { margin: 0 0 14px; } .lp-subs button { padding: 9px 16px; font-size: 1rem; }
 .lp-chs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
 .lp-ch { margin: 0; padding: 0 0 12px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
 .lp-ch:hover { transform: translateY(-3px); border-color: var(--primary); }

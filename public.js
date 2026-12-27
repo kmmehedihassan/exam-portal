@@ -2,7 +2,7 @@
    and the small student extras: exam countdown, weekly board, reporting a question.
    app.js calls Public.init(ctx) once and uses what it returns. */
 (function () {
-  const V = '20261226c';                         // bump when data/ changes
+  const V = '20261227a';                         // bump when data/ changes
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
   const home = () => location.origin + location.pathname.replace(/index\.html$/, '');
@@ -83,7 +83,7 @@
       });
       d.showModal();
     }
-    const invite = () => share({ text: 'SSC পদার্থবিজ্ঞানের বোর্ড প্রশ্ন অনুশীলন করো, ব্যাখ্যাসহ। একদম ফ্রি, অ্যাকাউন্ট ছাড়াই শুরু করা যায়।', url: home() });
+    const invite = () => share({ text: 'SSC পদার্থবিজ্ঞান ও উচ্চতর গণিতের বোর্ড প্রশ্ন অনুশীলন করো, ব্যাখ্যাসহ। একদম ফ্রি, অ্যাকাউন্ট ছাড়াই শুরু করা যায়।', url: home() });
 
     // ---- answers given before having an account: kept on this device, then moved into the new account ----
     const keepGuest = (id, picked, ok) => { const g = read('guestAns', {}); g[id] ||= { picked, ok, at: new Date().toISOString() }; write('guestAns', g); };
@@ -114,7 +114,7 @@
     };
 
     // ---- question of the day: everyone gets the same one ----
-    const COUNT = 13;   // chapters with free questions
+    const COUNT = 13;   // Physics chapters the daily question goes through
     async function dailyQuestion() {
       const day = dayOf(Date.now()), n = Math.floor(Date.parse(day + 'T00:00:00Z') / 864e5), ch = n * 5 % COUNT + 1;
       const list = await getJson(`data/try/ch${ch}.json`);
@@ -127,7 +127,7 @@
       const me = getMe();
       const draw = () => {
         const s = dailyDone(), picked = s ? s.picked : null;
-        el.innerHTML = `<div class="row-between dq-head"><h2>📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</h2><span class="muted sm">${L('অধ্যায়', 'Chapter')} ${d.ch}</span></div>
+        el.innerHTML = `<div class="row-between dq-head"><h2>📅 ${L('আজকের প্রশ্ন', 'Question of the day')}</h2><span class="muted sm">${L('পদার্থবিজ্ঞান, অধ্যায়', 'Physics, chapter')} ${d.ch}</span></div>
           ${mcqHtml(d.q, picked)}
           ${picked != null ? `<div class="actions"><button type="button" class="btn primary" id="dq-share">📤 ${L('বন্ধুকে চ্যালেঞ্জ করো', 'Challenge a friend')}</button>
             <a class="btn" href="${me ? `#/${me.role === 'teacher' ? 'bank' : 'chapters'}/Physics/${d.ch}` : `#/try/${d.ch}`}">${L('এই অধ্যায়ের আরও প্রশ্ন', 'More from this chapter')}</a></div>
@@ -154,19 +154,23 @@
     }
 
     // ---- free practice without an account: 10 questions of one chapter, one at a time ----
-    async function viewTry(no) {
-      no = Number(no);
-      if (!(no >= 1 && no <= COUNT)) return go('#/welcome');
-      if (getMe()) { location.replace(getMe().role === 'teacher' ? `#/bank/Physics/${no}` : `#/chapters/Physics/${no}`); return; }
-      const [stats, list] = await Promise.all([getJson('data/stats.json'), getJson(`data/try/ch${no}.json`)]);
-      if (!location.hash.startsWith('#/try/' + no)) return;   // left while it was loading
-      const ch = stats.chapters.find(c => c.no === no), qs = mix(list).slice(0, 10), picks = []; let i = 0;
+    // #/try/4 is Physics, #/try/math/4 is Higher Math
+    const FREE = { Physics: { bn: 'পদার্থবিজ্ঞান', en: 'Physics', file: 'ch', href: n => `#/try/${n}`, of: s => s },
+      'Higher Math': { bn: 'উচ্চতর গণিত', en: 'Higher Math', file: 'hm', href: n => `#/try/math/${n}`, of: s => s.math || { chapters: [], total: 0 } } };
+    async function viewTry(a, b) {
+      const subject = a === 'math' ? 'Higher Math' : 'Physics', S = FREE[subject], no = Number(a === 'math' ? b : a);
+      if (!(no >= 1 && no <= 14)) return go('#/welcome');
+      if (getMe()) { location.replace(`#/${getMe().role === 'teacher' ? 'bank' : 'chapters'}/${encodeURIComponent(subject)}/${no}`); return; }
+      const [stats, list] = await Promise.all([getJson('data/stats.json').then(S.of), getJson(`data/try/${S.file}${no}.json`)]);
+      if (location.hash.split('?')[0] !== S.href(no)) return;   // left while it was loading
+      write('homeSub', subject);
+      const COUNT = stats.chapters.length, ch = stats.chapters.find(c => c.no === no), qs = mix(list).slice(0, 10), picks = []; let i = 0;
       const right = () => picks.filter((p, k) => p === qs[k].correct_index).length;
       const top = () => `<p class="back-row row-between"><a class="back" href="#/welcome">← ${L('সব অধ্যায়', 'All chapters')}</a>${langBtn()}</p>`;
       const draw = () => {
         if (i >= qs.length) return finish();
         if (!$('#tq-card')) { app.innerHTML = `${top()}<section class="card tq" id="tq-card"></section>`; bindLang(() => { app.innerHTML = ''; draw(); }); }   // keep the page, change only the card
-        $('#tq-card').innerHTML = `<div class="row-between"><span class="qb-ch-no">${L('অধ্যায়', 'Chapter')} ${no} · ${esc(ch.name)}</span><b class="sm">${i + 1} / ${qs.length}</b></div>
+        $('#tq-card').innerHTML = `<div class="row-between"><span class="qb-ch-no">${L(S.bn, S.en)} · ${L('অধ্যায়', 'Chapter')} ${no} · ${esc(ch.name)}</span><b class="sm">${i + 1} / ${qs.length}</b></div>
           <span class="meter tq-meter"><span style="width:${(i + (picks[i] != null ? 1 : 0)) / qs.length * 100}%"></span></span>
           ${mcqHtml(qs[i], picks[i])}
           ${picks[i] != null ? `<div class="actions"><button type="button" class="btn primary lg" id="tq-next">${i + 1 < qs.length ? L('পরের প্রশ্ন →', 'Next question →') : L('ফলাফল দেখো →', 'See your result →')}</button></div>`
@@ -182,12 +186,12 @@
             <h1>${pct >= 80 ? L('দারুণ করেছ! 🌟', 'Excellent! 🌟') : pct >= 50 ? L('ভালো হয়েছে 👍', 'Good work 👍') : L('শুরুটা হয়ে গেল 💪', 'You\'ve made a start 💪')}</h1>
             <p class="muted">${n === qs.length ? L('সব উত্তর ঠিক!', 'Every answer was right!') : L('ভুলগুলোর ব্যাখ্যা পড়ে আবার চেষ্টা করলে মনে থাকবে।', 'Read the explanations and try again. That is how it sticks.')}</p>
             <div class="actions tq-acts"><button type="button" class="btn primary" id="tq-share">📤 ${L('স্কোর শেয়ার করো', 'Share your score')}</button>
-              <button type="button" class="btn" id="tq-again">🔁 ${L('আবার দাও', 'Try again')}</button><a class="btn" href="#/try/${next}">${L('পরের অধ্যায়', 'Next chapter')}: ${esc(nc.name)} →</a></div></section>
+              <button type="button" class="btn" id="tq-again">🔁 ${L('আবার দাও', 'Try again')}</button><a class="btn" href="${S.href(next)}">${L('পরের অধ্যায়', 'Next chapter')}: ${esc(nc.name)} →</a></div></section>
           <section class="card tq-join"><div><h2>${L('তোমার উত্তরগুলো রেখে দাও', 'Keep these answers')}</h2><p class="muted">${L(`ফ্রি অ্যাকাউন্ট খুললে এই ${qs.length}টি উত্তর জমা থাকবে, আর এই অধ্যায়ের সব ${ch.mcq + ch.short + ch.cq}টি প্রশ্ন, মডেল টেস্ট ও ফ্ল্যাশকার্ড পাবে।`, `A free account saves these ${qs.length} answers and opens all ${ch.mcq + ch.short + ch.cq} questions of this chapter, mock tests and flashcards.`)}</p></div>
             <a class="btn primary lg" href="#/login?new">${L('ফ্রি অ্যাকাউন্ট খোলো', 'Create a free account')}</a></section>`;
         bindLang(finish); still(); if (pct >= 80) Cute.rain();
-        $('#tq-again').onclick = () => viewTry(no);
-        $('#tq-share').onclick = () => share({ text: `আমি "${ch.name}" অধ্যায়ে ${qs.length}টির মধ্যে ${n}টি পেরেছি! তুমি কত পারবে?`, url: home() + '#/try/' + no,
+        $('#tq-again').onclick = () => viewTry(a, b);
+        $('#tq-share').onclick = () => share({ text: `আমি ${S.bn} "${ch.name}" অধ্যায়ে ${qs.length}টির মধ্যে ${n}টি পেরেছি! তুমি কত পারবে?`, url: home() + S.href(no),
           card: { big: `${n}/${qs.length}`, small: pct + '%', title: ch.name, note: 'তুমি কত পারবে?' } });
       };
       draw(); still();
@@ -197,13 +201,13 @@
     async function viewLanding() {
       const stats = await getJson('data/stats.json').catch(() => null);
       if (getMe()) return;
-      const chs = stats ? stats.chapters : [], total = stats ? stats.total : 0, sum = k => chs.reduce((s, c) => s + c[k], 0);
+      const subs = stats ? Object.keys(FREE).filter(s => FREE[s].of(stats).chapters.length) : [], chs = subs.flatMap(s => FREE[s].of(stats).chapters), total = subs.reduce((n, s) => n + FREE[s].of(stats).total, 0), sum = k => chs.reduce((s, c) => s + c[k], 0);
       const f = (ic, bn1, bn2, en1, en2) => `<li class="card"><span class="lp-ic" aria-hidden="true">${ic}</span><b>${L(bn1, en1)}</b><span>${L(bn2, en2)}</span></li>`;
       const faq = (bq, ba, eq, ea) => `<details class="card"><summary>${L(bq, eq)}</summary><p>${L(ba, ea)}</p></details>`;
       app.innerHTML = `<div class="lp" lang="${lang}">
         <div class="lp-lang">${langBtn()}</div>
         <section class="lp-hero">${Cute.sparkles(8)}
-          <div><span class="eyebrow">${L('SSC পদার্থবিজ্ঞান প্রস্তুতি', 'SSC Physics preparation')}</span>
+          <div><span class="eyebrow">${L('SSC পদার্থবিজ্ঞান ও উচ্চতর গণিত', 'SSC Physics and Higher Math')}</span>
             <h1>${L('বোর্ড প্রশ্ন অনুশীলন করো,<br>ভুল থেকে শেখো', 'Practise board questions.<br>Learn from every mistake.')}</h1>
             <p>${L('প্রতিটি উত্তরের সাথে সাথে ব্যাখ্যা। ফোনেই চলে, একদম ফ্রি।', 'An explanation with every answer. Works on any phone, completely free.')}</p>
             <div class="actions"><a class="btn lp-main" href="#/try/${chs.length ? 1 : ''}" id="lp-try">${L('এখনই শুরু করো', 'Start now')} →</a><a class="btn lp-alt" href="#/login?new">${L('ফ্রি অ্যাকাউন্ট', 'Free account')}</a></div>
@@ -212,7 +216,8 @@
         ${stats ? `<ul class="lp-nums"><li><b>${total.toLocaleString('en')}</b>${L('প্রশ্ন', 'questions')}</li><li><b>${sum('mcq').toLocaleString('en')}</b>MCQ</li><li><b>${sum('cq').toLocaleString('en')}</b>${L('সৃজনশীল', 'creative (CQ)')}</li><li><b>${chs.length}</b>${L('অধ্যায়', 'chapters')}</li></ul>` : ''}
         <section class="card tq" id="dq"><p class="muted">…</p></section>
         ${stats ? `<section id="lp-chs"><h2 class="lp-h">${L('একটি অধ্যায় বেছে নাও', 'Choose a chapter')}</h2><p class="muted lp-sub">${L('প্রতিটি থেকে 10টি প্রশ্ন, অ্যাকাউন্ট ছাড়াই।', '10 questions from each, without an account.')}</p>
-          <div class="lp-chs">${chs.map(c => `<a class="card lp-ch" href="#/try/${c.no}">${coverPic('Physics', c.no, 'alt="" loading="lazy"')}<small>${L('অধ্যায়', 'Chapter')} ${c.no}</small><b lang="bn">${esc(c.name)}</b><span class="muted sm">${c.mcq + c.short + c.cq} ${L('প্রশ্ন', 'questions')}</span></a>`).join('')}</div></section>` : ''}
+          ${subs.length > 1 ? `<div class="seg lp-subs" id="lp-subs" role="group" aria-label="${L('বিষয়', 'Subject')}">${subs.map(s => `<button type="button" data-v="${s}">${L(FREE[s].bn, FREE[s].en)} <span>${FREE[s].of(stats).total.toLocaleString('en')}</span></button>`).join('')}</div>` : ''}
+          <div class="lp-chs" id="lp-list"></div></section>` : ''}
         <section><h2 class="lp-h">${L('যেভাবে এগোবে', 'How it works')}</h2><ol class="lp-steps">
           <li class="card"><b>1</b><h3>${L('অনুশীলন করো', 'Practise')}</h3><p>${L('বোর্ড ও স্কুলের প্রশ্ন, অধ্যায় ধরে ধরে।', 'Board and school questions, chapter by chapter.')}</p></li>
           <li class="card"><b>2</b><h3>${L('ভুল বুঝে নাও', 'Understand mistakes')}</h3><p>${L('ব্যাখ্যা ও ছবি দেখে বোঝো কেন ভুল হলো।', 'Explanations and pictures show why an answer is right.')}</p></li>
@@ -231,7 +236,13 @@
           ${faq('প্রশ্নগুলো কোথা থেকে নেওয়া?', 'আগের বোর্ড পরীক্ষা, বিভিন্ন স্কুলের পরীক্ষা এবং টেস্ট পেপার থেকে। প্রশ্নের পাশে বোর্ড, সাল বা স্কুলের নাম লেখা থাকে।', 'Where do the questions come from?', 'Past board exams, school exams and test papers. The board and year or the school is shown next to the question.')}
           ${faq('কম দামের ফোনে চলবে?', 'হ্যাঁ। ধীর ফোন বা ইন্টারনেটে অ্যানিমেশন নিজে থেকেই বন্ধ হয়ে যায়।', 'Will it work on a basic phone?', 'Yes. Animations switch off by themselves on slow phones and connections.')}</section>
         <section class="lp-end"><h2>${L('প্রথম প্রশ্নটা এখনই দাও', 'Answer your first question now')}</h2><a class="btn lp-main" href="#/try/1">${L('শুরু করো', 'Start')} →</a></section>
-        <p class="lp-foot muted sm"><a href="physics/">${L('সব অধ্যায়', 'All chapters')}</a> · <a href="#/daily">${L('আজকের প্রশ্ন', 'Question of the day')}</a> · <button type="button" class="linkish" id="lp-invite">${L('বন্ধুকে জানাও', 'Tell a friend')}</button></p></div>`;
+        <p class="lp-foot muted sm"><a href="physics/">${L('পদার্থবিজ্ঞানের সব অধ্যায়', 'All Physics chapters')}</a> · <a href="#/daily">${L('আজকের প্রশ্ন', 'Question of the day')}</a> · <button type="button" class="linkish" id="lp-invite">${L('বন্ধুকে জানাও', 'Tell a friend')}</button></p></div>`;
+      const showSub = sub => {
+        $$('#lp-subs button').forEach(b => { b.classList.toggle('active', b.dataset.v === sub); b.setAttribute('aria-pressed', b.dataset.v === sub); });
+        $('#lp-list').innerHTML = FREE[sub].of(stats).chapters.map(c => `<a class="card lp-ch" href="${FREE[sub].href(c.no)}">${coverPic(sub, c.no, 'alt="" loading="lazy"')}<small>${L('অধ্যায়', 'Chapter')} ${c.no}</small><b lang="bn">${esc(c.name)}</b><span class="muted sm">${c.mcq + c.short + c.cq} ${L('প্রশ্ন', 'questions')}</span></a>`).join('');
+      };
+      if (subs.length) { const last = read('homeSub', ''); showSub(subs.includes(last) ? last : subs[0]);
+        $$('#lp-subs button').forEach(b => b.onclick = () => { write('homeSub', b.dataset.v); showSub(b.dataset.v); }); }
       bindLang(viewLanding); $('#lp-invite').onclick = invite;
       if (chs.length) $('#lp-try').onclick = e => { e.preventDefault(); $('#lp-chs').scrollIntoView({ behavior: window.Motion.lite() ? 'auto' : 'smooth' }); };
       else $('#lp-try').href = '#/login?new';

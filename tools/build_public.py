@@ -3,9 +3,10 @@
 
   python3 tools/build_public.py
 
-Reads  supabase/bank_ssc_physics_ch*.sql
-Writes data/try/ch<N>.json   free practice MCQs (also used for the question of the day)
-       data/stats.json       how many questions each chapter has
+Reads  supabase/bank_ssc_physics_ch*.sql and supabase/bank_ssc_hmath_ch*.sql
+Writes data/try/ch<N>.json   free practice MCQs in Physics (also used for the question of the day)
+       data/try/hm<N>.json   free practice MCQs in Higher Math
+       data/stats.json       how many questions each chapter has ("math" holds Higher Math)
        physics/chapter-<N>.html, physics/index.html, sitemap.xml   pages search engines can read
 Run it again after the bank files change, then commit the result.
 """
@@ -16,9 +17,9 @@ SITE = 'https://kmmehedihassan.github.io/exam-portal/'
 PER_CHAPTER, ON_PAGE = 12, 6
 ASSET = '20261226c'
 # good for practice, but not for a first impression: debatable, needs another question, or too narrow
-SKIP = set('''SSC-PHY-01-MCQ-G068 SSC-PHY-01-MCQ-G029 SSC-PHY-01-MCQ-068 SSC-PHY-02-MCQ-057 SSC-PHY-04-MCQ-G161 SSC-PHY-04-MCQ-007 SSC-PHY-05-MCQ-T046 SSC-PHY-05-MCQ-T047 SSC-PHY-05-MCQ-T027 SSC-PHY-05-MCQ-G128 SSC-PHY-08-MCQ-017 SSC-PHY-08-MCQ-028 SSC-PHY-09-MCQ-G061 SSC-PHY-09-MCQ-T039 SSC-PHY-10-MCQ-T061 SSC-PHY-10-MCQ-007 SSC-PHY-10-MCQ-022 SSC-PHY-11-MCQ-G065 SSC-PHY-11-MCQ-G024 SSC-PHY-06-G069'''.split())
+SKIP = set('''SSC-PHY-01-MCQ-G068 SSC-PHY-01-MCQ-G029 SSC-PHY-01-MCQ-068 SSC-PHY-02-MCQ-057 SSC-PHY-04-MCQ-G161 SSC-PHY-04-MCQ-007 SSC-PHY-05-MCQ-T046 SSC-PHY-05-MCQ-T047 SSC-PHY-05-MCQ-T027 SSC-PHY-05-MCQ-G128 SSC-PHY-08-MCQ-017 SSC-PHY-08-MCQ-028 SSC-PHY-09-MCQ-G061 SSC-PHY-09-MCQ-T039 SSC-PHY-10-MCQ-T061 SSC-PHY-10-MCQ-007 SSC-PHY-10-MCQ-022 SSC-PHY-11-MCQ-G065 SSC-PHY-11-MCQ-G024 SSC-PHY-06-G069 SSC-HM-04-MCQ-T035 SSC-HM-06-MCQ-T029 SSC-HM-10-MCQ-T031'''.split())
 LBL = 'কখগঘ'
-TOKEN = re.compile(r"\$q\$(.*?)\$q\$(?:::jsonb)?|'((?:[^']|'')*)'(?:::jsonb)?|(null|true|false|-?\d+(?:\.\d+)?)|([(),;])", re.S | re.I)
+TOKEN = re.compile(r"\$q\$(.*?)\$q\$(?:::jsonb)?|'((?:[^']|'')*)'(?:::jsonb)?|((?i:null|true|false)|-?\d+(?:\.\d+)?)|([(),;])", re.S)   # $q$ is the quote mark, $Q$ is a formula
 
 
 def rows(path):
@@ -44,9 +45,9 @@ def rows(path):
             row.append(t[1] if t[1] is not None else t[2].replace("''", "'") if t[2] is not None else None if t[3].lower() == 'null' else t[3])
 
 
-def load():
+def load(subject='physics'):
     out = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, 'supabase', 'bank_ssc_physics_ch*.sql'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'supabase', f'bank_ssc_{subject}_ch*.sql'))):
         for r in rows(f):
             r['chapter_no'] = int(r['chapter_no'])
             r['qtype'] = r.get('qtype') or 'mcq'
@@ -57,10 +58,15 @@ def load():
     return list(out.values())
 
 
-def pick(items, boards=True):
+def pick(items, boards=True, math=False):
     """Board questions that read well alone: no picture needed, no shared passage, a real explanation, topics mixed."""
     def ok(q):
         text = q['body'] + ' '.join(q['options'])
+        if math:   # formulas are fine here: the site draws them; "|" is an absolute value unless it starts a table row
+            return (q['id'] not in SKIP and q['qtype'] == 'mcq' and (q['boards'] or not boards) and len(q['options']) == 4 and len(set(q['options'])) == 4
+                    and q['correct_index'] is not None and not q.get('image_url') and '![' not in text and not re.search(r'(?m)^\s*\|', text)
+                    and not re.search(r'চিত্র|উদ্দীপক|ছক|লেখচিত্র|নিচের তথ্য|গ্রাফ|উপরের|উক্ত|প্রশ্নের উত্তর', text)
+                    and 14 < len(q['body']) < 260 and max(map(len, q['options'])) < 80 and len(q.get('explanation') or '') > 25)
         return (q['id'] not in SKIP and q['qtype'] == 'mcq' and (q['boards'] or not boards) and len(q['options']) == 4 and len(set(q['options'])) == 4
                 and q['correct_index'] is not None and not q.get('image_url') and '![' not in text and '$' not in text and '|' not in text
                 and not re.search(r'চিত্র|উদ্দীপক|ছক|লেখচিত্র|নিচের তথ্য|গ্রাফ|উপরের|উক্ত|পাত্রের তলদেশে|প্রশ্নের উত্তর', text)
@@ -140,9 +146,10 @@ def crumbs(*pairs):
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(pairs)]}
 
 
-def main():
+def free_set(subject, prefix):
+    """Writes the free questions of one subject. Returns its chapters, the counts, and which chapters have board questions."""
     chapters = collections.defaultdict(list)
-    for q in load():
+    for q in load(subject):
         chapters[q['chapter_no']].append(q)
     stats, nos, board = [], sorted(chapters), {}
     for no in nos:
@@ -150,12 +157,23 @@ def main():
         name = collections.Counter(q['chapter_name'] for q in items).most_common(1)[0][0].strip()
         c = collections.Counter(q['qtype'] for q in items)
         real = any(q['boards'] for q in items)   # Chapter 14 has no board questions yet
-        chosen = pick(items, real)
-        assert len(chosen) >= 10, (no, len(chosen))
+        chosen = pick(items, real, subject == 'hmath')
+        if real and len(chosen) < 10:   # too few board questions: add school ones
+            have = {q['id'] for q in chosen}
+            chosen += [q for q in pick(items, False, subject == 'hmath') if q['id'] not in have][:PER_CHAPTER - len(chosen)]
+        assert len(chosen) >= 10, (subject, no, len(chosen))
         stats.append({'no': no, 'name': name, 'mcq': c['mcq'], 'short': c['short'], 'cq': c['cq'], 'try': len(chosen)}); board[no] = real
-        write(f'data/try/ch{no}.json', json.dumps([{'id': q['id'], 'topic': q['topic'], 'body': q['body'], 'options': q['options'], 'correct_index': q['correct_index'],
+        write(f'data/try/{prefix}{no}.json', json.dumps([{'id': q['id'], 'topic': q['topic'], 'body': q['body'], 'options': q['options'], 'correct_index': q['correct_index'],
                                                     'explanation': q['explanation'], 'boards': q['boards']} for q in chosen], ensure_ascii=False, separators=(',', ':')))
-    write('data/stats.json', json.dumps({'chapters': stats, 'total': sum(s['mcq'] + s['short'] + s['cq'] for s in stats)}, ensure_ascii=False, separators=(',', ':')))
+    return chapters, stats, board
+
+
+def main():
+    count = lambda st: sum(s['mcq'] + s['short'] + s['cq'] for s in st)
+    chapters, stats, board = free_set('physics', 'ch')
+    nos = sorted(chapters)
+    math = free_set('hmath', 'hm')[1]
+    write('data/stats.json', json.dumps({'chapters': stats, 'total': count(stats), 'math': {'chapters': math, 'total': count(math)}}, ensure_ascii=False, separators=(',', ':')))
 
     for s in stats:
         no, name = s['no'], s['name']
@@ -198,9 +216,9 @@ def main():
     <div class="chs">{cards}</div>''', {'@context': 'https://schema.org', '@graph': [crumbs(('হোম', ''), ('SSC পদার্থবিজ্ঞান', 'physics/'))]}))
     urls = ['', 'physics/'] + [f'physics/chapter-{n}.html' for n in nos]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-    for s in stats:
+    for s in stats + math:
         print(s)
-    print('total', total)
+    print('total', total, '+', count(math))
 
 
 if __name__ == '__main__':
