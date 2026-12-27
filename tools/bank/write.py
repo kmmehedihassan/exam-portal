@@ -1,0 +1,132 @@
+"""Turns a short text file of answers into finished questions. Numbers between « » are calculated here, never typed.
+  «expr» 2 decimals, «expr:3» 3 decimals, «expr:e2» 1.23×10^n; a line starting with ~ sets values; =ID uses an answer that is in the bank.
+  FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h : worked answers for common types."""
+import json, math, os, re, sys
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+import build_public as bp
+UNIT = [('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
+        ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}')]
+J = lambda v: json.loads(v) if isinstance(v, str) else (v or [])
+def num(x, f='2'):
+    if f[0] == 'e':
+        n = math.floor(math.log10(abs(x)) + 1e-12); return num(x / 10 ** n, f[1:]) + rf'\times10^{{{n}}}'
+    d = int(f); s = f'{math.floor(abs(x) * 10 ** d + .5 + 1e-7) / 10 ** d:.{d}f}'
+    if '.' in s: s = s.rstrip('0').rstrip('.')
+    return ('-' if x < 0 and s != '0' else '') + s
+F = {k: getattr(math, k) for k in ('sqrt', 'pi', 'sin', 'cos', 'radians')}; F['round'] = round
+def calc(s, V):
+    def one(m):
+        e, _, f = m[1].partition(':'); return num(eval(e, dict(F), V), f or '2')
+    return re.sub('«([^»]*)»', one, s)
+
+# --- worked answers for the common types
+def FRAC(a, V):
+    u, n, d, *pre = a.split(' ', 3); u, n, d = map(float, (u, n, d)); V.update(u=u, H=u * u / 19.6, f=n / d); V['h'] = V['H'] * n / (n + d)
+    R = num(n) if d == 1 else rf'\frac{{{num(n)}}}{{{num(d)}}}'; k = {(1.0, 5.0): 'গতিশক্তির এক-পঞ্চমাংশ', (1.0, 4.0): 'গতিশক্তির এক-চতুর্থাংশ', (1.0, 3.0): 'গতিশক্তির এক-তৃতীয়াংশ', (2.0, 3.0): 'গতিশক্তির দুই-তৃতীয়াংশ', (2.0, 1.0): 'গতিশক্তির দ্বিগুণ'}[(n, d)]
+    q = num(d) if d != 1 else ''; p = num(n) if n != 1 else ''
+    return f'''এখানে, আদি বেগ, $u=${pre[0] if pre else '$«u»@v$'}
+সর্বোচ্চ উচ্চতা, $H=\\frac{{u^2}}{{2g}}=\\frac{{«u»^2}}{{2\\times9.8}}=«H»@m$
+ধরি, $h$ উচ্চতায় বিভবশক্তি {k}।
+$h$ উচ্চতায় বিভবশক্তি $=mgh$ এবং গতিশক্তি $=mg(H-h)$
+শর্তমতে, $mgh={R}mg(H-h)$
+বা, ${q}h={p}{'(H-h)' if n != 1 else 'H-h'}$
+=>$h=\\frac{{{p}H}}{{{num(n + d)}}}=\\frac{{{(p + chr(92) + 'times') if p else ''}«H»}}{{{num(n + d)}}}=«h»@m$
+অতএব, «h» m উচ্চতায় বস্তুটির বিভবশক্তি {k} হবে।'''.replace('$u=$$', '$u=')
+def MORE(a, V):
+    P, m, h, t, c, tex = a.split(' ', 5); V.update(P=eval(P), m=float(m), h=float(h), t=float(t), c=float(c)); V['o'] = V['m'] * 9.8 * V['h'] / V['t']; V['e'] = V['o'] / V['P'] * 100; V['O'] = V['P'] * (V['e'] + V['c']) / 100; V['M'] = V['O'] * V['t'] / 9.8 / V['h']
+    return f'''প্রদত্ত ক্ষমতা, $P={tex.strip('$')}=«P»@W$
+**আগের কর্মদক্ষতা:** কার্যকর ক্ষমতা $=\\frac{{mgh}}{{t}}=\\frac{{«m»\\times9.8\\times«h»}}{{«t»}}=«o»@W$
+$\\eta_1=\\frac{{«o»}}{{«P»}}\\times100\\%=«e»\\%$
+**কর্মদক্ষতা {c}% বাড়লে:** $\\eta_2=«e»\\%+{c}\\%=«e+c»\\%$
+কার্যকর ক্ষমতা $=«P»\\times«(e+c)/100:4»=«O»@W$
+একই সময়ে উত্তোলিত পানি, $m_2=\\frac{{P_2t}}{{gh}}=\\frac{{«O»\\times«t»}}{{9.8\\times«h»}}=«M»@kg$
+অতিরিক্ত পানি $=«M»-«m»=«M-m»@kg$
+অতএব, মোটরটি একই সময়ে একই উচ্চতায় «M-m» kg পানি বেশি তুলতে পারবে।'''
+def SPEND(a, V):
+    m, h, e, c = map(float, a.split()); V.update(m=m, h=h, e=e, c=c, W=m * 9.8 * h); V['A'] = V['W'] / e * 100; V['B'] = V['W'] / (e + c) * 100
+    return '''পানি তুলতে কার্যকর শক্তি, $W=mgh=«m»\\times9.8\\times«h»=«W»@J$
+**বর্তমানে:** কর্মদক্ষতা «e»%, তাই ব্যয়িত শক্তি, $E_1=\\frac{W}{\\eta_1}=\\frac{«W»}{«e/100»}=«A»@J$
+**কর্মদক্ষতা «c»% বৃদ্ধি পেলে:** $\\eta_2=«e»\\%+«c»\\%=«e+c»\\%$
+ব্যয়িত শক্তি, $E_2=\\frac{«W»}{«(e+c)/100»}=«B»@J$
+পরিবর্তন, $E_1-E_2=«A»-«B»=«A-B»@J$
+অতএব, একই পরিমাণ পানি তুলতে ব্যয়িত শক্তি «A-B» J কমবে।'''
+def USEFUL(a, V):
+    m, h = map(float, a.split()); V.update(m=m, h=h, W=m * 9.8 * h)
+    return '''«m» লিটার পানির ভর, $m=«m»@kg$ এবং উচ্চতা, $h=«h»@m$
+লভ্য কার্যকর শক্তি পানির বিভবশক্তির সমান।
+$W=mgh=«m»\\times9.8\\times«h»=«W»@J$
+অতএব, পাম্পটির লভ্য কার্যকর শক্তি $«W:e3»@J$।'''
+def TIME(a, V):
+    m, h, t, e1, e2 = map(float, a.split()); V.update(m=m, h=h, t=t, a=e1, b=e2, W=m * 9.8 * h); V['T'] = t * e1 / e2; w = 'বেশি' if e2 < e1 else 'কম'; V['d'] = abs(V['T'] - t); mm = num(t / 60)
+    return f'''একই পানি একই উচ্চতায় তুলতে একই কার্যকর কাজ $W$ লাগে এবং প্রদত্ত ক্ষমতা $P$ ও একই থাকে।
+$W=\\eta Pt$, তাই $\\eta_1Pt_1=\\eta_2Pt_2$
+এখানে, $\\eta_1=«a»\\%$, $\\eta_2=«b»\\%$ এবং $t_1=«t»@s$
+=>$t_2=\\frac{{\\eta_1t_1}}{{\\eta_2}}=\\frac{{«a»\\times«t»}}{{«b»}}=«T»@s$
+পার্থক্য $={'«T»-«t»' if e2 < e1 else '«t»-«T»'}=«d»@s$
+অতএব, কর্মদক্ষতা «b»% হলে «d» s সময় {w} লাগবে।'''
+def SPR(a, V):
+    m, h, k = map(float, a.split()); V.update(m=m, h=h, k=k, E=m * 9.8 * h); V['x'] = math.sqrt(2 * V['E'] / k); K = f'10^{{{round(math.log10(k))}}}'
+    return f'''এখানে, $m=«m»@kg$, $h=«h»@m$ এবং $k={K}@k$
+পাথরের বিভবশক্তি, $V=mgh=«m»\\times9.8\\times«h»=«E»@J$
+স্প্রিংয়ের সংকোচন $x$ খুব ছোট, তাই $h$ এর তুলনায় $x$ উপেক্ষা করে এ শক্তির পুরোটা স্প্রিংয়ে জমা হয় ধরি।
+$\\frac{{1}}{{2}}kx^2=mgh$
+=>$x=\\sqrt{{\\frac{{2mgh}}{{k}}}}=\\sqrt{{\\frac{{2\\times«E»}}{{{K}}}}}=«x:4»@m$
+অতএব, স্প্রিংটি «x:4» m বা «100*x» cm সংকুচিত হবে।'''
+def TWO(a, V):
+    m, H, r = a.split(' ', 2); P = re.findall(r'\s*(.+?):([\d.]+)(?=\s|$)', r); end = re.sub(r'^.*:[\d.]+', '', r).strip(); V.update(m=float(m), H=float(H)); o = []; E = []
+    for i, (n, h) in enumerate(P, 1):
+        h = float(h); V['h'] = h; V['s'] = V['H'] - h; L = len(n) == 1; E.append(f'E_{n if L else i}'); g = "«m»\\times9.8"
+        o.append(f'**{n + " বিন্দুতে" if L else n}:** ভূমি থেকে উচ্চতা «h» m এবং নেমে আসা দূরত্ব $=«H»-«h»=«s»@m$' if h and V['s'] else f'**{n + " বিন্দুতে" if L else n}:** ' + ('বস্তু স্থির, তাই গতিশক্তি শূন্য।' if h else 'উচ্চতা শূন্য, তাই বিভবশক্তি শূন্য।'))
+        if h: o.append(f'বিভবশক্তি $=mgh={g}\\times«h»=«m*9.8*h:3»@J$')
+        if V['s']: o += ['বেগের বর্গ, $v^2=2gs=2\\times9.8\\times«s»=«19.6*s»$', 'গতিশক্তি $=\\frac{1}{2}mv^2=\\frac{1}{2}\\times«m»\\times«19.6*s»=«9.8*m*s:3»@J$']
+        o.append(f'মোট শক্তি, ${E[-1]}=' + ('«m*9.8*h:3»+«9.8*m*s:3»=' if h and V['s'] else '') + '«m*9.8*H:3»@J$'); o = [calc(x, V) for x in o]
+    N = [n for n, _ in P]; single = all(len(n) == 1 for n in N); J_ = ', '.join(N[:-1]) + ' ও ' + N[-1]
+    c = (f'{J_} বিন্দুতে মোট শক্তি সমান' if single else 'সব অবস্থানে মোট শক্তি একই'); return '\n'.join(o + [f'এখানে, ${"=".join(E)}$', f'অতএব, {c}, অর্থাৎ {end}' if end else f'অতএব, {c}। বিভবশক্তি যতটুকু কমে, গতিশক্তি ঠিক ততটুকু বাড়ে।'])
+KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO'.split()}
+
+def rich(s, V, pic):
+    out = []
+    for l in s.split('\n'):
+        l = l.strip()
+        if not l: continue
+        if l[0] == '~':
+            for a in l[1:].split(';'): k, e = a.split('=', 1); V[k.strip()] = eval(e, dict(F), V)
+            continue
+        w, _, a = l.partition(' ')
+        out += KIND[w](a, V).split('\n') if w in KIND else [f'![চিত্র]({pic}/{a}.png)'] if w == 'IMG' else [l]
+    o = ''
+    for i, l in enumerate(out):
+        l = calc(l, V).replace('=>$', r'$\therefore ')
+        for a, b in UNIT: l = l.replace(a, b)
+        o += ('' if not i else '\n' if (l[0] == '|' and out[i - 1][0] == '|') or (re.match(r'\d\. ', l) and re.match(r'\d\. ', out[i - 1])) else '\n\n') + l
+    return o
+
+def load(paths, chapter, subject='PHY'):
+    """-> (cq {n:(topic, body, [(q,a)×4])}, sq {n:(topic, q, a)}, mcq {n:(topic, q, options, index, explanation)}, reused [(n, part, question, id, answer)])"""
+    B = {q['id']: q for q in bp.load() if q['id'].startswith(f'SSC-{subject}')}; pic = f'samples/ch{chapter}'; Q, S, M, U = {}, {}, {}, []
+    def use(k):
+        i = f'SSC-{subject}-' + k.rstrip('কখগঘ'); q = B[i]; return q['answer'] if q['qtype'] == 'short' else J(q['parts'])['কখগঘ'.index(k[-1])]['a']
+    for p in paths:
+        for blk in re.split(r'^#', open(p, encoding='utf-8').read(), flags=re.M)[1:]:
+            head, t = blk.split('\n', 1); n, tp = head.split(); V = {}
+            if n[0] == 'S':
+                q, a = re.split(r'^= ', t, maxsplit=1, flags=re.M); assert int(n[1:]) not in S; S[int(n[1:])] = (tp, rich(q, V, pic), rich(a, V, pic))
+            elif n[0] == 'M':
+                q, o, e = re.fullmatch(r'(.*?)\n\( (.*?) \)\n(.*)', t.strip(), re.S).groups(); o = o.split(' | '); i = [k for k, x in enumerate(o) if x[-1] == '*']; assert len(i) == 1, n
+                M[int(n[1:])] = (tp, q.replace('\\n', '\n'), [x.rstrip('*') for x in o], i[0], rich(e, V, pic))
+            else:
+                body, *P = re.split(r'^([কখগঘ])(\??) ', t, flags=re.M); assert P[0::3] == list('কখগঘ'), (n, P[0::3]); R = []
+                for c, g, x in zip(P[0::3], P[1::3], P[2::3]):
+                    if x[0] == '=': k = x[1:].strip(); a = use(k); U.append((int(n), c, k, a)); R.append((None, a))
+                    elif g: q, a = x.split('\n', 1); R.append((rich(q, V, pic), rich(a, V, pic)))
+                    else: R.append((None, rich(x, V, pic)))
+                assert int(n) not in Q, n; Q[int(n)] = (tp, rich(body, {}, pic), R)
+    return Q, S, M, U
+def questions(path):
+    """n|ক|খ lines"""
+    return {int(l.split('|')[0]): l.rstrip('\n').split('|')[1:] for l in open(path, encoding='utf-8') if l.strip() and l[0] != '#'}
+if __name__ == '__main__':
+    d, ch = sys.argv[1], int(sys.argv[2]); K = questions(f'{d}/kkh.txt'); Q, S, M, U = load([f'{d}/new1.txt', f'{d}/new2.txt'], ch); print(len(Q), 'CQ', len(S), 'SQ', len(M), 'MCQ')
+    print('no ক/খ text:', [n for n in Q if n not in K])
+    for n, c, k, a in U: print(f'{n}{c} {K[n]["কখ".index(c)]} << {k} {a[:int(sys.argv[3]) if len(sys.argv) > 3 else 110]}'.replace('\n', ' '))

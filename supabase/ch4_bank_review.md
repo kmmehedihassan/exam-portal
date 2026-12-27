@@ -63,3 +63,24 @@
 ### Reworded so that only one option is right
 
 - MCQ G020 (guide 29), G022 (guide 31), G053 (guide 88), G068 (guide 113), G075 (guide 125), G093 (guide 160), G097 (guide 166), G103 (guide 175), G142 (guide 251), G150 (guide 257), G159 (guide 274), G165 (guide 290), G180 (guide 313), G189 (guide 326), G190 (guide 327).
+
+# 2027 test-paper book
+
+85 new questions (5 MCQs, 19 short questions, 61 CQs) are in `bank_ssc_physics_ch4_2027.sql`, with ids ending in `N001`, `N002` and so on. 70 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- No. 43 is the same as no. 1. It is **CQ-N001**, with both sources.
+- No. 92 is **13-CQ-T002** (only the student's name is different). No. 99 is **CQ-150** with the same data in other units.
+- **CQ-N048** has the same mango as **CQ-043**, but part গ is different. **CQ-N051** has the two speeds of **CQ-T077** the other way round. Both are kept.
+
+## Printed mistakes and choices
+
+- **CQ-N005 (গ)**: the mass of the ball is not given. The answer is 35.28m J, with an example for 100 g.
+- **CQ-N014**: the first pump lifts the top tenth of the water in 15 minutes, so it is very weak. The answer uses that power, and the work cannot be finished in time.
+- **CQ-N019 (ঘ)**: the stone reaches the spring after 2.02 s, before the 3 s in the question. The answer adds the energy of the spring.
+- **CQ-N022 (ঘ)**: the tank is taken as full, so the average height is 5.5 m.
+- **CQ-N032 (গ)**: the error of the volume uses the largest possible length, as in Chapter 1.
+- **CQ-N043**: the seventh floor is six flights up, 18 m.
+- **CQ-N053**: the "power" of the first motor is printed in joules. The stem calls it the energy supplied.
+- **CQ-N058 (ঘ)**: the target is reached only if all 500 g changes into energy.

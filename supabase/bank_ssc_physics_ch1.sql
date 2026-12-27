@@ -93,7 +93,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["হাবল", "অটোহান", "ডিরাক", "রন্টজেন"]$q$::jsonb, 2, $q$১৯৩১ সালে ডিরাক কোয়ান্টাম তত্ত্বের সাথে থিওরি অব রিলেটিভিটি ব্যবহার করে প্রতিপদার্থের অস্তিত্ব ঘোষণা করেন।
 
 ![পল ডিরাক](samples/ch1/sci-dirac.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}, {"b": "Mymensingh", "y": 2024}, {"b": "Barishal", "y": 2024}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-01-MCQ-017$q$, 'SSC', 'Physics', 1, $q$ভৌত রাশি এবং তাদের পরিমাপ$q$, $q$Development of physics and scientists$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-PHY-01-MCQ-017$q$, 'SSC', 'Physics', 1, $q$ভৌত রাশি এবং তাদের পরিমাপ$q$, $q$Development of physics and scientists$q$, $q$["Test papers 2026", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$কোন সূত্রের সাহায্যে বস্তুর ভরকে শক্তিতে রূপান্তর করা সম্ভব?$q$, 
   $q$["$E=\\frac{1}{2}mv^2$", "$E=mgh$", "$E=mc^2$", "$F=ma$"]$q$::jsonb, 2, $q$আইনস্টাইনের সূত্র অনুসারে, $m$ ভরকে শক্তিতে রূপান্তর করলে পাওয়া যায় $E=mc^2$ পরিমাণ শক্তি। এখানে $c$ হলো আলোর বেগ।
 

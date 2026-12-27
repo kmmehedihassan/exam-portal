@@ -49,7 +49,7 @@ $\text{Jkg}^{-1}\text{K}^{-1}$ হলো আপেক্ষিক তাপে�
 কাজ = বল × সরণ, তাই মাত্রা $=MLT^{-2}\times L=ML^2T^{-2}$
 
 $ML^2T^{-3}$ ক্ষমতার, $MLT^{-2}$ বলের এবং $MLT^{-1}$ ভরবেগের মাত্রা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}, {"b": "Sylhet", "y": 2019}, {"b": "Dinajpur", "y": 2021}, {"b": "Barishal", "y": 2021}, {"b": "Chattogram", "y": 2019}, {"b": "Dhaka", "y": 2017}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-007$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-007$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$শক্তির সবচেয়ে সাধারণ রূপ হচ্ছে—$q$, 
   $q$["যান্ত্রিক শক্তি", "শব্দ শক্তি", "বিদ্যুৎ শক্তি", "তাপশক্তি"]$q$::jsonb, 0, $q$কোনো বস্তুর অবস্থান বা গতির জন্য তার মধ্যে যে শক্তি থাকে, তাকে যান্ত্রিক শক্তি বলে। এটিই শক্তির সবচেয়ে সাধারণ রূপ।
 
@@ -88,7 +88,7 @@ $\therefore T_1=2T_2$, অর্থাৎ ১ম ব্যক্তির গত
 ভর ও বেগ উভয়ই তিনগুণ হলে, $T'=\frac{1}{2}\times 3m\times (3v)^2$
 
 $=27\times \frac{1}{2}mv^2=27T$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-013$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 13, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-013$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$$3\ \text{kg}$ ও $9\ \text{kg}$ ভরের দুটি গতিশীল বস্তুর বেগের অনুপাত কত হলে বস্তু দুটির গতিশক্তি সমান হবে?$q$, 
   $q$["$1:\\sqrt{3}$", "$\\sqrt{3}:1$", "$1:3$", "$3:1$"]$q$::jsonb, 1, $q$শর্তমতে, $\frac{1}{2}m_1v_1^2=\frac{1}{2}m_2v_2^2$
 
@@ -104,7 +104,7 @@ $\therefore v_1:v_2=\sqrt{3}:1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "My
 গতিশক্তি, $T=\frac{1}{2}mv^2=\frac{1}{2}\times 60\times 8^2=1920\ \text{J}$
 
 ![চিত্র](samples/ch4/ill-runner.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$["কিশোরগঞ্জ সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-015$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school", "Model test"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-015$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$$60\ \text{kg}$ ভরের একজন দৌড়বিদের গতিশক্তি $1920\ \text{J}$ হলে তার বেগ কত?$q$, 
   $q$["$8\\ \\text{ms}^{-1}$", "$16\\ \\text{ms}^{-1}$", "$32\\ \\text{ms}^{-1}$", "$64\\ \\text{ms}^{-1}$"]$q$::jsonb, 0, $q$$T=\frac{1}{2}mv^2$
 
@@ -208,7 +208,7 @@ $=100000\ \text{J}=100$ kJ$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $
 $x$ পরিমাণ সংকুচিত করলে সঞ্চিত শক্তি, $V=\frac{1}{2}kx^2$, যেখানে $k$ স্প্রিং ধ্রুবক।
 
 ![চিত্র](samples/ch4/ill-springpe.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$["কে. কে. গভঃ ইনস্টিটিউশন, মুন্সীগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-029$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-029$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$একটি ধনুককে টান টান করলে এর মধ্যে কোন শক্তি জমা থাকে?$q$, 
   $q$["বিভব শক্তি", "গতি শক্তি", "তাপ শক্তি", "রাসায়নিক শক্তি"]$q$::jsonb, 0, $q$ধনুক টানলে তার আকৃতি বদলে যায়। এ কাজ ধনুকে বিভবশক্তি হিসেবে জমা থাকে।
 
@@ -257,7 +257,7 @@ $\frac{1}{2}kx^2=\frac{1}{2}mv^2$
 $=0.1\ \text{m}$
 
 ![চিত্র](samples/ch4/ill-springhit.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-036$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-036$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$একটি বস্তুকে ভূ-পৃষ্ঠ থেকে উপরে উঠালে এর মধ্যে কোন শক্তি জমা থাকে?$q$, 
   $q$["গতিশক্তি", "বিভব শক্তি", "তাপ শক্তি", "রাসায়নিক শক্তি"]$q$::jsonb, 1, $q$বস্তুকে উপরে তুলতে অভিকর্ষ বলের বিরুদ্ধে কাজ করতে হয়।
 
@@ -373,7 +373,7 @@ $=3.6\times 10^6\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashor
 তেল, গ্যাস ও কয়লা ফসিল জ্বালানি।
 
 ![চিত্র](samples/ch4/ill-fossil.png)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 54, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 54, $q$mcq$q$, 
   $q$কত বর্গ কি.মি. এলাকায় সূর্যের আলো থেকে তাপ হিসেবে প্রায় 5000 MW শক্তি পাওয়া যাবে?$q$, 
   $q$["5", "500", "1000", "5000"]$q$::jsonb, 0, $q$প্রতি বর্গকিলোমিটার এলাকায় সূর্যের আলো থেকে তাপ হিসেবে প্রায় 1000 MW শক্তি পাওয়া যায়।
 
@@ -470,7 +470,7 @@ $=9\times 10^{16}\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajsh
   $q$["দ্রুতি, বেগ", "ত্বরণ, মন্দন", "কাজ, ক্ষমতা", "বল, ওজন"]$q$::jsonb, 2, $q$কাজের মাত্রা $ML^2T^{-2}$ এবং ক্ষমতার মাত্রা $ML^2T^{-3}$, অর্থাৎ ভিন্ন।
 
 বাকি তিনটি যুগলের প্রতিটিতে দুটি রাশির মাত্রা একই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-070$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-070$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$$70\ \text{kg}$ ভরের একজন ব্যক্তি 5 মিনিটে $100\ \text{m}$ উঁচু পাহাড়ে উঠে, তার ক্ষমতা কত ওয়াট? [$g=9.8\ \text{ms}^{-2}$]$q$, 
   $q$["3500", "1400", "228.67", "0.14"]$q$::jsonb, 2, $q$সময়, $t=5\times 60=300\ \text{s}$
 
@@ -499,11 +499,11 @@ $=1.8\times 10^{11}\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Bar
   $q$["1.34", "746", "$1.34\\times 10^5$", "$7.46\\times 10^5$"]$q$::jsonb, 0, $q$1 অশ্বক্ষমতা (HP) $=746\ \text{W}$
 
 $\therefore 1$ kW $=\frac{1000}{746}=1.34$ অশ্বক্ষমতা$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইসলামিক এডুকেশনাল ট্রাস্ট (আই.ই.টি) সরকারি উচ্চ বিদ্যালয়, নারায়ণগঞ্জ", "কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর", "শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "কে. কে. গভঃ ইনস্টিটিউশন, মুন্সীগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-075$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-075$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$নিচের কোনটি বল ও বেগের গুণফল?$q$, 
   $q$["কাজ", "শক্তি", "ক্ষমতা", "ভরবেগ"]$q$::jsonb, 2, $q$ক্ষমতা, $P=\frac{W}{t}=\frac{Fs}{t}=F\times \frac{s}{t}=Fv$
 
-অর্থাৎ বল ও বেগের গুণফল হলো ক্ষমতা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}, {"b": "Cumilla", "y": 2017}, {"b": "Sylhet", "y": 2016}, {"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
+অর্থাৎ বল ও বেগের গুণফল হলো ক্ষমতা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Barishal", "y": 2020}, {"b": "Cumilla", "y": 2017}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-PHY-04-MCQ-076$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Test papers 2026", "Test papers 2025", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$একটি ক্রেনের সাহায্যে $800\ \text{kg}$ ইস্পাত $20\ \text{s}$ এ $10\ \text{m}$ উচ্চতায় উঠানো হলো। ক্রেনটি কত ক্ষমতা প্রয়োগ করেছিল?$q$, 
   $q$["3.92 kW", "3920 kW", "4 kW", "400 kW"]$q$::jsonb, 0, $q$$P=\frac{mgh}{t}=\frac{800\times 9.8\times 10}{20}$
@@ -605,7 +605,7 @@ iii. ভরবেগ 9 গুণ করতে হবে
 3. $T\propto p^2$, তাই ভরবেগও 3 গুণ করতে হয়, 9 গুণ নয়।
 
 তাই i ও ii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$["বরিশাল জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-085$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 84, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-085$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$গাছ থেকে আম নিচের দিকে পড়তে থাকলে—
 
 i. গতিশক্তি বৃদ্ধি পায়
@@ -1349,7 +1349,7 @@ $W=mgh=60\times 9.8\times 2000=1.176\times 10^6\ \text{J}$$q$, $q$$q$, $q$[]$q$:
 ($q$SSC-PHY-04-MCQ-G019$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice"]$q$::jsonb, 219, $q$mcq$q$, 
   $q$একটি বস্তুকে $10\ \text{N}$ বল দ্বারা ভূমির সাথে $60^\circ$ কোণে টেনে ভূমি বরাবর $5\ \text{m}$ সরানো হলে কৃতকাজ কত জুল?$q$, 
   $q$["25", "50", "75", "100"]$q$::jsonb, 0, $q$$W=Fs\cos\theta=10\times 5\times \cos60^\circ=50\times 0.5=25\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G020$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice"]$q$::jsonb, 220, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G020$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 220, $q$mcq$q$, 
   $q$$500\ \text{N}$ বল প্রয়োগে একটি বস্তুর বলের দিকে $50\ \text{m}$ সরণ হলে কৃতকাজ কত?$q$, 
   $q$["$25\\times 10^4\\ \\text{J}$", "$2.5\\times 10^4\\ \\text{J}$", "$2.5\\times 10^6\\ \\text{J}$", "$2.5\\times 10^3\\ \\text{J}$"]$q$::jsonb, 1, $q$$W=Fs=500\times 50=25000\ \text{J}=2.5\times 10^4\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-04-MCQ-G021$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice"]$q$::jsonb, 221, $q$mcq$q$, 
@@ -1371,7 +1371,7 @@ $W=mgh=60\times 9.8\times 2000=1.176\times 10^6\ \text{J}$$q$, $q$$q$, $q$[]$q$:
 ক্ষমতার মাত্রা $ML^2T^{-3}$ এবং কর্মদক্ষতা মাত্রাহীন।
 
 তাই কাজ ও শক্তির মাত্রা একই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G024$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Board & school", "Model test"]$q$::jsonb, 224, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G024$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Board & school", "Model test", "Test papers 2027"]$q$::jsonb, 224, $q$mcq$q$, 
   $q$কোনো বস্তুর কাজ করার সামর্থ্যকে কী বলে?$q$, 
   $q$["শক্তি", "ক্ষমতা", "দক্ষতা", "বিভবশক্তি"]$q$::jsonb, 0, $q$বস্তুর কাজ করার সামর্থ্যই শক্তি। বস্তু সর্বমোট যতখানি কাজ করতে পারে, তাই তার শক্তির পরিমাপ।
 
@@ -1397,7 +1397,7 @@ $E_D=4\times 100=400\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch4/MCQ-
 $\left(\frac{v_2}{v_1}\right)^2=\frac{T_2}{T_1}=9$
 
 $\therefore v_2=3v_1$, অর্থাৎ বেগ 3 গুণ হবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G028$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Board & school"]$q$::jsonb, 228, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G028$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 228, $q$mcq$q$, 
   $q$$5\ \text{kg}$ ভরের একটি বস্তুকে $50\ \text{ms}^{-1}$ বেগে খাড়া উপরের দিকে ছুঁড়ে দিলে সর্বোচ্চ উচ্চতায় এর যান্ত্রিক শক্তি কত হবে?$q$, 
   $q$["$3150\\ \\text{J}$", "$6250\\ \\text{J}$", "$12500\\ \\text{J}$", "$25000\\ \\text{J}$"]$q$::jsonb, 1, $q$নিক্ষেপের মুহূর্তে গতিশক্তি, $T=\frac{1}{2}mv^2=\frac{1}{2}\times 5\times 50^2=6250\ \text{J}$ এবং বিভবশক্তি শূন্য।
 
@@ -1729,7 +1729,7 @@ $x=10\ \text{m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::j
 ($q$SSC-PHY-04-MCQ-G081$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Board & school"]$q$::jsonb, 281, $q$mcq$q$, 
   $q$ইউরেনিয়াম-235 এর অর্ধায়ু প্রায় কত বছর?$q$, 
   $q$["704 মিলিয়ন", "703 মিলিয়ন", "702 মিলিয়ন", "701 মিলিয়ন"]$q$::jsonb, 0, $q$নিউক্লিয়ার বিদ্যুৎকেন্দ্রের জ্বালানি ইউরেনিয়াম-235 এর অর্ধায়ু প্রায় 703,800,000 বছর, অর্থাৎ প্রায় 704 মিলিয়ন বছর।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G082$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Board & school"]$q$::jsonb, 282, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G082$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 282, $q$mcq$q$, 
   $q$$520\ \text{MeV}$ = কত?$q$, 
   $q$["$3.2\\times 10^{-11}\\ \\text{J}$", "$32\\times 10^{-11}\\ \\text{J}$", "$5.2\\times 10^{-11}\\ \\text{J}$", "$8.32\\times 10^{-11}\\ \\text{J}$"]$q$::jsonb, 3, $q$$1\ \text{MeV}=10^6\ \text{eV}=1.6\times 10^{-13}\ \text{J}$
 
@@ -1857,7 +1857,7 @@ $\eta=\frac{175}{400}\times 100\%=43.75\%$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q
   $q$["$80\\ \\text{J}$", "$49.5\\ \\text{J}$", "$45\\ \\text{J}$", "$40.5\\ \\text{J}$"]$q$::jsonb, 3, $q$$\eta=\frac{\text{কার্যকর শক্তি}}{\text{প্রদত্ত শক্তি}}$
 
 কার্যকর শক্তি $=0.45\times 90=40.5\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G104$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Efficiency$q$, $q$["Practice"]$q$::jsonb, 304, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G104$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Efficiency$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 304, $q$mcq$q$, 
   $q$$10\ \text{kW}$ ক্ষমতার একটি ইঞ্জিন হতে প্রাপ্ত লভ্য কার্যকর ক্ষমতা $5000\ \text{W}$ হলে ইঞ্জিনটির কর্মদক্ষতা কত?$q$, 
   $q$["100%", "50%", "60%", "40%"]$q$::jsonb, 1, $q$$\eta=\frac{\text{লভ্য কার্যকর ক্ষমতা}}{\text{প্রদত্ত ক্ষমতা}}\times 100\%=\frac{5000}{10000}\times 100\%=50\%$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-PHY-04-MCQ-G105$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Efficiency$q$, $q$["Practice", "Model test"]$q$::jsonb, 305, $q$mcq$q$, 
@@ -2156,12 +2156,12 @@ ii. কার্যকর শক্তি $=50\times 5=250\ \text{J}$
 $\eta=\frac{250}{400}\times 100\%=62.5\%$, তাই ii সঠিক।
 
 iii. অপচয় $=400-250=150\ \text{J}$, তাই iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G127$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Board & school"]$q$::jsonb, 327, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G127$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 327, $q$mcq$q$, 
   $q$একটি $4\ \text{m}$ ব্যাসার্ধের বৃত্তাকার পথে A বিন্দু থেকে একটি বস্তু যাত্রা শুরু করে আবার A বিন্দুতে পৌঁছাল। এ সময় বস্তুটির উপর $100\ \text{N}$ বল প্রয়োগ করা হয়।
 
 বস্তুটির অতিক্রান্ত দূরত্ব কত মিটার?$q$, 
   $q$["25.13", "8", "4", "0"]$q$::jsonb, 0, $q$অতিক্রান্ত দূরত্ব = বৃত্তের পরিধি $=2\pi r=2\times 3.1416\times 4=25.13\ \text{m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G128$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Board & school"]$q$::jsonb, 328, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G128$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 328, $q$mcq$q$, 
   $q$একটি $4\ \text{m}$ ব্যাসার্ধের বৃত্তাকার পথে A বিন্দু থেকে একটি বস্তু যাত্রা শুরু করে আবার A বিন্দুতে পৌঁছাল। এ সময় বস্তুটির উপর $100\ \text{N}$ বল প্রয়োগ করা হয়।
 
 বস্তুর উপর কৃতকাজ কত?$q$, 
@@ -2276,12 +2276,12 @@ $\therefore F_2=2F_1$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch4/MCQ-G-twoballs
 $\frac{v_1}{v_2}=\sqrt{\frac{m_2}{m_1}}=\sqrt{\frac{4}{2}}=\sqrt2$
 
 $\therefore v_1:v_2=\sqrt2:1$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch4/MCQ-G-twoballs.png$q$, $q$[]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G139$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Board & school"]$q$::jsonb, 339, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G139$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 339, $q$mcq$q$, 
   $q$চিত্রে $2\ \text{kg}$ ভরের একটি বস্তু P বিন্দুতে আছে। P বিন্দু ভূমি S থেকে $60\ \text{m}$ উপরে, Q বিন্দু P থেকে $20\ \text{m}$ নিচে এবং R বিন্দু ভূমি থেকে $10\ \text{m}$ উপরে।
 
 P অবস্থানে বস্তুটির বিভবশক্তি কত?$q$, 
   $q$["$588\\ \\text{J}$", "$784\\ \\text{J}$", "$980\\ \\text{J}$", "$1176\\ \\text{J}$"]$q$::jsonb, 3, $q$$V=mgh=2\times 9.8\times 60=1176\ \text{J}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/ch4/MCQ-G-pqrs.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-MCQ-G140$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Board & school"]$q$::jsonb, 340, $q$mcq$q$, 
+($q$SSC-PHY-04-MCQ-G140$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 340, $q$mcq$q$, 
   $q$চিত্রে $2\ \text{kg}$ ভরের একটি বস্তু P বিন্দুতে আছে। P বিন্দু ভূমি S থেকে $60\ \text{m}$ উপরে, Q বিন্দু P থেকে $20\ \text{m}$ নিচে এবং R বিন্দু ভূমি থেকে $10\ \text{m}$ উপরে।
 
 বস্তুটি মুক্তভাবে পড়লে—
@@ -2842,7 +2842,7 @@ $=10\times 2=20\ \text{J}$
 $=60\times 9.8\times 40=23520\ \text{J}$
 
 অতএব, আমি $23520\ \text{J}$ কাজ সম্পন্ন করেছি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-007$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1006, $q$short$q$, 
+($q$SSC-PHY-04-SQ-007$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1006, $q$short$q$, 
   $q$পাহাড় থেকে নিচে নামা অপেক্ষা উপরে উঠা কষ্টকর কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$পাহাড়ে উঠার সময় সরণ হয় উপরের দিকে, অর্থাৎ অভিকর্ষ বলের বিপরীতে। তখন নিজের ওজনের বিরুদ্ধে $W=mgh$ পরিমাণ কাজ করতে হয়।
 
@@ -2852,7 +2852,7 @@ $=60\times 9.8\times 40=23520\ \text{J}$
 
 তাই নিচে নামার চেয়ে উপরে উঠা বেশি কষ্টকর।
 
-![চিত্র](samples/ch4/ill-climber.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+![চিত্র](samples/ch4/ill-climber.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2026}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-008$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1007, $q$short$q$, 
   $q$ঋণাত্মক কাজ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বল প্রয়োগের ফলে বস্তুর সরণ যদি বলের বিপরীত দিকে হয়, তবে সে বলের কাজকে ঋণাত্মক কাজ বলে। একে বলের বিরুদ্ধে কাজও বলা হয়।
@@ -2869,7 +2869,7 @@ $=60\times 9.8\times 40=23520\ \text{J}$
 কৃতকাজ, $W=Fs\cos180°=-Fs$
 
 তাই ঘর্ষণ বল দ্বারা কৃতকাজ ঋণাত্মক। এ কারণে ঘর্ষণ বস্তুর গতিশক্তি কমিয়ে দেয় এবং তা তাপশক্তিতে রূপান্তরিত হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-010$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026"]$q$::jsonb, 1009, $q$short$q$, 
+($q$SSC-PHY-04-SQ-010$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026", "Test papers 2027"]$q$::jsonb, 1009, $q$short$q$, 
   $q$বল ও সরণের মান শূন্য না হলেও কাজ শূন্য হতে পারে কি?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$হ্যাঁ, বল ও সরণের মান শূন্য না হলেও কাজ শূন্য হতে পারে।
 
@@ -2879,7 +2879,7 @@ $=60\times 9.8\times 40=23520\ \text{J}$
 
 যেমন, মাথায় বোঝা নিয়ে সমতল রাস্তায় হাঁটলে মাথা বোঝার উপর বল দেয় উপরের দিকে, আর সরণ হয় সামনের দিকে। তাই এ বলের কৃতকাজ শূন্য।
 
-![চিত্র](samples/ch4/ill-porter.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ"]$q$::jsonb),
+![চিত্র](samples/ch4/ill-porter.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ", "সামসুল হক খান স্কুল এন্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-011$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1010, $q$short$q$, 
   $q$দুটি বস্তুর উপর সমান বল প্রয়োগ করলেও কৃতকাজ ভিন্ন হতে পারে— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর উপর $F$ বল প্রয়োগে বলের দিকের সাথে $\theta$ কোণে $s$ সরণ ঘটলে, কৃতকাজ $W=Fs\cos\theta$।
@@ -2924,13 +2924,13 @@ $\therefore k'=2k$
 অর্থাৎ প্রতি টুকরার স্প্রিং ধ্রুবক দ্বিগুণ হবে, অর্থাৎ বৃদ্ধি পাবে।
 
 ![চিত্র](samples/ch4/ill-springcut.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-015$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1014, $q$short$q$, 
+($q$SSC-PHY-04-SQ-015$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1014, $q$short$q$, 
   $q$স্প্রিং ধ্রুবক 2000 N/m বলতে কী বুঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো স্প্রিংয়ের একক দৈর্ঘ্য প্রসারণ বা সংকোচন ঘটাতে যে বল প্রয়োজন, তাকে ঐ স্প্রিংয়ের স্প্রিং ধ্রুবক বলে।
 
 স্প্রিং ধ্রুবক 2000 N/m বলতে বোঝায়, স্প্রিংটিকে $1\ \text{m}$ প্রসারিত বা সংকুচিত করতে $2000\ \text{N}$ বল প্রয়োগ করতে হবে।
 
-স্প্রিং ধ্রুবকের মান যত বেশি, স্প্রিংটি তত শক্ত হয় এবং তাকে প্রসারিত বা সংকুচিত করতে তত বেশি বল লাগে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+স্প্রিং ধ্রুবকের মান যত বেশি, স্প্রিংটি তত শক্ত হয় এবং তাকে প্রসারিত বা সংকুচিত করতে তত বেশি বল লাগে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ধানমন্ডি, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-016$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1015, $q$short$q$, 
   $q$ইলেকট্রন-ভোল্ট কোন রাশির একক?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ইলেকট্রন-ভোল্ট (eV) হলো শক্তির একক।
@@ -3021,7 +3021,7 @@ $\therefore V=\frac{1}{2}kx^2$ (প্রমাণিত)$q$, $q$[]$q$::jsonb, n
 | $T=\frac{1}{2}mv^2$ | $V=mgh$ (স্প্রিংয়ের ক্ষেত্রে $\frac{1}{2}kx^2$) |
 | স্থির বস্তুর গতিশক্তি শূন্য | স্থির বস্তুরও বিভবশক্তি থাকতে পারে |
 | উদাহরণ: চলন্ত গাড়ি | উদাহরণ: ছাদে রাখা ইট |$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জামালপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-025$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1023, $q$short$q$, 
+($q$SSC-PHY-04-SQ-025$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1023, $q$short$q$, 
   $q$ভরবেগ এবং গতিশক্তির মধ্যে সম্পর্ক স্থাপন করো।
 
 অথবা, দেখাও যে, $E_K=\frac{p^2}{2m}$$q$, 
@@ -3037,8 +3037,8 @@ $E_K=\frac{m^2v^2}{2m}=\frac{(mv)^2}{2m}$
 
 $\therefore E_K=\frac{p^2}{2m}$
 
-এটিই ভরবেগ ও গতিশক্তির সম্পর্ক। অর্থাৎ নির্দিষ্ট ভরের বস্তুর গতিশক্তি তার ভরবেগের বর্গের সমানুপাতিক।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Chattogram", "y": 2020}, {"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা", "সাবেরা সোবহান সরকারি বালিকা উচ্চ বিদ্যালয়, ব্রাহ্মণবাড়িয়া", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "সেন্ট স্কলাসটিকাস গার্লস স্কুল এন্ড কলেজ, চট্টগ্রাম", "চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-026$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1024, $q$short$q$, 
+এটিই ভরবেগ ও গতিশক্তির সম্পর্ক। অর্থাৎ নির্দিষ্ট ভরের বস্তুর গতিশক্তি তার ভরবেগের বর্গের সমানুপাতিক।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Dhaka", "y": 2023}, {"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা", "সাবেরা সোবহান সরকারি বালিকা উচ্চ বিদ্যালয়, ব্রাহ্মণবাড়িয়া", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "সেন্ট স্কলাসটিকাস গার্লস স্কুল এন্ড কলেজ, চট্টগ্রাম", "চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা", "উত্তরা হাই স্কুল এন্ড কলেজ, ঢাকা", "সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর", "গভঃ ল্যাবরেটরি হাই স্কুল, খুলনা", "ভোলা সরকারি উচ্চ বিদ্যালয়, ভোলা", "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "নওগাঁ কৃষ্ণধন সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-PHY-04-SQ-026$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Test papers 2027"]$q$::jsonb, 1024, $q$short$q$, 
   $q$প্রমাণ করো যে, গতিশক্তির পরিবর্তন = কৃতকাজ।
 
 অথবা, দেখাও যে, $W=\frac{1}{2}mv^2-\frac{1}{2}mu^2$$q$, 
@@ -3056,7 +3056,7 @@ $\therefore W=\frac{1}{2}mv^2-\frac{1}{2}mu^2$
 
 এখানে $\frac{1}{2}mv^2$ শেষ গতিশক্তি এবং $\frac{1}{2}mu^2$ আদি গতিশক্তি।
 
-অতএব, কৃতকাজ = গতিশক্তির পরিবর্তন। (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
+অতএব, কৃতকাজ = গতিশক্তির পরিবর্তন। (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ বীর উত্তম লেঃ আনোয়ার গার্লস কলেজ, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-027$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1025, $q$short$q$, 
   $q$$200$ gm ভরের বস্তুকে খাড়া উপরের দিকে $39.2\ \text{ms}^{-1}$ বেগে নিক্ষেপ করলে সর্বোচ্চ উচ্চতায় বস্তুটির বিভবশক্তি কত হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, ভর $m=200$ gm $=0.2\ \text{kg}$ এবং বেগ $v=39.2\ \text{ms}^{-1}$
@@ -3165,7 +3165,7 @@ ${}^1_0n+{}^{235}_{92}\text{U}\to{}^{92}_{36}\text{Kr}+{}^{141}_{56}\text{Ba}+3\
 একবার শুরু হলে এর জন্য বাইরে থেকে আর নিউট্রন দিতে হয় না, বিক্রিয়াটি নিজে নিজেই চলতে থাকে। তাই একে স্বতঃস্ফূর্ত প্রক্রিয়া বলা হয়।
 
 ![চিত্র](samples/ch4/ill-chain.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-037$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1035, $q$short$q$, 
+($q$SSC-PHY-04-SQ-037$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1035, $q$short$q$, 
   $q$বায়োমাসকে নবায়নযোগ্য শক্তির উৎস বলা হয় কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যে শক্তির উৎস ব্যবহারে ফুরিয়ে যায় না এবং বারবার পাওয়া যায়, তা নবায়নযোগ্য।
 
@@ -3175,8 +3175,8 @@ ${}^1_0n+{}^{235}_{92}\text{U}\to{}^{92}_{36}\text{Kr}+{}^{141}_{56}\text{Ba}+3\
 
 তেল, গ্যাস বা কয়লার মতো এটি পৃথিবী থেকে চিরদিনের জন্য শেষ হয়ে যায় না। তাই বায়োমাসকে নবায়নযোগ্য শক্তির উৎস বলা হয়।
 
-![চিত্র](samples/ch4/ill-biomass.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}, {"b": "Cumilla", "y": 2021}, {"b": "Chattogram", "y": 2022}, {"b": "Barishal", "y": 2021}, {"b": "Mymensingh", "y": 2021}]$q$::jsonb, $q$["খুলনা জিলা স্কুল", "ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-038$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1036, $q$short$q$, 
+![চিত্র](samples/ch4/ill-biomass.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}, {"b": "Cumilla", "y": 2021}, {"b": "Barishal", "y": 2021}, {"b": "Mymensingh", "y": 2021}, {"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["খুলনা জিলা স্কুল", "ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম", "কুষ্টিয়া জিলা স্কুল", "ইস্পাহানী পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-PHY-04-SQ-038$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1036, $q$short$q$, 
   $q$যদি বেগ 1% বৃদ্ধি করা হয়, তাহলে গতিশক্তি কত শতাংশ বৃদ্ধি পাবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, আদিবেগ $v$ এবং আদি গতিশক্তি $T=\frac{1}{2}mv^2$
 
@@ -3188,7 +3188,7 @@ ${}^1_0n+{}^{235}_{92}\text{U}\to{}^{92}_{36}\text{Kr}+{}^{141}_{56}\text{Ba}+3\
 
 $=2.01\%$
 
-অতএব, গতিশক্তি 2.01% বৃদ্ধি পাবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "সেন্ট গ্রেগরী হাই স্কুল, ঢাকা", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
+অতএব, গতিশক্তি 2.01% বৃদ্ধি পাবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "সেন্ট গ্রেগরী হাই স্কুল, ঢাকা", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-039$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1037, $q$short$q$, 
   $q$বেগ 1.5 শতাংশ বাড়লে গতিশক্তি কত শতাংশ বাড়বে? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, আদিবেগ $v$ এবং আদি গতিশক্তি $T=\frac{1}{2}mv^2$
@@ -3214,7 +3214,7 @@ $=3.0225\%$
 পৃথিবীর ভেতরের তাপ সহজে ফুরায় না, তাই এটি নবায়নযোগ্য শক্তি।
 
 ![চিত্র](samples/ch4/ill-geo.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-041$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1039, $q$short$q$, 
+($q$SSC-PHY-04-SQ-041$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1039, $q$short$q$, 
   $q$নিউক্লিয়ার রিঅ্যাক্টরে কন্ট্রোল রড ব্যবহার করা হয় কেন?
 
 অথবা, নিউক্লিয়ার রিঅ্যাক্টরে ক্যাডমিয়াম রড ব্যবহার করা হয় কেন?$q$, 
@@ -3226,8 +3226,8 @@ $=3.0225\%$
 
 এভাবে চেইন বিক্রিয়া নিয়ন্ত্রণে রাখার জন্য কন্ট্রোল রড ব্যবহার করা হয়।
 
-![চিত্র](samples/ch4/ill-controlrod.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর", "সাভার ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-043$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1040, $q$short$q$, 
+![চিত্র](samples/ch4/ill-controlrod.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2026}, {"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, গাজীপুর", "সাভার ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
+($q$SSC-PHY-04-SQ-043$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026", "Test papers 2027"]$q$::jsonb, 1040, $q$short$q$, 
   $q$নিউক্লীয় চেইন বিক্রিয়া চিত্রসহ ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লীয় চেইন বিক্রিয়ার চিত্র:
 
@@ -3237,7 +3237,7 @@ $=3.0225\%$
 2. নিউক্লিয়াসটি ভেঙে দুটি ছোট নিউক্লিয়াস, তিনটি নিউট্রন ও শক্তি তৈরি হয়।
 3. এ তিনটি নিউট্রন আরও তিনটি নিউক্লিয়াসকে ভাঙে, ফলে 9টি নিউট্রন তৈরি হয়।
 
-এভাবে প্রতি ধাপে নিউট্রনের সংখ্যা ও শক্তি বাড়তে থাকে এবং বিক্রিয়াটি শিকলের মতো চলতে থাকে। তাই একে চেইন বিক্রিয়া বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল"]$q$::jsonb),
+এভাবে প্রতি ধাপে নিউট্রনের সংখ্যা ও শক্তি বাড়তে থাকে এবং বিক্রিয়াটি শিকলের মতো চলতে থাকে। তাই একে চেইন বিক্রিয়া বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-044$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1041, $q$short$q$, 
   $q$নিউক্লিয়ার শক্তিকে অনবায়নযোগ্য শক্তি বলা হয় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যে শক্তির উৎস ব্যবহারের সাথে সাথে কমতে থাকে এবং একসময় শেষ হয়ে যায়, তাকে অনবায়নযোগ্য শক্তি বলে।
@@ -3247,7 +3247,7 @@ $=3.0225\%$
 ব্যবহার করতে থাকলে তেল, গ্যাস ও কয়লার মতো ইউরেনিয়ামও একদিন শেষ হয়ে যাবে এবং নতুন করে তৈরি করা যাবে না।
 
 তাই নিউক্লিয়ার শক্তিকে অনবায়নযোগ্য শক্তি বলা হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি সতীশ চন্দ্র বালিকা উচ্চ বিদ্যালয়, সুনামগঞ্জ"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-045$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1042, $q$short$q$, 
+($q$SSC-PHY-04-SQ-045$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1042, $q$short$q$, 
   $q$ব্যাখ্যা করো রান্নার তেল নবায়নযোগ্য শক্তির উৎস।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যে শক্তির উৎস ফুরিয়ে যাওয়ার আশঙ্কা নেই এবং বারবার তৈরি করা যায়, তা নবায়নযোগ্য।
 
@@ -3255,7 +3255,7 @@ $=3.0225\%$
 
 এসব উদ্ভিদ প্রতি বছর নতুন করে চাষ করা যায়। তাই এ তেলের উৎস ফুরিয়ে যায় না।
 
-এ কারণে রান্নার তেল নবায়নযোগ্য শক্তির উৎস।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+এ কারণে রান্নার তেল নবায়নযোগ্য শক্তির উৎস।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা", "চট্টগ্রাম সিটি কর্পোরেশন আন্তঃ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-046$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026"]$q$::jsonb, 1043, $q$short$q$, 
   $q$একটি নির্দিষ্ট বস্তুকে উপর থেকে ছেড়ে দিলে, বেশি উচ্চতা থেকে ফেলার ক্ষেত্রে এটি ভূপৃষ্ঠকে বেশি বেগে আঘাত করবে— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$m$ ভরের বস্তুকে $h$ উচ্চতা থেকে ছাড়লে শুরুতে তার বিভবশক্তি থাকে $mgh$।
@@ -3345,7 +3345,7 @@ $E=mc^2$ অনুসারে সামান্য ভর থেকেই ব�
 বা, $x<\frac{h}{2}$
 
 অর্থাৎ বস্তুটি মোট উচ্চতার অর্ধেকের নিচে নামলে গতিশক্তি বিভবশক্তির চেয়ে বেশি হয়। ঠিক $\frac{h}{2}$ উচ্চতায় দুটি সমান হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-PHY-04-SQ-054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1051, $q$short$q$, 
+($q$SSC-PHY-04-SQ-054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Conservation and transformation of energy$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1051, $q$short$q$, 
   $q$পড়ন্ত বস্তুর বিভবশক্তি হ্রাস পায় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$m$ ভরের বস্তু ভূমি থেকে $h$ উচ্চতায় থাকলে তার বিভবশক্তি $V=mgh$।
 
@@ -3353,7 +3353,7 @@ $m$ ও $g$ ধ্রুব, তাই বিভবশক্তি উচ্চ�
 
 পড়ার সময় ভূমি থেকে বস্তুর উচ্চতা $h$ কমতে থাকে, তাই বিভবশক্তিও কমতে থাকে।
 
-যতটুকু বিভবশক্তি কমে, ঠিক ততটুকু গতিশক্তি বাড়ে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+যতটুকু বিভবশক্তি কমে, ঠিক ততটুকু গতিশক্তি বাড়ে।$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-055$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1052, $q$short$q$, 
   $q$নিউক্লিয়ার বিদ্যুৎকেন্দ্রে কীভাবে বিদ্যুৎ তৈরি করা হয়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লিয়ার বিদ্যুৎকেন্দ্রে নিয়ন্ত্রিত ফিশন বিক্রিয়ার তাপ দিয়ে বিদ্যুৎ তৈরি করা হয়।
@@ -3803,14 +3803,14 @@ $W=Fs=10\times 5=50\ \text{J}$
 ছেড়ে দেওয়ার পর বস্তুটি গতি জড়তার কারণে আরও $2\ \text{m}$ গেছে। তখন প্রযুক্ত বল আর ছিল না, তাই এ অংশে প্রযুক্ত বলের কাজ শূন্য।
 
 $\therefore$ প্রযুক্ত বল দ্বারা কৃতকাজ $50\ \text{J}$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G021$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice"]$q$::jsonb, 1121, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G021$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1121, $q$short$q$, 
   $q$$50\ \text{J}$ কাজ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$50\ \text{J}$ কাজ বলতে বোঝায়:
 
 1. $50\ \text{N}$ বল প্রয়োগে বলের দিকে $1\ \text{m}$ সরণ হলে যে কাজ হয়, অথবা
 2. $1\ \text{N}$ বল প্রয়োগে বলের দিকে $50\ \text{m}$ সরণ হলে যে কাজ হয়।
 
-অর্থাৎ বল ও বলের দিকে সরণের গুণফল $50$ জুল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+অর্থাৎ বল ও বলের দিকে সরণের গুণফল $50$ জুল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G022$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Work$q$, $q$["Practice"]$q$::jsonb, 1122, $q$short$q$, 
   $q$বল ও সরণের মান সমান হওয়া সত্ত্বেও কাজ কখন ধনাত্মক এবং কখন ঋণাত্মক হয়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কাজ শুধু বল ও সরণের মানের উপর নয়, এদের দিকের উপরও নির্ভর করে।
@@ -3980,13 +3980,13 @@ $m$ ভরের বস্তুর বেগ $v$ হলে, গতিশক্�
 অর্থাৎ যার ভর কম, তার গতিশক্তি বেশি। তাই হালকা বস্তুর গতিশক্তি বেশি।
 
 ![চিত্র](samples/ch4/ill-lightheavy.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G041$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice"]$q$::jsonb, 1141, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G041$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1141, $q$short$q$, 
   $q$কোনো বস্তুর ভরবেগ দ্বিগুণ করা হলে গতিশক্তি কতগুণ হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ভরবেগ $p$ হলে গতিশক্তি, $T_1=\frac{p^2}{2m}$
 
 ভরবেগ $2p$ হলে গতিশক্তি, $T_2=\frac{(2p)^2}{2m}=4\times \frac{p^2}{2m}=4T_1$
 
-$\therefore$ গতিশক্তি $4$ গুণ হবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+$\therefore$ গতিশক্তি $4$ গুণ হবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাসিরাবাদ সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G042$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice"]$q$::jsonb, 1142, $q$short$q$, 
   $q$কোনো বস্তুর ভর অর্ধেক এবং বেগ চারগুণ করা হলে গতিশক্তি কতগুণ হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$আদি গতিশক্তি, $T_1=\frac{1}{2}mv^2$
@@ -3998,7 +3998,7 @@ $\therefore$ গতিশক্তি $4$ গুণ হবে।$q$, $q$[]$q$::j
 $=\frac{16}{2}\times \frac{1}{2}mv^2=8T_1$
 
 $\therefore$ গতিশক্তি $8$ গুণ হবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G043$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice"]$q$::jsonb, 1143, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G043$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1143, $q$short$q$, 
   $q$$3\ \text{kg}$ ও $9\ \text{kg}$ ভরের দুটি বস্তুর গতিশক্তি সমান হলে বস্তু দুটির বেগের অনুপাত কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $m_1=3\ \text{kg}$ ভরের বেগ $v_1$ এবং $m_2=9\ \text{kg}$ ভরের বেগ $v_2$
 
@@ -4008,7 +4008,7 @@ $\frac{v_1^2}{v_2^2}=\frac{m_2}{m_1}=\frac93=3$
 
 $\therefore \frac{v_1}{v_2}=\frac{\sqrt3}{1}$
 
-অর্থাৎ বেগের অনুপাত, $v_1:v_2=\sqrt3:1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+অর্থাৎ বেগের অনুপাত, $v_1:v_2=\sqrt3:1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G044$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Kinetic energy$q$, $q$["Practice"]$q$::jsonb, 1144, $q$short$q$, 
   $q$একটি গাড়ির গতিশক্তি $2\times 10^6\ \text{J}$ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$একটি গাড়ির গতিশক্তি $2\times 10^6\ \text{J}$ বলতে বোঝায়:
@@ -4100,12 +4100,12 @@ $\therefore k=\frac{2V}{x^2}$
 হ্যাঁ, এটি $\text{Nm}^{-1}$ এর সমান। কারণ $1\ \text{J}=1\ \text{Nm}$
 
 $\therefore \text{Jm}^{-2}=\frac{\text{Nm}}{\text{m}^2}=\text{Nm}^{-1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Practice"]$q$::jsonb, 1154, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G054$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Practice", "Test papers 2027"]$q$::jsonb, 1154, $q$short$q$, 
   $q$কোনো বস্তুর বিভবশক্তি $40\ \text{J}$ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো বস্তুর বিভবশক্তি $40\ \text{J}$ বলতে বোঝায়:
 
 1. প্রসঙ্গ অবস্থান, যেমন ভূমি, থেকে বস্তুটিকে বর্তমান অবস্থানে আনতে $40\ \text{J}$ কাজ করতে হয়েছে।
-2. বর্তমান অবস্থান থেকে প্রসঙ্গ অবস্থানে ফিরে আসার সময় বস্তুটি $40\ \text{J}$ কাজ করতে পারবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+2. বর্তমান অবস্থান থেকে প্রসঙ্গ অবস্থানে ফিরে আসার সময় বস্তুটি $40\ \text{J}$ কাজ করতে পারবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G055$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Potential energy and springs$q$, $q$["Practice"]$q$::jsonb, 1155, $q$short$q$, 
   $q$টেবিলের সাপেক্ষে কোনো বস্তুর বিভবশক্তি $30\ \text{J}$ বলতে কী বোঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে টেবিলের তলকে শূন্য বিভবশক্তির প্রসঙ্গ তল ধরা হয়েছে।
@@ -4305,7 +4305,7 @@ $\therefore$ সর্বোচ্চ উচ্চতায় যান্ত�
   $q$[]$q$::jsonb, null, $q$$q$, $q$মাটির নিচ থেকে প্রাথমিকভাবে যে ঘন তেল উত্তোলন করা হয়, তাকে অপরিশোধিত তেল বা Crude Oil বলে।
 
 তেল শোধনাগারে (রিফাইনারিতে) পরিশোধন করে এ থেকে পেট্রোল, ডিজেল, কেরোসিন এবং আরও অনেক ব্যবহারযোগ্য পদার্থ পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G073$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Board & school"]$q$::jsonb, 1173, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G073$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Sources of energy$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 1173, $q$short$q$, 
   $q$জীবাশ্ম জ্বালানির বিকল্প জ্বালানি অনুসন্ধান জরুরি কেন? ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$জীবাশ্ম জ্বালানি অনবায়নযোগ্য। শক্তির চাহিদা দিন দিন বাড়ছে, তাই কয়লা, তেল ও গ্যাসের মজুদ দ্রুত ফুরিয়ে আসছে। এগুলো শেষ হয়ে গেলে তীব্র শক্তি-সংকট দেখা দেবে।
 
@@ -4313,7 +4313,7 @@ $\therefore$ সর্বোচ্চ উচ্চতায় যান্ত�
 
 তাই ভবিষ্যতের শক্তির চাহিদা মেটাতে ও পরিবেশ রক্ষা করতে সৌরশক্তি, বায়ুশক্তি, বায়োমাসের মতো বিকল্প জ্বালানি অনুসন্ধান জরুরি।
 
-![চিত্র](samples/ch4/ill-renew.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch4/ill-renew.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সি আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G074$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Nuclear energy and mass-energy$q$, $q$["Board & school"]$q$::jsonb, 1174, $q$short$q$, 
   $q$নিউক্লিয় শক্তি কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নিউক্লিয়াস ভেঙে (ফিশন) বা একাধিক নিউক্লিয়াস যুক্ত হয়ে (ফিউশন) যে শক্তি পাওয়া যায়, তাকে নিউক্লিয় শক্তি বলে।
@@ -4759,7 +4759,7 @@ $1\ \text{HP}=746\ \text{W}$
 $\therefore P=\frac{980}{746}=1.31\ \text{HP}$
 
 $\therefore$ প্রায় $1.31$ অশ্বক্ষমতার মোটর ব্যবহৃত হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-PHY-04-SQ-G123$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Board & school"]$q$::jsonb, 1223, $q$short$q$, 
+($q$SSC-PHY-04-SQ-G123$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Board & school", "Test papers 2027"]$q$::jsonb, 1223, $q$short$q$, 
   $q$“একই কাজে ব্যয়িত সময়ের সাথে ক্ষমতার সম্পর্ক ব্যস্তানুপাতিক”— ব্যাখ্যা করো।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কাজ করার হারকে ক্ষমতা বলে। $t$ সময়ে $W$ কাজ করলে, ক্ষমতা, $P=\frac Wt$
 
@@ -4771,7 +4771,7 @@ $\therefore P\propto\frac1t$
 
 যেমন, $1000\ \text{J}$ কাজ $10\ \text{s}$ এ করলে ক্ষমতা $100\ \text{W}$, আর $5\ \text{s}$ এ করলে $200\ \text{W}$।
 
-![চিত্র](samples/ch4/ill-powertime.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+![চিত্র](samples/ch4/ill-powertime.png)$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
 ($q$SSC-PHY-04-SQ-G124$q$, 'SSC', 'Physics', 4, $q$কাজ, ক্ষমতা ও শক্তি$q$, $q$Power$q$, $q$["Board & school"]$q$::jsonb, 1224, $q$short$q$, 
   $q$একই দূরত্ব সামনে না হেঁটে সিঁড়ি দিয়ে উঠলে বেশি ক্ষমতার প্রয়োজন হয় কেন?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমতল পথে সামনে হাঁটার সময় সরণ অনুভূমিক দিকে হয়, আর ওজন কাজ করে নিচের দিকে। বল ও সরণ পরস্পর লম্ব, তাই ওজনের বিরুদ্ধে কোনো কাজ করতে হয় না। কেবল ঘর্ষণ ইত্যাদি বাধা অতিক্রম করতে সামান্য কাজ লাগে।
