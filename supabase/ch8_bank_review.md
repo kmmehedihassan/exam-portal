@@ -350,3 +350,7 @@ MCQ-022 / G060 were in the bank before this book and ask the same thing (G060 na
 - **CQ-N028** has the data of **CQ-062**, but part ঘ asks for the real image too.
 - **CQ-N021** has the mirror data of **CQ-108**, but part ঘ is about the power of a car from a graph.
 - **CQ-N012** (18 cm) and **CQ-N002** (12 cm) have different numbers and different parts.
+
+## Corrected later
+
+**CQ-003** (angle of incidence 40°) and **CQ-004** (i = 45°, r = 30°) had misread angles. The question and the answer to part গ are corrected in `bank_ssc_physics_ch8_part1.sql` and `fix_wrong_questions.sql`.

@@ -109,3 +109,28 @@ All CQ diagrams (`SSC-PHY-09-CQ-*.png`) are clean redraws. Standard ray diagrams
 - **SQ-068**: the book asks why a convex lens "is called" a concave mirror; reworded to why it is compared with one.
 - **SQ-082**: f is −40 cm, not 40 cm.
 - **CQ-G001**: image distance (−33.33 cm) and size (1/3) calculated and added.
+
+# 2027 test-paper book
+
+56 new questions (8 MCQs, 7 short questions, 41 CQs) are in `bank_ssc_physics_ch9_2027.sql`, with ids ending in `N001`, `N002` and so on. 50 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- Book CQs 1, 3, 5 and 6 are **08-CQ-003**, **08-CQ-004**, **08-CQ-012** and **08-CQ-013**: the same questions are already in Chapter 8.
+- Book CQs 2 and 16 are the same question, so it was added once.
+- Short questions 7 and 13 are already part খ of **CQ-009** and **CQ-048**.
+
+## Kept as new because a number or a part differs
+
+- **CQ-N024** shares its lens part with **CQ-025** and its mirror part with **08-CQ-017**, but no question of the bank has both.
+- **CQ-N029** has a convex lens and a convex mirror; **CQ-043** has a concave lens and a concave mirror.
+- **CQ-N031** has the lens of **CQ-062**, but part ঘ is about a concave mirror.
+- **CQ-N033** (12 cm, 5 cm) and **CQ-013** (10 cm, 3 cm) have different numbers.
+- **MCQ-N007** is about −4 D; **MCQ-G095** is about −5 D.
+
+## Two board questions corrected in Chapter 8
+
+The angles were misread from the older scan; both test-paper books print the values below.
+
+- **08-CQ-003** (Rajshahi 2025): the angle of incidence is 40°, not 45°, so r = 28.9°.
+- **08-CQ-004** (Dinajpur 2025): i = 45° and r = 30°, not 40° and 25°, so the refractive index is 1.41.
