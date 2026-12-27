@@ -2412,7 +2412,10 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .sub-bar button.active { background: var(--card); color: var(--primary); box-shadow: var(--sh-1); }
 /* keeps the hidden text of a formula inside its scrolling table */
 .rd table { position: relative; } @media (max-width: 480px) { .rd :is(th, td) { padding-left: 7px; padding-right: 7px; } }
-.rd-more { margin-top: 6px; } .rd-more:last-child { margin-bottom: 0; } .rd-exh { margin: 4px 2px 14px; } .rd-exh h2 { margin: 0 0 4px; font-size: 1.25rem; } .rd-exh p { margin: 0; }
+.rd-more { margin-top: 6px; } .rd-more:last-child { margin-bottom: 0; } .rd-exh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 0 0 18px; } .rd-exh p { margin: 0; } .rd-exb { display: flex; flex-wrap: wrap; gap: 8px; }
+.ln-jump button.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card)); font-weight: 700; } .ln-jump small { margin-left: 4px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--muted); }
+#ex-part { scroll-margin-top: 136px; } #ex-part h3:not(:first-of-type) { margin-top: 34px; } #ex-part .rd-q { margin-bottom: 0; } .rd-sol summary { width: fit-content; cursor: pointer; list-style: none; } .rd-sol summary::-webkit-details-marker, .rd-sol summary::before { display: none; }
+.rd-sol[open] .rd-open:not(.rd-shut), .rd-sol:not([open]) .rd-shut { display: none; } .rd-ex .rd-sol .rd-s { margin-top: 14px; } .rd-s > :last-child { margin-bottom: 0; } .ex-pn .btn { max-width: 48%; height: auto; white-space: normal; text-align: left; }
 .rd-part h2:focus { outline: none; }
 /* step-by-step drawings (draw.js) */
 .dw-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 560px; min-height: 46px; margin: 8px auto 16px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border: 1.5px solid color-mix(in srgb, var(--primary) 35%, transparent); }

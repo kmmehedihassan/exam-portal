@@ -67,7 +67,9 @@ def split(p):   # moves the worked examples of a part from 'b' to 'ex', with the
                 b[-1][1]=b[-1][1][:lead.start()].strip(); ex.append(['md',lead[1]])
                 if not b[-1][1]: b.pop()
             pic=x[0]=='ex' and b and b[-1][0]=='md' and not after and re.search(r'(?:^|\n)### [^\n]+\n\n(!\[[^\n]+\))$',b[-1][1])   # under its heading there is only the picture of this example
-            if pic: b[-1][1]=b[-1][1][:pic.start(1)].strip(); ex.append(['md',pic[1]])
+            if pic: b[-1][1]=b[-1][1][:pic.start(1)].strip(); x.append(pic[1])
+            own=x[0]=='ex' and len(x)<4 and re.search('প্রমাণ কর|নিচের',x[1]) and re.match(r'(!\[[^\n]+\))\n*',x[2])   # the picture belongs to the question, so it shows before the answer is opened
+            if own: x[2]=x[2][own.end():]; x.append(own[1])
             ex.append(x); continue
         if x[0]=='md':
             for h in re.findall(r'^### .+$',x[1],re.M): head=h
