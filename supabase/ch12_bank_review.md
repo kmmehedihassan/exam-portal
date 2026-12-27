@@ -111,3 +111,25 @@ Where the book only says "see question N", a full answer was written for this qu
 ## Diagrams
 
 63 diagram files in samples/ch12/, drawn in colour from the printed figures. Compare important ones with the book.
+
+# 2027 test-paper book
+
+38 new questions (2 MCQs, 8 short questions, 28 CQs) are in `bank_ssc_physics_ch12_2027.sql`, with ids ending in `N001`, `N002` and so on. 51 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- Inside the book: no. 43 is the same as no. 3 (**CQ-N003**) and no. 49 as no. 28 (**CQ-N014**).
+- Four short questions are already part খ of a CQ. Short question 22 (why AC is given to the primary coil) is the same idea as **SQ-G137**.
+- Book no. 25 has the data and part ঘ of **CQ-T011**. Its part গ also asks for the secondary voltage (240 V); it counts as a repeat.
+- **MCQ-G043** differs from the book in one wrong option only.
+- Kept as new because a number differs: **CQ-N014** (2 kW motor; **CQ-T028** and **CQ-T031** have 1.5 kW), **CQ-N015** (700 V; **CQ-T011** has 600 V), **SQ-N008** (5 times; **SQ-G138** has 8 times).
+
+## Printed mistakes and choices
+
+- **CQ-N013 (গ)**: the book asks for the September bill but gives no price per unit, so the question asks for the number of units (8.89).
+- **CQ-N007 (ঘ)**: the book marks this part (X-ray and ECG) as outside the syllabus. It is kept, with an answer.
+- **CQ-N017 (ঘ)**: the speed of sound at 0 °C is taken as 330 m/s; the answer is about 34 °C.
+- **CQ-N019 (ঘ)**: 220 turns wound the wrong way leave 1060 working turns, so the field falls by about 17%.
+- **CQ-N021 (ঘ)**: 500 V lowers the loss, but real long lines use thousands of volts; the answer says both.
+- **CQ-N012 (ঘ)**: the load on the secondary coil is taken as unchanged.
+- **MCQ-N001**: the data of the transformer were added to the question.

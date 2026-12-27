@@ -20,3 +20,7 @@ Tested on Chapter 3, where all 27 repeats were known: no wrong match, no repeat 
 `python3 circuit.py work/ch11/fig.txt work/ch11/fig.json` draws every circuit of `fig.txt` as SVG and prints its equivalent resistance and current. One circuit is `#name` and a line of parts: `w` wire, `R` resistor, `L` bulb, `B` battery, `K` key, `A`/`V` meters, `N` named point, `E` earth, `I` current arrow, `T` text; `@ x,y` starts a second circuit in the same picture.
 
 In the answers, `USE 004` takes the resistances of circuit 004, `SER Rs R1 R2`, `PAR Rp R1 R2`, `CUR I E R [r]` and `BILL P hours days [price]` write the usual steps, and `! eq(R, c.Req)` stops the build if the answer and the drawn circuit do not agree (`c.I('R1')`, `c.U('R1')`, `c.P('R1')`, `c.v('A')`).
+
+## Transformers (`trafo.py`)
+
+`trafo(loops, loops, left, right, labels...)` draws a transformer in the style of Chapter 12. `row(...)` puts drawings side by side (`box`, `diode` and own drawings fit too) and returns the SVG. The margins grow with the labels, so no label is cut off.
