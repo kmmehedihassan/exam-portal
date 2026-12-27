@@ -2414,7 +2414,8 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .rd table { position: relative; } @media (max-width: 480px) { .rd :is(th, td) { padding-left: 7px; padding-right: 7px; } }
 .rd-more { margin-top: 6px; } .rd-more:last-child { margin-bottom: 0; } .rd-exh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 0 0 18px; } .rd-exh p { margin: 0; } .rd-exb { display: flex; flex-wrap: wrap; gap: 8px; }
 .ln-jump button.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card)); font-weight: 700; } .ln-jump small { margin-left: 4px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--muted); }
-#ex-part { scroll-margin-top: 136px; } #ex-part h3:not(:first-of-type) { margin-top: 34px; } #ex-part .rd-q { margin-bottom: 0; } .rd-sol summary { width: fit-content; cursor: pointer; list-style: none; } .rd-sol summary::-webkit-details-marker, .rd-sol summary::before { display: none; }
+#ex-part { scroll-margin-top: 136px; } #ex-part.ln-sec { padding-top: 6px; } .ln-tp { margin: 26px 0 12px; font-size: 1.08rem; color: var(--ci); } .ln-tp small { margin-left: 4px; font-weight: 600; color: var(--muted); } .rd-exh + .ln-tp { margin-top: 0; }
+.rd-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; } .rd-links .rd-more { margin: 0; } #ex-part h3:not(:first-of-type) { margin-top: 34px; } #ex-part .rd-q { margin-bottom: 0; } .rd-sol summary { width: fit-content; cursor: pointer; list-style: none; } .rd-sol summary::-webkit-details-marker, .rd-sol summary::before { display: none; }
 .rd-sol[open] .rd-open:not(.rd-shut), .rd-sol:not([open]) .rd-shut { display: none; } .rd-ex .rd-sol .rd-s { margin-top: 14px; } .rd-s > :last-child { margin-bottom: 0; } .ex-pn .btn { max-width: 48%; height: auto; white-space: normal; text-align: left; }
 .rd-part h2:focus { outline: none; }
 /* step-by-step drawings (draw.js) */

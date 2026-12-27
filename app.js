@@ -1952,7 +1952,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '19';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '20';
   const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
   const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
@@ -1999,21 +1999,23 @@ Marks: 1, 2, 3, 4
     : b[0] === 'ex' ? `<section class="rd-ex"><b class="rd-l">✏️ ${tx('উদাহরণ', 'Example')} ${b.no}</b><p class="rd-q">${renderRich(b[1], true)}</p>${b[3] ? renderRich(b[3]) : ''}<details class="rd-sol"><summary><span class="rd-open">${tx('সমাধান দেখো', 'Show the solution')}</span><span class="rd-open rd-shut">${tx('সমাধান লুকাও', 'Hide the solution')}</span></summary><div class="rd-s">${renderRich(b[2])}</div></details></section>`
     : 'pf draw'.includes(b[0]) ? `<section class="rd-ex"><b class="rd-l">${b[0] === 'pf' ? `📐 ${tx('প্রমাণ', 'Proof')}` : `📏 ${tx('অঙ্কন', 'Construction')}`}</b><p class="rd-q">${renderRich(b[1], true)}</p><div class="rd-s">${renderRich(b[2])}</div></section>`
     : `<details class="rd-try"><summary><b class="rd-l">🤔 ${tx('নিজে ভাবো', 'Think')}</b><span class="rd-q">${renderRich(b[1], true)}</span><span class="rd-open">${tx('উত্তর দেখো', 'Show answer')}</span></summary><div class="rd-s">${renderRich(b[2])}</div></details>`;
+  const partNav = (L, at, count) => `<nav class="ln-jump" id="ex-parts" aria-label="${tx('অধ্যায়ের অংশ', 'Parts of this chapter')}">${L.map((p, i) => `<button type="button" data-part="${esc(p.n)}"${i === at ? ' class="active" aria-current="true"' : ''}><b>${esc(p.n)}</b> ${renderRich(p.t, true)} <small>${count(p)}</small></button>`).join('')}</nav>`;
+  const partSteps = (L, at) => { const step = (p, l) => p ? `<button type="button" class="btn ghost" data-part="${esc(p.n)}"><span>${l(`${esc(p.n)} ${renderRich(p.t, true)}`)}</span></button>` : '<span></span>'; return `<nav class="ln-pn ex-pn" aria-label="${tx('অন্য অংশ', 'Other parts')}">${step(L[at - 1], x => '← ' + x)}${step(L[at + 1], x => x + ' →')}</nav>`; };
+  const noteBtn = () => `<button type="button" class="btn sm" id="ex-back">📖 ${tx('এই অংশের নোট', 'Notes of this part')}</button>`;
   // the text on one page, and the worked examples one part of the chapter at a time
-  const readHtml = R => {
+  const readHtml = (R, facts) => {
     const count = q => (q.ex || []).filter(b => b[0] === 'ex').length;
     const page = (list, body) => `<nav class="ln-jump" id="ln-jump" aria-label="${tx('অধ্যায়ের অংশ', 'Parts of this chapter')}">${list.map(q => `<button type="button" data-v="${esc(q.n)}"><b>${esc(q.n)}</b> ${esc(q.t)}</button>`).join('')}</nav>
     <article class="rd rich">${list.map(q => `<section class="card rd-part" id="ln-${esc(q.n)}"><h2><span class="ln-no">${esc(q.n)}</span> ${esc(q.t)}</h2>${body(q)}</section>`).join('')}</article>`;
     const text = R.parts.filter(q => q.b.length).map(q => ({ ...q, t: q.rt || q.t })), ex = R.parts.filter(count);
     ex.forEach(q => { let no = 0; q.ex.forEach(b => { if (b[0] === 'ex') b.no = ++no; }); });
-    return { read: page(text, q => q.b.map(readBlock).join('') + (count(q) ? `<button type="button" class="btn rd-more" data-ex="${esc(q.n)}">✏️ ${tx(`এই অংশের ${count(q)}টি উদাহরণ`, `${count(q)} example${count(q) > 1 ? 's' : ''} for this part`)} →</button>` : '')),
+    return { read: page(text, q => q.b.map(readBlock).join('') + `<div class="rd-links">${count(q) ? `<button type="button" class="btn rd-more" data-to="ex" data-ex="${esc(q.n)}">✏️ ${tx(`এই অংশের ${count(q)}টি উদাহরণ`, `${count(q)} example${count(q) > 1 ? 's' : ''} for this part`)} →</button>` : ''}${facts(q.n) ? `<button type="button" class="btn rd-facts" data-to="facts" data-ex="${esc(q.n)}">⚡ ${tx(`এই অংশের ${facts(q.n)}টি ছোট তথ্য`, `${facts(q.n)} quick facts for this part`)} →</button>` : ''}</div>`),
       parts: ex.map(q => q.n), ex: n => {
-        const at = ex.findIndex(q => q.n === n), q = ex[at], step = (p, l) => p ? `<button type="button" class="btn ghost" data-part="${esc(p.n)}">${l(`${esc(p.n)} ${esc(p.t)}`)}</button>` : '<span></span>';
-        return `<nav class="ln-jump" id="ex-parts" aria-label="${tx('অধ্যায়ের অংশ', 'Parts of this chapter')}">${ex.map(p => `<button type="button" data-part="${esc(p.n)}"${p === q ? ' class="active" aria-current="true"' : ''}><b>${esc(p.n)}</b> ${esc(p.t)} <small>${count(p)}</small></button>`).join('')}</nav>
+        const at = ex.findIndex(q => q.n === n), q = ex[at];
+        return `${partNav(ex, at, count)}
         <article class="rd rich"><section class="card rd-part" id="ex-part"><h2 tabindex="-1"><span class="ln-no">${esc(q.n)}</span> ${esc(q.t)}</h2>
-          <div class="rd-exh"><p class="muted sm">${tx(`${count(q)}টি উদাহরণ। আগে নিজে করো, তারপর সমাধান মেলাও।`, `${count(q)} example${count(q) > 1 ? 's' : ''}. Try first, then check the solution.`)}</p><span class="rd-exb">${q.b.length ? `<button type="button" class="btn sm" id="ex-back">📖 ${tx('এই অংশের নোট', 'Notes of this part')}</button>` : ''}${count(q) > 1 ? `<button type="button" class="btn sm" id="ex-all" aria-pressed="false">${tx('সব সমাধান খোলো', 'Open all solutions')}</button>` : ''}</span></div>
-          ${q.ex.map(readBlock).join('')}</section></article>
-        <nav class="ln-pn ex-pn" aria-label="${tx('অন্য অংশের উদাহরণ', 'Examples of other parts')}">${step(ex[at - 1], x => '← ' + x)}${step(ex[at + 1], x => x + ' →')}</nav>`;
+          <div class="rd-exh"><p class="muted sm">${tx(`${count(q)}টি উদাহরণ। আগে নিজে করো, তারপর সমাধান মেলাও।`, `${count(q)} example${count(q) > 1 ? 's' : ''}. Try first, then check the solution.`)}</p><span class="rd-exb">${q.b.length ? noteBtn() : ''}${count(q) > 1 ? `<button type="button" class="btn sm" id="ex-all" aria-pressed="false">${tx('সব সমাধান খোলো', 'Open all solutions')}</button>` : ''}</span></div>
+          ${q.ex.map(readBlock).join('')}</section></article>${partSteps(ex, at)}`;
       } };
   };
 
@@ -2041,6 +2043,7 @@ Marks: 1, 2, 3, 4
       <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← ${tx('অধ্যায়', 'Chapter')} ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">${tx('অধ্যায়', 'Chapter')} ${next.no} →</a>` : ''}</nav></div>`;
     const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? tx('👁 উত্তর দেখাও', '👁 Show answers') : tx('🙈 উত্তর লুকিয়ে নিজেকে যাচাই করো', '🙈 Hide answers and test yourself')}</button>`;
     const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">${tx('উত্তর দেখো', 'Show answer')}</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
+    const under = n => d.quiz.filter(q => q.n === n || q.n.startsWith(n + '.')), noteOf = n => String(n).split('.').slice(0, 2).join('.');   // facts may be split finer than the note: 7.2.3 is read in 7.2
     const jumps = () => $$('#ln-jump button').forEach(b => b.onclick = () => document.getElementById('ln-' + b.dataset.v).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }));
     // the open tab and part stay in the address, so a refresh or Back opens the same place
     const url = (t, p) => learnHref(subject, ch) + (t === TABS[0][0] ? (p ? '?part=' + p : '') : `?tab=${t}${p ? '&part=' + p : ''}`);
@@ -2052,15 +2055,32 @@ Marks: 1, 2, 3, 4
       const again = () => { if (el.isConnected && !moved.signal.aborted) el.scrollIntoView(); };
       wait.forEach(i => { i.addEventListener('load', again, { signal: moved.signal }); }); setTimeout(again, 120); setTimeout(() => moved.abort(), 8000);
     };
-    const showEx = move => {
-      if (!reading.parts.includes(part)) part = reading.parts[0];
-      if (!move) history.replaceState(null, '', url('ex', part));
-      body.innerHTML = reading.ex(part);
+    const showPart = (html, again, move) => {   // one part of the examples or of the quick facts
+      if (!move) history.replaceState(null, '', url(tab, part));
+      body.innerHTML = html;
       const row = $('#ex-parts'), on = row.querySelector('.active'); row.scrollLeft = on.offsetLeft - row.offsetLeft - row.clientWidth / 2 + on.clientWidth / 2;
-      $$('[data-part]').forEach(b => b.onclick = () => { part = b.dataset.part; history.replaceState(null, '', url('ex', part)); showEx(true); });
-      if ($('#ex-back')) $('#ex-back').onclick = () => { tab = 'read'; history.replaceState(null, '', url(tab, part)); show(); };
-      if ($('#ex-all')) $('#ex-all').onclick = e => { const b = e.currentTarget, open = b.getAttribute('aria-pressed') !== 'true'; $$('.rd-sol').forEach(d => d.open = open); b.setAttribute('aria-pressed', open); b.textContent = open ? tx('সব সমাধান লুকাও', 'Hide all solutions') : tx('সব সমাধান খোলো', 'Open all solutions'); };
+      $$('[data-part]').forEach(b => b.onclick = () => { part = b.dataset.part; history.replaceState(null, '', url(tab, part)); again(true); });
+      if ($('#ex-back')) $('#ex-back').onclick = () => { tab = 'read'; part = noteOf(part); history.replaceState(null, '', url(tab, part)); show(); };
       if (move) toPart($('#ex-part'));
+    };
+    const showEx = move => {
+      if (!reading.parts.includes(part)) part = reading.parts.includes(noteOf(part)) ? noteOf(part) : reading.parts[0];
+      showPart(reading.ex(part), showEx, move);
+      if ($('#ex-all')) $('#ex-all').onclick = e => { const b = e.currentTarget, open = b.getAttribute('aria-pressed') !== 'true'; $$('.rd-sol').forEach(d => d.open = open); b.setAttribute('aria-pressed', open); b.textContent = open ? tx('সব সমাধান লুকাও', 'Hide all solutions') : tx('সব সমাধান খোলো', 'Open all solutions'); };
+    };
+    const showFacts = move => {
+      const L = d.quiz; if (!L.some(q => q.n === part)) part = (under(part)[0] || L[0]).n;
+      const at = L.findIndex(q => q.n === part), q = L[at], list = x => `<ol>${x.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol>`;
+      let from = 0;
+      showPart(`${partNav(L, at, p => p.q.length)}
+        <section class="ln-sec" id="ex-part"><h2 tabindex="-1"><span class="ln-no">${esc(q.n)}</span> <span>${renderRich(q.t, true)}</span></h2>
+          <div class="rd-exh"><p class="muted sm">${tx(`${q.q.length}টি ছোট তথ্য`, `${q.q.length} quick fact${q.q.length > 1 ? 's' : ''}`)}</p><span class="rd-exb">${info.read ? noteBtn() : ''}${hideBtn()}</span></div>
+          ${q.g ? q.g.map(([h, n]) => `<h3 class="ln-tp">${renderRich(h, true)} <small>${n}</small></h3>${list(q.q.slice(from, from += n))}`).join('') : list(q.q)}</section>${partSteps(L, at)}`, showFacts, move);
+      answers(() => showFacts());
+    };
+    const answers = again => {
+      $('#ln-hide').onclick = () => { hide = !hide; again(); $('#ln-hide').focus({ preventScroll: true }); };
+      $$('button.ln-ans').forEach(b => b.onclick = () => { const x = document.createElement('b'); x.className = 'ln-ans'; x.tabIndex = -1; x.innerHTML = renderRich(b.dataset.a, true); b.replaceWith(x); x.focus({ preventScroll: true }); });
     };
     const show = () => {
       press('#ln-tabs button', tab);
@@ -2068,13 +2088,13 @@ Marks: 1, 2, 3, 4
         if (reading) {
           if (tab === 'ex') { showEx(); return; }
           body.innerHTML = reading.read; jumps();
-          $$('.rd-more').forEach(b => b.onclick = () => { history.replaceState(null, '', url('read', b.dataset.ex)); setHashQuiet(url('ex', b.dataset.ex)); tab = 'ex'; part = b.dataset.ex; press('#ln-tabs button', tab); showEx(true); });   // Back returns to this part of the note
+          $$('[data-to]').forEach(b => b.onclick = () => { const { to, ex } = b.dataset; history.replaceState(null, '', url('read', ex)); part = to === 'facts' ? under(ex)[0].n : ex; tab = to; setHashQuiet(url(tab, part)); press('#ln-tabs button', tab); (to === 'facts' ? showFacts : showEx)(true); });   // Back returns to this part of the note
           const to = part && document.getElementById('ln-' + part); part = null; if (to) toPart(to);
           return;
         }
         body.innerHTML = `<p class="muted center" role="status">${tx('নোট আসছে…', 'Loading the note…')}</p>`;
         const here = () => body.isConnected && (tab === 'read' || tab === 'ex');
-        noteFile(`${low}-ch${ch}-read`).then(R => { reading = readHtml(R); if (here()) show(); }).catch(() => {
+        noteFile(`${low}-ch${ch}-read`).then(R => { reading = readHtml(R, n => under(n).reduce((x, q) => x + q.q.length, 0)); if (here()) show(); }).catch(() => {
           if (!here()) return;
           body.innerHTML = `<div class="card empty"><p>${tx('নোট আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।', 'Could not load the note. Check your internet and try again.')}</p><button type="button" class="btn" id="rd-again">${tx('আবার চেষ্টা', 'Try again')}</button></div>`;
           $('#rd-again').onclick = show;
@@ -2082,17 +2102,12 @@ Marks: 1, 2, 3, 4
         return;
       }
       if (tab === 'map') { body.innerHTML = `<div class="ln-map">${d.map.map((n, i) => `<section class="card ln-root ln-c${i % 5}"><ul>${mapNode(n)}</ul></section>`).join('')}</div>`; return; }
-      body.innerHTML = tab === 'words' ? `<div class="ln-bar"><span class="muted sm">${tx(`${words.length}টি শব্দ`, `${words.length} words to know`)}</span>${hideBtn()}</div>
-          <section class="ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`
-        : `<div class="ln-bar"><span class="muted sm">${tx(`${d.quiz.length} অংশে ${info.facts}টি তথ্য`, `${info.facts} facts in ${d.quiz.length} parts`)}</span>${hideBtn()}</div>
-          <nav class="ln-jump" id="ln-jump" aria-label="Parts of this chapter">${d.quiz.map((q, i) => `<button type="button" data-v="${i}"><b>${esc(q.n)}</b> ${renderRich(q.t, true)}</button>`).join('')}</nav>
-          ${d.quiz.map((q, i) => `<section class="ln-sec" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${renderRich(q.t, true)} <small class="muted">${q.q.length}</small></h2>
-            <ol>${q.q.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`).join('')}`;
-      jumps();
-      $('#ln-hide').onclick = () => { hide = !hide; show(); $('#ln-hide').focus(); };
-      $$('button.ln-ans').forEach(b => b.onclick = () => { const x = document.createElement('b'); x.className = 'ln-ans'; x.tabIndex = -1; x.innerHTML = renderRich(b.dataset.a, true); b.replaceWith(x); x.focus({ preventScroll: true }); });
+      if (tab === 'facts') { showFacts(); return; }
+      body.innerHTML = `<div class="ln-bar"><span class="muted sm">${tx(`${words.length}টি শব্দ`, `${words.length} words to know`)}</span>${hideBtn()}</div>
+          <section class="ln-sec ln-words"><ol>${words.map(([a, b]) => `<li><span>${renderRich(a, true)}</span>${ans(b)}</li>`).join('')}</ol></section>`;
+      answers(show);
     };
-    $$('#ln-tabs button').forEach(b => b.onclick = () => { tab = b.dataset.v; if (tab !== 'ex') part = null; history.replaceState(null, '', url(tab)); show(); });
+    $$('#ln-tabs button').forEach(b => b.onclick = () => { tab = b.dataset.v; if (tab !== 'ex' && tab !== 'facts') part = null; history.replaceState(null, '', url(tab)); show(); });
     window.scrollTo(0, 0); show();
   }
 

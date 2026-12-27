@@ -9,6 +9,8 @@ Also turns the reading notes in learn/src/read/ch<N>.md (optional) into learn/ph
 the text and go to the page's own Examples section, under the same part and heading.
 The Higher Math files are named learn/higher-math-… in the same way.
 
+In "# quiz" (the quick facts), "== 1.1 Title" starts a part and "-- topic" puts a small heading over the facts that follow it.
+
 Writes learn/physics-ch<N>.json (map and quick facts), physics-words.json (vocabulary), physics-formulas.json (formula sheet)
 and physics-index.json (chapter names and counts). A formula or word keeps a student's flashcard memory by its name, so avoid renaming it.
 It stops with a message if a line is written wrongly or a question or word is repeated.
@@ -94,10 +96,12 @@ for slug, S in SUBJECTS:
             elif sec=='quiz':
                 if ln.startswith('== '):
                     m=re.match(r'== (\S+) (.+)',ln); d['quiz'].append({'n':m[1],'t':m[2],'q':[]}); continue
+                if ln.startswith('-- '): d['quiz'][-1].setdefault('g',[]).append([ln[3:].strip(),0]); continue   # topic heading of the facts under it
                 p=[x.strip() for x in ln.split(' | ')]
                 if len(p)!=2: err(ch,'quiz',ln); continue
                 for x in p: math(ch,x)
                 d['quiz'][-1]['q'].append(p)
+                if 'g' in d['quiz'][-1]: d['quiz'][-1]['g'][-1][1]+=1
             elif sec=='formulas':   # a fourth part says when to use it; the main formulas of the book have only three
                 if ln.startswith('== '): grp=ln[3:].strip(); math(ch,grp); continue   # topic heading of the formulas under it
                 p=[x.strip() for x in ln.split(' | ')]
