@@ -83,7 +83,7 @@ def split(p):   # moves the worked examples of a part from 'b' to 'ex', with the
 for slug, S in SUBJECTS:
     print(slug); words, sheet, index = {}, {}, []
     for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')):
-        d={'title':'','quiz':[],'formulas':[],'practice':[],'map':[],'gloss':[]}; sec=None; stack=[]
+        d={'title':'','quiz':[],'formulas':[],'map':[],'gloss':[]}; sec=None; stack=[]
         for ln in open(S+f'ch{ch}.txt',encoding='utf-8'):
             ln=ln.rstrip()
             if not ln.strip(): continue
@@ -96,16 +96,16 @@ for slug, S in SUBJECTS:
                 if len(p)!=2: err(ch,'quiz',ln); continue
                 for x in p: math(ch,x)
                 d['quiz'][-1]['q'].append(p)
-            elif sec in ('formulas','practice'):   # practice lines end with a fourth part: when to use it
+            elif sec=='formulas':   # a fourth part says when to use it; the main formulas of the book have only three
                 if ln.startswith('== '): grp=ln[3:].strip(); math(ch,grp); continue   # topic heading of the formulas under it
                 p=[x.strip() for x in ln.split(' | ')]
-                if len(p)!=(4 if sec=='practice' else 3): err(ch,'formula',ln); continue
+                if len(p) not in (3,4) or not grp: err(ch,'formula',ln); continue
                 for x in p[:1]+p[2:]: math(ch,x)
                 sy=[[y.strip() for y in x.split(' = ',1)] for x in p[2].split(';') if x.strip()]
                 for x in sy:
                     if len(x)!=2: err(ch,'symbol',ln)
                 if '$' in p[1] or p[1].count('{')!=p[1].count('}'): err(ch,'fmath',ln)
-                d[sec].append({'name':p[0],'tex':p[1],'sym':sy,**({'use':p[3]} if sec=='practice' else {}),**({'g':grp} if grp else {})})
+                d[sec].append({'name':p[0],'tex':p[1],'sym':sy,**({'use':p[3]} if len(p)>3 else {}),'g':grp})
             elif sec=='map':
                 ind=len(ln)-len(ln.lstrip()); 
                 if ind%2: err(ch,'indent',ln)
@@ -119,11 +119,11 @@ for slug, S in SUBJECTS:
                 d['gloss'].append(p)
             else: err(ch,'no section',ln)
         if not d['title']: err(ch,'no title')
-        for nm,L in (('formula name',[f['name'] for f in d['formulas']+d['practice']]),('quiz',[q[0] for s in d['quiz'] for q in s['q']]),('gloss',[g[0] for g in d['gloss']]),('formula',[f['tex'].replace(' ','') for f in d['formulas']+d['practice']])):
+        for nm,L in (('formula name',[f['name'] for f in d['formulas']]),('quiz',[q[0] for s in d['quiz'] for q in s['q']]),('gloss',[g[0] for g in d['gloss']]),('formula',[f['tex'].replace(' ','') for f in d['formulas']])):
             for k,v in collections.Counter(map(norm,L)).items():
                 if v>1: err(ch,'dup',nm,k)
-        print(ch,'quiz',sum(len(s['q']) for s in d['quiz']),'sections',len(d['quiz']),'formulas',len(d['formulas']),'practice',len(d['practice']),'gloss',len(d['gloss']),'map',len(d['map']))
-        words[ch]=d.pop('gloss'); main=d.pop('formulas'); sheet[ch]=main+d.pop('practice')   # practice formulas have 'use'
+        print(ch,'quiz',sum(len(s['q']) for s in d['quiz']),'sections',len(d['quiz']),'formulas',len(d['formulas']),'gloss',len(d['gloss']),'map',len(d['map']))
+        words[ch]=d.pop('gloss'); sheet[ch]=d.pop('formulas')
         index.append({'no':ch,'name':d['title'],'facts':sum(len(s['q']) for s in d['quiz']),'formulas':len(sheet[ch]),'words':len(words[ch])})
         files[f'{slug}-ch{ch}.json']=d
         if os.path.exists(S+f'read/ch{ch}.md'):

@@ -1950,7 +1950,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '16';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '17';
   const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
   const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
@@ -2083,8 +2083,8 @@ Marks: 1, 2, 3, 4
     const body = $('#fm-body');
     const cards = (no, L) => `<div class="ln-forms" style="${hueOf(no)}">${L.map(f => `<section class="card ln-form"><h3><span class="ln-fno" aria-hidden="true">${+f.id.split(':')[1] + 1}</span> <span>${renderRich(f.name, true)}</span></h3>${hide ? `<button type="button" class="ln-ans fm-show" data-f="${f.id}">${tx('সূত্র দেখো', 'Show formula')}</button>` : formulaBody(f)}</section>`).join('')}</div>`;
     const list = no => sheet[no].map((f, i) => ({ ...f, id: no + ':' + i }));
-    // the topics of one chapter: the main formulas, the ones for sums, then the headings written in the notes
-    const topics = no => { const m = new Map(); list(no).forEach(f => { const g = f.g || (f.use ? tx('অঙ্কে লাগে', 'Used in sums') : tx('মূল সূত্র', 'Main formulas')); m.has(g) ? m.get(g).push(f) : m.set(g, [f]); }); return [...m]; };
+    // the topics of one chapter, in the order written in the notes
+    const topics = no => { const m = new Map(); list(no).forEach(f => { m.has(f.g) ? m.get(f.g).push(f) : m.set(f.g, [f]); }); return [...m]; };
     let turn = 0;   // a long list is drawn piece by piece, so the page opens at once
     const show = () => {
       const mine = ++turn;

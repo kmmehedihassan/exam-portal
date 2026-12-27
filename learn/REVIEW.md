@@ -87,7 +87,7 @@ The notes for Chapters 1–13 were typed from guide-book pages. Chapter 14 was w
 - Added: the half-life formula N = N₀(1/2)^(t/T), which is not printed there.
 
 **Formulas taken from the questions**
-- 137 formulas were collected from the CQ, MCQ and short-question answers (`# practice` in `learn/src/`). Rearranged forms are included only when the answers use them often.
+- 137 formulas were collected from the CQ, MCQ and short-question answers (lines with a fourth part in `learn/src/`). Rearranged forms are included only when the answers use them often.
 - Heat exchange (Chapter 6), n equal resistors (Chapter 11) and alpha decay (Chapter 13) are general forms of worked examples in the bank.
 
 **Chapter 14**
