@@ -1,11 +1,11 @@
 """Turns a short text file of answers into finished questions. Numbers between « » are calculated here, never typed.
   «expr» 2 decimals, «expr:3» 3 decimals, «expr:e2» 1.23×10^n; a line starting with ~ sets values; =ID uses an answer that is in the bank.
-  FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h : worked answers for common types."""
+  FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h | PRESS F A1 A2 d(cm) cq|mq (work of both pistons) | BALL r(cm) (volume, sets r and V) : worked answers for common types."""
 import json, math, os, re, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import build_public as bp
-UNIT = [('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
+UNIT = [('@mq', r'\ \text{m}^2'), ('@mc', r'\ \text{m}^3'), ('@cq', r'\ \text{cm}^2'), ('@cc', r'\ \text{cm}^3'), ('@pa', r'\ \text{Pa}'), ('@d', r'\ \text{kgm}^{-3}'), ('@n', r'\ \text{Nm}^{-2}'), ('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
         ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}')]
 J = lambda v: json.loads(v) if isinstance(v, str) else (v or [])
 def num(x, f='2'):
@@ -83,7 +83,20 @@ def TWO(a, V):
         o.append(f'মোট শক্তি, ${E[-1]}=' + ('«m*9.8*h:3»+«9.8*m*s:3»=' if h and V['s'] else '') + '«m*9.8*H:3»@J$'); o = [calc(x, V) for x in o]
     N = [n for n, _ in P]; single = all(len(n) == 1 for n in N); J_ = ', '.join(N[:-1]) + ' ও ' + N[-1]
     c = (f'{J_} বিন্দুতে মোট শক্তি সমান' if single else 'সব অবস্থানে মোট শক্তি একই'); return '\n'.join(o + [f'এখানে, ${"=".join(E)}$', f'অতএব, {c}, অর্থাৎ {end}' if end else f'অতএব, {c}। বিভবশক্তি যতটুকু কমে, গতিশক্তি ঠিক ততটুকু বাড়ে।'])
-KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO'.split()}
+def PRESS(a, V):
+    F_, A, B, d, u = a.split(); V.update(F=eval(F_), A=eval(A), B=eval(B), d=eval(d)); V['G'] = V['F'] * V['B'] / V['A']; V['x'] = V['d'] / 100; V['D'] = V['x'] * V['A'] / V['B']
+    return f'''এখানে, $F_1=«F»@N$, $A_1=«A»@{u}$, $A_2=«B»@{u}$ এবং $d_1=«d»@cm=«x:4»@m$
+প্যাসকেলের সূত্রানুসারে, $F_2=F_1\\times\\frac{{A_2}}{{A_1}}=«F»\\times\\frac{{«B»}}{{«A»}}=«G»@N$
+ছোট পিস্টন যে আয়তনের তরল সরায়, বড় পিস্টনের নিচে ঠিক সেই আয়তনের তরল ঢোকে। তাই $A_1d_1=A_2d_2$
+=>$d_2=\\frac{{A_1d_1}}{{A_2}}=\\frac{{«A»\\times«x:4»}}{{«B»}}=«D:e4»@m$
+**ছোট পিস্টনে কাজ:** $W_1=F_1d_1=«F»\\times«x:4»=«F*x»@J$
+**বড় পিস্টনে কাজ:** $W_2=F_2d_2=«G»\\times«D:e4»=«F*x»@J$
+এখানে, $W_1=W_2$'''
+def BALL(a, V):
+    V['r'] = float(a) / 100; V['V'] = 4 / 3 * math.pi * V['r'] ** 3
+    return '''ব্যাসার্ধ, $r=«r*100»@cm=«r:4»@m$
+আয়তন, $V=\\frac{4}{3}\\pi r^3=\\frac{4}{3}\\times3.1416\\times(«r:4»)^3=«V:e4»@mc$'''
+KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL'.split()}
 
 def rich(s, V, pic):
     out = []

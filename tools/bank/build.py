@@ -33,6 +33,8 @@ for l in open(f'{d}/tags.txt', encoding='utf-8'):
     for t in r:
         n, i = t.split('='); n = int(n)
         if kind == 'join': JOIN[n] = int(i); seen['cq'].add(n); continue
+        if kind == 'part':   # a short question that is already part খ of a CQ (#n = of question n of the book)
+            assert int(i[1:-1]) in Q if i[0] == '#' else SUB + i[:-1] in O, i; assert n not in seen['sq'], n; seen['sq'].add(n); continue
         i = SUB + (i if '-' in i else f'{ch:02d}-{kind.upper()}-{i}'); assert i in O and O[i]['qtype'] == {'sq': 'short'}.get(kind, kind), i; assert n not in seen[kind], (kind, n); seen[kind].add(n); tag(i, SRC[kind][n] if kind != 'mcq' else ([], []))
 for n, i in JOIN.items():
     for x, y in zip(SRC['cq'][i], SRC['cq'][n]): x += [z for z in y if z not in x]
@@ -48,14 +50,16 @@ TAGS = {}
 for fn in sorted(f for f in glob.glob(R + 'bank_ssc_physics_ch*.sql') if '_2027' not in f):
     t = t0 = open(fn, encoding='utf-8').read()
     for i, g in TAG.items():
-        a = max(t.find('($q$' + i + '$q$'), t.find("('" + i + "'"))
-        if a < 0: continue
+        a = max(t.find('\n($q$' + i + '$q$'), t.find("\n('" + i + "'")) + 1
+        if not a: continue
         e = min(x for x in (t.find("\n($q$SSC-", a), t.find("\n('SSC-", a), t.find('\non conflict', a)) if x > 0); seg = t[a:e]
         m = list(re.finditer(r'\$q\$(\[(?:(?!\$q\$).)*\])\$q\$::jsonb', seg, re.S)); sets, bo, so = m[0], m[-2], m[-1]
         st = json.loads(sets[1]); b, s = merge(json.loads(bo[1]), json.loads(so[1]), g); assert all('b' in x for x in json.loads(bo[1])), i
         if SET not in st: st.append(SET)
         for x, v in ((so, s), (bo, b), (sets, st)): seg = seg[:x.start(1)] + js(v) + seg[x.end(1):]
         t = t[:a] + seg + t[e:]; TAGS[i] = (b, s)
+    # the old files end with a clean-up of ids that left the bank: it must never delete the questions of the 2027 file
+    if f'_ch{ch}_' in fn or f'_ch{ch}.' in fn: t = re.sub(r"(delete from public\.bank_items (?:(?!;|%-N).)*?)id not in \(", r"\1id not like '%-N___' and id not in (", t, flags=re.S)
     if t != t0: open(fn, 'w', encoding='utf-8').write(t)
 assert len(TAGS) == len(TAG), set(TAG) - set(TAGS)
 rows = [(f'{P}MCQ-N{k:03d}', TOPIC[t], 900 + k, 'mcq', b, o, i, e, '', [], [], []) for k, (t, b, o, i, e) in enumerate((M[n] for n in sorted(M)), 1)]

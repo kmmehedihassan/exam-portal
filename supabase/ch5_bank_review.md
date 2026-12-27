@@ -234,3 +234,28 @@ The recording was read a second time on its own and compared question by questio
 ## Diagrams
 
 88 diagram and illustration files in samples/ch5/, drawn in colour from the printed figures. Compare important ones with the book.
+
+# 2027 test-paper book
+
+63 new questions (3 MCQs, 11 short questions, 49 CQs) are in `bank_ssc_physics_ch5_2027.sql`, with ids ending in `N001`, `N002` and so on. 78 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+`bank_ssc_physics_ch5_part3.sql` ends with a clean-up of old ids. It now skips the 2027 ids, so running it again does not remove the new questions.
+
+## Counted as repeats
+
+- No. 49 is the same as no. 2, and no. 45 is the same as no. 5. Each is one question with all its sources.
+- No. 80 is **CQ-T060**. Its height is printed as 40 cm in place of 3 cm.
+- No. 58 is **CQ-T017** and no. 62 is **CQ-T085**: the wording of one part is a little different, the sums are the same.
+- 9 short questions are already part খ of a CQ, so they are not added again.
+- **CQ-N005** has the numbers of **CQ-T071** and **CQ-N015** has the figure of **CQ-T074**, but part গ asks something else. **CQ-N007** and **CQ-N044** have the same press, but part ঘ is different. All are kept.
+
+## Printed mistakes and choices
+
+- **CQ-N023**: the book says the body "floats", which is impossible for 4 g/cc in water. The stem now says it hangs from a thread, as in **CQ-T064**. The heavy body comes out as 10.4 kg in 100 cm³, far denser than any metal, because of the printed data.
+- **CQ-N016 (ঘ)**: wire A holds the load because it stretches less; wire B pulls it.
+- **CQ-N013 (ঘ)**: the body is taken as fully under both liquids.
+- **CQ-N026 (ঘ)**: 4.51% stays above water, so "5%" is only nearly right.
+- **CQ-N034 (গ)**: 15 cm is the height of the water. Part ঘ is a heat problem of Chapter 6; it stays with its stem.
+- **CQ-N037**: Y = 0.1 N/m² gives a strain far above 100%, which is impossible. The answer shows this and finds 25% from the movement of the piston.
+- **CQ-N040 (ঘ)**: the data do not agree with Archimedes' principle (3.92 N and 4.9 N).
+- **CQ-N042 (ঘ)**: the drag of the water is left out.
