@@ -2404,3 +2404,5 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .sub-bar button.active { background: var(--card); color: var(--primary); box-shadow: var(--sh-1); }
 /* keeps the hidden text of a formula inside its scrolling table */
 .rd table { position: relative; }
+.rd-more { margin-top: 6px; } .rd-more:last-child { margin-bottom: 0; } .rd-exh { margin: 4px 2px 14px; } .rd-exh h2 { margin: 0 0 4px; font-size: 1.25rem; } .rd-exh p { margin: 0; }
+.rd-part h2:focus { outline: none; }

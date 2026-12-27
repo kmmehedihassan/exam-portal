@@ -147,7 +147,7 @@ Sources: `learn/src/hm/ch<N>.txt` and `learn/src/hm/read/ch<N>.md`. The same too
   - Chapter 10, opening text: it speaks of positive or negative powers, but only whole powers from 0 are treated.
   - Chapter 12, exercise 2: AB = CD and AB ∥ CD alone do not fix the direction, so the two vectors can also be opposite.
 - The text, examples and drawings were made for this site. The pictures `samples/hm/n-*.png` are new; the others are the bank's own drawings.
-- The last part of every note, "পরীক্ষায় যেমন আসে", has longer worked problems in the style of the creative questions and a table of common mistakes.
+- Worked examples are shown in the "উদাহরণ" section of the page, numbered through the chapter; its last part, "পরীক্ষায় যেমন আসে", has longer problems. Proofs and constructions stay in the text.
 - Chapter 11 takes the corners of a triangle against the clock for the area formula. Taken the other way the answer is negative; the note says so.
 - Chapter 13 uses "সমগ্রতল" for the area of all faces. The slant height of a pyramid is measured to the middle of a side of the base.
 - Chapter 8 uses `cosec`, as the bank does.

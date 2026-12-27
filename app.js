@@ -1950,7 +1950,7 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '13';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '14';
   const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
   const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
@@ -1991,10 +1991,19 @@ Marks: 1, 2, 3, 4
   // the reading note of a chapter: text, worked examples, "remember" boxes and questions whose answer opens on a tap
   const readBlock = b => b[0] === 'md' ? renderRich(b[1])
     : b[0] === 'key' ? `<aside class="rd-key"><b class="rd-l">📌 ${tx('মনে রাখো', 'Remember')}</b>${renderRich(b[1])}</aside>`
-    : b[0] === 'ex' ? `<section class="rd-ex"><b class="rd-l">✏️ ${tx('উদাহরণ', 'Worked example')}</b><p class="rd-q">${renderRich(b[1], true)}</p><div class="rd-s">${renderRich(b[2])}</div></section>`
+    : 'ex pf draw'.includes(b[0]) ? `<section class="rd-ex"><b class="rd-l">${b[0] === 'pf' ? `📐 ${tx('প্রমাণ', 'Proof')}` : b[0] === 'draw' ? `📏 ${tx('অঙ্কন', 'Construction')}` : `✏️ ${tx('উদাহরণ', 'Example')} ${b.no}`}</b><p class="rd-q">${renderRich(b[1], true)}</p><div class="rd-s">${renderRich(b[2])}</div></section>`
     : `<details class="rd-try"><summary><b class="rd-l">🤔 ${tx('নিজে ভাবো', 'Think')}</b><span class="rd-q">${renderRich(b[1], true)}</span><span class="rd-open">${tx('উত্তর দেখো', 'Show answer')}</span></summary><div class="rd-s">${renderRich(b[2])}</div></details>`;
-  const readHtml = R => `<nav class="ln-jump" id="ln-jump" aria-label="${tx('অধ্যায়ের অংশ', 'Parts of this chapter')}">${R.parts.map((q, i) => `<button type="button" data-v="${i}"><b>${esc(q.n)}</b> ${esc(q.t)}</button>`).join('')}</nav>
-    <article class="rd rich">${R.parts.map((q, i) => `<section class="card rd-part" id="ln-${i}"><h2><span class="ln-no">${esc(q.n)}</span> ${esc(q.t)}</h2>${q.b.map(readBlock).join('')}</section>`).join('')}</article>`;
+  // [the text, the worked examples]: the examples have a section of their own, numbered through the chapter
+  const readHtml = R => {
+    let no = 0;
+    const count = q => (q.ex || []).filter(b => b[0] === 'ex').length;
+    const page = (list, body) => `<nav class="ln-jump" id="ln-jump" aria-label="${tx('অধ্যায়ের অংশ', 'Parts of this chapter')}">${list.map(q => `<button type="button" data-v="${esc(q.n)}"><b>${esc(q.n)}</b> ${esc(q.t)}</button>`).join('')}</nav>
+    <article class="rd rich">${list.map(q => `<section class="card rd-part" id="ln-${esc(q.n)}"><h2><span class="ln-no">${esc(q.n)}</span> ${esc(q.t)}</h2>${body(q)}</section>`).join('')}</article>`;
+    const text = R.parts.filter(q => q.b.length).map(q => ({ ...q, t: q.rt || q.t })), ex = R.parts.filter(count);
+    ex.forEach(q => q.ex.forEach(b => { if (b[0] === 'ex') b.no = ++no; }));
+    return { read: page(text, q => q.b.map(readBlock).join('') + (count(q) ? `<button type="button" class="btn rd-more" data-ex="${esc(q.n)}">✏️ ${tx(`এই অংশের ${count(q)}টি উদাহরণ`, `${count(q)} example${count(q) > 1 ? 's' : ''} for this part`)} →</button>` : '')),
+      ex: `<div class="rd-exh"><h2>${tx('পাঠ্যবইয়ের ধাঁচে উদাহরণ', 'Textbook-style examples')}</h2><p class="muted sm">${tx(`${no}টি অঙ্ক, পুরো সমাধানসহ। আগে নিজে চেষ্টা করো, তারপর মেলাও।`, `${no} problems with full solutions. Try each one first, then compare.`)}</p></div>` + page(ex, q => q.ex.map(readBlock).join('')) };
+  };
 
   // Learn: one chapter's reading note, map, quick facts and words
   async function viewLearn(subject, ch) {
@@ -2004,7 +2013,7 @@ Marks: 1, 2, 3, 4
     if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এই অধ্যায়ের নোট এখনো নেই।', 'There are no notes for this chapter yet.')}</p></div>`; return; }
     const low = noteKey(subject), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
     const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
-    const TABS = [...(info.read ? [['read', '📖', tx('পড়ো', 'Read')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
+    const TABS = [...(info.read ? [['read', '📖', tx('পড়ো', 'Read')], ['ex', '✏️', tx('উদাহরণ', 'Examples')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : TABS[0][0], reading = null, hide = false;
     testStore.set('lastLearn', { sub: subject, no: ch }); testStore.set('subject', subject);   // the way back leads to this subject's chapters
     app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p>
@@ -2020,13 +2029,17 @@ Marks: 1, 2, 3, 4
       <nav class="ln-pn" aria-label="Chapters">${prev ? `<a class="btn ghost" href="${learnHref(subject, prev.no)}">← ${tx('অধ্যায়', 'Chapter')} ${prev.no}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="${learnHref(subject, next.no)}">${tx('অধ্যায়', 'Chapter')} ${next.no} →</a>` : ''}</nav></div>`;
     const body = $('#ln-body'), hideBtn = () => `<button type="button" class="btn sm" id="ln-hide" aria-pressed="${hide}">${hide ? tx('👁 উত্তর দেখাও', '👁 Show answers') : tx('🙈 উত্তর লুকিয়ে নিজেকে যাচাই করো', '🙈 Hide answers and test yourself')}</button>`;
     const ans = b => hide ? `<button type="button" class="ln-ans" data-a="${esc(b)}">${tx('উত্তর দেখো', 'Show answer')}</button>` : `<b class="ln-ans">${renderRich(b, true)}</b>`;
-    const jumps = () => $$('#ln-jump button').forEach(b => b.onclick = () => $('#ln-' + b.dataset.v).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }));
+    const jumps = () => $$('#ln-jump button').forEach(b => b.onclick = () => document.getElementById('ln-' + b.dataset.v).scrollIntoView({ behavior: Motion.lite() ? 'auto' : 'smooth' }));
     const show = () => {
       press('#ln-tabs button', tab);
-      if (tab === 'read') {
-        if (reading) { body.innerHTML = reading; jumps(); return; }
+      if (tab === 'read' || tab === 'ex') {
+        if (reading) {
+          body.innerHTML = reading[tab]; jumps();
+          $$('.rd-more').forEach(b => b.onclick = () => { tab = 'ex'; show(); const at = document.getElementById('ln-' + b.dataset.ex), h = at.querySelector('h2'); at.scrollIntoView(); h.tabIndex = -1; h.focus({ preventScroll: true }); });
+          return;
+        }
         body.innerHTML = `<p class="muted center" role="status">${tx('নোট আসছে…', 'Loading the note…')}</p>`;
-        const here = () => body.isConnected && tab === 'read';
+        const here = () => body.isConnected && (tab === 'read' || tab === 'ex');
         noteFile(`${low}-ch${ch}-read`).then(R => { reading = readHtml(R); if (here()) show(); }).catch(() => {
           if (!here()) return;
           body.innerHTML = `<div class="card empty"><p>${tx('নোট আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।', 'Could not load the note. Check your internet and try again.')}</p><button type="button" class="btn" id="rd-again">${tx('আবার চেষ্টা', 'Try again')}</button></div>`;

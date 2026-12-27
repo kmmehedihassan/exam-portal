@@ -4,7 +4,9 @@
   python3 tools/build_learn.py
 
 Also turns the reading notes in learn/src/read/ch<N>.md (optional) into learn/physics-ch<N>-read.json. In those files
-"## 1.1 Title" starts a part, and a box is written as ":::key", ":::ex question" or ":::try question", its text, then ":::".
+"## 1.1 Title" starts a part, and a box is written as ":::key", ":::ex question" (a worked example), ":::pf question"
+(a proof), ":::draw question" (a construction) or ":::try question", its text, then ":::". The worked examples are taken out of
+the text and go to the page's own Examples section, under the same part and heading.
 The Higher Math files are named learn/higher-math-… in the same way.
 
 Writes learn/physics-ch<N>.json (map and quick facts), physics-words.json (vocabulary), physics-formulas.json (formula sheet)
@@ -36,7 +38,7 @@ def reading(ch,path):   # parts of [kind, text] or [kind, question, text]; retur
         elif box: err(ch,'empty box',box)
     text=open(path,encoding='utf-8').read()
     for ln in text.split('\n'):
-        ln=ln.rstrip(); m=re.match(r'## (\S+) (.+)',ln); b=re.match(r':::(key|ex|try)\b ?(.*)$',ln)
+        ln=ln.rstrip(); m=re.match(r'## (\S+) (.+)',ln); b=re.match(r':::(key|ex|pf|draw|try)\b ?(.*)$',ln)
         if m and not box:
             if parts: flush()
             parts.append({'n':m[1],'t':m[2],'b':[]}); continue
@@ -52,7 +54,32 @@ def reading(ch,path):   # parts of [kind, text] or [kind, question, text]; retur
     flush()
     for u in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text):
         if not os.path.exists(os.path.join(os.path.dirname(O.rstrip('/')),u)): err(ch,'no picture',u)
-    return parts,max(1,round(len(text.split())/150))
+    for p in parts: split(p)
+    return parts,max(1,round(sum(len(' '.join(b[1:]).split()) for p in parts for b in p['b'])/150))
+def split(p):   # moves the worked examples of a part from 'b' to 'ex', with the heading they stood under
+    b,ex,head,put=[],[],None,None; L=p['b']
+    for i,x in enumerate(L):
+        after=i and L[i-1][0]=='ex'
+        if x[0]=='ex' or (x[0]=='try' and after and re.search('উপরের (উত্তর|বিস্তৃতি|অঙ্ক|স্থাপনা)|আগের উদাহরণ',x[1])):
+            if head!=put: ex.append(['md',head]); put=head
+            lead=b and b[-1][0]=='md' and x[0]=='ex' and re.search(r'(?:^|\n\n)([^\n|#$!-][^\n]*:)$',b[-1][1])   # a line that only announces the example
+            if lead:
+                b[-1][1]=b[-1][1][:lead.start()].strip(); ex.append(['md',lead[1]])
+                if not b[-1][1]: b.pop()
+            pic=x[0]=='ex' and b and b[-1][0]=='md' and not after and re.search(r'(?:^|\n)### [^\n]+\n\n(!\[[^\n]+\))$',b[-1][1])   # under its heading there is only the picture of this example
+            if pic: b[-1][1]=b[-1][1][:pic.start(1)].strip(); ex.append(['md',pic[1]])
+            ex.append(x); continue
+        if x[0]=='md':
+            for h in re.findall(r'^### .+$',x[1],re.M): head=h
+        b.append(x[:])
+    for i in range(len(b)-1,-1,-1):   # a heading with nothing left under it
+        if b[i][0]=='md' and (i+1==len(b) or (b[i+1][0]=='md' and b[i+1][1].startswith('###'))):
+            b[i][1]=re.sub(r'\n*^### .+\Z','',b[i][1],flags=re.M)
+            if not b[i][1]: b.pop(i)
+    p['b']=b
+    if ex: p['ex']=ex
+    m=b and len(b)==1 and re.match(r'### (.+)\n+',b[0][1])
+    if m: p['rt']=m[1]; b[0][1]=b[0][1][m.end():]   # only one heading is left: it becomes the title of the part
 for slug, S in SUBJECTS:
     print(slug); words, sheet, index = {}, {}, []
     for ch in sorted(int(re.search(r'ch(\d+)',f)[1]) for f in glob.glob(S+'ch*.txt')):
