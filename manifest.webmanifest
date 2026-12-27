@@ -1,7 +1,7 @@
 {
-  "name": "Online Exam: SSC Physics",
+  "name": "Online Exam: SSC Physics and Higher Math",
   "short_name": "Online Exam",
-  "description": "SSC পদার্থবিজ্ঞান প্রশ্নব্যাংক, মডেল টেস্ট ও ফ্ল্যাশকার্ড",
+  "description": "SSC পদার্থবিজ্ঞান ও উচ্চতর গণিত প্রশ্নব্যাংক, মডেল টেস্ট ও ফ্ল্যাশকার্ড",
   "id": "./",
   "start_url": "./",
   "scope": "./",
