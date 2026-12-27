@@ -104,3 +104,21 @@ Where the book only says "see question N", the full answer is written out for th
 ## Please check
 
 - **MCQ-G042** (guide 56): the key 1960 follows the textbook; the first working IC was shown in 1958.
+
+# 2027 test-paper book
+
+24 new questions (4 MCQs, 15 short questions, 5 CQs) are in `bank_ssc_physics_ch13_2027.sql`, with ids ending in `N001`, `N002` and so on. 37 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- Six short questions are already part খ of a CQ (alpha and beta differences, gamma rays in fields, ultrasonogram instead of X-ray, uses of ultrasonography, diode as rectifier, p-type and n-type differences).
+- **CQ-T005** comes from the same school with the same two pictures and the same গ and ঘ; only ক and খ differ.
+- **MCQ-T022** and **MCQ-T023** have U-238; the book prints U-235. The options and the answers are the same.
+- **MCQ-T031**, **MCQ-T024**, **MCQ-G006**, **MCQ-T027** and **MCQ-T042** differ from the book only in the other options or the wording.
+- Kept as new because the numbers differ: **CQ-N004** (10 kg, 10 N, 20 N; **03-CQ-N018** has 4 kg, 8 N, 12 N).
+
+## Choices
+
+- **CQ-N001**: the book marks গ and ঘ (ECG, angiogram, ultrasonogram) as outside the syllabus. They are kept, with answers.
+- **CQ-N003 (গ)**: 10 g to 2 g is not a whole number of half-lives, so logarithms are used; the answer is about 3859 years.
+- **CQ-N004**: "5 s later" is read as 5 s after the first force stops, which gives 37.5 m in the first 10 s.
