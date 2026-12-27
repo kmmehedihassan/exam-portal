@@ -152,3 +152,25 @@ Where the book only says "see question N", a full answer was written for this qu
 
 230 diagram files in samples/ch11/, redrawn from the printed figures. A few are faint: compare important ones with the book.
 - **Guide MCQ 324 (Ohm's law graphs):** the key was entered as গ by mistake; the guide marks ঘ (I against V, a straight line through the origin). Fixed. Graph ক (V against I, also a straight line) would be accepted by many teachers too.
+
+# 2027 test-paper book
+
+74 new questions (3 MCQs, 3 short questions, 68 CQs) are in `bank_ssc_physics_ch11_2027.sql`, with ids ending in `N001`, `N002` and so on. 69 questions of the bank were found again in the book; they only got the 2027 set and any new board or school. Every circuit answer was compared with a circuit solver (`tools/bank/circuit.py`).
+
+## Counted as repeats
+
+- Inside the book: no. 72 is the same as no. 24 (**CQ-N004**), no. 102 as no. 30 (**CQ-N005**) and no. 101 as no. 31 (**CQ-N006**).
+- 13 short questions are already part খ of a CQ. **MCQ-G189** and **MCQ-T083** differ from the book in one wrong option only, so they count as repeats.
+- Kept as new because the data differ: **CQ-N059** asks for the March bill (31 days), **CQ-T032** has the same bulbs but the April bill (30 days). **CQ-N025** and **CQ-N053** have the same fans and bulbs with other hours and voltage. **MCQ-N001** has another right option (copper) than **MCQ-T004** (aluminium).
+
+## Printed mistakes and choices
+
+- **CQ-N033 (ঘ)**: the book says the wire is stretched to double length and the area becomes ¼. Stretching gives ½, so the question now only states the new length and area.
+- **CQ-N065 (ঘ)**: no daily hours are printed; "the circuit is always on" and "30 days" were added, as in the book's answer.
+- **CQ-N061**: one resistor without a name or value was left out of the picture.
+- **CQ-N012**: an ammeter was added to the picture because গ asks for its reading.
+- **CQ-N047**: the question now says that the 4 A is with the key closed.
+- **CQ-N014**: the 12 V source is drawn between A and B.
+- **CQ-N036 (ঘ)**: the closest possible power is 2.48 W, so the question says "about 2.45 W".
+- **CQ-N039 (ঘ)**: both points are given: 89.9 m (same size, opposite direction) and 889.9 m outside (same size and direction).
+- **CQ-N062 (ঘ)**: B₃ gets 76.8 V although it is made for 40 V; the answer says it may burn out.

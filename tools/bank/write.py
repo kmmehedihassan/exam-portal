@@ -2,12 +2,14 @@
   «expr» 2 decimals, «expr:3» 3 decimals, «expr:e2» 1.23×10^n; a line starting with ~ sets values; =ID uses an answer that is in the bank.
   FRAC u n d | MORE P m h t pct | SPEND m h eff pct | USEFUL m h | TIME m h t e1 e2 | SPR m h k | TWO m H A:h B:h | PRESS F A1 A2 d(cm) cq|mq (work of both pistons) | BALL r(cm) (volume, sets r and V)
   COUL q1 q2 r A B (force of two charges) | ZERO q1 q2 d A B P unit [picture] (point of zero field, sets x)
+  SER name R1 R2 5 | PAR name R1 R2 | CUR I E R [r] | BILL P hours days [price]   (circuits; "USE 004" takes the values of circuit 004 of fig.txt, "! eq(R, c.Req)" stops if the answer and the drawn circuit differ)
   ICE | THETA | MAXI  mw Tw mi Ti L [vessel:mass:s] (does the ice melt | final temperature | the most ice that melts) : worked answers for common types."""
 import json, math, os, re, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import build_public as bp
-UNIT = [('@mq', r'\ \text{m}^2'), ('@mc', r'\ \text{m}^3'), ('@cq', r'\ \text{cm}^2'), ('@cc', r'\ \text{cm}^3'), ('@pa', r'\ \text{Pa}'), ('@d', r'\ \text{kgm}^{-3}'), ('@n', r'\ \text{Nm}^{-2}'), ('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
+import circuit
+UNIT = [('@kWh', r'\ \text{kWh}'), ('@Om', r'\ \Omega\text{m}'), ('@O', r'\ \Omega'), ('@So', r'\ \Omega^{-1}\text{m}^{-1}'), ('@A', r'\ \text{A}'), ('@mq', r'\ \text{m}^2'), ('@mc', r'\ \text{m}^3'), ('@cq', r'\ \text{cm}^2'), ('@cc', r'\ \text{cm}^3'), ('@pa', r'\ \text{Pa}'), ('@d', r'\ \text{kgm}^{-3}'), ('@n', r'\ \text{Nm}^{-2}'), ('@kv', r'\ \text{kmh}^{-1}'), ('@kg', r'\ \text{kg}'), ('@k', r'\ \text{Nm}^{-1}'), ('@j', r'\ \text{Jm}^{-2}'), ('@cm', r'\ \text{cm}'), ('@v', r'\ \text{ms}^{-1}'), ('@a', r'\ \text{ms}^{-2}'),
         ('@m', r'\ \text{m}'), ('@s', r'\ \text{s}'), ('@N', r'\ \text{N}'), ('@J', r'\ \text{J}'), ('@W', r'\ \text{W}'),
         ('@L', r'\ \text{Jkg}^{-1}'), ('@c', r'\ \text{Jkg}^{-1}\text{K}^{-1}'), ('@H', r'\ \text{JK}^{-1}'), ('@i', r'\ \text{K}^{-1}'), ('@K', r'\ \text{K}'), ('@C', r'^\circ\text{C}'), ('@F', r'^\circ\text{F}'),
         ('@Q', r'\ \text{C}'), ('@E', r'\ \text{NC}^{-1}'), ('@V', r'\ \text{V}'), ('@f', r'\ \text{F}'), ('@U', r'\ \text{Nm}^2\text{C}^{-2}')]
@@ -18,7 +20,7 @@ def num(x, f='2'):
     d = int(f); s = f'{math.floor(abs(x) * 10 ** d + .5 + 1e-7) / 10 ** d:.{d}f}'
     if '.' in s: s = s.rstrip('0').rstrip('.')
     return ('-' if x < 0 and s != '0' else '') + s
-F = {k: getattr(math, k) for k in ('sqrt', 'pi', 'sin', 'cos', 'radians')}; F['round'] = round
+F = {k: getattr(math, k) for k in ('sqrt', 'pi', 'sin', 'cos', 'radians')}; F['round'] = round; F['ckt'] = circuit.ckt; F['par'] = lambda *r: 1 / sum(1 / x for x in r); F['eq'] = lambda *a: all(math.isclose(a[0], x, rel_tol=1e-5) for x in a[1:])
 def calc(s, V):
     def one(m):
         e, _, f = m[1].partition(':'); return num(eval(e, dict(F), V), f or '2')
@@ -144,7 +146,25 @@ $k\\frac{{{_q(sm)}}}{{x^2}}=k\\frac{{{_q(lg)}}}{{{T}^2}}$
 বা, $\\frac{{{T[1:-1]}}}{{x}}=\\sqrt{{\\frac{{{_q(lg)}}}{{{_q(sm)}}}}}={num(v, '4')}$
 বা, $\\frac{{{D}}}{{x}}={num(v, '4')}{o if like else '-'}1={num(v + 1 if like else v - 1, '4')}$
 =>$x=\\frac{{{D}}}{{{num(v + 1 if like else v - 1, '4')}}}=«x»$ {u}"""
-KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL ICE THETA MAXI COUL ZERO'.split()}
+def _rs(a, V):    # R1 R2 5 -> (names for the text, symbols, numbers, values); a number stands for itself
+    v = [V[x] if x in V else float(x) for x in a]; sy = [re.sub(r'^([A-Za-z])(\w+)$', lambda m: m[1] + '_' + (m[2] if len(m[2]) == 1 else '{' + m[2] + '}'), x) if x in V else num(float(x)) for x in a]
+    nm = [f'${y}$' if x in V else f'{y} Ω' for x, y in zip(a, sy)]; return ', '.join(nm[:-1]) + ' ও ' + nm[-1], sy, [num(x, '3') for x in v], v
+def _nm(n): return re.sub(r'^([A-Za-z])(\w+)$', lambda m: m[1] + '_' + (m[2] if len(m[2]) == 1 else '{' + m[2] + '}'), n)
+def SER(a, V):    # name parts.. : resistances in series
+    n, *a = a.split(); t, sy, nu, v = _rs(a, V); V[n] = sum(v); s = '+'.join(sy) + '=' if sy != nu else ''
+    return f'{t} শ্রেণিতে যুক্ত। এদের তুল্যরোধ, ${_nm(n)}={s}{"+".join(nu)}={num(V[n], "3")}@O$'
+def PAR(a, V):    # name parts.. : resistances in parallel
+    n, *a = a.split(); t, sy, nu, v = _rs(a, V); V[n] = 1 / sum(1 / x for x in v); f = lambda L: '+'.join(rf'\frac{{1}}{{{x}}}' for x in L); s = f(sy) + '=' if sy != nu else ''
+    return f'{t} সমান্তরালে যুক্ত। এদের তুল্যরোধ ${_nm(n)}$ হলে,\n$\\frac{{1}}{{{_nm(n)}}}={s}{f(nu)}$\n=>${_nm(n)}={num(V[n], "3")}@O$'
+def CUR(a, V):    # name E R [r] : current of the battery
+    n, E, R, *q = a.split(); e = V[E] if E in V else float(E); x = V[R]; k = V[q[0]] if q else 0; V[n] = e / (x + k); d = num(x, '3'); y = E[0] if E in V else 'E'
+    return f'মূল প্রবাহ, ${_nm(n)}=\\frac{{{y}}}{{{_nm(R)}{"+r" if q else ""}}}=\\frac{{{num(e)}}}{{{d}{"+" + num(k, "3") if q else ""}}}={num(V[n], "3")}@A$'
+def BILL(a, V):   # P hours days [price] : energy in units (W) and cost (T)
+    P, h, d, *t = a.split(); p = eval(P, dict(F), V); V['W'] = p * float(h) * float(d) / 1000
+    o = f'ব্যয়িত শক্তি, $W=\\frac{{Pt}}{{1000}}=\\frac{{{num(p)}\\times{h}\\times{d}}}{{1000}}={num(V["W"], "3")}@kWh$, অর্থাৎ {num(V["W"], "3")} ইউনিট'
+    if t: V['T'] = V['W'] * float(t[0]); o += f'\nবিদ্যুৎ বিল $={num(V["W"], "3")}\\times{t[0]}={num(V["T"])}$ টাকা'
+    return o
+KIND = {k: globals()[k] for k in 'FRAC MORE SPEND USEFUL TIME SPR TWO PRESS BALL ICE THETA MAXI COUL ZERO SER PAR CUR BILL'.split()}
 
 def rich(s, V, pic):
     out = []
@@ -155,6 +175,9 @@ def rich(s, V, pic):
             for a in l[1:].split(';'): k, e = a.split('=', 1); V[k.strip()] = eval(e, dict(F), V)
             continue
         w, _, a = l.partition(' ')
+        if w == 'USE':                    # the circuit of fig.txt: its resistances by name, and c for checking
+            c = circuit.ckt(a); V.update({e[3]: e[4] for e in c.el if e[0] == 'R' and e[3][0] != '_'}); V.update(E=c.E, r=c.r, c=c); continue
+        if w == '!': assert eval(a, dict(F), V), (l, {k: v for k, v in V.items() if isinstance(v, float)}); continue
         out += [f'![চিত্র]({pic}/{y[4:]}.png)' if y[:4] == 'IMG ' else y for y in KIND[w](a, V).split('\n')] if w in KIND else [f'![চিত্র]({pic}/{a}.png)'] if w == 'IMG' else [l]
     o = ''
     for i, l in enumerate(out):
@@ -165,7 +188,7 @@ def rich(s, V, pic):
 
 def load(paths, chapter, subject='PHY'):
     """-> (cq {n:(topic, body, [(q,a)×4])}, sq {n:(topic, q, a)}, mcq {n:(topic, q, options, index, explanation)}, reused [(n, part, question, id, answer)])"""
-    B = {q['id']: q for q in bp.load() if q['id'].startswith(f'SSC-{subject}')}; pic = f'samples/ch{chapter}'; Q, S, M, U = {}, {}, {}, []
+    B = {q['id']: q for q in bp.load() if q['id'].startswith(f'SSC-{subject}')}; pic = f'samples/ch{chapter}'; Q, S, M, U = {}, {}, {}, []; os.environ['CIRCUITS'] = os.path.join(os.path.dirname(paths[0]), 'fig.txt')
     def use(k):
         i = f'SSC-{subject}-' + k.rstrip('কখগঘ'); q = B[i]; return q['answer'] if q['qtype'] == 'short' else J(q['parts'])['কখগঘ'.index(k[-1])]['a']
     for p in paths:
@@ -179,7 +202,7 @@ def load(paths, chapter, subject='PHY'):
             else:
                 body, *P = re.split(r'^([কখগঘ])(\??) ', t, flags=re.M); assert P[0::3] == list('কখগঘ'), (n, P[0::3]); R = []
                 for c, g, x in zip(P[0::3], P[1::3], P[2::3]):
-                    if x[0] == '=': k = x[1:].strip(); a = use(k); U.append((int(n), c, k, a)); R.append((None, a))
+                    if x[0] == '=': k = x[1:].strip(); a = use(k) if k[0] != '#' else Q[int(k[1:-1])][2]['কখগঘ'.index(k[-1])][1]; U.append((int(n), c, k, a)); R.append((None, a))
                     elif g: q, a = x.split('\n', 1); R.append((rich(q, V, pic), rich(a, V, pic)))
                     else: R.append((None, rich(x, V, pic)))
                 assert int(n) not in Q, n; Q[int(n)] = (tp, rich(body, {}, pic), R)
