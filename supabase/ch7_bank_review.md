@@ -290,3 +290,26 @@ These pairs were in the bank before this book and ask the same thing: MCQ-018 / 
 ### Board and school tags added (22 Dec 2026)
 
 82 test-paper questions (MCQ-001, MCQ-008, CQ-001, CQ-002 and CQ-041 to CQ-125) had their board or school printed in the book, but the tag was missing from the bank. They now carry it: 4 board tags (Barishal 2022, Cumilla 2024, Dhaka 2025, Mymensingh 2025) and 78 school or cadet-college names. The book prints these schools without a year. MCQ-001 and MCQ-008 were read from a blurry scan, so check them against the book. Three short questions (SQ-007, SQ-017, SQ-020) still have no tag because the printed tag can't be read.
+
+# 2027 test-paper book
+
+81 new questions (6 MCQs, 15 short questions, 60 CQs) are in `bank_ssc_physics_ch7_2027.sql`, with ids ending in `N001`, `N002` and so on. 73 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+
+## Counted as repeats
+
+- Inside the book: no. 42 is the same as no. 1 (**CQ-N001**) and no. 98 as no. 36 (**CQ-N010**).
+- Book no. 48 is **CQ-T041**. The data of that question is only in its picture, so it was found by comparing the answers.
+- Nine short questions are already part খ of a CQ. No. 1 is **02-SQ-012** and CQ no. 4 is **04-CQ-N023**.
+
+## Kept as new because a number or a part differs
+
+- **CQ-N004** has the data of **CQ-010**, but asks for the period and compares the two times.
+- **CQ-N008** (0.16 s, 20°C) and **CQ-N045** (0.19 s, 30°C).
+- **CQ-N043** asks about 35°C; **CQ-034** asks about 30°C. **CQ-N050** has 140 cm; **CQ-068** has 150 cm.
+
+## Printed mistakes and choices
+
+- **CQ-N040**: the book prints the expansion coefficient of the wire as 16.7 × 10⁻³ K⁻¹. No metal expands that much, so 16.7 × 10⁻⁶ K⁻¹ is used.
+- **CQ-N039 (ঘ)**: the data give 133.64 ms⁻¹ for sound, far below the real speed. The answer compares it with 330 ms⁻¹.
+- **CQ-N053 (ঘ)**: the data give 453.31 ms⁻¹ for sound. The answer uses this value.
+- **CQ-N057 (ঘ)**: at A (4 m) no echo is heard; the answer is for a sound made after the 30 m run (34 m).

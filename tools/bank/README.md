@@ -24,3 +24,5 @@ In the answers, `USE 004` takes the resistances of circuit 004, `SER Rs R1 R2`, 
 ## Transformers (`trafo.py`)
 
 `trafo(loops, loops, left, right, labels...)` draws a transformer in the style of Chapter 12. `row(...)` puts drawings side by side (`box`, `diode` and own drawings fit too) and returns the SVG. The margins grow with the labels, so no label is cut off.
+
+After `build.py`, run `python3 answers.py 7`: it compares the numbers in the answers, so it also finds repeats whose data is only in a picture.

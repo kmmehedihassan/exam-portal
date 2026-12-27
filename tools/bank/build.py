@@ -47,9 +47,10 @@ def merge(b, s, g):
     return b, s
 js = lambda x: json.dumps(x, ensure_ascii=False); q = lambda s: '$q$' + s.replace('$q$', '${q}$') + '$q$'; jq = lambda x: q(js(x)) + '::jsonb'
 TAGS = {}
-for fn in sorted(f for f in glob.glob(R + 'bank_ssc_physics_ch*.sql') if '_2027' not in f):
+for fn in sorted(f for f in glob.glob(R + 'bank_ssc_physics_ch*.sql') if f'_ch{ch}_2027' not in f):
     t = t0 = open(fn, encoding='utf-8').read()
     for i, g in TAG.items():
+        if ('_2027' in fn) != bool(re.search(r'-N\d+$', i)): continue   # a repeat of a question that another chapter's 2027 file added
         a = max(t.find('\n($q$' + i + '$q$'), t.find("\n('" + i + "'")) + 1
         if not a: continue
         e = min(x for x in (t.find("\n($q$SSC-", a), t.find("\n('SSC-", a), t.find('\non conflict', a)) if x > 0); seg = t[a:e]
