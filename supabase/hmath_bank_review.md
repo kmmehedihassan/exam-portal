@@ -382,3 +382,27 @@ Printed pages 17-21 (short questions), 88-96 (CQs) and 98 (MCQ model test).
 - Short question 5 is printed with two sets of letters; it is kept once with both schools.
 - CQ 11 ক: the function is called h, because f is already used in the question.
 - CQ 15 খ and 16 খ: the inverse is one-one because its domain is x >= 0. Our answer says this.
+
+# Chapter 2 from the 2027 test paper book
+
+87 CQs, 53 short questions and 25 MCQs in the book.
+
+- 100 new questions: 50 CQs (N001-N050), 35 short questions (SQ-N001-N035) and 15 MCQs (N001-N015).
+- 65 questions were already in the bank and only got the 2027 tag: 37 CQs, 18 short questions and 10 MCQs. Short question 8 is T039 with y in place of x. CQ 21 is in Chapter 5 (05-CQ-T001).
+- Same school, different question: each one was compared part by part, and is only a repeat when it matches.
+- All answers were worked out again and checked by computer algebra. Three new drawings are our own.
+
+## Changes from the printed text
+
+- CQ 1 খ: the ratio is printed as 1 : 2. The right ratio is 1 : 4, as in the book's own working.
+- CQ 40 and 63: the printed codomain does not fit the function. The codomain is now R, so the function is one-one but not onto.
+- CQ 57 গ: the condition 6yz + 3zx + 2xy ≠ 0 is added, because without it the result is not always true.
+- CQ 87: 8y² is printed; it is 8y³.
+- MCQ 4: the key counts "the degree of the quotient is 2" as right. The degree is 1, so the statement now says 1.
+- MCQ 20: 4x³ is printed; it is 4x².
+
+## Please check
+
+- CQ 13 prints the constant -3 and CQ 19 prints f⁻¹(2). The bank has -4 and f⁻¹(-2) for the same board questions (T006, T095). They are treated as misprints in this book.
+- Short question 53 asks for both A and B; T068 asks for less, so it is only tagged.
+- Short question 9: the board name is small in the scan and reads as Mymensingh.
