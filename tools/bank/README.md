@@ -29,4 +29,4 @@ After `build.py`, run `python3 answers.py 7`: it compares the numbers in the ans
 
 ## Higher Math (`hm.py`, `hm_years.py`)
 
-`python3 hm.py 1` builds `supabase/bank_ssc_hmath_ch1_2027.sql` from `work/hm1/`: `new.txt` (new questions), `tags.txt` (repeats) and `count.txt` (how many questions the book has). It stops if a question of the book is undecided or decided twice, and shows any old question that changed. Then `python3 hm_years.py` writes `add_hmath_school_years.sql` again.
+`python3 hm.py 1` builds `supabase/bank_ssc_hmath_ch1_2027.sql` from `work/hm1/`: `new.txt` (new questions), `tags.txt` (repeats) and `count.txt` (how many questions the book has). It stops if a question of the book is undecided or decided twice, and shows any old question that changed. Then `python3 hm_years.py` writes `add_hmath_school_years.sql` again. The working files of the other chapters are not needed: their 2026 schools are read back from the published file.
