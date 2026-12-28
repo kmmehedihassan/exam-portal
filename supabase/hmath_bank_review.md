@@ -465,3 +465,23 @@ Printed pages 33-36 (short questions), 192-196 (CQs) and 198 (MCQ model test): 8
 - MCQ 19: the condition x ≠ y is added, because without it x + y can also be 0 or 26.
 - MCQ 7-8, 17-18 and 24-25 shared one stimulus and now stand alone.
 - Conditions that the working needs are added: x, y > 0 in short questions 29 and 31; a > 0 and a ≠ 3 (or 2) in 16-18; rational coefficients in 4 and 7 and in MCQ 6; x > 0, x ≠ 1 in MCQ 16.
+
+# Chapter 6 from the 2027 test paper book
+
+Printed pages 37-38 (short questions), 200 (CQ) and 201 (MCQ model test): 1 CQ, 15 short questions and 25 MCQs in the book.
+
+- 26 new questions: 15 short questions (SQ-N001-N015) and 11 MCQs (N001-N011). They are the first short questions of this chapter.
+- 15 questions were already in the bank and only got the 2027 tag: CQ 1 (T001) and MCQ 1-5, 7-9, 12-14 and 19-21. MCQ 5 is T008 with other letters.
+- Short questions 3 and 10 look alike, but one has > and the other ≥, so both are kept. The same goes for MCQ 6 and short question 9 (x/3 + 4 and x/3 + 2).
+- Six new drawings are our own: four number lines and two graphs.
+
+## Changes from the printed text
+
+- Short question 15: the book draws the line y = 3 unbroken. Ours is broken, because the line is not part of y < 3.
+- Short question 14: the test point is (2, 0), because the line goes through the origin.
+- MCQ 10-11 and 17-18 shared one stimulus and now stand alone.
+- MCQ 18: option গ is printed as -3 > x and is written x < -3.
+
+## Please check
+
+- Short question 11: the answer 5 < x < 16 takes the length as greater than the width, as in the book.
