@@ -571,3 +571,16 @@ Changed or read differently from the print:
 - CQ 32: the side BC is missing in the list of midpoints and was added.
 - CQ 52 (ka): medians 9, 12 and 15 are not possible in a right triangle. The question gives the sum of their squares instead, the answer stays 10√3.
 - CQ 69: A(0, 1) is a misprint. The book's own solution uses A(0, -1), and only that makes ABCD a rectangle.
+
+# Chapter 13 from the 2027 test paper book
+
+28 CQs, 40 short questions and 25 MCQs in the book: 17 CQs, 40 short questions and 8 MCQs are new, 27 bank questions got a new board, school or set tag. The CQ and short questions on the model test page repeat the book's own questions.
+
+Changed or read differently from the print:
+- CQ 12: AB is the hypotenuse in the scenario, but (ka) has angle B = 90°. (ka) is asked about a separate right triangle.
+- CQ 13 (ka): medians 9, 12 and 15 are not possible in a right triangle. The question gives the sum of their squares instead, the answer stays 10√3.
+- CQ 14 (kha): the volumes give 15.36, so 15 whole cylinders can be made.
+- CQ 23 (ga): "tetrahedron" is taken as a regular tetrahedron.
+- CQ 26 (ka) and SQ 3: the volume 1232 comes from π = 22/7. With the exact π the slant height is 25.00 (nearly), so the answer is still 25.
+- SQ 21: the pyramid is taken as a regular one, otherwise the height is not fixed.
+- SQ 32, SQ 36: a hemisphere's height is its radius, so h = r for all the solids.
