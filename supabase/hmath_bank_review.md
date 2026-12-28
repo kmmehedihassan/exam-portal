@@ -485,3 +485,25 @@ Printed pages 37-38 (short questions), 200 (CQ) and 201 (MCQ model test): 1 CQ, 
 ## Please check
 
 - Short question 11: the answer 5 < x < 16 takes the length as greater than the width, as in the book.
+
+# Chapter 7 from the 2027 test paper book
+
+Printed pages 39-42 (short questions), 203-225 (CQs) and 227 (MCQ model test): 37 CQs, 29 short questions and 25 MCQs in the book. The model test on page 226 only repeats questions of the chapter.
+
+- 52 new questions: 20 CQs (N001-N020), 19 short questions (N001-N019) and 13 MCQs (N001-N013).
+- 39 questions were already in the bank and only got the 2027 tag: 17 CQs, 10 short questions and 12 MCQs. CQ 14 is in Chapter 10 (T017) and CQ 15 is in Chapter 9 (T019). CQ 9 and CQ 36 are the same question (T006).
+- MCQ 19 and 25 are T036 and T050: same question and answer, one or more wrong options differ. Ours are kept.
+- Short question 6 asks the 120th term and T011 asks the 100th, so both are kept.
+- Two new drawings are our own: a circle graph and a rectangle.
+
+## Changes from the printed text
+
+- CQ 24 (a): the book prints the coefficient 270 but solves with 720. We use 720, which gives x = ±6.
+- CQ 32: the book prints the codomain R - {1/3}. The function takes the value 1/3, so it must be R - {-1/3}. With that the function is one-one and onto; the book says not onto.
+- CQ 4: the second series is printed as (iii) and is written (ii).
+- CQ 28: k = 3 and k = -3 are given as two separate answers, each with its own m and n.
+- MCQ 22-23 shared one stimulus and now stand alone.
+
+## School years
+
+A school that came only with a 2027 tag also got the year of the older book (39 schools in Chapters 2, 3, 4 and 9). `tools/bank/hm_years.py` now gives it 2026 alone, and `add_hmath_school_years.sql` is corrected.

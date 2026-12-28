@@ -10,7 +10,7 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-07-MCQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 1, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 1, $q$mcq$q$, 
   $q$$2 + 0.2 + 0.02 + \cdots$ ধারাটির অসীমতক সমষ্টি কত?$q$, 
   $q$["$\\frac{9}{20}$", "$\\frac{20}{11}$", "$\\frac{111}{50}$", "$\\frac{20}{9}$"]$q$::jsonb, 3, $q$$a = 2$, $r = \frac{0.2}{2} = 0.1$
 
@@ -25,7 +25,7 @@ $S_∞ = \frac{a}{1 - r} = \frac{2}{0.9} = \frac{20}{9}$$q$, $q$$q$, $q$[]$q$::j
 ($q$SSC-HM-07-MCQ-T003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$কোনো গুণোত্তর ধারার ১ম পদ 5 এবং সাধারণ অনুপাত $-\frac{1}{3}$। ধারাটির অসীমতক সমষ্টি কত?$q$, 
   $q$["$\\frac{15}{2}$", "$\\frac{20}{3}$", "$\\frac{16}{3}$", "$\\frac{15}{4}$"]$q$::jsonb, 3, $q$$S_∞ = \frac{a}{1 - r} = \frac{5}{1 + \frac{1}{3}} = 5 × \frac{3}{4} = \frac{15}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 4, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$একটি অনুক্রমের $n$-তম পদ $U_n = \frac{1}{n + 1}$ এবং $n$ এর মান যথেষ্ট বড় হলে, $U_n$ এর প্রান্তীয় মান কত?$q$, 
   $q$["$0$", "$1$", "অসীম", "অসংজ্ঞায়িত"]$q$::jsonb, 0, $q$$n$ যত বড় হয়, $\frac{1}{n + 1}$ তত ছোট হয়ে শূন্যের কাছে যায়। যেমন $n = 999$ হলে $U_n = 0.001$।
 
@@ -62,7 +62,7 @@ $S_∞ = \frac{3}{1 + \frac{1}{\sqrt{2}}} = \frac{3\sqrt{2}}{\sqrt{2} + 1}$$q$, 
   $q$["$5$", "$4$", "$\\frac{10}{3}$", "$\\frac{1}{5}$"]$q$::jsonb, 0, $q$$a = 4$, $r = \frac{1}{5}$
 
 $S_∞ = \frac{4}{1 - \frac{1}{5}} = 4 × \frac{5}{4} = 5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$কোনো একটি অনুক্রমের $n$ তম পদ $u_n = 1 - (-1)^n$ হলে এর
 
 i. 8 তম পদ 0
@@ -90,7 +90,7 @@ iii. 16টি পদের যোগফল 32
 
 (ii) $A = \left(1 + \frac{x}{5}\right)^n$ একটি দ্বিপদী রাশি।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$x = \\frac{1}{3}$ হলে (i) নং ধারার সপ্তম পদ নির্ণয় কর।", "a": "$3x + 1 = 3 × \\frac{1}{3} + 1 = 2$\n\nসপ্তম পদ $= (3x + 1)^{-7} = 2^{-7} = \\frac{1}{128}$", "marks": 2}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে (i) নং ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "$a = r = \\frac{1}{3x + 1}$\n\nসমষ্টি থাকবে যদি $\\left|\\frac{1}{3x + 1}\\right| < 1$, অর্থাৎ $|3x + 1| > 1$\n\n$3x + 1 > 1$ হলে $x > 0$\n$3x + 1 < -1$ হলে $x < -\\frac{2}{3}$\n\n$S_∞ = \\frac{\\frac{1}{3x + 1}}{1 - \\frac{1}{3x + 1}} = \\frac{1}{3x + 1 - 1} = \\frac{1}{3x}$\n\n**উত্তর:** $x > 0$ অথবা $x < -\\frac{2}{3}$; সমষ্টি $\\frac{1}{3x}$", "marks": 4}, {"q": "$A$ এর বিস্তৃতির ৫ম পদের সহগ ৬ষ্ঠ পদের সহগের পাঁচগুণ হলে $n$ এর মান নির্ণয় কর।", "a": "৫ম পদের সহগ $= {}^nC_4 \\cdot \\frac{1}{5^4}$\n৬ষ্ঠ পদের সহগ $= {}^nC_5 \\cdot \\frac{1}{5^5}$\n\n${}^nC_4 \\cdot \\frac{1}{5^4} = 5 × {}^nC_5 \\cdot \\frac{1}{5^5}$\nবা, ${}^nC_4 = {}^nC_5$\nবা, $\\frac{n!}{4!(n-4)!} = \\frac{n!}{5!(n-5)!}$\nবা, $5 = n - 4$\nবা, $n = 9$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T002$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2002, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T002$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2002, $q$cq$q$, 
   $q$(i) $1 + (3x + 2)^{-1} + (3x + 2)^{-2} + (3x + 2)^{-3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা।
 
 (ii) $6 + 66 + 666 + \cdots$$q$, 
@@ -100,10 +100,10 @@ iii. 16টি পদের যোগফল 32
 
 (ii) $\left(x + \frac{k}{x}\right)^7$ এর বিস্তৃতিতে $k^5$ এর সহগ 567।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "যদি $y = 2$ হয় তাহলে ধারাটির সাধারণ অনুপাত নির্ণয় কর।", "a": "সাধারণ অনুপাত $r = \\frac{(1 + y)^{-1}}{1} = \\frac{1}{1 + y}$\n\n$y = 2$ হলে, $r = \\frac{1}{3}$", "marks": 2}, {"q": "$x$ এর মান নির্ণয় কর।", "a": "$k^5$ যুক্ত পদ $= {}^7C_5\\, x^2\\left(\\frac{k}{x}\\right)^5 = 21 × \\frac{k^5}{x^3}$\n\n$\\frac{21}{x^3} = 567$\nবা, $x^3 = \\frac{21}{567} = \\frac{1}{27}$\n\n∴ $x = \\frac{1}{3}$", "marks": 4}, {"q": "$y$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "$a = 1$, $r = \\frac{1}{1 + y}$\n\nসমষ্টি থাকবে যদি $\\left|\\frac{1}{1 + y}\\right| < 1$, অর্থাৎ $|1 + y| > 1$\n\n$1 + y > 1$ হলে $y > 0$\n$1 + y < -1$ হলে $y < -2$\n\n$S_∞ = \\frac{1}{1 - \\frac{1}{1 + y}} = \\frac{1 + y}{y}$\n\n**উত্তর:** $y > 0$ অথবা $y < -2$; সমষ্টি $\\frac{1 + y}{y}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2004, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2004, $q$cq$q$, 
   $q$$\frac{1}{8x + 1} + \frac{1}{(8x + 1)^2} + \frac{1}{(8x + 1)^3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা এবং $R = (2 + y)^{\frac{1}{3}} + (2 - y)^{\frac{1}{3}}$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "সমাধান কর: $2 \\cdot 8^p = 4^{p+4}$", "a": "$2 \\cdot 2^{3p} = 2^{2(p+4)}$\nবা, $3p + 1 = 2p + 8$\nবা, $p = 7$", "marks": 2}, {"q": "$x$ এর উপর প্রয়োজনীয় শর্তসহ ধারাটির অসীমতক সমষ্টি নির্ণয় কর।", "a": "$a = r = \\frac{1}{8x + 1}$\n\nসমষ্টি থাকবে যদি $\\left|\\frac{1}{8x + 1}\\right| < 1$, অর্থাৎ $|8x + 1| > 1$\n\n$8x + 1 > 1$ হলে $x > 0$\n$8x + 1 < -1$ হলে $x < -\\frac{1}{4}$\n\n$S_∞ = \\frac{\\frac{1}{8x + 1}}{1 - \\frac{1}{8x + 1}} = \\frac{1}{8x}$\n\n**উত্তর:** $x > 0$ অথবা $x < -\\frac{1}{4}$; সমষ্টি $\\frac{1}{8x}$", "marks": 4}, {"q": "$R = 2^{\\frac{2}{3}}$ হলে, সমীকরণটির সমাধান নির্ণয় কর।", "a": "$(2 + y)^{\\frac{1}{3}} + (2 - y)^{\\frac{1}{3}} = 2^{\\frac{2}{3}}$\n\nউভয়পক্ষকে ঘন করে,\n$(2 + y) + (2 - y) + 3(2 + y)^{\\frac{1}{3}}(2 - y)^{\\frac{1}{3}} \\cdot 2^{\\frac{2}{3}} = 2^2$\nবা, $4 + 3 \\cdot 2^{\\frac{2}{3}}(4 - y^2)^{\\frac{1}{3}} = 4$\nবা, $(4 - y^2)^{\\frac{1}{3}} = 0$\nবা, $y^2 = 4$\n\n∴ $y = ±2$\n\nযাচাই: $y = 2$ হলে $4^{\\frac{1}{3}} + 0 = 2^{\\frac{2}{3}}$, ঠিক।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T005$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2005, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T005$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2005, $q$cq$q$, 
   $q$$P = 6 + 66 + 666 + \cdots$ এবং $Q = (x + 2)(x^2 + 2x - 3)$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "যদি $(\\sqrt{5})^{x-5} = (\\sqrt[5]{5})^{2x-5}$ হয়, তবে $x$ এর মান নির্ণয় কর।", "a": "$5^{\\frac{x-5}{2}} = 5^{\\frac{2x-5}{5}}$\nবা, $\\frac{x - 5}{2} = \\frac{2x - 5}{5}$\nবা, $5x - 25 = 4x - 10$\n\n∴ $x = 15$", "marks": 2}, {"q": "$P$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "$S_n = \\frac{6}{9}(9 + 99 + 999 + \\cdots)$ ($n$ পদ)\n$= \\frac{2}{3}\\{(10 + 10^2 + \\cdots + 10^n) - n\\}$\n$= \\frac{2}{3}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n\n∴ $S_n = \\frac{20}{27}(10^n - 1) - \\frac{2n}{3}$\n\nযাচাই: $n = 2$ হলে $\\frac{20}{27} × 99 - \\frac{4}{3} = \\frac{220}{3} - \\frac{4}{3} = 72 = 6 + 66$", "marks": 4}, {"q": "$\\frac{3x^3}{Q}$ কে আংশিক ভগ্নাংশে প্রকাশ কর।", "a": "$Q = (x + 2)(x + 3)(x - 1)$\n\nলব ও হরের মাত্রা সমান, ভাগফল 3। ধরি,\n$\\frac{3x^3}{(x+2)(x+3)(x-1)} = 3 + \\frac{A}{x+2} + \\frac{B}{x+3} + \\frac{C}{x-1}$\n\n$3x^3 = 3(x+2)(x+3)(x-1) + A(x+3)(x-1) + B(x+2)(x-1) + C(x+2)(x+3)$\n\n$x = -2$: $-24 = -3A$, $A = 8$\n$x = -3$: $-81 = 4B$, $B = -\\frac{81}{4}$\n$x = 1$: $3 = 12C$, $C = \\frac{1}{4}$\n\n∴ $\\frac{3x^3}{Q} = 3 + \\frac{8}{x + 2} - \\frac{81}{4(x + 3)} + \\frac{1}{4(x - 1)}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-07-MCQ-T014$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
@@ -117,7 +117,7 @@ iii. 16টি পদের যোগফল 32
 ($q$SSC-HM-07-MCQ-T015$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$কোনো অনুক্রমের $n$-তম পদ $1 - (-1)^n$ হলে, এর ১৯-তম পদ কত?$q$, 
   $q$["$2$", "$1$", "$0$", "$-1$"]$q$::jsonb, 0, $q$$n = 19$ বসিয়ে, ১৯-তম পদ $= 1 - (-1)^{19} = 1 - (-1) = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T016$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 16, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T016$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$$2 - 2 + 2 - 2 + \cdots$ ধারাটির প্রথম $(2n + 1)$ সংখ্যক পদের সমষ্টি কত?$q$, 
   $q$["$3$", "$2$", "$1$", "$-2$"]$q$::jsonb, 1, $q$$2n + 1$ একটি বিজোড় সংখ্যা।
 
@@ -139,7 +139,7 @@ $n$ বিজোড় হলে শেষে একটি $1$ বাকি থ�
 হর: $3, 3^2, 3^3, 3^4, \cdots$, অর্থাৎ $3^n$
 
 ∴ সাধারণ পদ $= \frac{2n - 1}{3^n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T019$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T019$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$$\frac{1}{3}, \frac{2}{3^2}, \frac{1}{3^2}, \frac{4}{3^4}, \cdots$ অনুক্রমটির সাধারণ পদ কোনটি?$q$, 
   $q$["$\\frac{n + 1}{3^n}$", "$\\frac{n}{3^n}$", "$\\frac{n + 1}{3^{n - 1}}$", "$\\frac{n}{3^{n - 1}}$"]$q$::jsonb, 1, $q$৩য় পদ $\frac{1}{3^2} = \frac{3}{3^3}$
 
@@ -236,7 +236,7 @@ $n = 2$ হলে $(-1)^1 × 3 = -3$
 ($q$SSC-HM-07-MCQ-T035$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$$\frac{4}{5^7} - \frac{2}{5^6} + \frac{1}{5^5} - \cdots$ ধারাটির সাধারণ অনুপাত কত?$q$, 
   $q$["$-\\frac{5}{2}$", "$-\\frac{2}{5}$", "$\\frac{2}{5}$", "$\\frac{5}{2}$"]$q$::jsonb, 0, $q$সাধারণ অনুপাত $= -\frac{2}{5^6} ÷ \frac{4}{5^7} = -\frac{2}{5^6} × \frac{5^7}{4} = -\frac{5}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T036$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T036$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$সাধারণ অনুপাত কোনটি হলে একটি অসীম গুণোত্তর ধারার অসীমতক সমষ্টি থাকবে?$q$, 
   $q$["$-2$", "$1$", "$-0.5$", "$1.5$"]$q$::jsonb, 2, $q$অসীমতক সমষ্টি থাকবে যদি $|r| < 1$ হয়।
 
@@ -294,13 +294,13 @@ $|-2| = 2$, $|1| = 1$, $|-0.5| = 0.5$, $|1.5| = 1.5$
 
 বা, $1 - r = \frac{2\sqrt{3} - 1}{2\sqrt{3}} = 1 - \frac{1}{2\sqrt{3}}$
 ∴ $r = \frac{1}{2\sqrt{3}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T046$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T046$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$একটি গুণোত্তর ধারার প্রথম পদ $\frac{1}{4}$ এবং অসীমতক সমষ্টি $\frac{2}{5}$ হলে, সাধারণ অনুপাত কত?$q$, 
   $q$["$\\frac{1}{5}$", "$\\frac{1}{4}$", "$\\frac{3}{8}$", "$\\frac{2}{3}$"]$q$::jsonb, 2, $q$$S_∞ = \frac{a}{1 - r}$, তাই $1 - r = \frac{a}{S_∞}$
 
 বা, $1 - r = \frac{1}{4} ÷ \frac{2}{5} = \frac{5}{8}$
 ∴ $r = 1 - \frac{5}{8} = \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T047$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T047$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$একটি গুণোত্তর ধারার প্রথম পদ $\frac{1}{3}$ এবং অসীমতক সমষ্টি $\frac{5}{6}$ হলে, সাধারণ অনুপাত কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{3}{5}$", "$\\frac{5}{6}$", "$\\frac{5}{3}$"]$q$::jsonb, 1, $q$$S_∞ = \frac{a}{1 - r}$, তাই $1 - r = \frac{a}{S_∞}$
 
@@ -317,7 +317,7 @@ $|-2| = 2$, $|1| = 1$, $|-0.5| = 0.5$, $|1.5| = 1.5$
 $= \frac{1}{2(x + 1)}\left(1 - \frac{1}{2x + 3}\right)$
 $= \frac{1}{2(x + 1)} × \frac{2x + 2}{2x + 3}$
 $= \frac{1}{2x + 3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T050$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T050$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$$1.\dot{2}$ এর মূলদীয় ভগ্নাংশ কোনটি?$q$, 
   $q$["$\\frac{11}{9}$", "$\\frac{4}{3}$", "$1\\frac{4}{9}$", "$1\\frac{1}{9}$"]$q$::jsonb, 0, $q$$1.\dot{2} = 1.222\cdots$
 $= 1 + (0.2 + 0.02 + 0.002 + \cdots)$
@@ -502,7 +502,7 @@ $|r| > 1$
   $q$["$-\\frac{3}{2}$", "$-\\frac{2}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{2}$"]$q$::jsonb, 1, $q$এখানে, $a = -1$ এবং $r = -\frac{1}{2}$, যেখানে $|r| < 1$
 
 ∴ $S_∞ = \frac{a}{1 - r} = \frac{-1}{1 + \frac{1}{2}} = -\frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T069$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T069$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$$\frac{1}{2}, \frac{1}{10}, \frac{1}{30}, \cdots$ একটি অনুক্রম। অনুক্রমটির সাধারণ পদ কোনটি?$q$, 
   $q$["$\\frac{1}{n^2(n + 1)}$", "$\\frac{1}{n(n^2 + 1)}$", "$\\frac{1}{n^3(n + 1)}$", "$\\frac{1}{n(n^3 + 1)}$"]$q$::jsonb, 1, $q$হরগুলো লক্ষ করি:
 $2 = 1 × (1^2 + 1)$
@@ -510,7 +510,7 @@ $10 = 2 × (2^2 + 1)$
 $30 = 3 × (3^2 + 1)$
 
 ∴ সাধারণ পদ $= \frac{1}{n(n^2 + 1)}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T070$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T070$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$$\frac{1}{2}, \frac{1}{10}, \frac{1}{30}, \cdots$ একটি অনুক্রম। অনুক্রমটির ১০ম পদ কত?$q$, 
   $q$["$\\frac{1}{1010}$", "$\\frac{1}{1100}$", "$\\frac{1}{11000}$", "$\\frac{1}{10010}$"]$q$::jsonb, 0, $q$সাধারণ পদ $= \frac{1}{n(n^2 + 1)}$
 
@@ -602,7 +602,7 @@ $n$-তম বিজোড় সংখ্যা $= 2n - 1$
 হর: $5, 11, 17, \cdots$, অর্থাৎ $5 + 6(n - 1) = 6n - 1$
 
 ∴ সাধারণ পদ $= \frac{5n - 3}{6n - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-T084$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 84, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-T084$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$$U_n = \frac{1}{n}$ এবং $U_n < \frac{1}{5^{-3}}$ হলে, $n$ এর মান কোনটি?$q$, 
   $q$["$n < \\frac{1}{125}$", "$n > \\frac{1}{125}$", "$n > 5^3$", "$n < 5^3$"]$q$::jsonb, 1, $q$$\frac{1}{5^{-3}} = 5^3 = 125$
 
@@ -810,14 +810,14 @@ ii সঠিক নয়; যেমন, $x = -2.5$ হলে $r = -2$ এবং
   $q$[]$q$::jsonb, null, $q$$q$, $q$এটি একটি গুণোত্তর অনুক্রম, যেখানে $a = 1$ এবং $r = \frac{2}{3}$
 
 ∴ ৯ম পদ $= ar^8 = \left(\frac{2}{3}\right)^8 = \frac{256}{6561}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "ঢাকা কলেজিয়েট স্কুল"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1003, $q$short$q$, 
+($q$SSC-HM-07-SQ-T003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1003, $q$short$q$, 
   $q$$0, 5, 0, 5, \cdots$ অনুক্রমটির $r$-তম পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বিজোড়তম পদ $0$ এবং জোড়তম পদ $5$।
 
 $1 + (-1)^r$ এর মান বিজোড় $r$ এর জন্য $0$ এবং জোড় $r$ এর জন্য $2$।
 
 ∴ $r$-তম পদ $= \frac{5\{1 + (-1)^r\}}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1004, $q$short$q$, 
+($q$SSC-HM-07-SQ-T004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1004, $q$short$q$, 
   $q$$\frac{1}{3}, -\frac{3}{4}, 1, -\frac{7}{6}, \cdots$ অনুক্রমটির সাধারণ পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$তৃতীয় পদ $1 = \frac{5}{5}$, তাই অনুক্রমটি: $\frac{1}{3}, -\frac{3}{4}, \frac{5}{5}, -\frac{7}{6}, \cdots$
 
@@ -825,7 +825,7 @@ $1 + (-1)^r$ এর মান বিজোড় $r$ এর জন্য $0$ এ
 হর: $3, 4, 5, 6, \cdots$, অর্থাৎ $n + 2$
 চিহ্ন: বিজোড়তম পদ ধনাত্মক, জোড়তম পদ ঋণাত্মক, অর্থাৎ $(-1)^{n + 1}$
 
-∴ সাধারণ পদ $= (-1)^{n + 1}\frac{2n - 1}{n + 2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
+∴ সাধারণ পদ $= (-1)^{n + 1}\frac{2n - 1}{n + 2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T005$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1005, $q$short$q$, 
   $q$$\frac{2}{5}, \frac{3}{10}, \frac{4}{15}, \cdots$ অনুক্রমটির $n$-তম পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$লব: $2, 3, 4, \cdots$, অর্থাৎ $n + 1$
@@ -849,18 +849,18 @@ $10 = 1 + 2 + 3 + 4$
 তাই অনুক্রমটি: $\frac{1}{3}, \frac{2}{3^2}, \frac{3}{3^3}, \frac{4}{3^4}, \cdots$
 
 ∴ সাধারণ পদ $= \frac{n}{3^n}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T008$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1008, $q$short$q$, 
+($q$SSC-HM-07-SQ-T008$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1008, $q$short$q$, 
   $q$কোনো অনুক্রমের $n$-তম পদ $u_n = \frac{(-1)^n}{2n - 1}$ হলে, $u_5 + u_6$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$u_5 = \frac{(-1)^5}{2 × 5 - 1} = -\frac{1}{9}$
 $u_6 = \frac{(-1)^6}{2 × 6 - 1} = \frac{1}{11}$
 
-∴ $u_5 + u_6 = -\frac{1}{9} + \frac{1}{11} = \frac{-11 + 9}{99} = -\frac{2}{99}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $u_5 + u_6 = -\frac{1}{9} + \frac{1}{11} = \frac{-11 + 9}{99} = -\frac{2}{99}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T009$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1009, $q$short$q$, 
   $q$$1, \frac{2}{3}, \frac{4}{9}, \frac{8}{27}, \cdots$ অনুক্রমটির সাধারণ পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এটি একটি গুণোত্তর অনুক্রম, যেখানে $a = 1$ এবং $r = \frac{2}{3}$
 
 ∴ সাধারণ পদ $= ar^{n - 1} = \left(\frac{2}{3}\right)^{n - 1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1010, $q$short$q$, 
+($q$SSC-HM-07-SQ-T010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1010, $q$short$q$, 
   $q$$1, 3, 7, 15, 31, \cdots$ অনুক্রমটির ১২-তম পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$1 = 2^1 - 1$
 $3 = 2^2 - 1$
@@ -869,7 +869,7 @@ $15 = 2^4 - 1$
 
 ∴ সাধারণ পদ $= 2^n - 1$
 
-১২-তম পদ $= 2^{12} - 1 = 4096 - 1 = 4095$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরউড ইন্টারন্যাশনাল (প্রা.) স্কুল এন্ড কলেজ, বগুড়া"]$q$::jsonb),
+১২-তম পদ $= 2^{12} - 1 = 4096 - 1 = 4095$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরউড ইন্টারন্যাশনাল (প্রা.) স্কুল এন্ড কলেজ, বগুড়া", "চট্টগ্রাম সিটি কর্পোরেশন আন্তঃ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1011, $q$short$q$, 
   $q$$2, 6, 12, 20, \cdots$ অনুক্রমটির সাধারণ পদ ও ১০০-তম পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$2 = 1 × 2$
@@ -885,12 +885,12 @@ $20 = 4 × 5$
   $q$[]$q$::jsonb, null, $q$$q$, $q$এটি একটি গুণোত্তর অনুক্রম, যেখানে $a = 1$ এবং $r = \frac{2}{3}$
 
 ∴ ৮ম পদ $= ar^7 = \left(\frac{2}{3}\right)^7 = \frac{128}{2187}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বর্ডার গার্ড পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T013$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1013, $q$short$q$, 
+($q$SSC-HM-07-SQ-T013$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1013, $q$short$q$, 
   $q$$\frac{1}{2}, \frac{2}{3}, \frac{3}{4}, \frac{4}{5}, \cdots$ অনুক্রমটির সাধারণ পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$লব: $1, 2, 3, 4, \cdots$, অর্থাৎ $n$
 প্রতিটি হর লবের চেয়ে $1$ বেশি, অর্থাৎ $n + 1$
 
-∴ সাধারণ পদ $= \frac{n}{n + 1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
+∴ সাধারণ পদ $= \frac{n}{n + 1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল", "চট্টগ্রাম কলেজিয়েট স্কুল"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T014$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1014, $q$short$q$, 
   $q$অনুক্রম ও ধারার সংজ্ঞা দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**অনুক্রম:** কতকগুলো রাশি নির্দিষ্ট নিয়মে একটির পর একটি সাজানো থাকলে তাকে অনুক্রম বলে। যেমন: $2, 4, 6, 8, \cdots$
@@ -910,7 +910,7 @@ $= \frac{n(n + 1)}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সে�
 বিজোড়তম পদ ধনাত্মক এবং জোড়তম পদ ঋণাত্মক, তাই চিহ্নের গুণনীয়ক $(-1)^{n + 1}$
 
 ∴ সাধারণ পদ $= (-1)^{n + 1}\frac{n}{n + 1}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ", "ইস্পাহানি পাবলিক স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T017$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1017, $q$short$q$, 
+($q$SSC-HM-07-SQ-T017$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1017, $q$short$q$, 
   $q$$24 + x + 600 + \cdots$ একটি গুণোত্তর ধারা হলে, $x$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$গুণোত্তর ধারায় পাশাপাশি দুটি পদের অনুপাত সমান।
 
@@ -918,7 +918,7 @@ $= \frac{n(n + 1)}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সে�
 বা, $x^2 = 24 × 600 = 14400$
 ∴ $x = ±120$
 
-$x = 120$ হলে সাধারণ অনুপাত $5$ এবং $x = -120$ হলে সাধারণ অনুপাত $-5$। ধারাটির সব পদ ধনাত্মক হলে $x = 120$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
+$x = 120$ হলে সাধারণ অনুপাত $5$ এবং $x = -120$ হলে সাধারণ অনুপাত $-5$। ধারাটির সব পদ ধনাত্মক হলে $x = 120$।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T018$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1018, $q$short$q$, 
   $q$একটি সমান্তর ধারার প্রথম পদ $4$ এবং সাধারণ অন্তর $7$ হলে, ধারাটি নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$প্রথম পদ $= 4$
@@ -1048,13 +1048,13 @@ $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 
 ∴ $S_∞ = \frac{a}{1 - r} = \frac{5}{1 - \frac{2}{3}} = 5 × 3 = 15$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-SQ-T034$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1034, $q$short$q$, 
+($q$SSC-HM-07-SQ-T034$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1034, $q$short$q$, 
   $q$$0.1 + 0.01 + 0.001 + \cdots$ ধারাটির অসীমতক সমষ্টি নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধারাটির প্রথম পদ, $a = 0.1$ এবং সাধারণ অনুপাত, $r = 0.1$
 
 $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 
-∴ $S_∞ = \frac{a}{1 - r} = \frac{0.1}{1 - 0.1} = \frac{0.1}{0.9} = \frac{1}{9}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $S_∞ = \frac{a}{1 - r} = \frac{0.1}{1 - 0.1} = \frac{0.1}{0.9} = \frac{1}{9}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T035$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1035, $q$short$q$, 
   $q$$x$ এর উপর কী শর্ত আরোপ করলে $(5x - 3)^{-1} + (5x - 3)^{-2} + (5x - 3)^{-3} + \cdots$ ধারাটির অসীমতক সমষ্টি থাকবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধারাটির প্রথম পদ, $a = \frac{1}{5x - 3}$
@@ -1172,7 +1172,7 @@ $= \frac{32\left(1 - \frac{1}{2^7}\right)}{1 - \frac{1}{2}}$
 $= 64 × \frac{127}{128} = \frac{127}{2} = 63.5$
 
 ∴ শামুকটি মোট $63.5$ মিটার পথ যাবে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-SQ-T046$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1046, $q$short$q$, 
+($q$SSC-HM-07-SQ-T046$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1046, $q$short$q$, 
   $q$$3.0\dot{4}0\dot{3}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$3.0\dot{4}0\dot{3} = 3.0403403403\cdots$
 $= 3 + (0.0403 + 0.0000403 + 0.0000000403 + \cdots)$
@@ -1184,7 +1184,7 @@ $= 3 + (0.0403 + 0.0000403 + 0.0000000403 + \cdots)$
 ∴ অসীমতক সমষ্টি $= \frac{a}{1 - r} = \frac{0.0403}{1 - 0.001} = \frac{0.0403}{0.999}$
 $= \frac{403}{9990}$
 
-∴ $3.0\dot{4}0\dot{3} = 3 + \frac{403}{9990} = \frac{30373}{9990}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
+∴ $3.0\dot{4}0\dot{3} = 3 + \frac{403}{9990} = \frac{30373}{9990}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-07-SQ-T047$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1047, $q$short$q$, 
   $q$$8.0\dot{2}\dot{7}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$8.0\dot{2}\dot{7} = 8.0272727\cdots$
@@ -1263,7 +1263,7 @@ $= 3 + (0.052 + 0.00052 + 0.0000052 + \cdots)$
 $= \frac{52}{990} = \frac{26}{495}$
 
 ∴ $3.0\dot{5}\dot{2} = 3 + \frac{26}{495} = \frac{1511}{495}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T053$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1053, $q$short$q$, 
+($q$SSC-HM-07-SQ-T053$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1053, $q$short$q$, 
   $q$$5.\dot{1}2\dot{3}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$5.\dot{1}2\dot{3} = 5.123123123\cdots$
 $= 5 + (0.123 + 0.000123 + 0.000000123 + \cdots)$
@@ -1275,8 +1275,8 @@ $= 5 + (0.123 + 0.000123 + 0.000000123 + \cdots)$
 ∴ অসীমতক সমষ্টি $= \frac{a}{1 - r} = \frac{0.123}{1 - 0.001} = \frac{0.123}{0.999}$
 $= \frac{123}{999} = \frac{41}{333}$
 
-∴ $5.\dot{1}2\dot{3} = 5 + \frac{41}{333} = \frac{1706}{333}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা"]$q$::jsonb),
-($q$SSC-HM-07-SQ-T054$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1054, $q$short$q$, 
+∴ $5.\dot{1}2\dot{3} = 5 + \frac{41}{333} = \frac{1706}{333}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা", "ফরিদপুর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-07-SQ-T054$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Recurring decimals$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1054, $q$short$q$, 
   $q$$5.0\dot{3}\dot{2}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$5.0\dot{3}\dot{2} = 5.0323232\cdots$
 $= 5 + (0.032 + 0.00032 + 0.0000032 + \cdots)$
@@ -1288,40 +1288,40 @@ $= 5 + (0.032 + 0.00032 + 0.0000032 + \cdots)$
 ∴ অসীমতক সমষ্টি $= \frac{a}{1 - r} = \frac{0.032}{1 - 0.01} = \frac{0.032}{0.99}$
 $= \frac{32}{990} = \frac{16}{495}$
 
-∴ $5.0\dot{3}\dot{2} = 5 + \frac{16}{495} = \frac{2491}{495}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2006, $q$cq$q$, 
+∴ $5.0\dot{3}\dot{2} = 5 + \frac{16}{495} = \frac{2491}{495}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজ, সৈয়দপুর, নীলফামারী"]$q$::jsonb),
+($q$SSC-HM-07-CQ-T006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2006, $q$cq$q$, 
   $q$$A = 4 + 44 + 444 + \cdots$ এবং $S = 2(3x - 5)^{-1} + 4(3x - 5)^{-2} + 8(3x - 5)^{-3} + \cdots$ দুইটি অসীম ধারা।$q$, 
-  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$2x^2 + 7x + 3 = 0$ সমীকরণটির মূলের ধরন ও প্রকৃতি নির্ণয় কর।", "a": "এখানে $a = 2$, $b = 7$, $c = 3$\n\nনিশ্চায়ক $= b^2 - 4ac = 7^2 - 4 × 2 × 3 = 25$\n\n$25 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা।\n\n∴ সমীকরণটির মূল দুটি বাস্তব, অসমান ও মূলদ।", "marks": 2}, {"q": "$A$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 4 + 44 + 444 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 4(1 + 11 + 111 + \\cdots)$\n$= \\frac{4}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{4}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{4}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{4}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে $S$ ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "প্রদত্ত ধারা: $\\frac{2}{3x - 5} + \\frac{4}{(3x - 5)^2} + \\frac{8}{(3x - 5)^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = \\frac{2}{3x - 5}$\nসাধারণ অনুপাত, $r = \\frac{4}{(3x - 5)^2} ÷ \\frac{2}{3x - 5} = \\frac{2}{3x - 5}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{2}{3x - 5}\\right| < 1$\nবা, $|3x - 5| > 2$\n\n**হয়,** $3x - 5 > 2$\nবা, $3x > 7$\n∴ $x > \\frac{7}{3}$\n\n**অথবা,** $3x - 5 < -2$\nবা, $3x < 3$\n∴ $x < 1$\n\n∴ নির্ণেয় শর্ত: $x > \\frac{7}{3}$ অথবা $x < 1$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{2}{3x - 5}}{1 - \\frac{2}{3x - 5}}$\n$= \\frac{2}{3x - 5} × \\frac{3x - 5}{3x - 7}$\n$= \\frac{2}{3x - 7}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{2}{3x - 7}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T007$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2007, $q$cq$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$2x^2 + 7x + 3 = 0$ সমীকরণটির মূলের ধরন ও প্রকৃতি নির্ণয় কর।", "a": "এখানে $a = 2$, $b = 7$, $c = 3$\n\nনিশ্চায়ক $= b^2 - 4ac = 7^2 - 4 × 2 × 3 = 25$\n\n$25 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা।\n\n∴ সমীকরণটির মূল দুটি বাস্তব, অসমান ও মূলদ।", "marks": 2}, {"q": "$A$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 4 + 44 + 444 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 4(1 + 11 + 111 + \\cdots)$\n$= \\frac{4}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{4}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{4}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{4}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে $S$ ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "প্রদত্ত ধারা: $\\frac{2}{3x - 5} + \\frac{4}{(3x - 5)^2} + \\frac{8}{(3x - 5)^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = \\frac{2}{3x - 5}$\nসাধারণ অনুপাত, $r = \\frac{4}{(3x - 5)^2} ÷ \\frac{2}{3x - 5} = \\frac{2}{3x - 5}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{2}{3x - 5}\\right| < 1$\nবা, $|3x - 5| > 2$\n\n**হয়,** $3x - 5 > 2$\nবা, $3x > 7$\n∴ $x > \\frac{7}{3}$\n\n**অথবা,** $3x - 5 < -2$\nবা, $3x < 3$\n∴ $x < 1$\n\n∴ নির্ণেয় শর্ত: $x > \\frac{7}{3}$ অথবা $x < 1$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{2}{3x - 5}}{1 - \\frac{2}{3x - 5}}$\n$= \\frac{2}{3x - 5} × \\frac{3x - 5}{3x - 7}$\n$= \\frac{2}{3x - 7}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{2}{3x - 7}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, পার্বতীপুর, দিনাজপুর"]$q$::jsonb),
+($q$SSC-HM-07-CQ-T007$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2007, $q$cq$q$, 
   $q$(i) $3(1 + 11 + 111 + \cdots)$
 
 (ii) $a + ap + ap^2 + \cdots$ একটি গুণোত্তর ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$7x - 1 + 2x^2 = 0$ সমীকরণের নিশ্চায়ক নির্ণয় কর।", "a": "আদর্শ আকারে, $2x^2 + 7x - 1 = 0$\n\nএখানে $a = 2$, $b = 7$, $c = -1$\n\nনিশ্চায়ক $= b^2 - 4ac = 7^2 - 4 × 2 × (-1) = 57$", "marks": 2}, {"q": "(i) নং ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 3 + 33 + 333 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 3(1 + 11 + 111 + \\cdots)$\n$= \\frac{1}{3}(9 + 99 + 999 + \\cdots)$\n$= \\frac{1}{3}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{1}{3}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{1}{3}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{10}{27}(10^n - 1) - \\frac{n}{3}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{10}{27}(10^n - 1) - \\frac{n}{3}$", "marks": 4}, {"q": "$a = p = \\frac{1}{2x + 3}$ হলে, $x$ এর উপর কী শর্ত আরোপ করলে (ii) নং ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "প্রদত্ত ধারা: $\\frac{1}{2x + 3} + \\frac{1}{(2x + 3)^2} + \\frac{1}{(2x + 3)^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = \\frac{1}{2x + 3}$\nসাধারণ অনুপাত, $r = \\frac{1}{(2x + 3)^2} ÷ \\frac{1}{2x + 3} = \\frac{1}{2x + 3}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{2x + 3}\\right| < 1$\nবা, $|2x + 3| > 1$\n\n**হয়,** $2x + 3 > 1$\nবা, $2x > -2$\n∴ $x > -1$\n\n**অথবা,** $2x + 3 < -1$\nবা, $2x < -4$\n∴ $x < -2$\n\n∴ নির্ণেয় শর্ত: $x > -1$ অথবা $x < -2$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{2x + 3}}{1 - \\frac{1}{2x + 3}}$\n$= \\frac{1}{2x + 3} × \\frac{2x + 3}{2x + 2}$\n$= \\frac{1}{2x + 2}$\n$= \\frac{1}{2(x + 1)}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{2(x + 1)}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T008$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2008, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T008$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2008, $q$cq$q$, 
   $q$(i) একটি অনন্ত গুণোত্তর ধারার প্রথম দুই পদের সমষ্টি $\frac{3}{2}$ এবং অসীমতক সমষ্টি $2$।
 
 (ii) $4 + 44 + 444 + \cdots$ একটি ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "অনন্ত গুণোত্তর ধারার সূত্র ব্যবহার করে $0.\\dot{1}\\dot{2}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।", "a": "$0.\\dot{1}\\dot{2} = 0.121212\\cdots$\n$= 0.12 + 0.0012 + 0.000012 + \\cdots$\n\nএটি একটি অসীম গুণোত্তর ধারা।\nযার প্রথম পদ, $a = 0.12$\nসাধারণ অনুপাত, $r = \\frac{0.0012}{0.12} = 0.01 < 1$\n\n∴ অসীমতক সমষ্টি $= \\frac{a}{1 - r} = \\frac{0.12}{1 - 0.01} = \\frac{0.12}{0.99}$\n$= \\frac{12}{99} = \\frac{4}{33}$\n\n∴ $0.\\dot{1}\\dot{2} = \\frac{4}{33}$", "marks": 2}, {"q": "(i) নং এ বর্ণিত ধারাটির সাধারণ অনুপাত নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম পদ $a$ এবং সাধারণ অনুপাত $r$, যেখানে $|r| < 1$\n\nপ্রথম দুই পদের সমষ্টি, $a + ar = \\frac{3}{2}$\nবা, $a(1 + r) = \\frac{3}{2}$ … (১)\n\nঅসীমতক সমষ্টি, $\\frac{a}{1 - r} = 2$\nবা, $a = 2(1 - r)$ … (২)\n\n(১) এ $a$ এর মান বসিয়ে,\n$2(1 - r)(1 + r) = \\frac{3}{2}$\nবা, $1 - r^2 = \\frac{3}{4}$\nবা, $r^2 = \\frac{1}{4}$\nবা, $r = ±\\frac{1}{2}$\n\nদুটি মানের জন্যই $|r| < 1$\n\n∴ নির্ণেয় সাধারণ অনুপাত $\\frac{1}{2}$ অথবা $-\\frac{1}{2}$", "marks": 4}, {"q": "(ii) নং ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 4 + 44 + 444 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 4(1 + 11 + 111 + \\cdots)$\n$= \\frac{4}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{4}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{4}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{4}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{40}{81}(10^n - 1) - \\frac{4n}{9}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T009$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2009, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T009$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2009, $q$cq$q$, 
   $q$$(3x + 1)^{-1} + (3x + 1)^{-2} + (3x + 1)^{-3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "সমাধান কর: $y^2 + 4y - 3 = 0$", "a": "$y^2 + 4y - 3 = 0$\nবা, $y^2 + 4y + 4 = 3 + 4$\nবা, $(y + 2)^2 = 7$\nবা, $y + 2 = ±\\sqrt{7}$\n\n∴ $y = -2 + \\sqrt{7}$ অথবা $y = -2 - \\sqrt{7}$", "marks": 2}, {"q": "$x = \\frac{2}{3}$ হলে, ধারাটির প্রথম $7$টি পদের সমষ্টি নির্ণয় কর।", "a": "$x = \\frac{2}{3}$ হলে, $3x + 1 = 3 × \\frac{2}{3} + 1 = 3$\n∴ ধারাটি: $\\frac{1}{3} + \\frac{1}{3^2} + \\frac{1}{3^3} + \\cdots$\n\nএখানে, প্রথম পদ, $a = \\frac{1}{3}$\nসাধারণ অনুপাত, $r = \\frac{1}{3}$, যেখানে $|r| < 1$\n\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{7} = \\frac{\\frac{1}{3}\\left\\{1 - \\left(\\frac{1}{3}\\right)^{7}\\right\\}}{1 - \\frac{1}{3}}$\n$= \\frac{1}{3} × \\frac{3}{2}\\left(1 - \\frac{1}{3^{7}}\\right)$\n$= \\frac{1}{2}\\left(1 - \\frac{1}{3^{7}}\\right)$\n$= \\frac{1}{2} × \\frac{2186}{2187}$\n$= \\frac{1093}{2187}$\n\n∴ প্রথম $7$টি পদের সমষ্টি $\\frac{1093}{2187}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = \\frac{1}{3x + 1}$\nসাধারণ অনুপাত, $r = \\frac{1}{(3x + 1)^2} ÷ \\frac{1}{3x + 1} = \\frac{1}{3x + 1}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{3x + 1}\\right| < 1$\nবা, $|3x + 1| > 1$\n\n**হয়,** $3x + 1 > 1$\nবা, $3x > 0$\n∴ $x > 0$\n\n**অথবা,** $3x + 1 < -1$\nবা, $3x < -2$\n∴ $x < -\\frac{2}{3}$\n\n∴ নির্ণেয় শর্ত: $x > 0$ অথবা $x < -\\frac{2}{3}$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{3x + 1}}{1 - \\frac{1}{3x + 1}}$\n$= \\frac{1}{3x + 1} × \\frac{3x + 1}{3x}$\n$= \\frac{1}{3x}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{3x}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-07-CQ-T010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2010, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2010, $q$cq$q$, 
   $q$(i) $X = 8 + 88 + 888 + \cdots$
 
 (ii) $Y = 5 + \frac{10}{3} + \frac{20}{9} + \frac{40}{27} + \cdots$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$1, \\frac{2}{3}, \\frac{4}{9}, \\frac{8}{27}, \\cdots$ অনুক্রমটির ৯ম পদ নির্ণয় কর।", "a": "অনুক্রমটি একটি গুণোত্তর অনুক্রম।\nপ্রথম পদ, $a = 1$ এবং সাধারণ অনুপাত, $r = \\frac{2}{3} ÷ 1 = \\frac{2}{3}$\n\n∴ ৯ম পদ $= ar^{9 - 1} = 1 × \\left(\\frac{2}{3}\\right)^8 = \\frac{2^8}{3^8} = \\frac{256}{6561}$", "marks": 2}, {"q": "$X$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 8 + 88 + 888 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 8(1 + 11 + 111 + \\cdots)$\n$= \\frac{8}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{8}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{8}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{8}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$", "marks": 4}, {"q": "$Y$ ধারাটির সাধারণ পদ নির্ণয় কর এবং ধারাটির অসীমতক সমষ্টি (যদি থাকে) নির্ণয় কর।", "a": "**সাধারণ পদ:**\n২য় পদ ÷ ১ম পদ $= \\frac{10}{3} ÷ 5 = \\frac{2}{3}$ এবং ৩য় পদ ÷ ২য় পদ $= \\frac{20}{9} ÷ \\frac{10}{3} = \\frac{2}{3}$\n\nতাই $Y$ একটি গুণোত্তর ধারা, যেখানে $a = 5$ এবং $r = \\frac{2}{3}$\n\n∴ সাধারণ পদ বা $n$-তম পদ $= ar^{n - 1} = 5\\left(\\frac{2}{3}\\right)^{n - 1}$\n\n**অসীমতক সমষ্টি:**\n$|r| = \\frac{2}{3} < 1$, তাই ধারাটির অসীমতক সমষ্টি আছে।\n\n$S_∞ = \\frac{a}{1 - r} = \\frac{5}{1 - \\frac{2}{3}} = 5 × 3 = 15$\n\n∴ সাধারণ পদ $5\\left(\\frac{2}{3}\\right)^{n - 1}$ এবং অসীমতক সমষ্টি $15$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2011, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2011, $q$cq$q$, 
   $q$$1 + (3x - 1)^{-1} + (3x - 1)^{-2} + (3x - 1)^{-3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$1 + \\frac{1}{\\sqrt{3}} + \\frac{1}{3} + \\frac{1}{3\\sqrt{3}} + \\cdots$ ধারাটির অসীমতক সমষ্টি (যদি থাকে) নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{\\sqrt{3}} ÷ 1 = \\frac{1}{\\sqrt{3}}$\n\n$|r| = \\frac{1}{\\sqrt{3}} < 1$, তাই ধারাটির অসীমতক সমষ্টি আছে।\n\n∴ $S_∞ = \\frac{a}{1 - r} = \\frac{1}{1 - \\frac{1}{\\sqrt{3}}}$\n$= \\frac{\\sqrt{3}}{\\sqrt{3} - 1}$\n$= \\frac{\\sqrt{3}(\\sqrt{3} + 1)}{(\\sqrt{3} - 1)(\\sqrt{3} + 1)}$\n$= \\frac{3 + \\sqrt{3}}{2}$\n\n∴ নির্ণেয় সমষ্টি $\\frac{1}{2}(3 + \\sqrt{3})$", "marks": 2}, {"q": "$x = \\frac{4}{3}$ হলে, ধারাটির প্রথম দশটি পদের সমষ্টি নির্ণয় কর।", "a": "$x = \\frac{4}{3}$ হলে, $3x - 1 = 3 × \\frac{4}{3} - 1 = 3$\n∴ ধারাটি: $1 + \\frac{1}{3} + \\frac{1}{3^2} + \\frac{1}{3^3} + \\cdots$\n\nএখানে, প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{3}$, যেখানে $|r| < 1$\n\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{10} = \\frac{1\\left\\{1 - \\left(\\frac{1}{3}\\right)^{10}\\right\\}}{1 - \\frac{1}{3}}$\n$= 1 × \\frac{3}{2}\\left(1 - \\frac{1}{3^{10}}\\right)$\n$= \\frac{3}{2}\\left(1 - \\frac{1}{3^{10}}\\right)$\n$= \\frac{3}{2} × \\frac{59048}{59049}$\n$= \\frac{29524}{19683}$\n\n∴ প্রথম $10$টি পদের সমষ্টি $\\frac{29524}{19683}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{3x - 1} ÷ 1 = \\frac{1}{3x - 1}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{3x - 1}\\right| < 1$\nবা, $|3x - 1| > 1$\n\n**হয়,** $3x - 1 > 1$\nবা, $3x > 2$\n∴ $x > \\frac{2}{3}$\n\n**অথবা,** $3x - 1 < -1$\nবা, $3x < 0$\n∴ $x < 0$\n\n∴ নির্ণেয় শর্ত: $x > \\frac{2}{3}$ অথবা $x < 0$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{1}{1 - \\frac{1}{3x - 1}}$\n$= \\frac{3x - 1}{3x - 2}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{3x - 1}{3x - 2}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T012$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2012, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T012$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2012, $q$cq$q$, 
   $q$(i) $1 + \frac{1}{3x - 5} + \frac{1}{(3x - 5)^2} + \frac{1}{(3x - 5)^3} + \cdots$
 
 (ii) $6 + 66 + 666 + \cdots$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$3.0\\dot{2}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।", "a": "$3.0\\dot{2} = 3.0222\\cdots$\n$= 3 + (0.02 + 0.002 + 0.0002 + \\cdots)$\n\nবন্ধনীর ভেতরের ধারাটি একটি অসীম গুণোত্তর ধারা।\nযার প্রথম পদ, $a = 0.02$\nসাধারণ অনুপাত, $r = \\frac{0.002}{0.02} = 0.1 < 1$\n\n∴ অসীমতক সমষ্টি $= \\frac{a}{1 - r} = \\frac{0.02}{1 - 0.1} = \\frac{0.02}{0.9}$\n$= \\frac{2}{90} = \\frac{1}{45}$\n\n∴ $3.0\\dot{2} = 3 + \\frac{1}{45} = \\frac{136}{45}$", "marks": 2}, {"q": "প্রমাণ কর যে, (ii) নং ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{2}{3}\\left\\{\\frac{10}{9}(10^n - 1) - n\\right\\}$।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 6 + 66 + 666 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 6(1 + 11 + 111 + \\cdots)$\n$= \\frac{2}{3}(9 + 99 + 999 + \\cdots)$\n$= \\frac{2}{3}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{2}{3}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{2}{3}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{2}{3}\\left\\{\\frac{10}{9}(10^n - 1) - n\\right\\}$ **(প্রমাণিত)**", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে (i) নং ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{3x - 5} ÷ 1 = \\frac{1}{3x - 5}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{3x - 5}\\right| < 1$\nবা, $|3x - 5| > 1$\n\n**হয়,** $3x - 5 > 1$\nবা, $3x > 6$\n∴ $x > 2$\n\n**অথবা,** $3x - 5 < -1$\nবা, $3x < 4$\n∴ $x < \\frac{4}{3}$\n\n∴ নির্ণেয় শর্ত: $x > 2$ অথবা $x < \\frac{4}{3}$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{1}{1 - \\frac{1}{3x - 5}}$\n$= \\frac{3x - 5}{3x - 6}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{3x - 5}{3x - 6}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T013$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2013, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T013$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2013, $q$cq$q$, 
   $q$$A = 9 + 99 + 999 + \cdots$ এবং $S = (5x - 3)^{-1} + (5x - 3)^{-2} + (5x - 3)^{-3} + \cdots$ দুইটি অসীম ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$x = 1$ হলে, $S$ ধারাটির সাধারণ অনুপাত নির্ণয় কর।", "a": "$x = 1$ হলে, $5x - 3 = 5 × 1 - 3 = 2$\n∴ ধারাটি: $\\frac{1}{2} + \\frac{1}{2^2} + \\frac{1}{2^3} + \\cdots$\n\n∴ সাধারণ অনুপাত, $r = \\frac{1}{2^2} ÷ \\frac{1}{2} = \\frac{1}{2}$", "marks": 2}, {"q": "$A$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 9 + 99 + 999 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= (10 - 1) + (10^2 - 1) + \\cdots$\n$= (10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)$\n$= \\frac{10(10^n - 1)}{10 - 1} - n$\n$= \\frac{10}{9}(10^n - 1) - n$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{10}{9}(10^n - 1) - n$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে $S$ ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = \\frac{1}{5x - 3}$\nসাধারণ অনুপাত, $r = \\frac{1}{(5x - 3)^2} ÷ \\frac{1}{5x - 3} = \\frac{1}{5x - 3}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{5x - 3}\\right| < 1$\nবা, $|5x - 3| > 1$\n\n**হয়,** $5x - 3 > 1$\nবা, $5x > 4$\n∴ $x > \\frac{4}{5}$\n\n**অথবা,** $5x - 3 < -1$\nবা, $5x < 2$\n∴ $x < \\frac{2}{5}$\n\n∴ নির্ণেয় শর্ত: $x > \\frac{4}{5}$ অথবা $x < \\frac{2}{5}$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{5x - 3}}{1 - \\frac{1}{5x - 3}}$\n$= \\frac{1}{5x - 3} × \\frac{5x - 3}{5x - 4}$\n$= \\frac{1}{5x - 4}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{5x - 4}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-07-CQ-T014$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2014, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T014$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2014, $q$cq$q$, 
   $q$একটি গুণোত্তর ধারার ১ম পদ $\frac{1}{2}$ এবং অসীমতক সমষ্টি $\frac{1}{3}$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "ধারাটির সাধারণ অনুপাত নির্ণয় কর।", "a": "এখানে, প্রথম পদ, $a = \\frac{1}{2}$ এবং অসীমতক সমষ্টি, $S_∞ = \\frac{1}{3}$\n\nধরি, সাধারণ অনুপাত $= r$, যেখানে $|r| < 1$\n\nআমরা জানি, $S_∞ = \\frac{a}{1 - r}$\nবা, $\\frac{1}{3} = \\frac{\\frac{1}{2}}{1 - r}$\nবা, $1 - r = \\frac{3}{2}$\nবা, $r = 1 - \\frac{3}{2}$\n\n∴ সাধারণ অনুপাত, $r = -\\frac{1}{2}$", "marks": 2}, {"q": "ধারাটি নির্ণয় কর এবং এর প্রথম দশটি পদের সমষ্টি নির্ণয় কর।", "a": "এখানে, $a = \\frac{1}{2}$ এবং $r = -\\frac{1}{2}$\n\nদ্বিতীয় পদ $= ar = \\frac{1}{2} × \\left(-\\frac{1}{2}\\right) = -\\frac{1}{4}$\nতৃতীয় পদ $= ar^2 = \\frac{1}{2} × \\left(-\\frac{1}{2}\\right)^2 = \\frac{1}{8}$\nচতুর্থ পদ $= ar^3 = \\frac{1}{2} × \\left(-\\frac{1}{2}\\right)^3 = -\\frac{1}{16}$\n\n∴ ধারাটি: $\\frac{1}{2} - \\frac{1}{4} + \\frac{1}{8} - \\frac{1}{16} + \\cdots$\n\n**প্রথম দশটি পদের সমষ্টি:**\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{10} = \\frac{\\frac{1}{2}\\left\\{1 - \\left(-\\frac{1}{2}\\right)^{10}\\right\\}}{1 - \\left(-\\frac{1}{2}\\right)}$\n$= \\frac{1}{2} × \\frac{2}{3}\\left(1 - \\frac{1}{2^{10}}\\right)$\n$= \\frac{1}{3}\\left(1 - \\frac{1}{2^{10}}\\right)$\n$= \\frac{1}{3} × \\frac{1023}{1024}$\n$= \\frac{341}{1024}$\n\n∴ প্রথম $10$টি পদের সমষ্টি $\\frac{341}{1024}$", "marks": 4}, {"q": "ধারাটির প্রথম কতটি পদের সমষ্টি $\\frac{85}{256}$ হবে?", "a": "এখানে, $a = \\frac{1}{2}$ এবং $r = -\\frac{1}{2}$\n\nধরি, ধারাটির প্রথম $n$টি পদের সমষ্টি $\\frac{85}{256}$\n\nপ্রশ্নমতে, $\\frac{a(1 - r^n)}{1 - r} = \\frac{85}{256}$\nবা, $\\frac{\\frac{1}{2}\\left\\{1 - \\left(-\\frac{1}{2}\\right)^n\\right\\}}{1 + \\frac{1}{2}} = \\frac{85}{256}$\nবা, $\\frac{1}{3}\\left\\{1 - \\left(-\\frac{1}{2}\\right)^n\\right\\} = \\frac{85}{256}$\nবা, $1 - \\left(-\\frac{1}{2}\\right)^n = \\frac{255}{256}$\nবা, $\\left(-\\frac{1}{2}\\right)^n = \\frac{1}{256}$\nবা, $\\left(-\\frac{1}{2}\\right)^n = \\left(-\\frac{1}{2}\\right)^8$\n\n∴ $n = 8$, অর্থাৎ প্রথম $8$টি পদের সমষ্টি $\\frac{85}{256}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-07-CQ-T015$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2015, $q$cq$q$, 
@@ -1333,7 +1333,7 @@ $= \frac{32}{990} = \frac{16}{495}$
 ($q$SSC-HM-07-CQ-T017$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2017, $q$cq$q$, 
   $q$$A = p + p^2q + p^3q^2 + \cdots$ একটি গুণোত্তর ধারা এবং $B = 2 + 22 + 222 + \cdots$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$5.\\dot{1}2\\dot{3}$ কে সাধারণ ভগ্নাংশে রূপান্তর কর।", "a": "$5.\\dot{1}2\\dot{3} = 5.123123123\\cdots$\n$= 5 + (0.123 + 0.000123 + 0.000000123 + \\cdots)$\n\nবন্ধনীর ভেতরের ধারাটি একটি অসীম গুণোত্তর ধারা।\nযার প্রথম পদ, $a = 0.123$\nসাধারণ অনুপাত, $r = \\frac{0.000123}{0.123} = 0.001 < 1$\n\n∴ অসীমতক সমষ্টি $= \\frac{a}{1 - r} = \\frac{0.123}{1 - 0.001} = \\frac{0.123}{0.999}$\n$= \\frac{123}{999} = \\frac{41}{333}$\n\n∴ $5.\\dot{1}2\\dot{3} = 5 + \\frac{41}{333} = \\frac{1706}{333}$", "marks": 2}, {"q": "$p = (5x + 1)^{-1}$ এবং $q = 1$ হলে, $x$ এর উপর কী শর্ত আরোপ করলে $A$ ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "প্রদত্ত ধারা: $A = \\frac{1}{5x + 1} + \\frac{1}{(5x + 1)^2} + \\frac{1}{(5x + 1)^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = \\frac{1}{5x + 1}$\nসাধারণ অনুপাত, $r = \\frac{1}{(5x + 1)^2} ÷ \\frac{1}{5x + 1} = \\frac{1}{5x + 1}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{5x + 1}\\right| < 1$\nবা, $|5x + 1| > 1$\n\n**হয়,** $5x + 1 > 1$\nবা, $5x > 0$\n∴ $x > 0$\n\n**অথবা,** $5x + 1 < -1$\nবা, $5x < -2$\n∴ $x < -\\frac{2}{5}$\n\n∴ নির্ণেয় শর্ত: $x > 0$ অথবা $x < -\\frac{2}{5}$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{5x + 1}}{1 - \\frac{1}{5x + 1}}$\n$= \\frac{1}{5x + 1} × \\frac{5x + 1}{5x}$\n$= \\frac{1}{5x}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{5x}$", "marks": 4}, {"q": "$B$ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 2 + 22 + 222 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 2(1 + 11 + 111 + \\cdots)$\n$= \\frac{2}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{2}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{2}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{2}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{20}{81}(10^n - 1) - \\frac{2n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{20}{81}(10^n - 1) - \\frac{2n}{9}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T018$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2018, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T018$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2018, $q$cq$q$, 
   $q$$\frac{1}{3x + 5} + \frac{1}{(3x + 5)^2} + \frac{1}{(3x + 5)^3} + \cdots$ একটি অনন্ত গুণোত্তর ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$0.0\\dot{5}$ কে মূলদীয় ভগ্নাংশে প্রকাশ কর।", "a": "$0.0\\dot{5} = 0.0555\\cdots$\n$= 0.05 + 0.005 + 0.0005 + \\cdots$\n\nএটি একটি অসীম গুণোত্তর ধারা।\nযার প্রথম পদ, $a = 0.05$\nসাধারণ অনুপাত, $r = \\frac{0.005}{0.05} = 0.1 < 1$\n\n∴ অসীমতক সমষ্টি $= \\frac{a}{1 - r} = \\frac{0.05}{1 - 0.1} = \\frac{0.05}{0.9}$\n$= \\frac{5}{90} = \\frac{1}{18}$\n\n∴ $0.0\\dot{5} = \\frac{1}{18}$", "marks": 2}, {"q": "$x = \\frac{2}{3}$ হলে যে ধারা গঠিত হয়, তার প্রথম $10$টি পদের সমষ্টি নির্ণয় কর।", "a": "$x = \\frac{2}{3}$ হলে, $3x + 5 = 3 × \\frac{2}{3} + 5 = 7$\n∴ ধারাটি: $\\frac{1}{7} + \\frac{1}{7^2} + \\frac{1}{7^3} + \\cdots$\n\nএখানে, প্রথম পদ, $a = \\frac{1}{7}$\nসাধারণ অনুপাত, $r = \\frac{1}{7}$, যেখানে $|r| < 1$\n\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{10} = \\frac{\\frac{1}{7}\\left\\{1 - \\left(\\frac{1}{7}\\right)^{10}\\right\\}}{1 - \\frac{1}{7}}$\n$= \\frac{1}{7} × \\frac{7}{6}\\left(1 - \\frac{1}{7^{10}}\\right)$\n$= \\frac{1}{6}\\left(1 - \\frac{1}{7^{10}}\\right)$\n\n∴ প্রথম $10$টি পদের সমষ্টি $\\frac{1}{6}\\left(1 - \\frac{1}{7^{10}}\\right)$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = \\frac{1}{3x + 5}$\nসাধারণ অনুপাত, $r = \\frac{1}{(3x + 5)^2} ÷ \\frac{1}{3x + 5} = \\frac{1}{3x + 5}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{3x + 5}\\right| < 1$\nবা, $|3x + 5| > 1$\n\n**হয়,** $3x + 5 > 1$\nবা, $3x > -4$\n∴ $x > -\\frac{4}{3}$\n\n**অথবা,** $3x + 5 < -1$\nবা, $3x < -6$\n∴ $x < -2$\n\n∴ নির্ণেয় শর্ত: $x > -\\frac{4}{3}$ অথবা $x < -2$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{3x + 5}}{1 - \\frac{1}{3x + 5}}$\n$= \\frac{1}{3x + 5} × \\frac{3x + 5}{3x + 4}$\n$= \\frac{1}{3x + 4}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{3x + 4}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-07-CQ-T019$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2019, $q$cq$q$, 
@@ -1467,9 +1467,9 @@ $= \frac{32}{990} = \frac{16}{495}$
 ($q$SSC-HM-07-CQ-T055$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 2055, $q$cq$q$, 
   $q$$1 + \frac{1}{1 + 3x} + \frac{1}{(1 + 3x)^2} + \frac{1}{(1 + 3x)^3} + \cdots$ একটি অসীম ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$x = 1$ এর জন্য প্রাপ্ত ধারাটির সাধারণ অনুপাত নির্ণয় কর।", "a": "$x = 1$ হলে, $1 + 3x = 1 + 3 × 1 = 4$\n∴ ধারাটি: $1 + \\frac{1}{4} + \\frac{1}{4^2} + \\frac{1}{4^3} + \\cdots$\n\n∴ সাধারণ অনুপাত, $r = \\frac{1}{4} ÷ 1 = \\frac{1}{4}$", "marks": 2}, {"q": "$x = \\frac{1}{3}$ হলে, ধারাটির প্রথম $10$টি পদের সমষ্টি নির্ণয় কর।", "a": "$x = \\frac{1}{3}$ হলে, $1 + 3x = 1 + 3 × \\frac{1}{3} = 2$\n∴ ধারাটি: $1 + \\frac{1}{2} + \\frac{1}{2^2} + \\frac{1}{2^3} + \\cdots$\n\nএখানে, প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{2}$, যেখানে $|r| < 1$\n\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{10} = \\frac{1\\left\\{1 - \\left(\\frac{1}{2}\\right)^{10}\\right\\}}{1 - \\frac{1}{2}}$\n$= 1 × 2\\left(1 - \\frac{1}{2^{10}}\\right)$\n$= 2\\left(1 - \\frac{1}{2^{10}}\\right)$\n$= 2 × \\frac{1023}{1024}$\n$= \\frac{1023}{512}$\n\n∴ প্রথম $10$টি পদের সমষ্টি $\\frac{1023}{512}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে?", "a": "ধারাটির প্রথম পদ, $a = 1$\nসাধারণ অনুপাত, $r = \\frac{1}{1 + 3x} ÷ 1 = \\frac{1}{1 + 3x}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{1 + 3x}\\right| < 1$\nবা, $|1 + 3x| > 1$\n\n**হয়,** $1 + 3x > 1$\nবা, $3x > 0$\n∴ $x > 0$\n\n**অথবা,** $1 + 3x < -1$\nবা, $3x < -2$\n∴ $x < -\\frac{2}{3}$\n\n∴ নির্ণেয় শর্ত: $x > 0$ অথবা $x < -\\frac{2}{3}$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["সেন্ট প্ল্যাসিডস্ হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-07-CQ-T056$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 2056, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T056$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2056, $q$cq$q$, 
   $q$$a + aa + aaa + \cdots$ একটি অসীম ধারা এবং $g(b) = b + bc + bc^2 + bc^3 + \cdots$।$q$, 
-  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$1 + 2 + 3 + 4 + 5 + \\cdots$ ধারাটির প্রথম $1000$টি পদের সমষ্টি নির্ণয় কর।", "a": "এটি স্বাভাবিক সংখ্যার ধারা।\n\nপ্রথম $n$টি স্বাভাবিক সংখ্যার সমষ্টি, $S_n = \\frac{n(n + 1)}{2}$\n\n∴ $S_{1000} = \\frac{1000(1000 + 1)}{2} = 500 × 1001 = 500500$", "marks": 2}, {"q": "$a = 8$, $aa = 88$ এবং $aaa = 888$ হলে, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 8 + 88 + 888 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 8(1 + 11 + 111 + \\cdots)$\n$= \\frac{8}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{8}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{8}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{8}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$", "marks": 4}, {"q": "$c = \\left(\\frac{1}{2}\\right)^2$ হলে, $g(1)$ ধারাটির অসীমতক সমষ্টি (যদি থাকে) নির্ণয় কর।", "a": "$c = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ এবং $b = 1$\n\n∴ $g(1) = 1 + \\frac{1}{4} + \\frac{1}{4^2} + \\frac{1}{4^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = 1$ এবং সাধারণ অনুপাত, $r = \\frac{1}{4}$\n\n$|r| = \\frac{1}{4} < 1$, তাই অসীমতক সমষ্টি আছে।\n\n∴ $S_∞ = \\frac{a}{1 - r} = \\frac{1}{1 - \\frac{1}{4}} = \\frac{4}{3}$", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$1 + 2 + 3 + 4 + 5 + \\cdots$ ধারাটির প্রথম $1000$টি পদের সমষ্টি নির্ণয় কর।", "a": "এটি স্বাভাবিক সংখ্যার ধারা।\n\nপ্রথম $n$টি স্বাভাবিক সংখ্যার সমষ্টি, $S_n = \\frac{n(n + 1)}{2}$\n\n∴ $S_{1000} = \\frac{1000(1000 + 1)}{2} = 500 × 1001 = 500500$", "marks": 2}, {"q": "$a = 8$, $aa = 88$ এবং $aaa = 888$ হলে, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি নির্ণয় কর।", "a": "ধরি, ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $S_n$\n\n$S_n = 8 + 88 + 888 + \\cdots$ ($n$-তম পদ পর্যন্ত)\n$= 8(1 + 11 + 111 + \\cdots)$\n$= \\frac{8}{9}(9 + 99 + 999 + \\cdots)$\n$= \\frac{8}{9}\\{(10 - 1) + (10^2 - 1) + \\cdots\\}$\n$= \\frac{8}{9}\\{(10 + 10^2 + \\cdots + 10^n) - (1 + 1 + \\cdots + 1)\\}$\n$= \\frac{8}{9}\\left\\{\\frac{10(10^n - 1)}{10 - 1} - n\\right\\}$\n$= \\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$\n\n∴ ধারাটির প্রথম $n$ সংখ্যক পদের সমষ্টি $\\frac{80}{81}(10^n - 1) - \\frac{8n}{9}$", "marks": 4}, {"q": "$c = \\left(\\frac{1}{2}\\right)^2$ হলে, $g(1)$ ধারাটির অসীমতক সমষ্টি (যদি থাকে) নির্ণয় কর।", "a": "$c = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ এবং $b = 1$\n\n∴ $g(1) = 1 + \\frac{1}{4} + \\frac{1}{4^2} + \\frac{1}{4^3} + \\cdots$\n\nধারাটির প্রথম পদ, $a = 1$ এবং সাধারণ অনুপাত, $r = \\frac{1}{4}$\n\n$|r| = \\frac{1}{4} < 1$, তাই অসীমতক সমষ্টি আছে।\n\n∴ $S_∞ = \\frac{a}{1 - r} = \\frac{1}{1 - \\frac{1}{4}} = \\frac{4}{3}$", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-07-CQ-T057$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 2057, $q$cq$q$, 
   $q$$(9x - 2)^{-1} + (9x - 2)^{-2} + (9x - 2)^{-3} + \cdots$ একটি অসীম ধারা।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$3.0\\dot{5}\\dot{2}$ কে অসীম ধারার মাধ্যমে মূলদীয় ভগ্নাংশে প্রকাশ কর।", "a": "$3.0\\dot{5}\\dot{2} = 3.0525252\\cdots$\n$= 3 + (0.052 + 0.00052 + 0.0000052 + \\cdots)$\n\nবন্ধনীর ভেতরের ধারাটি একটি অসীম গুণোত্তর ধারা।\nযার প্রথম পদ, $a = 0.052$\nসাধারণ অনুপাত, $r = \\frac{0.00052}{0.052} = 0.01 < 1$\n\n∴ অসীমতক সমষ্টি $= \\frac{a}{1 - r} = \\frac{0.052}{1 - 0.01} = \\frac{0.052}{0.99}$\n$= \\frac{52}{990} = \\frac{26}{495}$\n\n∴ $3.0\\dot{5}\\dot{2} = 3 + \\frac{26}{495} = \\frac{1511}{495}$", "marks": 2}, {"q": "$x = 1$ হলে, ধারাটির প্রথম আটটি পদের সমষ্টি নির্ণয় কর।", "a": "$x = 1$ হলে, $9x - 2 = 9 × 1 - 2 = 7$\n∴ ধারাটি: $\\frac{1}{7} + \\frac{1}{7^2} + \\frac{1}{7^3} + \\cdots$\n\nএখানে, প্রথম পদ, $a = \\frac{1}{7}$\nসাধারণ অনুপাত, $r = \\frac{1}{7}$, যেখানে $|r| < 1$\n\nআমরা জানি, প্রথম $n$ পদের সমষ্টি, $S_n = \\frac{a(1 - r^n)}{1 - r}$\n∴ $S_{8} = \\frac{\\frac{1}{7}\\left\\{1 - \\left(\\frac{1}{7}\\right)^{8}\\right\\}}{1 - \\frac{1}{7}}$\n$= \\frac{1}{7} × \\frac{7}{6}\\left(1 - \\frac{1}{7^{8}}\\right)$\n$= \\frac{1}{6}\\left(1 - \\frac{1}{7^{8}}\\right)$\n$= \\frac{1}{6} × \\frac{5764800}{5764801}$\n$= \\frac{960800}{5764801}$\n\n∴ প্রথম $8$টি পদের সমষ্টি $\\frac{960800}{5764801}$", "marks": 4}, {"q": "$x$ এর উপর কী শর্ত আরোপ করলে ধারাটির অসীমতক সমষ্টি থাকবে এবং সেই সমষ্টি নির্ণয় কর।", "a": "ধারাটির প্রথম পদ, $a = \\frac{1}{9x - 2}$\nসাধারণ অনুপাত, $r = \\frac{1}{(9x - 2)^2} ÷ \\frac{1}{9x - 2} = \\frac{1}{9x - 2}$\n\nধারাটির অসীমতক সমষ্টি থাকবে যদি ও কেবল যদি $|r| < 1$ হয়।\nঅর্থাৎ, $\\left|\\frac{1}{9x - 2}\\right| < 1$\nবা, $|9x - 2| > 1$\n\n**হয়,** $9x - 2 > 1$\nবা, $9x > 3$\n∴ $x > \\frac{1}{3}$\n\n**অথবা,** $9x - 2 < -1$\nবা, $9x < 1$\n∴ $x < \\frac{1}{9}$\n\n∴ নির্ণেয় শর্ত: $x > \\frac{1}{3}$ অথবা $x < \\frac{1}{9}$\n\n**অসীমতক সমষ্টি:**\n$S_∞ = \\frac{a}{1 - r}$\n$= \\frac{\\frac{1}{9x - 2}}{1 - \\frac{1}{9x - 2}}$\n$= \\frac{1}{9x - 2} × \\frac{9x - 2}{9x - 3}$\n$= \\frac{1}{9x - 3}$\n$= \\frac{1}{3(3x - 1)}$\n\n∴ নির্ণেয় অসীমতক সমষ্টি $\\frac{1}{3(3x - 1)}$", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),

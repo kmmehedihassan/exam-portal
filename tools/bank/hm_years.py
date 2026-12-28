@@ -1,6 +1,6 @@
 """python3 hm_years.py : writes supabase/add_hmath_school_years.sql (exam year of each school's paper, Higher Math).
 SSC 2027 book -> 2026, 2026 book -> 2025, 2025 book -> 2024. Old questions that are in both older books are left out: their schools are not marked by book."""
-import collections, glob, json, os, re, sys
+import collections, glob, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
 tag = {}
@@ -10,12 +10,17 @@ num = dict(re.findall(r'^  \((\d+), \$q\$(.*?)\$q\$\)', old_sql, re.M))
 for i, v in re.findall(r"\('(SSC-HM-[^']*)', '([^']*)'\)", old_sql):
     if not re.search(r'-N\d+$', i): tag[i] = [num[p.split(':')[0]] for p in v.split() if '26' in p.split(':')[1].split(',')]
 for f in glob.glob(HERE + '/work/hm*/full.json'): tag.update(json.load(open(f, encoding='utf-8'))['tags'])
+# schools each old question had before the 2027 book was added: a school that came only with a 2027 tag gets 2026 alone
+BASE = '2ab8aa8~1'; had = {}
+for n in range(1, 15):
+    s = '\n' + subprocess.check_output(['git', '-C', HERE, 'show', f'{BASE}:supabase/bank_ssc_hmath_ch{n}.sql'], text=True); P = [m.start() for m in re.finditer(r'\n\(\$q\$SSC-HM', s)]
+    for a, e in zip(P, P[1:] + [len(s)]): had[re.match(r'\n\(\$q\$(.*?)\$q\$', s[a:e])[1]] = json.loads(re.findall(r'\$q\$(\[(?:(?!\$q\$).)*\])\$q\$::jsonb', s[a:e], re.S)[-1])
 Y, both = {}, 0
 for q in bp.load('hmath'):
     s = json.loads(q['sets']); y = {}; new = re.search(r'-N\d+$', q['id']); old = [n - 1 for n in (2025, 2026) if f'Test papers {n}' in s]; t = tag.get(q['id'], [])
     if len(old) == 2 and q['schools']: both += 1
     for x in q['schools']:
-        k = ([2026] if new or x in t else []) + (old if len(old) == 1 and x not in [z for z in t if not old] else [])
+        k = ([2026] if new or x in t else []) + (old if len(old) == 1 and x in had.get(q['id'], []) else [])
         if new: k = [2026]
         if k: y[x] = k
     if y: Y[q['id']] = y
