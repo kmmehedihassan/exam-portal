@@ -1,6 +1,7 @@
 """python3 hm.py 1 : Higher Math. Reads work/hm1/new.txt (new questions), tags.txt (repeats) and count.txt (how many the book has),
 writes supabase/bank_ssc_hmath_ch1_2027.sql, tags the repeats in the original files and proves that nothing else in the bank changed.
-new.txt: "@ kind|book number|topic|source; source" and then the question. mcq: "= a ¦ b ¦ c ¦ d", "* 2", explanation. sq: "= answer". cq: "ক? ", "ক= " …"""
+new.txt: "@ kind|book number|topic|source; source" and then the question. mcq: "= a ¦ b ¦ c ¦ d", "* 2", explanation. sq: "= answer". cq: "ক? ", "ক= " …
+count.txt: "cq 120 71 72" = the book has 120, numbers 71 and 72 are missing from the scan."""
 import collections, glob, json, os, re, sys, unicodedata as U
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
@@ -42,7 +43,7 @@ for l in rd(d + '/tags.txt').split('\n'):
         n, i = x.split('='); i = 'SSC-HM-' + (i if '-' in i else f'{ch:02d}-{KIND[k][0]}-{i}'); assert O[i]['qtype'] == KIND[k][1], i; seen[k].append(int(n))
         a = TAG.setdefault(i, ([], [])); [y.append(z) for y, zz in zip(a, split(src)) for z in zz if z not in y]
 for l in rd(d + '/count.txt').split('\n'):
-    if l: k, n = l.split(); assert sorted(seen[k]) == list(range(1, int(n) + 1)), (k, 'not decided or decided twice', set(range(1, int(n) + 1)) ^ set(seen[k]), len(seen[k]))
+    if l: k, n, *miss = l.split(); seen[k] += map(int, miss); assert sorted(seen[k]) == list(range(1, int(n) + 1)), (k, 'not decided or decided twice', set(range(1, int(n) + 1)) ^ set(seen[k]), len(seen[k]))
 js = lambda x: json.dumps(x, ensure_ascii=False); q = lambda s: '$q$' + s.replace('$q$', '${q}$') + '$q$'; jq = lambda x: q(js(x)) + '::jsonb'; TAGS = {}
 for fn in sorted(glob.glob(R + 'bank_ssc_hmath_ch*.sql')):
     if fn.endswith(f'_ch{ch}_2027.sql'): continue

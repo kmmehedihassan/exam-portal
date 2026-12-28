@@ -507,3 +507,13 @@ Printed pages 39-42 (short questions), 203-225 (CQs) and 227 (MCQ model test): 3
 ## School years
 
 A school that came only with a 2027 tag also got the year of the older book (39 schools in Chapters 2, 3, 4 and 9). `tools/bank/hm_years.py` now gives it 2026 alone, and `add_hmath_school_years.sql` is corrected.
+
+# Chapter 8 from the 2027 test paper book
+
+- New: 71 CQs, 57 short questions, 13 MCQs (ids `SSC-HM-08-…-N…`). Repeats only tagged: 42 book CQs, 13 short questions, 12 MCQs.
+- Missing from the scan: CQs 71–74 (printed pages 272–273).
+- In the book twice, added once: CQs 1/80, 3/84, 46/111.
+- CQ 109 differs from T167 only in its letters, so it is a repeat. CQ 50 looks like T127, but T127 has a product where CQ 50 has a sum (9/8 and 2), so both stay.
+- Misprints put right: CQs 21, 62 (খ: the identity is $3\sin c - 4\sin^3 c - \sin 3c = 0$), SQ 22 ($y > x$), CQ 106 (point is $P(x, y)$).
+- Conditions added because the answer needs them: CQ 45 গ ($0 < θ < 2π$), CQ 58 খ ($10x$ acute), SQ 70 ($θ$ acute), MCQ 21 i ($θ$ acute).
+- CQ 53 ক: the nested root is written in two steps so that it fits on a phone. Same question, same answer.
