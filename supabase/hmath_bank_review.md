@@ -517,3 +517,13 @@ A school that came only with a 2027 tag also got the year of the older book (39 
 - Misprints put right: CQs 21, 62 (খ: the identity is $3\sin c - 4\sin^3 c - \sin 3c = 0$), SQ 22 ($y > x$), CQ 106 (point is $P(x, y)$).
 - Conditions added because the answer needs them: CQ 45 গ ($0 < θ < 2π$), CQ 58 খ ($10x$ acute), SQ 70 ($θ$ acute), MCQ 21 i ($θ$ acute).
 - CQ 53 ক: the nested root is written in two steps so that it fits on a phone. Same question, same answer.
+
+# Chapter 9 from the 2027 test paper book
+
+- New: 71 CQs, 37 short questions, 18 MCQs (ids `SSC-HM-09-…-N…`). Repeats only tagged: 36 book CQs, 22 short questions, 7 MCQs. Nothing is missing from the scan.
+- CQ 15 is in Chapter 10 (`SSC-HM-10-CQ-T010`), so it is tagged there.
+- CQ 70 looks like CQ 1, but its function is ln((x + 3)/(x − 3)) and not ln((2x + 3)/(2x − 3)), so both stay.
+- Four new graphs are our own: `g-semi4`, `g-circ2`, `g-e22x`, `g-par32`.
+- Misprints put right: CQ 1 খ (2a³ + 6a = 3, the book prints 5), CQ 60 (y = 1 + log_b(ca), the "1 +" is missing), CQ 64 খ (log₄(x + 1)), SQ 12 (the root index 12 is lost in print).
+- MCQ 14: the book's options are number pairs with the key (4, −3), but −3 has no logarithm. The options are now single numbers and the answer is 4.
+- Conditions added because the answer needs them: a ≥ 0, x > 0 and the like in the "N^(2/3) ± N^(−2/3)" questions, a > b in CQs 5, 41, 65, a > 3 in CQ 38.
