@@ -26,3 +26,7 @@ In the answers, `USE 004` takes the resistances of circuit 004, `SER Rs R1 R2`, 
 `trafo(loops, loops, left, right, labels...)` draws a transformer in the style of Chapter 12. `row(...)` puts drawings side by side (`box`, `diode` and own drawings fit too) and returns the SVG. The margins grow with the labels, so no label is cut off.
 
 After `build.py`, run `python3 answers.py 7`: it compares the numbers in the answers, so it also finds repeats whose data is only in a picture.
+
+## Merging repeated CQs (`merge.py`)
+
+Write `merges/chN.json`: `keep` (kept question and its repeats), `short` (a ক or খ that lives nowhere else becomes a short question), `cards` (where a flashcard moves when its twin is not found) and `counts` (text to change in file headers). Then run `python3 tools/bank/merge.py N` once from the repo root. It edits the chapter's bank files and writes `supabase/merge_chN_repeats.sql`. Check by hand first that the story, the numbers, গ and ঘ are the same.
