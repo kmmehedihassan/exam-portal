@@ -97,7 +97,7 @@ for f in main:
         if m:
             x=m[0]; assert x.count("'SSC', 'Physics'")==1
             x,c=re.subn(r"\$q\$\[[^$]*\]\$q\$::jsonb, \$q\$\[[^$]*\]\$q\$::jsonb\)$",lambda _:f"$q${js(bo)}$q$::jsonb, $q${js(sc)}$q$::jsonb)",x); assert c==1
-            assert J(B[k]['sets'])==se,(k,se)
+            x,c=re.subn(r"\$q\$\[[^$]*\]\$q\$::jsonb, (\d+, \$q\$cq\$q\$)",lambda m:f"$q${js(se)}$q$::jsonb, {m[1]}",x,count=1); assert c==1
             s=s[:m.start()]+x+s[m.end():]; kept.discard(k)
     s=s if f not in C['counts'] else swap(s,C['counts'][f])
     m=re.search(r'\n-- remove Chapter \d+ questions that are no longer',s)
@@ -114,6 +114,8 @@ for q,row in rows.values():
     W(q['file'],swap(s,C['counts'][q['file']]) if q['file'] not in main else s)
 # --- 2027 file: tags only
 f=f'bank_ssc_physics_ch{N}_2027.sql'; s=R(f)
+for g,k in GONE.items():   # only the repeat was found in the 2027 book: its row becomes the kept question's row
+    if f'\n  ($q${P}{g}$q$, ' in s and f'\n  ($q${P}{k}$q$, ' not in s: s=s.replace(f'\n  ($q${P}{g}$q$, ',f'\n  ($q${P}{k}$q$, ')
 for g in GONE: s=re.sub(r"\n  \(\$q\$"+P+g+r"\$q\$, [^\n]*?\)(,?)(?=\n)",lambda m:'' if m[1] else 1/0,s)
 for k,(se,bo,sc) in new.items():
     s,c=re.subn(r"\n  \(\$q\$"+k+r"\$q\$, [^\n]*?::jsonb\)(,?)(?=\n)",lambda m:f"\n  ($q${k}$q$, $q${js(bo)}$q$::jsonb, $q${js(sc)}$q$::jsonb){m[1]}",s); print(k,'2027 rows',c)
