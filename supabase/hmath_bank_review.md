@@ -558,3 +558,16 @@ Changed or read differently from the print:
 - SQ 27: "three different points" and a + b not 0 were added, otherwise the slope step is not allowed.
 
 Kept although close to a bank question, because one part differs: CQ 49 (T198: line through P, not Q), CQ 65 (T188: also asks the slope), CQ 83 (CQ 5: slope -5, not -3).
+
+# Chapter 12 from the 2027 test paper book
+
+75 CQs, 19 short questions and 25 MCQs in the book: 47 CQs, 8 short questions and 12 MCQs are new, 41 bank questions got a new board, school or set tag. CQs 7 and 31 are the same question and are kept once with both tags.
+
+Changed or read differently from the print:
+- CQ 1: (ka) "the diagonals bisect each other at O" and (ga) "AB parallel to DC, AB > DC" were added, otherwise the results do not follow.
+- CQ 4: the print does not say what M and N are. They are named as the midpoints of PQ, PR in (kha) and of the diagonals in (ga).
+- CQ 8 (ga): one "SR" in the print must be QR.
+- CQ 27 (kha): 3a² - 22a + 32 = 0 gives a = 2 (right-angled) and a = 16/3 (obtuse). Both are worked out.
+- CQ 32: the side BC is missing in the list of midpoints and was added.
+- CQ 52 (ka): medians 9, 12 and 15 are not possible in a right triangle. The question gives the sum of their squares instead, the answer stays 10√3.
+- CQ 69: A(0, 1) is a misprint. The book's own solution uses A(0, -1), and only that makes ABCD a rectangle.
