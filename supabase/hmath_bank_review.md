@@ -527,3 +527,16 @@ A school that came only with a 2027 tag also got the year of the older book (39 
 - Misprints put right: CQ 1 খ (2a³ + 6a = 3, the book prints 5), CQ 60 (y = 1 + log_b(ca), the "1 +" is missing), CQ 64 খ (log₄(x + 1)), SQ 12 (the root index 12 is lost in print).
 - MCQ 14: the book's options are number pairs with the key (4, −3), but −3 has no logarithm. The options are now single numbers and the answer is 4.
 - Conditions added because the answer needs them: a ≥ 0, x > 0 and the like in the "N^(2/3) ± N^(−2/3)" questions, a > b in CQs 5, 41, 65, a > 3 in CQ 38.
+
+# Chapter 10 from the 2027 test paper book
+
+The book has 101 CQs, 37 short questions and 25 MCQs. New: 71 CQs, 28 short questions, 12 MCQs. The others are already in the bank, so only their source was added. CQ 63 and 65 are the same question and are stored once.
+
+Places where the book looks misprinted, and what the bank has:
+
+- CQ 38: the coefficient of x⁴ is printed as 505525, so b is not a neat number. Kept as printed; answer b ≈ ±0.6265.
+- CQ 44 (ক): one term is printed as b²(a − c). The expression is only cyclic with b²(c − a), so the bank uses that.
+- CQ 45 (খ): B is printed as p + 8x², but the given terms have x and x². The bank uses B = p + 8x, which fits the terms. Answers p = 16/3, q = (16/3)⁷.
+- CQ 1, 7, 71 and short question 25: an even power gives two values (±), so both are in the answer.
+- Short question 22: the book prints 20/x³. The correct middle term is −20/x³.
+- MCQ 9 (ii): the last term is x¹⁶/256, not x¹⁶, so the answer is i and iii.
