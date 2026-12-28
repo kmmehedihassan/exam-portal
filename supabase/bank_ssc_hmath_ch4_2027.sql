@@ -1,19 +1,12 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 4 — জ্যামিতিক অঙ্কন: questions from the 2027 test-paper book
---  15 new MCQs, 9 new short questions and 5 new CQs. 14 questions of the book were already in the bank;
+--  13 new MCQs, 9 new short questions and 5 new CQs. 16 questions of the book were already in the bank;
 --  the last part of this file only adds the 2027 set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch4.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-04-MCQ-N001$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
-  $q$সমবাহু ত্রিভুজের শিরঃকোণের সম্পূরক কোণের দুই-তৃতীয়াংশের মান কত?$q$, 
-  $q$["$120°$", "$100°$", "$80°$", "$60°$"]$q$::jsonb, 2, $q$সমবাহু ত্রিভুজের প্রতিটি কোণ $60°$
-
-শিরঃকোণের সম্পূরক কোণ $= 180° - 60° = 120°$
-
-এর দুই-তৃতীয়াংশ $= 120° × \frac{2}{3} = 80°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-N002$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$3 সে.মি., 1 সে.মি. ও 6 সে.মি. দৈর্ঘ্যের তিনটি রেখাংশ দ্বারা অঙ্কিত ত্রিভুজের ক্ষেত্রফল কত?$q$, 
   $q$["$9$ বর্গ সে.মি.", "$10$ বর্গ সে.মি.", "ত্রিভুজ অঙ্কন সম্ভব নয়", "অসীম"]$q$::jsonb, 2, $q$ত্রিভুজের যেকোনো দুই বাহুর সমষ্টি তৃতীয় বাহুর চেয়ে বড় হতে হয়।
@@ -28,11 +21,6 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 এর অর্ধেক $= 160° ÷ 2 = 80°$
 
 $35°$ হলো পূরক কোণের অর্ধেক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N004$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
-  $q$$∠x = 80°$ হলে, $∠x$ এর সম্পূরক কোণের এক-পঞ্চমাংশ কত?$q$, 
-  $q$["$100°$", "$50°$", "$22°$", "$20°$"]$q$::jsonb, 3, $q$সম্পূরক কোণ $= 180° - 80° = 100°$
-
-এর এক-পঞ্চমাংশ $= 100° ÷ 5 = 20°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-N005$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$কোনো ত্রিভুজের—
 
@@ -312,6 +300,20 @@ from (values
   ($q$SSC-HM-04-MCQ-T018$q$, $q$[]$q$::jsonb, $q$["হবিগঞ্জ সরকারি উচ্চ বিদ্যালয়, হবিগঞ্জ"]$q$::jsonb),
   ($q$SSC-HM-04-MCQ-T026$q$, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-HM-04-MCQ-T027$q$, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল, ফরিদপুর"]$q$::jsonb),
-  ($q$SSC-HM-04-MCQ-T035$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb)
+  ($q$SSC-HM-04-MCQ-T035$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-08-MCQ-T002$q$, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-08-MCQ-T011$q$, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb)
 ) as v(id, boards, schools)
 where b.id = v.id;
+
+-- An earlier copy of this file added two questions that Chapter 8 already has. If it was run, students' answers
+-- are moved to the Chapter 8 question (same options, same order) and the second copy is removed.
+insert into public.bank_progress (user_id, item_id, picked, is_correct, bookmarked, updated_at)
+select p.user_id, m.keep, p.picked, p.is_correct, p.bookmarked, p.updated_at
+from public.bank_progress p
+join (values ('SSC-HM-04-MCQ-N001', 'SSC-HM-08-MCQ-T011'), ('SSC-HM-04-MCQ-N004', 'SSC-HM-08-MCQ-T002')) as m(gone, keep) on m.gone = p.item_id
+join public.bank_items b on b.id = m.keep
+on conflict (user_id, item_id) do nothing;
+delete from public.bank_items b
+where (b.id = 'SSC-HM-04-MCQ-N001' and exists (select 1 from public.bank_items k where k.id = 'SSC-HM-08-MCQ-T011'))
+   or (b.id = 'SSC-HM-04-MCQ-N004' and exists (select 1 from public.bank_items k where k.id = 'SSC-HM-08-MCQ-T002'));

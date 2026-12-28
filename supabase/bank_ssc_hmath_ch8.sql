@@ -16,7 +16,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 ঘণ্টার কাঁটা 12 এর দাগ থেকে 30 মিনিটে $30 × \frac{1}{2}° = 15°$ ঘোরে।
 
 অন্তর্গত কোণ $= 180° - 15° = 165°$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-T002$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 2, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-T002$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$$∠x = 80°$ হলে $∠x$ এর সম্পূরক কোণের এক পঞ্চমাংশ কত?$q$, 
   $q$["$100°$", "$50°$", "$22°$", "$20°$"]$q$::jsonb, 3, $q$সম্পূরক কোণ $= 180° - 80° = 100°$
 
@@ -65,7 +65,7 @@ $2 + 3 + 4 = 9$
   $q$["$\\frac{5π}{6}$", "$\\frac{11π}{6}$", "$\\frac{5π}{3}$", "$\\frac{4π}{3}$"]$q$::jsonb, 3, $q$$\cot\frac{π}{3} = \frac{1}{\sqrt{3}}$। কোট্যানজেন্ট ধনাত্মক প্রথম ও তৃতীয় চতুর্ভাগে।
 
 প্রথম চতুর্ভাগ সীমার বাইরে, তাই তৃতীয় চতুর্ভাগে $θ = π + \frac{π}{3} = \frac{4π}{3}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-T011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-T011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$সমবাহু ত্রিভুজের শিরঃকোণের সম্পূরক কোণের দুই-তৃতীয়াংশের মান কত ডিগ্রি?$q$, 
   $q$["$120°$", "$100°$", "$80°$", "$60°$"]$q$::jsonb, 2, $q$শিরঃকোণ $60°$, এর সম্পূরক কোণ $180° - 60° = 120°$
 
