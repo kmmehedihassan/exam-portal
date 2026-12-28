@@ -86,7 +86,12 @@ where b.id = v.gone and exists (select 1 from public.bank_items k where k.id = v
 # --- the chapter's bank files
 files=lambda n: [f[9:] for f in sorted(glob.glob(f'supabase/bank_ssc_physics_ch{n}[._]*sql')) if '2027' not in f]
 main=files(N); others=sum([files(n) for n in sorted({int(k[:2]) for k in KEEP if '-CQ-' in k})],[])
-lost=set(GONE); kept=set(new)
+lost=set(GONE); kept=set(new); seen=set()
+# --- corrected answers: "fix": {"124:3": "new answer"}
+fixed={}
+for k,a in C.get('fix',{}).items():
+    g,n=k.split(':'); r=B[P+g]; ps=fixed.setdefault(P+g,J(r['parts'])); ps[int(n)]['a']=a
+fix_sql=''.join(f"update public.bank_items set parts = $q${js(ps)}$q$::jsonb where id = $q${i}$q$;\n" for i,ps in fixed.items())
 def swap(s,l):
     for a,b in l:
         assert a in s,a; s=s.replace(a,b)
@@ -106,23 +111,32 @@ for f in others+main:
             x,c=re.subn(r"\$q\$\[[^$]*\]\$q\$::jsonb, \$q\$\[[^$]*\]\$q\$::jsonb\)$",lambda _:f"$q${js(bo)}$q$::jsonb, $q${js(sc)}$q$::jsonb)",x); assert c==1
             x,c=re.subn(r"\$q\$\[[^$]*\]\$q\$::jsonb, (\d+, \$q\$cq\$q\$)",lambda m:f"$q${js(se)}$q$::jsonb, {m[1]}",x,count=1); assert c==1
             s=s[:m.start()]+x+s[m.end():]; kept.discard(k)
+    for i,ps in fixed.items():
+        m=re.search(r"\n\(\$q\$"+re.escape(i)+r"\$q\$, 'SSC'.*?::jsonb\)(?=,|\non conflict)",s,re.S)
+        if m:
+            old=re.findall(r'\$q\$(\[\{"q":.*?\])\$q\$::jsonb',m[0],re.S); assert len(old)==1
+            s=s[:m.start()]+m[0].replace(old[0],js(ps))+s[m.end():]
     s=s if f not in C['counts'] else swap(s,C['counts'][f])
-    m=re.search(r'\n-- remove Chapter \d+ (?:questions|CQs) that are no longer',s) if f in main else None
+    m=re.search(r'\n-- remove (?:2025-book )?Chapter \d+ (?:questions|CQs) that are no longer',s) if f in main else None
     if m:
         s=s[:m.start()+1]+block+s[m.start():]
         i=s.index('delete from public.bank_items',m.start()+len(block)); d=s[i:]
-        for g in GONE:
-            assert d.count(f'$q${P}{g}$q$')==1
-            if g in CROSS: continue   # deleted below, only when the kept question of the other chapter is there
+        seen|={g for g in GONE if f'$q${P}{g}$q$' in d}; part=0
+        for g,k in GONE.items():
+            # when the kept question is in another chapter or on another file's list, the repeat is deleted below, only if that question is there
+            if g in CROSS or f'$q${F(k)}$q$' not in d: part=1; continue
             d=d.replace(f'$q${P}{g}$q$, ','').replace(f', $q${P}{g}$q$','')
-        s=s[:i]+d+('\n'+gone_sql if CROSS else ''); main_done=f
+        for q in rows.values():
+            q=q[0]; b4=f"$q${q['before']}$q$, "
+            if q['file'] in main and q['file']!=f and b4 in d: d=d.replace(b4,f"$q${q['id']}$q$, {b4}",1)
+        s=s[:i]+d+('\n'+gone_sql if part else ''); main_done=f
     W(f,s)
 if 'main_done' not in globals():   # the chapter has no clean-up at its end: add one for the repeats
     W(f,R(f).rstrip('\n')+'\n\n'+block+'\n'+gone_sql); main_done=f
-assert not lost and not kept,(lost,kept); print('merge block in',main_done)
+assert not lost and not kept,(lost,kept); assert not seen or seen==set(GONE),set(GONE)-seen; print('merge block in',main_done)
 for q,row in rows.values():
     s=R(q['file']); a=f"\n($q${q['before']}$q$, 'SSC'"; assert s.count(a)==1; s=s.replace(a,'\n'+row+','+a)
-    if re.search(r'\ndelete from',s): assert f"$q${q['before']}$q$, " in s[s.index('\ndelete from'):]; i=s.index('\ndelete from'); s=s[:i]+s[i:].replace(f"$q${q['before']}$q$, ",f"$q${q['id']}$q$, $q${q['before']}$q$, ",1)
+    if re.search(r'\ndelete from',s) and q['file'] not in main: assert f"$q${q['before']}$q$, " in s[s.index('\ndelete from'):]; i=s.index('\ndelete from'); s=s[:i]+s[i:].replace(f"$q${q['before']}$q$, ",f"$q${q['id']}$q$, $q${q['before']}$q$, ",1)
     W(q['file'],swap(s,C['counts'][q['file']]) if q['file'] not in main else s)
 # --- 2027 file: tags only
 f=f'bank_ssc_physics_ch{N}_2027.sql'; s=R(f)
@@ -144,7 +158,7 @@ begin;
 from (values
   {tags}
 ) v(id, sets, boards, schools) where b.id = v.id;
-
+{fix_sql}
 {block}
 {gone_sql}commit;
 """)

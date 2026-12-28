@@ -15,11 +15,7 @@
 Every pair of Chapter 8 CQs was compared. As in Chapter 7, a CQ is merged only when it is the **same in every part**: the same stimulus and the same ক, খ, গ and ঘ. Only one pair is:
 - **CQ-092** is merged into **CQ-034**. CQ-034 keeps its schools and boards and gets CQ-092's as well. CQ-034's stimulus also states the numbers (15 cm, f = 12 cm). CQ-092's two figures are no longer used, so they were removed. 127 CQs became **126**.
 
-**Kept on purpose:** these CQs share a stimulus but ask a different ক or খ, and sometimes a different গ/ঘ:
-- 009/126 and 011/077/123
-- 018/070, 020/071 and 022/065/093
-- 006/108, 014/115 and 016/030
-- 017/100/101, 066/067 and 078/089
+The CQs with the same story, numbers, গ and ঘ but another ক or খ are now merged too: see "Repeated CQs merged" at the end.
 
 These look alike but differ in a number or fact:
 - 021/124: the image is অদৃশ্যমান (virtual) vs দৃশ্যমান (real)
@@ -184,7 +180,7 @@ Notes:
 - **SSC-PHY-08-CQ-120**
   - ১২০(ক, খ): নিউটনের সূত্র ও মাত্রা সমীকরণ অন্য অধ্যায়ের বিষয় (সমন্বিত প্রশ্ন)।
 - **SSC-PHY-08-CQ-124**
-  - ১২৪: উদ্দীপকে বিম্ব 'দৃশ্যমান' বলা হয়েছে, কিন্তু বই ২১(গ) (অদৃশ্যমান/অবাস্তব বিম্ব, u = 20 cm) দেখতে বলেছে; বাস্তব বিম্ব ধরলে u = 40 cm। দুটিই দেওয়া হয়েছে। ঘ-অংশেও বই ২১(গ) লিখেছে, সম্ভবত ২১(ঘ)।
+  - The question says the image is visible (real), so u = 40 cm. The book points to CQ-021 (virtual image, u = 20 cm). গ, ঘ and the ray diagram now answer the question as it is asked.
 - **SSC-PHY-08-CQ-127**
   - ১২৭(ঘ): বইয়ে অবতল দর্পণের জন্য f₂ = −12 cm লেখা হয়েছে কিন্তু হিসাবে +12 ব্যবহার করা হয়েছে; এখানে f₂ = +12 cm লেখা হয়েছে।
 - **SSC-PHY-08-CQ-128**
@@ -336,7 +332,7 @@ MCQ-022 / G060 were in the bank before this book and ask the same thing (G060 na
 
 # 2027 test-paper book
 
-48 new questions (3 MCQs, 17 short questions, 28 CQs) are in `bank_ssc_physics_ch8_2027.sql`, with ids ending in `N001`, `N002` and so on. 67 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+48 new questions (3 MCQs, 17 short questions, 28 CQs) are in `bank_ssc_physics_ch8_2027.sql`, with ids ending in `N001`, `N002` and so on. 66 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
 
 ## Counted as repeats
 
@@ -354,3 +350,30 @@ MCQ-022 / G060 were in the bank before this book and ask the same thing (G060 na
 ## Corrected later
 
 **CQ-003** (angle of incidence 40°) and **CQ-004** (i = 45°, r = 30°) had misread angles. The question and the answer to part গ are corrected in `bank_ssc_physics_ch8_part1.sql` and `fix_wrong_questions.sql`.
+
+# Repeated CQs merged
+
+A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 16 CQs became part of 14. The kept question has the boards, schools and sets of all its copies.
+
+| Kept | Merged into it | Question |
+|---|---|---|
+| CQ-006 | 108 | f = 25 cm, object moved from 30 cm to 65 cm (X or y is only the name) |
+| CQ-009 | 126 | Bamboo stick of 12 cm at 20 cm from a concave mirror |
+| CQ-011 | 123 | Convex mirror, CP = 12 cm, PB = 8 cm |
+| CQ-014 | 115 | Concave mirror, OP = 12 cm, YP = 8 cm |
+| CQ-017 | T038 | Two mirrors, CP = 30 cm, object at 4 mm and 6 mm |
+| CQ-018 | 070 | Concave mirror, O at 40 cm |
+| CQ-020 | 071, T044 | PF = 4 cm, object of 5 cm |
+| CQ-022 | 065, 093 | f = 10 cm, object at 20 cm |
+| CQ-024 | T049 | Object at 10 cm, virtual image at 20 cm |
+| CQ-026 | T039 | Radius 20 cm (diameter 40 cm in the copy), object at 15 cm |
+| CQ-028 | 112 | PF = 10 cm, object at 15 cm |
+| CQ-T001 | 010 | Radius 20 cm, rod of 4 cm at 25 cm |
+| CQ-T030 | 106 | Object beyond C |
+| CQ-T041 | 066 | Object of 10 cm × 5 cm at 50 cm, radius 80 cm |
+
+- Two খ parts were asked nowhere else, so they are now short questions: **SSC-PHY-08-SQ-062** (what reflection depends on, from CQ-010) and **SSC-PHY-06-SQ-G333** (why a quilt is dried in the sun, from CQ-108). The other ক and খ are still in the bank, some in other words.
+- Students' answers, bookmarks, flashcard memory and mistake reports move to the kept question.
+- `merge_ch8_repeats.sql` does the same on a site where the Chapter 8 files have already run. The merge list is in `tools/bank/merges/ch8.json`.
+
+**Kept on purpose:** **CQ-067** (গ asks for the area), **CQ-077** (ঘ asks about a concave mirror), **CQ-016** and **CQ-030** (other ঘ), **CQ-078** and **CQ-089** (other গ and ঘ), **CQ-062** and **CQ-N028** (one asks for the virtual image, the other for both), **CQ-021** and **CQ-124** (virtual and real image), **CQ-098** and **CQ-N026** (40 cm and 60 cm), **CQ-100** and **CQ-101** (other distances).
