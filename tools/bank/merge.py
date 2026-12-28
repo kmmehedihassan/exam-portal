@@ -5,12 +5,14 @@ J=lambda x: json.loads(x) if isinstance(x,str) else (x or [])
 import glob
 C=json.load(open(f'tools/bank/merges/ch{sys.argv[1]}.json',encoding='utf-8')); N=int(sys.argv[1]); P=f'SSC-PHY-{N:02d}-CQ-'; KEEP=C['keep']
 GONE={g:k for k,v in KEEP.items() for g in v}
+F=lambda k: 'SSC-PHY-'+k if '-CQ-' in k else P+k   # a kept question may be in another chapter: "08-CQ-012"
+CROSS=[g for g,k in GONE.items() if '-CQ-' in k]
 B={r['id']:r for r in bp.load()}
 uni=lambda ls:[x for i,x in enumerate(sum(ls,[])) if x not in sum(ls,[])[:i]]
 js=lambda x: json.dumps(x,ensure_ascii=False)
 new={}
 for k,v in KEEP.items():
-    rs=[B[P+i] for i in [k]+v]; new[P+k]=[uni([J(r[c]) for r in rs]) for c in('sets','boards','schools')]
+    rs=[B[F(i)] for i in [k]+v]; new[F(k)]=[uni([J(r[c]) for r in rs]) for c in('sets','boards','schools')]
 for k,v in new.items(): print(k[8:],*v)
 # --- short questions made from a ক or খ that lives nowhere else
 rows={}
@@ -34,7 +36,7 @@ for g,k in GONE.items():
         assert t is None or t in B
         if t: cards.append((f'{P}{g}:{n}',f'{t}:{n}',t))
         else: print('no twin card',g,n,J(B[P+g]['parts'])[n]['q'])
-pairs=',\n    '.join(f"('{P}{g}', '{P}{k}')" for g,k in GONE.items())
+pairs=',\n    '.join(f"('{P}{g}', '{F(k)}')" for g,k in GONE.items())
 cv=',\n      '.join(f"('{a}', '{b}', '{c}')" for a,b,c in cards)
 block=f"""-- Repeated creative questions (the same story, numbers, গ and ঘ) are now one question.
 -- Students' work on a repeat moves to the question that is kept; work already on the kept question is not overwritten.
@@ -77,18 +79,19 @@ end $merge$;
 """
 R=lambda f: open('supabase/'+f,encoding='utf-8').read()
 def W(f,s): open('supabase/'+f,'w',encoding='utf-8').write(s)
-gl=', '.join(f"('{P}{g}', '{P}{k}')" for g,k in GONE.items())
+gl=', '.join(f"('{P}{g}', '{F(k)}')" for g,k in GONE.items())
 gone_sql=f"""delete from public.bank_items b using (values {gl}) v(gone, kept)
 where b.id = v.gone and exists (select 1 from public.bank_items k where k.id = v.kept);
 """
 # --- the chapter's bank files
-main=[f[9:] for f in sorted(glob.glob(f'supabase/bank_ssc_physics_ch{N}*.sql')) if '2027' not in f]
+files=lambda n: [f[9:] for f in sorted(glob.glob(f'supabase/bank_ssc_physics_ch{n}[._]*sql')) if '2027' not in f]
+main=files(N); others=sum([files(n) for n in sorted({int(k[:2]) for k in KEEP if '-CQ-' in k})],[])
 lost=set(GONE); kept=set(new)
 def swap(s,l):
     for a,b in l:
         assert a in s,a; s=s.replace(a,b)
     return s
-for f in main:
+for f in others+main:
     s=R(f)
     for g in GONE:
         m=re.search(r"\n\(\$q\$"+re.escape(P+g)+r"\$q\$, 'SSC'.*?::jsonb\)(,|(?=\non conflict))",s,re.S)
@@ -104,12 +107,15 @@ for f in main:
             x,c=re.subn(r"\$q\$\[[^$]*\]\$q\$::jsonb, (\d+, \$q\$cq\$q\$)",lambda m:f"$q${js(se)}$q$::jsonb, {m[1]}",x,count=1); assert c==1
             s=s[:m.start()]+x+s[m.end():]; kept.discard(k)
     s=s if f not in C['counts'] else swap(s,C['counts'][f])
-    m=re.search(r'\n-- remove Chapter \d+ questions that are no longer',s)
+    m=re.search(r'\n-- remove Chapter \d+ (?:questions|CQs) that are no longer',s) if f in main else None
     if m:
         s=s[:m.start()+1]+block+s[m.start():]
         i=s.index('delete from public.bank_items',m.start()+len(block)); d=s[i:]
-        for g in GONE: assert d.count(f'$q${P}{g}$q$')==1; d=d.replace(f'$q${P}{g}$q$, ','').replace(f', $q${P}{g}$q$','')
-        s=s[:i]+d; main_done=f
+        for g in GONE:
+            assert d.count(f'$q${P}{g}$q$')==1
+            if g in CROSS: continue   # deleted below, only when the kept question of the other chapter is there
+            d=d.replace(f'$q${P}{g}$q$, ','').replace(f', $q${P}{g}$q$','')
+        s=s[:i]+d+('\n'+gone_sql if CROSS else ''); main_done=f
     W(f,s)
 if 'main_done' not in globals():   # the chapter has no clean-up at its end: add one for the repeats
     W(f,R(f).rstrip('\n')+'\n\n'+block+'\n'+gone_sql); main_done=f
@@ -121,7 +127,7 @@ for q,row in rows.values():
 # --- 2027 file: tags only
 f=f'bank_ssc_physics_ch{N}_2027.sql'; s=R(f)
 for g,k in GONE.items():   # only the repeat was found in the 2027 book: its row becomes the kept question's row
-    if f'\n  ($q${P}{g}$q$, ' in s and f'\n  ($q${P}{k}$q$, ' not in s: s=s.replace(f'\n  ($q${P}{g}$q$, ',f'\n  ($q${P}{k}$q$, ')
+    if f'\n  ($q${P}{g}$q$, ' in s and f'\n  ($q${F(k)}$q$, ' not in s: s=s.replace(f'\n  ($q${P}{g}$q$, ',f'\n  ($q${F(k)}$q$, ')
 for g in GONE: s=re.sub(r"\n  \(\$q\$"+P+g+r"\$q\$, [^\n]*?\)(,?)(?=\n)",lambda m:'' if m[1] else 1/0,s)
 for k,(se,bo,sc) in new.items():
     s,c=re.subn(r"\n  \(\$q\$"+k+r"\$q\$, [^\n]*?::jsonb\)(,?)(?=\n)",lambda m:f"\n  ($q${k}$q$, $q${js(bo)}$q$::jsonb, $q${js(sc)}$q$::jsonb){m[1]}",s); print(k,'2027 rows',c)

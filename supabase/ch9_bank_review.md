@@ -68,10 +68,10 @@ New diagrams: T007, T009, T045, T052 in `samples/ch9/`, drawn in the same style 
 
 ## 2025 test-paper book (Chapter 9 CQ section, 75 solved CQs)
 
-73 CQs are in `bank_ssc_physics_ch9_cq.sql`, with ids `SSC-PHY-09-CQ-###` (### = the book's number). The book's CQs 76–96 are only download links, so they are not included.
+65 of these CQs are in `bank_ssc_physics_ch9_cq.sql`, with ids `SSC-PHY-09-CQ-###` (### = the book's number). The book's CQs 76–96 are only download links, so they are not included.
 
 - **Merged:** two CQs are the same, in every part, as CQs already in the Chapter 8 bank, so they are kept there: CQ 2 = SSC-PHY-08-CQ-012 and CQ 7 = SSC-PHY-08-CQ-013. Their part ঘ (about lenses) had no full answer in Chapter 8; it now has the 2025 book's answer and diagram.
-- **Kept separate:** CQs that share a scenario but differ in at least one part: 3/51, 5/45, 11/34, 20/32/57/62, 13/39, 17/52, and 70 (same scenario as SSC-PHY-08-CQ-012).
+- **Kept separate:** CQs that share a scenario but differ in at least one part: 13/39 (other numbers). The CQs with the same গ and ঘ are merged, see "Repeated CQs merged".
 
 ### Notes on the CQs
 
@@ -112,7 +112,7 @@ All CQ diagrams (`SSC-PHY-09-CQ-*.png`) are clean redraws. Standard ray diagrams
 
 # 2027 test-paper book
 
-56 new questions (8 MCQs, 7 short questions, 41 CQs) are in `bank_ssc_physics_ch9_2027.sql`, with ids ending in `N001`, `N002` and so on. 50 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+56 new questions (8 MCQs, 7 short questions, 41 CQs) are in `bank_ssc_physics_ch9_2027.sql`, with ids ending in `N001`, `N002` and so on. 49 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
 
 ## Counted as repeats
 
@@ -134,3 +134,23 @@ The angles were misread from the older scan; both test-paper books print the val
 
 - **08-CQ-003** (Rajshahi 2025): the angle of incidence is 40°, not 45°, so r = 28.9°.
 - **08-CQ-004** (Dinajpur 2025): i = 45° and r = 30°, not 40° and 25°, so the refractive index is 1.41.
+
+# Repeated CQs merged
+
+A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 8 CQs became part of 6. The kept question has the boards, schools and sets of all its copies.
+
+| Kept | Merged into it | Question |
+|---|---|---|
+| CQ-020 | 032, 057, 062 | Lens of +2.5 D, object at 20 cm |
+| CQ-003 | 051 | Glasses of −50 cm for watching football (only the person's name differs) |
+| CQ-005 | 045 | Lens of −2 D, object at 25 cm |
+| CQ-011 | 034 | Light into a liquid at 45° and 30°, concave lens and mirror |
+| CQ-017 | 052 | Convex lens with 2F at 40 cm |
+| **08-CQ-012** (Chapter 8) | 070 | Concave mirror, 36 cm and 6 cm, and a convex lens |
+
+- Every ক and খ of the merged questions is still asked in another question of the bank. খ of CQ-052 (two properties of a plane mirror) is part of **08-SQ-021** (four properties).
+- Students' answers, bookmarks, flashcard memory and mistake reports move to the kept question.
+- CQ-070 is removed only when 08-CQ-012 is in the database, so run the Chapter 8 files first.
+- `merge_ch9_repeats.sql` does the same on a site where the Chapter 9 files have already run. The merge list is in `tools/bank/merges/ch9.json`.
+
+**Kept on purpose:** **CQ-009** and **CQ-073** (other angles, light goes the other way), **CQ-043** (60° and 45°), **CQ-N029** (convex lens and mirror), **CQ-N018** and **CQ-N030** (convex and concave lens), **CQ-031** (100 cm), **CQ-013**, **CQ-039** and **CQ-N033** (other numbers).

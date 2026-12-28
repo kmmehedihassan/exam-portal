@@ -29,4 +29,4 @@ After `build.py`, run `python3 answers.py 7`: it compares the numbers in the ans
 
 ## Merging repeated CQs (`merge.py`)
 
-Write `merges/chN.json`: `keep` (kept question and its repeats), `short` (a ক or খ that lives nowhere else becomes a short question), `cards` (where a flashcard moves when its twin is not found) and `counts` (text to change in file headers). Then run `python3 tools/bank/merge.py N` once from the repo root. It edits the chapter's bank files and writes `supabase/merge_chN_repeats.sql`. Check by hand first that the story, the numbers, গ and ঘ are the same.
+Write `merges/chN.json`: `keep` (kept question and its repeats), `short` (a ক or খ that lives nowhere else becomes a short question), `cards` (where a flashcard moves when its twin is not found) and `counts` (text to change in file headers). Then run `python3 tools/bank/merge.py N` once from the repo root. It edits the chapter's bank files and writes `supabase/merge_chN_repeats.sql`. Check by hand first that the story, the numbers, গ and ঘ are the same. A kept question may be in another chapter: write it as `"08-CQ-012"`.

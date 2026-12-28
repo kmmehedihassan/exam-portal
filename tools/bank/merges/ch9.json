@@ -1,0 +1,49 @@
+{
+ "keep": {
+  "020": [
+   "032",
+   "057",
+   "062"
+  ],
+  "003": [
+   "051"
+  ],
+  "005": [
+   "045"
+  ],
+  "011": [
+   "034"
+  ],
+  "017": [
+   "052"
+  ],
+  "08-CQ-012": [
+   "070"
+  ]
+ },
+ "cards": {
+  "032:0": "09-CQ-013",
+  "057:0": "09-CQ-020",
+  "057:1": "08-CQ-034",
+  "062:1": "09-CQ-003",
+  "051:1": "10-CQ-011",
+  "045:0": "08-CQ-011",
+  "045:1": "08-CQ-111",
+  "034:1": "08-CQ-022",
+  "052:0": "08-CQ-006"
+ },
+ "counts": {
+  "bank_ssc_physics_ch9_cq.sql": [
+   [
+    "74 CQs, each with its four parts and answers: 73 from",
+    "66 CQs, each with its four parts and answers: 65 from"
+   ]
+  ],
+  "bank_ssc_physics_ch9_2027.sql": [
+   [
+    "50 questions of the book",
+    "49 questions of the book"
+   ]
+  ]
+ }
+}
