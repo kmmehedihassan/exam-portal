@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 13 — আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স: questions from the 2027 test-paper book
---  4 new MCQs, 15 new short questions and 5 new CQs. 36 questions of the book were already in the bank;
+--  4 new MCQs, 15 new short questions and 5 new CQs. 37 questions of the book were already in the bank;
 --  the last part of this file only adds the 2027 set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER the other Chapter 13 files.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
@@ -198,10 +198,11 @@ update public.bank_items b set
   boards = v.boards, schools = v.schools
 from (values
   ($q$SSC-PHY-11-MCQ-T038$q$, $q$[{"b": "Dinajpur", "y": 2019}, {"b": "Dinajpur", "y": 2017}, {"b": "Dhaka", "y": 2016}, {"b": "Dinajpur", "y": 2016}, {"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-13-CQ-T001$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
+  ($q$SSC-PHY-13-CQ-T001$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-13-CQ-T002$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-  ($q$SSC-PHY-13-CQ-T003$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "লালমনিরহাট সরকারি উচ্চ বিদ্যালয়", "সিডিএ পাবলিক স্কুল এন্ড কলেজ, চট্টগ্রাম", "সেন্ট প্ল্যাসিডস্ হাই স্কুল, চট্টগ্রাম", "ব্লু বার্ড হাই স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+  ($q$SSC-PHY-13-CQ-T003$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-13-CQ-T004$q$, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-PHY-13-CQ-T005$q$, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
   ($q$SSC-PHY-13-CQ-T016$q$, $q$[]$q$::jsonb, $q$["আওয়ার লেডী অব ফাতিমা গার্লস হাই স্কুল, কুমিল্লা", "দিনাজপুর জিলা স্কুল"]$q$::jsonb),
   ($q$SSC-PHY-13-CQ-T024$q$, $q$[]$q$::jsonb, $q$["আলেকান্দা রূপাতলী মাধ্যমিক বালিকা বিদ্যালয়, বরিশাল", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
   ($q$SSC-PHY-13-MCQ-G006$q$, $q$[]$q$::jsonb, $q$[]$q$::jsonb),

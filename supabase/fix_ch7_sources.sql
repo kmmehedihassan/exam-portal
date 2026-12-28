@@ -20,7 +20,7 @@ update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["হলি 
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-053$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-054$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-055$q$;
-update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা", "পাবনা ক্যাডেট কলেজ"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-056$q$;
+update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-056$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-057$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-058$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["গভর্নমেন্ট সায়েন্স হাই স্কুল, তেজগাঁও, ঢাকা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-059$q$;
@@ -78,7 +78,7 @@ update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["পুল�
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["যশোর জিলা স্কুল"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-117$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, খুলনা"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-119$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বাগেরহাট সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-120$q$;
-update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["কুষ্টিয়া জিলা স্কুল", "ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-121$q$;
+update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-121$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বরিশাল জিলা স্কুল"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-122$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-123$q$;
 update public.bank_items set boards = $q$[]$q$::jsonb, schools = $q$["পটুয়াখালী কালেক্টরেট স্কুল এন্ড কলেজ"]$q$::jsonb where id = $q$SSC-PHY-07-CQ-124$q$;

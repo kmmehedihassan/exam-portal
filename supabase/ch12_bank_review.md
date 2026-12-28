@@ -1,8 +1,8 @@
 # Chapter 12 bank — questions to check
 
-196 MCQs, 89 short questions and 45 CQs for Chapter 12 (বিদ্যুতের চৌম্বক ক্রিয়া), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 12 questions to add or to repeat.
+196 MCQs, 89 short questions and 52 CQs for Chapter 12 (বিদ্যুতের চৌম্বক ক্রিয়া), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 12 questions to add or to repeat.
 
-Where the book only says "see question N", a full answer was written for this question's own numbers. CQs with the same story, numbers, গ and ঘ are one question (see "Repeated CQs merged"). The board CQs 53–59 at the end of the chapter are printed only as web links, not as questions, so they are not included. Guide MCQs 1–5 are not in the screen recording; send a photo of that page to add them.
+Where the book only says "see question N", a full answer was written for this question's own numbers. Some CQs share a stimulus with another CQ but ask different parts; they are kept as separate questions. The board CQs 53–59 at the end of the chapter are printed only as web links, not as questions, so they are not included. Guide MCQs 1–5 are not in the screen recording; send a photo of that page to add them.
 
 ## Merged repeats
 
@@ -81,12 +81,17 @@ Where the book only says "see question N", a full answer was written for this qu
 - **SSC-PHY-12-MCQ-T040**: The book prints option ঘ as 2000 W and works it with 4² × 50; the correct value is 2² × 50 = 200 W. Option ঘ corrected to 200 W.
 - **SSC-PHY-12-CQ-T014**: Part ঘ: the book says household supply is 250 V; the usual supply is 220 V. The answer now says B's 250 V is close to the household supply.
 - **SSC-PHY-12-CQ-T017**: The book's stem calls both $N_P$ and $N_S$ the primary's turns; $N_S$ is corrected to the secondary.
+- **SSC-PHY-12-CQ-T025**: Same stimulus as SSC-PHY-12-CQ-T011 with a different part ক; kept as its own question.
+- **SSC-PHY-12-CQ-T027**: Same stimulus as SSC-PHY-12-CQ-T011 with different parts ক and খ; kept as its own question.
 - **SSC-PHY-12-CQ-T030**: Part ঘ: the book's answer (240 V) keeps the secondary at 200 V, which would still drive 8 A. With the load fixed (25 Ω), 0.833 A needs 25 V on the primary; answer corrected.
+- **SSC-PHY-12-CQ-T031**: Same stimulus as SSC-PHY-12-CQ-T028 with different parts ক and খ; kept as its own question.
+- **SSC-PHY-12-CQ-T032**: Same figure and data as SSC-PHY-12-CQ-T002 with a different part ক; kept as its own question.
 - **SSC-PHY-12-CQ-T034**: Part ঘ follows the book: it compares powers only. The transformer gives 220 V while the circuit is rated for 12 V, so in practice the voltage would also need to be stepped down.
 - **SSC-PHY-12-CQ-T039**: Part গ: the figure gives no turns or secondary voltage; the book's answer 1320 W implies Vs = 660 V. Kept the book's value with that explained.
 - **SSC-PHY-12-CQ-T041**: Part ঘ: the book takes the speed at 6 s as 50 + (−8)×6 = 2 m/s (using 50 instead of u = 58), giving −56 m. Corrected: speed 10 m/s, displacement −24 m; the conclusion (moves back) is unchanged.
 - **SSC-PHY-12-CQ-T043**: Part গ: the book prints 103.85 V; the correct value is 45 × 1.5 / 6.5 = 10.38 V (its own part ঘ uses 67.5 W, which matches 10.38 V).
 - **SSC-PHY-12-CQ-T045**: Part ঘ: the book takes the original secondary voltage as 220 × 4 = 880 V (turns ratio upside down), which contradicts its own 16 A. Corrected to 55 V, so the voltage drops by 51.33 V.
+- **SSC-PHY-12-CQ-T050**: Same data as SSC-PHY-12-CQ-T008 with different parts ক and খ; kept as its own question.
 - **SSC-PHY-12-CQ-T052**: The book draws a battery in the transformer's primary, but a transformer needs AC; the figure here uses an AC source.
 - **SSC-PHY-12-MCQ-G023**: The school tag is blurred in the recording; read as প্রতাপগঞ্জ হাই স্কুল, লক্ষ্মীপুর — please check.
 - **SSC-PHY-12-MCQ-G029**: The school tag is blurred in the recording; read as কিশোর উচ্চ বিদ্যালয়, নোয়াখালী — please check.
@@ -117,7 +122,7 @@ Where the book only says "see question N", a full answer was written for this qu
 - Four short questions are already part খ of a CQ. Short question 22 (why AC is given to the primary coil) is the same idea as **SQ-G137**.
 - Book no. 25 has the data and part ঘ of **CQ-T011**. Its part গ also asks for the secondary voltage (240 V); it counts as a repeat.
 - **MCQ-G043** differs from the book in one wrong option only.
-- Kept as new because a number differs: **CQ-N014** (2 kW motor; **CQ-T028** has 1.5 kW), **CQ-N015** (700 V; **CQ-T011** has 600 V), **SQ-N008** (5 times; **SQ-G138** has 8 times).
+- Kept as new because a number differs: **CQ-N014** (2 kW motor; **CQ-T028** and **CQ-T031** have 1.5 kW), **CQ-N015** (700 V; **CQ-T011** has 600 V), **SQ-N008** (5 times; **SQ-G138** has 8 times).
 
 ## Printed mistakes and choices
 
@@ -128,21 +133,3 @@ Where the book only says "see question N", a full answer was written for this qu
 - **CQ-N021 (ঘ)**: 500 V lowers the loss, but real long lines use thousands of volts; the answer says both.
 - **CQ-N012 (ঘ)**: the load on the secondary coil is taken as unchanged.
 - **MCQ-N001**: the data of the transformer were added to the question.
-
-# Repeated CQs merged
-
-A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 7 CQs became part of 5. The kept question has the boards, schools and sets of all its copies.
-
-| Kept | Merged into it | Question |
-|---|---|---|
-| CQ-T011 | T025, T027 | Transformer 600 V, 2 A, and a motor of 50% efficiency |
-| CQ-T028 | T031 | Transformer 450 V, 1.5 A, and a 1.5 kW motor |
-| CQ-T002 | T032 | Figure with a 12.5 kW motor |
-| CQ-T014 | T020 | Table of transformers A and B |
-| CQ-T008 | T022, T050 | Transformer 20 V to 50 V, 100 turns (T022 gave the same data as a figure) |
-
-- Other ক and খ parts of the copies are still asked elsewhere in the bank. The one that was not (rules for using a computer, from T022) is now **SSC-PHY-13-SQ-G075** in Chapter 13.
-- Students' answers, bookmarks, flashcard memory and mistake reports move to the kept question.
-- `merge_ch12_repeats.sql` does the same on a site where the Chapter 12 files have already run. The merge list is in `tools/bank/merges/ch12.json`.
-
-**Kept on purpose:** **CQ-N014** (2 kW motor), **CQ-N015** (700 V), **CQ-N016** (50 V to 150 V) and **CQ-T043** (45 V, 6.5 A) have other numbers. **CQ-T015** and **CQ-T023** ask a different গ.

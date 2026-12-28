@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 9 — আলোর প্রতিসরণ: questions from the 2027 test-paper book
---  8 new MCQs, 7 new short questions and 41 new CQs. 49 questions of the book were already in the bank;
+--  8 new MCQs, 7 new short questions and 41 new CQs. 50 questions of the book were already in the bank;
 --  the last part of this file only adds the 2027 set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER the other Chapter 9 files.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
@@ -316,18 +316,19 @@ update public.bank_items b set
 from (values
   ($q$SSC-PHY-08-CQ-003$q$, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-08-CQ-004$q$, $q$[{"b": "Dinajpur", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-08-CQ-012$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["দি বাডস্ রেসিডেনসিয়্যাল মডেল স্কুল এন্ড কলেজ, শ্রীমঙ্গল, মৌলভীবাজার"]$q$::jsonb),
+  ($q$SSC-PHY-08-CQ-012$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-08-CQ-013$q$, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-001$q$, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-09-CQ-003$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+  ($q$SSC-PHY-09-CQ-003$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-004$q$, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$["সেন্ট প্ল্যাসিডস্ স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
-  ($q$SSC-PHY-09-CQ-005$q$, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$["মানিকগঞ্জ সরকারি উচ্চ বিদ্যালয়, মানিকগঞ্জ"]$q$::jsonb),
+  ($q$SSC-PHY-09-CQ-005$q$, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-006$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-009$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-09-CQ-011$q$, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["শহিদ বীর উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  ($q$SSC-PHY-09-CQ-011$q$, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-013$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-015$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-016$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-PHY-09-CQ-034$q$, $q$[]$q$::jsonb, $q$["শহিদ বীর উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-055$q$, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা", "দিনাজপুর জিলা স্কুল"]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-063$q$, $q$[]$q$::jsonb, $q$["সেন্ট স্কলাসটিকাস গার্লস স্কুল এন্ড কলেজ, চট্টগ্রাম", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
   ($q$SSC-PHY-09-CQ-071$q$, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর", "কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),

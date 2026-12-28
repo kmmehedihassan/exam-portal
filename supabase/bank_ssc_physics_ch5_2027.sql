@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Physics, Chapter 5 — পদার্থের অবস্থা ও চাপ: questions from the 2027 test-paper book
---  3 new MCQs, 11 new short questions and 49 new CQs. 76 questions of the book were already in the bank;
+--  3 new MCQs, 11 new short questions and 49 new CQs. 78 questions of the book were already in the bank;
 --  the last part of this file only adds the 2027 set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER the other Chapter 5 files.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
@@ -372,23 +372,25 @@ from (values
   ($q$SSC-PHY-05-CQ-T007$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T008$q$, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T009$q$, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T010$q$, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল", "চট্টগ্রাম রেসিডেন্সিয়াল স্কুল এন্ড কলেজ", "বরিশাল জিলা স্কুল"]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T011$q$, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T010$q$, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T011$q$, $q$[{"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T012$q$, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T013$q$, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T014$q$, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি উচ্চ বিদ্যালয়", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁদপুর", "খাগড়াছড়ি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T015$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T014$q$, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T015$q$, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T016$q$, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T017$q$, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "ভোলা সরকারি উচ্চ বিদ্যালয়, ভোলা"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T020$q$, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T022$q$, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T028$q$, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T029$q$, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T030$q$, $q$[{"b": "Dinajpur", "y": 2020}, {"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["নরসিংদী সরকারি বালিকা উচ্চ বিদ্যালয়", "দি বাডস রেসিডেন্সিয়াল মডেল স্কুল এন্ড কলেজ, শ্রীমঙ্গল, মৌলভীবাজার", "বরগুনা সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T032$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["নরসিংদী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T030$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T032$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T033$q$, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["নরসিংদী সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T052$q$, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$["ক্যামব্রিয়ান স্কুল অ্যান্ড কলেজ, ঢাকা"]$q$::jsonb),
-  ($q$SSC-PHY-05-CQ-T060$q$, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "খুলনা জিলা স্কুল, খুলনা", "কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম", "সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T060$q$, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ", "খুলনা জিলা স্কুল, খুলনা", "কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T070$q$, $q$[]$q$::jsonb, $q$["লালমনিরহাট সরকারি বালিকা উচ্চ বিদ্যালয়", "দিনাজপুর জিলা স্কুল"]$q$::jsonb),
+  ($q$SSC-PHY-05-CQ-T078$q$, $q$[]$q$::jsonb, $q$["ইস্পাহানি পাবলিক স্কুল ও কলেজ, চট্টগ্রাম", "সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T079$q$, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["চট্টগ্রাম সিটি কর্পোরেশন আস্তঃ বিদ্যালয়"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T081$q$, $q$[]$q$::jsonb, $q$["সেন্ট স্কলাসটিকাস গার্লস স্কুল এন্ড কলেজ, চট্টগ্রাম", "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
   ($q$SSC-PHY-05-CQ-T085$q$, $q$[]$q$::jsonb, $q$["রাঙ্গামাটি সরকারি বালিকা উচ্চ বিদ্যালয়", "সামসুল হক খান স্কুল অ্যান্ড কলেজ, ঢাকা", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),

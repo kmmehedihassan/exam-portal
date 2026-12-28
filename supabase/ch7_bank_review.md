@@ -64,7 +64,14 @@ Every pair of Chapter 7 CQs was compared. A CQ is merged only when it is the **s
 | CQ-029 | CQ-079 | 100 m well, a quarter full of water; খ differs only in the number (10 vs 100 W m⁻²) |
 | CQ-035 | CQ-099 | Echo heard 1 m behind; only the people's names differ |
 
-The CQs with the same story, numbers, গ and ঘ but another ক or খ are now merged too: see "Repeated CQs merged (second check)" at the end.
+**Kept on purpose:** these CQs share a stimulus and parts গ and ঘ, but ask different ক/খ questions, so each still has something of its own:
+- CQ-010 / CQ-093
+- CQ-008 / CQ-032 / CQ-115
+- CQ-017 / CQ-036
+- CQ-019 / CQ-096
+- CQ-029 / CQ-076
+- CQ-028 / CQ-100
+- CQ-014 / CQ-045
 
 Some CQs look alike but use different numbers, so the answers differ:
 - CQ-060 / CQ-066 / CQ-084
@@ -122,7 +129,7 @@ These answers differ from the book. Please check them:
 | CQ-035 | 17.83 m; 10.9°C | 18.44 m; 28.2°C | 0.1005 s is counted from the shout. With the book's reading Joni would also hear the echo at 25°C, against the question |
 | CQ-037 (ঘ) | Gap 0.121 s, heard | 0.101 s, heard | The figure says 26 m; the book used 20 m and did not subtract the direct sound |
 | CQ-046 (ঘ) | Delays worked out at both places | 0.206 s and 0.265 s | The 0.059 s gap and the conclusion are the same |
-| CQ-056 (ঘ) | 173.26 m; 2273.26 m | 173.55 m; 2973.55 m | Both times count from the lightning, so the sound is 0.5 s in air and 1.5 s in water. The book takes 2 s in water |
+| CQ-056 (ঘ) | 173.26 m; 2273.26 m | 173.55 m; 2973.55 m | Both times count from the lightning, so the sound is 0.5 s in air and 1.5 s in water, as in CQ-T029. The book takes 2 s in water |
 | CQ-057 (ঘ) | 672.7 m | 673.17 m | Book rounding |
 | CQ-098 (ঘ) | 0.1158 s after the splash | 0.178 s | The echo is taken from the bottom of the water, since its depth and the speed in water are given. The answer has a note with the book's 0.178 s |
 | CQ-102 (গ) | 160 Hz and 200 Hz | 60 Hz and 100 Hz | The book's pair does not fit the speeds 400 and 500 m/s |
@@ -286,7 +293,7 @@ These pairs were in the bank before this book and ask the same thing: MCQ-018 / 
 
 # 2027 test-paper book
 
-81 new questions (6 MCQs, 15 short questions, 60 CQs) are in `bank_ssc_physics_ch7_2027.sql`, with ids ending in `N001`, `N002` and so on. 71 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+81 new questions (6 MCQs, 15 short questions, 60 CQs) are in `bank_ssc_physics_ch7_2027.sql`, with ids ending in `N001`, `N002` and so on. 73 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
 
 ## Counted as repeats
 
@@ -306,30 +313,3 @@ These pairs were in the bank before this book and ask the same thing: MCQ-018 / 
 - **CQ-N039 (ঘ)**: the data give 133.64 ms⁻¹ for sound, far below the real speed. The answer compares it with 330 ms⁻¹.
 - **CQ-N053 (ঘ)**: the data give 453.31 ms⁻¹ for sound. The answer uses this value.
 - **CQ-N057 (ঘ)**: at A (4 m) no echo is heard; the answer is for a sound made after the 30 m run (34 m).
-
-# Repeated CQs merged (second check)
-
-A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 20 CQs became part of 13. The kept question has the boards, schools and sets of all its copies.
-
-| Kept | Merged into it | Question |
-|---|---|---|
-| CQ-008 | 032, 115 | Source A, listener B, reflector R: 10 m, 25 m, 0.143 s |
-| CQ-009 | T096 | Two sounds from a well after 0.12 s and 0.15 s |
-| CQ-010 | 093 | Running away from a reflector at 10 m/s, echo after 0.5 s (গ asks for the frequency) |
-| CQ-011 | T053, T092 | 0.634 m and 2.871 m at 520 Hz (only the letters of the media differ) |
-| CQ-013 | T095 | 40 m pipe, 0.107 s |
-| CQ-014 | 045 | 99 cm pendulum and two waves of 8 cm |
-| CQ-017 | 036 | 343 and 1493 m/s, 1.5 and 6.51 m |
-| CQ-018 | T088 | AB = CD, 250 Hz apart, and the wavelength table |
-| CQ-019 | 096, T059 | Echo after 0.5 s, then 0.44 s from 10.32 m closer |
-| CQ-028 | 100, T055, T061, T072, T082 | 350 and 400 m/s, 0.4 m apart, 40 vibrations |
-| CQ-029 | 076 | 100 m well, a quarter full of water, 0.44 s |
-| CQ-056 | T029 | Thunder heard on the ground and under water |
-| CQ-121 | T080 | 350 and 380 Hz, 0.156 m apart, barrier 2 km away |
-
-- T072 asks for both wavelengths in গ; CQ-028 asks for one there and needs the other in ঘ.
-- Every ক and খ of the merged questions is still asked in another question of the bank, some in other words.
-- Students' answers, bookmarks, flashcard memory and mistake reports move to the kept question.
-- `merge_ch7_repeats.sql` does the same on a site where the Chapter 7 files have already run. The merge list is in `tools/bank/merges/ch7.json`.
-
-**Kept on purpose:** **CQ-N004** (looks like 010, asks for the period), **CQ-T083** (looks like 025, asks for the speed), **CQ-116** (looks like 028, 60 vibrations), **CQ-106** and **CQ-119** (0.2 m apart), **CQ-048** (looks like 014, other waves), **CQ-060**, **CQ-066**, **CQ-084** and **CQ-T048** (other numbers in ঘ), **CQ-090** and **CQ-T065** (12 s and 10 s), **CQ-075** (12.3 m), **CQ-067** (other numbers).

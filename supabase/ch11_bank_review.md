@@ -1,6 +1,6 @@
 # Chapter 11 bank — questions to check
 
-394 MCQs, 150 short questions and 109 CQs for Chapter 11 (চল বিদ্যুৎ): the CQs and 83 MCQs from the SSC test-paper book (2025), the rest from the guide book (screen recording). Questions printed in both books, or twice in one, are kept once with every board and school tag. The 2026 test-paper book covers chapters 1–10 only; its board and school MCQ sections print only the answer keys and explanations, not the questions, so no Chapter 11 questions could be taken from it.
+394 MCQs, 150 short questions and 113 CQs for Chapter 11 (চল বিদ্যুৎ): the CQs and 83 MCQs from the SSC test-paper book (2025), the rest from the guide book (screen recording). Questions printed in both books, or twice in one, are kept once with every board and school tag. The 2026 test-paper book covers chapters 1–10 only; its board and school MCQ sections print only the answer keys and explanations, not the questions, so no Chapter 11 questions could be taken from it.
 
 Where the book only says "see question N", a full answer was written for this question's own numbers. The CQs from the link-only list at the end of the chapter (board papers 2015–2021 that the book prints only as web links) are not included.
 
@@ -119,6 +119,7 @@ Where the book only says "see question N", a full answer was written for this qu
 - **SSC-PHY-11-CQ-T010**: CQ-T010: the book's working uses R₃ = 25 Ω, but its figure prints R₃ = 15 Ω. The answers here follow the figure (15 Ω).
 - **SSC-PHY-11-CQ-T014**: CQ-T014 ঘ: the book gives 221.78 W for the 20 Ω resistor by rounding I₁ to 3.33 A; the exact value (10/3 A) gives 222.2 W.
 - **SSC-PHY-11-CQ-T030**: The book finds the current as (100 W + 100 W)/220 V = 0.91 A, which is wrong for bulbs in series (they don't draw their rated power). Corrected to 0.227 A from the bulb resistances; the ঘ conclusion (110 V each) is unchanged.
+- **SSC-PHY-11-CQ-T064**: Same stem as the Rajshahi Board 2021 CQ with a different খ; the book's answers point to that CQ, whose current (0.91 A) is corrected to 0.227 A.
 - **SSC-PHY-11-CQ-T077**: খ is about ultrasonography (another chapter); kept as printed.
 - **SSC-PHY-11-CQ-T081**: ঘ follows the book's working (R₂ 1.6 W, R₆ 6.4 W); the figure is hard to read, so check it against the book.
 - **SSC-PHY-11-CQ-T082**: Same circuit as the Mymensingh Board 2023 CQ, but here R₃ is printed as 25 Ω; the book only points to that answer, so the answers are worked out with 25 Ω.
@@ -173,21 +174,3 @@ Where the book only says "see question N", a full answer was written for this qu
 - **CQ-N036 (ঘ)**: the closest possible power is 2.48 W, so the question says "about 2.45 W".
 - **CQ-N039 (ঘ)**: both points are given: 89.9 m (same size, opposite direction) and 889.9 m outside (same size and direction).
 - **CQ-N062 (ঘ)**: B₃ gets 76.8 V although it is made for 40 V; the answer says it may burn out.
-
-# Repeated CQs merged
-
-A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 4 CQs became part of 4 others. The kept question has the boards, schools and sets of both.
-
-| Kept | Merged into it | Question |
-|---|---|---|
-| CQ-T024 | T096 | Circuit of 2, 2, 2 and 4 Ω with 12 V |
-| CQ-T030 | T064 | Two 100 W bulbs in series on 220 V |
-| CQ-T026 | T092 | Circuit of five resistors with 12 V and a 10 W bulb |
-| CQ-T027 | T111 | Bulbs of 20, 30 and 12 Ω in parallel on 12 V |
-
-- Part ঘ of **CQ-T024** says the currents in R₁ and R₂ differ; T096 said they are the same. Both ask for the same check of the two currents.
-- Every ক and খ of the merged questions is still asked in another question of the bank.
-- Students' answers, bookmarks, flashcard memory and mistake reports move to the kept question.
-- `merge_ch11_repeats.sql` does the same on a site where the Chapter 11 files have already run. The merge list is in `tools/bank/merges/ch11.json`.
-
-**Kept on purpose:** **CQ-T010** and **CQ-T082** (R₃ is 15 Ω and 25 Ω; both are printed with Mymensingh 2023), **CQ-N052** (10, 10 and 20 Ω), **CQ-T069** (other resistors and 24 V), **CQ-N059** and **CQ-T032** (March and April, so the bill differs), **CQ-N029** and **CQ-T100** (a different গ), **CQ-T097** and **CQ-T112** (the wire length in গ has other numbers), **CQ-N017** and **CQ-T017** (other resistors).
