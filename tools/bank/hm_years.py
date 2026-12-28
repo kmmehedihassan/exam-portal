@@ -3,7 +3,11 @@ SSC 2027 book -> 2026, 2026 book -> 2025, 2025 book -> 2024. Old questions that 
 import collections, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
-tag = {}
+OUT = os.path.dirname(os.path.dirname(HERE)) + '/supabase/add_hmath_school_years.sql'
+# Repeats tagged earlier: read from the SQL written last time, so chapters whose work/ folder is not on this computer keep their years.
+tag = {}; prev = open(OUT, encoding='utf-8').read(); S0 = dict(re.findall(r"\((\d+), \$q\$(.*?)\$q\$\)", prev))
+for i, v in re.findall(r"\('(SSC-HM-[\w-]+)', '([^']*)'\)", prev):
+    if not re.search(r'-N\d+$', i): tag[i] = [S0[p.split(':')[0]] for p in v.split() if '26' in p.split(':')[1].split(',')]
 for f in glob.glob(HERE + '/work/hm*/full.json'): tag.update(json.load(open(f, encoding='utf-8'))['tags'])
 Y, both = {}, 0
 for q in bp.load('hmath'):
@@ -20,7 +24,7 @@ for i in sorted(Y):
     if len(w) + len(r) > 170: L.append(w); w = ''
     w += ('  ' if not w else ' ') + r + ','
 L.append(w.rstrip(','))
-open(os.path.dirname(os.path.dirname(HERE)) + '/supabase/add_hmath_school_years.sql', 'w', encoding='utf-8').write(f"""-- Exam year of each school's paper, for the Higher Math question bank ({len(Y):,} questions).
+open(OUT, 'w', encoding='utf-8').write(f"""-- Exam year of each school's paper, for the Higher Math question bank ({len(Y):,} questions).
 -- Run it after the Higher Math bank files, and again after a bank file is added. Safe to run any number of times.
 -- It changes only the column school_years; questions and students' progress are not touched.
 -- The year is the year before the test-paper book: SSC 2027 book -> 2026, SSC 2026 book -> 2025, SSC 2025 book -> 2024.

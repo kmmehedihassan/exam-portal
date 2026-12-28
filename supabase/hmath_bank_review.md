@@ -423,3 +423,21 @@ Changed from the printed text:
 - MCQ 9 is tagged as a repeat of `MCQ-T003`: same triangle and same question, only the options are written differently ($3\sqrt{2}$ and 4.24).
 
 Please check: CQ 42's printed figure is small. It was read as triangle ABC in a circle with AD, BE and CF meeting at O, and E, F joined.
+
+# Chapter 5 from the 2027 test paper book
+
+Printed pages 33-36 (short questions), 192-196 (CQs) and 198 (MCQ model test): 8 CQs, 32 short questions and 25 MCQs in the book.
+
+- 49 new questions: 3 CQs (N001-N003), 31 short questions (SQ-N001-N031) and 15 MCQs (N001-N015). They are the first short questions of this chapter.
+- 16 questions were already in the bank and only got the 2027 tag: CQ 1-5, short question 23 and MCQ 1, 2, 7-9, 13, 14, 21-23. CQ 4 is in Chapter 10 (10-CQ-T124) and short question 23 is in Chapter 9 (09-SQ-T020, the same equation with x in place of y).
+- MCQ 5, 6, 15 and 16 look like T006, T018, T026 and T033 but ask something else, so they are kept.
+- All answers were worked out again and the results checked by computer algebra.
+
+## Changes from the printed text
+
+- CQ 6: the printed condition is x ≠ 1. Then (-1, 1) also solves the first system and part গ is not true. The condition is now y ≠ 1, as in short question 30.
+- CQ 7 গ: the shape is now a parallelogram. A quadrilateral with one right angle does not have to be a rectangle.
+- MCQ 18: options খ and ঘ were the same (2, 1/2 and 1/2, 2). Option ঘ is now -2, -1/2.
+- MCQ 19: the condition x ≠ y is added, because without it x + y can also be 0 or 26.
+- MCQ 7-8, 17-18 and 24-25 shared one stimulus and now stand alone.
+- Conditions that the working needs are added: x, y > 0 in short questions 29 and 31; a > 0 and a ≠ 3 (or 2) in 16-18; rational coefficients in 4 and 7 and in MCQ 6; x > 0, x ≠ 1 in MCQ 16.
