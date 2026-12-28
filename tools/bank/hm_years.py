@@ -4,6 +4,11 @@ import collections, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
 tag = {}
+# chapters without working files here: the schools of the 2027 book are read back from the published file
+old_sql = open(os.path.dirname(os.path.dirname(HERE)) + '/supabase/add_hmath_school_years.sql', encoding='utf-8').read()
+num = dict(re.findall(r'^  \((\d+), \$q\$(.*?)\$q\$\)', old_sql, re.M))
+for i, v in re.findall(r"\('(SSC-HM-[^']*)', '([^']*)'\)", old_sql):
+    if not re.search(r'-N\d+$', i): tag[i] = [num[p.split(':')[0]] for p in v.split() if '26' in p.split(':')[1].split(',')]
 for f in glob.glob(HERE + '/work/hm*/full.json'): tag.update(json.load(open(f, encoding='utf-8'))['tags'])
 Y, both = {}, 0
 for q in bp.load('hmath'):

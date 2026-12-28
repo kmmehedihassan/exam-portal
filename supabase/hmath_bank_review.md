@@ -423,3 +423,27 @@ Changed from the printed text:
 - MCQ 9 is tagged as a repeat of `MCQ-T003`: same triangle and same question, only the options are written differently ($3\sqrt{2}$ and 4.24).
 
 Please check: CQ 42's printed figure is small. It was read as triangle ABC in a circle with AD, BE and CF meeting at O, and E, F joined.
+
+# Chapter 4 from the 2027 test paper book
+
+12 CQs, 9 short questions and 25 MCQs in the book.
+
+- 29 new questions: 5 CQs (N001-N005), 9 short questions (SQ-N001-N009) and 15 MCQs (N001-N015).
+- 16 questions were already in the bank and only got the 2027 tag: 7 CQs and 9 MCQs. They are 14 bank questions, because CQ 2 and 12 are both T001, and CQ 5 and 10 are both T006. CQ 1 is in Chapter 3 (03-CQ-T004).
+- MCQ 4 and 19 are the same question, so it is kept once (N004).
+- The CQs of the model test are the same as CQ 1, 3, 5, 6, 8, 9 and 11, and its short questions are the same as the ones in the short-question part.
+- CQ 9 and 11 share two parts with T005 and T009, but part ক differs, so they are kept as new questions.
+- 14 new drawings are our own. Lengths and angles in the constructions are calculated, not drawn by eye.
+
+## Changes from the printed text
+
+- MCQ 5 iii: "from the vertex" is added to the ratio 1 : 2, because without it the statement could also be read as right.
+- MCQ 9 and 10: OA ⊥ BP is now stated; the book shows it only in the picture. MCQ 9 also says on which line the projection is taken (BP).
+- MCQ 9-10 and 20-21 shared one stimulus and now stand alone.
+- CQ 8 ক: "two fixed points" is written, and our answer says that they must be less than 6 cm apart.
+- CQ 7 গ: our construction copies the base angle at C and adds 30°, which is shorter than the book's.
+
+## Please check
+
+- MCQ 24 (how many triangles from the base, the vertical angle and the sum of the other two sides): this book's key says 1, the bank has 2 (T015, from the 2025 book). The arc gives two points, but the two triangles are congruent. T015 is not changed.
+- MCQ 13: the key is cut off in the scan. Our answer is i and ii.
