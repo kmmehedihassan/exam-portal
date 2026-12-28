@@ -1,6 +1,6 @@
 # Chapter 5 bank — questions to check
 
-273 MCQs, 141 short questions and 88 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
+273 MCQs, 142 short questions and 77 CQs for Chapter 5 (পদার্থের অবস্থা ও চাপ), from the SSC test-paper book (2025) and the guide book, with the board or school printed with each question. The 2026 test-paper book covers chapters 1–4 and 7–10, so it has no Chapter 5 questions to add or to repeat. The 2025 book has no short-question section for this chapter; the short questions and the extra MCQs come from the guide book (screen recording). Guide MCQs 1–5 are not in the recording, which starts at MCQ 6.
 
 Where the book only says "see question N", that question's answer is copied in, so every part has a full answer (21 parts). The board CQs 93–117 at the end of the chapter are printed only as web links, not as questions, so they are not included.
 
@@ -237,7 +237,7 @@ The recording was read a second time on its own and compared question by questio
 
 # 2027 test-paper book
 
-63 new questions (3 MCQs, 11 short questions, 49 CQs) are in `bank_ssc_physics_ch5_2027.sql`, with ids ending in `N001`, `N002` and so on. 78 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+63 new questions (3 MCQs, 11 short questions, 49 CQs) are in `bank_ssc_physics_ch5_2027.sql`, with ids ending in `N001`, `N002` and so on. 76 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
 
 `bank_ssc_physics_ch5_part3.sql` ends with a clean-up of old ids. It now skips the 2027 ids, so running it again does not remove the new questions.
 
@@ -259,3 +259,23 @@ The recording was read a second time on its own and compared question by questio
 - **CQ-N037**: Y = 0.1 N/m² gives a strain far above 100%, which is impossible. The answer shows this and finds 25% from the movement of the piston.
 - **CQ-N040 (ঘ)**: the data do not agree with Archimedes' principle (3.92 N and 4.9 N).
 - **CQ-N042 (ঘ)**: the drag of the water is left out.
+
+# Repeated CQs merged
+
+A CQ is merged when it has the same story, the same numbers and the same গ and ঘ as another one. 11 CQs became part of 7. The kept question has the boards, schools and sets of all its copies.
+
+| Kept | Merged into it | Question |
+|---|---|---|
+| CQ-T014 | T073, T086 | 50 g body in kerosene |
+| CQ-T030 | T033, T088, T091 | Press, diameters 5 : 1, 300 N |
+| CQ-T010 | T080, T090 | Table of two bodies, tied together in water |
+| CQ-T011 | T065 | Gold bar |
+| CQ-T032 | T057 | Cylinder in a 12 m well |
+| CQ-T015 | T045 | Cylinder under 30 cm of water |
+| CQ-T060 | T078 | 200 g block in kerosene |
+
+- The copies had other ক and খ parts. Each of these is still asked in another question of the bank. The one that was not (the balloon pressed on one side, from T065) is now **SQ-G324**.
+- A student's answer, bookmark, flashcard memory and mistake report move to the kept question. Work already on the kept question is not overwritten, and the daily goal does not count the move.
+- `merge_ch5_repeats.sql` does the same on a site where the Chapter 5 files have already run.
+
+**Kept on purpose:** **CQ-T004** and **CQ-T044** ask different things in গ and ঘ. **CQ-T072** and **CQ-T085** have different weights (16.68 N and 15.68 N), so the answers differ.
