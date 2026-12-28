@@ -540,3 +540,21 @@ Places where the book looks misprinted, and what the bank has:
 - CQ 1, 7, 71 and short question 25: an even power gives two values (±), so both are in the answer.
 - Short question 22: the book prints 20/x³. The correct middle term is −20/x³.
 - MCQ 9 (ii): the last term is x¹⁶/256, not x¹⁶, so the answer is i and iii.
+
+# Chapter 11 from the 2027 test paper book
+
+96 CQs, 55 short questions and 25 MCQs in the book: 46 CQs, 41 short questions and 15 MCQs are new, 67 bank questions got a new board, school or set tag.
+
+Left out:
+- SQ 22: slope 1 through (-3, -6) and (t, 2t) gives only t = -3, and then both points are the same, so the question has no valid answer.
+
+Changed or read differently from the print:
+- CQ 13: C(6, 7) is a misprint, the bank already has C(6, -7).
+- CQ 56 (kha): the area is taken in the order Q, R, E, S, as the book's own solution does. (ga): the quadrilateral is named PSQR, the order in which the sides do not cross.
+- CQ 67 (ga): "(i) and (ii)" in the print means the two lines of (ii).
+- CQ 87 (ka): asked as the length of the part of the line cut off between the axes, which is what the book works out.
+- CQ 94 (ka): the question has C(6, 8), the book's solution uses C(6, 4) and gets 16/3. With C(6, 8) the answer is 24/5.
+- SQ 18, CQ 61 and CQ 64: t = 1 makes two of the points the same, so the question says "three different points" and the answer is t = 5.
+- SQ 27: "three different points" and a + b not 0 were added, otherwise the slope step is not allowed.
+
+Kept although close to a bank question, because one part differs: CQ 49 (T198: line through P, not Q), CQ 65 (T188: also asks the slope), CQ 83 (CQ 5: slope -5, not -3).
