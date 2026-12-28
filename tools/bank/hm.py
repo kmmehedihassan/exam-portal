@@ -1,6 +1,6 @@
 """python3 hm.py 1 : Higher Math. Reads work/hm1/new.txt (new questions), tags.txt (repeats) and count.txt (how many the book has),
 writes supabase/bank_ssc_hmath_ch1_2027.sql, tags the repeats in the original files and proves that nothing else in the bank changed.
-new.txt: "@ kind|book number|topic|source; source" and then the question ("4,19" if the book prints it twice). mcq: "= a ¦ b ¦ c ¦ d", "* 2", explanation. sq: "= answer". cq: "ক? ", "ক= " …"""
+new.txt: "@ kind|book number|topic|source; source" and then the question. mcq: "= a ¦ b ¦ c ¦ d", "* 2", explanation. sq: "= answer". cq: "ক? ", "ক= " …"""
 import collections, glob, json, os, re, sys, unicodedata as U
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
@@ -23,7 +23,7 @@ def split(src):
 seen = collections.defaultdict(list); rows = []; N = collections.Counter(); RO = ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii']
 KIND = dict(mcq=('MCQ', 'mcq', 900), sq=('SQ', 'short', 1900), cq=('CQ', 'cq', 2900))
 for t in re.split(r'^@ ', rd(d + '/new.txt'), flags=re.M)[1:]:
-    h, t = t.split('\n', 1); k, n, top, *src = h.split('|'); t = t.strip(); assert top in topics, (h, topics); seen[k] += map(int, n.split(',')); N[k] += 1
+    h, t = t.split('\n', 1); k, n, top, *src = h.split('|'); t = t.strip(); assert top in topics, (h, topics); seen[k] += map(int, n.split('+')); N[k] += 1   # "46+53": the book has the same question twice
     b, s = split(src[0] if src else ''); r = dict(id=f'{P}{KIND[k][0]}-N{N[k]:03d}', topic=top, position=KIND[k][2] + N[k], qtype=KIND[k][1], body='', options=[], correct_index=None, explanation='', answer='', parts=[], boards=b, schools=s)
     if k == 'mcq':
         m = re.fullmatch(r'(.*?)\n= (.*?)\n\* (\d)\n(.*)', t, re.S); r.update(body=m[1], options=RO if m[2] == 'R' else [o.strip() for o in m[2].split('¦')], correct_index=int(m[3]) - 1, explanation=m[4])

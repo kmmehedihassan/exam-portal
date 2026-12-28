@@ -407,6 +407,23 @@ Printed pages 17-21 (short questions), 88-96 (CQs) and 98 (MCQ model test).
 - Short question 53 asks for both A and B; T068 asks for less, so it is only tagged.
 - Short question 9: the board name is small in the scan and reads as Mymensingh.
 
+# Chapter 3 from the 2027 test paper book
+
+The book has 59 CQs, 25 short questions and 25 MCQs for this chapter.
+
+- New: 22 CQs, 25 short questions and 16 MCQs (ids `SSC-HM-03-…-N…`). The bank had no short questions for this chapter before.
+- Repeats, only tagged: 36 CQs (one of them, CQ 11, is Chapter 11's `CQ-T137`) and 9 MCQs.
+- CQs 46 and 53 of the book are the same question from two schools, so there is one question with both schools.
+
+Changed from the printed text:
+
+- CQs 46/53 and 51 and short question 9 say "a right triangle with medians 5, 6, 7", "9, 12, 15" and "3, 4, 6". No right triangle has such medians, so the questions give the sum of the squares of the medians, as in the rest of the bank. The answers stay the same.
+- CQ 39(c): the triangle is isosceles, so the answer uses its line of symmetry instead of the general proof.
+- MCQ 6 and MCQ 11: the unit is "square units" and "square cm".
+- MCQ 9 is tagged as a repeat of `MCQ-T003`: same triangle and same question, only the options are written differently ($3\sqrt{2}$ and 4.24).
+
+Please check: CQ 42's printed figure is small. It was read as triangle ABC in a circle with AD, BE and CF meeting at O, and E, F joined.
+
 # Chapter 4 from the 2027 test paper book
 
 12 CQs, 9 short questions and 25 MCQs in the book.
