@@ -584,3 +584,17 @@ Changed or read differently from the print:
 - CQ 26 (ka) and SQ 3: the volume 1232 comes from π = 22/7. With the exact π the slant height is 25.00 (nearly), so the answer is still 25.
 - SQ 21: the pyramid is taken as a regular one, otherwise the height is not fixed.
 - SQ 32, SQ 36: a hemisphere's height is its radius, so h = r for all the solids.
+
+# Chapter 14 from the 2027 test paper book
+
+123 CQs, 32 short questions and 25 MCQs in the book: 75 CQs, 24 short questions and 12 MCQs are new, 55 bank questions got a new board, school or set tag. Questions printed twice in the book are kept once with both tags.
+
+Changed or read differently from the print:
+- MCQ 18: the print asks for "rain", but the key 15/31 only fits "no rain" (16 rainy days). It is asked as "no rain".
+- MCQ 24 is left out: it gives no rain data, so no answer can be worked out.
+- CQ 1 (ga), CQ 121 (ga): the event always happens, so the answer is 1.
+- CQ 31 prints 8 black balls where the bank has 8 white. It is taken as the same board question.
+- CQ 57: the print does not name the vehicle for one 2/5 chance. It is read as the train. The tree has an "other way" branch so that the branches add up to 1.
+- CQ 109 (ga): the sum of the two chances is 879/812. It is more than 1 because it adds two separate chances, it is not the chance of one event.
+- CQ 111 (kha): read as two separate chances, 3/4 and 5/9.
+- SQ 12: the board name is blurred, read as Dinajpur 2026.
