@@ -26,3 +26,7 @@ In the answers, `USE 004` takes the resistances of circuit 004, `SER Rs R1 R2`, 
 `trafo(loops, loops, left, right, labels...)` draws a transformer in the style of Chapter 12. `row(...)` puts drawings side by side (`box`, `diode` and own drawings fit too) and returns the SVG. The margins grow with the labels, so no label is cut off.
 
 After `build.py`, run `python3 answers.py 7`: it compares the numbers in the answers, so it also finds repeats whose data is only in a picture.
+
+## Higher Math (`hm.py`, `hm_years.py`)
+
+`python3 hm.py 1` builds `supabase/bank_ssc_hmath_ch1_2027.sql` from `work/hm1/`: `new.txt` (new questions), `tags.txt` (repeats) and `count.txt` (how many questions the book has). It stops if a question of the book is undecided or decided twice, and shows any old question that changed. Then `python3 hm_years.py` writes `add_hmath_school_years.sql` again.

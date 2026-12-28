@@ -9,7 +9,7 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-01-MCQ-T001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 1, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 1, $q$mcq$q$, 
   $q$কিছু সংখ্যক লোকের মধ্যে 60 জন বাংলা, 35 জন ইংরেজি এবং 15 জন বাংলা ও ইংরেজি বলতে পারে। দুইটি ভাষার অন্তত একটি ভাষা কতজন বলতে পারে?$q$, 
   $q$["$10$", "$40$", "$60$", "$80$"]$q$::jsonb, 3, $q$$n(B ∪ E) = n(B) + n(E) - n(B ∩ E)$
 $= 60 + 35 - 15$
@@ -35,7 +35,7 @@ $x^2 + y^2 = 36$ একটি বৃত্ত। $y ≥ 0$ নিলে শু�
 
 $2x - 3 ≥ 0$
 বা, $x ≥ \frac{3}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T004$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school"]$q$::jsonb, 4, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T004$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$$F(x) = \sqrt{3x - 2}$ ফাংশনটির ডোমেন কোনটি?$q$, 
   $q$["$\\{x ∈ \\mathbb{R} : x ≠ \\frac{2}{3}\\}$", "$\\{x ∈ \\mathbb{R} : x ≥ \\frac{2}{3}\\}$", "$\\{x ∈ \\mathbb{R} : x ≤ \\frac{2}{3}\\}$", "$\\{x ∈ \\mathbb{R} : x > \\frac{2}{3}\\}$"]$q$::jsonb, 1, $q$$3x - 2 ≥ 0$
 বা, $x ≥ \frac{2}{3}$
@@ -52,7 +52,7 @@ iii. অন্বয়টির লেখচিত্র $x$ অক্ষের
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$x = 0$ বসালে $y = 4$ ও $y = -4$, একই $x$ এর দুটি মান। তাই ফাংশন নয়।
 
 $x ≥ 0$ মানে $y$ অক্ষের **ডান** পাশের অর্ধবৃত্ত। এর অর্ধেক $x$ অক্ষের নিচে থাকে, তাই iii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T006$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T006$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$$A = \{x : x$ মৌলিক সংখ্যা$\}$ এবং $B = \{x : x$ জোড় সংখ্যা$\}$ হলে, $A ∩ B =$ কত?$q$, 
   $q$["$\\varnothing $", "$\\{1\\}$", "$\\{2\\}$", "$\\{1, 2, 3, \\ldots\\}$"]$q$::jsonb, 2, $q$2 একমাত্র সংখ্যা যা একই সাথে মৌলিক ও জোড়। তাই $A ∩ B = \{2\}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-01-MCQ-T007$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
@@ -68,12 +68,12 @@ $7 - x > 0$
 $\frac{a}{a - 2} = 3$
 বা, $a = 3a - 6$
 বা, $a = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T009$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 9, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T009$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$$y = x^2 - 2$ এর লেখচিত্রটি নিচের কোনটি নির্দেশ করে?$q$, 
   $q$["উপবৃত্ত", "পরাবৃত্ত", "বৃত্ত", "সরলরেখা"]$q$::jsonb, 1, $q$$y = ax^2 + bx + c$ ($a ≠ 0$) আকারের সমীকরণের লেখচিত্র পরাবৃত্ত।
 
 এখানে শীর্ষবিন্দু $(0, -2)$ এবং এটি উপরের দিকে খোলা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T010$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T010$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$$f(x) = \sqrt{1 - x^2}$ এর ডোমেন কত?$q$, 
   $q$["$[1, ∞)$", "$(-∞, 1]$", "$[-1, 1]$", "$(-1, 1)$"]$q$::jsonb, 2, $q$$1 - x^2 ≥ 0$
 বা, $x^2 ≤ 1$
@@ -158,17 +158,17 @@ $f(x) = (x + 1)^2 + 5$, তাই শীর্ষবিন্দু $(-1, 5)$।
 বা, $x < 5$
 
 $x = 5$ হলে হর শূন্য হয়, তাই 5 বাদ।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-CQ-T001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 2001, $q$cq$q$, 
+($q$SSC-HM-01-CQ-T001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2001, $q$cq$q$, 
   $q$(i) $f : \mathbb{R} → \mathbb{R}$, $f(x) = \frac{1}{\sqrt{3x - 2}}$
 
 (ii) $S = \{(x, y) : 4x^2 + 4y^2 - 256 = 0$ এবং $y ≥ 0\}$ একটি অন্বয়।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$f$ এর ডোমেন নির্ণয় কর।", "a": "বর্গমূল হরে আছে, তাই $3x - 2 > 0$\nবা, $x > \\frac{2}{3}$\n\n∴ ডোমেন $= \\{x ∈ \\mathbb{R} : x > \\frac{2}{3}\\}$", "marks": 2}, {"q": "$f$ একটি সার্বিক ফাংশন কিনা তা নির্ধারণ কর।", "a": "সার্বিক হতে হলে $f$ এর রেঞ্জ কোডোমেন $\\mathbb{R}$ এর সমান হতে হবে।\n\n$y = \\frac{1}{\\sqrt{3x - 2}}$\n\nডোমেনের সব $x$ এর জন্য $\\sqrt{3x - 2} > 0$, তাই $y > 0$।\n\nবর্গ করে, $y^2 = \\frac{1}{3x - 2}$\nবা, $x = \\frac{1}{3}\\left(2 + \\frac{1}{y^2}\\right)$\n$y$ এর প্রতিটি ধনাত্মক মানের জন্য $x$ পাওয়া যায়।\n\nতাই রেঞ্জ $= (0, ∞) ≠ \\mathbb{R}$\n\nযেমন $-1 ∈ \\mathbb{R}$, কিন্তু কোনো $x$ এর জন্যই $f(x) = -1$ হয় না।\n\n∴ $f$ **সার্বিক ফাংশন নয়**।", "marks": 4}, {"q": "$S$ অন্বয়ের লেখচিত্র অঙ্কন কর এবং $S$ অন্বয়টি ফাংশন কিনা তা লেখচিত্র হতে নির্ণয় কর।", "a": "$4x^2 + 4y^2 = 256$\nবা, $x^2 + y^2 = 64 = 8^2$\n\nএটি মূলবিন্দু কেন্দ্রিক, 8 একক ব্যাসার্ধের বৃত্ত। $y ≥ 0$, তাই শুধু উপরের অর্ধবৃত্ত।\n\n![লেখচিত্র](samples/hm/graph-din1.png)\n\nকয়েকটি বিন্দু: $(-8, 0)$, $(0, 8)$, $(8, 0)$, $(±4, 4\\sqrt{3})$\n\nলেখচিত্রে $y$-অক্ষের সমান্তরাল যেকোনো রেখা অর্ধবৃত্তকে সর্বোচ্চ **একটি** বিন্দুতে ছেদ করে। অর্থাৎ প্রতিটি $x$ এর জন্য একটিই $y$।\n\n∴ $S$ অন্বয়টি একটি **ফাংশন**।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-CQ-T002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 2002, $q$cq$q$, 
+($q$SSC-HM-01-CQ-T002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2002, $q$cq$q$, 
   $q$(i) $g : \mathbb{R} - \{-\frac{1}{3}\} → \mathbb{R} - \{\frac{1}{3}\}$ একটি ফাংশন যা $g(x) = \frac{x - 4}{3x + 1}$ দ্বারা সংজ্ঞায়িত।
 
 (ii) $S = \{(x, y) : x^2 + y^2 + 10x - 4y - 20 = 0\}$ একটি অন্বয়।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$f(x) = \\frac{1}{\\sqrt{1 - 2x}}$ ফাংশনের ডোমেন নির্ণয় কর।", "a": "$1 - 2x > 0$\nবা, $x < \\frac{1}{2}$\n\n∴ ডোমেন $= \\{x ∈ \\mathbb{R} : x < \\frac{1}{2}\\}$", "marks": 2}, {"q": "$g(x)$ ফাংশনটি এক-এক এবং সার্বিক কি-না যাচাই কর।", "a": "**এক-এক:** ধরি $g(a) = g(b)$\n\n$\\frac{a - 4}{3a + 1} = \\frac{b - 4}{3b + 1}$\nবা, $3ab + a - 12b - 4 = 3ab + b - 12a - 4$\nবা, $13a = 13b$\nবা, $a = b$\nতাই $g$ এক-এক।\n\n**সার্বিক:** $\\mathbb{R} - \\{\\frac{1}{3}\\}$ এর যেকোনো $y$ নিই।\n$y = \\frac{x - 4}{3x + 1}$\nবা, $3xy + y = x - 4$\nবা, $x(1 - 3y) = y + 4$\nবা, $x = \\frac{y + 4}{1 - 3y}$\n\n$y ≠ \\frac{1}{3}$, তাই $x$ বাস্তব। $x = -\\frac{1}{3}$ হতে হলে $3y + 12 = 3y - 1$ লাগত, যা অসম্ভব। তাই $x$ ডোমেনে আছে এবং $g(x) = y$।\n\n∴ $g(x)$ **এক-এক এবং সার্বিক**।", "marks": 4}, {"q": "$S$ অন্বয়ের লেখচিত্র অঙ্কন কর এবং অন্বয়টি ফাংশন কি-না লেখচিত্র থেকে নির্ণয় কর।", "a": "$x^2 + 10x + 25 + y^2 - 4y + 4 = 20 + 25 + 4$\nবা, $(x + 5)^2 + (y - 2)^2 = 7^2$\n\nএটি একটি বৃত্ত, কেন্দ্র $(-5, 2)$ ও ব্যাসার্ধ 7 একক।\n\n![লেখচিত্র](samples/hm/graph-mym1.png)\n\n$y$-অক্ষের সমান্তরাল রেখা $x = -5$ বৃত্তকে $(-5, 9)$ ও $(-5, -5)$ **দুটি** বিন্দুতে ছেদ করে। অর্থাৎ একই $x$ এর জন্য $y$ এর দুটি মান।\n\n∴ $S$ অন্বয়টি **ফাংশন নয়**।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T022$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T022$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$$A = \{x : x ∈ \mathbb{N}$ এবং $x^2 + 9x + 20 = 0\}$ হলে, $n(A) =$ কত?$q$, 
   $q$["$4$", "$2$", "$1$", "$0$"]$q$::jsonb, 3, $q$$x^2 + 9x + 20 = 0$
 বা, $(x + 5)(x + 4) = 0$
@@ -197,7 +197,7 @@ $P ∩ Q = \{a, b\} ∩ \{b, c\} = \{b\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$
 $A = \{-6, -5, -4, -3, 3, 4, 5, 6\}$, উপাদান 8টি।
 
 উপসেট সংখ্যা $= 2^8 = 256$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T027$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T027$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$সার্বিক সেট $U = \{3, 4, 5, 6\}$ হলে, $S = \{x : x + 2 ≤ 7\}$ এর প্রকৃত উপসেট কোনটি?$q$, 
   $q$["$\\{3, 6\\}$", "$\\{3, 5\\}$", "$\\{3, 4, 5\\}$", "$\\{3, 5, 6\\}$"]$q$::jsonb, 1, $q$$x + 2 ≤ 7$ বা, $x ≤ 5$
 $∴ S = \{3, 4, 5\}$
@@ -228,7 +228,7 @@ $⊂$ চিহ্ন প্রকৃত উপসেট বোঝায়। �
 তাই উপাদানটি $A$ তে থাকবে, কিন্তু $B$ তে থাকবে না।
 
 $A \setminus B = \{x : x ∈ A$ এবং $x ∉ B\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T032$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T032$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$নিচের কোনটি $\{x ∈ \mathbb{R} : -3 ≤ x < 3\}$ সেটকে নির্দেশ করে?$q$, 
   $q$["$\\{-3, 3\\}$", "$(-3, 3)$", "$(-3, 3]$", "$[-3, 3)$"]$q$::jsonb, 3, $q$$-3$ সেটে আছে ($≤$ চিহ্ন), তাই বাম পাশে তৃতীয় বন্ধনী $[$ হবে।
 $3$ সেটে নেই ($<$ চিহ্ন), তাই ডান পাশে প্রথম বন্ধনী $)$ হবে।
@@ -250,7 +250,7 @@ $∴ A ∩ B = \varnothing $$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb,
 $x^2 - x - 6 = (x - 3)(x + 2) = 0$ হলে $x = 3, -2$, তাই $B = \{-2, 3\}$।
 
 $A ∩ B = \{-2\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরযূ বালা সরকারি বালিকা উচ্চ বিদ্যালয়, কিশোরগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T036$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T036$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$$A$ ও $B$ নিশ্ছেদ সেট এবং $n(A) = 4$, $n(B) = 7$ হলে, $n(A ∪ B) =$ কত?$q$, 
   $q$["$3$", "$4$", "$11$", "$28$"]$q$::jsonb, 2, $q$নিশ্ছেদ সেটের ক্ষেত্রে $n(A ∩ B) = 0$।
 
@@ -333,7 +333,7 @@ $2 - x ≠ 0$
 $∴ x ≠ 2$
 
 লব শূন্য হলে সমস্যা নেই, তাই $x = 0$ বাদ যাবে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T050$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T050$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$$\{(3, 4), (4, 3), (3, 9), (7, 8), (8, 9)\}$ অন্বয়টির রেঞ্জ নিচের কোনটি?$q$, 
   $q$["$\\{4, 3, 9, 7, 8\\}$", "$\\{4, 3, 9, 8\\}$", "$\\{3, 4, 3, 9, 9\\}$", "$\\{3, 4, 7, 8\\}$"]$q$::jsonb, 1, $q$ক্রমজোড়গুলোর দ্বিতীয় উপাদান: $4, 3, 9, 8, 9$
 সেটে একই উপাদান একবারই লেখা হয়।
@@ -369,7 +369,7 @@ $2y - 1 ≠ 0$, অর্থাৎ $y ≠ \frac{1}{2}$। তাই রেঞ্
   $q$["$F(x) = x^2 + 3$", "$F(x) = x^2 - 3$", "$F(x) = \\frac{1}{x - 3}$; $x ≠ 3$", "$F(x) = \\frac{3}{|x|}$; $x ≠ 0$"]$q$::jsonb, 2, $q$$\frac{1}{a - 3} = \frac{1}{b - 3}$ হলে $a = b$ হয়, তাই $\frac{1}{x - 3}$ এক-এক।
 
 বাকি তিনটিতে $x = 1$ ও $x = -1$ বসালে একই মান আসে, তাই সেগুলো এক-এক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T056$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T056$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$নিচের কোনটি এক-এক ফাংশন?$q$, 
   $q$["$F(x) = (x + 4)^2$", "$F(x) = |x - 3|$", "$F(x) = e^x$", "$F(x) = \\frac{5}{|x|}$; $x ≠ 0$"]$q$::jsonb, 2, $q$$e^a = e^b$ হলে $a = b$ হয়, তাই $e^x$ এক-এক।
 
@@ -382,7 +382,7 @@ $\frac{5}{|x|}$ এ $x = 1$ ও $-1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b"
   $q$["$|x^2|$", "$\\ln x$", "$\\sqrt{1 - x^2}$", "$|x|$"]$q$::jsonb, 1, $q$$\ln a = \ln b$ হলে $a = b$ হয়, তাই $\ln x$ এক-এক।
 
 বাকি তিনটিতে $x$ এর জায়গায় $-x$ বসালে একই মান আসে, তাই সেগুলো এক-এক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T058$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 58, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T058$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$চিত্রের কোন লেখটি ফাংশন নির্দেশ করে?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 0, $q$$y$ অক্ষের সমান্তরাল কোনো রেখা লেখকে একাধিক বিন্দুতে ছেদ করলে সেটি ফাংশন নয়।
 
@@ -426,7 +426,7 @@ $∴ a = \frac{11}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["
   $q$["$\\varnothing $", "$\\{\\varnothing \\}$", "$\\{0\\}$", "$0$"]$q$::jsonb, 1, $q$$P(A)$ হলো $A$ এর সব উপসেটের সেট। ফাঁকা সেটের একটিই উপসেট, সে নিজে।
 
 $∴ P(\varnothing ) = \{\varnothing \}$। এর উপাদান $2^0 = 1$টি, তাই এটি ফাঁকা সেট নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ, রাজশাহী"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T065$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T065$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$$S = \{(2, 3), (4, 1), (5, 0), (6, 3)\}$ হলে
 
 i. $S$ এর রেঞ্জ $\{3, 1, 0\}$
@@ -472,7 +472,7 @@ iii. $0 ≤ y ≤ 5$ শর্তে $S$ একটি ফাংশন
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. লেখটি $(0, 0)$ কেন্দ্র ও 5 একক ব্যাসার্ধের বৃত্ত। সঠিক।
 ii. শুধু নিচের অর্ধবৃত্ত থাকে, প্রতি $x$ এর জন্য $y$ একটি। সঠিক।
 iii. শুধু উপরের অর্ধবৃত্ত থাকে, প্রতি $x$ এর জন্য $y$ একটি। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T069$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T069$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$$A$, $B$ ও $C$ সার্বিক সেট $U$ এর উপসেট হলে
 
 i. $(A ∪ B)' = A' ∩ B'$
@@ -573,7 +573,7 @@ $6y + 2 ≠ 0$ হতে হবে, অর্থাৎ $y ≠ -\frac{1}{3}$।$q
 $∴ x = \frac{15y + 9}{6y + 2}$
 
 $∴ f^{-1}(x) = \frac{15x + 9}{6x + 2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ, জয়পুরহাট"]$q$::jsonb),
-($q$SSC-HM-01-CQ-T003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 2003, $q$cq$q$, 
+($q$SSC-HM-01-CQ-T003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain, onto functions and graphs$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2003, $q$cq$q$, 
   $q$(i) $F(y) = \sqrt{8 - 3y}$
 
 (ii) $S = \{(x, y) : x^2 + y^2 - 36 = 0$ এবং $y ≥ 0\}$ একটি অন্বয়।$q$, 
@@ -581,7 +581,7 @@ $∴ f^{-1}(x) = \frac{15x + 9}{6x + 2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[
 ($q$SSC-HM-01-CQ-T004$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 2004, $q$cq$q$, 
   $q$$f(x) = \frac{2x + 3}{x - 2}$, যেখানে $x ≠ 2$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$f(-2)$ এর মান নির্ণয় কর।", "a": "$f(-2) = \\frac{2(-2) + 3}{-2 - 2}$\n\n$= \\frac{-1}{-4}$\n\n$= \\frac{1}{4}$", "marks": 2}, {"q": "$f(x)$ ফাংশনটি এক-এক কি-না নির্ণয় কর।", "a": "ধরি, $a$ ও $b$ ডোমেনের দুটি উপাদান এবং $f(a) = f(b)$\n\nবা, $\\frac{2a + 3}{a - 2} = \\frac{2b + 3}{b - 2}$\n\nবা, $(2a + 3)(b - 2) = (2b + 3)(a - 2)$\n\nবা, $2ab - 4a + 3b - 6 = 2ab - 4b + 3a - 6$\n\nবা, $-7a = -7b$\n\nবা, $a = b$\n\n∴ $f(x)$ একটি **এক-এক ফাংশন**।", "marks": 4}, {"q": "$f^{-1}(x) = 3x$ হলে, $x$ এর মান নির্ণয় কর।", "a": "ধরি, $y = f(x) = \\frac{2x + 3}{x - 2}$\n\nবা, $xy - 2y = 2x + 3$\nবা, $x(y - 2) = 2y + 3$\nবা, $x = \\frac{2y + 3}{y - 2}$\n\n∴ $f^{-1}(x) = \\frac{2x + 3}{x - 2}$, $x ≠ 2$\n\nপ্রশ্নমতে, $\\frac{2x + 3}{x - 2} = 3x$\n\nবা, $2x + 3 = 3x^2 - 6x$\nবা, $3x^2 - 8x - 3 = 0$\nবা, $3x^2 - 9x + x - 3 = 0$\nবা, $(x - 3)(3x + 1) = 0$\n\n∴ $x = 3$ অথবা $x = -\\frac{1}{3}$\n\nদুটি মানই $2$ থেকে আলাদা, তাই দুটিই গ্রহণযোগ্য।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["হাজীগঞ্জ পাইলট বালিকা উচ্চ বিদ্যালয়, চাঁদপুর"]$q$::jsonb),
-($q$SSC-HM-01-CQ-T005$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 2005, $q$cq$q$, 
+($q$SSC-HM-01-CQ-T005$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2005, $q$cq$q$, 
   $q$$f(x) = \frac{2x - 5}{2x + 3}$ একটি ফাংশন, যার কোডোমেন $\mathbb{R}$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$f$ এর ডোমেন নির্ণয় কর।", "a": "হর শূন্য হলে $f(x)$ সংজ্ঞায়িত হয় না।\n\n$2x + 3 ≠ 0$\nবা, $x ≠ -\\frac{3}{2}$\n\n∴ ডোমেন $= \\mathbb{R} - \\{-\\frac{3}{2}\\}$", "marks": 2}, {"q": "$f$ এক-এক ফাংশন কি-না নির্ণয় কর।", "a": "ধরি, $a, b ∈$ ডোম $f$ এবং $f(a) = f(b)$\n\nবা, $\\frac{2a - 5}{2a + 3} = \\frac{2b - 5}{2b + 3}$\n\nবা, $(2a - 5)(2b + 3) = (2b - 5)(2a + 3)$\n\nবা, $4ab + 6a - 10b - 15 = 4ab + 6b - 10a - 15$\n\nবা, $16a = 16b$\n\nবা, $a = b$\n\n∴ $f$ একটি **এক-এক ফাংশন**।", "marks": 4}, {"q": "$f$ সার্বিক ফাংশন কি-না নির্ণয় কর।", "a": "সার্বিক হতে হলে $f$ এর রেঞ্জ ও কোডোমেন সমান হতে হবে।\n\nধরি, $y = \\frac{2x - 5}{2x + 3}$\n\nবা, $2xy + 3y = 2x - 5$\nবা, $2x(y - 1) = -5 - 3y$\nবা, $x = \\frac{3y + 5}{2(1 - y)}$\n\n$y = 1$ হলে $x$ এর কোনো মান পাওয়া যায় না।\n\n∴ রেঞ্জ $= \\mathbb{R} - \\{1\\}$\n\nকোডোমেন $\\mathbb{R}$, কিন্তু রেঞ্জ $\\mathbb{R} - \\{1\\}$। দুটি সমান নয়।\n\n∴ $f$ **সার্বিক ফাংশন নয়**।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-01-CQ-T006$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 2006, $q$cq$q$, 

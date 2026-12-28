@@ -364,3 +364,21 @@ Chapter 6 is only in the 2025 book. Chapter 7 is in both.
 - The scan is blurry at the board name of 2025 MCQ 25, so it has no tag. The school of 2025 MCQ 34 (Barishal Zilla School) is the best reading.
 - 2025 CQs 107 and 108 are practice sets of the Jashore board, so they have no board tag.
 - Some CQs differ in one small thing only (for example 2026 CQs 10 and 42: 6 or 5 on the die; 84 and 109: fruits or balls). They are kept as separate questions.
+
+# Chapter 1 from the 2027 test paper book
+
+Printed pages 17-21 (short questions), 88-96 (CQs) and 98 (MCQ model test).
+
+- 55 new questions: 12 CQs (N001-N012), 32 short questions (SQ-N001-N032) and 11 MCQs (N001-N011). They are the first short questions of this chapter.
+- 18 questions were already in the bank and only got the 2027 tag: CQ 1-4 and MCQ 1, 2, 8, 10, 11, 13, 15-18, 22-25.
+- Same school, different question: Faridpur, Rangpur Cadet, Cumilla Cadet and Naogaon have new CQs here, so nothing was dropped because of the school name.
+- CQ 8 shares part খ with T016 and its numbers with T007, and CQ 13-15 share one part with T001-T003. The other parts differ, so they are kept.
+- All answers were worked out again and checked by computer algebra. All printed answers agree. Six new drawings are our own.
+
+## Changes from the printed text
+
+- MCQ 14: the printed options have N, Z and Q. All three have a one-to-one match with the set, so three options would be right. The options are now {5}, N, {1, 2, 3, 4, 5} and the empty set.
+- MCQ 5-6 and 20-21 shared one stimulus and now stand alone.
+- Short question 5 is printed with two sets of letters; it is kept once with both schools.
+- CQ 11 ক: the function is called h, because f is already used in the question.
+- CQ 15 খ and 16 খ: the inverse is one-one because its domain is x >= 0. Our answer says this.
