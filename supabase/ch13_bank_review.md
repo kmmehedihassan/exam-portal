@@ -1,6 +1,6 @@
 # Chapter 13 bank — questions to check
 
-70 MCQs and 24 CQs for Chapter 13 (আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স), all from the SSC test-paper book (2025), with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 13 questions. The chapter has no short-question section.
+70 MCQs and 18 CQs for Chapter 13 (আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স), all from the SSC test-paper book (2025), with the board or school printed with each question. The 2026 test-paper book covers chapters 1–10 only, so it has no Chapter 13 questions. The chapter has no short-question section.
 
 Where the book only says "see question N", the full answer is written out for this question's own figures. All diagrams are redrawn.
 
@@ -107,12 +107,11 @@ Where the book only says "see question N", the full answer is written out for th
 
 # 2027 test-paper book
 
-24 new questions (4 MCQs, 15 short questions, 5 CQs) are in `bank_ssc_physics_ch13_2027.sql`, with ids ending in `N001`, `N002` and so on. 37 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
+24 new questions (4 MCQs, 15 short questions, 5 CQs) are in `bank_ssc_physics_ch13_2027.sql`, with ids ending in `N001`, `N002` and so on. 36 questions of the bank were found again in the book; they only got the 2027 set and any new board or school.
 
 ## Counted as repeats
 
 - Six short questions are already part খ of a CQ (alpha and beta differences, gamma rays in fields, ultrasonogram instead of X-ray, uses of ultrasonography, diode as rectifier, p-type and n-type differences).
-- **CQ-T005** comes from the same school with the same two pictures and the same গ and ঘ; only ক and খ differ.
 - **MCQ-T022** and **MCQ-T023** have U-238; the book prints U-235. The options and the answers are the same.
 - **MCQ-T031**, **MCQ-T024**, **MCQ-G006**, **MCQ-T027** and **MCQ-T042** differ from the book only in the other options or the wording.
 - Kept as new because the numbers differ: **CQ-N004** (10 kg, 10 N, 20 N; **03-CQ-N018** has 4 kg, 8 N, 12 N).
@@ -122,3 +121,18 @@ Where the book only says "see question N", the full answer is written out for th
 - **CQ-N001**: the book marks গ and ঘ (ECG, angiogram, ultrasonogram) as outside the syllabus. They are kept, with answers.
 - **CQ-N003 (গ)**: 10 g to 2 g is not a whole number of half-lives, so logarithms are used; the answer is about 3859 years.
 - **CQ-N004**: "5 s later" is read as 5 s after the first force stops, which gives 37.5 m in the first 10 s.
+
+# Repeated CQs merged
+
+A CQ is merged when it has the same story or picture and the same গ and ঘ as another one. 6 CQs became part of 2. The kept question has the boards, schools and sets of all its copies.
+
+| Kept | Merged into it | Question |
+|---|---|---|
+| CQ-T003 | T005, T013, T019, T021, T022 | p-n diode as rectifier, n-p-n transistor as amplifier (T021 had the two pictures in the other order) |
+| CQ-T001 | T011 | Devices A and B: microphone and speaker |
+
+- Every ক and খ of the merged questions is still asked in another question of the bank (**SQ-G051**, **SQ-G044** and **SQ-G060** have three of them).
+- Students' answers, bookmarks and mistake reports move to the kept question. Flashcard memory moves to the matching card; four cards (খ of T005, T013, T021 and ক of T011) have no matching CQ card.
+- `merge_ch13_repeats.sql` does the same on a site where the Chapter 13 files have already run. The merge list is in `tools/bank/merges/ch13.json`.
+
+**Kept on purpose:** **CQ-T006** has a p-n-p transistor, so its circuit and answer to ঘ differ. **CQ-T009** has another story than **CQ-T004**, though গ and ঘ are nearly the same. **CQ-T020** and **CQ-T024** share the pictures but ask different things.

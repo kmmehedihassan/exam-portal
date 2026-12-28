@@ -77,6 +77,10 @@ end $merge$;
 """
 R=lambda f: open('supabase/'+f,encoding='utf-8').read()
 def W(f,s): open('supabase/'+f,'w',encoding='utf-8').write(s)
+gl=', '.join(f"('{P}{g}', '{P}{k}')" for g,k in GONE.items())
+gone_sql=f"""delete from public.bank_items b using (values {gl}) v(gone, kept)
+where b.id = v.gone and exists (select 1 from public.bank_items k where k.id = v.kept);
+"""
 # --- the chapter's bank files
 main=[f[9:] for f in sorted(glob.glob(f'supabase/bank_ssc_physics_ch{N}*.sql')) if '2027' not in f]
 lost=set(GONE); kept=set(new)
@@ -107,6 +111,8 @@ for f in main:
         for g in GONE: assert d.count(f'$q${P}{g}$q$')==1; d=d.replace(f'$q${P}{g}$q$, ','').replace(f', $q${P}{g}$q$','')
         s=s[:i]+d; main_done=f
     W(f,s)
+if 'main_done' not in globals():   # the chapter has no clean-up at its end: add one for the repeats
+    W(f,R(f).rstrip('\n')+'\n\n'+block+'\n'+gone_sql); main_done=f
 assert not lost and not kept,(lost,kept); print('merge block in',main_done)
 for q,row in rows.values():
     s=R(q['file']); a=f"\n($q${q['before']}$q$, 'SSC'"; assert s.count(a)==1; s=s.replace(a,'\n'+row+','+a)
@@ -122,7 +128,6 @@ for k,(se,bo,sc) in new.items():
 W(f,swap(s,C['counts'].get(f,[])))
 # --- one small file for a site whose bank files have already run
 tags=',\n  '.join(f"($q${k}$q$, $q${js(se)}$q$::jsonb, $q${js(bo)}$q$::jsonb, $q${js(sc)}$q$::jsonb)" for k,(se,bo,sc) in new.items())
-gl=', '.join(f"('{P}{g}', '{P}{k}')" for g,k in GONE.items())
 ins='' if not rows else '''insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
 '''+',\n'.join(r for _,r in rows.values())+'\non conflict (id) do nothing;\n'
@@ -135,8 +140,6 @@ from (values
 ) v(id, sets, boards, schools) where b.id = v.id;
 
 {block}
-delete from public.bank_items b using (values {gl}) v(gone, kept)
-where b.id = v.gone and exists (select 1 from public.bank_items k where k.id = v.kept);
-commit;
+{gone_sql}commit;
 """)
 print(len(GONE),len(cards),'cards')
