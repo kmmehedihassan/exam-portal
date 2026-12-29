@@ -16,7 +16,7 @@
     { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Question of the day", "url": "./#/daily" },
-    { "name": "Practice", "url": "./#/bank" }
+    { "name": "আজকের প্রশ্ন", "url": "./#/daily" },
+    { "name": "প্রশ্নব্যাংক", "url": "./#/bank" }
   ]
 }
