@@ -206,6 +206,7 @@ supabase/sample_chapter6.sql                          ← sample exam from SSC P
 supabase/functions/checker/index.ts                   ← question scanning + automatic checking of Written answers
 supabase/bank_ssc_physics_ch*.sql                     ← Physics question banks (some chapters are split into parts)
 supabase/bank_ssc_hmath_ch*.sql                       ← Higher Math question banks, one file per chapter
+charts.js, draw.js, motion.js                         ← graphs, step-by-step drawings, still pictures on weak devices
 404.html                                              ← page shown for a wrong address
 public.js                                             ← pages without login, sharing, countdown, weekly board, question reports
 bank.js                                               ← question bank: search, and browse by chapter, board and year, or school
