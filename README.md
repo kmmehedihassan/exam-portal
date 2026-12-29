@@ -211,6 +211,8 @@ charts.js, draw.js, motion.js                         ← graphs, step-by-step d
 public.js                                             ← pages without login, sharing, countdown, weekly board, question reports
 bank.js                                               ← question bank: search, and browse by chapter, board and year, or school
 student.js                                            ← student pages: Today, chapters, practice sets, Read page, profile menu
+learn/src/                                            ← chapter notes, facts, formulas and exercises; edit these, then run tools/build_learn.py
+tools/bank/                                           ← scripts that check new questions for repeats before they are added
 data/, physics/, higher-math/, sitemap.xml            ← made by tools/build_public.py, do not edit by hand
 manifest.webmanifest, icons/                          ← "Add to your phone" and the picture shown when a link is shared
 MARKETING.md, marketing/poster.png                    ← plan, ready-to-use posts and a poster with a QR code
