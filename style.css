@@ -1775,6 +1775,7 @@ body:not(.authed)::after { width: 380px; height: 380px; right: -100px; bottom: -
 @media (prefers-reduced-motion: reduce) { .bm-chev { transition: none; } }
 
 button, .btn, a { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 600; transform: translateY(-200%); } .skip:focus { transform: none; } #app:focus { outline: none; }
 @media print { .skip { display: none; } }
 img { max-width: 100%; height: auto; }
