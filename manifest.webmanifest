@@ -18,6 +18,7 @@
   "shortcuts": [
     { "name": "আজকের প্রশ্ন", "url": "./#/daily" },
     { "name": "প্রশ্নব্যাংক", "url": "./#/bank" },
-    { "name": "পড়ো", "url": "./#/revise" }
+    { "name": "পড়ো", "url": "./#/revise" },
+    { "name": "পরীক্ষা", "url": "./#/test" }
   ]
 }
