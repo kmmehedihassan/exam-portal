@@ -141,7 +141,7 @@
   // Call the "checker" edge function. Returns data or throws with a readable message.
   const isPhotoQ = q => q.qtype === 'short' || q.qtype === 'written' || q.qtype === 'cq';
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
-  const SET_BN = { 'Board & school': 'বোর্ড ও স্কুল', 'Test papers 2025': 'টেস্ট পেপার 2025', 'Test papers 2026': 'টেস্ট পেপার 2026', 'Test papers 2027': 'টেস্ট পেপার 2027', Practice: 'অনুশীলন', 'Model test': 'মডেল টেস্ট', 'Textbook exercise': 'পাঠ্যবইয়ের অনুশীলনী' };
+  const SET_BN = { 'Board & school': 'বোর্ড ও স্কুল', 'Test papers 2025': 'টেস্ট পেপার 2025', 'Test papers 2026': 'টেস্ট পেপার 2026', 'Test papers 2027': 'টেস্ট পেপার 2027', 'Guide book': 'গাইড বই', Practice: 'অনুশীলন', 'Model test': 'মডেল টেস্ট', 'Textbook exercise': 'পাঠ্যবইয়ের অনুশীলনী' };
   const TYPE_NAME = { mcq: 'MCQ', get short() { return tx('সংক্ষিপ্ত', 'Short'); }, get cq() { return tx('সৃজনশীল', 'CQ'); }, get written() { return tx('লিখিত', 'Written'); } };
   const TYPE_SHORT = TYPE_NAME;
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part

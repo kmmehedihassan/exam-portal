@@ -168,19 +168,19 @@ $x = 5$ হলে হর শূন্য হয়, তাই 5 বাদ।$q$,
 
 (ii) $S = \{(x, y) : x^2 + y^2 + 10x - 4y - 20 = 0\}$ একটি অন্বয়।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$f(x) = \\frac{1}{\\sqrt{1 - 2x}}$ ফাংশনের ডোমেন নির্ণয় কর।", "a": "$1 - 2x > 0$\nবা, $x < \\frac{1}{2}$\n\n∴ ডোমেন $= \\{x ∈ \\mathbb{R} : x < \\frac{1}{2}\\}$", "marks": 2}, {"q": "$g(x)$ ফাংশনটি এক-এক এবং সার্বিক কি-না যাচাই কর।", "a": "**এক-এক:** ধরি $g(a) = g(b)$\n\n$\\frac{a - 4}{3a + 1} = \\frac{b - 4}{3b + 1}$\nবা, $3ab + a - 12b - 4 = 3ab + b - 12a - 4$\nবা, $13a = 13b$\nবা, $a = b$\nতাই $g$ এক-এক।\n\n**সার্বিক:** $\\mathbb{R} - \\{\\frac{1}{3}\\}$ এর যেকোনো $y$ নিই।\n$y = \\frac{x - 4}{3x + 1}$\nবা, $3xy + y = x - 4$\nবা, $x(1 - 3y) = y + 4$\nবা, $x = \\frac{y + 4}{1 - 3y}$\n\n$y ≠ \\frac{1}{3}$, তাই $x$ বাস্তব। $x = -\\frac{1}{3}$ হতে হলে $3y + 12 = 3y - 1$ লাগত, যা অসম্ভব। তাই $x$ ডোমেনে আছে এবং $g(x) = y$।\n\n∴ $g(x)$ **এক-এক এবং সার্বিক**।", "marks": 4}, {"q": "$S$ অন্বয়ের লেখচিত্র অঙ্কন কর এবং অন্বয়টি ফাংশন কি-না লেখচিত্র থেকে নির্ণয় কর।", "a": "$x^2 + 10x + 25 + y^2 - 4y + 4 = 20 + 25 + 4$\nবা, $(x + 5)^2 + (y - 2)^2 = 7^2$\n\nএটি একটি বৃত্ত, কেন্দ্র $(-5, 2)$ ও ব্যাসার্ধ 7 একক।\n\n![লেখচিত্র](samples/hm/graph-mym1.png)\n\n$y$-অক্ষের সমান্তরাল রেখা $x = -5$ বৃত্তকে $(-5, 9)$ ও $(-5, -5)$ **দুটি** বিন্দুতে ছেদ করে। অর্থাৎ একই $x$ এর জন্য $y$ এর দুটি মান।\n\n∴ $S$ অন্বয়টি **ফাংশন নয়**।", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T022$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T022$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$$A = \{x : x ∈ \mathbb{N}$ এবং $x^2 + 9x + 20 = 0\}$ হলে, $n(A) =$ কত?$q$, 
   $q$["$4$", "$2$", "$1$", "$0$"]$q$::jsonb, 3, $q$$x^2 + 9x + 20 = 0$
 বা, $(x + 5)(x + 4) = 0$
 $∴ x = -5, -4$
 
 দুটি মানের কোনোটিই স্বাভাবিক সংখ্যা নয়। তাই $A = \varnothing $ এবং $n(A) = 0$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T023$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T023$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$$A = \{x : x ∈ \mathbb{N}, 5 ≤ x < 10\}$ হলে, $P(A)$ এর উপাদান সংখ্যা কত?$q$, 
   $q$["$16$", "$31$", "$32$", "$64$"]$q$::jsonb, 2, $q$$A = \{5, 6, 7, 8, 9\}$, উপাদান 5টি।
 
 $P(A)$ এর উপাদান সংখ্যা $= 2^5 = 32$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T024$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T024$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$$A = \{1\}$ এবং $B = \{3\}$ হলে, $P(A ∩ B) =$ কত?$q$, 
   $q$["$\\{\\varnothing \\}$", "$\\{\\varnothing , \\{1\\}\\}$", "$\\{\\varnothing , \\{3\\}\\}$", "$\\{\\varnothing , \\{1\\}, \\{3\\}, \\{1, 3\\}\\}$"]$q$::jsonb, 0, $q$$A$ ও $B$ এর কোনো সাধারণ উপাদান নেই, তাই $A ∩ B = \varnothing $।
 
@@ -191,50 +191,50 @@ $P(A)$ এর উপাদান সংখ্যা $= 2^5 = 32$$q$, $q$$q$, $q$
 একইভাবে $Q = \{b, c\}$।
 
 $P ∩ Q = \{a, b\} ∩ \{b, c\} = \{b\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল জিলা স্কুল, বরিশাল"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T026$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T026$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$$A = \{x ∈ \mathbb{Z} : 9 ≤ x^2 ≤ 36\}$ হলে, $A$ সেটের উপসেট কয়টি?$q$, 
   $q$["$4$", "$16$", "$32$", "$256$"]$q$::jsonb, 3, $q$$x$ পূর্ণসংখ্যা, তাই ধনাত্মক ও ঋণাত্মক দুই ধরনের মানই নিতে হবে।
 $A = \{-6, -5, -4, -3, 3, 4, 5, 6\}$, উপাদান 8টি।
 
 উপসেট সংখ্যা $= 2^8 = 256$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T027$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T027$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$সার্বিক সেট $U = \{3, 4, 5, 6\}$ হলে, $S = \{x : x + 2 ≤ 7\}$ এর প্রকৃত উপসেট কোনটি?$q$, 
   $q$["$\\{3, 6\\}$", "$\\{3, 5\\}$", "$\\{3, 4, 5\\}$", "$\\{3, 5, 6\\}$"]$q$::jsonb, 1, $q$$x + 2 ≤ 7$ বা, $x ≤ 5$
 $∴ S = \{3, 4, 5\}$
 
 প্রকৃত উপসেট হলো মূল সেটটি ছাড়া অন্য উপসেট। $\{3, 5\}$ তেমন একটি উপসেট।
 $6$ সেটটিতে নেই, আর $\{3, 4, 5\}$ নিজেই $S$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T028$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T028$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$$A = \{1, 2, 4, 8\}$ এর প্রকৃত উপসেট সংখ্যা কত?$q$, 
   $q$["$2^4$", "$2^4 - 1$", "$2^4 - 2$", "$2^{4 - 1}$"]$q$::jsonb, 1, $q$4টি উপাদানের সেটের মোট উপসেট $2^4$টি।
 এর মধ্যে সেটটি নিজে প্রকৃত উপসেট নয়, তাই 1টি বাদ যাবে।
 
-প্রকৃত উপসেট $= 2^4 - 1 = 15$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T029$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+প্রকৃত উপসেট $= 2^4 - 1 = 15$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ", "বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-T029$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$$C$ সার্বিক সেট $U$ এর যেকোনো উপসেট হলে, $(C')' =$ কত?$q$, 
   $q$["$\\varnothing $", "$C$", "$C'$", "$U$"]$q$::jsonb, 1, $q$$C'$ হলো $U$ এর যেসব উপাদান $C$ তে নেই।
 তার পূরক নিলে আবার $C$ এর উপাদানগুলোই ফিরে আসে।
 
-$∴ (C')' = C$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T030$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
+$∴ (C')' = C$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-T030$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$দুইটি সেট $A$ ও $B$ সমান হবে যদি$q$, 
   $q$["$A ⊂ B$ এবং $B ⊂ A$", "$A ⊆ B$ এবং $B ⊆ A$", "$A ⊂ U$ এবং $B ⊂ U$", "$A - B$ এবং $B - A$"]$q$::jsonb, 1, $q$$A$ এর সব উপাদান $B$ তে এবং $B$ এর সব উপাদান $A$ তে থাকলে সেট দুটি সমান।
 অর্থাৎ $A ⊆ B$ এবং $B ⊆ A$ হলে $A = B$।
 
-$⊂$ চিহ্ন প্রকৃত উপসেট বোঝায়। সমান সেটের একটি অন্যটির প্রকৃত উপসেট হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T031$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
+$⊂$ চিহ্ন প্রকৃত উপসেট বোঝায়। সমান সেটের একটি অন্যটির প্রকৃত উপসেট হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-T031$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$$A$ ও $B$ দুটি সেট হলে, সেট গঠন পদ্ধতিতে $A \setminus B$ এর প্রকাশ কোনটি?$q$, 
   $q$["$\\{x : x ∈ A$ এবং $x ∈ B\\}$", "$\\{x : x ∈ A$ অথবা $x ∈ B\\}$", "$\\{x : x ∈ A$ এবং $x ∉ B\\}$", "$\\{x : x ∈ A$ অথবা $x ∉ B\\}$"]$q$::jsonb, 2, $q$$A \setminus B$ মানে $A$ থেকে $B$ এর উপাদানগুলো বাদ দেওয়া।
 তাই উপাদানটি $A$ তে থাকবে, কিন্তু $B$ তে থাকবে না।
 
 $A \setminus B = \{x : x ∈ A$ এবং $x ∉ B\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T032$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T032$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$নিচের কোনটি $\{x ∈ \mathbb{R} : -3 ≤ x < 3\}$ সেটকে নির্দেশ করে?$q$, 
   $q$["$\\{-3, 3\\}$", "$(-3, 3)$", "$(-3, 3]$", "$[-3, 3)$"]$q$::jsonb, 3, $q$$-3$ সেটে আছে ($≤$ চিহ্ন), তাই বাম পাশে তৃতীয় বন্ধনী $[$ হবে।
 $3$ সেটে নেই ($<$ চিহ্ন), তাই ডান পাশে প্রথম বন্ধনী $)$ হবে।
 
-$∴$ ব্যবধিটি $[-3, 3)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T033$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 33, $q$mcq$q$, 
+$∴$ ব্যবধিটি $[-3, 3)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}, {"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-01-MCQ-T033$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$$P$ ও $Q$ সার্বিক সেট $U$ এর দুটি উপসেট এবং $P ⊂ Q$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$P' ⊂ Q'$", "$P ∩ Q = P$", "$P' ∪ Q' = Q'$", "$P ∪ Q = P$"]$q$::jsonb, 1, $q$$P ⊂ Q$ হলে $P$ এর সব উপাদান $Q$ তেও আছে। তাই দুটির সাধারণ উপাদানগুলোই $P$, অর্থাৎ $P ∩ Q = P$।
 
@@ -244,24 +244,24 @@ $∴$ ব্যবধিটি $[-3, 3)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[
   $q$["$A$", "$B$", "$U$", "$\\varnothing $"]$q$::jsonb, 3, $q$যে দুটি সেটের কোনো সাধারণ উপাদান নেই তারা নিশ্ছেদ সেট। তাই তাদের ছেদ সেট ফাঁকা।
 
 $∴ A ∩ B = \varnothing $$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T035$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T035$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$$A = \{x : x^2 - 4 = 0\}$ এবং $B = \{x : x^2 - x - 6 = 0\}$ হলে, $A ∩ B =$ কত?$q$, 
   $q$["$\\{-2, -3, 2\\}$", "$\\{-2\\}$", "$\\{-3\\}$", "$\\{2\\}$"]$q$::jsonb, 1, $q$$x^2 - 4 = 0$ হলে $x = ±2$, তাই $A = \{-2, 2\}$।
 $x^2 - x - 6 = (x - 3)(x + 2) = 0$ হলে $x = 3, -2$, তাই $B = \{-2, 3\}$।
 
-$A ∩ B = \{-2\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরযূ বালা সরকারি বালিকা উচ্চ বিদ্যালয়, কিশোরগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T036$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
+$A ∩ B = \{-2\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["সরযূ বালা সরকারি বালিকা উচ্চ বিদ্যালয়, কিশোরগঞ্জ"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-T036$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$$A$ ও $B$ নিশ্ছেদ সেট এবং $n(A) = 4$, $n(B) = 7$ হলে, $n(A ∪ B) =$ কত?$q$, 
   $q$["$3$", "$4$", "$11$", "$28$"]$q$::jsonb, 2, $q$নিশ্ছেদ সেটের ক্ষেত্রে $n(A ∩ B) = 0$।
 
 $n(A ∪ B) = n(A) + n(B) = 4 + 7 = 11$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T037$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T037$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$$A = \{x ∈ \mathbb{R} : -2 ≤ x < 1\}$ এবং $B = \{x ∈ \mathbb{R} : 1 ≤ x < 3\}$ হলে, $P(A ∩ B)$ কোনটি?$q$, 
   $q$["$\\{1\\}$", "$\\varnothing $", "$\\{0\\}$", "$\\{\\varnothing \\}$"]$q$::jsonb, 3, $q$$A = [-2, 1)$ এবং $B = [1, 3)$
 $1$ আছে $B$ তে, কিন্তু $A$ তে নেই। তাই $A ∩ B = \varnothing $।
 
 $∴ P(A ∩ B) = P(\varnothing ) = \{\varnothing \}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T038$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T038$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$A ∩ B = \varnothing $, $n(A) = 3$ এবং $n(A ∪ B) = 10$ হলে, $n(B) =$ কত?$q$, 
   $q$["$13$", "$10$", "$7$", "$3$"]$q$::jsonb, 2, $q$$A ∩ B = \varnothing $, তাই $n(A ∪ B) = n(A) + n(B)$
 বা, $10 = 3 + n(B)$
@@ -272,14 +272,14 @@ $∴ n(B) = 7$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 202
 $1$ সংখ্যাটি $A$ তেও আছে, তাই $A ∩ B = \{1\}$।
 
 $∴ P(A ∩ B) = \{\varnothing , \{1\}\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল, ফরিদপুর"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T040$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T040$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$$U = P ∪ Q$ এবং $n(U) = 90$ হলে, চিত্রের ভেনচিত্র অনুসারে $n(P \setminus Q)$ এর মান কত?$q$, 
   $q$["$15$", "$20$", "$35$", "$50$"]$q$::jsonb, 2, $q$$(40 - x) + 3x + (30 + 2x) = 90$
 বা, $70 + 4x = 90$
 $∴ x = 5$
 
 $n(P \setminus Q) = 40 - x = 40 - 5 = 35$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/venn-pq.png$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T041$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T041$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$কিছু সংখ্যক লোকের মধ্যে 70 জন ফুটবল, 50 জন ক্রিকেট এবং 40 জন ফুটবল ও ক্রিকেট খেলা পছন্দ করে। দুইটি খেলার অন্তত একটি খেলা পছন্দ করে কত জন?$q$, 
   $q$["$70$", "$80$", "$120$", "$160$"]$q$::jsonb, 1, $q$$n(F ∪ C) = n(F) + n(C) - n(F ∩ C)$
 $= 70 + 50 - 40$
@@ -310,13 +310,13 @@ $∴$ ডোমেন $= (0, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::
 
 চিত্র ৩ এ $1$ একই সাথে $a$ ও $b$ এর সাথে যুক্ত, তাই এটি ফাংশন নয়।
 চিত্র ২ এ $2$ ও $3$ দুটিই $b$ এর সাথে যুক্ত। এতে ফাংশন হতে বাধা নেই, শুধু এক-এক হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/arrow-maps.png$q$, $q$[]$q$::jsonb, $q$["সেন্ট স্কলাসটিকাস গার্লস স্কুল এন্ড কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T046$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T046$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$$F(x) = \sqrt{1 - 2x}$ এর ডোমেন কোনটি?$q$, 
   $q$["$\\{x ∈ \\mathbb{R} : x ≥ \\frac{1}{2}\\}$", "$\\{x ∈ \\mathbb{R} : x > \\frac{1}{2}\\}$", "$\\{x ∈ \\mathbb{R} : x < \\frac{1}{2}\\}$", "$\\{x ∈ \\mathbb{R} : x ≤ \\frac{1}{2}\\}$"]$q$::jsonb, 3, $q$বর্গমূলের ভেতরের রাশি ঋণাত্মক হতে পারবে না।
 $1 - 2x ≥ 0$
 বা, $2x ≤ 1$
 $∴ x ≤ \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T047$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T047$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$$f(x) = \frac{2}{\sqrt{2 - x}}$ ফাংশনের ডোমেন কত?$q$, 
   $q$["$\\{x ∈ \\mathbb{R} : x < -2\\}$", "$\\{x ∈ \\mathbb{R} : x ≤ -2\\}$", "$\\{x ∈ \\mathbb{R} : x < 2\\}$", "$\\{x ∈ \\mathbb{R} : x ≤ 2\\}$"]$q$::jsonb, 2, $q$বর্গমূলটি হরে আছে, তাই ভেতরের রাশি শূন্যও হতে পারবে না।
 $2 - x > 0$
@@ -393,7 +393,7 @@ $\frac{5}{|x|}$ এ $x = 1$ ও $-1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b"
   $q$["$0$", "$1$", "$x$", "$x^2$"]$q$::jsonb, 2, $q$$f(g(x)) = f(x - 1)$
 $= (x - 1) + 1$
 $= x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T060$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 60, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T060$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 60, $q$mcq$q$, 
   $q$$f(x) = \frac{x - 3}{2x - 3}$ এর বিপরীত ফাংশন নিচের কোনটি?$q$, 
   $q$["$\\frac{3x - 1}{2x - 1}$", "$\\frac{3x - 1}{x - 2}$", "$\\frac{3(x - 1)}{x - 2}$", "$\\frac{3(x - 1)}{2x - 1}$"]$q$::jsonb, 3, $q$ধরি, $y = \frac{x - 3}{2x - 3}$
 বা, $2xy - 3y = x - 3$
@@ -472,7 +472,7 @@ iii. $0 ≤ y ≤ 5$ শর্তে $S$ একটি ফাংশন
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. লেখটি $(0, 0)$ কেন্দ্র ও 5 একক ব্যাসার্ধের বৃত্ত। সঠিক।
 ii. শুধু নিচের অর্ধবৃত্ত থাকে, প্রতি $x$ এর জন্য $y$ একটি। সঠিক।
 iii. শুধু উপরের অর্ধবৃত্ত থাকে, প্রতি $x$ এর জন্য $y$ একটি। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T069$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T069$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$$A$, $B$ ও $C$ সার্বিক সেট $U$ এর উপসেট হলে
 
 i. $(A ∪ B)' = A' ∩ B'$
@@ -497,7 +497,7 @@ $∴ p = -12$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/map-pxq.png$q$, $q$[{"b
 এতে কোনো হর বা বর্গমূল নেই, তাই $x$ এর সব বাস্তব মানের জন্য $f(x)$ বাস্তব।
 
 $∴$ ডোমেন $= \mathbb{R}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T072$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 72, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T072$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 72, $q$mcq$q$, 
   $q$$U = \{x : x ∈ \mathbb{N}, x < 7\}$, $A = \{x ∈ U : x$ জোড় সংখ্যা$\}$ এবং $B = \{x ∈ U : x$ বিজোড় সংখ্যা$\}$ হলে, $A' ∩ B'$ এর তালিকা পদ্ধতিতে প্রকাশ কোনটি?$q$, 
   $q$["$\\{\\ \\}$", "$\\{0\\}$", "$\\{\\varnothing \\}$", "$U$"]$q$::jsonb, 0, $q$$U = \{1, 2, 3, 4, 5, 6\}$, $A = \{2, 4, 6\}$, $B = \{1, 3, 5\}$
 
@@ -510,7 +510,7 @@ $A' ∩ B' = \{\ \}$
   $q$["$32$", "$16$", "$8$", "$4$"]$q$::jsonb, 1, $q$$C = \{2, 3, 4, 5\}$, উপাদান 4টি।
 
 $P(C)$ এর উপাদান সংখ্যা $= 2^4 = 16$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T074$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T074$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$$A$, $B$ যেকোনো দুটি সেট এবং $C = \{x : x ∈ \mathbb{N}, 2 ≤ x < 6\}$ হলে
 
 i. $A' ∩ B' = (A ∪ B)'$
@@ -521,13 +521,13 @@ iii. $n(C) = 4$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. এটি ডি মরগানের সূত্র। সঠিক।
 ii. বণ্টন বিধিতে $A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)$। সঠিক নয়।
 iii. $C = \{2, 3, 4, 5\}$, তাই $n(C) = 4$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T075$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T075$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$$P_n = \{2^n, 2^{2n}, 2^{3n}, \ldots \}$, সকল $n ∈ \mathbb{N}$ হলে, $P_2 ∪ P_4$ এর মান নিচের কোনটি?$q$, 
   $q$["$P_1$", "$P_2$", "$P_3$", "$P_4$"]$q$::jsonb, 1, $q$$P_2 = \{2^2, 2^4, 2^6, 2^8, \ldots \} = \{4, 16, 64, 256, \ldots \}$
 $P_4 = \{2^4, 2^8, 2^{12}, \ldots \} = \{16, 256, 4096, \ldots \}$
 
 $P_4$ এর সব উপাদান $P_2$ তে আছে, তাই $P_2 ∪ P_4 = P_2$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T076$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T076$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$$P_n = \{2^n, 2^{2n}, 2^{3n}, \ldots \}$, সকল $n ∈ \mathbb{N}$ হলে, $P_2$ এর উপসেট কোনটি?$q$, 
   $q$["$P_1$", "$P_3$", "$P_4$", "$P_5$"]$q$::jsonb, 2, $q$$P_2$ তে 2 এর সেসব ঘাত আছে যাদের সূচক 2 এর গুণিতক।
 $P_4$ এর সূচকগুলো $4, 8, 12, \ldots $ সবই 2 এর গুণিতক, তাই $P_4 ⊂ P_2$।

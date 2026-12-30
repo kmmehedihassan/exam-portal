@@ -7,45 +7,45 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-01-MCQ-N001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-N001$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$$P = \{x : x$ ধনাত্মক পূর্ণসংখ্যা এবং $5x ≤ 16\}$ হলে, $P$ এর মান কোনটি?$q$, 
   $q$["$\\{0, 1, 2, 3\\}$", "$\\{1, 2, 3\\}$", "$\\{0, 2, 3\\}$", "$\\{0, 1, 2\\}$"]$q$::jsonb, 1, $q$$5x ≤ 16$
 বা, $x ≤ 3.2$
 
-$x$ ধনাত্মক পূর্ণসংখ্যা, তাই $x = 1, 2, 3$। শূন্য ধনাত্মক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+$x$ ধনাত্মক পূর্ণসংখ্যা, তাই $x = 1, 2, 3$। শূন্য ধনাত্মক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পটুয়াখালী সরকারি জুবিলী উচ্চ বিদ্যালয়, পটুয়াখালী"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-N002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$কোনো সেটের সদস্য সংখ্যা $3n$ হলে, এর উপসেটের সংখ্যা কত?$q$, 
   $q$["$2^n$", "$3^n$", "$6^n$", "$8^n$"]$q$::jsonb, 3, $q$সদস্য সংখ্যা $m$ হলে উপসেটের সংখ্যা $2^m$।
 
-এখানে $2^{3n} = (2^3)^n = 8^n$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+এখানে $2^{3n} = (2^3)^n = 8^n$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-01-MCQ-N003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$U = \{a, b, c, d, e\}$ এবং $A = \{a, c, e\}$ হলে, $A' =$ নিচের কোনটি?$q$, 
   $q$["$\\{b, d\\}$", "$\\{a, c, e\\}$", "$\\{\\ \\}$", "$\\{a, b, c\\}$"]$q$::jsonb, 0, $q$$A' = U \setminus A$, অর্থাৎ $U$ এর যেসব উপাদান $A$ তে নেই।
 
 তাই $A' = \{b, d\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N004$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-N004$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$$U = \{a, b, c, d, e\}$, $A = \{a, c, e\}$ এবং $B = \{b, d\}$ হলে, $A' ∩ B' =$ নিচের কোনটি?$q$, 
   $q$["$\\{e\\}$", "$\\{b\\}$", "$\\{\\varnothing\\}$", "$\\varnothing$"]$q$::jsonb, 3, $q$$A' = \{b, d\}$ এবং $B' = \{a, c, e\}$
 
 এদের কোনো সাধারণ উপাদান নেই, তাই $A' ∩ B' = \varnothing$
 
 ডি মরগ্যানের সূত্র থেকেও পাই, $A' ∩ B' = (A ∪ B)' = U' = \varnothing$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N005$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-N005$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$U = \{1, 3, 5, 6\}$ এবং $A = \{3, 6\}$ হলে, $P(A')$ এর উপাদান সংখ্যা কয়টি?$q$, 
   $q$["$1$", "$2$", "$4$", "$8$"]$q$::jsonb, 2, $q$$A' = U \setminus A = \{1, 5\}$
 
-$n(A') = 2$, তাই $P(A')$ এর উপাদান সংখ্যা $2^2 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N006$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+$n(A') = 2$, তাই $P(A')$ এর উপাদান সংখ্যা $2^2 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-01-MCQ-N006$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$$A = \{a, b, c, d\}$ হলে, $P(A)$ এর উপাদান সংখ্যা কত?$q$, 
-  $q$["$4$", "$8$", "$16$", "$32$"]$q$::jsonb, 2, $q$$n(A) = 4$, তাই $P(A)$ এর উপাদান সংখ্যা $2^4 = 16$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N007$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+  $q$["$4$", "$8$", "$16$", "$32$"]$q$::jsonb, 2, $q$$n(A) = 4$, তাই $P(A)$ এর উপাদান সংখ্যা $2^4 = 16$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-01-MCQ-N007$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Power sets and set products$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$A = \{a, b, c\}$ হলে, $A × A$ নির্ণয় করলে কয়টি ক্রমজোড় পাওয়া যাবে?$q$, 
-  $q$["$5$", "$8$", "$9$", "$16$"]$q$::jsonb, 2, $q$$n(A × A) = n(A) × n(A) = 3 × 3 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-N008$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+  $q$["$5$", "$8$", "$9$", "$16$"]$q$::jsonb, 2, $q$$n(A × A) = n(A) × n(A) = 3 × 3 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-HM-01-MCQ-N008$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$$S = \{5^n : n ∈ \mathbb{N}\}$ সেটটি নিচের কোনটির সমতুল?$q$, 
   $q$["$\\{5\\}$", "$\\mathbb{N}$", "$\\{1, 2, 3, 4, 5\\}$", "$\\varnothing$"]$q$::jsonb, 1, $q$প্রতিটি $n ∈ \mathbb{N}$ এর সাথে $5^n$ এর এক-এক মিল আছে: $1 ↔ 5$, $2 ↔ 25$, $3 ↔ 125$, …
 
-তাই $S$ ও $\mathbb{N}$ সমতুল। $S$ অনন্ত সেট বলে কোনো সান্ত সেটের সমতুল হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+তাই $S$ ও $\mathbb{N}$ সমতুল। $S$ অনন্ত সেট বলে কোনো সান্ত সেটের সমতুল হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ সরকারি বালিকা উচ্চ বিদ্যালয়, নওগাঁ"]$q$::jsonb),
 ($q$SSC-HM-01-MCQ-N009$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$$f(x) = \frac{1}{x + 1}$ হলে, $x$ এর কোন কোন মানের জন্য $f(x)$ এর বাস্তব মান পাওয়া যাবে?$q$, 
   $q$["$x > -1$", "$x < -1$", "$x = 1$", "$x ≠ -1$"]$q$::jsonb, 3, $q$হর শূন্য হলে ভগ্নাংশটি সংজ্ঞায়িত নয়।
@@ -76,7 +76,7 @@ $2x < 7$
 
 $A' = U \setminus A$
 $= \{4, 5, 6, 7, 8, 9, 10\}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-01-SQ-N002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1902, $q$short$q$, 
+($q$SSC-HM-01-SQ-N002$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1902, $q$short$q$, 
   $q$সার্বিক সেট $U$ এর যেকোনো উপসেট $P$ ও $Q$ এর জন্য প্রমাণ কর যে, $(P ∩ Q)' = P' ∪ Q'$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $x ∈ (P ∩ Q)'$
 
@@ -96,7 +96,7 @@ $= \{4, 5, 6, 7, 8, 9, 10\}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["�
 ∴ $P' ∪ Q' ⊆ (P ∩ Q)'$
 
 ∴ $(P ∩ Q)' = P' ∪ Q'$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-01-SQ-N003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1903, $q$short$q$, 
+($q$SSC-HM-01-SQ-N003$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1903, $q$short$q$, 
   $q$সার্বিক সেট $U$ এর যেকোনো উপসেট $A$ ও $B$ এর জন্য প্রমাণ কর যে, $A \setminus B = A ∩ B'$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $x ∈ A \setminus B$
 
@@ -167,7 +167,7 @@ $C ⊂ D$, তাই $y ∈ D$
 ∴ $(A × B) ∪ (A × C) ⊆ A × (B ∪ C)$
 
 ∴ $A × (B ∪ C) = (A × B) ∪ (A × C)$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী"]$q$::jsonb),
-($q$SSC-HM-01-SQ-N007$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1907, $q$short$q$, 
+($q$SSC-HM-01-SQ-N007$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1907, $q$short$q$, 
   $q$দেখাও যে, $A = \{1, 2, 3, …, n\}$ এবং $B = \{1, 2, 2^2, …, 2^{n-1}\}$ সমতুল সেট।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$A$ এর প্রতিটি উপাদান $k$ এর সাথে $B$ এর উপাদান $2^{k-1}$ এর মিল করি।
 
@@ -443,7 +443,7 @@ $0 ≤ y ≤ 1$ হলে $0 ≤ \sqrt{1 - y^2} ≤ 1$, তাই $x ∈ [0, 1]$
 বা, $a = 6$
 
 ∴ $f^{-1}(3) = 6$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-01-SQ-N030$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1930, $q$short$q$, 
+($q$SSC-HM-01-SQ-N030$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1930, $q$short$q$, 
   $q$$f(x) = \sqrt{2x + 1}$ হলে, $f^{-1}(2)$ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $f^{-1}(2) = a$, তাহলে $f(a) = 2$
 
@@ -452,7 +452,7 @@ $0 ≤ y ≤ 1$ হলে $0 ≤ \sqrt{1 - y^2} ≤ 1$, তাই $x ∈ [0, 1]$
 বা, $a = \frac{3}{2}$
 
 ∴ $f^{-1}(2) = \frac{3}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-01-SQ-N031$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1931, $q$short$q$, 
+($q$SSC-HM-01-SQ-N031$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1931, $q$short$q$, 
   $q$$f(x) = \sqrt{x - 5}$ হলে, $f^{-1}(3)$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $f^{-1}(3) = a$, তাহলে $f(a) = 3$
 

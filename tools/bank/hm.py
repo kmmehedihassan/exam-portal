@@ -5,9 +5,10 @@ count.txt: "cq 120 71 72" = the book has 120, numbers 71 and 72 are missing from
 import collections, glob, json, os, re, sys, unicodedata as U
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import build_public as bp
-ch = int(sys.argv[1]); d = f'{HERE}/work/hm{ch}'; P = f'SSC-HM-{ch:02d}-'; SET = 'Test papers 2027'; R = ROOT + '/supabase/'
+ch = int(sys.argv[1]); GB = 'guide' in sys.argv; d = f'{HERE}/work/' + (f'g{ch}' if GB else f'hm{ch}'); P = f'SSC-HM-{ch:02d}-'; R = ROOT + '/supabase/'
+SET, L, F, OFF, BOOK = ('Guide book', 'G', 'guide', 500, 'a Higher Math guide book') if GB else ('Test papers 2027', 'N', '2027', 0, 'the 2027 test-paper book')   # "python3 hm.py 1 guide" reads work/g1/
 J = lambda v: json.loads(v) if isinstance(v, str) else (v or []); rd = lambda f: open(f, encoding='utf-8').read()
-O = {q['id']: q for q in bp.load('hmath') if not (q['id'].startswith(P) and re.search(r'-N\d+$', q['id']))}
+O = {q['id']: q for q in bp.load('hmath') if not (q['id'].startswith(P) and re.search(rf'-{L}\d+$', q['id']))}
 name = next(q['chapter_name'] for q in O.values() if q['id'].startswith(P)); topics = {q['topic'] for q in O.values() if q['id'].startswith(P)}
 KNOWN = collections.Counter(s for q in O.values() for s in q['schools']); fresh = set()
 key = lambda s: re.sub(r'এন্ড|অ্যান্ড|\bও\b|[\s,.-]', '', U.normalize('NFC', s.split(',')[0])).replace('ী', 'ি'); town = lambda s: s.split(',')[-1].strip() if ',' in s else ''
@@ -25,7 +26,7 @@ seen = collections.defaultdict(list); rows = []; N = collections.Counter(); RO =
 KIND = dict(mcq=('MCQ', 'mcq', 900), sq=('SQ', 'short', 1900), cq=('CQ', 'cq', 2900))
 for t in re.split(r'^@ ', rd(d + '/new.txt'), flags=re.M)[1:]:
     h, t = t.split('\n', 1); k, n, top, *src = h.split('|'); t = t.strip(); assert top in topics, (h, topics); seen[k] += map(int, n.split('+')); N[k] += 1   # "46+53": the book has the same question twice
-    b, s = split(src[0] if src else ''); r = dict(id=f'{P}{KIND[k][0]}-N{N[k]:03d}', topic=top, position=KIND[k][2] + N[k], qtype=KIND[k][1], body='', options=[], correct_index=None, explanation='', answer='', parts=[], boards=b, schools=s)
+    b, s = split(src[0] if src else ''); r = dict(id=f'{P}{KIND[k][0]}-{L}{N[k]:03d}', topic=top, position=KIND[k][2] + OFF + N[k], qtype=KIND[k][1], body='', options=[], correct_index=None, explanation='', answer='', parts=[], boards=b, schools=s)
     if k == 'mcq':
         m = re.fullmatch(r'(.*?)\n= (.*?)\n\* (\d)\n(.*)', t, re.S); r.update(body=m[1], options=RO if m[2] == 'R' else [o.strip() for o in m[2].split('¦')], correct_index=int(m[3]) - 1, explanation=m[4])
         if m[2] == 'R': r['body'] += '\n\nনিচের কোনটি সঠিক?'
@@ -46,7 +47,7 @@ for l in rd(d + '/count.txt').split('\n'):
     if l: k, n, *miss = l.split(); seen[k] += map(int, miss); assert sorted(seen[k]) == list(range(1, int(n) + 1)), (k, 'not decided or decided twice', set(range(1, int(n) + 1)) ^ set(seen[k]), len(seen[k]))
 js = lambda x: json.dumps(x, ensure_ascii=False); q = lambda s: '$q$' + s.replace('$q$', '${q}$') + '$q$'; jq = lambda x: q(js(x)) + '::jsonb'; TAGS = {}
 for fn in sorted(glob.glob(R + 'bank_ssc_hmath_ch*.sql')):
-    if fn.endswith(f'_ch{ch}_2027.sql'): continue
+    if fn.endswith(f'_ch{ch}_{F}.sql'): continue
     t = t0 = rd(fn)
     for i, g in TAG.items():
         a = t.find('\n($q$' + i + '$q$') + 1
@@ -65,10 +66,10 @@ for r in rows:
         for l in x.split('\n'): assert l.count('$') % 2 == 0, (r['id'], l)
         for p in re.findall(r'\]\((samples[^)]*)\)', x): assert os.path.exists(f'{ROOT}/{p}'), p
 c = N; out = f"""-- =====================================================================
---  Question bank: SSC Higher Math, Chapter {ch} — {name}: questions from the 2027 test-paper book
+--  Question bank: SSC Higher Math, Chapter {ch} — {name}: questions from {BOOK}
 --  {c['mcq']} new MCQs, {c['sq']} new short questions and {c['cq']} new CQs. {len(TAGS)} questions of the book were already in the bank;
---  the last part of this file only adds the 2027 set, boards and schools to them.
---  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch{ch}.sql.
+--  the last part of this file only adds the "{SET}" set, boards and schools to them.
+--  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch{ch}.sql{' and bank_ssc_hmath_ch' + str(ch) + '_2027.sql' if GB else ''}.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
@@ -82,11 +83,11 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
 
 -- Questions that were already in the bank: only their set, boards and schools are updated.
 update public.bank_items b set
-  sets = case when b.sets ? 'Test papers 2027' then b.sets else b.sets || '["Test papers 2027"]'::jsonb end,
+  sets = case when b.sets ? '""" + SET + """' then b.sets else b.sets || '["""  + SET + """"]'::jsonb end,
   boards = v.boards, schools = v.schools
 from (values
 """ + ',\n'.join(f'  ({q(i)}, {jq(b)}, {jq(s)})' for i, (b, s) in sorted(TAGS.items())) + '\n) as v(id, boards, schools)\nwhere b.id = v.id;\n'
-open(R + f'bank_ssc_hmath_ch{ch}_2027.sql', 'w', encoding='utf-8').write(out)
+open(R + f'bank_ssc_hmath_ch{ch}_{F}.sql', 'w', encoding='utf-8').write(out)
 X = {x['id']: x for x in bp.load('hmath')}; bad = [(i, k) for i, x in O.items() for k in x if X[i][k] != x[k] and not (i in TAGS and k in ('sets', 'boards', 'schools'))]
 json.dump({'rows': rows, 'tags': {i: g[1] for i, g in TAG.items()}}, open(d + '/full.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print('new', dict(c), '| tagged', len(TAGS), '| old questions changed by mistake', len(bad), bad[:5], '| bank', len(O), '->', len(X)); print('school names not seen before:', sorted(fresh))
