@@ -7,21 +7,21 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-04-MCQ-N002$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-N002$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$3 সে.মি., 1 সে.মি. ও 6 সে.মি. দৈর্ঘ্যের তিনটি রেখাংশ দ্বারা অঙ্কিত ত্রিভুজের ক্ষেত্রফল কত?$q$, 
   $q$["$9$ বর্গ সে.মি.", "$10$ বর্গ সে.মি.", "ত্রিভুজ অঙ্কন সম্ভব নয়", "অসীম"]$q$::jsonb, 2, $q$ত্রিভুজের যেকোনো দুই বাহুর সমষ্টি তৃতীয় বাহুর চেয়ে বড় হতে হয়।
 
 এখানে $3 + 1 = 4$, যা $6$ এর চেয়ে ছোট।
 
-তাই এই তিনটি রেখাংশ দিয়ে ত্রিভুজ আঁকা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N003$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+তাই এই তিনটি রেখাংশ দিয়ে ত্রিভুজ আঁকা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["অন্নদা সরকারি উচ্চ বিদ্যালয়, ব্রাহ্মণবাড়িয়া"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N003$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$∠X = 20°$ হলে, $∠X$ এর সম্পূরক কোণের অর্ধেক কত?$q$, 
   $q$["$10°$", "$35°$", "$80°$", "$160°$"]$q$::jsonb, 2, $q$সম্পূরক কোণ $= 180° - 20° = 160°$
 
 এর অর্ধেক $= 160° ÷ 2 = 80°$
 
-$35°$ হলো পূরক কোণের অর্ধেক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N005$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+$35°$ হলো পূরক কোণের অর্ধেক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N005$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$কোনো ত্রিভুজের—
 
 i. পরিকেন্দ্র, ভরকেন্দ্র ও লম্ববিন্দু সমরেখ
@@ -33,13 +33,13 @@ iii. ভরকেন্দ্র প্রতিটি মধ্যমাকে 
 
 ii. ভূমির সমান্তরাল করে উচ্চতার সমান দূরে রেখা আঁকলে, তা কোণের বাহুকে শীর্ষবিন্দুতে ছেদ করে। **সঠিক**
 
-iii. শীর্ষবিন্দুর দিক থেকে অনুপাতটি $2 : 1$, $1 : 2$ নয়। **ভুল**$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+iii. শীর্ষবিন্দুর দিক থেকে অনুপাতটি $2 : 1$, $1 : 2$ নয়। **ভুল**$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মোহাম্মদপুর প্রিপারেটরি স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-N006$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$ত্রিভুজের তিনটি শীর্ষবিন্দু দিয়ে অঙ্কিত বৃত্তের নাম কী?$q$, 
   $q$["পরিবৃত্ত", "অন্তর্বৃত্ত", "বহির্বৃত্ত", "নববিন্দু বৃত্ত"]$q$::jsonb, 0, $q$যে বৃত্ত ত্রিভুজের তিনটি শীর্ষবিন্দু দিয়ে যায়, তা **পরিবৃত্ত**।
 
-অন্তর্বৃত্ত তিন বাহুকে ভিতর থেকে স্পর্শ করে। বহির্বৃত্ত এক বাহুকে এবং অপর দুই বাহুর বর্ধিতাংশকে স্পর্শ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N007$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+অন্তর্বৃত্ত তিন বাহুকে ভিতর থেকে স্পর্শ করে। বহির্বৃত্ত এক বাহুকে এবং অপর দুই বাহুর বর্ধিতাংশকে স্পর্শ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N007$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/v27-4-m9.png)
 
 চিত্রে $O$ বৃত্তের কেন্দ্র, $OA \perp  BP$, $BD = 8$ সে.মি. এবং $OP = 12$ সে.মি.। $BP$ এর উপর $AB$ এর লম্ব অভিক্ষেপের মান কত?$q$, 
@@ -47,8 +47,8 @@ iii. শীর্ষবিন্দুর দিক থেকে অনুপা
 
 $BP$ এর উপর $AB$ এর লম্ব অভিক্ষেপ $BO$।
 
-$BD$ ব্যাস, তাই $BO = \frac{8}{2} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+$BD$ ব্যাস, তাই $BO = \frac{8}{2} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/v27-4-m9.png)
 
 চিত্রে $O$ বৃত্তের কেন্দ্র, $OA \perp  BP$, $BD = 8$ সে.মি. এবং $OP = 12$ সে.মি.। $PA$ এর দৈর্ঘ্য কত (প্রায়)?$q$, 
@@ -58,13 +58,13 @@ $BD$ ব্যাস, তাই $BO = \frac{8}{2} = 4$ সে.মি.$q$, $q$$q$
 
 $PA = \sqrt{OA^2 + OP^2} = \sqrt{4^2 + 12^2} = \sqrt{160} = 12.65$ সে.মি. (প্রায়)
 
-খেয়াল কর: $PA$ এখানে স্পর্শক নয়। স্পর্শক হলে দৈর্ঘ্য হতো $\sqrt{12^2 - 4^2} = 11.31$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N009$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+খেয়াল কর: $PA$ এখানে স্পর্শক নয়। স্পর্শক হলে দৈর্ঘ্য হতো $\sqrt{12^2 - 4^2} = 11.31$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N009$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$3 সে.মি. ব্যাসার্ধবিশিষ্ট কোনো বৃত্তের কেন্দ্র হতে 5 সে.মি. দূরে অবস্থিত কোনো বিন্দু হতে ঐ বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কত?$q$, 
   $q$["$3$ সে.মি.", "$5$ সে.মি.", "$4$ সে.মি.", "$3.5$ সে.মি."]$q$::jsonb, 2, $q$স্পর্শক স্পর্শবিন্দুগামী ব্যাসার্ধের উপর লম্ব, তাই কেন্দ্র থেকে বিন্দুটির দূরত্ব অতিভুজ।
 
-স্পর্শকের দৈর্ঘ্য $= \sqrt{5^2 - 3^2} = \sqrt{16} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N010$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+স্পর্শকের দৈর্ঘ্য $= \sqrt{5^2 - 3^2} = \sqrt{16} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N010$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$নিচের তথ্যগুলো লক্ষ কর:
 
 i. একই সরলরেখায় অবস্থিত নয় এরূপ তিনটি বিন্দু দিয়ে বৃত্ত আঁকা যায়
@@ -76,15 +76,15 @@ iii. বৃত্তের উপরস্থ যেকোনো বিন্দ
 
 ii. যেকোনো বিন্দুকে কেন্দ্র ধরে ঐ ব্যাসার্ধ নিয়ে বৃত্ত আঁকা যায়। **সঠিক**
 
-iii. বৃত্তের উপরের একটি বিন্দুতে একটিমাত্র স্পর্শক আঁকা যায়। **ভুল**$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N011$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
+iii. বৃত্তের উপরের একটি বিন্দুতে একটিমাত্র স্পর্শক আঁকা যায়। **ভুল**$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N011$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$$x$, 3 ও 5 সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে, কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের পরিসীমা 20 সে.মি. হয়। $x$ এর মান কত?$q$, 
   $q$["$1$ সে.মি.", "$2$ সে.মি.", "$4$ সে.মি.", "$6$ সে.মি."]$q$::jsonb, 1, $q$পরিসীমায় প্রতিটি ব্যাসার্ধ দুইবার আসে।
 
 $2(x + 3 + 5) = 20$
 বা, $x + 8 = 10$
-∴ $x = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N012$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
+∴ $x = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N012$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$একটি বৃত্তের ব্যাসার্ধ ও একটি বর্গের বাহুর দৈর্ঘ্য সমান। তাদের ক্ষেত্রফলের পার্থক্য $(π - 1)$ বর্গ একক। বৃত্তটির ক্ষেত্রফল কত বর্গ একক?$q$, 
   $q$["$π^2$", "$π^2 - 1$", "$π$", "$π - 1$"]$q$::jsonb, 2, $q$ধরি, ব্যাসার্ধ = বর্গের বাহু $= r$ একক
 
@@ -93,8 +93,8 @@ $2(x + 3 + 5) = 20$
 শর্তমতে, $r^2(π - 1) = π - 1$
 বা, $r^2 = 1$, তাই $r = 1$
 
-বৃত্তের ক্ষেত্রফল $= π × 1^2 = π$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N013$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027"]$q$::jsonb, 913, $q$mcq$q$, 
+বৃত্তের ক্ষেত্রফল $= π × 1^2 = π$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N013$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 913, $q$mcq$q$, 
   $q$একটি বৃত্তের ব্যাসার্ধ ও একটি বর্গের বাহুর দৈর্ঘ্য সমান। তাদের ক্ষেত্রফলের পার্থক্য $(π - 1)$ বর্গ একক। বর্গটির বাহুর দৈর্ঘ্য কত একক?$q$, 
   $q$["$π$", "$π^2$", "$1$", "$2$"]$q$::jsonb, 2, $q$ধরি, ব্যাসার্ধ = বর্গের বাহু $= r$ একক
 
@@ -103,17 +103,17 @@ $2(x + 3 + 5) = 20$
 শর্তমতে, $r^2(π - 1) = π - 1$
 বা, $r^2 = 1$, তাই $r = 1$
 
-তাই বর্গের বাহু $1$ একক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-N014$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027"]$q$::jsonb, 914, $q$mcq$q$, 
+তাই বর্গের বাহু $1$ একক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-N014$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 914, $q$mcq$q$, 
   $q$একটি ত্রিভুজ অঙ্কন করে দেখা গেল, এর ক্ষেত্রফল 72 বর্গ সে.মি. এবং উচ্চতা 8 সে.মি.। ত্রিভুজটির ভূমির দৈর্ঘ্য কত?$q$, 
   $q$["$9$ সে.মি.", "$18$ সে.মি.", "$36$ সে.মি.", "$72$ সে.মি."]$q$::jsonb, 1, $q$ক্ষেত্রফল $= \frac{1}{2} ×$ ভূমি $×$ উচ্চতা
 
-ভূমি $= \frac{2 × 72}{8} = 18$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+ভূমি $= \frac{2 × 72}{8} = 18$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল, দিনাজপুর"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-N015$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 915, $q$mcq$q$, 
   $q$$∠Y = 70°$ হলে, $∠Y$ এর সম্পূরক কোণের অর্ধেকের মান কত?$q$, 
   $q$["$35°$", "$55°$", "$70°$", "$110°$"]$q$::jsonb, 1, $q$সম্পূরক কোণ $= 180° - 70° = 110°$
 
-এর অর্ধেক $= 110° ÷ 2 = 55°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+এর অর্ধেক $= 110° ÷ 2 = 55°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-04-SQ-N001$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1901, $q$short$q$, 
   $q$কোনো ত্রিভুজের ভূমি, শিরঃকোণ ও অপর দুই বাহুর অন্তর দেওয়া আছে। ত্রিভুজটি আঁক। (অঙ্কনের চিহ্ন আবশ্যক)$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![অঙ্কন](samples/hm/v27-4-diff.png)
@@ -190,7 +190,7 @@ $2(x + 3 + 5) = 20$
 
 **যাচাই:** $OACB$ চতুর্ভুজে $∠A = ∠B = 90°$ এবং $∠O = 100°$
 ∴ $∠ACB = 360° - 90° - 90° - 100° = 80°$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-04-SQ-N005$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1905, $q$short$q$, 
+($q$SSC-HM-04-SQ-N005$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1905, $q$short$q$, 
   $q$একটি বৃত্তের কেন্দ্র $O$ হতে বহিঃস্থ একটি বিন্দু $P$ এর দূরত্ব 4 সে.মি. এবং $P$ হতে বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য 3 সে.মি. হলে, বৃত্তের ব্যাসার্ধ কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/v27-4-r7.png)
 
@@ -226,7 +226,7 @@ $5^2 + 12^2 = 169 = 13^2$, তাই ত্রিভুজটি সমকোণ
 ক্ষেত্রফল $Δ = \frac{1}{2} × 5 × 12 = 30$ বর্গ সে.মি.
 
 অন্তর্বৃত্তের ব্যাসার্ধ $r = \frac{Δ}{s} = \frac{30}{15} = 2$ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
-($q$SSC-HM-04-SQ-N008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1908, $q$short$q$, 
+($q$SSC-HM-04-SQ-N008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1908, $q$short$q$, 
   $q$3 সে.মি. ব্যাসার্ধের বৃত্তের কেন্দ্র হতে 5 সে.মি. দূরবর্তী কোনো বিন্দু থেকে ঐ বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কত হবে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/v27-4-t4.png)
 

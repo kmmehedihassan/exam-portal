@@ -65,11 +65,11 @@ $2 + 3 + 4 = 9$
   $q$["$\\frac{5π}{6}$", "$\\frac{11π}{6}$", "$\\frac{5π}{3}$", "$\\frac{4π}{3}$"]$q$::jsonb, 3, $q$$\cot\frac{π}{3} = \frac{1}{\sqrt{3}}$। কোট্যানজেন্ট ধনাত্মক প্রথম ও তৃতীয় চতুর্ভাগে।
 
 প্রথম চতুর্ভাগ সীমার বাইরে, তাই তৃতীয় চতুর্ভাগে $θ = π + \frac{π}{3} = \frac{4π}{3}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-T011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-T011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$সমবাহু ত্রিভুজের শিরঃকোণের সম্পূরক কোণের দুই-তৃতীয়াংশের মান কত ডিগ্রি?$q$, 
   $q$["$120°$", "$100°$", "$80°$", "$60°$"]$q$::jsonb, 2, $q$শিরঃকোণ $60°$, এর সম্পূরক কোণ $180° - 60° = 120°$
 
-$\frac{2}{3} × 120° = 80°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+$\frac{2}{3} × 120° = 80°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$["পটুয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয়, পটুয়াখালী"]$q$::jsonb),
 ($q$SSC-HM-08-MCQ-T012$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Quadrants and general angles$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$$-1038°$ এর অবস্থান কোন চতুর্ভাগে?$q$, 
   $q$["১ম", "২য়", "৩য়", "৪র্থ"]$q$::jsonb, 0, $q$$-1038° + 3 × 360° = 42°$

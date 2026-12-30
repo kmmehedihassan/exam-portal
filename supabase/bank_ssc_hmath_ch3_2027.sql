@@ -216,7 +216,7 @@ $∠ACD = ∠CBD$
 ত্রিভুজ দুটি সদৃশ, তাই $\frac{CD}{BD} = \frac{AD}{CD}$
 
 সুতরাং $CD^2 = AD \cdot BD$ (প্রমাণিত)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N012$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1912, $q$short$q$, 
+($q$SSC-HM-03-SQ-N012$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1912, $q$short$q$, 
   $q$$\triangle ABC$ একটি সমবাহু ত্রিভুজ। এর ভরকেন্দ্র, পরিকেন্দ্র ও লম্বকেন্দ্র চিহ্নিত করে দেখাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-eqc-abcdefo.png)
 

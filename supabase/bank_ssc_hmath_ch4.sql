@@ -56,17 +56,17 @@ iii. ত্রিভুজটি সমবাহু
   $q$["$10.5$ সে.মি.", "$21$ সে.মি.", "$42$ সে.মি.", "$63$ সে.মি."]$q$::jsonb, 2, $q$বাহু তিনটি $13, 15, 14$ সে.মি.
 
 পরিসীমা $= 13 + 15 + 14 = 42$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T007$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T007$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$$50°$ কোণের সম্পূরক কোণের দ্বিগুণ কত?$q$, 
   $q$["$80°$", "$100°$", "$130°$", "$260°$"]$q$::jsonb, 3, $q$সম্পূরক কোণ $= 180° - 50° = 130°$
 
 এর দ্বিগুণ $= 2 × 130° = 260°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 8, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T008$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$$∠x = 30°$ হলে, $∠x$ এর সম্পূরক কোণের অর্ধেকের মান কত?$q$, 
   $q$["$30°$", "$75°$", "$150°$", "$180°$"]$q$::jsonb, 1, $q$সম্পূরক কোণ $= 180° - 30° = 150°$
 
-এর অর্ধেক $= \frac{150°}{2} = 75°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T009$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 9, $q$mcq$q$, 
+এর অর্ধেক $= \frac{150°}{2} = 75°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল", "নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ", "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-T009$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$চিত্রে $ABC$ সমবাহু ত্রিভুজ হলে, $∠ACD$ এর অর্ধেক কত?$q$, 
   $q$["$30°$", "$60°$", "$90°$", "$120°$"]$q$::jsonb, 1, $q$সমবাহু ত্রিভুজে $∠ACB = 60°$
 
@@ -76,7 +76,7 @@ $∠ACD = 180° - 60° = 120°$
   $q$সমবাহু ত্রিভুজের যেকোনো বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণের মান কত?$q$, 
   $q$["$30°$", "$60°$", "$90°$", "$120°$"]$q$::jsonb, 3, $q$সমবাহু ত্রিভুজের প্রতিটি কোণ $60°$।
 
-বহিঃস্থ কোণ $= 180° - 60° = 120°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$["নাটোর সরকারি বালক উচ্চ বিদ্যালয়, নাটোর"]$q$::jsonb),
+বহিঃস্থ কোণ $= 180° - 60° = 120°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["নাটোর সরকারি বালক উচ্চ বিদ্যালয়, নাটোর", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T011$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$একটি সমবাহু ত্রিভুজের বহিঃস্থ কোণসমূহের সমষ্টি কত?$q$, 
   $q$["$120°$", "$240°$", "$360°$", "$720°$"]$q$::jsonb, 2, $q$প্রতিটি বহিঃস্থ কোণ $120°$।
@@ -100,26 +100,26 @@ $36 > 25$, আবার $3 + 4 > 6$। তাই $3, 4, 6$ নিয়ে স�
 $6 - 3 < x < 6 + 3$, অর্থাৎ $3 < x < 9$
 
 বিকল্পগুলোর মধ্যে শুধু $4$ এই সীমায় আছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T015$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T015$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$ত্রিভুজের ভূমি, শিরঃকোণ ও অপর বাহুদ্বয়ের সমষ্টি দেওয়া থাকলে, অঙ্কনে কয়টি ত্রিভুজ পাওয়া যায়?$q$, 
   $q$["$1$", "$2$", "$3$", "$4$"]$q$::jsonb, 1, $q$অঙ্কনের সময় ভূমির সমান ব্যাসার্ধ নিয়ে আঁকা বৃত্তচাপ শিরঃকোণের অর্ধেক কোণের বাহুকে দুটি বিন্দুতে ছেদ করে।
 
-দুটি ছেদবিন্দু থেকে দুটি ত্রিভুজ পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T016$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 16, $q$mcq$q$, 
+দুটি ছেদবিন্দু থেকে দুটি ত্রিভুজ পাওয়া যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ", "ক্যান্টনমেন্ট পাবলিক স্কুল, জাহানাবাদ, খুলনা"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-T016$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$2.5 সে.মি., 3.5 সে.মি. এবং 4.5 সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে, কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের পরিসীমা কত সে.মি.?$q$, 
   $q$["$10.5$", "$15$", "$21$", "$31.5$"]$q$::jsonb, 2, $q$বহিঃস্পর্শ করলে দুই কেন্দ্রের দূরত্ব ব্যাসার্ধ দুটির সমষ্টি। তাই পরিসীমায় প্রতিটি ব্যাসার্ধ দুইবার আসে।
 
 পরিসীমা $= 2(2.5 + 3.5 + 4.5) = 21$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T017$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 17, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T017$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$$x$, 7 ও 11 সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে, কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের পরিসীমা 52 সে.মি. হয়। $x$ এর মান কত?$q$, 
   $q$["$5$ সে.মি.", "$8$ সে.মি.", "$16$ সে.মি.", "$34$ সে.মি."]$q$::jsonb, 1, $q$$2(x + 7 + 11) = 52$
 $x + 18 = 26$
 $x = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T018$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T018$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$বৃত্তের উপরস্থ একটি বিন্দু দিয়ে ঐ বৃত্তে কতটি স্পর্শক আঁকা যাবে?$q$, 
   $q$["$0$", "$1$", "$2$", "অসংখ্য"]$q$::jsonb, 1, $q$স্পর্শবিন্দুগামী ব্যাসার্ধের উপর ঐ বিন্দুতে একটিমাত্র লম্ব আঁকা যায়। সেই লম্বই স্পর্শক।
 
-তাই বৃত্তের উপরের একটি বিন্দুতে $1$টি স্পর্শক আঁকা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হবিগঞ্জ সরকারি উচ্চ বিদ্যালয়, হবিগঞ্জ"]$q$::jsonb),
+তাই বৃত্তের উপরের একটি বিন্দুতে $1$টি স্পর্শক আঁকা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হবিগঞ্জ সরকারি উচ্চ বিদ্যালয়, হবিগঞ্জ", "রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T019$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$3 সে.মি., 5 সে.মি. ও 7 সে.মি. ব্যাসের তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে, কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের অর্ধপরিসীমা কত?$q$, 
   $q$["$15$ সে.মি.", "$12$ সে.মি.", "$7.5$ সে.মি.", "$5.5$ সে.মি."]$q$::jsonb, 2, $q$ব্যাসার্ধ তিনটি $1.5$, $2.5$ ও $3.5$ সে.মি.
@@ -131,7 +131,7 @@ $x = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y"
   $q$["$4$", "$5$", "$6$", "$7$"]$q$::jsonb, 1, $q$$2(x + 3 + 5) = 26$
 $x + 8 = 13$
 $x = 5$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ, পাবনা"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T021$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T021$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$$A$ কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসার্ধ 2 সে.মি. এবং $B$ কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসার্ধ 3 সে.মি.। এরা পরস্পরকে বহিঃস্পর্শ করলে, $A$ বিন্দু হতে $B$ কেন্দ্রবিশিষ্ট বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কত?$q$, 
   $q$["$2$ সে.মি.", "$3$ সে.মি.", "$4$ সে.মি.", "$5$ সে.মি."]$q$::jsonb, 2, $q$$AB = 2 + 3 = 5$ সে.মি.
 
@@ -155,17 +155,17 @@ $AC = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jso
 ($q$SSC-HM-04-MCQ-T025$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$2 সে.মি. ব্যাসার্ধবিশিষ্ট বৃত্তের কেন্দ্র হতে 6 সে.মি. দূরে অবস্থিত কোনো বিন্দু থেকে ঐ বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কত (প্রায়)?$q$, 
   $q$["$3$ সে.মি.", "$5.7$ সে.মি.", "$21$ সে.মি.", "$29$ সে.মি."]$q$::jsonb, 1, $q$স্পর্শকের দৈর্ঘ্য $= \sqrt{6^2 - 2^2} = \sqrt{32} = 5.7$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কক্সবাজার সরকারি উচ্চ বিদ্যালয়, কক্সবাজার"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T026$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T026$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$বৃত্তের বহিঃস্থ কোনো বিন্দু থেকে ঐ বৃত্তে সর্বোচ্চ কতটি স্পর্শক আঁকা যায়?$q$, 
   $q$["$1$", "$2$", "$4$", "অসংখ্য"]$q$::jsonb, 1, $q$বহিঃস্থ একটি বিন্দু থেকে বৃত্তের দুই পাশে একটি করে মোট $2$টি স্পর্শক আঁকা যায়। এদের দৈর্ঘ্য সমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T027$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T027$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$5 সে.মি., 12 সে.মি. ও 13 সে.মি. বাহুবিশিষ্ট ত্রিভুজের অন্তর্বৃত্তের ব্যাসার্ধ কত?$q$, 
   $q$["$1$ সে.মি.", "$2$ সে.মি.", "$3$ সে.মি.", "$4$ সে.মি."]$q$::jsonb, 1, $q$$5^2 + 12^2 = 13^2$, তাই ত্রিভুজটি সমকোণী।
 
 ক্ষেত্রফল $= \frac{1}{2} × 5 × 12 = 30$ বর্গ সে.মি.
 অর্ধপরিসীমা $= \frac{5 + 12 + 13}{2} = 15$ সে.মি.
 
-অন্তর্ব্যাসার্ধ $= \frac{30}{15} = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল, ফরিদপুর"]$q$::jsonb),
+অন্তর্ব্যাসার্ধ $= \frac{30}{15} = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল, ফরিদপুর"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T028$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$বৃত্তের বহিঃস্থ কোনো বিন্দু থেকে অঙ্কিত দুইটি স্পর্শক পরস্পর $60°$ কোণ উৎপন্ন করলে, স্পর্শবিন্দু দুটি কেন্দ্রে কত ডিগ্রি কোণ উৎপন্ন করে?$q$, 
   $q$["$30°$", "$60°$", "$120°$", "$360°$"]$q$::jsonb, 2, $q$প্রতিটি স্পর্শক ব্যাসার্ধের উপর লম্ব। তাই স্পর্শক দুটির মধ্যবর্তী কোণ ও কেন্দ্রের কোণের সমষ্টি $180°$।
@@ -181,7 +181,7 @@ $AC = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jso
   $q$["সমানুপাতিক", "সদৃশ", "একই বিন্দু", "একই সরলরেখায় অবস্থিত"]$q$::jsonb, 3, $q$যেকোনো ত্রিভুজের লম্ববিন্দু, ভরকেন্দ্র ও পরিকেন্দ্র একই সরলরেখায় থাকে।
 
 শুধু সমবাহু ত্রিভুজে বিন্দু তিনটি মিলে যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T031$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T031$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$একটি ত্রিভুজ গঠন করা যায় যখন—
 
 i. ভূমি, ভূমি সংলগ্ন একটি কোণ এবং উচ্চতা দেওয়া থাকে
@@ -194,7 +194,7 @@ iii. ভূমি সংলগ্ন একটি কোণ, উচ্চতা 
 ii এটি জানা অঙ্কন, আঁকা যায়।
 
 iii কোণ ও উচ্চতা থেকে একটি বাহু পাওয়া যায়। সমষ্টি থেকে তা বাদ দিলে অন্য বাহুটিও পাওয়া যায়, তাই ত্রিভুজ আঁকা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T032$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T032$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Circles touching each other$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$2 সে.মি., 3 সে.মি. ও 4 সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে, কেন্দ্র তিনটি দ্বারা গঠিত ত্রিভুজের—
 
 i. পরিসীমা 18 সে.মি.
@@ -208,7 +208,7 @@ iii. একটি কোণ সমকোণ
 
 অর্ধপরিসীমা $9$; ক্ষেত্রফল $= \sqrt{9 × 4 × 2 × 3} = \sqrt{216} = 14.70$ বর্গ সে.মি., তাই ii সঠিক।
 
-$5^2 + 6^2 = 61$, কিন্তু $7^2 = 49$। সমান নয়, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
+$5^2 + 6^2 = 61$, কিন্তু $7^2 = 49$। সমান নয়, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T033$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$ত্রিভুজের ভূমি $a$, শিরঃকোণ $x$ ও অপর দুই বাহুর অন্তর $d$ দেওয়া আছে। ত্রিভুজটি আঁকতে হলে—
 
@@ -231,7 +231,7 @@ iii. বর্গ
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 2, $q$সমবাহু ত্রিভুজের সব কোণ $60°$ এবং বর্গের সব কোণ $90°$। তাই একটি বাহু জানা থাকলেই এদের আঁকা যায়।
 
 রম্বস আঁকতে বাহুর সাথে একটি কোণ বা কর্ণও জানতে হয়। তাই i সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ, বরিশাল"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T035$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T035$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$কোনো ত্রিভুজের উচ্চতা $h$, ভূমির উপর মধ্যমা $d$ এবং ভূমি সংলগ্ন একটি কোণ $∠x$ দেওয়া আছে। ত্রিভুজটি অঙ্কন করতে হলে—
 
 i. ভূমির উপর লম্ব অঙ্কন করতে হবে
