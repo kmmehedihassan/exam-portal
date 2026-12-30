@@ -85,7 +85,7 @@ iii. 16টি পদের যোগফল 32
 হর: $1^2 + 3, 2^2 + 3, 3^2 + 3, 4^2 + 3$
 
 তাই সাধারণ পদ $\frac{n}{n^2 + 3}$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-CQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2001, $q$cq$q$, 
+($q$SSC-HM-07-CQ-T001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Infinite series with a condition$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2001, $q$cq$q$, 
   $q$(i) $(3x + 1)^{-1} + (3x + 1)^{-2} + (3x + 1)^{-3} + \cdots$
 
 (ii) $A = \left(1 + \frac{x}{5}\right)^n$ একটি দ্বিপদী রাশি।$q$, 

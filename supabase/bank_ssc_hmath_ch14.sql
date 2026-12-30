@@ -1,7 +1,7 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা (Probability)
---  127 MCQs, 48 short questions and 180 creative questions (CQ):
---    14 MCQs, 9 CQs from the nine 2025 board papers; 113 MCQs, 48 short questions, 171 CQs
+--  126 MCQs, 48 short questions and 180 creative questions (CQ):
+--    13 MCQs, 9 CQs from the nine 2025 board papers; 113 MCQs, 48 short questions, 171 CQs
 --    from the 2025 and 2026 test paper books (each question once, with all its tags).
 --  Explanations and answers are original.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
@@ -61,7 +61,7 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপে অনধিক 2H আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{8}$", "$\\frac{1}{2}$", "$\\frac{3}{8}$", "$\\frac{1}{8}$"]$q$::jsonb, 0, $q$মোট নমুনা বিন্দু 8টি। "অনধিক 2H" মানে 3H ছাড়া বাকি সব।
 
-$1 - P(HHH) = 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+$1 - P(HHH) = 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}, {"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$যেকোনো ঘটনা ঘটার সম্ভাবনা $P(A)$ হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$0 ≤ P(A) < 1$", "$0 ≤ P(A) ≤ 1$", "$0 < P(A) ≤ 1$", "$0 < P(A) < 1$"]$q$::jsonb, 1, $q$অসম্ভব ঘটনার সম্ভাবনা 0, নিশ্চিত ঘটনার 1। বাকি সব এর মাঝে।
@@ -88,11 +88,6 @@ iii. TT নমুনাক্ষেত্রে আছে।
 অনুকূল: $TTH, THT, HTT$, মোট 3টি।
 
 সম্ভাবনা $= \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T014$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
-  $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলো। বড়জোর 2H পাওয়ার সম্ভাবনা কত?$q$, 
-  $q$["$\\frac{7}{8}$", "$\\frac{5}{8}$", "$\\frac{3}{8}$", "$\\frac{1}{8}$"]$q$::jsonb, 0, $q$বড়জোর 2H মানে 0, 1 বা 2টি H, অর্থাৎ HHH ছাড়া সব।
-
-$1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-CQ-T001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability tree and mixed problems$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2001, $q$cq$q$, 
   $q$(i) $A = \{x ∈ \mathbb{N} : 6 < x ≤ 36\}$
 

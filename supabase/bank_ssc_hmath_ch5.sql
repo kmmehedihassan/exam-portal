@@ -267,7 +267,7 @@ $(x - y)^2 = 90 - 54 = 36$, তাই $x - y = 6$
 যোগ করে, $2x = 18$, তাই $x = 9$ এবং $y = 3$
 
 ∴ সংখ্যা দুটি $9$ ও $3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T038$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T038$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$2^x = 8^y$ হলে, $x : y$ এর মান নিচের কোনটি?$q$, 
   $q$["$1 : 3$", "$1 : 2$", "$2 : 1$", "$3 : 1$"]$q$::jsonb, 3, $q$$2^x = (2^3)^y = 2^{3y}$
 বা, $x = 3y$

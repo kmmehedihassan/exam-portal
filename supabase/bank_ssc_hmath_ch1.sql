@@ -93,7 +93,7 @@ $\frac{a}{a - 2} = 3$
 বা, $x = \frac{5 + 7y}{3y - 4}$
 
 তাই $f^{-1}(x) = \frac{5 + 7x}{3x - 4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T013$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 13, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T013$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Board papers 2025", "Board & school", "Test papers 2026"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$$f(x) = x + |x|$ হলে
 
 i. $f(-25) = 0$
@@ -105,7 +105,7 @@ iii. $f(x)$ এর রেঞ্জ $[0, ∞)$
 
 ii. $x$ এর সব বাস্তব মানেই $f(x)$ সংজ্ঞায়িত, তাই ডোমেন $\mathbb{R}$। ভুল।
 
-iii. $x < 0$ হলে $f(x) = 0$, $x ≥ 0$ হলে $f(x) = 2x ≥ 0$। তাই রেঞ্জ $[0, ∞)$, সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+iii. $x < 0$ হলে $f(x) = 0$, $x ≥ 0$ হলে $f(x) = 2x ≥ 0$। তাই রেঞ্জ $[0, ∞)$, সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}, {"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-01-MCQ-T014$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Sets and Venn diagrams$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$$A = \{-2, 0, 2, 4\}$ এবং $B = \{-2, -1, 0, 1\}$ দুটি সেট হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$(A ∪ B) ⊂ A$", "$(A ∩ B) ⊂ A$", "$A ⊂ (A ∩ B)$", "$B ⊂ (A ∩ B)$"]$q$::jsonb, 1, $q$$A ∩ B = \{-2, 0\}$

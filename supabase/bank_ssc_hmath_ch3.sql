@@ -1,7 +1,7 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 3 — জ্যামিতি (Geometry)
---  89 MCQs and 88 creative questions (CQ):
---    19 MCQs, 8 CQs from the nine 2025 board papers; 70 MCQs, 80 CQs from the 2025 test paper book.
+--  88 MCQs and 88 creative questions (CQ):
+--    19 MCQs, 8 CQs from the nine 2025 board papers; 69 MCQs, 80 CQs from the 2025 test paper book.
 --  Explanations and answers are original.
 --  Run it in the Supabase SQL Editor AFTER the latest schema.sql.
 --  Safe to run again: existing questions are updated, nothing is duplicated.
@@ -35,7 +35,7 @@ $B$ থেকে $AC$ এর উপর লম্বের পাদবিন্�
   $q$["$1$ বর্গ সে.মি.", "$2$ বর্গ সে.মি.", "$4$ বর্গ সে.মি.", "$16$ বর্গ সে.মি."]$q$::jsonb, 3, $q$পরিব্যাসার্ধ $R = 2 × 2 = 4$ সে.মি.
 
 $R^2 = 16$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-T006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-HM-03-MCQ-T006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Board papers 2025", "Board & school", "Test papers 2025"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$$\triangle ABC$ এ $BC^2 > AB^2 + AC^2$ হলে
 
 i. $∠A$ স্থূলকোণ
@@ -45,7 +45,7 @@ iii. $∠C$ সূক্ষ্মকোণ
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$BC$ এর বিপরীত কোণ $A$। বর্গ বাকি দুই বাহুর বর্গের সমষ্টির চেয়ে বড়, তাই $∠A$ স্থূলকোণ।
 
-ত্রিভুজে একটির বেশি স্থূল বা সমকোণ থাকতে পারে না, তাই $∠B$ ও $∠C$ সূক্ষ্মকোণ। ii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+ত্রিভুজে একটির বেশি স্থূল বা সমকোণ থাকতে পারে না, তাই $∠B$ ও $∠C$ সূক্ষ্মকোণ। ii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-03-MCQ-T007$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$চিত্রে, $\triangle PQR$ সূক্ষ্মকোণী, $PM$ মধ্যমা ও $O$ ভরকেন্দ্র হলে
 
@@ -406,19 +406,6 @@ $a = 5\sqrt{3}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Raj
 
 $BD^2 = AB^2 + AD^2 = 80$
 $BD = \sqrt{80} = 4\sqrt{5}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-T064$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
-  $q$$\triangle DEF$ এ $EF^2 > DE^2 + DF^2$ হলে—
-
-i. $∠D$ স্থূলকোণ
-ii. $∠E$ সমকোণ
-iii. $∠F$ সূক্ষ্মকোণ
-
-নিচের কোনটি সঠিক?$q$, 
-  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$$EF$ এর বিপরীত কোণ $∠D$। $EF^2 > DE^2 + DF^2$, তাই $∠D$ স্থূলকোণ।
-
-ত্রিভুজে একটির বেশি স্থূলকোণ বা সমকোণ থাকতে পারে না। তাই $∠E$ ও $∠F$ দুটিই সূক্ষ্মকোণ।
-
-সুতরাং i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-03-MCQ-T065$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$সমদ্বিবাহু সমকোণী ত্রিভুজের সমান সমান বাহুর দৈর্ঘ্য 6 সে.মি. হলে—
 

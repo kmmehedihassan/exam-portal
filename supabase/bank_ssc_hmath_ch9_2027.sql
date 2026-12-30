@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 9 — সূচকীয় ও লগারিদমীয় ফাংশন: questions from the 2027 test-paper book
---  18 new MCQs, 37 new short questions and 71 new CQs. 56 questions of the book were already in the bank;
+--  17 new MCQs, 37 new short questions and 71 new CQs. 56 questions of the book were already in the bank;
 --  the last part of this file only adds the 2027 set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch9.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
@@ -646,12 +646,6 @@ $x$ যত ছোট হয়, $2^x$ তত ছোট হয়ে শূন্
   $q$["$x^{\\frac{1}{2}}$", "$x$", "$x^{\\frac{5}{2}}$", "$x^5$"]$q$::jsonb, 3, $q$$\sqrt[3]{x^9} = x^3$
 $\sqrt[3]{x^{12} · x^3} = \sqrt[3]{x^{15}} = x^5$
 $\sqrt{x^5 · x^5} = \sqrt{x^{10}} = x^5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-N002$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
-  $q$$2^x = 8^y$ হলে, $x : y$ এর মান কত?$q$, 
-  $q$["$1 : 3$", "$1 : 2$", "$2 : 1$", "$3 : 1$"]$q$::jsonb, 3, $q$$2^x = 2^{3y}$
-বা, $x = 3y$
-
-∴ $x : y = 3 : 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-N003$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$\sqrt[3]{-27}$ এর মান কত?$q$, 
   $q$["$-3$", "$3$", "$\\frac{1}{3}$", "$\\frac{1}{9}$"]$q$::jsonb, 0, $q$$(-3)^3 = -27$, তাই $\sqrt[3]{-27} = -3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),

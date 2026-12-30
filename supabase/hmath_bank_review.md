@@ -598,3 +598,19 @@ Changed or read differently from the print:
 - CQ 109 (ga): the sum of the two chances is 879/812. It is more than 1 because it adds two separate chances, it is not the chance of one event.
 - CQ 111 (kha): read as two separate chances, 3/4 and 5/9.
 - SQ 12: the board name is blurred, read as Dinajpur 2026.
+
+# Repeats over the whole Higher Math bank
+
+All 4572 questions of the 14 chapters were compared with each other. Nine were in the bank twice and the second copy was removed (`fix_hmath_repeats.sql` moves students' work). Their ids are not used again, and Chapters 9 and 10 of the 2027 book must not be rebuilt with `hm.py`, because that would number the questions again.
+
+| Stays | Removed |
+|---|---|
+| 05-MCQ-T038 | 09-MCQ-N002 |
+| 01-MCQ-T013 | 09-MCQ-T142 |
+| 07-CQ-T001 | 10-CQ-N009 |
+| 09-CQ-T003 | 10-CQ-N010 |
+| 09-CQ-T008 | 10-CQ-N012 |
+| 03-MCQ-T006 | 03-MCQ-T064 |
+| 10-MCQ-T116 | 10-MCQ-N001 |
+| 14-MCQ-T010 | 14-MCQ-T014 |
+| 10-CQ-T193 | 10-CQ-N062 |
