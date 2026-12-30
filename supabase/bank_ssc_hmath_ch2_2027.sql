@@ -314,7 +314,7 @@ $(x + 2)$ একটি উৎপাদক, তাই উৎপাদক উপ�
 $2(-8) + 7 × 4 - 2a + 2 = 0$
 বা, $14 - 2a = 0$
 ∴ $a = 7$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-SQ-N015$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1915, $q$short$q$, 
+($q$SSC-HM-02-SQ-N015$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1915, $q$short$q$, 
   $q$$x^2 + 6x - m$ বহুপদীর একটি উৎপাদক $(x + 2)$ হলে, $m$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $f(x) = x^2 + 6x - m$
 $(x + 2)$ একটি উৎপাদক, তাই উৎপাদক উপপাদ্য অনুযায়ী $f(-2) = 0$
@@ -363,7 +363,7 @@ $ab = \sqrt[3]{(x + y)(x - y)} = \sqrt[3]{x^2 - y^2} = \sqrt[3]{z^3} = z$
 বা, $8m^3 + 6zm - 2y = 0$
 
 ∴ $4m^3 + 3zm - y = 0$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-02-SQ-N020$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1920, $q$short$q$, 
+($q$SSC-HM-02-SQ-N020$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1920, $q$short$q$, 
   $q$$18x^3 + 15x^2 - x - a$ এর একটি উৎপাদক $(2x + 1)$ হলে, $a$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $f(x) = 18x^3 + 15x^2 - x - a$
 $(2x + 1)$ একটি উৎপাদক, তাই উৎপাদক উপপাদ্য অনুযায়ী $f\left(-\frac{1}{2}\right) = 0$
@@ -394,7 +394,7 @@ $= (x + 1)(x^2 + x - 6)$
 $= (x + 1)(x^2 + 3x - 2x - 6)$
 $= (x + 1)\{x(x + 3) - 2(x + 3)\}$
 $= (x + 1)(x + 3)(x - 2)$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-02-SQ-N023$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1923, $q$short$q$, 
+($q$SSC-HM-02-SQ-N023$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1923, $q$short$q$, 
   $q$$18x^3 + 15x^2 - x - 2$ কে উৎপাদকে বিশ্লেষণ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $f(x) = 18x^3 + 15x^2 - x - 2$
 
@@ -429,7 +429,7 @@ $= 2x(x + 2y) + y(x + 2y) = (x + 2y)(2x + y)$
 $(x + 2y)(2x + y) - 4(x + 2y) + 3(2x + y) - 12$  [$-4x - 8y + 6x + 3y = 2x - 5y$]
 $= (x + 2y)(2x + y - 4) + 3(2x + y - 4)$
 $= (x + 2y + 3)(2x + y - 4)$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সৈয়দপুর সরকারি বিজ্ঞান কলেজ, নীলফামারী"]$q$::jsonb),
-($q$SSC-HM-02-SQ-N026$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1926, $q$short$q$, 
+($q$SSC-HM-02-SQ-N026$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1926, $q$short$q$, 
   $q$প্রমাণ কর যে, $x^4(y^2 - z^2) + y^4(z^2 - x^2) + z^4(x^2 - y^2)$ রাশিটি চক্রক্রমিক কিন্তু প্রতিসম নয়।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $F(x, y, z) = x^4(y^2 - z^2) + y^4(z^2 - x^2) + z^4(x^2 - y^2)$
 
@@ -469,7 +469,7 @@ $= -\{x^3(y - z) + y^3(z - x) + z^3(x - y)\} = -F(x, y, z)$
 তাই $F(y, x, z) ≠ F(x, y, z)$
 
 ∴ রাশিটি চক্রক্রমিক কিন্তু প্রতিসম নয়। **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী"]$q$::jsonb),
-($q$SSC-HM-02-SQ-N029$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1929, $q$short$q$, 
+($q$SSC-HM-02-SQ-N029$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1929, $q$short$q$, 
   $q$$pq(p - q) + rp(r - p) + qr(q - r)$ কে উৎপাদকে বিশ্লেষণ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$pq(p - q) + rp(r - p) + qr(q - r)$
 $= pq(p - q) + r^2p - rp^2 + q^2r - qr^2$
@@ -563,12 +563,12 @@ iii. ভাগফলের মাত্রা $1$
 
 ভাগফল $\frac{2}{3}x$: মুখ্য সহগ $\frac{2}{3}$ এবং মাত্রা $1$, তাই i ও iii সঠিক।
 ভাগশেষ $\frac{7x}{3} + 1$ এর মাত্রা $1$, তাই ii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N004$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+($q$SSC-HM-02-MCQ-N004$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$$2x^2 - ax - 8$ কে $(x - 2)$ দ্বারা ভাগ করলে যদি ভাগশেষ $8$ হয়, তবে $a$ এর মান কত?$q$, 
   $q$["$-4$", "$-2$", "$2$", "$4$"]$q$::jsonb, 0, $q$ভাগশেষ $= 2 × 2^2 - 2a - 8 = -2a$
 
 প্রশ্নমতে, $-2a = 8$
-∴ $a = -4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $a = -4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
 ($q$SSC-HM-02-MCQ-N005$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$x^3 - 6x + 9$ কে $x + 2$ দ্বারা ভাগ করলে ভাগশেষ কত হবে?$q$, 
   $q$["$29$", "$13$", "$5$", "$-11$"]$q$::jsonb, 1, $q$ভাগশেষ উপপাদ্য অনুযায়ী $x = -2$ বসিয়ে,
@@ -580,35 +580,35 @@ $(-2)^3 - 6(-2) + 9 = -8 + 12 + 9 = 13$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]
 $-8 - 8 - 2a + 8 = 0$
 বা, $2a = -8$
 ∴ $a = -4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N007$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+($q$SSC-HM-02-MCQ-N007$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$P(x) = x^3 + 3x^2 + 2x$ হলে, $P(x)$ এর একটি উৎপাদক কোনটি?$q$, 
   $q$["$x^2 + 1$", "$x^2 + 2$", "$x + 3$", "$x + 1$"]$q$::jsonb, 3, $q$$x^3 + 3x^2 + 2x$
 $= x(x^2 + 3x + 2)$
 $= x(x + 1)(x + 2)$
 
-তাই $(x + 1)$ একটি উৎপাদক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N008$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+তাই $(x + 1)$ একটি উৎপাদক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N008$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$যদি $P(x) = 3x^3 + 8x^2 + ax + 2$ কে $(3x - 1)$ দ্বারা ভাগ করলে ভাগশেষ $7$ হয়, তবে $a$ এর মান কত?$q$, 
   $q$["$-12$", "$-9$", "$0$", "$12$"]$q$::jsonb, 3, $q$ভাগশেষ $P\left(\frac{1}{3}\right) = \frac{1}{9} + \frac{8}{9} + \frac{a}{3} + 2 = \frac{a}{3} + 3$
 
 প্রশ্নমতে, $\frac{a}{3} + 3 = 7$
-∴ $a = 12$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N009$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+∴ $a = 12$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N009$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Remainder and factor theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$$x^3 + 2x^2 + kx - 6$ এর একটি উৎপাদক $x + 1$ হলে, $k$ এর মান কত?$q$, 
   $q$["$-5$", "$-1$", "$1$", "$5$"]$q$::jsonb, 0, $q$$x = -1$ বসালে রাশিটির মান শূন্য হবে।
 
 $-1 + 2 - k - 6 = 0$
-∴ $k = -5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N010$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+∴ $k = -5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N010$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$কোনটি অপ্রকৃত ভগ্নাংশ?$q$, 
   $q$["$\\frac{x + 5}{(x - 1)(x + 2)}$", "$\\frac{x - 1}{(x - 2)(x + 5)}$", "$\\frac{x^3}{(x - 1)(x - 2)(x - 3)}$", "$\\frac{x^3}{x^4 + x^2 + 1}$"]$q$::jsonb, 2, $q$লবের মাত্রা হরের মাত্রার সমান বা বেশি হলে ভগ্নাংশটি অপ্রকৃত।
 
-$\frac{x^3}{(x - 1)(x - 2)(x - 3)}$ এ লব ও হর দুটির মাত্রাই $3$, তাই এটি অপ্রকৃত। বাকিগুলোতে লবের মাত্রা ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N011$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
+$\frac{x^3}{(x - 1)(x - 2)(x - 3)}$ এ লব ও হর দুটির মাত্রাই $3$, তাই এটি অপ্রকৃত। বাকিগুলোতে লবের মাত্রা ছোট।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N011$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Homogeneous, symmetric and cyclic expressions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$নিচের কোনটি সমমাত্রিক বহুপদী?$q$, 
   $q$["$x^2 + 5x + 2$", "$x^3 + 3x^2 + 3x + 3$", "$x^2 - 2a^2x + y^2$", "$x^3 + 3x^2y + 3xy^2 + y^3$"]$q$::jsonb, 3, $q$প্রতিটি পদের মাত্রা সমান হলে বহুপদীটি সমমাত্রিক।
 
-$x^3 + 3x^2y + 3xy^2 + y^3$ এর প্রতিটি পদের মাত্রা $3$, তাই এটি সমমাত্রিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+$x^3 + 3x^2y + 3xy^2 + y^3$ এর প্রতিটি পদের মাত্রা $3$, তাই এটি সমমাত্রিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-02-MCQ-N012$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$$\frac{1}{1 - 4x^2} = \frac{A}{1 + 2x} + \frac{B}{1 - 2x}$ হলে, $A - B$ এর মান কত?$q$, 
   $q$["$-1$", "$0$", "$1$", "$2$"]$q$::jsonb, 1, $q$$1 = A(1 - 2x) + B(1 + 2x)$
@@ -617,24 +617,24 @@ $x = -\frac{1}{2}$ বসিয়ে, $1 = 2A$, তাই $A = \frac{1}{2}$
 $x = \frac{1}{2}$ বসিয়ে, $1 = 2B$, তাই $B = \frac{1}{2}$
 
 ∴ $A - B = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N013$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027"]$q$::jsonb, 913, $q$mcq$q$, 
+($q$SSC-HM-02-MCQ-N013$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 913, $q$mcq$q$, 
   $q$$\frac{2x - 3}{x(x - 1)} = \frac{A}{x} + \frac{B}{x - 1}$ হলে, $A$ এর মান কত?$q$, 
   $q$["$-3$", "$1$", "$2$", "$3$"]$q$::jsonb, 3, $q$$2x - 3 = A(x - 1) + Bx$
 
 $x = 0$ বসিয়ে, $-3 = -A$
-∴ $A = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N014$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027"]$q$::jsonb, 914, $q$mcq$q$, 
+∴ $A = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N014$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 914, $q$mcq$q$, 
   $q$$\frac{x + 3}{(x + 1)(x + 2)} = \frac{A}{x + 1} + \frac{B}{x + 2}$ হলে, $A$ এর মান কত?$q$, 
   $q$["$1$", "$2$", "$3$", "$4$"]$q$::jsonb, 1, $q$$x + 3 = A(x + 2) + B(x + 1)$
 
 $x = -1$ বসিয়ে, $2 = A$
-∴ $A = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-02-MCQ-N015$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027"]$q$::jsonb, 915, $q$mcq$q$, 
+∴ $A = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-02-MCQ-N015$q$, 'SSC', 'Higher Math', 2, $q$বীজগাণিতিক রাশি$q$, $q$Partial fractions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 915, $q$mcq$q$, 
   $q$$\frac{5a + 6}{(a - 2)(3a + 2)} = \frac{P}{a - 2} + \frac{Q}{3a + 2}$ হলে, $Q$ এর মান কত?$q$, 
   $q$["$-4$", "$-2$", "$-1$", "$1$"]$q$::jsonb, 2, $q$$5a + 6 = P(3a + 2) + Q(a - 2)$
 
 $a = -\frac{2}{3}$ বসিয়ে, $\frac{8}{3} = -\frac{8}{3}Q$
-∴ $Q = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+∴ $Q = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
