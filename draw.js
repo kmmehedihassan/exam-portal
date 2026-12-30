@@ -226,6 +226,191 @@
       ['$△ABC$ ই নির্ণেয় ত্রিভুজ।', shape([b, C, A])],
       ['কেন ঠিক? $DB = AB$ এবং $EC = AC$, তাই পরিসীমা $AB + BC + CA = DE = p$। আবার $∠ABC = \\frac{1}{2}∠x + \\frac{1}{2}∠x = ∠x$', same(D, b, 1), same(b, A, 1), same(E, C, 2), same(C, A, 2)]]];
   }
+  // ---- the constructions of exercise 4 of the textbook
+  // the two given angles at the top right
+  const angles = (list, y = 60) => list.map(([X0, v, s]) => { const z = [X0, y]; return [line(z, [X0 + 40, y], R), line(z, at(z, 34, v), R), angle(z, [X0 + 40, y], at(z, 34, v), 13, s)]; });
+  // the bisector of the angle at p between a and b, made with four compass marks
+  const bisect = (p, a, b, end, c = G, r = 34) => { const g0 = dir(p, a), t = turn(g0, dir(p, b)), u = at(p, r, g0), v = at(p, r, g0 + t), h = dist(u, v) / 2, z = at(mix(u, v, .5), Math.sqrt(Math.max(26, h + 7) ** 2 - h * h), g0 + t / 2); return [arc(p, r, g0, 8), arc(p, r, g0 + t, 8), arc(u, dist(u, z), dir(u, z), 12), arc(v, dist(v, z), dir(v, z), 12), line(p, end, c, 1.8)]; };
+  const foot = (p, a, b) => mix(a, b, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / dist(a, b) ** 2);
+  // two angles and the difference of the sides opposite to them
+  function angleDiff() {
+    const x = 75, y = 40, AC = 250, k = AC / Math.sin(x * RAD), d = AC - k * Math.sin(y * RAD), C = [40, 250], D = [40 + d, 250], A = [40 + AC, 250], b = at(C, k * Math.sin((x + y) * RAD), y), F = at(C, dist(C, b) + 36, y);
+    return [278, [
+      ['দেওয়া আছে: দুই কোণ $∠x, ∠y$ এবং তাদের বিপরীত বাহু দুটির অন্তর $d$', given([['d', d, G]]), angles([[180, x, 'x'], [272, y, 'y']], 50)],
+      ['$CE$ রশ্মি থেকে $CD = d$ কাটি।', dot(C, 'C', 200), ray(C, [350, 250]), name([350, 250], 'E', 270), arc(C, d, 0, 8), dot(D, 'D', 300, G, 17), line(C, D, G, 3)],
+      ['$C$ তে $∠ECF = ∠y$ আঁকি।', ray(C, F), name(F, 'F', 20), angle(C, D, b, 30, 'y')],
+      ['$D$ তে $∠EDB = \\frac{1}{2}(∠x + ∠y)$ আঁকি। $DB$ রেখা $CF$ কে $B$ তে ছেদ করে।', line(D, b, O), angle(D, A, b, 24, '', O), dot(b, 'B', 100, R)],
+      ['$B$ তে $∠DBA = ∠EDB$ আঁকি। $BA$ রেখা $CE$ কে $A$ তে ছেদ করে।', angle(b, D, A, 24, '', O), line(b, A, K), dot(A, 'A', 270, R)],
+      ['$△ABC$ ই নির্ণেয় ত্রিভুজ।', shape([A, b, C])],
+      ['কেন ঠিক? $∠ADB = ∠ABD$, তাই $AD = AB$। তাহলে $AC - AB = AC - AD = CD = d$', same(A, D, 2), same(A, b, 2)]]];
+  }
+  // base, the difference of the angles on it and the sum of the other sides
+  function baseAngleDiff() {
+    const a = 130, x = 30, C0 = 40, s = a * (Math.sin(C0 * RAD) + Math.sin((C0 + x) * RAD)) / Math.sin((180 - 2 * C0 - x) * RAD), b = [170, 246], C = [300, 246], D = at(C, s, 180 - C0), A = at(C, a * Math.sin((C0 + x) * RAD) / Math.sin((180 - 2 * C0 - x) * RAD), 180 - C0), F = past(b, D, 26), m = mix(b, D, .5);
+    return [274, [
+      ['দেওয়া আছে: ভূমি $a$, ভূমি সংলগ্ন কোণ দুটির অন্তর $∠x$ এবং অপর দুই বাহুর সমষ্টি $s$', given([['a', a, B], ['s', s, G]], [x, 'x'])],
+      ['$BC = a$ আঁকি।', dot(b, 'B', 250), line(b, C, K), dot(C, 'C', 330), name(mix(b, C, .5), 'a', 270, B)],
+      ['$B$ তে $∠CBF = 90^\\circ + \\frac{1}{2}∠x$ আঁকি।', ray(b, F, O), name(F, 'F', 20), angle(b, C, D, 22, '', O)],
+      ['$C$ কে কেন্দ্র করে $s$ ব্যাসার্ধের চাপ আঁকি। চাপটি $BF$ কে $D$ তে ছেদ করে।', arc(C, s, dir(C, D), 9), dot(D, 'D', 190, G)],
+      ['$C, D$ যোগ করি।', line(C, D, K)],
+      ['$BD$ এর লম্বদ্বিখণ্ডক আঁকি। এটি $CD$ কে $A$ তে ছেদ করে।', halve(D, b, dist(m, A) + 20, '', '', G, 40), dot(A, 'A', 75, R)],
+      ['$A, B$ যোগ করি। $△ABC$ ই নির্ণেয় ত্রিভুজ।', shape([b, C, A])],
+      ['কেন ঠিক? $A$ আছে $BD$ এর লম্বদ্বিখণ্ডকে, তাই $AB = AD$। তাহলে $AB + AC = AD + AC = CD = s$', same(A, D, 2), same(A, b, 2)]]];
+  }
+  // base and the top angle: many triangles
+  function topOnly() {
+    const a = 180, x = 60, b = [100, 240], C = [280, 240], top = y => at(b, a * Math.sin((180 - x - y) * RAD) / Math.sin(x * RAD), y), A = top(75), A2 = top(50);
+    return [268, [
+      ['দেওয়া আছে: ভূমি $a$ এবং শিরঃকোণ $∠x$। অপর দুই কোণের সমষ্টি $180^\\circ - ∠x$', given([['a', a, B]], [x, 'x'])],
+      ['$BC = a$ আঁকি।', dot(b, 'B', 200), line(b, C, K), dot(C, 'C', 340), name(mix(b, C, .5), 'a', 270, B)],
+      ['$B$ তে সমষ্টির চেয়ে ছোট যেকোনো কোণ $∠CBE = ∠y$ আঁকি।', ray(b, past(b, A, 26), O), name(past(b, A, 26), 'E', 150), angle(b, C, A, 26, 'y')],
+      ['$C$ তে $∠BCF = 180^\\circ - ∠x - ∠y$ আঁকি। $BE$ ও $CF$ রেখা $A$ তে ছেদ করে।', ray(C, past(C, A, 26), O), name(past(C, A, 26), 'F', 180), angle(C, b, A, 26), dot(A, 'A', 20, R, 18)],
+      ['$△ABC$ একটি নির্ণেয় ত্রিভুজ।', shape([b, C, A])],
+      ['$∠y$ অন্য মান নিলে আরেকটি ত্রিভুজ $A\'BC$ পাওয়া যায়।', dash(b, A2, G), dash(C, A2, G), dot(A2, 'A′', 40, G)]]];
+  }
+  // base, the top angle and the difference of the angles on the base
+  function topAngleDiff() {
+    const a = 200, x = 60, y = 20, b = [80, 236], C = [280, 236], p = 90 - x / 2 + y / 2, q = 90 - x / 2 - y / 2, A = meet(b, at(b, 100, p), C, at(C, 100, 180 - q)), E = past(b, A, 24), F = past(C, A, 24);
+    return [262, [
+      ['দেওয়া আছে: ভূমি $a$, শিরঃকোণ $∠x$ এবং অপর দুই কোণের অন্তর $∠y$', given([['a', a, B]]), angles([[238, x, 'x'], [314, y, 'y']], 64)],
+      ['$BC = a$ আঁকি।', dot(b, 'B', 200), line(b, C, K), dot(C, 'C', 340), name(mix(b, C, .5), 'a', 270, B)],
+      ['$B$ তে $∠CBE = 90^\\circ - \\frac{1}{2}∠x + \\frac{1}{2}∠y$ আঁকি।', ray(b, E, O), name(E, 'E', 20), angle(b, C, A, 26)],
+      ['$C$ তে $∠BCF = 90^\\circ - \\frac{1}{2}∠x - \\frac{1}{2}∠y$ আঁকি।', ray(C, F, O), name(F, 'F', 180), angle(C, b, A, 26)],
+      ['$BE$ ও $CF$ রেখা $A$ তে ছেদ করে। $△ABC$ ই নির্ণেয় ত্রিভুজ।', dot(A, 'A', 180, R), shape([b, C, A])],
+      ['কেন ঠিক? $∠B - ∠C = ∠y$ এবং $∠B + ∠C = 180^\\circ - ∠x$, তাই $∠A = ∠x$', angle(A, b, C, 20, 'x', G)]]];
+  }
+  // a right triangle: the longest side, and the sum of the other two
+  function rightSum() {
+    const s = 230, a = 178, D = [40, 252], b = [270, 252], w = s * Math.SQRT1_2, t = w + Math.sqrt(a * a - w * w), C = at(D, t, 45), A = [C[0], 252], F = at(D, t + 26, 45);
+    return [280, [
+      ['দেওয়া আছে: অতিভুজ $a$ এবং অপর দুই বাহুর সমষ্টি $s$', given([['a', a, B], ['s', s, G]])],
+      ['$DE$ রশ্মি থেকে $DB = s$ কাটি।', dot(D, 'D', 200), ray(D, [350, 252]), name([350, 252], 'E', 270), arc(D, s, 0, 6), dot(b, 'B', 305, K, 18)],
+      ['$D$ তে $∠BDF = 45^\\circ$ আঁকি।', ray(D, F, O), name(F, 'F', 20), angle(D, b, C, 34, '45°')],
+      ['$B$ কে কেন্দ্র করে $a$ ব্যাসার্ধের চাপ আঁকি। চাপটি $DF$ কে $C$ তে ছেদ করে।', arc(b, a, dir(b, C), 12), dot(C, 'C', 110, R, 17), line(b, C, K), name(mix(b, C, .5), 'a', 20, B)],
+      ['$C$ থেকে $DB$ এর ওপর $CA$ লম্ব আঁকি।', line(C, A, K), square(A, D, C), dot(A, 'A', 270, R)],
+      ['$△ABC$ ই নির্ণেয় সমকোণী ত্রিভুজ।', shape([A, b, C])],
+      ['কেন ঠিক? $∠ADC = ∠ACD = 45^\\circ$, তাই $AC = AD$। তাহলে $AB + AC = AB + AD = DB = s$', same(A, D, 2), same(A, C, 2)]]];
+  }
+  // a right triangle: the longest side, and the difference of the other two
+  function rightDiff() {
+    const a = 230, d = 70, u = (-d + Math.sqrt(2 * a * a - d * d)) / 2, b = [40, 236], D = [40 + d, 236], C = [40 + d + u, 236 - u], A = [C[0], 236], F = past(D, C, 34);
+    return [264, [
+      ['দেওয়া আছে: অতিভুজ $a$ এবং অপর দুই বাহুর অন্তর $d$', given([['a', a, B], ['d', d, G]])],
+      ['$BE$ রশ্মি থেকে $BD = d$ কাটি।', dot(b, 'B', 200), ray(b, [350, 236]), name([350, 236], 'E', 270), arc(b, d, 0, 9), dot(D, 'D', 300, G, 17), line(b, D, G, 3)],
+      ['$D$ তে $∠EDF = 45^\\circ$ আঁকি।', ray(D, F, O), name(F, 'F', 20), angle(D, A, C, 30, '45°')],
+      ['$B$ কে কেন্দ্র করে $a$ ব্যাসার্ধের চাপ আঁকি। চাপটি $DF$ কে $C$ তে ছেদ করে।', arc(b, a, dir(b, C), 9), dot(C, 'C', 115, R, 17), line(b, C, K), name(mix(b, C, .5), 'a', 120, B)],
+      ['$C$ থেকে $BE$ এর ওপর $CA$ লম্ব আঁকি।', line(C, A, K), square(A, D, C), dot(A, 'A', 270, R)],
+      ['$△ABC$ ই নির্ণেয় সমকোণী ত্রিভুজ।', shape([b, A, C])],
+      ['কেন ঠিক? $∠ADC = ∠ACD = 45^\\circ$, তাই $AC = AD$। তাহলে $AB - AC = AB - AD = BD = d$', same(A, D, 2), same(A, C, 2)]]];
+  }
+  // an angle on the base, the height and the sum of the other sides
+  function heightSum() {
+    const x = 60, h = 95, s = 230, b = [60, 276], A = at(b, h / Math.sin(x * RAD), x), D = at(b, s, x), F = at(b, s + 24, x), r = dist(A, D), C = [A[0] + Math.sqrt(r * r - h * h), 276], M1 = [60, 276 - h], P = [60, 276 - h - 40];
+    return [302, [
+      ['দেওয়া আছে: ভূমি সংলগ্ন কোণ $∠x$, উচ্চতা $h$ এবং অপর দুই বাহুর সমষ্টি $s$', given([['h', h, B], ['s', s, G]], [x, 'x'])],
+      ['$BE$ রশ্মির $B$ তে $∠EBF = ∠x$ আঁকি।', dot(b, 'B', 200), ray(b, [340, 276]), name([340, 276], 'E', 270), ray(b, F), name(F, 'F', 20), angle(b, C, A, 24, 'x')],
+      ['$B$ তে $BP ⊥ BE$ আঁকি এবং $BP$ থেকে $BM = h$ কাটি।', ray(b, P, M), name(P, 'P', 180, M), square(b, C, P), arc(b, h, 90, 10), dot(M1, 'M', 180, B), name(mix(b, M1, .5), 'h', 180, B)],
+      ['$M$ দিয়ে $MN ∥ BE$ আঁকি। এটি $BF$ কে $A$ তে ছেদ করে।', ray(M1, [300, 276 - h], M), name([300, 276 - h], 'N', 90, M), dot(A, 'A', 130, R)],
+      ['$BF$ থেকে $BD = s$ কাটি।', arc(b, s, x, 7), dot(D, 'D', 175, G)],
+      ['$A$ কে কেন্দ্র করে $AD$ ব্যাসার্ধের চাপ আঁকি। চাপটি $BE$ কে $C$ তে ছেদ করে।', arc(A, r, dir(A, C), 16), dot(C, 'C', 290, R, 17)],
+      ['$A, C$ যোগ করি। $△ABC$ ই নির্ণেয় ত্রিভুজ।', shape([b, C, A])],
+      ['কেন ঠিক? $AC = AD$, তাই $AB + AC = AB + AD = BD = s$', same(A, D, 2), same(A, C, 2)]]];
+  }
+  // the three medians
+  function medians() {
+    const b = [70, 284], C = [290, 284], A = [140, 109], D = mix(b, C, .5), H = mix(A, D, 2 / 3), k = mix(H, D, 2), E = mix(A, C, .5), F = mix(A, b, .5);
+    return [368, [
+      ['দেওয়া আছে: তিন মধ্যমা $p, q, r$', given([['p', dist(A, D), B], ['q', dist(b, E), G], ['r', dist(C, F), O]])],
+      ['$GK = \\frac{2}{3}p$ আঁকি।', dot(H, 'G', 10, R), line(H, k, B, 2.4), dot(k, 'K', 270, K)],
+      ['$G$ কে কেন্দ্র করে $\\frac{2}{3}q$ এবং $K$ কে কেন্দ্র করে $\\frac{2}{3}r$ ব্যাসার্ধের চাপ আঁকি। এরা $B$ তে ছেদ করে।', arc(H, dist(H, b), dir(H, b), 12), arc(k, dist(k, b), dir(k, b), 12), dot(b, 'B', 200, R), line(H, b, G), line(k, b, O)],
+      ['$GK$ এর মধ্যবিন্দু $D$ নিই। $BD$ কে বাড়িয়ে $DC = BD$ কাটি।', dot(D, 'D', 310, K, 17), line(b, C, K), arc(D, dist(D, C), 0, 7), dot(C, 'C', 340, R)],
+      ['$KG$ কে বাড়িয়ে $GA = GK$ কাটি।', line(H, A, B, 2.4), arc(H, dist(H, A), dir(H, A), 8), dot(A, 'A', 20, R)],
+      ['$A, B$ ও $A, C$ যোগ করি। $△ABC$ ই নির্ণেয় ত্রিভুজ।', shape([A, b, C])],
+      ['কেন ঠিক? $AG : GD = 2 : 1$, তাই $G$ ভরকেন্দ্র। $GBKC$ সামান্তরিক বলে $GC = BK = \\frac{2}{3}r$', dash(H, C, O), dash(k, C, G), same(b, D, 1), same(D, C, 1)]]];
+  }
+  // a circle that touches a line at p and also touches a circle
+  function lineAtPoint() {
+    const y = 232, P = [150, y], o = [262, 108], r = 50, C = [150, y + r], q = (C[1] ** 2 - (o[0] - 150) ** 2 - o[1] ** 2) / (2 * (C[1] - o[1])), Q = [150, q], m = mix(C, o, .5);
+    return [302, [
+      ['দেওয়া আছে: $AB$ রেখার ওপর $P$ বিন্দু এবং $O$ কেন্দ্রের $r$ ব্যাসার্ধের বৃত্ত', line([24, y], [356, y], K), name([24, y], 'A', 270), name([356, y], 'B', 270), dot(P, 'P', 215, R, 17), dot(o, 'O', 0), ring(o, r, K, 2, false, 0), line(o, at(o, r, 60), M, 1.4), name(at(o, r / 2, 60), 'r', 150, M, 9)],
+      ['$P$ তে $AB$ এর ওপর লম্ব আঁকি।', line([150, 20], [150, y + r + 14], M), square(P, [356, y], [150, 20])],
+      ['লম্ব থেকে বৃত্তের উল্টো পাশে $PC = r$ কাটি।', arc(P, r, 270, 12), dot(C, 'C', 180, G), line(P, C, G, 3)],
+      ['$C, O$ যোগ করি। $CO$ এর লম্বদ্বিখণ্ডক লম্বটিকে $Q$ তে ছেদ করে।', line(C, o, O), halve(C, o, dist(m, Q) + 24, '', '', G, 46), dot(Q, 'Q', 215, B, 18)],
+      ['$Q$ কে কেন্দ্র করে $QP$ ব্যাসার্ধের বৃত্ত আঁকি। এটিই নির্ণেয় বৃত্ত।', ring(Q, y - q, B, 2.6, false, 270)],
+      ['কেন ঠিক? $QO = QC = QP + r$। কেন্দ্রের দূরত্ব ব্যাসার্ধের যোগফল, তাই বৃত্ত দুটি বহিঃস্পর্শ করে।', line(Q, o, B, 1.6, true)]]];
+  }
+  // a circle that touches a circle at p and also touches a line
+  function circleAtPoint() {
+    const y = 244, o = [250, 98], r = 48, g = 215, P = at(o, r, g), v = Math.sin((g - 180) * RAD), z = (y - o[1] - r * v) / (1 + v), C = at(o, r + z, g), T = meet(P, at(P, 100, g + 90), [0, y], [380, y]), D = [C[0], y];
+    return [270, [
+      ['দেওয়া আছে: $AB$ রেখা এবং $O$ কেন্দ্রের বৃত্তের ওপর $P$ বিন্দু', line([24, y], [356, y], K), name([24, y], 'A', 270), name([356, y], 'B', 270), dot(o, 'O', 35), ring(o, r, K, 2, false, 0), dot(P, 'P', 345, R, 17)],
+      ['$O, P$ যোগ করে বাড়াই।', line(o, past(o, C, 34), M)],
+      ['$P$ তে $OP$ এর ওপর লম্ব আঁকি। এটি $AB$ কে $T$ তে ছেদ করে।', line(at(P, 40, g - 90), T, O), square(P, C, T), dot(T, 'T', 270, O)],
+      ['$∠PTA$ এর সমদ্বিখণ্ডক আঁকি। এটি বর্ধিত $OP$ কে $C$ তে ছেদ করে।', bisect(T, P, [24, y], past(T, C, 26)), dot(C, 'C', 125, B, 18)],
+      ['$C$ কে কেন্দ্র করে $CP$ ব্যাসার্ধের বৃত্ত আঁকি। এটিই নির্ণেয় বৃত্ত।', ring(C, z, B, 2.6, false, dir(C, P))],
+      ['কেন ঠিক? $CD ⊥ AB$ আঁকলে, $C$ কোণের সমদ্বিখণ্ডকে আছে বলে $CD = CP$। তাই বৃত্তটি $AB$ কেও স্পর্শ করে।', dash(C, D, R), square(D, T, C), dot(D, 'D', 270, R), same(C, P, 1), same(C, D, 1)]]];
+  }
+  // three circles that touch each other
+  function threeCircles() {
+    const a = 50, b1 = 62, c1 = 42, P = [130, 212], Q = [130 + a + b1, 212], u = ((a + b1) ** 2 + (a + c1) ** 2 - (b1 + c1) ** 2) / (2 * (a + b1)), S = [130 + u, 212 - Math.sqrt((a + c1) ** 2 - u * u)];
+    return [286, [
+      ['দেওয়া আছে: তিনটি ব্যাসার্ধ $a, b, c$', given([['a', a, B], ['b', b1, G], ['c', c1, O]])],
+      ['$PQ = a + b$ আঁকি।', dot(P, 'P', 200), line(P, Q, K), dot(Q, 'Q', 340)],
+      ['$P$ কে কেন্দ্র করে $a + c$ এবং $Q$ কে কেন্দ্র করে $b + c$ ব্যাসার্ধের চাপ আঁকি। এরা $R$ তে ছেদ করে।', arc(P, a + c1, dir(P, S), 10), arc(Q, b1 + c1, dir(Q, S), 10), dot(S, 'R', 90, R), line(P, S, K), line(Q, S, K)],
+      ['$P$ কে কেন্দ্র করে $a$ ব্যাসার্ধের বৃত্ত আঁকি।', ring(P, a, B, 2.4, false, 0)],
+      ['$Q$ কে কেন্দ্র করে $b$ ব্যাসার্ধের বৃত্ত আঁকি।', ring(Q, b1, G, 2.4, false, 180)],
+      ['$R$ কে কেন্দ্র করে $c$ ব্যাসার্ধের বৃত্ত আঁকি। এরাই নির্ণেয় তিনটি বৃত্ত।', ring(S, c1, O, 2.4, false, 270)]]];
+  }
+  // the chord that has p in its middle
+  function midChord() {
+    const o = [190, 128], r = 104, A = at(o, r, 205), b = at(o, r, -12), P = mix(A, b, .36), g = dir(o, P), k = Math.sqrt(r * r - dist(o, P) ** 2), C = at(P, k, g - 90), D = at(P, k, g + 90);
+    return [250, [
+      ['দেওয়া আছে: $O$ কেন্দ্রের বৃত্তে $AB$ জ্যা এবং জ্যার ওপর $P$ বিন্দু', dot(o, 'O', 45), ring(o, r, K, 2, false, 0), dot(A, 'A', 205), dot(b, 'B', -12), line(A, b, K), dot(P, 'P', 300, R, 18)],
+      ['$O, P$ যোগ করি।', line(o, P, G)],
+      ['$P$ তে $OP$ এর ওপর লম্ব আঁকি। এটি বৃত্তকে $C$ ও $D$ তে ছেদ করে।', line(C, D, B, 2.8), square(P, o, D), dot(C, 'C', dir(o, C), B), dot(D, 'D', dir(o, D), B)],
+      ['কেন ঠিক? কেন্দ্র থেকে জ্যার ওপর লম্ব জ্যাকে সমান দুই ভাগ করে, তাই $CP = PD$। তাহলে $CP^2 = CP \\cdot PD = AP \\cdot PB$', same(C, P, 1), same(P, D, 1)]]];
+  }
+  // the right triangle with sides 3 and 4
+  function right34() {
+    const u = 38, A = [120, 206], b = [120 + 3 * u, 206], C = [120, 206 - 4 * u];
+    return [234, [
+      ['অতিভুজ $= \\sqrt{3^2 + 4^2} = 5$ সে.মি.'],
+      ['$AX$ রশ্মি থেকে $AB = 3$ সে.মি. কাটি।', dot(A, 'A', 200), ray(A, [310, 206]), name([310, 206], 'X', 270), arc(A, 3 * u, 0, 9), dot(b, 'B', 290, K, 17), text([177, 222], '3 সে.মি.', M, 12)],
+      ['$A$ তে $AY ⊥ AX$ আঁকি।', ray(A, [120, 24]), name([120, 24], 'Y', 180), square(A, b, C)],
+      ['$AY$ থেকে $AC = 4$ সে.মি. কাটি।', arc(A, 4 * u, 90, 7), dot(C, 'C', 160, K, 17), text([88, 130], '4 সে.মি.', M, 12)],
+      ['$B, C$ যোগ করি। $△ABC$ ই নির্ণেয় ত্রিভুজ। মেপে দেখি, $BC = 5$ সে.মি.', shape([A, b, C]), text([212, 118], '5 সে.মি.', B, 12)]]];
+  }
+  // the triangle with the sides c, a, b: base BC = a, AB = c, AC = b
+  const sides = (c, a, b, u, x0, y0) => { const h = (a * a + c * c - b * b) / (2 * a); return [[x0 + h * u, y0 - Math.sqrt(c * c - h * h) * u], [x0, y0], [x0 + a * u, y0]]; };
+  const cm3 = (c, a, b, u, [A, b1, C], right) => [
+    [`$BC = ${a}$ সে.মি. আঁকি। $B$ কে কেন্দ্র করে ${c} সে.মি. এবং $C$ কে কেন্দ্র করে ${b} সে.মি. ব্যাসার্ধের চাপ আঁকি। এরা $A$ তে ছেদ করে।`, dot(b1, 'B', 200), line(b1, C, K), dot(C, 'C', 340), arc(b1, c * u, dir(b1, A), 9), arc(C, b * u, dir(C, A), 6), dot(A, 'A', 90, K)],
+    ['$A, B$ ও $A, C$ যোগ করি।', line(A, b1, K), line(A, C, K)]];
+  function inCircle(c, a, b, u, x0, y0, r) {
+    const T = sides(c, a, b, u, x0, y0), [A, b1, C] = T, B2 = turn(dir(b1, C), dir(b1, A)) / 2, C2 = turn(dir(C, A), dir(C, b1)) / 2, o = meet(b1, at(b1, 50, B2), C, at(C, 50, 180 - C2)), D = [o[0], y0];
+    return [y0 + 28, [...cm3(c, a, b, u, T),
+      ['$∠B$ এর সমদ্বিখণ্ডক আঁকি।', bisect(b1, C, A, past(b1, o, 34))],
+      ['$∠C$ এর সমদ্বিখণ্ডক আঁকি। সমদ্বিখণ্ডক দুটি $O$ তে ছেদ করে।', bisect(C, A, b1, past(C, o, 34)), dot(o, 'O', 80, B, 17)],
+      ['$O$ থেকে $BC$ এর ওপর $OD$ লম্ব আঁকি।', line(o, D, R), square(D, C, o), dot(D, 'D', 270, R)],
+      [`$O$ কে কেন্দ্র করে $OD$ ব্যাসার্ধের বৃত্ত আঁকি। এটিই অন্তর্বৃত্ত। মেপে দেখি, $OD = ${r}$ সে.মি.`, ring(o, y0 - o[1], B, 2.6, false, 270)]]];
+  }
+  function outCircle(c, a, b, u, x0, y0, r) {
+    const T = sides(c, a, b, u, x0, y0), [A, b1, C] = T, m = [[b1, A], [b1, C]].map(([p, q]) => [mix(p, q, .5), at(mix(p, q, .5), 50, dir(p, q) + 90)]), o = meet(...m[0], ...m[1]), R0 = dist(o, A), l1 = dist(m[0][0], o) + 26, l2 = dist(m[1][0], o) + 40;
+    return [o[1] + R0 + 12, [...cm3(c, a, b, u, T),
+      ['$AB$ এর লম্বদ্বিখণ্ডক আঁকি।', halve(b1, A, 30, '', '', G, l1)],
+      ['$BC$ এর লম্বদ্বিখণ্ডক আঁকি। দুটি লম্বদ্বিখণ্ডক $O$ তে ছেদ করে।', halve(b1, C, l2, '', '', G, 46), dot(o, 'O', 40, B, 17)],
+      [`$O$ কে কেন্দ্র করে $OA$ ব্যাসার্ধের বৃত্ত আঁকি। এটিই পরিবৃত্ত। মেপে দেখি, $OA = ${r}$ সে.মি. (প্রায়)`, line(o, A, R), ring(o, R0, B, 2.6, false, 90)]]];
+  }
+  // the circle outside the triangle that touches BC and the other two sides made longer
+  function exCircle() {
+    const u = 15, T = sides(6.5, 7, 7.5, u, 135, 116), [A, b, C] = T, D = past(A, b, 84), E = past(A, C, 84), o = [135 + 4 * u, 116 + 6 * u], F = [o[0], 116];
+    return [312, [
+      ['$BC = 7$ সে.মি., $AB = 6.5$ সে.মি. ও $AC = 7.5$ সে.মি. নিয়ে $△ABC$ আঁকি।', dot(b, 'B', 180), line(b, C, K), dot(C, 'C', 0), arc(b, 6.5 * u, dir(b, A), 8), arc(C, 7.5 * u, dir(C, A), 8), dot(A, 'A', 90, K), line(A, b, K), line(A, C, K)],
+      ['$AB$ কে $D$ পর্যন্ত এবং $AC$ কে $E$ পর্যন্ত বাড়াই।', line(b, D, M), name(D, 'D', 200, M), line(C, E, M), name(E, 'E', 340, M)],
+      ['$∠DBC$ এর সমদ্বিখণ্ডক আঁকি।', bisect(b, D, C, past(b, o, 16), G, 26)],
+      ['$∠ECB$ এর সমদ্বিখণ্ডক আঁকি। সমদ্বিখণ্ডক দুটি $O$ তে ছেদ করে।', bisect(C, b, E, past(C, o, 16), G, 26), dot(o, 'O', 270, B)],
+      ['$O$ থেকে $BC$ এর ওপর $OF$ লম্ব আঁকি।', line(o, F, R), square(F, C, o), dot(F, 'F', 90, R)],
+      ['$O$ কে কেন্দ্র করে $OF$ ব্যাসার্ধের বৃত্ত আঁকি। এটিই বহির্বৃত্ত। মেপে দেখি, $OF = 6$ সে.মি.', ring(o, 6 * u, B, 2.6, false, 90)]]];
+  }
   const SCENES = {
     'n-con1': baseHeight, 'n-basediff': baseDiff, 'n-con2': topSum, 'n-con3': () => topDiff(50, 55), 'n-sum': baseSum, 'n-perim': perimeter,
     'g-diffx': () => topDiff(50, 63), 'g-diff60': () => topDiff(60, 63, true), 'g-diff45': () => topDiff(45, 63, true),
@@ -234,7 +419,10 @@
     'circle-2points': () => onLine(['A', 'B', 'P', 'Q']), 'g-c2de': () => onLine(['D', 'E', 'M', 'N']), 'n-con6': twoCircles, 'n-con8': touchLine,
     'g-tan36': () => tangents(['P', 'A', 'B'], 90, 180, [3, 6]), 'g-tan25': () => tangents(['T', 'A', 'B'], 84, 210, [2, 5]), 'n-tan35': () => tangents(['P', 'T', 'S'], 111, 185, [3, 5]),
     'g-sup50': halfSupplement, 'g-circ-pqro': () => isosceles(['P', 'Q', 'R'], true), 'g-circ-abco': () => isosceles(['A', 'B', 'C'], true), 'g-iso56': () => isosceles(['A', 'B', 'C']),
-    'g-touch2': touchTwo, 'g-pseg-qr': projection
+    'g-touch2': touchTwo, 'g-pseg-qr': projection,
+    'w4-angdiff': angleDiff, 'w4-basedf': baseAngleDiff, 'w4-top': topOnly, 'w4-topdf': topAngleDiff, 'w4-rsum': rightSum, 'w4-rdiff': rightDiff, 'w4-hsum': heightSum, 'w4-med': medians,
+    'w4-linep': lineAtPoint, 'w4-circp': circleAtPoint, 'w4-three': threeCircles, 'w4-chord': midChord, 'w4-r34': right34, 'w4-tan': () => tangents(['T', 'A', 'B'], 111, 185, [3, 5]),
+    'w4-in51213': () => inCircle(5, 12, 13, 24, 46, 160, 2), 'w4-in655': () => inCircle(5, 6, 5, 38, 76, 190, 1.5), 'w4-out456': () => outCircle(4, 6, 5, 36, 82, 150, 3.02), 'w4-ex': exCircle
   };
 
   // ---- the player
