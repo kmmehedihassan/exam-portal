@@ -9,7 +9,7 @@ ch = int(sys.argv[1]); GB = 'guide' in sys.argv; d = f'{HERE}/work/' + (f'g{ch}'
 SET, L, F, OFF, BOOK = ('Guide book', 'G', 'guide', 500, 'a Higher Math guide book') if GB else ('Test papers 2027', 'N', '2027', 0, 'the 2027 test-paper book')   # "python3 hm.py 1 guide" reads work/g1/
 J = lambda v: json.loads(v) if isinstance(v, str) else (v or []); rd = lambda f: open(f, encoding='utf-8').read()
 O = {q['id']: q for q in bp.load('hmath') if not (q['id'].startswith(P) and re.search(rf'-{L}\d+$', q['id']))}
-name = next(q['chapter_name'] for q in O.values() if q['id'].startswith(P)); topics = {q['topic'] for q in O.values() if q['id'].startswith(P)}
+name = next(q['chapter_name'] for q in O.values() if q['id'].startswith(P)); topics = {q['topic'] for q in O.values() if q['id'].startswith(P)} | ({'Similar triangles', 'Angles of a triangle'} if ch == 3 else set())
 KNOWN = collections.Counter(s for q in O.values() for s in q['schools']); fresh = set()
 key = lambda s: re.sub(r'এন্ড|অ্যান্ড|\bও\b|[\s,.-]', '', U.normalize('NFC', s.split(',')[0])).replace('ী', 'ি'); town = lambda s: s.split(',')[-1].strip() if ',' in s else ''
 def split(src):

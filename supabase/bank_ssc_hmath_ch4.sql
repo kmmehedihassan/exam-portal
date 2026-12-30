@@ -72,27 +72,27 @@ iii. ত্রিভুজটি সমবাহু
 
 $∠ACD = 180° - 60° = 120°$
 এর অর্ধেক $= 60°$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-h3.png$q$, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T010$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T010$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$সমবাহু ত্রিভুজের যেকোনো বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণের মান কত?$q$, 
   $q$["$30°$", "$60°$", "$90°$", "$120°$"]$q$::jsonb, 3, $q$সমবাহু ত্রিভুজের প্রতিটি কোণ $60°$।
 
-বহিঃস্থ কোণ $= 180° - 60° = 120°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাটোর সরকারি বালক উচ্চ বিদ্যালয়, নাটোর"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T011$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
+বহিঃস্থ কোণ $= 180° - 60° = 120°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$["নাটোর সরকারি বালক উচ্চ বিদ্যালয়, নাটোর"]$q$::jsonb),
+($q$SSC-HM-04-MCQ-T011$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$একটি সমবাহু ত্রিভুজের বহিঃস্থ কোণসমূহের সমষ্টি কত?$q$, 
   $q$["$120°$", "$240°$", "$360°$", "$720°$"]$q$::jsonb, 2, $q$প্রতিটি বহিঃস্থ কোণ $120°$।
 
-তিনটির সমষ্টি $= 3 × 120° = 360°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়, বরিশাল"]$q$::jsonb),
+তিনটির সমষ্টি $= 3 × 120° = 360°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়, বরিশাল"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T012$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Angles of a triangle$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$সমদ্বিবাহু ত্রিভুজের ভূমি সংলগ্ন একটি কোণ $45°$ হলে, শিরঃকোণের পরিমাণ কত?$q$, 
   $q$["$45°$", "$55°$", "$60°$", "$90°$"]$q$::jsonb, 3, $q$সমদ্বিবাহু ত্রিভুজের ভূমি সংলগ্ন কোণ দুটি সমান, প্রতিটি $45°$।
 
 শিরঃকোণ $= 180° - (45° + 45°) = 90°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T013$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 13, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T013$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$ত্রিভুজের তিনটি বাহুর দৈর্ঘ্য (এককে) দেওয়া থাকলে কোন ক্ষেত্রে স্থূলকোণী ত্রিভুজ আঁকা সম্ভব?$q$, 
   $q$["$3, 3, 4$", "$3, 4, 4$", "$3, 4, 5$", "$3, 4, 6$"]$q$::jsonb, 3, $q$বৃহত্তম বাহুর বর্গ অপর দুই বাহুর বর্গের সমষ্টির চেয়ে বড় হলে ত্রিভুজটি স্থূলকোণী।
 
 $6^2 = 36$ এবং $3^2 + 4^2 = 25$
-$36 > 25$, আবার $3 + 4 > 6$। তাই $3, 4, 6$ নিয়ে স্থূলকোণী ত্রিভুজ আঁকা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+$36 > 25$, আবার $3 + 4 > 6$। তাই $3, 4, 6$ নিয়ে স্থূলকোণী ত্রিভুজ আঁকা যায়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-04-MCQ-T014$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Constructing triangles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$একটি ত্রিভুজের তিনটি বাহুর দৈর্ঘ্য $6$, $3$ ও $x$ হলে, $x$ এর মান কোনটি হতে পারে?$q$, 
   $q$["$11$", "$10$", "$4$", "$2$"]$q$::jsonb, 2, $q$ত্রিভুজের যেকোনো দুই বাহুর সমষ্টি তৃতীয় বাহুর চেয়ে বড় এবং অন্তর তৃতীয় বাহুর চেয়ে ছোট।
@@ -244,7 +244,7 @@ iii. ভূমি থেকে $d$ এর সমান অংশ কাটতে
 $∠x$ কে যেমন আছে তেমনই আঁকা হয়, সমদ্বিখণ্ডিত করতে হয় না।
 
 $d$ এর সমান ব্যাসার্ধ নিয়ে শীর্ষ থেকে বৃত্তচাপ আঁকা হয়, ভূমি থেকে $d$ কাটা হয় না। তাই শুধু i সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-04-MCQ-T036$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-04-MCQ-T036$q$, 'SSC', 'Higher Math', 4, $q$জ্যামিতিক অঙ্কন$q$, $q$Tangents and constructing circles$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$বৃত্তের ক্ষেত্রে—
 
 i. বৃত্ত এবং এর ছেদকের একটিমাত্র সাধারণ বিন্দু থাকে

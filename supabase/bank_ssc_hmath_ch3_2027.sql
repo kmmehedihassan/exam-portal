@@ -117,7 +117,7 @@ $\triangle ABC$ এর পরিকেন্দ্র $S$, লম্ববিন
 
 চিত্রে $ABCD$ বৃত্তে অন্তর্লিখিত একটি চতুর্ভুজ এবং $E$, $BD$ এর উপর একটি বিন্দু।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "একটি ত্রিভুজের পরিব্যাসার্ধ 7 সে.মি. হলে, এর নববিন্দু বৃত্তের ক্ষেত্রফল নির্ণয় কর।", "a": "নববিন্দু বৃত্তের ব্যাসার্ধ পরিব্যাসার্ধের অর্ধেক।\n\n$r = \\frac{7}{2} = 3.5$ সে.মি.\n\nক্ষেত্রফল $= πr^2 = 3.1416 × (3.5)^2 = 38.48$ বর্গ সে.মি. (প্রায়)", "marks": 2}, {"q": "প্রমাণ কর যে, $AC \\cdot BD = AB \\cdot CD + BC \\cdot AD$।", "a": "![চিত্র](samples/hm/g-ptol-abcdp.png)\n\n**বিশেষ নির্বচন:** বৃত্তে অন্তর্লিখিত $ABCD$ চতুর্ভুজের কর্ণ $AC$ ও $BD$।\n\n**অঙ্কন:** ধরি, $∠BAC < ∠DAC$। $A$ বিন্দুতে $AD$ এর সাথে $∠BAC$ এর সমান করে $∠DAP$ আঁকি, যেন $AP$, $BD$ কে $P$ বিন্দুতে ছেদ করে।\n\n**প্রমাণ:** $∠BAC = ∠DAP$, উভয়পক্ষে $∠CAP$ যোগ করে, $∠BAP = ∠CAD$\n\n**$\\triangle ABP$ ও $\\triangle ACD$ এ:**\n$∠BAP = ∠CAD$\n$∠ABP = ∠ACD$ (একই চাপ $AD$ এর উপর বৃত্তস্থ কোণ)\nত্রিভুজ দুটি সদৃশ, তাই $\\frac{BP}{CD} = \\frac{AB}{AC}$\nবা, $AC \\cdot BP = AB \\cdot CD$ … (১)\n\n**$\\triangle ABC$ ও $\\triangle APD$ এ:**\n$∠BAC = ∠PAD$ (অঙ্কন)\n$∠ACB = ∠ADP$ (একই চাপ $AB$ এর উপর বৃত্তস্থ কোণ)\nত্রিভুজ দুটি সদৃশ, তাই $\\frac{BC}{PD} = \\frac{AC}{AD}$\nবা, $AC \\cdot PD = BC \\cdot AD$ … (২)\n\n(১) ও (২) যোগ করে,\n$AC(BP + PD) = AB \\cdot CD + BC \\cdot AD$\n$BP + PD = BD$, তাই $AC \\cdot BD = AB \\cdot CD + BC \\cdot AD$\n\nসুতরাং $AC \\cdot BD = AB \\cdot CD + BC \\cdot AD$ (প্রমাণিত)", "marks": 4}, {"q": "$\\triangle ABD$ এর $AE$ মধ্যমা হলে, প্রমাণ কর যে, $AB^2 + AD^2 = 2(AE^2 + BE^2)$।", "a": "![চিত্র](samples/hm/g-apo-abdet.png)\n\n**বিশেষ নির্বচন:** $\\triangle ABD$ এর $BD$ বাহুর মধ্যবিন্দু $E$, অর্থাৎ $AE$ একটি মধ্যমা। প্রমাণ করতে হবে, $AB^2 + AD^2 = 2(AE^2 + BE^2)$।\n\n**অঙ্কন:** $A$ থেকে $BD$ এর উপর $AT$ লম্ব আঁকি। ধরি, $T$ বিন্দুটি $E$ ও $D$ এর মাঝে।\n\n**প্রমাণ:** $\\triangle ABE$ এ $∠AEB$ স্থূলকোণ এবং $BE$ এর বর্ধিতাংশের উপর $AE$ এর লম্ব অভিক্ষেপ $ET$।\n$AB^2 = AE^2 + BE^2 + 2BE \\cdot ET$ … (১)\n\n$\\triangle ADE$ এ $∠AED$ সূক্ষ্মকোণ এবং $DE$ এর উপর $AE$ এর লম্ব অভিক্ষেপ $ET$।\n$AD^2 = AE^2 + DE^2 - 2DE \\cdot ET$ … (২)\n\n$DE = BE$, তাই (১) ও (২) যোগ করে পাই,\n$AB^2 + AD^2 = 2AE^2 + 2BE^2 = 2(AE^2 + BE^2)$\n\n[$AB = AD$ হলে $T$ ও $E$ একই বিন্দু; তখন পিথাগোরাসের উপপাদ্য থেকেই একই ফল আসে।]\n\nসুতরাং $AB^2 + AD^2 = 2(AE^2 + BE^2)$ (প্রমাণিত)", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N001$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1901, $q$short$q$, 
+($q$SSC-HM-03-SQ-N001$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1901, $q$short$q$, 
   $q$এপোলোনিয়াসের উপপাদ্যটি লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**এপোলোনিয়াসের উপপাদ্য:** ত্রিভুজের যেকোনো দুই বাহুর উপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফলের সমষ্টি, তৃতীয় বাহুর অর্ধেকের উপর অঙ্কিত বর্গক্ষেত্র এবং ঐ বাহুর মধ্যমার উপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফলের সমষ্টির দ্বিগুণ।
 
@@ -139,7 +139,7 @@ $f^2 = \frac{2(a^2 + b^2) - c^2}{4}$
 $= \frac{2(25 + 49) - 64}{4} = \frac{84}{4} = 21$
 
 ∴ $f = \sqrt{21} = 4.58$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N004$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1904, $q$short$q$, 
+($q$SSC-HM-03-SQ-N004$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1904, $q$short$q$, 
   $q$$\triangle ABC$ এ $BC = 4$ সে.মি., $CA = 5$ সে.মি. ও $AB = 6$ সে.মি. হলে, $BC$ বাহুর উপর অঙ্কিত মধ্যমার দৈর্ঘ্য নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, মধ্যমা $AD = d$ সে.মি.; তাহলে $BD = \frac{4}{2} = 2$ সে.মি.
 
@@ -159,7 +159,7 @@ $= \frac{2(25 + 49) - 64}{4} = \frac{84}{4} = 21$
 বা, $QD^2 = \frac{81}{2} = 40.5$
 
 ∴ $QD = 6.36$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি করোনেশন মাধ্যমিক বালিকা বিদ্যালয়, খুলনা"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1906, $q$short$q$, 
+($q$SSC-HM-03-SQ-N006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1906, $q$short$q$, 
   $q$$\triangle ABC$ এর $BC = a$, $CA = b$, $AB = c$ এবং $BC$ বাহুর উপর মধ্যমা $AD = d$ হলে, দেখাও যে, $d^2 = \frac{2(b^2 + c^2) - a^2}{4}$।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$AD$ মধ্যমা, তাই $BD = \frac{1}{2}BC = \frac{a}{2}$
 
@@ -169,7 +169,7 @@ $= \frac{2(25 + 49) - 64}{4} = \frac{84}{4} = 21$
 বা, $4d^2 = 2(b^2 + c^2) - a^2$
 
 ∴ $d^2 = \frac{2(b^2 + c^2) - a^2}{4}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সৈয়দপুর সরকারি বিজ্ঞান কলেজ, নীলফামারী"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N007$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1907, $q$short$q$, 
+($q$SSC-HM-03-SQ-N007$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1907, $q$short$q$, 
   $q$একটি সমকোণী ত্রিভুজের অতিভুজের দৈর্ঘ্য 3 সে.মি. হলে, মধ্যমাত্রয়ের বর্গের সমষ্টি নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমকোণী ত্রিভুজের অতিভুজ $c$ হলে, $2 ×$ মধ্যমাত্রয়ের বর্গের সমষ্টি $= 3c^2$
 
@@ -182,7 +182,7 @@ $3c^2 = 2 × 37.5 = 75$
 বা, $c^2 = 25$
 
 ∴ অতিভুজ $c = 5$ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N009$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1909, $q$short$q$, 
+($q$SSC-HM-03-SQ-N009$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1909, $q$short$q$, 
   $q$একটি সমকোণী ত্রিভুজের মধ্যমাত্রয়ের বর্গের সমষ্টি $(3^2 + 4^2 + 6^2)$ বর্গ সে.মি. হলে, অতিভুজের দৈর্ঘ্য নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, অতিভুজ $= c$ সে.মি.
 
@@ -245,7 +245,7 @@ $∠ACD = ∠CBD$
 বা, $a = \frac{2}{\sqrt{3}} × \frac{9}{2}$
 
 ∴ $a = 3\sqrt{3} = 5.196$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N015$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1915, $q$short$q$, 
+($q$SSC-HM-03-SQ-N015$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1915, $q$short$q$, 
   $q$সমবাহু $\triangle PQR$ এর পরিবৃত্তের ব্যাসার্ধ 6 সে.মি. হলে, ত্রিভুজটির বাহুর দৈর্ঘ্য নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমবাহু ত্রিভুজে পরিকেন্দ্র ও ভরকেন্দ্র একই বিন্দু, তাই পরিব্যাসার্ধ $=$ মধ্যমার $\frac{2}{3}$ অংশ।
 
@@ -255,13 +255,13 @@ $∠ACD = ∠CBD$
 বা, $a = \frac{2}{\sqrt{3}} × 9$
 
 ∴ $a = 6\sqrt{3} = 10.39$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "দিনাজপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N016$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1916, $q$short$q$, 
+($q$SSC-HM-03-SQ-N016$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1916, $q$short$q$, 
   $q$একটি সমবাহু ত্রিভুজের প্রতিটি বাহুর দৈর্ঘ্য 6 সে.মি. হলে, এর অন্তর্বৃত্তের ক্ষেত্রফল নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমবাহু ত্রিভুজের বাহু $a$ হলে, অন্তর্বৃত্তের ব্যাসার্ধ
 $r = \frac{a}{2\sqrt{3}} = \frac{6}{2\sqrt{3}} = \sqrt{3}$ সে.মি.
 
 ∴ অন্তর্বৃত্তের ক্ষেত্রফল $= πr^2 = 3π = 9.42$ বর্গ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N017$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1917, $q$short$q$, 
+($q$SSC-HM-03-SQ-N017$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1917, $q$short$q$, 
   $q$নববিন্দু বৃত্ত কাকে বলে? চিত্র দিয়ে দেখাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-ninept.png)
 
@@ -312,7 +312,7 @@ $2πR = 12.5$
 বা, $R = \frac{12.5}{2 × 3.1416} = 1.99$
 
 ∴ নববিন্দু বৃত্তের ব্যাস $1.99$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল"]$q$::jsonb),
-($q$SSC-HM-03-SQ-N023$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1923, $q$short$q$, 
+($q$SSC-HM-03-SQ-N023$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1923, $q$short$q$, 
   $q$কোনো ত্রিভুজের পরিব্যাসার্ধ 6 সে.মি. হলে, এর নববিন্দু বৃত্তের ক্ষেত্রফল নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নববিন্দু বৃত্তের ব্যাসার্ধ পরিবৃত্তের ব্যাসার্ধের অর্ধেক।
 
@@ -334,46 +334,46 @@ $2πR = 10.5$
 পরিব্যাসার্ধ $R = 2r = 16$ সে.মি.
 
 ∴ পরিবৃত্তের ক্ষেত্রফল $= πR^2 = 256π = 804.25$ বর্গ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী"]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N001$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-03-MCQ-N001$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-rt513.png)
 
 চিত্রের $ABC$ ত্রিভুজের মধ্যমাগুলোর বর্গের সমষ্টি কত বর্গ সে.মি.?$q$, 
   $q$["507", "253.5", "216", "112.67"]$q$::jsonb, 1, $q$$∠A = 90°$, তাই অতিভুজ $BC = 13$ সে.মি.
 
 সমকোণী ত্রিভুজে মধ্যমাত্রয়ের বর্গের সমষ্টি $= \frac{3}{2} ×$ অতিভুজের বর্গ
-$= \frac{3}{2} × 13^2 = \frac{3}{2} × 169 = 253.5$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N002$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+$= \frac{3}{2} × 13^2 = \frac{3}{2} × 169 = 253.5$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}, {"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N002$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$2 একক বাহুবিশিষ্ট সমবাহু ত্রিভুজের মধ্যমাত্রয়ের বর্গের সমষ্টি কত বর্গ একক?$q$, 
   $q$["4", "9", "16", "36"]$q$::jsonb, 1, $q$মধ্যমাত্রয়ের বর্গের সমষ্টি $= \frac{3}{4}(a^2 + b^2 + c^2)$
-$= \frac{3}{4}(2^2 + 2^2 + 2^2) = \frac{3}{4} × 12 = 9$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N003$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+$= \frac{3}{4}(2^2 + 2^2 + 2^2) = \frac{3}{4} × 12 = 9$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N003$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$\triangle ABC$ এ $∠C = 120°$, $BC = 2$ সে.মি. এবং $AC = 5$ সে.মি. হলে, $AB$ এর দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["$\\sqrt{9}$", "$\\sqrt{19}$", "$\\sqrt{39}$", "$\\sqrt{49}$"]$q$::jsonb, 2, $q$$∠C$ স্থূলকোণ। $BC$ এর বর্ধিতাংশের উপর $AC$ এর লম্ব অভিক্ষেপ $= 5 \cos 60° = 2.5$ সে.মি.
 
 $AB^2 = AC^2 + BC^2 + 2 × BC × 2.5$
 $= 25 + 4 + 2 × 2 × 2.5 = 39$
 
-∴ $AB = \sqrt{39}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N004$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+∴ $AB = \sqrt{39}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N004$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$কোনো সমকোণী ত্রিভুজের মধ্যমাত্রয় $p$, ${q}$, $r$ এবং অতিভুজ $d$ হলে, কোন সম্পর্কটি সঠিক?$q$, 
   $q$["$p^2 + q^2 + r^2 = d^2$", "$p^2 + q^2 + r^2 = 3d^2$", "$3(p^2 + q^2 + r^2) = 4d^2$", "$2(p^2 + q^2 + r^2) = 3d^2$"]$q$::jsonb, 3, $q$বাহু তিনটি $a$, $b$, $d$ হলে, $4(p^2 + q^2 + r^2) = 3(a^2 + b^2 + d^2)$
 
 সমকোণী ত্রিভুজে $a^2 + b^2 = d^2$, তাই
 $4(p^2 + q^2 + r^2) = 3 × 2d^2 = 6d^2$
 
-∴ $2(p^2 + q^2 + r^2) = 3d^2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N005$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+∴ $2(p^2 + q^2 + r^2) = 3d^2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2016}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N005$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$একটি ত্রিভুজের তিন বাহুর দৈর্ঘ্য যথাক্রমে 2, 3 ও 4 সে.মি.। ত্রিভুজটির মধ্যমাত্রয়ের বর্গের সমষ্টি কত বর্গ সে.মি.?$q$, 
   $q$["$\\frac{29}{4}$", "$\\frac{81}{4}$", "$\\frac{87}{4}$", "$\\frac{89}{4}$"]$q$::jsonb, 2, $q$মধ্যমাত্রয়ের বর্গের সমষ্টি $= \frac{3}{4}(a^2 + b^2 + c^2)$
-$= \frac{3}{4}(4 + 9 + 16) = \frac{3}{4} × 29 = \frac{87}{4}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+$= \frac{3}{4}(4 + 9 + 16) = \frac{3}{4} × 29 = \frac{87}{4}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N006$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-p4510.png)
 
 চিত্রে $∠B = 90°$, $∠D = 45°$, $AC = 10$ সে.মি. এবং $BC = 6$ সে.মি.। $BD$ এর উপর $AC$ এর লম্ব অভিক্ষেপ কোনটি?$q$, 
   $q$["$BD$", "$CD$", "$AB$", "$BC$"]$q$::jsonb, 3, $q$$A$ থেকে $BD$ এর উপর $AB$ লম্ব, তাই $A$ বিন্দুর লম্ব অভিক্ষেপ $B$। $C$ বিন্দুটি $BD$ এর উপরেই আছে।
 
-∴ $AC$ এর লম্ব অভিক্ষেপ $BC$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N007$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+∴ $AC$ এর লম্ব অভিক্ষেপ $BC$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N007$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Pythagoras and its extensions$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-p4510.png)
 
 চিত্রে $∠B = 90°$, $∠D = 45°$, $AC = 10$ সে.মি. এবং $BC = 6$ সে.মি.। $DC$ এর মান কত?$q$, 
@@ -381,35 +381,35 @@ $= \frac{3}{4}(4 + 9 + 16) = \frac{3}{4} × 29 = \frac{87}{4}$ বর্গ স�
 
 সমকোণী $\triangle ABD$ এ $∠D = 45°$, তাই $BD = AB = 8$ সে.মি.
 
-∴ $DC = BD - BC = 8 - 6 = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N008$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+∴ $DC = BD - BC = 8 - 6 = 2$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N008$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Orthogonal projection$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-projcd.png)
 
 চিত্রে $AB$ এর উপর $CD$ এর লম্ব অভিক্ষেপ নিচের কোনটি?$q$, 
   $q$["$AD$", "$BD$", "$AC$", "$BC$"]$q$::jsonb, 1, $q$$CB \perp  AB$, তাই $AB$ এর উপর $C$ বিন্দুর লম্ব অভিক্ষেপ $B$। $D$ বিন্দুটি $AB$ এর উপরেই আছে।
 
-∴ $CD$ এর লম্ব অভিক্ষেপ $BD$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N009$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+∴ $CD$ এর লম্ব অভিক্ষেপ $BD$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Cumilla", "y": 2019}, {"b": "Chattogram", "y": 2017}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N009$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$কোনো ত্রিভুজের নববিন্দু বৃত্তের ব্যাসার্ধ 6 সে.মি. হলে, ত্রিভুজের পরিবৃত্তের ব্যাস কত?$q$, 
   $q$["3 সে.মি.", "6 সে.মি.", "12 সে.মি.", "24 সে.মি."]$q$::jsonb, 3, $q$পরিব্যাসার্ধ $= 2 × 6 = 12$ সে.মি.
 
-∴ পরিবৃত্তের ব্যাস $= 2 × 12 = 24$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N010$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+∴ পরিবৃত্তের ব্যাস $= 2 × 12 = 24$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N010$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$একটি সমবাহু ত্রিভুজের প্রতিটি মধ্যমার দৈর্ঘ্য 5 সে.মি. হলে, প্রতি বাহুর দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["4.33 (প্রায়)", "5.77 (প্রায়)", "6.66 (প্রায়)", "33.33 (প্রায়)"]$q$::jsonb, 1, $q$বাহু $a$ হলে, মধ্যমা $\frac{\sqrt{3}}{2}a = 5$
 
-∴ $a = \frac{10}{\sqrt{3}} = 5.77$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N011$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
+∴ $a = \frac{10}{\sqrt{3}} = 5.77$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N011$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$$\triangle MNO$ এর $MN = MO = NO$, $MD \perp  NO$ এবং $MD = 6$ সে.মি. হলে, $\triangle MNO$ এর পরিবৃত্তের ব্যাসার্ধ কত?$q$, 
   $q$["2 সে.মি.", "$2\\sqrt{3}$ সে.মি.", "4 সে.মি.", "$4\\sqrt{3}$ সে.মি."]$q$::jsonb, 2, $q$সমবাহু ত্রিভুজে $MD$ একটি মধ্যমা এবং ভরকেন্দ্র ও পরিকেন্দ্র একই বিন্দু।
 
-∴ পরিব্যাসার্ধ $= \frac{2}{3} × MD = \frac{2}{3} × 6 = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N012$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
+∴ পরিব্যাসার্ধ $= \frac{2}{3} × MD = \frac{2}{3} × 6 = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N012$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$একটি ত্রিভুজের নববিন্দু বৃত্তের ব্যাসার্ধ 2 সে.মি. হলে, ঐ ত্রিভুজের পরিবৃত্তের ক্ষেত্রফল কত?$q$, 
   $q$["$2π$ বর্গ সে.মি.", "$4π$ বর্গ সে.মি.", "$8π$ বর্গ সে.মি.", "$16π$ বর্গ সে.মি."]$q$::jsonb, 3, $q$পরিব্যাসার্ধ $R = 2 × 2 = 4$ সে.মি.
 
-∴ পরিবৃত্তের ক্ষেত্রফল $= πR^2 = 16π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N013$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 913, $q$mcq$q$, 
+∴ পরিবৃত্তের ক্ষেত্রফল $= πR^2 = 16π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All Boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N013$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 913, $q$mcq$q$, 
   $q$বৃত্তের ক্ষেত্রে—
 
 i. পরিধি ও ব্যাসের অনুপাত ধ্রুবসংখ্যা
@@ -421,15 +421,15 @@ iii. বৃত্তের কোনো চাপ দ্বারা উৎপ�
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$(i) সঠিক: পরিধি ও ব্যাসের অনুপাত সব সময় $π$।
 (ii) সঠিক নয়: নববিন্দু বৃত্তের ব্যাসার্ধ পরিব্যাসার্ধের অর্ধেক।
-(iii) সঠিক: $s = rθ$, তাই নির্দিষ্ট বৃত্তে $θ$ চাপ $s$ এর সমানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N014$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027"]$q$::jsonb, 914, $q$mcq$q$, 
+(iii) সঠিক: $s = rθ$, তাই নির্দিষ্ট বৃত্তে $θ$ চাপ $s$ এর সমানুপাতিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N014$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Medians and Apollonius' theorem$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 914, $q$mcq$q$, 
   $q$সমবাহু $\triangle ABC$ এর এক বাহুর দৈর্ঘ্য $a$ সে.মি., পরিব্যাসার্ধ 3 সে.মি. এবং $D$, $BC$ এর মধ্যবিন্দু।
 
 $AD$ এর মান $a$ এর মাধ্যমে কোনটি?$q$, 
   $q$["$\\sqrt{3}a$", "$3\\sqrt{3}a$", "$\\frac{\\sqrt{3}}{2}a$", "$\\frac{\\sqrt{3}}{4}a$"]$q$::jsonb, 2, $q$সমবাহু ত্রিভুজে $AD \perp  BC$ এবং $BD = \frac{a}{2}$
 
-$AD = \sqrt{AB^2 - BD^2} = \sqrt{a^2 - \frac{a^2}{4}} = \frac{\sqrt{3}}{2}a$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N015$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 915, $q$mcq$q$, 
+$AD = \sqrt{AB^2 - BD^2} = \sqrt{a^2 - \frac{a^2}{4}} = \frac{\sqrt{3}}{2}a$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N015$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 915, $q$mcq$q$, 
   $q$সমবাহু $\triangle ABC$ এর এক বাহুর দৈর্ঘ্য $a$ সে.মি., পরিব্যাসার্ধ 3 সে.মি. এবং $D$, $BC$ এর মধ্যবিন্দু।
 
 $a$ এর মান কত?$q$, 
@@ -437,12 +437,12 @@ $a$ এর মান কত?$q$,
 
 $\frac{a}{\sqrt{3}} = 3$
 
-∴ $a = 3\sqrt{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-03-MCQ-N016$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027"]$q$::jsonb, 916, $q$mcq$q$, 
+∴ $a = 3\sqrt{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ, ঢাকা", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-03-MCQ-N016$q$, 'SSC', 'Higher Math', 3, $q$জ্যামিতি$q$, $q$Circumcircle and nine-point circle$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 916, $q$mcq$q$, 
   $q$নববিন্দু বৃত্তের ব্যাসার্ধ 4 সে.মি. হলে, ত্রিভুজের পরিবৃত্তের ব্যাসার্ধ কত সে.মি.?$q$, 
   $q$["2", "4", "8", "16"]$q$::jsonb, 2, $q$পরিব্যাসার্ধ নববিন্দু বৃত্তের ব্যাসার্ধের দ্বিগুণ।
 
-∴ $R = 2 × 4 = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+∴ $R = 2 × 4 = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
