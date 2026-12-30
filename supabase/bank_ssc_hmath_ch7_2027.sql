@@ -53,7 +53,7 @@ $\frac{1}{2}, \frac{2}{2^2}, \frac{3}{2^3}, \frac{4}{2^4}, \cdots$
 $r = \frac{1}{4} ÷ \left(-\frac{1}{2}\right) = -\frac{1}{2}$
 
 ∴ $n$-তম পদ $= ar^{n - 1} = \left(-\frac{1}{2}\right)\left(-\frac{1}{2}\right)^{n - 1} = \left(-\frac{1}{2}\right)^n$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barisal", "y": 2026}]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-07-SQ-N006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1906, $q$short$q$, 
+($q$SSC-HM-07-SQ-N006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1906, $q$short$q$, 
   $q$$p + pq + pq^2 + \cdots$ ধারাটির ৭ম পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এটি একটি গুণোত্তর ধারা, যার প্রথম পদ, $a = p$ এবং সাধারণ অনুপাত, $r = \frac{pq}{p} = q$
 
@@ -81,7 +81,7 @@ $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 
 ∴ $S_∞ = \frac{a}{1 - r} = \frac{\frac{1}{5}}{1 - \frac{1}{5}} = \frac{1}{5} × \frac{5}{4} = \frac{1}{4}$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-SQ-N010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1910, $q$short$q$, 
+($q$SSC-HM-07-SQ-N010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Terms of a geometric series$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1910, $q$short$q$, 
   $q$কোনো অসীম গুণোত্তর ধারার প্রথম পদ $2$ এবং সাধারণ অনুপাত $\frac{1}{2}$ হলে, ধারাটি নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$এখানে, $a = 2$ এবং $r = \frac{1}{2}$
 
@@ -97,7 +97,7 @@ $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 $|r| < 1$, তাই অসীমতক সমষ্টি আছে।
 
 ∴ $S_∞ = \frac{a}{1 - r} = \frac{5}{1 - \frac{1}{\sqrt{5}}} = 5 × \frac{\sqrt{5}}{\sqrt{5} - 1} = \frac{5\sqrt{5}}{\sqrt{5} - 1}$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-SQ-N012$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1912, $q$short$q$, 
+($q$SSC-HM-07-SQ-N012$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1912, $q$short$q$, 
   $q$$1 + \frac{1}{3} + \frac{1}{9} + \frac{1}{27} + \cdots$ ধারাটির অসীমতক সমষ্টি (যদি থাকে) নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধারাটির প্রথম পদ, $a = 1$ এবং সাধারণ অনুপাত, $r = \frac{1}{3}$
 
@@ -265,34 +265,34 @@ $S = (3x + 5)^{-1} + (3x + 5)^{-2} + (3x + 5)^{-3} + \cdots$ একটি অস
 ($q$SSC-HM-07-MCQ-N001$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$কোনো অনুক্রমের $n$-তম পদ $\frac{-1 - (-1)^{3n}}{2}$ হলে, এর ৭ম পদ কত?$q$, 
   $q$["$-1$", "$0$", "$1$", "$2$"]$q$::jsonb, 1, $q$৭ম পদ $= \frac{-1 - (-1)^{21}}{2} = \frac{-1 + 1}{2} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N002$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-N002$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$কোনো অনুক্রমের $n$-তম পদ $U_n = \frac{1 - (-1)^{5n}}{2}$ হলে, এর ১০ম পদ কত?$q$, 
-  $q$["$5$", "$2$", "$1$", "$0$"]$q$::jsonb, 3, $q$১০ম পদ $= \frac{1 - (-1)^{50}}{2} = \frac{1 - 1}{2} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+  $q$["$5$", "$2$", "$1$", "$0$"]$q$::jsonb, 3, $q$১০ম পদ $= \frac{1 - (-1)^{50}}{2} = \frac{1 - 1}{2} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-07-MCQ-N003$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$U_n = \frac{1 - (-1)^n}{2}$ অনুক্রমটির প্রথম ২০টি পদের সমষ্টি কত?$q$, 
   $q$["$0$", "$1$", "$10$", "$20$"]$q$::jsonb, 2, $q$$n$ বিজোড় হলে $U_n = 1$ এবং $n$ জোড় হলে $U_n = 0$
 
 প্রথম ২০টি পদের মধ্যে ১০টি বিজোড়তম পদ আছে।
 
-∴ সমষ্টি $= 10 × 1 = 10$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+∴ সমষ্টি $= 10 × 1 = 10$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-07-MCQ-N004$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$কোনো অনুক্রমের $n$-তম পদ $\frac{2 - (-1)^{3n}}{3}$ হলে, এর ১৫-তম পদ কোনটি?$q$, 
-  $q$["$\\frac{1}{3}$", "$1$", "$15$", "$\\frac{47}{3}$"]$q$::jsonb, 1, $q$১৫-তম পদ $= \frac{2 - (-1)^{45}}{3} = \frac{2 + 1}{3} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N005$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+  $q$["$\\frac{1}{3}$", "$1$", "$15$", "$\\frac{47}{3}$"]$q$::jsonb, 1, $q$১৫-তম পদ $= \frac{2 - (-1)^{45}}{3} = \frac{2 + 1}{3} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-07-MCQ-N005$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$1, \frac{2}{3}, \frac{3}{5}, \frac{4}{7}, \cdots$ অনুক্রমটির সাধারণ পদ কোনটি?$q$, 
   $q$["$\\frac{n}{2n - 1}$", "$\\frac{1}{2n - 1}$", "$\\frac{n + 1}{2n + 1}$", "$\\frac{n - 1}{2n + 1}$"]$q$::jsonb, 0, $q$প্রথম পদ $1 = \frac{1}{1}$
 
 লব: $1, 2, 3, 4, \cdots$, অর্থাৎ $n$
 হর: $1, 3, 5, 7, \cdots$, অর্থাৎ $2n - 1$
 
-∴ সাধারণ পদ $= \frac{n}{2n - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+∴ সাধারণ পদ $= \frac{n}{2n - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-07-MCQ-N006$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sequences and their terms$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$$\{1 - (-1)^n\}$ অনুক্রমটির প্রথম ৫০টি পদের সমষ্টি কত?$q$, 
   $q$["$100$", "$50$", "$2$", "$0$"]$q$::jsonb, 1, $q$$n$ বিজোড় হলে পদটি $2$ এবং $n$ জোড় হলে পদটি $0$
 
 প্রথম ৫০টি পদের মধ্যে ২৫টি বিজোড়তম পদ আছে।
 
-∴ সমষ্টি $= 25 × 2 = 50$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ সমষ্টি $= 25 × 2 = 50$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-07-MCQ-N007$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$5 - 5 + 5 - 5 + \cdots$ ধারাটির প্রথম $4n^2$ $(n ∈ \mathbb{N})$ সংখ্যক পদের সমষ্টি কত?$q$, 
   $q$["$5$", "$-5$", "$0$", "$20$"]$q$::jsonb, 2, $q$$4n^2$ সব সময় জোড় সংখ্যা।
@@ -311,19 +311,19 @@ iii. ২০-তম পদ $3^{19} - 1$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. $r = \frac{3}{1} = 3$, সঠিক
 ii. $S_{10} = \frac{1(3^{10} - 1)}{3 - 1} = \frac{1}{2}(3^{10} - 1)$, সঠিক
 iii. ২০-তম পদ $= ar^{19} = 3^{19}$, তাই সঠিক নয়$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N009$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+($q$SSC-HM-07-MCQ-N009$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$একটি অসীম গুণোত্তর ধারার প্রথম পদ $\frac{1}{2}$ এবং অসীমতক সমষ্টি $\frac{3}{4}$ হলে, ধারাটির সাধারণ অনুপাত কত?$q$, 
   $q$["$-\\frac{1}{3}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{5}{3}$"]$q$::jsonb, 1, $q$$\frac{3}{4} = \frac{\frac{1}{2}}{1 - r}$
 বা, $1 - r = \frac{1}{2} × \frac{4}{3} = \frac{2}{3}$
 
-∴ $r = 1 - \frac{2}{3} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-07-MCQ-N010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+∴ $r = 1 - \frac{2}{3} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-07-MCQ-N010$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum of special series$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$$-7 + 7 - 7 + 7 - \cdots$ ধারাটির প্রথম $(2n + 1)$ সংখ্যক পদের সমষ্টি কত?$q$, 
   $q$["$7$", "$1$", "$0$", "$-7$"]$q$::jsonb, 3, $q$$2n + 1$ বিজোড় সংখ্যা।
 
 প্রথম $2n$টি পদের সমষ্টি $0$, এবং পরের পদটি $-7$
 
-∴ সমষ্টি $= -7$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ সমষ্টি $= -7$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-07-MCQ-N011$q$, 'SSC', 'Higher Math', 7, $q$অসীম ধারা$q$, $q$Sum to infinity$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$$\frac{1}{4x - 1} + \frac{1}{(4x - 1)^2} + \frac{1}{(4x - 1)^3} + \cdots$ একটি অসীম গুণোত্তর ধারা। $x = 1$ হলে, ধারাটির অসীমতক সমষ্টি কত?$q$, 
   $q$["$\\frac{3}{2}$", "$\\frac{1}{2}$", "$\\frac{13}{27}$", "$\\frac{1}{4}$"]$q$::jsonb, 1, $q$$x = 1$ হলে, $4x - 1 = 3$
