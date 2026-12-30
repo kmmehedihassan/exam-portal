@@ -437,7 +437,7 @@ iii. $S^{-1} = \{(3, 2), (1, 4), (0, 5), (3, 6)\}$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. দ্বিতীয় উপাদানগুলো $3, 1, 0, 3$, তাই রেঞ্জ $\{3, 1, 0\}$। সঠিক।
 ii. $2$ ও $6$ দুটিরই প্রতিবিম্ব $3$, তাই এক-এক নয়। সঠিক নয়।
 iii. প্রতিটি ক্রমজোড় উল্টে লিখলে $S^{-1}$ পাওয়া যায়। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T066$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T066$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$$y = x^2 - 4x - 1$ ফাংশনের লেখচিত্রটি
 
 i. একটি পরাবৃত্ত
@@ -449,7 +449,7 @@ iii. এর মান একটি বিন্দুতে ক্ষুদ্�
 
 i. দ্বিঘাত ফাংশনের লেখ পরাবৃত্ত। সঠিক।
 ii. লেখটি $x = 2$ রেখার সাপেক্ষে প্রতিসম, $x$ অক্ষের সাপেক্ষে নয়। সঠিক নয়।
-iii. $(2, -5)$ বিন্দুতে $y$ এর মান ক্ষুদ্রতম। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+iii. $(2, -5)$ বিন্দুতে $y$ এর মান ক্ষুদ্রতম। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-01-MCQ-T067$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$One-one, onto and inverse functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 67, $q$mcq$q$, 
   $q$$f(x) = x^2$ হলে
 

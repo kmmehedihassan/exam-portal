@@ -38,7 +38,7 @@ iii. অমূলদ
   $q$["বাস্তব, অসমান ও মূলদ", "বাস্তব, অসমান ও অমূলদ", "বাস্তব ও সমান", "অবাস্তব"]$q$::jsonb, 3, $q$নিশ্চায়ক $= 1^2 - 4 × 1 × 1 = -3 < 0$
 
 নিশ্চায়ক ঋণাত্মক হলে মূল অবাস্তব।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T005$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 5, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T005$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$$\sqrt{2x + 9} - \sqrt{x - 4} = \sqrt{x + 1}$ এর মূল কোনটি?$q$, 
   $q$["$-8$", "$-5$", "$5$", "$8$"]$q$::jsonb, 3, $q$$\sqrt{x - 4}$ বাস্তব হতে $x ≥ 4$, তাই $-8$ ও $-5$ বাদ।
 
@@ -74,7 +74,7 @@ $= -3 ± 2\sqrt{3}$
   $q$["$3$", "$5$", "$8$", "$9$"]$q$::jsonb, 3, $q$$x^2 - 13x + 40 = 0$ আকারে লিখলে $a = 1$, $b = -13$, $c = 40$
 
 নিশ্চায়ক $= 169 - 160 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T011$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T011$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$$x^y = y^2$, $y^{2y} = x^4$ (যেখানে $x ≠ 1$) এর সমাধান কত?$q$, 
   $q$["$(2, 2)$", "$\\left(2, \\frac{1}{2}\\right)$", "$\\left(-2, \\frac{1}{2}\\right)$", "$(-2, -2)$"]$q$::jsonb, 0, $q$প্রথম সমীকরণের বর্গ: $x^{2y} = y^4$
 
@@ -97,18 +97,18 @@ iii. বাস্তব ও অসমান
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$নিশ্চায়ক $= 9^2 - 4 × (-2) × 3 = 81 + 24 = 105$
 
 ধনাত্মক কিন্তু পূর্ণবর্গ নয়, তাই মূল বাস্তব, অসমান ও অমূলদ। i ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T014$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T014$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$$6x - x^2 - 8 = 0$ সমীকরণের নিশ্চায়ক কোনটি?$q$, 
   $q$["$2$", "$4$", "$68$", "$193$"]$q$::jsonb, 1, $q$সমীকরণটি সাজিয়ে লিখলে, $x^2 - 6x + 8 = 0$
 এখানে $a = 1$, $b = -6$, $c = 8$
 
 নিশ্চায়ক $= b^2 - 4ac = (-6)^2 - 4 × 1 × 8 = 36 - 32 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2019}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T015$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T015$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$$x^2 - 1 = 0$ সমীকরণটির নিশ্চায়ক কত?$q$, 
   $q$["$4$", "$2$", "$1$", "$0$"]$q$::jsonb, 0, $q$এখানে $a = 1$, $b = 0$, $c = -1$
 
 নিশ্চায়ক $= b^2 - 4ac = 0 - 4 × 1 × (-1) = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T016$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 16, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T016$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$$2 + 5x - 4x^2 = 0$ সমীকরণের মূলগুলোর প্রকৃতি কেমন?$q$, 
   $q$["মূলদ", "অমূলদ", "সমান", "জটিল"]$q$::jsonb, 1, $q$সমীকরণটি সাজিয়ে লিখলে, $4x^2 - 5x - 2 = 0$
 
@@ -122,7 +122,7 @@ $57 > 0$ কিন্তু পূর্ণবর্গ নয়, তাই ম
 $25 - 16b = 89$
 বা, $-16b = 64$
 ∴ $b = -4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T018$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T018$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$$ax^2 + bx + c = 0$ সমীকরণে $a, b, c$ মূলদ। $b^2 - 4ac$ ধনাত্মক কিন্তু পূর্ণবর্গ না হলে মূলগুলো কেমন হবে?$q$, 
   $q$["বাস্তব ও মূলদ", "বাস্তব ও অমূলদ", "বাস্তব ও সমান", "কাল্পনিক"]$q$::jsonb, 1, $q$মূল $x = \frac{-b ± \sqrt{b^2 - 4ac}}{2a}$
 
@@ -137,24 +137,24 @@ $ax^2 + bx + c = 0$
 এটি দ্বিঘাত সমীকরণের আদর্শ রূপ।
 
 ∴ $x = \frac{-b ± \sqrt{b^2 - 4ac}}{2a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T020$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T020$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$$ax^2 - 6x + 9 = 0$ সমীকরণটির মূলদ্বয় সমান হলে, $a$ এর মান কত?$q$, 
   $q$["$-1$", "$1$", "$2$", "$4$"]$q$::jsonb, 1, $q$মূলদ্বয় সমান হলে নিশ্চায়ক শূন্য হয়।
 
 $(-6)^2 - 4 × a × 9 = 0$
 বা, $36 - 36a = 0$
-∴ $a = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T021$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
+∴ $a = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Jashore", "y": 2024}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-05-MCQ-T021$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$$x^2 - 5x + 6 = 0$ সমীকরণের মূলগুলোর প্রকৃতি কোনটি?$q$, 
   $q$["বাস্তব ও অমূলদ", "বাস্তব ও মূলদ", "বাস্তব ও সমান", "অবাস্তব"]$q$::jsonb, 1, $q$নিশ্চায়ক $= (-5)^2 - 4 × 1 × 6 = 25 - 24 = 1$
 
-$1 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা, তাই মূল দুটি বাস্তব, অসমান ও মূলদ। মূল দুটি $2$ ও $3$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T022$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Solving quadratic equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+$1 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা, তাই মূল দুটি বাস্তব, অসমান ও মূলদ। মূল দুটি $2$ ও $3$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-05-MCQ-T022$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Solving quadratic equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$$x^2 - 3x - 2 = 0$ সমীকরণের একটি মূল কোনটি?$q$, 
   $q$["$\\frac{3 - \\sqrt{17}}{2}$", "$\\frac{-3 - \\sqrt{17}}{2}$", "$1$", "$2$"]$q$::jsonb, 0, $q$$x = \frac{-(-3) ± \sqrt{(-3)^2 - 4 × 1 × (-2)}}{2 × 1} = \frac{3 ± \sqrt{17}}{2}$
 
 ∴ একটি মূল $\frac{3 - \sqrt{17}}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T023$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T023$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$$\sqrt{x - 4} = \sqrt{x + 12} - 2$ সমীকরণটির মূল কত?$q$, 
   $q$["$5$", "$7$", "$13$", "$15$"]$q$::jsonb, 2, $q$$\sqrt{x - 4} + 2 = \sqrt{x + 12}$
 
@@ -165,7 +165,7 @@ $1 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা, ত�
 ∴ $x = 13$
 
 যাচাই: $\sqrt{9} = 3$ এবং $\sqrt{25} - 2 = 3$, দুই পক্ষ সমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T024$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T024$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$$\sqrt{2x - 5} + 3 = 2$ সমীকরণের সমাধান সেট কোনটি?$q$, 
   $q$["$\\varnothing $", "$\\{3\\}$", "$\\{-3\\}$", "$\\{-3, 3\\}$"]$q$::jsonb, 0, $q$$\sqrt{2x - 5} = 2 - 3 = -1$
 
@@ -174,43 +174,43 @@ $1 > 0$ এবং এটি পূর্ণবর্গ সংখ্যা, ত�
 ∴ সমাধান সেট $\varnothing $
 
 $x = 3$ বসালে বামপক্ষ $1 + 3 = 4$ হয়, $2$ নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T025$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T025$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$$2^{ax - 1} = 2b^{ax - 2}$ এর সমাধান কোনটি? ($a ≠ 0$, $b > 0$, $b ≠ 2$)$q$, 
   $q$["$\\frac{a}{2}$", "$a$", "$-\\frac{a}{2}$", "$\\frac{2}{a}$"]$q$::jsonb, 3, $q$উভয়পক্ষকে $2$ দ্বারা ভাগ করে, $2^{ax - 2} = b^{ax - 2}$
 বা, $\left(\frac{2}{b}\right)^{ax - 2} = 1 = \left(\frac{2}{b}\right)^0$
 বা, $ax - 2 = 0$
-∴ $x = \frac{2}{a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T026$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
+∴ $x = \frac{2}{a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-05-MCQ-T026$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$$4^{x + 7} = 2^{x + 2}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$-12$", "$-7$", "$7$", "$14$"]$q$::jsonb, 0, $q$$4^{x + 7} = 2^{x + 2}$
 বা, $2^{2x + 14} = 2^{x + 2}$
 বা, $2x + 14 = x + 2$
 ∴ $x = -12$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T027$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T027$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$$9^{2x + 2} = 25^{x + 1}$ এর সমাধান নিচের কোনটি?$q$, 
   $q$["$-3$", "$-2$", "$-1$", "$2$"]$q$::jsonb, 2, $q$$9^{2(x + 1)} = 25^{x + 1}$
 বা, $81^{x + 1} = 25^{x + 1}$
 বা, $\left(\frac{81}{25}\right)^{x + 1} = 1$
 বা, $x + 1 = 0$
 ∴ $x = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T028$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T028$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$$3^{2x + 5} = 3 · 5^{2x + 4}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$-2$", "$-\\frac{3}{2}$", "$\\frac{3}{2}$", "$2$"]$q$::jsonb, 0, $q$উভয়পক্ষকে $3$ দ্বারা ভাগ করে, $3^{2x + 4} = 5^{2x + 4}$
 বা, $\left(\frac{3}{5}\right)^{2x + 4} = 1$
 বা, $2x + 4 = 0$
 ∴ $x = -2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T029$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T029$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$$\sqrt[3]{a^5} = 2\sqrt[6]{a^7}$ $(a > 0)$ হলে, $a$ এর মান কত?$q$, 
   $q$["$1$", "$\\sqrt{2}$", "$2$", "$4$"]$q$::jsonb, 3, $q$$a^{\frac{5}{3}} = 2a^{\frac{7}{6}}$
 বা, $a^{\frac{5}{3} - \frac{7}{6}} = 2$
 বা, $a^{\frac{1}{2}} = 2$
 ∴ $a = 2^2 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T030$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T030$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$$3^{3x} = 9^{x + 1}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$4$", "$2$", "$1$", "$0$"]$q$::jsonb, 1, $q$$3^{3x} = 3^{2(x + 1)}$
 বা, $3x = 2x + 2$
 ∴ $x = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T031$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T031$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$যদি $(16)^{\frac{1}{p}} = (64)^{\frac{1}{q}}$ হয়, তবে $\frac{p}{q}$ এর মান কত হবে?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{8}{3}$"]$q$::jsonb, 1, $q$$16 = 2^4$ এবং $64 = 2^6$
 
@@ -218,7 +218,7 @@ $2^{\frac{4}{p}} = 2^{\frac{6}{q}}$
 বা, $\frac{4}{p} = \frac{6}{q}$
 বা, $\frac{p}{q} = \frac{4}{6}$
 ∴ $\frac{p}{q} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T032$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T032$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Equations with square roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$$\sqrt{(x - 1)(x - 2)} + \sqrt{(x - 3)(x - 4)} = \sqrt{2}$ সমীকরণের সমাধান কোনটি?$q$, 
   $q$["$x = 0, 2$", "$x = 0, 3$", "$x = 2, 3$", "$x = 3, 5$"]$q$::jsonb, 2, $q$$x = 2$ বসিয়ে, বামপক্ষ $= \sqrt{0} + \sqrt{(-1)(-2)} = \sqrt{2}$
 $x = 3$ বসিয়ে, বামপক্ষ $= \sqrt{2 × 1} + \sqrt{0} = \sqrt{2}$
@@ -226,7 +226,7 @@ $x = 3$ বসিয়ে, বামপক্ষ $= \sqrt{2 × 1} + \sqrt{0} = 
 
 $x = 0$ বসালে বামপক্ষ $= \sqrt{2} + \sqrt{12}$, যা $\sqrt{2}$ নয়।
 
-∴ সমাধান $x = 2, 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ, কুমিল্লা"]$q$::jsonb),
+∴ সমাধান $x = 2, 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ, কুমিল্লা", "ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ", "বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়, বরিশাল"]$q$::jsonb),
 ($q$SSC-HM-05-MCQ-T033$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$যদি $(x^x)^{\sqrt{x}} = (x\sqrt{x})^x$ হয়, তাহলে $\sqrt{x}$ এর মান কত? ($x > 0$, $x ≠ 1$)$q$, 
   $q$["$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{9}{4}$", "$\\frac{4}{9}$"]$q$::jsonb, 1, $q$$x\sqrt{x} = x^{\frac{3}{2}}$, তাই
@@ -249,7 +249,7 @@ $x = 6$ বসালে, বামপক্ষ $= \sqrt{57} - \sqrt{27} ≈ 2.35
 $x = \frac{-q ± \sqrt{q^2 - 4}}{2 × \frac{1}{p}}$
 $= \frac{p}{2}\left(-q ± \sqrt{q^2 - 4}\right)$
 $= -\frac{pq}{2} ± \frac{p}{2}\sqrt{q^2 - 4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T036$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T036$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$দুইটি ধনাত্মক সংখ্যার বর্গের সমষ্টি $170$ এবং সংখ্যা দুইটির গুণফল $77$ হলে, ঐ সংখ্যা দুইটির বর্গের অন্তর কত?$q$, 
   $q$["$18$", "$51$", "$72$", "$85$"]$q$::jsonb, 2, $q$ধরি, সংখ্যা দুটি $x$ ও $y$, $x > y$
 
@@ -257,7 +257,7 @@ $(x + y)^2 = 170 + 2 × 77 = 324$, তাই $x + y = 18$
 $(x - y)^2 = 170 - 2 × 77 = 16$, তাই $x - y = 4$
 
 ∴ $x^2 - y^2 = (x + y)(x - y) = 18 × 4 = 72$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T037$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T037$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$দুইটি ধনাত্মক সংখ্যার বর্গের সমষ্টি $90$ এবং গুণফল $27$ হলে, সংখ্যা দুইটি কী কী?$q$, 
   $q$["$9, 3$", "$9, 6$", "$6, 3$", "$12, 6$"]$q$::jsonb, 0, $q$ধরি, সংখ্যা দুটি $x$ ও $y$, $x > y$
 
@@ -266,7 +266,7 @@ $(x - y)^2 = 90 - 54 = 36$, তাই $x - y = 6$
 
 যোগ করে, $2x = 18$, তাই $x = 9$ এবং $y = 3$
 
-∴ সংখ্যা দুটি $9$ ও $3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ সংখ্যা দুটি $9$ ও $3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}, {"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-05-MCQ-T038$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$2^x = 8^y$ হলে, $x : y$ এর মান নিচের কোনটি?$q$, 
   $q$["$1 : 3$", "$1 : 2$", "$2 : 1$", "$3 : 1$"]$q$::jsonb, 3, $q$$2^x = (2^3)^y = 2^{3y}$
@@ -274,7 +274,7 @@ $(x - y)^2 = 90 - 54 = 36$, তাই $x - y = 6$
 বা, $\frac{x}{y} = \frac{3}{1}$
 
 ∴ $x : y = 3 : 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T039$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T039$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$$y^x = 9$, $y^2 = 3^x$ সমীকরণ জোটের একটি সমাধান $(x, y)$ কোনটি?$q$, 
   $q$["$(-3, -3)$", "$\\left(2, \\frac{1}{3}\\right)$", "$\\left(-2, \\frac{1}{3}\\right)$", "$(-2, 3)$"]$q$::jsonb, 2, $q$$y^2 = 3^x$ এর উভয়পক্ষের ঘাত $x$ এ উন্নীত করে,
 $(y^x)^2 = 3^{x^2}$
@@ -303,7 +303,7 @@ $y = 2 × 2 = 4$
 $12^{2x} = 12^{3y}$
 বা, $2x = 3y$
 ∴ $\frac{x}{y} = \frac{3}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T042$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T042$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Systems of equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$$3^x · 2^y = 72$, $3^{2x} · 2^y = 648$ সমীকরণ জোটের সমাধান $(x, y)$ কোনটি?$q$, 
   $q$["$(2, 3)$", "$(2, 2)$", "$(±2, ±3)$", "$(3, 2)$"]$q$::jsonb, 0, $q$দ্বিতীয় সমীকরণকে প্রথমটি দ্বারা ভাগ করে,
 $3^x = \frac{648}{72} = 9 = 3^2$, তাই $x = 2$
@@ -311,12 +311,12 @@ $3^x = \frac{648}{72} = 9 = 3^2$, তাই $x = 2$
 প্রথম সমীকরণে বসিয়ে, $9 · 2^y = 72$
 বা, $2^y = 8 = 2^3$, তাই $y = 3$
 
-∴ $(x, y) = (2, 3)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয়, দিনাজপুর"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T043$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Graphs of equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 43, $q$mcq$q$, 
+∴ $(x, y) = (2, 3)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয়, দিনাজপুর"]$q$::jsonb),
+($q$SSC-HM-05-MCQ-T043$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Graphs of equations$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$$y = x^2 + 4x + 1$ ফাংশনের লেখচিত্র কীরূপ?$q$, 
   $q$["বৃত্ত", "পরাবৃত্ত", "উপবৃত্ত", "অধিবৃত্ত"]$q$::jsonb, 1, $q$$y = ax^2 + bx + c$ $(a ≠ 0)$ আকারের ফাংশনের লেখচিত্র সব সময় একটি পরাবৃত্ত।
 
-$x^2 + 4x + 1 = (x + 2)^2 - 3$, তাই পরাবৃত্তটির শীর্ষ $(-2, -3)$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+$x^2 + 4x + 1 = (x + 2)^2 - 3$, তাই পরাবৃত্তটির শীর্ষ $(-2, -3)$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-05-MCQ-T044$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Graphs of equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$$y = x^2 - 4x + 4$ এর লেখচিত্র $x$-অক্ষের সাথে কয়টি বিন্দুতে মিলিত হয়?$q$, 
   $q$["$0$", "$1$", "$2$", "অসংখ্য"]$q$::jsonb, 1, $q$$x^2 - 4x + 4 = 0$ এর নিশ্চায়ক $= (-4)^2 - 4 × 1 × 4 = 0$
@@ -325,7 +325,7 @@ $x^2 + 4x + 1 = (x + 2)^2 - 3$, তাই পরাবৃত্তটির শ�
 ![চিত্র](samples/hm/g-para22.png)
 
 লেখচিত্রটি $x$-অক্ষকে শুধু $(2, 0)$ বিন্দুতে স্পর্শ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরগুনা সরকারি বালিকা উচ্চ বিদ্যালয়, বরগুনা"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T045$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T045$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Exponential equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$$3^{3x - 2} = b$ সমীকরণে
 
 i. $b = 1$ হলে, $x = \frac{2}{3}$
@@ -338,7 +338,7 @@ iii. $b = 3$ হলে, $x = 1$
 ii. $x = 0$ হলে, $b = 3^{-2} = \frac{1}{9}$, যা $-\frac{1}{9}$ নয়। ভুল।
 
 iii. $3^{3x - 2} = 3^1$ হলে, $3x - 2 = 1$, তাই $x = 1$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T046$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Solving quadratic equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T046$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Solving quadratic equations$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$$x^2 - 5x + 6 = 0$ সমীকরণের সমাধান সেট কোনটি?$q$, 
   $q$["$\\{2, 3\\}$", "$(-∞, ∞)$", "$(2, 3)$ ব্যবধি", "$\\{-2, -3\\}$"]$q$::jsonb, 0, $q$$x^2 - 5x + 6 = 0$
 বা, $(x - 2)(x - 3) = 0$
@@ -356,7 +356,7 @@ iii. $x^2 + 6x + 5 = 0$ সমীকরণের মূলদ্বয় $-2, -
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i ও ii সূচক সমীকরণের সংজ্ঞা ও মূল নিয়ম, দুটিই সঠিক।
 
 iii. $x^2 + 6x + 5 = (x + 5)(x + 1) = 0$ হলে, $x = -5$ অথবা $x = -1$। তাই iii ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T048$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T048$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$$8x + 2 - 5x^2 = 0$ সমীকরণের
 
 i. নিশ্চায়কের মান $104$
@@ -370,24 +370,24 @@ iii. লেখচিত্রটি $x$-অক্ষকে ছেদ করে
 
 $104 > 0$ কিন্তু পূর্ণবর্গ নয়, তাই মূল দুটি বাস্তব, অসমান ও অমূলদ। বাস্তব মূল দুটি আলাদা হওয়ায় $y = 8x + 2 - 5x^2$ এর লেখচিত্র $x$-অক্ষকে দুই বিন্দুতে ছেদ করে।
 
-∴ i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T049$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 49, $q$mcq$q$, 
+∴ i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-05-MCQ-T049$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$$Px^2 - 18x + 18 = 0$ একটি দ্বিঘাত সমীকরণ। এর নিশ্চায়ক শূন্য হলে, $P$ এর মান কত?$q$, 
   $q$["$\\frac{9}{2}$", "$\\frac{2}{9}$", "$-\\frac{2}{9}$", "$-\\frac{9}{2}$"]$q$::jsonb, 0, $q$$(-18)^2 - 4 × P × 18 = 0$
 বা, $72P = 324$
 ∴ $P = \frac{324}{72} = \frac{9}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T050$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 50, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T050$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$$Px^2 - 18x + 18 = 0$ একটি দ্বিঘাত সমীকরণ। $P = \frac{1}{9}$ হলে, সমীকরণটির মূলদ্বয়ের প্রকৃতি কীরূপ?$q$, 
   $q$["মূলদ ও সমান", "মূলদ ও অসমান", "অমূলদ ও সমান", "অমূলদ ও অসমান"]$q$::jsonb, 3, $q$নিশ্চায়ক $= (-18)^2 - 4 × \frac{1}{9} × 18 = 324 - 8 = 316$
 
 $316 > 0$ কিন্তু পূর্ণবর্গ নয়।
 
 ∴ মূল দুটি বাস্তব, অমূলদ ও অসমান।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-05-MCQ-T051$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 51, $q$mcq$q$, 
+($q$SSC-HM-05-MCQ-T051$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Discriminant and nature of roots$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$$f(x) = ax^2 + bx + c$, $x$ এর একটি ফাংশন। $f(x) = 0$ সমীকরণটির মূলদ্বয় সমান হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$b^2 - 4ac ≥ 0$", "$b^2 - 4ac ≤ 0$", "$b^2 - 4ac > 0$", "$b^2 - 4ac = 0$"]$q$::jsonb, 3, $q$মূল দুটি $\frac{-b + \sqrt{b^2 - 4ac}}{2a}$ ও $\frac{-b - \sqrt{b^2 - 4ac}}{2a}$
 
-এ দুটি সমান হবে শুধু তখনই, যখন $\sqrt{b^2 - 4ac} = 0$, অর্থাৎ $b^2 - 4ac = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+এ দুটি সমান হবে শুধু তখনই, যখন $\sqrt{b^2 - 4ac} = 0$, অর্থাৎ $b^2 - 4ac = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-05-MCQ-T052$q$, 'SSC', 'Higher Math', 5, $q$সমীকরণ$q$, $q$Graphs of equations$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$$f(x) = ax^2 + bx + c$ ফাংশনে $a = 4$, $b = -4$ এবং $c = 1$ হলে, ফাংশনটির লেখচিত্র কোনটি?$q$, 
   $q$["চিত্র-১", "চিত্র-২", "চিত্র-৩", "চিত্র-৪"]$q$::jsonb, 0, $q$$f(x) = 4x^2 - 4x + 1 = (2x - 1)^2$

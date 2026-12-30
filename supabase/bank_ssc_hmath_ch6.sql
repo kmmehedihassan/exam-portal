@@ -15,12 +15,12 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
 বা, $7 - 3 ≤ 5x - 3x$
 বা, $4 ≤ 2x$
 বা, $x ≥ 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T002$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 2, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T002$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$$a(x + b) < c$ এবং $a > 0$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$x > \\frac{c}{a} + b$", "$x < \\frac{c}{a} - b$", "$x < \\frac{c}{a} + b$", "$x > \\frac{c}{a} - b$"]$q$::jsonb, 1, $q$$a$ ধনাত্মক, তাই $a$ দিয়ে ভাগ করলে চিহ্ন বদলায় না।
 
 $x + b < \frac{c}{a}$
-বা, $x < \frac{c}{a} - b$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Chattogram", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+বা, $x < \frac{c}{a} - b$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Chattogram", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T003$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$$-2(x - 3) < 4$ হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$x > 1$", "$x > -2$", "$x < 5$", "$x < 1$"]$q$::jsonb, 0, $q$ঋণাত্মক সংখ্যা দিয়ে ভাগ করলে অসমতার চিহ্ন উল্টে যায়।
