@@ -20,18 +20,18 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["$x > \\frac{c}{a} + b$", "$x < \\frac{c}{a} - b$", "$x < \\frac{c}{a} + b$", "$x > \\frac{c}{a} - b$"]$q$::jsonb, 1, $q$$a$ ধনাত্মক, তাই $a$ দিয়ে ভাগ করলে চিহ্ন বদলায় না।
 
 $x + b < \frac{c}{a}$
-বা, $x < \frac{c}{a} - b$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Chattogram", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+বা, $x < \frac{c}{a} - b$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Barishal", "y": 2020}, {"b": "Chattogram", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T003$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$$-2(x - 3) < 4$ হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$x > 1$", "$x > -2$", "$x < 5$", "$x < 1$"]$q$::jsonb, 0, $q$ঋণাত্মক সংখ্যা দিয়ে ভাগ করলে অসমতার চিহ্ন উল্টে যায়।
 
 $x - 3 > -2$
 বা, $x > 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T004$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 4, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T004$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$$x ≤ \frac{x}{2} + 3$ এর সমাধান কোনটি?$q$, 
   $q$["$x ≤ 6$", "$x ≥ 6$", "$x ≤ 12$", "$x ≥ 12$"]$q$::jsonb, 0, $q$$x - \frac{x}{2} ≤ 3$
 বা, $\frac{x}{2} ≤ 3$
-বা, $x ≤ 6$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+বা, $x ≤ 6$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T005$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$$2x - 3 > \frac{1}{2}x$ এর সমাধান সেটের সংখ্যারেখা নিচের কোনটি?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 1, $q$$2x - \frac{x}{2} > 3$
@@ -39,7 +39,7 @@ $x - 3 > -2$
 বা, $x > 2$
 
 2 সমাধানে নেই, তাই 2 এর জায়গায় **ফাঁকা** গোল্লা। সমাধান 2 এর **ডান** দিকে। চিত্র ২ এ তা-ই আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/syl23.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T006$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 6, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T006$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school", "Guide book"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$$p$, ${q}$ ও $r$ তিনটি পূর্ণসংখ্যা যেখানে $p > q$ এবং $r ≠ 0$ হলে
 
 i. $pr > qr$ যখন $r > 0$
@@ -55,21 +55,21 @@ iii. $\frac{p}{r} > \frac{q}{r}$ যখন $r > 0$
   $q$["$\\{x ∈ \\mathbb{R} : x > 3\\}$", "$\\{x ∈ \\mathbb{R} : x < 3\\}$", "$\\{x ∈ \\mathbb{R} : x ≤ 3\\}$", "$\\{x ∈ \\mathbb{R} : x ≥ 3\\}$"]$q$::jsonb, 2, $q$$x + \frac{x}{3} ≤ 4$
 বা, $\frac{4x}{3} ≤ 4$
 বা, $x ≤ 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T008$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 8, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T008$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$$\frac{y}{a} + c > b$, যেখানে $a < 0$, অসমতার সমাধান কোনটি?$q$, 
   $q$["$y > ab - ac$", "$y > ab - c$", "$y < ab - c$", "$y < ab - ac$"]$q$::jsonb, 3, $q$$\frac{y}{a} > b - c$
 
 $a$ ঋণাত্মক, তাই $a$ দিয়ে গুণ করলে চিহ্ন উল্টে যায়:
 $y < a(b - c)$
-বা, $y < ab - ac$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T009$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 9, $q$mcq$q$, 
+বা, $y < ab - ac$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$["নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-06-MCQ-T009$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$$x > y > 0$ এবং $z < 0$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$\\frac{x}{z} < \\frac{y}{z}$", "$\\frac{x}{z} > \\frac{y}{z}$", "$\\frac{z}{x} < \\frac{y}{z}$", "$\\frac{x}{z} > \\frac{z}{y}$"]$q$::jsonb, 0, $q$$x > y$ এবং $z$ ঋণাত্মক।
 
 ঋণাত্মক সংখ্যা দ্বারা ভাগ করলে অসমতার চিহ্ন উল্টে যায়।
 
 ∴ $\frac{x}{z} < \frac{y}{z}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T010$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T010$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$$x$ ও $y$ প্রকৃত ভগ্নাংশ এবং $0 < x < y$ হলে, কোন সম্পর্কটি সঠিক?$q$, 
   $q$["$-\\frac{1}{x} > -\\frac{1}{y}$", "$\\frac{1}{x} < \\frac{1}{y}$", "$\\frac{1}{x} > \\frac{1}{y}$", "$\\frac{1}{x^2} < \\frac{1}{y^2}$"]$q$::jsonb, 2, $q$$0 < x < y$ এবং $xy > 0$
 
@@ -77,7 +77,7 @@ $y < a(b - c)$
 
 ∴ $\frac{1}{x} > \frac{1}{y}$
 
-যেমন, $x = \frac{1}{4}$, $y = \frac{1}{2}$ হলে $4 > 2$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+যেমন, $x = \frac{1}{4}$, $y = \frac{1}{2}$ হলে $4 > 2$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}, {"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T011$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$$U_n = \frac{1}{n}$ এবং $U_n > \frac{1}{10^{-5}}$ হলে, $n$ এর মান কোনটি?$q$, 
   $q$["$n < 10^5$", "$n > 10^5$", "$n < \\frac{1}{10^5}$", "$n > \\frac{1}{10^5}$"]$q$::jsonb, 2, $q$$\frac{1}{10^{-5}} = 10^5$
@@ -85,34 +85,34 @@ $y < a(b - c)$
 ∴ $\frac{1}{n} > 10^5$
 উভয়পক্ষকে ব্যস্ত করলে চিহ্ন উল্টে যায়।
 ∴ $n < \frac{1}{10^5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T012$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T012$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$$x ≤ \frac{3x}{7} + 4$ অসমতাটির সমাধান সেট কোনটি?$q$, 
   $q$["$S = \\{x ∈ \\mathbb{R} : x > 7\\}$", "$S = \\{x ∈ \\mathbb{R} : x < 7\\}$", "$S = \\{x ∈ \\mathbb{R} : x ≥ 7\\}$", "$S = \\{x ∈ \\mathbb{R} : x ≤ 7\\}$"]$q$::jsonb, 3, $q$$x - \frac{3x}{7} ≤ 4$
 বা, $\frac{4x}{7} ≤ 4$
 বা, $x ≤ 7$
 
-∴ $S = \{x ∈ \mathbb{R} : x ≤ 7\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T013$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 13, $q$mcq$q$, 
+∴ $S = \{x ∈ \mathbb{R} : x ≤ 7\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-06-MCQ-T013$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$$\frac{x}{2} - 3 > \frac{x}{3} - 2$ অসমতার সমাধান কত?$q$, 
   $q$["$x > 6$", "$x > -6$", "$x < 6$", "$x > 1$"]$q$::jsonb, 0, $q$$\frac{x}{2} - \frac{x}{3} > 3 - 2$
 বা, $\frac{x}{6} > 1$
-∴ $x > 6$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T014$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
+∴ $x > 6$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
+($q$SSC-HM-06-MCQ-T014$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$$-x + 1 > 21$ এর সমাধান কোনটি?$q$, 
   $q$["$x < -20$", "$x > -20$", "$x ≤ -20$", "$x < 22$"]$q$::jsonb, 0, $q$$-x + 1 > 21$
 বা, $-x > 20$
 উভয়পক্ষকে $-1$ দ্বারা গুণ করলে চিহ্ন উল্টে যায়।
 ∴ $x < -20$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T015$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T015$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$$4x + 3 > 19$ অসমতাটির সমাধান কোনটি?$q$, 
   $q$["$x > 4$", "$x < 4$", "$x ≤ 4$", "$x ≥ 4$"]$q$::jsonb, 0, $q$$4x + 3 > 19$
 বা, $4x > 16$
 ∴ $x > 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T016$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 16, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T016$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$$y ≤ \frac{y}{4} + 3$ অসমতাটির সমাধান কোনটি?$q$, 
   $q$["$y > 4$", "$y < 4$", "$y ≤ 4$", "$y ≥ 4$"]$q$::jsonb, 2, $q$$y - \frac{y}{4} ≤ 3$
 বা, $\frac{3y}{4} ≤ 3$
-∴ $y ≤ 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+∴ $y ≤ 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T017$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$$-1 < \frac{1}{x + 1} < 1$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$x > -2$ অথবা $x > 0$", "$x < -2$ অথবা $x < 0$", "$x < -2$ অথবা $x > 0$", "$x > -2$ অথবা $x < 0$"]$q$::jsonb, 2, $q$$-1 < \frac{1}{x + 1} < 1$ মানে $\left|\frac{1}{x + 1}\right| < 1$, অর্থাৎ $|x + 1| > 1$
@@ -121,7 +121,7 @@ $x + 1 > 1$ হলে $x > 0$
 $x + 1 < -1$ হলে $x < -2$
 
 ∴ $x < -2$ অথবা $x > 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}, {"b": "Jashore", "y": 2017}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T018$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T018$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$নিচের কোন বিন্দুটি $2x - 3y < 6$ অসমতার সমাধান?$q$, 
   $q$["$(2, 0)$", "$(3, 0)$", "$(5, 1)$", "$(1, -2)$"]$q$::jsonb, 0, $q$প্রতিটি বিন্দু বসিয়ে $2x - 3y$ এর মান দেখি:
 
@@ -131,7 +131,7 @@ $(5, 1)$: $10 - 3 = 7 > 6$
 $(1, -2)$: $2 + 6 = 8 > 6$
 
 ∴ শুধু $(2, 0)$ বিন্দুটি অসমতাটি সিদ্ধ করে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T019$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T019$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$নিচের কোন বিন্দুটি $2x + 3y - 3 > 0$ অসমতার অন্তর্গত?$q$, 
   $q$["$(-3, 3)$", "$(2, 5)$", "$(0, 1)$", "$(2, -1)$"]$q$::jsonb, 1, $q$প্রতিটি বিন্দু বসিয়ে $2x + 3y - 3$ এর মান দেখি:
 
@@ -149,14 +149,14 @@ $x + 4$ সবসময় $x - 5$ এর চেয়ে বড়, তাই $
 অর্থাৎ, $x > -4$ এবং $x < 5$
 
 ∴ $-4 < x < 5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডনোভান সরকারি বালিকা উচ্চ বিদ্যালয়, মাদারীপুর"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T021$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T021$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$$x - 4 ≤ \frac{x}{3}$ অসমতাটির সমাধান সেটের সংখ্যারেখা নিচের কোনটি?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 2, $q$$x - \frac{x}{3} ≤ 4$
 বা, $\frac{2x}{3} ≤ 4$
 ∴ $x ≤ 6$
 
-$6$ সমাধানে আছে, তাই $6$ এর জায়গায় **ভরাট** গোল্লা। সমাধান $6$ এর **বাম** দিকে। চিত্র ৩ এ তা-ই আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-nla.png$q$, $q$[]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T022$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+$6$ সমাধানে আছে, তাই $6$ এর জায়গায় **ভরাট** গোল্লা। সমাধান $6$ এর **বাম** দিকে। চিত্র ৩ এ তা-ই আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-nla.png$q$, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-06-MCQ-T022$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$$\frac{x}{4} + \frac{x}{5} + \frac{x}{12} ≤ \frac{16}{15}$ অসমতাটির সমাধান সেটের সংখ্যারেখা নিচের কোনটি?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 0, $q$উভয়পক্ষকে $60$ দ্বারা গুণ করে,
 $15x + 12x + 5x ≤ 64$
@@ -164,14 +164,14 @@ $15x + 12x + 5x ≤ 64$
 ∴ $x ≤ 2$
 
 $2$ সমাধানে আছে, তাই $2$ এর জায়গায় **ভরাট** গোল্লা। সমাধান $2$ এর **বাম** দিকে। চিত্র ১ এ তা-ই আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-nlb.png$q$, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T023$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T023$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$$\frac{y}{2} ≥ \frac{y}{6} + 2$ অসমতাটির সমাধান সেটের সংখ্যারেখা নিচের কোনটি?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 2, $q$$\frac{y}{2} - \frac{y}{6} ≥ 2$
 বা, $\frac{y}{3} ≥ 2$
 ∴ $y ≥ 6$
 
 $6$ সমাধানে আছে, তাই $6$ এর জায়গায় **ভরাট** গোল্লা। সমাধান $6$ এর **ডান** দিকে। চিত্র ৩ এ তা-ই আছে।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-nlc.png$q$, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T024$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T024$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Number line$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$চিত্রের সংখ্যারেখাটি কোন ব্যবধি নির্দেশ করে?$q$, 
   $q$["$[-3, 3]$", "$[-3, 3[$", "$]-3, 3[$", "$]-3, 3]$"]$q$::jsonb, 3, $q$$-3$ এ ফাঁকা গোল্লা, তাই $-3$ ব্যবধির মধ্যে নেই।
 $3$ এ ভরাট গোল্লা, তাই $3$ ব্যবধির মধ্যে আছে।
@@ -179,7 +179,7 @@ $3$ এ ভরাট গোল্লা, তাই $3$ ব্যবধির ম
 অর্থাৎ, $-3 < x ≤ 3$
 
 ∴ ব্যবধিটি $]-3, 3]$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-nl33.png$q$, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T025$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T025$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$আরিফ 7 টাকা দরে $y$টি পেন্সিল এবং 9 টাকা দরে $(y + 3)$টি খাতা কিনেছে। মোট মূল্য অনূর্ধ্ব 171 টাকা হলে, সে সর্বাধিক কয়টি পেন্সিল কিনেছে?$q$, 
   $q$["$9$", "$10.50$", "$10.80$", "$12.40$"]$q$::jsonb, 0, $q$$7y + 9(y + 3) ≤ 171$
 বা, $16y + 27 ≤ 171$
@@ -187,14 +187,14 @@ $3$ এ ভরাট গোল্লা, তাই $3$ ব্যবধির ম
 বা, $y ≤ 9$
 
 ∴ সে সর্বাধিক $9$টি পেন্সিল কিনেছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T026$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T026$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$কোনো ধনাত্মক সংখ্যা $x$ এর চারগুণ, সংখ্যাটি ও 18 এর যোগফলের চেয়ে ছোট নয়। নিচের কোনটি সঠিক?$q$, 
   $q$["$x = 6$", "$x > 6$", "$x ≥ 6$", "$x < 6$"]$q$::jsonb, 2, $q$“ছোট নয়” মানে বড় অথবা সমান।
 
 $4x ≥ x + 18$
 বা, $3x ≥ 18$
 ∴ $x ≥ 6$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T027$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T027$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$একজন শিক্ষার্থী 13 বছর বয়সে জেএসসি পরীক্ষা দিয়েছিল এবং 18 বছর বয়সে এইচএসসি পরীক্ষা দেবে। তার বর্তমান বয়স $x$ বছর হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$13 ≤ x ≤ 18$", "$13 < x ≤ 18$", "$13 < x < 18$", "$13 ≤ x < 18$"]$q$::jsonb, 2, $q$13 বছর বয়স পার হয়ে গেছে, তাই $x > 13$
 18 বছর বয়স এখনো হয়নি, তাই $x < 18$
@@ -209,7 +209,7 @@ $4x ≥ x + 18$
 আবার, ডালের পরিমাণ ধনাত্মক, তাই $x - 4 > 0$ বা, $x > 4$
 
 ∴ $4 < x ≤ 11$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরী হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T029$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T029$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$একজন ছাত্র $x$ টাকা দরে 5টি বলপেন এবং $(x + 4)$ টাকা দরে 7টি পেন্সিল কিনেছে। মোট মূল্য অনূর্ধ্ব 112 টাকা হলে, $x$ এর সম্ভাব্য মান কোনটি?$q$, 
   $q$["$11 > x ≥ 7$", "$11 ≥ x ≥ 7$", "$0 < x ≤ 7$", "$0 < x < 7$"]$q$::jsonb, 2, $q$$5x + 7(x + 4) ≤ 112$
 বা, $12x + 28 ≤ 112$
@@ -219,7 +219,7 @@ $4x ≥ x + 18$
 দাম ধনাত্মক, তাই $x > 0$
 
 ∴ $0 < x ≤ 7$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T030$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T030$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$48 বর্গ সে.মি. ক্ষেত্রফলের একটি কাগজ থেকে $x$ সে.মি. দীর্ঘ ও 6 সে.মি. প্রস্থের এক টুকরা কাগজ কেটে নেওয়া হলো। $x$ এর সম্ভাব্য মান কোনটি?$q$, 
   $q$["$8 < x < 6$", "$-6 < x < 8$", "$6 < x < 8$", "$6 < x < -8$"]$q$::jsonb, 2, $q$টুকরাটির ক্ষেত্রফল $6x$ বর্গ সে.মি., যা মূল কাগজের চেয়ে কম।
 ∴ $6x < 48$ বা, $x < 8$
@@ -243,7 +243,7 @@ $4x ≥ x + 18$
 বা, $\frac{1}{t} ≤ \frac{1}{5}$
 
 অর্থাৎ কমপক্ষে 5 সেকেন্ড লাগবে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T033$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 33, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T033$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$$a > b$ এবং $c < 0$ হলে
 
 i. $ac < bc$
@@ -256,7 +256,7 @@ iii. $\frac{a}{c} < \frac{b}{c}$
 i. $ac < bc$, সঠিক
 ii. $ac > bc$, সঠিক নয়
 iii. $\frac{a}{c} < \frac{b}{c}$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T034$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 34, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T034$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$$p, q, r$ তিনটি বাস্তব সংখ্যা। $p > q$ এবং $r ≠ 0$ হলে
 
 i. $pr > qr$, যখন $r > 0$
@@ -266,7 +266,7 @@ iii. $\frac{p}{r} < \frac{q}{r}$, যখন $r > 0$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. ধনাত্মক সংখ্যা দ্বারা গুণ করলে চিহ্ন একই থাকে, তাই $pr > qr$, সঠিক
 ii. ঋণাত্মক সংখ্যা দ্বারা গুণ করলে চিহ্ন উল্টে যায়, তাই $pr < qr$, সঠিক
-iii. ধনাত্মক সংখ্যা দ্বারা ভাগ করলে $\frac{p}{r} > \frac{q}{r}$ হয়, তাই সঠিক নয়$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
+iii. ধনাত্মক সংখ্যা দ্বারা ভাগ করলে $\frac{p}{r} > \frac{q}{r}$ হয়, তাই সঠিক নয়$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T035$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$$a > b > 0$ হলে
 
@@ -279,7 +279,7 @@ iii. $\frac{a}{c} > \frac{b}{c}$, যদি $c > 0$
 ঋণাত্মক সংখ্যা দ্বারা গুণ করলে চিহ্ন উল্টে যায়, তাই ii সঠিক।
 
 ∴ তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T036$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T036$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$$-4x + 6 > -12$ অসমতাটির
 
 i. একটি রূপ $2x - 3 < 6$
@@ -292,14 +292,14 @@ iii. সমাধান সেট $S = \left\{x ∈ \mathbb{R} : x < \frac{9}{2}
 
 বা, $2x < 9$
 বা, $x < \frac{9}{2}$, তাই iii সঠিক, ii সঠিক নয়$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T037$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
+($q$SSC-HM-06-MCQ-T037$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Solving inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$$2x + y - 6 < 0$ ও $x - 2y + 6 > 0$ দুইটি অসমতা। $y = \frac{3}{4}$ হলে, দ্বিতীয় অসমতার সমাধান সেট কোনটি?$q$, 
   $q$["$\\left\\{x ∈ \\mathbb{R} : x > \\frac{15}{2}\\right\\}$", "$\\left\\{x ∈ \\mathbb{R} : x > -\\frac{15}{2}\\right\\}$", "$\\left\\{x ∈ \\mathbb{R} : x > \\frac{9}{2}\\right\\}$", "$\\left\\{x ∈ \\mathbb{R} : x > -\\frac{9}{2}\\right\\}$"]$q$::jsonb, 3, $q$$x - 2y + 6 > 0$ এ $y = \frac{3}{4}$ বসিয়ে,
 $x - 2 × \frac{3}{4} + 6 > 0$
 বা, $x - \frac{3}{2} + 6 > 0$
 বা, $x + \frac{9}{2} > 0$
-∴ $x > -\frac{9}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-06-MCQ-T038$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+∴ $x > -\frac{9}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-06-MCQ-T038$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Graphs of inequalities$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$2x + y - 6 < 0$ ও $x - 2y + 6 > 0$ দুইটি অসমতা। অসমতা দুটির সাধারণ সমাধান কোন চিত্রের ছায়াঘেরা অংশ?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 0, $q$মূলবিন্দু $(0, 0)$ বসিয়ে দেখি:
 $2 × 0 + 0 - 6 = -6 < 0$, সত্য
@@ -307,7 +307,7 @@ $0 - 2 × 0 + 6 = 6 > 0$, সত্য
 
 তাই মূলবিন্দু দুটি অসমতারই সমাধান।
 
-∴ যে চিত্রের ছায়াঘেরা অংশে মূলবিন্দু আছে, সেটিই সঠিক, অর্থাৎ চিত্র ১।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-reg4.png$q$, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+∴ যে চিত্রের ছায়াঘেরা অংশে মূলবিন্দু আছে, সেটিই সঠিক, অর্থাৎ চিত্র ১।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-reg4.png$q$, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-06-MCQ-T039$q$, 'SSC', 'Higher Math', 6, $q$অসমতা$q$, $q$Word problems with inequalities$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$একটি গাড়ি 2 ঘণ্টায় $x$ কি.মি. এবং 3 ঘণ্টায় $(x + 60)$ কি.মি. যায়। গাড়িটির গড় গতিবেগ ঘণ্টায় অনূর্ধ্ব 50 কি.মি. হলে, সমস্যাটির অসমতা রূপ কোনটি?$q$, 
   $q$["$\\frac{x + x + 60}{2} ≤ 50$", "$\\frac{2x + 3x + 60}{5} ≤ 50$", "$\\frac{x + x + 60}{5} ≥ 50$", "$\\frac{x + x + 60}{5} ≤ 50$"]$q$::jsonb, 3, $q$মোট সময় $= 2 + 3 = 5$ ঘণ্টা
