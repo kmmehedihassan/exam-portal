@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 0 new short questions.
+--  103 new MCQs and 10 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -510,7 +510,75 @@ iii. মৌলিক $2, 3, 5$; সম্ভাবনা $\frac{3}{6} = \frac{1}
 সম্ভাবনা $= \frac{1}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-G103$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 1503, $q$mcq$q$, 
   $q$রাতে সূর্য দেখা কী ধরনের ঘটনা?$q$, 
-  $q$["নিশ্চিত", "স্বাধীন", "অসম্ভব", "শর্তাধীন"]$q$::jsonb, 2, $q$রাতে সূর্য কখনো দেখা যায় না, তাই ঘটনাটি অসম্ভব এবং এর সম্ভাবনা $0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+  $q$["নিশ্চিত", "স্বাধীন", "অসম্ভব", "শর্তাধীন"]$q$::jsonb, 2, $q$রাতে সূর্য কখনো দেখা যায় না, তাই ঘটনাটি অসম্ভব এবং এর সম্ভাবনা $0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2401, $q$short$q$, 
+  $q$সম্ভাবনার সংজ্ঞা লিখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো ঘটনা ঘটবে কি না, তার নিশ্চয়তার মাত্রাকে সংখ্যায় প্রকাশ করলে তাকে ঐ ঘটনার সম্ভাবনা বলে।
+
+কোনো পরীক্ষার মোট $n(S)$টি সমসম্ভাব্য ফলাফলের মধ্যে $A$ ঘটনার অনুকূল ফলাফল $n(A)$টি হলে,
+$P(A) = \frac{n(A)}{n(S)}$
+
+যেমন: একটি মুদ্রা নিক্ষেপে হেড পাওয়ার সম্ভাবনা $= \frac{1}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2402, $q$short$q$, 
+  $q$উদাহরণসহ সমসম্ভাব্য ঘটনার সংজ্ঞা লিখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষার ঘটনাগুলো ঘটার সম্ভাবনা সমান হলে, অর্থাৎ একটি অপরটির চেয়ে কম বা বেশি সম্ভাব্য না হলে, ঘটনাগুলোকে সমসম্ভাব্য ঘটনা বলে।
+
+যেমন: একটি নিরপেক্ষ মুদ্রা নিক্ষেপে হেড ও টেল আসার সম্ভাবনা সমান। তাই হেড আসা ও টেল আসা দুইটি সমসম্ভাব্য ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G003$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2403, $q$short$q$, 
+  $q$পরস্পর বিচ্ছিন্ন ঘটনা বলতে কী বোঝ?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় একটি ঘটনা ঘটলে যদি অন্যটি বা অন্যগুলো ঘটতে না পারে, তবে ঘটনাগুলোকে পরস্পর বিচ্ছিন্ন ঘটনা বলে।
+
+যেমন: একটি মুদ্রা একবার নিক্ষেপে হেড এলে টেল আসতে পারে না। তাই হেড আসা ও টেল আসা পরস্পর বিচ্ছিন্ন ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G004$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2404, $q$short$q$, 
+  $q$ঘটনা বলতে কী বোঝায়? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষার ফলাফল বা কয়েকটি ফলাফলের সমাবেশকে ঘটনা বলে।
+
+যেমন: একটি ছক্কা নিক্ষেপে $3$ পাওয়া একটি ঘটনা। আবার জোড় সংখ্যা, অর্থাৎ $2, 4$ বা $6$ পাওয়াও একটি ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G005$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2405, $q$short$q$, 
+  $q$$A$ ও $B$ দুইটি পরস্পর বিচ্ছিন্ন ঘটনা হলে, প্রমাণ কর যে, $P(A ∪ B) = P(A) + P(B)$$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, নমুনাক্ষেত্রে মোট ফলাফল $n$টি। $A$ এর অনুকূল ফলাফল $a$টি এবং $B$ এর অনুকূল ফলাফল $b$টি।
+
+![পরস্পর বিচ্ছিন্ন দুটি ঘটনা A ও B](samples/hm/g14-sep.png)
+
+$P(A) = \frac{a}{n}$ এবং $P(B) = \frac{b}{n}$
+
+$A$ ও $B$ পরস্পর বিচ্ছিন্ন, তাই তাদের কোনো সাধারণ ফলাফল নেই।
+$A ∪ B$ এর অনুকূল ফলাফল $= (a + b)$টি
+
+$P(A ∪ B) = \frac{a + b}{n}$
+$= \frac{a}{n} + \frac{b}{n}$
+$= P(A) + P(B)$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G006$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2406, $q$short$q$, 
+  $q$অনুকূল ফলাফল কী? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ফলাফলগুলো এলে একটি ঘটনা ঘটে, সেগুলোকে ঐ ঘটনার অনুকূল ফলাফল বলে।
+
+যেমন: একটি ছক্কা নিক্ষেপে জোড় সংখ্যা পাওয়ার অনুকূল ফলাফল $2, 4$ ও $6$, অর্থাৎ $3$টি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2410, $q$short$q$, 
+  $q$একটি থলেতে $8$টি কালো, $6$টি লাল ও $10$টি সাদা মার্বেল আছে। থলে হতে একটি মার্বেল দৈবভাবে নির্বাচন করা হলে, সমগ্র সম্ভাব্য ফলাফল কয়টি?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$থলেতে মোট মার্বেল $= 8 + 6 + 10 = 24$টি
+
+$24$টি মার্বেলের যেকোনো একটি আসতে পারে।
+
+∴ সমগ্র সম্ভাব্য ফলাফল $24$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G038$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2438, $q$short$q$, 
+  $q$নিশ্চিত ঘটনা কী? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ঘটনা অবশ্যই ঘটবে, তাকে নিশ্চিত ঘটনা বলে। এর সম্ভাবনার মান $1$
+
+যেমন: একটি ছক্কা নিক্ষেপে জোড় অথবা বিজোড় সংখ্যা আসা নিশ্চিত ঘটনা। সূর্য পূর্ব দিকে উঠাও নিশ্চিত ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G039$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2439, $q$short$q$, 
+  $q$অসম্ভব ঘটনা কী? উদাহরণসহ ব্যাখ্যা কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ঘটনা কখনো ঘটতে পারে না, তাকে অসম্ভব ঘটনা বলে। এর অনুকূল ফলাফল $0$টি, তাই সম্ভাবনার মানও $0$
+
+যেমন: একটি ছক্কা নিক্ষেপে $7$ আসা অসম্ভব, কারণ ছক্কায় $7$ নেই। রাতে সূর্য দেখাও অসম্ভব ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2455, $q$short$q$, 
+  $q$$\text{Probability tree}$ কী? এর চারটি বৈশিষ্ট্য লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষার সব সম্ভাব্য ফলাফল ধাপে ধাপে শাখা এঁকে দেখানোর চিত্রকে $\text{Probability tree}$ বলে। একাধিক ধাপের পরীক্ষায় এটি দিয়ে সহজে নমুনাক্ষেত্র ও সম্ভাবনা পাওয়া যায়।
+
+বৈশিষ্ট্য:
+(i) চিত্রটি গাছের শাখা-প্রশাখার মতো ধাপে ধাপে বাড়ে।
+(ii) প্রতিটি শাখায় একটি ফলাফল এবং প্রয়োজনে তার সম্ভাবনা লেখা থাকে।
+(iii) একই বিন্দু থেকে বের হওয়া শাখাগুলোর সম্ভাবনার যোগফল $1$
+(iv) একটি পথের শাখাগুলোর সম্ভাবনা গুণ করলে ঐ পথের সম্ভাবনা পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
