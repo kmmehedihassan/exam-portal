@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  92 new MCQs and 0 new short questions.
+--  95 new MCQs and 0 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -58,6 +58,10 @@ $2^4 = 16$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019
   $q$একটি ছক্কা ও তিনটি মুদ্রা একত্রে নিক্ষেপ করা হলে, নমুনা বিন্দুর সংখ্যা কয়টি?$q$, 
   $q$["$12$", "$24$", "$48$", "$72$"]$q$::jsonb, 2, $q$ছক্কায় $6$টি এবং তিনটি মুদ্রায় $2^3 = 8$টি ফলাফল।
 নমুনা বিন্দু $= 6 × 8 = 48$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book"]$q$::jsonb, 1411, $q$mcq$q$, 
+  $q$দুইটি ছক্কা একত্রে নিক্ষেপে সংঘটিত নমুনা বিন্দু কয়টি?$q$, 
+  $q$["$6$", "$12$", "$18$", "$36$"]$q$::jsonb, 3, $q$প্রতিটি ছক্কায় $6$টি ফলাফল।
+নমুনা বিন্দু $= 6 × 6 = 36$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-G012$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1412, $q$mcq$q$, 
   $q$একটি ছক্কা নিক্ষেপ করলে $3$ দ্বারা বিভাজ্য সংখ্যা হওয়ার অনুকূল ফলাফল কয়টি?$q$, 
   $q$["$1$", "$2$", "$3$", "$4$"]$q$::jsonb, 1, $q$$1$ থেকে $6$ এর মধ্যে $3$ দ্বারা বিভাজ্য সংখ্যা $3$ ও $6$
@@ -349,6 +353,14 @@ iii. সম্ভাবনার মান এক অথবা শূন্য
   $q$একটি থলিতে $12$টি লাল, $8$টি সবুজ ও $4$টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সবুজ না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{24}$", "$\\frac{1}{8}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$"]$q$::jsonb, 3, $q$মোট বল $24$টি, সবুজ $8$টি।
 সবুজ না হওয়ার সম্ভাবনা $= 1 - \frac{8}{24} = 1 - \frac{1}{3} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G076$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1476, $q$mcq$q$, 
+  $q$একটি ছক্কাকে দুইবার নিক্ষেপ করা হলো। মোট নমুনা বিন্দু কয়টি?$q$, 
+  $q$["$6$", "$12$", "$18$", "$36$"]$q$::jsonb, 3, $q$প্রতিবার $6$টি ফলাফল।
+নমুনা বিন্দু $= 6 × 6 = 36$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G077$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1477, $q$mcq$q$, 
+  $q$একটি ছক্কাকে দুইবার নিক্ষেপ করা হলো। দুইবারই একই সংখ্যা আসার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{12}$", "$\\frac{1}{18}$", "$\\frac{1}{36}$"]$q$::jsonb, 0, $q$একই সংখ্যা আসে $(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)$ তে, অর্থাৎ $6$টি।
+সম্ভাবনা $= \frac{6}{36} = \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-G078$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1478, $q$mcq$q$, 
   $q$একটি থলেতে $12$টি লাল, $18$টি কালো ও $10$টি নীল বল আছে। দৈবভাবে একটি বল উঠানো হলো। বলটি কালো না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{10}$", "$\\frac{11}{20}$", "$\\frac{9}{20}$", "$\\frac{3}{20}$"]$q$::jsonb, 1, $q$মোট বল $= 12 + 18 + 10 = 40$টি
