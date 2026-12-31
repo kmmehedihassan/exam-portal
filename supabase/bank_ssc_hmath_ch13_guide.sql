@@ -1,6 +1,7 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 52 new short questions.
+--  77 new MCQs, 52 new short questions and 0 new CQs. 48 questions of the book were already in the bank;
+--  the last part of this file only adds the "Guide book" set, boards and schools to them.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -702,3 +703,59 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
   explanation = excluded.explanation, answer = excluded.answer, parts = excluded.parts, image_url = excluded.image_url,
   boards = excluded.boards, schools = excluded.schools;
+
+-- Questions that were already in the bank: only their set, boards and schools are updated.
+update public.bank_items b set
+  sets = case when b.sets ? 'Guide book' then b.sets else b.sets || '[Guide book"]'::jsonb end,
+  boards = v.boards, schools = v.schools
+from (values
+  ($q$SSC-HM-13-MCQ-N001$q$, $q$[]$q$::jsonb, $q$["সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N002$q$, $q$[]$q$::jsonb, $q$["আল-আমিন একাডেমি স্কুল এন্ড কলেজ, চাঁদপুর"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N003$q$, $q$[{"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N004$q$, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N005$q$, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N006$q$, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N007$q$, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-N008$q$, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T005$q$, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T006$q$, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T007$q$, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T013$q$, $q$[{"b": "Barishal", "y": 2025}, {"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T021$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T022$q$, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["সরকারি হরচন্দ্র বালিকা উচ্চ বিদ্যালয়, ঝালকাঠি", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T023$q$, $q$[]$q$::jsonb, $q$["কুড়িগ্রাম সরকারি উচ্চ বিদ্যালয়", "ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T025$q$, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T027$q$, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T029$q$, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T031$q$, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T032$q$, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T033$q$, $q$[{"b": "Barishal", "y": 2020}, {"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T036$q$, $q$[{"b": "Dhaka", "y": 2024}, {"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T039$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T040$q$, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T041$q$, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T043$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T044$q$, $q$[{"b": "Barishal", "y": 2024}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T046$q$, $q$[{"b": "Jashore", "y": 2019}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T047$q$, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T048$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T049$q$, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T050$q$, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T051$q$, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T057$q$, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T058$q$, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T063$q$, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T064$q$, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T065$q$, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Dinajpur", "y": 2020}, {"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T066$q$, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T069$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T070$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T071$q$, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T072$q$, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T073$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-MCQ-T074$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+  ($q$SSC-HM-13-SQ-N007$q$, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+  ($q$SSC-HM-13-SQ-N014$q$, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা", "কুমিল্লা জিলা স্কুল"]$q$::jsonb),
+  ($q$SSC-HM-13-SQ-N017$q$, $q$[]$q$::jsonb, $q$["পাবনা জিলা স্কুল"]$q$::jsonb)
+) as v(id, boards, schools)
+where b.id = v.id;

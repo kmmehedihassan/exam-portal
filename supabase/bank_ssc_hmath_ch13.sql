@@ -32,20 +32,20 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["$12π$", "$36π$", "$48π$", "$64π$"]$q$::jsonb, 0, $q$4 সে.মি. বাহুকে অক্ষ ধরে ঘোরালে কোণক হয়: উচ্চতা $h = 4$, ব্যাসার্ধ $r = 3$।
 
 আয়তন $= \frac{1}{3}πr^2h = \frac{1}{3}π × 9 × 4 = 12π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 5, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$2 সে.মি. ব্যাসার্ধবিশিষ্ট একটি ধাতব কঠিন গোলককে গলিয়ে 2 সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। গোলকটির পৃষ্ঠতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
-  $q$["$π$", "$4π$", "$8π$", "$16π$"]$q$::jsonb, 3, $q$$4πr^2 = 4π × 2^2 = 16π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T006$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 6, $q$mcq$q$, 
+  $q$["$π$", "$4π$", "$8π$", "$16π$"]$q$::jsonb, 3, $q$$4πr^2 = 4π × 2^2 = 16π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T006$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$2 সে.মি. ব্যাসার্ধবিশিষ্ট একটি ধাতব কঠিন গোলককে গলিয়ে 2 সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। উৎপন্ন সিলিন্ডারটির উচ্চতা কত?$q$, 
   $q$["$\\frac{2}{3}$ সে.মি.", "$\\frac{3}{2}$ সে.মি.", "$\\frac{8}{3}$ সে.মি.", "$\\frac{10}{3}$ সে.মি."]$q$::jsonb, 2, $q$গলালে আয়তন একই থাকে।
 
 $π × 2^2 × h = \frac{4}{3}π × 2^3$
 বা, $4h = \frac{32}{3}$
-বা, $h = \frac{8}{3}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 7, $q$mcq$q$, 
+বা, $h = \frac{8}{3}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$একটি প্রিজমের ভূমির ক্ষেত্রফল 6 বর্গ সে.মি. এবং উচ্চতা 8 সে.মি. হলে উহার আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$12$", "$24$", "$48$", "$72$"]$q$::jsonb, 2, $q$প্রিজমের আয়তন = ভূমির ক্ষেত্রফল × উচ্চতা
-$= 6 × 8 = 48$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+$= 6 × 8 = 48$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T008$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$একটি গোলকের ব্যাসার্ধ $\sqrt{3}$ সে.মি. হলে
 
@@ -83,7 +83,7 @@ iii. আয়তন $4\sqrt{3}π$ ঘন সে.মি.
 $r = \sqrt{5^2 - 4^2} = 3$
 
 আয়তন $= \frac{1}{3}π × 3^2 × 4 = 12π$ ঘন একক$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/syl10.png$q$, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T013$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 13, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T013$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Board papers 2025", "Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 13, $q$mcq$q$, 
   $q$একটি গোলকের ব্যাস 8 সে.মি. হলে এর পৃষ্ঠতলের ক্ষেত্রফল কত?$q$, 
   $q$["$32π$ বর্গ সে.মি.", "$64π$ বর্গ সে.মি.", "$128π$ বর্গ সে.মি.", "$256π$ বর্গ সে.মি."]$q$::jsonb, 1, $q$$r = 4$ সে.মি.
 
@@ -145,7 +145,7 @@ $= 5.66$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, 
 ($q$SSC-HM-13-MCQ-T020$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$দুইটি অর্ধগোলক ও একটি সমবৃত্তভূমিক সিলিন্ডার মিলে যে যৌগিক ঘনবস্তু গঠিত হয়, তাকে কী বলে?$q$, 
   $q$["প্রিজম", "পিরামিড", "সিলিন্ডার", "ক্যাপসুল"]$q$::jsonb, 3, $q$সিলিন্ডারের দুই প্রান্তে সমান ব্যাসার্ধের দুইটি অর্ধগোলক যুক্ত থাকলে যে ঘনবস্তু হয়, তাকে **ক্যাপসুল** বলে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T021$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T021$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$একটি ঘনকের সম্পূর্ণ পৃষ্ঠের ক্ষেত্রফল 54 বর্গ সে.মি. হলে, এর কর্ণের দৈর্ঘ্য কত?$q$, 
   $q$["$4.24$ সে.মি.", "$5.20$ সে.মি.", "$12.73$ সে.মি.", "$15.59$ সে.মি."]$q$::jsonb, 1, $q$ঘনকের ধার $a$ হলে, $6a^2 = 54$
 বা, $a^2 = 9$
@@ -153,23 +153,23 @@ $= 5.66$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, 
 
 ঘনকের কর্ণ $= \sqrt{3}a = 3\sqrt{3}$
 $= 5.20$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T022$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T022$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য 4 সে.মি., প্রস্থ 3 সে.মি. ও উচ্চতা 2 সে.মি. হলে, এর কর্ণের দৈর্ঘ্য কত?$q$, 
   $q$["$\\sqrt{25}$ সে.মি.", "$\\sqrt{20}$ সে.মি.", "$\\sqrt{21}$ সে.মি.", "$\\sqrt{29}$ সে.মি."]$q$::jsonb, 3, $q$আয়তাকার ঘনবস্তুর কর্ণ $= \sqrt{a^2 + b^2 + c^2}$
 $= \sqrt{4^2 + 3^2 + 2^2}$
-$= \sqrt{16 + 9 + 4} = \sqrt{29}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি হরচন্দ্র বালিকা উচ্চ বিদ্যালয়, ঝালকাঠি"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T023$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+$= \sqrt{16 + 9 + 4} = \sqrt{29}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["সরকারি হরচন্দ্র বালিকা উচ্চ বিদ্যালয়, ঝালকাঠি", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T023$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$একটি ঘনকের পৃষ্ঠতলের কর্ণ $6\sqrt{2}$ সে.মি. হলে, ঘনকটির ধার কত সে.মি.?$q$, 
   $q$["$18$", "$16$", "$12$", "$6$"]$q$::jsonb, 3, $q$ঘনকের ধার $a$ হলে, পৃষ্ঠতলের কর্ণ $= \sqrt{2}a$
 
 $\sqrt{2}a = 6\sqrt{2}$
-∴ $a = 6$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুড়িগ্রাম সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
+∴ $a = 6$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুড়িগ্রাম সরকারি উচ্চ বিদ্যালয়", "ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T024$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$পিরামিডের পার্শ্বতলগুলো কী আকৃতির?$q$, 
   $q$["প্রিজমাকৃতি", "ঘনকাকৃতি", "ত্রিভুজাকার", "আয়তাকার"]$q$::jsonb, 2, $q$পিরামিডের ভূমি যেকোনো বহুভুজ হতে পারে, কিন্তু প্রতিটি পার্শ্বতল একই শীর্ষবিন্দুতে মিলিত হয়।
 
 তাই প্রতিটি পার্শ্বতল **ত্রিভুজাকার**।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T025$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T025$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$একটি সুষম ষড়ভুজাকার প্রিজমের ভূমির বাহু 2 সে.মি. এবং উচ্চতা $4\sqrt{3}$ সে.মি. হলে, এর আয়তন কত?$q$, 
   $q$["$144$ ঘন সে.মি.", "$72$ ঘন সে.মি.", "$48$ ঘন সে.মি.", "$36$ ঘন সে.মি."]$q$::jsonb, 1, $q$ভূমির ক্ষেত্রফল $= 6 × \frac{\sqrt{3}}{4} × 2^2 = 6\sqrt{3}$ বর্গ সে.মি.
 
@@ -180,7 +180,7 @@ $= 6\sqrt{3} × 4\sqrt{3} = 72$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::json
   $q$["$14$", "$24$", "$48$", "$94$"]$q$::jsonb, 1, $q$পার্শ্বতলের ক্ষেত্রফল = ভূমির পরিসীমা × উচ্চতা
 $= (3 + 4 + 5) × 2$
 $= 24$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর (সেট-ক: আলজাবর)"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T027$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T027$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$একটি প্রিজমের ভূমি 4 সে.মি. বাহুবিশিষ্ট সুষম ষড়ভুজ হলে, ভূমির ক্ষেত্রফল কত?$q$, 
   $q$["$12\\sqrt{3}$ বর্গ সে.মি.", "$18\\sqrt{3}$ বর্গ সে.মি.", "$24\\sqrt{3}$ বর্গ সে.মি.", "$28\\sqrt{3}$ বর্গ সে.মি."]$q$::jsonb, 2, $q$সুষম ষড়ভুজ ছয়টি সমবাহু ত্রিভুজে বিভক্ত, তাই
 ভূমির ক্ষেত্রফল $= 6 × \frac{\sqrt{3}}{4}a^2$
@@ -191,7 +191,7 @@ $= 24\sqrt{3}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q
   $q$["$210$", "$200$", "$110$", "$100$"]$q$::jsonb, 0, $q$সমগ্রতলের ক্ষেত্রফল = 2 × ভূমির ক্ষেত্রফল + ভূমির পরিসীমা × উচ্চতা
 $= 2 × 5^2 + 4 × 5 × 8$
 $= 50 + 160 = 210$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুড়িগ্রাম সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T029$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T029$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$15 সে.মি. উচ্চতার একটি ত্রিভুজাকার প্রিজমের ভূমির বাহু তিনটি 13 সে.মি., 12 সে.মি. ও 5 সে.মি. হলে, এর আয়তন কত?$q$, 
   $q$["$30$ ঘন সে.মি.", "$60$ ঘন সে.মি.", "$450$ ঘন সে.মি.", "$510$ ঘন সে.মি."]$q$::jsonb, 2, $q$$12^2 + 5^2 = 169 = 13^2$, তাই ভূমি একটি সমকোণী ত্রিভুজ।
 
@@ -207,24 +207,24 @@ $= 50 + 160 = 210$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$
 হেলানো উচ্চতা $l = \sqrt{h^2 + r^2}$
 $= \sqrt{24^2 + 7^2} = \sqrt{625}$
 $= 25$ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T031$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T031$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$একটি পিরামিডের ভূমির ক্ষেত্রফল 4 বর্গ সে.মি. ও উচ্চতা 3 সে.মি. হলে, এর আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$12$", "$6$", "$4$", "$3.5$"]$q$::jsonb, 2, $q$পিরামিডের আয়তন $= \frac{1}{3} ×$ ভূমির ক্ষেত্রফল × উচ্চতা
 $= \frac{1}{3} × 4 × 3 = 4$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T032$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T032$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$একটি কোণকের ভূমির ব্যাসার্ধ 6 সে.মি. এবং হেলানো উচ্চতা 10 সে.মি. হলে, এর আয়তন কত?$q$, 
   $q$["$360π$ ঘন সে.মি.", "$288π$ ঘন সে.মি.", "$120π$ ঘন সে.মি.", "$96π$ ঘন সে.মি."]$q$::jsonb, 3, $q$কোণকের উচ্চতা $h = \sqrt{l^2 - r^2}$
 $= \sqrt{10^2 - 6^2} = 8$ সে.মি.
 
 আয়তন $= \frac{1}{3}πr^2h$
 $= \frac{1}{3}π × 6^2 × 8 = 96π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T033$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 33, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T033$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$একটি সমবৃত্তভূমিক কোণকের উচ্চতা 12 সে.মি. ও ভূমির ব্যাস 10 সে.মি. হলে, এর হেলানো উচ্চতা কত সে.মি.?$q$, 
   $q$["$10$", "$11$", "$12$", "$13$"]$q$::jsonb, 3, $q$ভূমির ব্যাসার্ধ $r = \frac{10}{2} = 5$ সে.মি.
 
 হেলানো উচ্চতা $l = \sqrt{h^2 + r^2}$
 $= \sqrt{12^2 + 5^2}$
-$= \sqrt{169} = 13$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}, {"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+$= \sqrt{169} = 13$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}, {"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T034$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$একটি কোণকের উচ্চতা 4 সে.মি. ও ভূমির ব্যাসার্ধ 3 সে.মি. হলে, এর সমগ্রতলের ক্ষেত্রফল কত?$q$, 
   $q$["$21π$ বর্গ সে.মি.", "$24π$ বর্গ সে.মি.", "$32π$ বর্গ সে.মি.", "$49π$ বর্গ সে.মি."]$q$::jsonb, 1, $q$হেলানো উচ্চতা $l = \sqrt{4^2 + 3^2} = 5$ সে.মি.
@@ -240,7 +240,7 @@ $= \sqrt{244} = 15.62$ সে.মি. (প্রায়)
 বক্রতলের ক্ষেত্রফল $= πrl$
 $= π × 10 × \sqrt{244}$
 $= 490.73$ বর্গ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["এস ও এস হারম্যান মেইনার কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T036$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T036$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$সমান উচ্চতা ও সমান ভূমিবিশিষ্ট একটি সিলিন্ডার ও একটি সমবৃত্তভূমিক কোণকের আয়তনের অনুপাত কত?$q$, 
   $q$["$1 : 2$", "$1 : 3$", "$2 : 1$", "$3 : 1$"]$q$::jsonb, 3, $q$ধরি, উচ্চতা $h$ এবং ভূমির ব্যাসার্ধ $r$
 
@@ -264,20 +264,20 @@ $= 3 : 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}, {"b"
 $= \frac{1}{3}πr^3 : \frac{2}{3}πr^3 : πr^3$
 $= \frac{1}{3} : \frac{2}{3} : 1$
 $= 1 : 2 : 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T039$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 39, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T039$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$একটি সুষম চতুস্তলকের প্রতিটি ধার 3 সে.মি. হলে, এর সমগ্রতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$\\frac{9\\sqrt{3}}{4}$", "$\\frac{27}{4}$", "$9\\sqrt{3}$", "$27$"]$q$::jsonb, 2, $q$সুষম চতুস্তলকের চারটি তলই সর্বসম সমবাহু ত্রিভুজ।
 
 সমগ্রতলের ক্ষেত্রফল $= 4 × \frac{\sqrt{3}}{4}a^2 = \sqrt{3}a^2$
-$= \sqrt{3} × 3^2 = 9\sqrt{3}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T040$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 40, $q$mcq$q$, 
+$= \sqrt{3} × 3^2 = 9\sqrt{3}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T040$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$একটি ফুটবলের পৃষ্ঠের ক্ষেত্রফল $400π$ বর্গ সে.মি. হলে, এর ব্যাস কত সে.মি.?$q$, 
   $q$["$200$", "$20$", "$10$", "$25$"]$q$::jsonb, 1, $q$$4πr^2 = 400π$
 বা, $r^2 = 100$
 ∴ $r = 10$ সে.মি.
 
-ব্যাস $= 2 × 10 = 20$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T041$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
+ব্যাস $= 2 × 10 = 20$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T041$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$একটি গোলকের ব্যাস $4r$ একক হলে, এর আয়তন কত ঘন একক?$q$, 
   $q$["$\\frac{2}{3}πr^3$", "$\\frac{8}{3}πr^3$", "$4πr^3$", "$\\frac{32}{3}πr^3$"]$q$::jsonb, 3, $q$গোলকের ব্যাসার্ধ $= \frac{4r}{2} = 2r$ একক
 
@@ -288,18 +288,18 @@ $= \frac{32}{3}πr^3$ ঘন একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"
   $q$["$3\\sqrt{3}$", "$6\\sqrt{3}$", "$3\\sqrt{2}$", "$6\\sqrt{2}$"]$q$::jsonb, 0, $q$সুষম চতুস্তলকের সমগ্রতলের ক্ষেত্রফল $= 4 × \frac{\sqrt{3}}{4}a^2 = \sqrt{3}a^2$
 $= \sqrt{3} × (\sqrt{3})^2$
 $= 3\sqrt{3}$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T043$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 43, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T043$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$15 সে.মি. বাহুর বর্গাকার ভূমির উপর অবস্থিত একটি পিরামিডের উচ্চতা 20 সে.মি. হলে, এর আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$4500$", "$2250$", "$1500$", "$1200$"]$q$::jsonb, 2, $q$ভূমির ক্ষেত্রফল $= 15^2 = 225$ বর্গ সে.মি.
 
 আয়তন $= \frac{1}{3} ×$ ভূমির ক্ষেত্রফল × উচ্চতা
-$= \frac{1}{3} × 225 × 20 = 1500$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T044$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
+$= \frac{1}{3} × 225 × 20 = 1500$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T044$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$6 সে.মি. ব্যাসবিশিষ্ট একটি গোলকের আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$12π$", "$27π$", "$36π$", "$108π$"]$q$::jsonb, 2, $q$ব্যাসার্ধ $r = \frac{6}{2} = 3$ সে.মি.
 
 আয়তন $= \frac{4}{3}πr^3$
-$= \frac{4}{3}π × 3^3 = 36π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+$= \frac{4}{3}π × 3^3 = 36π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T045$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$$x$ ব্যাসার্ধবিশিষ্ট গোলকের কেন্দ্র থেকে $h$ দূরত্বে একটি সমতল দ্বারা ছেদ করলে উৎপন্ন বৃত্তের ব্যাসার্ধ কত?$q$, 
   $q$["$\\sqrt{h^2 - x^2}$", "$\\sqrt{x^2 - h^2}$", "$\\sqrt{h^2 + x^2}$", "$\\sqrt{x - h}$"]$q$::jsonb, 1, $q$![চিত্র](samples/hm/g-wf0e0ee5.png)
@@ -308,30 +308,30 @@ $= \frac{4}{3}π × 3^3 = 36π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::json
 
 $r^2 + h^2 = x^2$
 ∴ $r = \sqrt{x^2 - h^2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সাবেরা সোবহান সরকারি বালিকা উচ্চ বিদ্যালয়, ব্রাহ্মণবাড়িয়া"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T046$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T046$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$6 সে.মি. ব্যাসবিশিষ্ট একটি গোলক একটি ঘনক আকৃতির বাক্সে ঠিকভাবে এঁটে যায়। বাক্সটির অনধিকৃত অংশের আয়তন কত ঘন সে.মি. (প্রায়)?$q$, 
   $q$["$102.90$", "$688.78$", "$823.22$", "$1614.90$"]$q$::jsonb, 0, $q$গোলকের ব্যাসার্ধ $r = 3$ সে.মি. এবং ঘনকের ধার = গোলকের ব্যাস $= 6$ সে.মি.
 
 অনধিকৃত অংশের আয়তন = ঘনকের আয়তন − গোলকের আয়তন
 $= 6^3 - \frac{4}{3}π × 3^3$
 $= 216 - 36π$
-$= 102.90$ ঘন সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-wd2edea6.png$q$, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T047$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 47, $q$mcq$q$, 
+$= 102.90$ ঘন সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-wd2edea6.png$q$, $q$[{"b": "Jashore", "y": 2019}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T047$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$একটি সিলিন্ডার আকৃতির বাক্সে 2 সে.মি. ব্যাসের একটি গোলক ঠিকভাবে এঁটে যায়। সিলিন্ডারটির আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$2π$", "$4π$", "$6π$", "$8π$"]$q$::jsonb, 0, $q$![চিত্র](samples/hm/g-wf01ea31.png)
 
 সিলিন্ডারের ব্যাসার্ধ = গোলকের ব্যাসার্ধ $= 1$ সে.মি.
 সিলিন্ডারের উচ্চতা = গোলকের ব্যাস $= 2$ সে.মি.
 
-আয়তন $= π × 1^2 × 2 = 2π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T048$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
+আয়তন $= π × 1^2 × 2 = 2π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T048$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$চিত্রের ক্যাপসুলে $AB = CD = 6$ সে.মি. এবং সিলিন্ডার অংশের ব্যাসার্ধ 2 সে.মি. হলে, এর আয়তন কত ঘন সে.মি. (প্রায়)?$q$, 
   $q$["$92.15$", "$108.91$", "$152.66$", "$180.90$"]$q$::jsonb, 1, $q$ক্যাপসুলের আয়তন = সিলিন্ডারের আয়তন + গোলকের আয়তন
 $= πr^2h + \frac{4}{3}πr^3$
 $= π × 2^2 × 6 + \frac{4}{3}π × 2^3$
 $= 24π + \frac{32π}{3} = \frac{104π}{3}$
-$= 108.91$ ঘন সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-w93e081e.png$q$, $q$[]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T049$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
+$= 108.91$ ঘন সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-w93e081e.png$q$, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T049$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$3 সে.মি. উচ্চতা ও 4 সে.মি. ভূমির ব্যাসবিশিষ্ট একটি সমবৃত্তভূমিক কোণকের—
 
 i. বক্রতলের ক্ষেত্রফল $2\sqrt{13}π$ বর্গ সে.মি.
@@ -350,7 +350,7 @@ i. হেলানো উচ্চতা $l = \sqrt{3^2 + 2^2} = \sqrt{13}$ স�
 ii. ভূমির ক্ষেত্রফল $= π × 2^2 = 4π$ বর্গ সে.মি.। সঠিক।
 
 iii. আয়তন $= \frac{1}{3}π × 2^2 × 3 = 4π$ ঘন সে.মি.। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T050$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Solids made by rotation$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T050$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Solids made by rotation$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$সমকোণ সংলগ্ন বাহু 8 সে.মি. ও 6 সে.মি. এমন একটি সমকোণী ত্রিভুজকে এদের বৃহত্তর বাহুর চতুর্দিকে ঘোরালে উৎপন্ন ঘনবস্তু—
 
 i. একটি সমবৃত্তভূমিক কোণক
@@ -366,8 +366,8 @@ i. সমকোণী ত্রিভুজকে সমকোণ সংলগ�
 
 ii. সিলিন্ডার উৎপন্ন হয় আয়তকে তার এক বাহুর চতুর্দিকে ঘোরালে। সঠিক নয়।
 
-iii. অক্ষ 8 সে.মি. হওয়ায় ভূমির ব্যাসার্ধ 6 সে.মি.; ভূমির ক্ষেত্রফল $= π × 6^2 = 36π$ বর্গ সে.মি.। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T051$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Solids made by rotation$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 51, $q$mcq$q$, 
+iii. অক্ষ 8 সে.মি. হওয়ায় ভূমির ব্যাসার্ধ 6 সে.মি.; ভূমির ক্ষেত্রফল $= π × 6^2 = 36π$ বর্গ সে.মি.। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$["চট্টগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T051$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Solids made by rotation$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$4 সে.মি. ব্যাসার্ধবিশিষ্ট একটি অর্ধবৃত্তকে এর ব্যাসের চতুর্দিকে ঘোরালে উৎপন্ন ঘনবস্তু—
 
 i. একটি গোলক
@@ -383,7 +383,7 @@ iii. এর পৃষ্ঠতলের ক্ষেত্রফল $64π$ ব�
 
 ii. কোণক উৎপন্ন হয় সমকোণী ত্রিভুজ থেকে। সঠিক নয়।
 
-iii. গোলকের পৃষ্ঠতল $= 4π × 4^2 = 64π$ বর্গ সে.মি.। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
+iii. গোলকের পৃষ্ঠতল $= 4π × 4^2 = 64π$ বর্গ সে.মি.। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, তেজগাঁও, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T052$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$5 সে.মি. ব্যাসার্ধবিশিষ্ট গোলকের কেন্দ্র থেকে 4 সে.মি. উচ্চতায় তলচ্ছেদে উৎপন্ন বৃত্তের—
 
@@ -456,18 +456,18 @@ $= π × a^2 × 2a = 2πa^3$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, 
 
 অনধিকৃত অংশ $= 2πa^3 - \frac{4}{3}πa^3$
 $= \frac{2πa^3}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T057$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 57, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T057$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$একটি কোণকের উচ্চতা 8 সে.মি. ও ভূমির ব্যাসার্ধ 6 সে.মি. হলে, এর হেলানো উচ্চতা কত?$q$, 
   $q$["$8$ সে.মি.", "$9$ সে.মি.", "$10$ সে.মি.", "$11$ সে.মি."]$q$::jsonb, 2, $q$হেলানো উচ্চতা $l = \sqrt{h^2 + r^2}$
 $= \sqrt{8^2 + 6^2}$
-$= \sqrt{100} = 10$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T058$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 58, $q$mcq$q$, 
+$= \sqrt{100} = 10$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T058$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$8 সে.মি. উচ্চতা ও 6 সে.মি. ভূমির ব্যাসার্ধবিশিষ্ট কোণকের বক্রপৃষ্ঠের ক্ষেত্রফল কত বর্গ সে.মি. (প্রায়)?$q$, 
   $q$["$187.5$", "$188.5$", "$287.5$", "$278.5$"]$q$::jsonb, 1, $q$হেলানো উচ্চতা $l = \sqrt{8^2 + 6^2} = 10$ সে.মি.
 
 বক্রপৃষ্ঠের ক্ষেত্রফল $= πrl$
 $= π × 6 × 10 = 60π$
-$= 188.5$ বর্গ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
+$= 188.5$ বর্গ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-T059$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 59, $q$mcq$q$, 
   $q$10 সে.মি. দৈর্ঘ্য, 5 সে.মি. প্রস্থ ও 3 সে.মি. উচ্চতার একটি আয়তাকার ঘনবস্তুর সমগ্রতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$95$", "$190$", "$80$", "$570$"]$q$::jsonb, 1, $q$সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca)$
@@ -500,25 +500,25 @@ $= \frac{1}{3}π × 3^2 × 3\sqrt{3} = 9\sqrt{3}π$ ঘন সে.মি.$q$, $q
 সমগ্রতলের ক্ষেত্রফল $= πr(r + l)$
 $= π × 3 × (3 + 6)$
 $= 27π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-w6a01a51.png$q$, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T063$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 63, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T063$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$2 সে.মি. ব্যাসবিশিষ্ট একটি নিরেট ধাতব গোলকের আয়তন কত?$q$, 
   $q$["$32π$ ঘন সে.মি.", "$4π$ ঘন সে.মি.", "$\\frac{4π}{3}$ ঘন সে.মি.", "$\\frac{32π}{3}$ ঘন সে.মি."]$q$::jsonb, 2, $q$ব্যাসার্ধ $r = \frac{2}{2} = 1$ সে.মি.
 
 আয়তন $= \frac{4}{3}πr^3$
 $= \frac{4}{3}π × 1^3 = \frac{4π}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T064$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T064$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$2 সে.মি. ব্যাসের একটি নিরেট গোলক গলিয়ে 1 সে.মি. ব্যাসার্ধের একটি নিরেট সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলে, সিলিন্ডারটির উচ্চতা কত?$q$, 
   $q$["$4π$ সে.মি.", "$4$ সে.মি.", "$\\frac{4π}{3}$ সে.মি.", "$\\frac{4}{3}$ সে.মি."]$q$::jsonb, 3, $q$গোলকের ব্যাসার্ধ 1 সে.মি.। সিলিন্ডারের উচ্চতা $h$ হলে, গলানোর পর আয়তন সমান থাকে:
 
 $π × 1^2 × h = \frac{4}{3}π × 1^3$
 ∴ $h = \frac{4}{3}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T065$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T065$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$4 সে.মি. ব্যাসের একটি গোলাকার বলের আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$8π$", "$16π$", "$\\frac{16}{3}π$", "$\\frac{32}{3}π$"]$q$::jsonb, 3, $q$ব্যাসার্ধ $r = \frac{4}{2} = 2$ সে.মি.
 
 আয়তন $= \frac{4}{3}πr^3$
-$= \frac{4}{3}π × 2^3 = \frac{32}{3}π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T066$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
+$= \frac{4}{3}π × 2^3 = \frac{32}{3}π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}, {"b": "Dinajpur", "y": 2020}, {"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T066$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$4 সে.মি. ব্যাসের একটি গোলাকার বলের কেন্দ্র থেকে 1 সে.মি. উচ্চতায় তলচ্ছেদে উৎপন্ন বৃত্তের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$π$", "$\\sqrt{2}π$", "$\\sqrt{3}π$", "$3π$"]$q$::jsonb, 3, $q$![চিত্র](samples/hm/g-wdd0ff17.png)
 
@@ -541,7 +541,7 @@ $= \sqrt{\frac{4}{3} + \frac{1}{3}} = \sqrt{\frac{5}{3}}$ সে.মি.$q$, $q$
 আয়তন $= \frac{1}{3} ×$ ভূমির ক্ষেত্রফল × উচ্চতা
 $= \frac{1}{3} × \sqrt{3} × \frac{2}{\sqrt{3}}$
 $= \frac{2}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T069$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T069$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$চিত্রের ক্যাপসুলটির সমগ্রতলের ক্ষেত্রফল কত বর্গ সে.মি. (প্রায়)?$q$, 
   $q$["$260.89$", "$263.89$", "$265.89$", "$269.89$"]$q$::jsonb, 1, $q$$r = 3$ সে.মি. এবং সিলিন্ডার অংশের দৈর্ঘ্য $h = 14 - 2 × 3 = 8$ সে.মি.
 
@@ -550,7 +550,7 @@ $= 2πrh + 4πr^2$
 $= 2π × 3 × 8 + 4π × 3^2$
 $= 48π + 36π = 84π$
 $= 263.89$ বর্গ সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-w0ff2e27.png$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T070$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T070$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$চিত্রের ক্যাপসুলটির আয়তন কত ঘন সে.মি. (প্রায়)?$q$, 
   $q$["$339.29$", "$336.29$", "$333.29$", "$330.29$"]$q$::jsonb, 0, $q$$r = 3$ সে.মি. এবং সিলিন্ডার অংশের দৈর্ঘ্য $h = 14 - 2 × 3 = 8$ সে.মি.
 
@@ -559,26 +559,26 @@ $= πr^2h + \frac{4}{3}πr^3$
 $= π × 3^2 × 8 + \frac{4}{3}π × 3^3$
 $= 72π + 36π = 108π$
 $= 339.29$ ঘন সে.মি. (প্রায়)$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-w0ff2e27.png$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T071$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 71, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T071$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 71, $q$mcq$q$, 
   $q$একটি ক্যাপসুলের দৈর্ঘ্য 3 সে.মি. ও ব্যাস 2 সে.মি. হলে, এর সমগ্রপৃষ্ঠের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$6π$", "$4π$", "$2π$", "$π$"]$q$::jsonb, 0, $q$$r = \frac{2}{2} = 1$ সে.মি. এবং সিলিন্ডার অংশের দৈর্ঘ্য $h = 3 - 2 × 1 = 1$ সে.মি.
 
 সমগ্রপৃষ্ঠ $= 2πrh + 4πr^2$
 $= 2π × 1 × 1 + 4π × 1^2$
-$= 6π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T072$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 72, $q$mcq$q$, 
+$= 6π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T072$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 72, $q$mcq$q$, 
   $q$3 সে.মি. দৈর্ঘ্য ও 2 সে.মি. ব্যাসের একটি ক্যাপসুলের আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$\\frac{4π}{3}$", "$\\frac{7π}{3}$", "$4π$", "$6π$"]$q$::jsonb, 1, $q$$r = \frac{2}{2} = 1$ সে.মি. এবং সিলিন্ডার অংশের দৈর্ঘ্য $h = 3 - 2 × 1 = 1$ সে.মি.
 
 আয়তন $= πr^2h + \frac{4}{3}πr^3$
 $= π × 1^2 × 1 + \frac{4}{3}π × 1^3$
-$= \frac{7π}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T073$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 73, $q$mcq$q$, 
+$= \frac{7π}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-T073$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$একটি ক্যাপসুলের সম্পূর্ণ দৈর্ঘ্য 21 সে.মি. এবং সিলিন্ডার অংশের ব্যাসার্ধ 3 সে.মি. হলে, সিলিন্ডার অংশের দৈর্ঘ্য কত?$q$, 
   $q$["$3$ সে.মি.", "$9$ সে.মি.", "$15$ সে.মি.", "$18$ সে.মি."]$q$::jsonb, 2, $q$দুই প্রান্তের দুইটি অর্ধগোলক মোট $2 × 3 = 6$ সে.মি. দৈর্ঘ্য নেয়।
 
 ∴ সিলিন্ডার অংশের দৈর্ঘ্য $= 21 - 6 = 15$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-T074$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-T074$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$21 সে.মি. সম্পূর্ণ দৈর্ঘ্য ও 3 সে.মি. ব্যাসার্ধবিশিষ্ট একটি ক্যাপসুলের আয়তন কত?$q$, 
   $q$["$207π$ ঘন সে.মি.", "$171π$ ঘন সে.মি.", "$135π$ ঘন সে.মি.", "$36π$ ঘন সে.মি."]$q$::jsonb, 1, $q$সিলিন্ডার অংশের দৈর্ঘ্য $h = 21 - 2 × 3 = 15$ সে.মি.
 

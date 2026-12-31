@@ -151,7 +151,7 @@ $πr^2 = 20.25π$
 হেলানো উন্নতি $l = \sqrt{h^2 + r^2}$
 $= \sqrt{8^2 + (4.5)^2}$
 $= \sqrt{84.25} = 9.18$ সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
-($q$SSC-HM-13-SQ-N007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1907, $q$short$q$, 
+($q$SSC-HM-13-SQ-N007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1907, $q$short$q$, 
   $q$একটি ঘনকের ধার $5$ সে.মি.। এর পৃষ্ঠতলের কর্ণের দৈর্ঘ্য নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ঘনকের ধার $a = 5$ সে.মি.। প্রতিটি পৃষ্ঠ একটি বর্গ, তাই
 পৃষ্ঠতলের কর্ণ $= \sqrt{a^2 + a^2} = \sqrt{2}a$
@@ -244,7 +244,7 @@ $3^2 + 4^2 = 9 + 16 = 25 = 5^2$, তাই ভূমি একটি সমক�
 সমগ্রতলের ক্ষেত্রফল = 2 × ভূমির ক্ষেত্রফল + ভূমির পরিসীমা × উচ্চতা
 $= 2 × 6 + (3 + 4 + 5) × 9$
 $= 12 + 108 = 120$ বর্গমিটার$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-13-SQ-N014$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1914, $q$short$q$, 
+($q$SSC-HM-13-SQ-N014$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1914, $q$short$q$, 
   $q$একটি প্রিজমের ভূমি $5$ সে.মি. বাহুবিশিষ্ট সমবাহু ত্রিভুজ এবং উচ্চতা $4$ সে.মি.। প্রিজমটির আয়তন নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ভূমির ক্ষেত্রফল $= \frac{\sqrt{3}}{4} × 5^2 = \frac{25\sqrt{3}}{4}$ বর্গ সে.মি.
 
@@ -267,7 +267,7 @@ $= 30 × 15 = 450$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::js
 
 প্রিজমের আয়তন = ভূমির ক্ষেত্রফল × উচ্চতা
 $= 24 × 12 = 288$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-13-SQ-N017$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1917, $q$short$q$, 
+($q$SSC-HM-13-SQ-N017$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1917, $q$short$q$, 
   $q$$3$ সে.মি., $4$ সে.মি. ও $5$ সে.মি. বাহুবিশিষ্ট ত্রিভুজাকার ভূমির উপর অবস্থিত একটি প্রিজমের উচ্চতা $8$ সে.মি.। এর আয়তন কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$3^2 + 4^2 = 9 + 16 = 25 = 5^2$, তাই ভূমি একটি সমকোণী ত্রিভুজ।
 
@@ -542,44 +542,44 @@ $4πr^2 = 100π$
 $= \frac{4}{3}π × 5^3$
 $= \frac{500π}{3}$
 $= 523.60$ ঘন সে.মি. (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম সিটি কর্পোরেশন আন্তঃ বিদ্যালয়", "বরিশাল সরকারি বালিকা মাধ্যমিক বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N001$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-13-MCQ-N001$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$একটি ঘনকের কোনো পৃষ্ঠের কর্ণ এবং ঐ পৃষ্ঠের বিপরীত পৃষ্ঠের একটি বাহু পরস্পর—$q$, 
   $q$["সমান্তরাল", "সমতলীয়", "নৈকতলীয়", "বিপরীতমুখী"]$q$::jsonb, 2, $q$ঘনকের বিপরীত পৃষ্ঠ দুইটি সমান্তরাল, তাই এক পৃষ্ঠের কর্ণ ও অপর পৃষ্ঠের বাহু কখনো ছেদ করে না।
 
 কর্ণটি নিজ পৃষ্ঠের বাহুর সাথে $45°$ কোণ তৈরি করে, তাই রেখা দুইটি সমান্তরালও নয়।
 
-যে দুই রেখা সমান্তরাল নয় এবং পরস্পর ছেদও করে না, এরা একই সমতলে থাকে না। ∴ এরা নৈকতলীয় রেখা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N002$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+যে দুই রেখা সমান্তরাল নয় এবং পরস্পর ছেদও করে না, এরা একই সমতলে থাকে না। ∴ এরা নৈকতলীয় রেখা।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N002$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$একটি সমতলের উপর একটি দ্বিমাত্রিক বস্তুর অভিক্ষেপের মাত্রা কত?$q$, 
   $q$["$1$", "$2$", "$3$", "শূন্য"]$q$::jsonb, 1, $q$বস্তুটির প্রতিটি বিন্দু থেকে সমতলের উপর লম্ব টানলে লম্বগুলোর পাদবিন্দু মিলে সমতলে একটি ক্ষেত্র গঠিত হয়। এই ক্ষেত্রের দৈর্ঘ্য ও প্রস্থ আছে।
 
-∴ অভিক্ষেপের মাত্রা $2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N003$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+∴ অভিক্ষেপের মাত্রা $2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আল-আমিন একাডেমি স্কুল এন্ড কলেজ, চাঁদপুর"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N003$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$একটি ইটের ধার (edge) কয়টি?$q$, 
-  $q$["$6$", "$8$", "$10$", "$12$"]$q$::jsonb, 3, $q$ইট একটি আয়তাকার ঘনবস্তু। এর $6$টি পৃষ্ঠ, $8$টি কৌণিক বিন্দু এবং $12$টি ধার আছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N004$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+  $q$["$6$", "$8$", "$10$", "$12$"]$q$::jsonb, 3, $q$ইট একটি আয়তাকার ঘনবস্তু। এর $6$টি পৃষ্ঠ, $8$টি কৌণিক বিন্দু এবং $12$টি ধার আছে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N004$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$একটি ঘনকের কর্ণ $5\sqrt{2}$ একক হলে, ঘনকটির ধার কত একক?$q$, 
   $q$["$5\\sqrt{2}(\\sqrt{3})^{-1}$", "$5$", "$25$", "$\\sqrt{5}$"]$q$::jsonb, 0, $q$ধরি, ঘনকের ধার $a$ একক। ঘনকের কর্ণ $= \sqrt{3}a$
 
 $\sqrt{3}a = 5\sqrt{2}$
 বা, $a = \frac{5\sqrt{2}}{\sqrt{3}}$
 
-∴ $a = 5\sqrt{2}(\sqrt{3})^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+∴ $a = 5\sqrt{2}(\sqrt{3})^{-1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$6$ সে.মি. ভূমির ব্যাসার্ধ ও $8$ সে.মি. হেলানো উচ্চতাবিশিষ্ট একটি কোণকের বক্রতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$36π$", "$48π$", "$72π$", "$96π$"]$q$::jsonb, 1, $q$![চিত্র](samples/hm/g-wff196ed.png)
 
 কোণকের বক্রতলের ক্ষেত্রফল $= πrl$
-$= π × 6 × 8 = 48π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N006$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+$= π × 6 × 8 = 48π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N006$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$একটি বর্গের কর্ণ $8\sqrt{2}$ সে.মি. হলে, এর ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
   $q$["$8$", "$8\\sqrt{2}$", "$64$", "$128$"]$q$::jsonb, 2, $q$ধরি, বর্গের বাহু $a$ সে.মি.। বর্গের কর্ণ $= \sqrt{2}a$
 
 $\sqrt{2}a = 8\sqrt{2}$
 ∴ $a = 8$
 
-∴ ক্ষেত্রফল $= 8^2 = 64$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+∴ ক্ষেত্রফল $= 8^2 = 64$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$একটি সমবৃত্তভূমিক কোণকের উচ্চতা $24$ সে.মি. এবং আয়তন $392π$ ঘন সে.মি. হলে, এর হেলানো উচ্চতা কত সে.মি.?$q$, 
   $q$["$7$", "$24$", "$25$", "$50$"]$q$::jsonb, 2, $q$$\frac{1}{3}πr^2 × 24 = 392π$
 বা, $8r^2 = 392$
@@ -587,14 +587,14 @@ $\sqrt{2}a = 8\sqrt{2}$
 ∴ $r = 7$
 
 হেলানো উচ্চতা $l = \sqrt{24^2 + 7^2}$
-$= \sqrt{576 + 49} = \sqrt{625} = 25$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-13-MCQ-N008$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+$= \sqrt{576 + 49} = \sqrt{625} = 25$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-N008$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$একটি বলের ব্যাস $3$ সে.মি.। বলটির আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$3π$", "$\\frac{9}{2}π$", "$9π$", "$36π$"]$q$::jsonb, 1, $q$বলের ব্যাসার্ধ $r = \frac{3}{2}$ সে.মি.
 
 আয়তন $= \frac{4}{3}πr^3$
 $= \frac{4}{3}π × \left(\frac{3}{2}\right)^3$
-$= \frac{4}{3}π × \frac{27}{8} = \frac{9}{2}π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+$= \frac{4}{3}π × \frac{27}{8} = \frac{9}{2}π$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
