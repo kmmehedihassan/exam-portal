@@ -1,0 +1,277 @@
+-- =====================================================================
+--  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
+--  57 new MCQs and 0 new short questions.
+--  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
+--  Safe to run again: nothing is duplicated and students' progress is not touched.
+-- =====================================================================
+insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
+                               correct_index, explanation, answer, parts, image_url, boards, schools) values
+($q$SSC-HM-14-MCQ-G001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1401, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপ করলে $3$ উঠার সম্ভাবনা কোনটি?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{2}$"]$q$::jsonb, 0, $q$মোট ফলাফল $6$টি।
+$3$ উঠার অনুকূল ফলাফল $1$টি।
+সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1402, $q$mcq$q$, 
+  $q$একটি থলিতে $12$টি নীল, $16$টি সাদা ও $20$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{16}$", "$\\frac{1}{12}$", "$\\frac{1}{8}$", "$\\frac{1}{4}$"]$q$::jsonb, 3, $q$মোট বল $= 12 + 16 + 20 = 48$টি
+সম্ভাবনা $= \frac{12}{48} = \frac{1}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G003$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1403, $q$mcq$q$, 
+  $q$একটি থলিতে $12$টি নীল, $16$টি সাদা ও $20$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{16}$", "$\\frac{1}{48}$"]$q$::jsonb, 1, $q$মোট বল $48$টি, সাদা $16$টি।
+সাদা হওয়ার সম্ভাবনা $= \frac{16}{48} = \frac{1}{3}$
+সাদা না হওয়ার সম্ভাবনা $= 1 - \frac{1}{3} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G012$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1412, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপ করলে $3$ দ্বারা বিভাজ্য সংখ্যা হওয়ার অনুকূল ফলাফল কয়টি?$q$, 
+  $q$["$1$", "$2$", "$3$", "$4$"]$q$::jsonb, 1, $q$$1$ থেকে $6$ এর মধ্যে $3$ দ্বারা বিভাজ্য সংখ্যা $3$ ও $6$
+অনুকূল ফলাফল $2$টি।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G013$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1413, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপ করলে $4$ না উঠার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 3, $q$$4$ উঠার সম্ভাবনা $= \frac{1}{6}$
+$4$ না উঠার সম্ভাবনা $= 1 - \frac{1}{6} = \frac{5}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G014$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1414, $q$mcq$q$, 
+  $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপে মৌলিক ও জোড় সংখ্যা উঠার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 0, $q$মৌলিক সংখ্যা $\{2, 3, 5\}$, জোড় সংখ্যা $\{2, 4, 6\}$
+দুটিতেই আছে শুধু $2$, অর্থাৎ অনুকূল ফলাফল $1$টি।
+সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G016$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1416, $q$mcq$q$, 
+  $q$$11$ থেকে $21$ পর্যন্ত স্বাভাবিক সংখ্যাগুলোর মধ্যে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলে, সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{2}{5}$", "$\\frac{5}{10}$", "$\\frac{4}{11}$", "$\\frac{5}{11}$"]$q$::jsonb, 2, $q$মোট সংখ্যা $= 21 - 11 + 1 = 11$টি
+মৌলিক সংখ্যা $11, 13, 17, 19$, অর্থাৎ $4$টি।
+সম্ভাবনা $= \frac{4}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G018$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1418, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপ করলে $3$ দ্বারা বিভাজ্য সংখ্যা আসার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"]$q$::jsonb, 1, $q$$3$ দ্বারা বিভাজ্য সংখ্যা $3$ ও $6$, অর্থাৎ $2$টি।
+সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি করোনেশন মাধ্যমিক বালিকা বিদ্যালয়, খুলনা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G019$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1419, $q$mcq$q$, 
+  $q$প্রথম বিশটি স্বাভাবিক সংখ্যা হতে দৈবভাবে একটি সংখ্যা নেওয়া হলো। সংখ্যাটি পূর্ণবর্গ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{2}$", "$\\frac{1}{5}$", "$\\frac{1}{20}$", "$\\frac{3}{20}$"]$q$::jsonb, 1, $q$$1$ থেকে $20$ এর মধ্যে পূর্ণবর্গ $1, 4, 9, 16$, অর্থাৎ $4$টি।
+সম্ভাবনা $= \frac{4}{20} = \frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি পি. এন. বালিকা উচ্চ বিদ্যালয়, রাজশাহী"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1421, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $6$টি সাদা ও $4$টি নীল বল আছে। দৈবভাবে একটি বল তুলে নিলে তা লাল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{18}$", "$\\frac{2}{7}$", "$\\frac{1}{3}$", "$\\frac{4}{9}$"]$q$::jsonb, 1, $q$মোট বল $= 4 + 6 + 4 = 14$টি
+সম্ভাবনা $= \frac{4}{14} = \frac{2}{7}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়, বগুড়া"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G023$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1423, $q$mcq$q$, 
+  $q$$10$ থেকে $20$ পর্যন্ত সংখ্যাগুলো হতে একটি সংখ্যা দৈবভাবে চয়ন করলে, সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{3}{11}$", "$\\frac{4}{11}$", "$\\frac{2}{5}$", "$\\frac{7}{11}$"]$q$::jsonb, 1, $q$মোট সংখ্যা $= 20 - 10 + 1 = 11$টি
+মৌলিক সংখ্যা $11, 13, 17, 19$, অর্থাৎ $4$টি।
+সম্ভাবনা $= \frac{4}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G025$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1425, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি সাদা ও $5$টি লাল বল আছে। দৈবভাবে একটি বল তুলে আনা হলে, বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{9}$", "$\\frac{4}{9}$", "$\\frac{5}{9}$", "$1$"]$q$::jsonb, 1, $q$মোট বল $= 4 + 5 = 9$টি, সাদা $4$টি।
+সম্ভাবনা $= \frac{4}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G026$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1426, $q$mcq$q$, 
+  $q$একটি বাক্সে $2$টি কালো, $2$টি লাল এবং $5$টি নীল বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{5}{9}$", "$\\frac{4}{9}$", "$\\frac{1}{5}$", "$\\frac{1}{9}$"]$q$::jsonb, 0, $q$মোট বল $= 2 + 2 + 5 = 9$টি, নীল $5$টি।
+সম্ভাবনা $= \frac{5}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G027$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1427, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $5$টি সাদা ও $2$টি কালো বল আছে। দৈবভাবে একটি বল নিলে বলটি লাল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{4}$", "$\\frac{2}{11}$", "$\\frac{4}{11}$", "$\\frac{5}{11}$"]$q$::jsonb, 2, $q$মোট বল $= 4 + 5 + 2 = 11$টি, লাল $4$টি।
+সম্ভাবনা $= \frac{4}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1428, $q$mcq$q$, 
+  $q$$\text{DHAKA}$ শব্দটির প্রতিটি বর্ণ আলাদা করে একটি বাক্সে রাখা হলো। দৈবভাবে একটি বর্ণ তোলা হলে, সেটি $A$ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$0$", "$1$", "$\\frac{2}{5}$", "$\\frac{3}{5}$"]$q$::jsonb, 2, $q$শব্দটিতে মোট বর্ণ $5$টি, $A$ আছে $2$টি।
+সম্ভাবনা $= \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G029$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1429, $q$mcq$q$, 
+  $q$একটি বাক্সে $5$টি লাল, $7$টি সাদা ও $6$টি বেগুনি বল আছে। বাক্সটি থেকে নিরপেক্ষভাবে একটি বল তোলা হলে তা লাল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$0$", "$\\frac{5}{18}$", "$\\frac{6}{18}$", "$\\frac{7}{18}$"]$q$::jsonb, 1, $q$মোট বল $= 5 + 7 + 6 = 18$টি, লাল $5$টি।
+সম্ভাবনা $= \frac{5}{18}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G030$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1430, $q$mcq$q$, 
+  $q$একটি থলিতে $10$টি লাল, $5$টি কালো, $4$টি সাদা ও $6$টি হলুদ মার্বেল আছে। নিরপেক্ষভাবে একটি মার্বেল তোলা হলে মার্বেলটি হলুদ বা কালো হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{11}{25}$", "$\\frac{10}{25}$", "$\\frac{12}{25}$", "$\\frac{13}{25}$"]$q$::jsonb, 0, $q$মোট মার্বেল $= 10 + 5 + 4 + 6 = 25$টি
+হলুদ বা কালো $= 6 + 5 = 11$টি
+সম্ভাবনা $= \frac{11}{25}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G031$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1431, $q$mcq$q$, 
+  $q$একটি থলেতে $5$টি লাল, $4$টি কালো ও $6$টি সাদা বল আছে। প্রতিবার বলটি ফেরত রেখে পরপর তিনবার একটি করে বল উঠানো হলো। তিনবারই বলটি লাল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{3}$", "$\\frac{1}{9}$", "$\\frac{1}{27}$", "$\\frac{1}{81}$"]$q$::jsonb, 2, $q$মোট বল $15$টি। প্রতিবার লাল হওয়ার সম্ভাবনা $= \frac{5}{15} = \frac{1}{3}$
+বল ফেরত রাখা হয়, তাই প্রতিবার সম্ভাবনা একই।
+তিনবারই লাল $= \frac{1}{3} × \frac{1}{3} × \frac{1}{3} = \frac{1}{27}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G032$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1432, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল এবং $5$টি কালো বল আছে। দৈবভাবে একটি বল নিলে বলটি কালো হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{5}{9}$", "$\\frac{4}{9}$", "$\\frac{9}{5}$", "$\\frac{9}{4}$"]$q$::jsonb, 0, $q$মোট বল $= 4 + 5 = 9$টি, কালো $5$টি।
+সম্ভাবনা $= \frac{5}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, পার্বতীপুর, দিনাজপুর"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G033$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1433, $q$mcq$q$, 
+  $q$একটি থলেতে $8$টি লাল ও $5$টি সাদা বল আছে। দৈবভাবে একটি বল তুলে আনা হলো। বলটি কালো হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{8}{13}$", "$\\frac{5}{13}$", "$\\frac{13}{13}$", "$0$"]$q$::jsonb, 3, $q$থলেতে কোনো কালো বল নেই, তাই এটি অসম্ভব ঘটনা।
+সম্ভাবনা $= \frac{0}{13} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G036$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1436, $q$mcq$q$, 
+  $q$$1$ থেকে $10$ পর্যন্ত ক্রমিক নম্বর দেওয়া টিকেটগুলো ভালোভাবে মিশিয়ে একটি টিকেট দৈবভাবে নিলে, টিকেটটি $2$ অথবা $3$ এর গুণিতক হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{3}{20}$", "$\\frac{7}{10}$", "$\\frac{4}{5}$", "$\\frac{9}{10}$"]$q$::jsonb, 1, $q$$2$ অথবা $3$ এর গুণিতক $2, 3, 4, 6, 8, 9, 10$, অর্থাৎ $7$টি।
+সম্ভাবনা $= \frac{7}{10}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G043$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1443, $q$mcq$q$, 
+  $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে $5$ এর কম এবং মৌলিক সংখ্যা পড়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{4}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$"]$q$::jsonb, 1, $q$$5$ এর কম মৌলিক সংখ্যা $2$ ও $3$, অর্থাৎ $2$টি।
+সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G045$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1445, $q$mcq$q$, 
+  $q$$10$টি লাল ও $3$টি কালো বল হতে দৈবভাবে একটি বল নির্বাচন করা হলো—
+i. বলটি লাল হওয়ার সম্ভাবনা $\frac{10}{13}$
+ii. বলটি কালো হওয়ার সম্ভাবনা $\frac{7}{13}$
+iii. বলটি কালো না হওয়ার সম্ভাবনা $\frac{10}{13}$
+নিচের কোনটি সঠিক?
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$মোট বল $13$টি।
+i. লাল হওয়ার সম্ভাবনা $\frac{10}{13}$; সঠিক।
+ii. কালো হওয়ার সম্ভাবনা $\frac{3}{13}$; ভুল।
+iii. কালো না হওয়ার সম্ভাবনা $1 - \frac{3}{13} = \frac{10}{13}$; সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G048$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1448, $q$mcq$q$, 
+  $q$একটি থলিতে $4$টি সাদা, $3$টি লাল ও $5$টি কালো বল আছে। তা থেকে একটি বল দৈবভাবে উত্তোলন করলে—
+i. বলটি সাদা হওয়ার সম্ভাবনা $\frac{1}{3}$
+ii. বলটি লাল হওয়ার সম্ভাবনা $\frac{3}{4}$
+iii. বলটি লাল বা কালো হওয়ার সম্ভাবনা $\frac{2}{3}$
+নিচের কোনটি সঠিক?
+
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$মোট বল $= 4 + 3 + 5 = 12$টি
+i. $\frac{4}{12} = \frac{1}{3}$; সঠিক।
+ii. $\frac{3}{12} = \frac{1}{4}$; ভুল।
+iii. $\frac{3 + 5}{12} = \frac{8}{12} = \frac{2}{3}$; সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়, বরিশাল"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G051$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1451, $q$mcq$q$, 
+  $q$একটি থলেতে $16$টি আম, $20$টি কলা এবং $28$টি কমলা আছে। দৈবভাবে একটি ফল নেওয়া হলো। ফলটি আম না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{4}$", "$\\frac{9}{16}$", "$\\frac{11}{16}$", "$\\frac{3}{4}$"]$q$::jsonb, 3, $q$মোট ফল $= 16 + 20 + 28 = 64$টি
+আম হওয়ার সম্ভাবনা $= \frac{16}{64} = \frac{1}{4}$
+আম না হওয়ার সম্ভাবনা $= 1 - \frac{1}{4} = \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G054$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1454, $q$mcq$q$, 
+  $q$একটি বাক্সে $16$টি লাল, $24$টি নীল ও $8$টি কালো কলম আছে। একটি কলম দৈবভাবে নির্বাচন করা হলো। কলমটি কালো হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{6}$", "$\\frac{1}{8}$"]$q$::jsonb, 2, $q$মোট কলম $= 16 + 24 + 8 = 48$টি
+সম্ভাবনা $= \frac{8}{48} = \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1455, $q$mcq$q$, 
+  $q$একটি বাক্সে $16$টি লাল, $24$টি নীল ও $8$টি কালো কলম আছে। একটি কলম দৈবভাবে নির্বাচন করা হলো। কলমটি নীল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$1$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{24}$"]$q$::jsonb, 1, $q$মোট কলম $48$টি, নীল $24$টি।
+নীল না হওয়ার সম্ভাবনা $= 1 - \frac{24}{48} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G056$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1456, $q$mcq$q$, 
+  $q$একটি থলেতে $32$টি নীল, $24$টি লাল ও $40$টি সাদা বল আছে। দৈবভাবে একটি বল তুলে নেওয়া হলো। বলটি নীল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{32}$", "$\\frac{1}{24}$", "$\\frac{1}{4}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$মোট বল $= 32 + 24 + 40 = 96$টি
+সম্ভাবনা $= \frac{32}{96} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G057$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1457, $q$mcq$q$, 
+  $q$একটি থলেতে $32$টি নীল, $24$টি লাল ও $40$টি সাদা বল আছে। দৈবভাবে একটি বল তুলে নেওয়া হলো। বলটি সাদা না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{50}$", "$\\frac{1}{40}$", "$\\frac{5}{12}$", "$\\frac{7}{12}$"]$q$::jsonb, 3, $q$মোট বল $96$টি, সাদা $40$টি।
+সাদা না হওয়ার সম্ভাবনা $= 1 - \frac{40}{96} = 1 - \frac{5}{12} = \frac{7}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G058$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1458, $q$mcq$q$, 
+  $q$একটি বাক্সে $14$টি লাল, $20$টি সাদা এবং $16$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{19}{20}$", "$\\frac{3}{5}$", "$\\frac{2}{5}$", "$\\frac{1}{20}$"]$q$::jsonb, 2, $q$মোট বল $= 14 + 20 + 16 = 50$টি
+সম্ভাবনা $= \frac{20}{50} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G059$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1459, $q$mcq$q$, 
+  $q$একটি বাক্সে $14$টি লাল, $20$টি সাদা এবং $16$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি কালো না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{8}{25}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$", "$\\frac{17}{25}$"]$q$::jsonb, 3, $q$মোট বল $50$টি, কালো $16$টি।
+কালো না হওয়ার সম্ভাবনা $= 1 - \frac{16}{50} = 1 - \frac{8}{25} = \frac{17}{25}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G062$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1462, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $6$টি সাদা এবং $8$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি কালো হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{2}{9}$", "$\\frac{1}{3}$", "$\\frac{4}{9}$", "$\\frac{5}{9}$"]$q$::jsonb, 2, $q$মোট বল $= 4 + 6 + 8 = 18$টি
+সম্ভাবনা $= \frac{8}{18} = \frac{4}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G063$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1463, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $6$টি সাদা এবং $8$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি লাল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{2}{9}$", "$\\frac{1}{3}$", "$\\frac{4}{9}$", "$\\frac{7}{9}$"]$q$::jsonb, 3, $q$মোট বল $18$টি, লাল $4$টি।
+লাল না হওয়ার সম্ভাবনা $= 1 - \frac{4}{18} = 1 - \frac{2}{9} = \frac{7}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G064$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1464, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি নীল, $16$টি সাদা এবং $20$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{16}$", "$\\frac{1}{12}$", "$\\frac{1}{14}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$মোট বল $= 12 + 16 + 20 = 48$টি
+সম্ভাবনা $= \frac{16}{48} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G065$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1465, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি নীল, $16$টি সাদা এবং $20$টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{2}{3}$", "$\\frac{3}{4}$", "$\\frac{1}{2}$", "$\\frac{7}{12}$"]$q$::jsonb, 1, $q$মোট বল $48$টি, নীল $12$টি।
+নীল না হওয়ার সম্ভাবনা $= 1 - \frac{12}{48} = 1 - \frac{1}{4} = \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G066$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1466, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি সবুজ, $16$টি সাদা এবং $26$টি লাল বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{54}$", "$\\frac{1}{27}$", "$\\frac{8}{27}$", "$\\frac{1}{2}$"]$q$::jsonb, 2, $q$মোট বল $= 12 + 16 + 26 = 54$টি
+সম্ভাবনা $= \frac{16}{54} = \frac{8}{27}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G067$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1467, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি সবুজ, $16$টি সাদা এবং $26$টি লাল বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সবুজ বা সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{16}{27}$", "$\\frac{14}{27}$", "$\\frac{12}{27}$", "$\\frac{4}{27}$"]$q$::jsonb, 1, $q$মোট বল $54$টি।
+সবুজ বা সাদা $= 12 + 16 = 28$টি
+সম্ভাবনা $= \frac{28}{54} = \frac{14}{27}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G068$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1468, $q$mcq$q$, 
+  $q$একটি বাক্সে $4$টি লাল, $5$টি সাদা ও $6$টি কালো বল আছে। দৈবভাবে একটি বল চয়ন করা হলো। বলটি লাল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{4}{15}$", "$\\frac{1}{3}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$"]$q$::jsonb, 0, $q$মোট বল $= 4 + 5 + 6 = 15$টি
+সম্ভাবনা $= \frac{4}{15}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G069$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1469, $q$mcq$q$, 
+  $q$একটি বাক্সে $4$টি লাল, $5$টি সাদা ও $6$টি কালো বল আছে। দৈবভাবে একটি বল চয়ন করা হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{4}{15}$", "$\\frac{1}{3}$", "$\\frac{2}{5}$", "$\\frac{4}{5}$"]$q$::jsonb, 1, $q$মোট বল $15$টি, সাদা $5$টি।
+সম্ভাবনা $= \frac{5}{15} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G070$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1470, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $5$টি কালো ও $3$টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সবুজ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$0$", "$\\frac{1}{3}$", "$\\frac{1}{4}$", "$\\frac{5}{12}$"]$q$::jsonb, 0, $q$থলেতে সবুজ বল নেই, তাই ঘটনাটি অসম্ভব।
+সম্ভাবনা $= \frac{0}{12} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G071$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1471, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $5$টি কালো ও $3$টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি কালো হওয়ার শতকরা সম্ভাবনা কত?$q$, 
+  $q$["$41.67$%", "$33.33$%", "$25$%", "$20$%"]$q$::jsonb, 0, $q$মোট বল $12$টি, কালো $5$টি।
+শতকরা সম্ভাবনা $= \frac{5}{12} × 100 \approx  41.67$%$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G074$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1474, $q$mcq$q$, 
+  $q$একটি থলিতে $12$টি লাল, $8$টি সবুজ ও $4$টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি হলুদ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{24}$", "$\\frac{1}{6}$", "$\\frac{1}{4}$", "$\\frac{5}{6}$"]$q$::jsonb, 1, $q$মোট বল $= 12 + 8 + 4 = 24$টি
+সম্ভাবনা $= \frac{4}{24} = \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G075$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1475, $q$mcq$q$, 
+  $q$একটি থলিতে $12$টি লাল, $8$টি সবুজ ও $4$টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সবুজ না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{24}$", "$\\frac{1}{8}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$"]$q$::jsonb, 3, $q$মোট বল $24$টি, সবুজ $8$টি।
+সবুজ না হওয়ার সম্ভাবনা $= 1 - \frac{8}{24} = 1 - \frac{1}{3} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G078$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1478, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি লাল, $18$টি কালো ও $10$টি নীল বল আছে। দৈবভাবে একটি বল উঠানো হলো। বলটি কালো না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{7}{10}$", "$\\frac{11}{20}$", "$\\frac{9}{20}$", "$\\frac{3}{20}$"]$q$::jsonb, 1, $q$মোট বল $= 12 + 18 + 10 = 40$টি
+কালো না হওয়ার সম্ভাবনা $= \frac{12 + 10}{40} = \frac{22}{40} = \frac{11}{20}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G079$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1479, $q$mcq$q$, 
+  $q$একটি থলেতে $12$টি লাল, $18$টি কালো ও $10$টি নীল বল আছে। দৈবভাবে একটি বল উঠানো হলো। বলটি লাল অথবা কালো অথবা নীল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$1$", "$\\frac{1}{4}$", "$\\frac{11}{20}$", "$\\frac{3}{4}$"]$q$::jsonb, 0, $q$থলেতে এই তিন রঙের বলই আছে, তাই ঘটনাটি নিশ্চিত।
+সম্ভাবনা $= \frac{40}{40} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G080$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1480, $q$mcq$q$, 
+  $q$একটি থলেতে $4$টি লাল, $5$টি কালো ও $3$টি সাদা বল আছে। থলে থেকে একটি বল তোলা হলো। বলটি লাল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{3}$", "$\\frac{1}{4}$", "$\\frac{2}{3}$", "$\\frac{1}{12}$"]$q$::jsonb, 2, $q$মোট বল $12$টি, লাল $4$টি।
+লাল না হওয়ার সম্ভাবনা $= 1 - \frac{4}{12} = 1 - \frac{1}{3} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G081$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1481, $q$mcq$q$, 
+  $q$$1$ থেকে $20$ পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে চয়ন করা হলো। সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{2}{5}$", "$\\frac{9}{20}$", "$\\frac{1}{2}$", "$\\frac{4}{5}$"]$q$::jsonb, 0, $q$মৌলিক সংখ্যা $2, 3, 5, 7, 11, 13, 17, 19$, অর্থাৎ $8$টি।
+সম্ভাবনা $= \frac{8}{20} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G082$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1482, $q$mcq$q$, 
+  $q$$1$ থেকে $20$ পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে চয়ন করা হলো। সংখ্যাটি একই সাথে $2$ ও $3$ দ্বারা বিভাজ্য না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{3}{20}$", "$\\frac{17}{20}$", "$\\frac{13}{20}$", "$\\frac{7}{20}$"]$q$::jsonb, 1, $q$$2$ ও $3$ উভয় দ্বারা বিভাজ্য সংখ্যা $6, 12, 18$, অর্থাৎ $3$টি।
+না হওয়ার সম্ভাবনা $= 1 - \frac{3}{20} = \frac{17}{20}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয়, টাঙ্গাইল"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G085$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1485, $q$mcq$q$, 
+  $q$একটি ঝুড়িতে $18$টি আম, $24$টি আপেল ও $15$টি কমলা আছে। ঝুড়িটি হতে দৈবভাবে একটি ফল নেওয়া হলো। ফলটি আম হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{6}{19}$", "$\\frac{24}{57}$", "$\\frac{39}{57}$", "$18$"]$q$::jsonb, 0, $q$মোট ফল $= 18 + 24 + 15 = 57$টি
+সম্ভাবনা $= \frac{18}{57} = \frac{6}{19}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G086$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1486, $q$mcq$q$, 
+  $q$একটি ঝুড়িতে $18$টি আম, $24$টি আপেল ও $15$টি কমলা আছে। ঝুড়িটি হতে দৈবভাবে একটি ফল নেওয়া হলো। ফলটি আপেল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{8}{19}$", "$\\frac{11}{19}$", "$\\frac{8}{11}$", "$\\frac{18}{19}$"]$q$::jsonb, 1, $q$মোট ফল $57$টি।
+আপেল নয় এমন ফল $= 18 + 15 = 33$টি
+সম্ভাবনা $= \frac{33}{57} = \frac{11}{19}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G087$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1487, $q$mcq$q$, 
+  $q$একটি বাক্সে $8$টি সবুজ, $4$টি নীল ও $12$টি লাল কলম আছে। দৈবভাবে একটি কলম নেওয়া হলো। কলমটি নীল না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{4}{24}$", "$\\frac{1}{6}$", "$\\frac{5}{6}$", "$\\frac{1}{4}$"]$q$::jsonb, 2, $q$মোট কলম $= 8 + 4 + 12 = 24$টি
+নীল না হওয়ার সম্ভাবনা $= 1 - \frac{4}{24} = 1 - \frac{1}{6} = \frac{5}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G088$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1488, $q$mcq$q$, 
+  $q$একটি বাক্সে $8$টি সবুজ, $4$টি নীল ও $12$টি লাল কলম আছে। দৈবভাবে একটি কলম নেওয়া হলো। কলমটি সবুজ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{24}$", "$\\frac{1}{8}$", "$\\frac{2}{3}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$মোট কলম $24$টি, সবুজ $8$টি।
+সম্ভাবনা $= \frac{8}{24} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G091$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1491, $q$mcq$q$, 
+  $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপে বিজোড় সংখ্যা আসার সম্ভাবনা কোনটি?$q$, 
+  $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$1$"]$q$::jsonb, 2, $q$বিজোড় সংখ্যা $1, 3, 5$, অর্থাৎ $3$টি।
+সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G098$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1498, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপের ক্ষেত্রে—
+i. বিজোড় সংখ্যা পাওয়ার সম্ভাবনা $\frac{1}{2}$
+ii. মৌলিক সংখ্যা পাওয়ার সম্ভাবনা $\frac{1}{2}$
+iii. $7$ পাওয়ার সম্ভাবনা $0$
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. বিজোড় $1, 3, 5$; সম্ভাবনা $\frac{3}{6} = \frac{1}{2}$; সঠিক।
+ii. মৌলিক $2, 3, 5$; সম্ভাবনা $\frac{3}{6} = \frac{1}{2}$; সঠিক।
+iii. ছক্কায় $7$ নেই, সম্ভাবনা $0$; সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G099$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 1499, $q$mcq$q$, 
+  $q$একটি ছক্কা নিক্ষেপের ক্ষেত্রে—
+i. বিজোড় সংখ্যা হওয়ার অনুকূল ফলাফল $3$টি
+ii. জোড় সংখ্যা হওয়ার সম্ভাবনা $\frac{1}{2}$
+iii. মৌলিক সংখ্যা হওয়ার সম্ভাবনা $\frac{1}{2}$
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "i ও ii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. বিজোড় $1, 3, 5$, অর্থাৎ $3$টি; সঠিক।
+ii. জোড় $2, 4, 6$; সম্ভাবনা $\frac{3}{6} = \frac{1}{2}$; সঠিক।
+iii. মৌলিক $2, 3, 5$; সম্ভাবনা $\frac{3}{6} = \frac{1}{2}$; সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G100$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1500, $q$mcq$q$, 
+  $q$একটি থলেতে $16$টি নীল, $12$টি লাল ও $20$টি সাদা বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{16}$", "$\\frac{1}{12}$", "$\\frac{1}{4}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$মোট বল $= 16 + 12 + 20 = 48$টি
+সম্ভাবনা $= \frac{16}{48} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-G101$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1501, $q$mcq$q$, 
+  $q$একটি থলেতে $16$টি নীল, $12$টি লাল ও $20$টি সাদা বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
+  $q$["$\\frac{1}{48}$", "$\\frac{1}{4}$", "$\\frac{1}{12}$", "$\\frac{5}{12}$"]$q$::jsonb, 3, $q$মোট বল $48$টি, সাদা $20$টি।
+সম্ভাবনা $= \frac{20}{48} = \frac{5}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb)
+on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
+  chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
+  qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
+  explanation = excluded.explanation, answer = excluded.answer, parts = excluded.parts, image_url = excluded.image_url,
+  boards = excluded.boards, schools = excluded.schools;
