@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  75 new MCQs and 0 new short questions.
+--  77 new MCQs and 0 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -355,6 +355,15 @@ $πr^2 = π × 3^2 = 9π$ বর্গমিটার$q$, $q$$q$, $q$[]$q$::json
   $q$ঘনকের ধার $a$ একক হলে সমগ্রতলের ক্ষেত্রফল নির্ণয়ের সূত্র কোনটি?$q$, 
   $q$["$4a^2$ বর্গ একক", "$6a^2$ বর্গ একক", "$8a^2$ বর্গ একক", "$9a^2$ বর্গ একক"]$q$::jsonb, 1, $q$ঘনকের $6$টি তলের প্রতিটি $a$ বাহুর বর্গ।
 সমগ্রতল $= 6 × a^2 = 6a^2$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G071$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Guide book"]$q$::jsonb, 1471, $q$mcq$q$, 
+  $q$একটি ক্যাপসুলের দৈর্ঘ্য $12$ সে.মি.। এর অর্ধগোলাকৃতি অংশের ব্যাসার্ধ $2$ সে.মি. হলে সিলিন্ডার আকৃতির অংশের দৈর্ঘ্য কত?$q$, 
+  $q$["$10$ সে.মি.", "$6$ সে.মি.", "$8$ সে.মি.", "$4$ সে.মি."]$q$::jsonb, 2, $q$দুই প্রান্তের অর্ধগোলক মিলে $2 × 2 = 4$ সে.মি. দৈর্ঘ্য নেয়।
+সিলিন্ডার অংশ $= 12 - 4 = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G072$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Guide book"]$q$::jsonb, 1472, $q$mcq$q$, 
+  $q$একটি ক্যাপসুলের দৈর্ঘ্য $15$ সে.মি.। এর দুই প্রান্তের অর্ধগোলাকৃতি অংশের পৃষ্ঠতলের ক্ষেত্রফল $36π$ বর্গ সে.মি. হলে সিলিন্ডার আকৃতির অংশের ব্যাসার্ধ কত?$q$, 
+  $q$["$2$ সে.মি.", "$3$ সে.মি.", "$4$ সে.মি.", "$6$ সে.মি."]$q$::jsonb, 1, $q$দুই অর্ধগোলক মিলে একটি পূর্ণ গোলক, তাই $4πr^2 = 36π$
+বা, $r^2 = 9$
+∴ $r = 3$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-G073$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1473, $q$mcq$q$, 
   $q$প্রিজমের ক্ষেত্রে—
 i. সমগ্রতলের ক্ষেত্রফল = ভূমির ক্ষেত্রফল + পার্শ্বতলগুলোর ক্ষেত্রফল
