@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  9 new MCQs and 0 new short questions.
+--  10 new MCQs and 0 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -10,6 +10,16 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $5$ সে.মি., প্রস্থ $4$ সে.মি. এবং উচ্চতা $3$ সে.মি.। এর কর্ণ কত?$q$, 
   $q$["$5\\sqrt{2}$ সে.মি.", "$25$ সে.মি.", "$25\\sqrt{2}$ সে.মি.", "$50$ সে.মি."]$q$::jsonb, 0, $q$কর্ণ $= \sqrt{a^2 + b^2 + c^2}$
 $= \sqrt{5^2 + 4^2 + 3^2} = \sqrt{50} = 5\sqrt{2}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G002$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Solids made by rotation$q$, $q$["Guide book"]$q$::jsonb, 1402, $q$mcq$q$, 
+  $q$কোনো সমকোণী ত্রিভুজের অতিভুজ ভিন্ন অপর বাহুদ্বয়ের দৈর্ঘ্য $4$ সে.মি. ও $3$ সে.মি.। ত্রিভুজটিকে বৃহত্তর বাহুর চতুর্দিকে ঘোরালে—
+i. উৎপন্ন ঘনবস্তুটি একটি সমবৃত্তভূমিক কোণক
+ii. উৎপন্ন ঘনবস্তুটি একটি সমবৃত্তভূমিক সিলিন্ডার
+iii. উৎপন্ন ঘনবস্তুটির ভূমির ক্ষেত্রফল $9π$ বর্গ সে.মি.
+নিচের কোনটি সঠিক?$q$, 
+  $q$["i", "ii", "i ও iii", "ii ও iii"]$q$::jsonb, 2, $q$সমকোণী ত্রিভুজ সমকোণ সংলগ্ন বাহুর চারদিকে ঘুরলে কোণক হয়। তাই i সঠিক, ii ভুল।
+
+বৃহত্তর বাহু $4$ সে.মি. অক্ষ, তাই ব্যাসার্ধ $3$ সে.মি.
+ভূমির ক্ষেত্রফল $= π × 3^2 = 9π$ বর্গ সে.মি.। তাই iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-G018$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1418, $q$mcq$q$, 
   $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $8$ সে.মি., প্রস্থ $4$ সে.মি. ও উচ্চতা $3$ সে.মি. হলে এর কর্ণ কত সে.মি.?$q$, 
   $q$["$5\\sqrt{2}$", "$25$", "$25\\sqrt{2}$", "$\\sqrt{89}$"]$q$::jsonb, 3, $q$কর্ণ $= \sqrt{8^2 + 4^2 + 3^2} = \sqrt{64 + 16 + 9} = \sqrt{89}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
