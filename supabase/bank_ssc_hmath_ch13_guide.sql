@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 44 new short questions.
+--  77 new MCQs and 49 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -649,7 +649,33 @@ $\approx  301.59$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jso
   $q$[]$q$::jsonb, null, $q$$q$, $q$হেলানো উচ্চতা $l = \sqrt{8^2 + 6^2} = 10$ সে.মি.
 
 বক্রতলের ক্ষেত্রফল $= πrl = π × 6 × 10 = 60π$
-$\approx  188.5$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+$\approx  188.5$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G045$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Guide book"]$q$::jsonb, 2445, $q$short$q$, 
+  $q$গোলক বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো অর্ধবৃত্তকে তার ব্যাসকে অক্ষ ধরে ঐ ব্যাসের চতুর্দিকে একবার ঘোরালে যে ঘনবস্তু উৎপন্ন হয়, তাকে গোলক বলে।
+
+অর্ধবৃত্তের কেন্দ্রই গোলকের কেন্দ্র। ঘোরার ফলে অর্ধবৃত্তটি যে তল তৈরি করে, তা গোলকের তল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G046$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Guide book"]$q$::jsonb, 2446, $q$short$q$, 
+  $q$গোলকের সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গোলকের ব্যাসার্ধ $r$ হলে,
+
+পৃষ্ঠতলের ক্ষেত্রফল $= 4πr^2$ বর্গ একক
+আয়তন $= \frac{4}{3}πr^3$ ঘন একক
+কেন্দ্র থেকে $h$ উচ্চতায় তলচ্ছেদে উৎপন্ন বৃত্তের ব্যাসার্ধ $= \sqrt{r^2 - h^2}$ একক$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G047$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Guide book"]$q$::jsonb, 2447, $q$short$q$, 
+  $q$$4$ সে.মি. ব্যাসার্ধের একটি নিরেট গোলকের পৃষ্ঠতলের ক্ষেত্রফল নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$পৃষ্ঠতলের ক্ষেত্রফল $= 4πr^2 = 4π × 4^2 = 64π$
+$\approx  201.06$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G048$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Guide book"]$q$::jsonb, 2448, $q$short$q$, 
+  $q$একটি নিরেট গোলকের ব্যাসার্ধ $9$ সে.মি. হলে, এর পৃষ্ঠতলের ক্ষেত্রফল কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$পৃষ্ঠতলের ক্ষেত্রফল $= 4πr^2 = 4π × 9^2 = 324π$
+$\approx  1017.88$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G049$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Sphere$q$, $q$["Guide book"]$q$::jsonb, 2449, $q$short$q$, 
+  $q$$6$ সে.মি. ব্যাসবিশিষ্ট একটি গোলকের আয়তন নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ব্যাসার্ধ $r = \frac{6}{2} = 3$ সে.মি.
+
+আয়তন $= \frac{4}{3}πr^3 = \frac{4}{3}π × 3^3 = 36π$
+$\approx  113.1$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
