@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 61 new short questions.
+--  103 new MCQs and 63 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -899,6 +899,18 @@ $7^2 = 49$ এবং $8^2 = 64$, তাই $50$ থেকে $60$ এর মধ�
 অনুকূল ফলাফল $6T$, অর্থাৎ $1$টি।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{1}{12}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G059$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Guide book"]$q$::jsonb, 2459, $q$short$q$, 
+  $q$একজন লোকের ঢাকা হতে খুলনা বাসে যাওয়ার সম্ভাবনা $\frac{2}{5}$ এবং খুলনা হতে রাজশাহী ট্রেনে যাওয়ার সম্ভাবনা $\frac{5}{8}$। তথ্যগুলো $\text{Probability tree}$ এর সাহায্যে দেখাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$খুলনা বাসে না যাওয়ার সম্ভাবনা $= 1 - \frac{2}{5} = \frac{3}{5}$
+রাজশাহী ট্রেনে না যাওয়ার সম্ভাবনা $= 1 - \frac{5}{8} = \frac{3}{8}$
+
+![ঢাকা থেকে খুলনা ও খুলনা থেকে রাজশাহী যাওয়ার Probability tree](samples/hm/g14-khulna.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G060$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Guide book"]$q$::jsonb, 2460, $q$short$q$, 
+  $q$লাবণ্যের ঢাকা থেকে বরিশাল লঞ্চে যাওয়ার সম্ভাবনা $\frac{5}{7}$ এবং বরিশাল হতে কুয়াকাটা বাসে যাওয়ার সম্ভাবনা $\frac{4}{5}$। তথ্যগুলো $\text{Probability tree}$ এর সাহায্যে প্রকাশ কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বরিশাল লঞ্চে না যাওয়ার সম্ভাবনা $= 1 - \frac{5}{7} = \frac{2}{7}$
+কুয়াকাটা বাসে না যাওয়ার সম্ভাবনা $= 1 - \frac{4}{5} = \frac{1}{5}$
+
+![ঢাকা থেকে বরিশাল ও বরিশাল থেকে কুয়াকাটা যাওয়ার Probability tree](samples/hm/g14-launch.png)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G061$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book"]$q$::jsonb, 2461, $q$short$q$, 
   $q$দুইটি নিরপেক্ষ ছক্কা নিক্ষেপে প্রাপ্ত সংখ্যা দুইটির যোগফল $10$ অপেক্ষা বড় হওয়ার ফলাফলগুলো লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যোগফল $10$ অপেক্ষা বড় হলে তা $11$ অথবা $12$
