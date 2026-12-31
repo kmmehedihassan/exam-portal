@@ -299,11 +299,11 @@ $x = 0$ হলে $y = 0 ∈ A$
 $x = 1$ হলে $y = 1 ∈ A$
 
 $S = \{(-1, 1), (0, 0), (1, 1)\}$, তাই ডোমেন $= \{-1, 0, 1\}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-01-MCQ-T044$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
+($q$SSC-HM-01-MCQ-T044$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Domain and range of a function$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$$f(x) = \ln x$ এর ডোমেন নিচের কোনটি?$q$, 
   $q$["$(0, ∞)$", "$(-∞, ∞)$", "$[0, ∞)$", "$(-∞, 0)$"]$q$::jsonb, 0, $q$শূন্য ও ঋণাত্মক সংখ্যার লগারিদম হয় না। তাই $x > 0$ হতে হবে।
 
-$∴$ ডোমেন $= (0, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়, শেরপুর"]$q$::jsonb),
+$∴$ ডোমেন $= (0, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়, শেরপুর", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-01-MCQ-T045$q$, 'SSC', 'Higher Math', 1, $q$সেট ও ফাংশন$q$, $q$Relations and their graphs$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$চিত্রের কোন অন্বয়টি ফাংশন নয়?$q$, 
   $q$["চিত্র ১", "চিত্র ২", "চিত্র ৩", "চিত্র ৪"]$q$::jsonb, 2, $q$ফাংশনে $X$ এর প্রতিটি উপাদান $Y$ এর ঠিক একটি উপাদানের সাথে যুক্ত থাকে।

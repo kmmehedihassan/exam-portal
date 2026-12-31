@@ -35,11 +35,11 @@ $x^2$ ধনাত্মক বলে দুটি মানই চলে।$q$,
 বা, $x = 2$
 
 $4^x = 4^2 = 16$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T005$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 5, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T005$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$$a^x = b$, $b^y = c$, $c^z = a$ হলে, নিচের কোন সম্পর্কটি সঠিক?$q$, 
   $q$["$abc = 1$", "$abc = 0$", "$xyz = 1$", "$xyz = 0$"]$q$::jsonb, 2, $q$$a = c^z = (b^y)^z = b^{yz} = (a^x)^{yz} = a^{xyz}$
 
-তাই $xyz = 1$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Jashore", "y": 2024}, {"b": "Chattogram", "y": 2016}, {"b": "Cumilla", "y": 2015}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+তাই $xyz = 1$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}, {"b": "Jashore", "y": 2024}, {"b": "Chattogram", "y": 2016}, {"b": "Cumilla", "y": 2015}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T006$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 6, $q$mcq$q$, 
   $q$$f(x) = \log_3 x$ এর ডোমেন কোনটি?$q$, 
   $q$["$(-∞, ∞)$", "$(0, ∞)$", "$[-∞, ∞]$", "$[0, ∞]$"]$q$::jsonb, 1, $q$শুধু ধনাত্মক সংখ্যার লগারিদম আছে। তাই $x > 0$, অর্থাৎ ডোমেন $(0, ∞)$।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -56,7 +56,7 @@ $\ln x$ যেকোনো বাস্তব মান নিতে পার�
 $y = \ln x$ হলে $x = e^y$, তাই $F^{-1}(x) = e^x$।
 
 তিনটিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T008$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 8, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T008$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$$\sqrt{4^x} = \sqrt[4]{8^y}$ হলে $\frac{x}{y}$ এর মান কত?$q$, 
   $q$["$\\frac{2}{3}$", "$\\frac{3}{4}$", "$\\frac{4}{5}$", "$\\frac{3}{2}$"]$q$::jsonb, 1, $q$$\sqrt{4^x} = 2^x$ এবং $\sqrt[4]{8^y} = 2^{\frac{3y}{4}}$
 
@@ -164,15 +164,15 @@ $P = \frac{1}{x^b + x^{-c} + 1} + \frac{1}{x^c + x^{-a} + 1} + \frac{1}{x^a + x^
 ($q$SSC-HM-09-CQ-T008$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms and exponential functions$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2008, $q$cq$q$, 
   $q$(i) $y = \ln\frac{13 + x}{13 - x}$ এবং (ii) $p = \left(k - \frac{3y}{2}\right)^n$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$8 - 4 + 2 - 1 + \\cdots$ অসীম গুণোত্তর ধারাটির (অসীমতক) সমষ্টি নির্ণয় কর (যদি থাকে)।", "a": "$a = 8$, $r = -\\frac{1}{2}$\n\n$|r| = \\frac{1}{2} < 1$, তাই সমষ্টি আছে।\n\n$S_∞ = \\frac{8}{1 + \\frac{1}{2}} = \\frac{16}{3}$", "marks": 2}, {"q": "(i) নং অনুসারে $y$ এর ডোমেন ও রেঞ্জ নির্ণয় কর।", "a": "**ডোমেন:** $\\frac{13 + x}{13 - x} > 0$\n\n- লব ও হর দুটিই ধনাত্মক: $x > -13$ এবং $x < 13$, তাই $-13 < x < 13$\n- দুটিই ঋণাত্মক: $x < -13$ এবং $x > 13$, একসাথে অসম্ভব\n\nডোমেন $= (-13, 13)$\n\n**রেঞ্জ:** $e^y = \\frac{13 + x}{13 - x}$\nবা, $13e^y - xe^y = 13 + x$\nবা, $x = \\frac{13(e^y - 1)}{e^y + 1}$\n\n$e^y + 1$ কখনো শূন্য নয়, তাই $y$ এর সব বাস্তব মানের জন্য $x$ বাস্তব।\n\nরেঞ্জ $= \\mathbb{R}$", "marks": 4}, {"q": "$k = 2$ এবং $p$ এর বিস্তৃতির ৩য় পদের সহগ ৫ম পদের সহগের $\\frac{32}{3}$ গুণ হলে $n$ এর মান নির্ণয় কর, যেখানে $n ≠ 1$।", "a": "$p = \\left(2 - \\frac{3y}{2}\\right)^n$\n\n৩য় পদের সহগ $= {}^nC_2\\, 2^{n-2}\\left(-\\frac{3}{2}\\right)^2 = {}^nC_2\\, 2^{n-2} \\cdot \\frac{9}{4}$\n৫ম পদের সহগ $= {}^nC_4\\, 2^{n-4}\\left(-\\frac{3}{2}\\right)^4 = {}^nC_4\\, 2^{n-4} \\cdot \\frac{81}{16}$\n\n${}^nC_2\\, 2^{n-2} \\cdot \\frac{9}{4} = \\frac{32}{3} × {}^nC_4\\, 2^{n-4} \\cdot \\frac{81}{16}$\n\n$2^{n-4}$ দিয়ে ভাগ করে, $9 \\cdot {}^nC_2 = 54 \\cdot {}^nC_4$\nবা, ${}^nC_2 = 6 \\cdot {}^nC_4$\nবা, $\\frac{n(n-1)}{2} = 6 × \\frac{n(n-1)(n-2)(n-3)}{24}$\nবা, $(n - 2)(n - 3) = 2$\nবা, $n^2 - 5n + 4 = 0$\nবা, $(n - 1)(n - 4) = 0$\n\n$n ≠ 1$, তাই $n = 4$", "marks": 4}]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T019$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T019$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$$a < 0$ এবং $m ∈ \mathbb{Z}$, $n ∈ \mathbb{N}$, $n > 1$, $n$ বিজোড় হলে, $(\sqrt[n]{a})^m$ এর মান নিচের কোনটি?$q$, 
   $q$["$\\sqrt[mn]{a}$", "$\\sqrt[m]{n}$", "$\\sqrt[n]{a^m}$", "$\\frac{1}{a^{mn}}$"]$q$::jsonb, 2, $q$$(\sqrt[n]{a})^m = \sqrt[n]{a} · \sqrt[n]{a} · ⋯$ ($m$ সংখ্যক)
 $n$ তম মূলগুলোকে একসাথে গুণ করলে পাই $\sqrt[n]{a^m}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}, {"b": "Jashore", "y": 2021}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T020$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T020$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$$x ∈ \mathbb{R}$ হলে, $\sqrt{x^2}$ এর মান কোনটি?$q$, 
   $q$["$-x$", "$x$", "$±2x$", "$\\lvert x \\rvert$"]$q$::jsonb, 3, $q$বর্গমূল কখনো ঋণাত্মক হয় না।
 $x ≥ 0$ হলে $\sqrt{x^2} = x$, আর $x < 0$ হলে $\sqrt{x^2} = -x$
-দুই ক্ষেত্র মিলিয়ে $\sqrt{x^2} = \lvert x \rvert$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+দুই ক্ষেত্র মিলিয়ে $\sqrt{x^2} = \lvert x \rvert$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Dinajpur", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T021$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$$x\sqrt{x\sqrt{x}}$ এর সরল মান কোনটি? ($x > 0$)$q$, 
   $q$["$x^{\\frac{2}{3}}$", "$x^{\\frac{3}{2}}$", "$x^{\\frac{4}{5}}$", "$x^{\\frac{7}{4}}$"]$q$::jsonb, 3, $q$$x\sqrt{x\sqrt{x}} = x\sqrt{x^{\frac{3}{2}}}$
@@ -185,7 +185,7 @@ $= x^{\frac{7}{4}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উ
 বা, $\left(\frac{3}{b}\right)^{ax - 2} = 1$
 বা, $ax - 2 = 0$
 ∴ $x = \frac{2}{a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T023$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T023$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$$2^{2x + 3} - 2^{x + 2} = 112$ হলে, $x$ এর মান কত?$q$, 
   $q$["$4$", "$\\frac{7}{2}$", "$2$", "$-\\frac{7}{2}$"]$q$::jsonb, 2, $q$$2^x = a$ ধরলে, $8a^2 - 4a = 112$
 বা, $2a^2 - a - 28 = 0$
@@ -207,28 +207,28 @@ $y^x = 4$ এ বসিয়ে, $2^{\frac{x^2}{2}} = 2^2$
 বা, $\frac{x^2}{2} = 2$
 বা, $x^2 = 4$
 ∴ $x = ±2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T026$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T026$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$$a^{\frac{1}{m}} = b^{\frac{1}{n}}$ এবং $ab = 1$ হলে, $m + n$ এর মান কত?$q$, 
   $q$["$0$", "$1$", "$2$", "$4$"]$q$::jsonb, 0, $q$ধরি, $a^{\frac{1}{m}} = b^{\frac{1}{n}} = k$
 তাহলে $a = k^m$, $b = k^n$
 $ab = k^{m + n} = 1 = k^0$
 ∴ $m + n = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T027$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T027$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$$p^x = q^y = r^z$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$q = r^{\\frac{z}{y}}$", "$r = q^{\\frac{z}{y}}$", "$q = r^{\\frac{y}{z}}$", "$p = q^{\\frac{x}{y}}$"]$q$::jsonb, 0, $q$$q^y = r^z$
 উভয়পক্ষের $\frac{1}{y}$ ঘাত নিয়ে, $q = r^{\frac{z}{y}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T028$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T028$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$$a^b = b^a$ হলে, $\left(\frac{a}{b}\right)^{\frac{a}{b}}$ এর মান কোনটি?$q$, 
   $q$["$0$", "$1$", "$b^{\\frac{a}{b} - 1}$", "$a^{\\frac{a}{b} - 1}$"]$q$::jsonb, 3, $q$$a^b = b^a$ থেকে, $b^{\frac{a}{b}} = a$
 $\left(\frac{a}{b}\right)^{\frac{a}{b}} = \dfrac{a^{\frac{a}{b}}}{b^{\frac{a}{b}}}$
 $= \dfrac{a^{\frac{a}{b}}}{a}$
-$= a^{\frac{a}{b} - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T029$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+$= a^{\frac{a}{b} - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ", "বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়, বরিশাল", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T029$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$$\sqrt[3]{\sqrt[3]{\sqrt[3]{729}}}$ এর মান কোনটি?$q$, 
   $q$["$3^{\\frac{1}{9}}$", "$3^{\\frac{2}{9}}$", "$3^{\\frac{1}{3}}$", "$3$"]$q$::jsonb, 1, $q$$729 = 3^6$
 তিনবার ঘনমূল নিলে ঘাত হয় $6 × \frac{1}{3} × \frac{1}{3} × \frac{1}{3} = \frac{2}{9}$
-∴ মান $= 3^{\frac{2}{9}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T030$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
+∴ মান $= 3^{\frac{2}{9}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T030$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$$(a\sqrt{a})^{4a} = (a^3)^{a\sqrt{a}}$ হলে, $a$ এর মান কত? ($a ≠ 1$)$q$, 
   $q$["$\\frac{3}{2}$", "$2$", "$\\frac{9}{4}$", "$4$"]$q$::jsonb, 3, $q$$(a\sqrt{a})^{4a} = \left(a^{\frac{3}{2}}\right)^{4a} = a^{6a}$ এবং $(a^3)^{a\sqrt{a}} = a^{3a\sqrt{a}}$
 বা, $6a = 3a\sqrt{a}$
@@ -239,23 +239,23 @@ $= a^{\frac{a}{b} - 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[
   $q$["$4$", "$3$", "$\\sqrt{2}$", "$\\frac{1}{2}$"]$q$::jsonb, 1, $q$$x\sqrt{x} = x^{\frac{3}{2}}$ এবং $(\sqrt{x})^x = x^{\frac{x}{2}}$
 বা, $\frac{3}{2} = \frac{x}{2}$
 ∴ $x = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T032$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T032$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$$(y^y)^{\sqrt{y}} = (y\sqrt{y})^y$ হলে, $\sqrt{y}$ এর মান কত? ($y ≠ 1$)$q$, 
   $q$["$0$", "$1$", "$\\frac{1}{2}$", "$\\frac{3}{2}$"]$q$::jsonb, 3, $q$$(y^y)^{\sqrt{y}} = y^{y\sqrt{y}}$ এবং $(y\sqrt{y})^y = y^{\frac{3y}{2}}$
 বা, $y\sqrt{y} = \frac{3y}{2}$
-∴ $\sqrt{y} = \frac{3}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T033$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 33, $q$mcq$q$, 
+∴ $\sqrt{y} = \frac{3}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Barishal", "y": 2022}, {"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T033$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 33, $q$mcq$q$, 
   $q$$\sqrt[3]{x} = \sqrt[6]{y} = \sqrt[9]{z}$ হলে, $xy$ এর মান কোনটি?$q$, 
   $q$["$z$", "$\\sqrt{z}$", "$\\sqrt[3]{z}$", "$\\sqrt[9]{z}$"]$q$::jsonb, 0, $q$ধরি, $\sqrt[3]{x} = \sqrt[6]{y} = \sqrt[9]{z} = k$
 তাহলে $x = k^3$, $y = k^6$, $z = k^9$
 $xy = k^3 · k^6 = k^9 = z$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T034$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 34, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T034$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 34, $q$mcq$q$, 
   $q$$4^{\frac{1}{x}} = 64^{\frac{1}{y}}$ হলে, $x : y$ কত?$q$, 
   $q$["$1 : 3$", "$1 : 2$", "$2 : 1$", "$3 : 1$"]$q$::jsonb, 0, $q$$4^{\frac{1}{x}} = (4^3)^{\frac{1}{y}}$
 বা, $\frac{1}{x} = \frac{3}{y}$
 বা, $\frac{x}{y} = \frac{1}{3}$
 ∴ $x : y = 1 : 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T035$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T035$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$$-13\sqrt{13}$ এর ঘনমূল কত?$q$, 
   $q$["$-13$", "$\\sqrt[3]{13}$", "$\\sqrt{13}$", "$-\\sqrt{13}$"]$q$::jsonb, 3, $q$$-13\sqrt{13} = -(\sqrt{13})^2 · \sqrt{13} = -(\sqrt{13})^3 = (-\sqrt{13})^3$
 ∴ ঘনমূল $= -\sqrt{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -264,12 +264,12 @@ $xy = k^3 · k^6 = k^9 = z$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashor
   $q$["$0$", "$1$", "$x$", "$x^3$"]$q$::jsonb, 3, $q$$\sqrt{x^8} = x^4$
 $\sqrt{x^{10} · x^4} = \sqrt{x^{14}} = x^7$
 $\sqrt[3]{x^2 · x^7} = \sqrt[3]{x^9} = x^3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T037$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T037$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$$\sqrt[13]{x^6\sqrt{x^{16}\sqrt[3]{x^{18}}}}$ এর সরল মান কত? ($x > 0$)$q$, 
   $q$["$1$", "$x$", "$x^{\\frac{17}{13}}$", "$x^{\\frac{13}{17}}$"]$q$::jsonb, 2, $q$$\sqrt[3]{x^{18}} = x^6$
 $\sqrt{x^{16} · x^6} = \sqrt{x^{22}} = x^{11}$
-$\sqrt[13]{x^6 · x^{11}} = x^{\frac{17}{13}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T038$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+$\sqrt[13]{x^6 · x^{11}} = x^{\frac{17}{13}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T038$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$\{(4a)^{-1} · \sqrt[3]{a^2}\}^3$ এর মান কোনটি?$q$, 
   $q$["$\\frac{1}{64a^2}$", "$\\frac{1}{64a}$", "$64a^2$", "$64a^3$"]$q$::jsonb, 1, $q$$\{(4a)^{-1} · \sqrt[3]{a^2}\}^3 = (4a)^{-3} · a^2$
 $= \frac{a^2}{64a^3}$
@@ -278,12 +278,12 @@ $= \frac{1}{64a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 20
   $q$$\log_a(a · \sqrt[3]{a} · \sqrt[3]{a})$ এর মান কত?$q$, 
   $q$["$-\\frac{5}{6}$", "$\\frac{5}{3}$", "$\\frac{3}{2}$", "$\\frac{7}{2}$"]$q$::jsonb, 1, $q$$a · \sqrt[3]{a} · \sqrt[3]{a} = a^{1 + \frac{1}{3} + \frac{1}{3}} = a^{\frac{5}{3}}$
 $\log_a a^{\frac{5}{3}} = \frac{5}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T040$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T040$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$$\log_5(17 + \sqrt{x}) = 2$ হলে, $x$ এর মান কত?$q$, 
   $q$["$2\\sqrt{2}$", "$49$", "$64$", "$225$"]$q$::jsonb, 2, $q$$17 + \sqrt{x} = 5^2 = 25$
 বা, $\sqrt{x} = 8$
-∴ $x = 64$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T041$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
+∴ $x = 64$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T041$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$$\log_4(x + y) = 2 = \log_2(x - y)$ হলে, $(x, y)$ এর মান কত?$q$, 
   $q$["$(6, 2)$", "$(10, 6)$", "$(6, 10)$", "$(20, 12)$"]$q$::jsonb, 1, $q$$x + y = 4^2 = 16$ এবং $x - y = 2^2 = 4$
 যোগ করে, $2x = 20$, তাই $x = 10$
@@ -292,109 +292,109 @@ $\log_a a^{\frac{5}{3}} = \frac{5}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$
   $q$$\log_2 16 + \log_5 \sqrt{25}$ এর মান কত?$q$, 
   $q$["$3$", "$5$", "$7$", "$12$"]$q$::jsonb, 1, $q$$\log_2 16 = \log_2 2^4 = 4$ এবং $\log_5 \sqrt{25} = \log_5 5 = 1$
 ∴ মান $= 4 + 1 = 5$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T043$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 43, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T043$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$$\log_{2\sqrt{5}} 400$ এর মান কত?$q$, 
   $q$["$2$", "$4$", "$6$", "$8$"]$q$::jsonb, 1, $q$$(2\sqrt{5})^2 = 20$, তাই $(2\sqrt{5})^4 = 20^2 = 400$
-∴ $\log_{2\sqrt{5}} 400 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $\log_{2\sqrt{5}} 400 = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T044$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$$\log_5\left(\frac{1}{\sqrt[5]{5}}\right)$ এর মান কত?$q$, 
   $q$["$-\\frac{1}{5}$", "$-5$", "$\\frac{1}{5}$", "$5$"]$q$::jsonb, 0, $q$$\frac{1}{\sqrt[5]{5}} = 5^{-\frac{1}{5}}$
 ∴ $\log_5 5^{-\frac{1}{5}} = -\frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T045$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T045$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$$5^{\log_5 3^2}$ এর মান কত?$q$, 
   $q$["$2$", "$3$", "$5$", "$9$"]$q$::jsonb, 3, $q$আমরা জানি, $a^{\log_a x} = x$
 ∴ $5^{\log_5 3^2} = 3^2 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T046$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T046$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$$\log_4 2 + \log_6 \sqrt{6}$ এর মান কত?$q$, 
   $q$["$\\frac{5}{2}$", "$\\frac{1}{2}$", "$0$", "$1$"]$q$::jsonb, 3, $q$$\log_4 2 = \log_4 4^{\frac{1}{2}} = \frac{1}{2}$ এবং $\log_6 \sqrt{6} = \frac{1}{2}$
-∴ মান $= \frac{1}{2} + \frac{1}{2} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ মান $= \frac{1}{2} + \frac{1}{2} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2020}, {"b": "Sylhet", "y": 2016}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T047$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$$p > 0$ হলে, $\sqrt[4]{2\sqrt{p^4 · \frac{1}{p^2}} + p^2 + 1}$ এর সরল মান কোনটি?$q$, 
   $q$["$\\sqrt{p^2 + 3}$", "$p^2$", "$p + 1$", "$\\sqrt{p + 1}$"]$q$::jsonb, 3, $q$$\sqrt{p^4 · \frac{1}{p^2}} = \sqrt{p^2} = p$
 $\sqrt[4]{2p + p^2 + 1} = \sqrt[4]{(p + 1)^2}$
 $= \sqrt{p + 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T048$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T048$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$$\log_5 25 + \log_{25} 5$ এর মান কত?$q$, 
   $q$["$1$", "$2$", "$5$", "$\\frac{5}{2}$"]$q$::jsonb, 3, $q$$\log_5 25 = 2$ এবং $\log_{25} 5 = \frac{1}{2}$
-∴ মান $= 2 + \frac{1}{2} = \frac{5}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T049$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
+∴ মান $= 2 + \frac{1}{2} = \frac{5}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T049$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$$\log_x 4 + \log_x 16 = 6$ হলে, $\log_x 8$ এর মান কত?$q$, 
   $q$["$1$", "$2$", "$3$", "$6$"]$q$::jsonb, 2, $q$$\log_x(4 × 16) = 6$
 বা, $x^6 = 64 = 2^6$
 বা, $x = 2$
-∴ $\log_x 8 = \log_2 2^3 = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T050$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
+∴ $\log_x 8 = \log_2 2^3 = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$["ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T050$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$$\log_x 4 + \log_x 8 = 5$ হলে, $x$ এর মান কত?$q$, 
   $q$["$2$", "$4$", "$8$", "$32$"]$q$::jsonb, 0, $q$$\log_x(4 × 8) = 5$
 বা, $x^5 = 32 = 2^5$
 ∴ $x = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T051$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 51, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T051$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$$\log_a b × \log_b c × \log_c d$ এর মান কোনটি?$q$, 
   $q$["$0$", "$1$", "$\\log_a d$", "$\\log_d a$"]$q$::jsonb, 2, $q$$\log_a b × \log_b c = \log_a c$
-$\log_a c × \log_c d = \log_a d$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T052$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
+$\log_a c × \log_c d = \log_a d$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T052$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$$\log_a \log_a \log_a\left(a^{a^a}\right)$ এর মান কত?$q$, 
   $q$["$0$", "$1$", "$a$", "$-1$"]$q$::jsonb, 1, $q$$\log_a\left(a^{a^a}\right) = a^a$
 $\log_a a^a = a$
-$\log_a a = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T053$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 53, $q$mcq$q$, 
+$\log_a a = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T053$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 53, $q$mcq$q$, 
   $q$$A = 1 - \log_p(pq)$ হলে, $\frac{1}{A}$ এর মান কোনটি?$q$, 
   $q$["$-\\log_p q$", "$\\log_p q$", "$\\log_q p$", "$-\\log_q p$"]$q$::jsonb, 3, $q$$A = 1 - (\log_p p + \log_p q) = 1 - 1 - \log_p q = -\log_p q$
-∴ $\frac{1}{A} = -\frac{1}{\log_p q} = -\log_q p$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T054$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 54, $q$mcq$q$, 
+∴ $\frac{1}{A} = -\frac{1}{\log_p q} = -\log_q p$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T054$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 54, $q$mcq$q$, 
   $q$$\log_3 15 - \log_3 5$ এর মান কত?$q$, 
   $q$["$\\log_3 10$", "$\\log_3 75$", "$1$", "$27$"]$q$::jsonb, 2, $q$$\log_3 15 - \log_3 5 = \log_3 \frac{15}{5}$
 $= \log_3 3 = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T055$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 55, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T055$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 55, $q$mcq$q$, 
   $q$$\log_2 \log_2 \log_2 16$ এর মান কত?$q$, 
   $q$["$16$", "$4$", "$2$", "$1$"]$q$::jsonb, 3, $q$$\log_2 16 = 4$
 $\log_2 4 = 2$
-$\log_2 2 = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T056$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
+$\log_2 2 = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2021}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T056$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$$\log_{\sqrt{27}} x = 3\frac{1}{3}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$32$", "$81$", "$90$", "$243$"]$q$::jsonb, 3, $q$$x = (\sqrt{27})^{\frac{10}{3}} = \left(3^{\frac{3}{2}}\right)^{\frac{10}{3}}$
 $= 3^5 = 243$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T057$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 57, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T057$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$$\log_{\sqrt{8}} x = 5\frac{1}{3}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$\\frac{128}{3}$", "$32$", "$8$", "$256$"]$q$::jsonb, 3, $q$$x = (\sqrt{8})^{\frac{16}{3}} = \left(2^{\frac{3}{2}}\right)^{\frac{16}{3}}$
 $= 2^8 = 256$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T058$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 58, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T058$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$$\log_{\sqrt{32}} x = \frac{6}{5}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$2$", "$6$", "$8$", "$10\\sqrt{2}$"]$q$::jsonb, 2, $q$$x = (\sqrt{32})^{\frac{6}{5}} = \left(2^{\frac{5}{2}}\right)^{\frac{6}{5}}$
-$= 2^3 = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T059$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 59, $q$mcq$q$, 
+$= 2^3 = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}, {"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T059$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 59, $q$mcq$q$, 
   $q$$1 + \log_a(bc) = 0$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$abc - 1 = 0$", "$abc + 1 = 0$", "$a + bc = 0$", "$abc = 0$"]$q$::jsonb, 0, $q$$\log_a a + \log_a(bc) = 0$
 বা, $\log_a(abc) = 0$
 বা, $abc = a^0 = 1$
-∴ $abc - 1 = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T060$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 60, $q$mcq$q$, 
+∴ $abc - 1 = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T060$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 60, $q$mcq$q$, 
   $q$$\log_{\sqrt{x}} \sqrt{x^3 - 2x + 4} = 3$ হলে, $x$ এর মান কত?$q$, 
   $q$["$4$", "$2$", "$1$", "$0$"]$q$::jsonb, 1, $q$$\sqrt{x^3 - 2x + 4} = (\sqrt{x})^3 = \sqrt{x^3}$
 বা, $x^3 - 2x + 4 = x^3$
 বা, $2x = 4$
-∴ $x = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয়, দিনাজপুর"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T061$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 61, $q$mcq$q$, 
+∴ $x = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয়, দিনাজপুর", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T061$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$$f(x) = \ln\frac{8 + x}{8 - x}$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$(-8, ∞)$", "$(8, ∞)$", "$(-8, 8)$", "$\\mathbb{R}$"]$q$::jsonb, 3, $q$$y = \ln\frac{8 + x}{8 - x}$ হলে, $x = \frac{8(e^y - 1)}{e^y + 1}$
 $y$ এর সব বাস্তব মানের জন্য $x$ বাস্তব এবং $-8 < x < 8$
 ∴ রেঞ্জ $= \mathbb{R}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T062$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 62, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T062$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 62, $q$mcq$q$, 
   $q$$F(x) = e^{\frac{\lvert x \rvert}{2}}$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$(-∞, 0)$", "$\\left[0, ∞\\right)$", "$\\mathbb{R} - \\{2\\}$", "$\\mathbb{R}$"]$q$::jsonb, 3, $q$$x$ এর সব বাস্তব মানের জন্য $\lvert x \rvert$ এবং $e^{\frac{\lvert x \rvert}{2}}$ সংজ্ঞায়িত।
 ∴ ডোমেন $= \mathbb{R}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T063$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 63, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T063$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$$f(x) = \ln(x - 2)$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$\\mathbb{R} - \\{2\\}$", "$\\{x ∈ \\mathbb{R}: x ≥ -2\\}$", "$\\{x ∈ \\mathbb{R}: x ≥ 2\\}$", "$\\{x ∈ \\mathbb{R}: x > 2\\}$"]$q$::jsonb, 3, $q$লগারিদম শুধু ধনাত্মক সংখ্যার জন্য সংজ্ঞায়িত, তাই $x - 2 > 0$
 ∴ $x > 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T064$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T064$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$$f(x) = \log_a x$, যেখানে $0 < a < 1$ হলে, ফাংশনটির ডোমেন কোনটি?$q$, 
   $q$["$(0, ∞)$", "$(-∞, 0)$", "$\\left[0, ∞\\right)$", "$(-∞, ∞)$"]$q$::jsonb, 0, $q$ভিত্তি $1$ এর ছোট বা বড় যাই হোক, লগারিদম শুধু ধনাত্মক সংখ্যার জন্য সংজ্ঞায়িত।
 ∴ ডোমেন $= (0, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T065$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T065$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$$f(x) = 4^x$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$(-∞, 4)$", "$(-∞, 0)$", "$(0, ∞)$", "$(-∞, ∞)$"]$q$::jsonb, 3, $q$$x$ এর সব বাস্তব মানের জন্য $4^x$ সংজ্ঞায়িত।
-∴ ডোমেন $= (-∞, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ ডোমেন $= (-∞, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T066$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$$f(x) = -\ln(2x + 1)$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$\\left(-∞, -\\frac{1}{2}\\right)$", "$\\left(-∞, -\\frac{1}{2}\\right]$", "$\\left[-\\frac{1}{2}, ∞\\right)$", "$\\left(-\\frac{1}{2}, ∞\\right)$"]$q$::jsonb, 3, $q$$2x + 1 > 0$ হতে হবে।
@@ -404,22 +404,22 @@ $y$ এর সব বাস্তব মানের জন্য $x$ বাস�
   $q$$y = \log_5 x$ ফাংশনের বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$y = \\log_x 5$", "$y = 5^x$", "$y = \\log_x \\frac{1}{5}$", "$y = 5^{-x}$"]$q$::jsonb, 1, $q$$y = \log_5 x$ হলে, $x = 5^y$
 $x$ ও $y$ বদল করে, বিপরীত ফাংশন $y = 5^x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T068$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 68, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T068$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 68, $q$mcq$q$, 
   $q$$f(x) = 3^x$ এর বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$\\log_3 x$", "$\\log_3 y$", "$\\log_y 3$", "$\\log_x 3$"]$q$::jsonb, 0, $q$$y = 3^x$ হলে, $x = \log_3 y$
 ∴ $f^{-1}(x) = \log_3 x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T069$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T069$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$$f(x) = \ln\frac{1 - x}{1 + x}$ এর বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$\\frac{1 + e^x}{e^x}$", "$\\frac{e^x}{1 - e^x}$", "$\\frac{1 + e^x}{1 - e^x}$", "$\\frac{1 - e^x}{1 + e^x}$"]$q$::jsonb, 3, $q$$y = \ln\frac{1 - x}{1 + x}$ হলে, $e^y = \frac{1 - x}{1 + x}$
 বা, $e^y + xe^y = 1 - x$
 বা, $x(1 + e^y) = 1 - e^y$
 বা, $x = \frac{1 - e^y}{1 + e^y}$
 ∴ $f^{-1}(x) = \frac{1 - e^x}{1 + e^x}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T070$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T070$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$$f(x) = \lvert x \rvert$, $-3 ≤ x ≤ 3$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$(0, 3)$", "$\\left[0, 3\\right]$", "$(-3, 3)$", "$\\left[-3, 3\\right]$"]$q$::jsonb, 1, $q$$x = 0$ তে সর্বনিম্ন মান $0$, আর $x = ±3$ এ সর্বোচ্চ মান $3$
 ∴ রেঞ্জ $= \left[0, 3\right]$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T071$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 71, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T071$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 71, $q$mcq$q$, 
   $q$$f(x) = \lvert x - 1 \rvert$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$(0, ∞)$", "$(1, ∞)$", "$\\left[1, ∞\\right)$", "$\\left[0, ∞\\right)$"]$q$::jsonb, 3, $q$পরম মান কখনো ঋণাত্মক হয় না। $x = 1$ হলে মান $0$, আর $x$ দূরে গেলে মান অসীমের দিকে বাড়ে।
 ∴ রেঞ্জ $= \left[0, ∞\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
@@ -427,7 +427,7 @@ $x$ ও $y$ বদল করে, বিপরীত ফাংশন $y = 5^x$$q$
   $q$$f(x) = 2^x$ ফাংশনে $x → ∞$ হলে, নিচের কোনটি ঘটে?$q$, 
   $q$["$f(x) → 0$", "$f(x) → 1$", "$f(x) → -∞$", "$f(x) → ∞$"]$q$::jsonb, 3, $q$ভিত্তি $2 > 1$, তাই $x$ যত বাড়ে $2^x$ এর মান তত বাড়ে।
 ∴ $x → ∞$ হলে, $f(x) → ∞$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T073$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 73, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T073$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$$m, n, p$ ধনাত্মক এবং কোনোটি $1$ এর সমান নয়। তাহলে—
 
 i. $\log_m p = \log_n p × \log_m n$
@@ -440,7 +440,7 @@ iii. $x^{\log_m y} = y^{\log_m x}$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. ভিত্তি পরিবর্তনের সূত্র, সঠিক
 ii. প্রতিটি গুণনীয়ক $\frac{1}{2}$, তাই গুণফল $\frac{1}{2} × \frac{1}{2} × \frac{1}{2} = \frac{1}{8}$, সঠিক
 iii. উভয়পক্ষের $m$ ভিত্তিক লগারিদম $\log_m x · \log_m y$, তাই সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T074$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T074$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$$\log_{10}(91 + x^2) = 2$ হলে, $x$ এর মান—
 
 i. $0$
@@ -454,7 +454,7 @@ iii. $3$
 বা, $x^2 = 9$
 ∴ $x = ±3$
 তাই ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T075$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T075$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$$x^y = y^x$ হলে ($x, y > 0$)—
 
 i. $x = \sqrt[y]{y^x}$
@@ -466,7 +466,7 @@ iii. $\left(\frac{x}{y}\right)^{\frac{x}{y}} = x^{\frac{x}{y} - 1}$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. উভয়পক্ষের $y$ তম মূল নিলে পাওয়া যায়, সঠিক
 ii. উভয়পক্ষে $\log$ নিলে পাওয়া যায়, সঠিক
-iii. $y^{\frac{x}{y}} = x$, তাই $\left(\frac{x}{y}\right)^{\frac{x}{y}} = \dfrac{x^{\frac{x}{y}}}{x} = x^{\frac{x}{y} - 1}$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+iii. $y^{\frac{x}{y}} = x$, তাই $\left(\frac{x}{y}\right)^{\frac{x}{y}} = \dfrac{x^{\frac{x}{y}}}{x} = x^{\frac{x}{y} - 1}$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}, {"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T076$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$$a^x = b^y = c^z$ এবং $b^2 = ac$ হলে—
 
@@ -480,7 +480,7 @@ iii. $\frac{1}{x} + \frac{1}{z} = \frac{2}{y}$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. $a^x = b^y$ থেকে $a = b^{\frac{y}{x}}$, সঠিক
 ii. $b^y = c^z$ থেকে $b = c^{\frac{z}{y}}$, সঠিক
 iii. $b^2 = ac$ এ $a = b^{\frac{y}{x}}$ ও $c = b^{\frac{y}{z}}$ বসিয়ে, $2 = \frac{y}{x} + \frac{y}{z}$, অর্থাৎ $\frac{1}{x} + \frac{1}{z} = \frac{2}{y}$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T077$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 77, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T077$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$$3^{2x - 4} = p$ হলে—
 
 i. $p = 1$ হলে, $x = 2$
@@ -493,7 +493,7 @@ iii. $x = 2$ হলে, $p = 3$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. $3^{2x - 4} = 3^0$, তাই $2x - 4 = 0$ এবং $x = 2$; সঠিক
 ii. $3^{2x - 4} = 3^4$, তাই $2x - 4 = 4$ এবং $x = 4$; সঠিক
 iii. $x = 2$ হলে, $p = 3^0 = 1$; ভুল$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T078$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 78, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T078$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$$f(x) = \ln(x - 2)$ হলে—
 
 i. এটি একটি লগারিদমিক ফাংশন
@@ -505,8 +505,8 @@ iii. এর রেঞ্জ $(0, ∞)$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. সঠিক
 ii. $x - 2 > 0$ হতে হবে, তাই $x > 2$; সঠিক
-iii. $y = \ln(x - 2)$ হলে $x = 2 + e^y$, যা $y$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত। তাই রেঞ্জ $\mathbb{R}$; ভুল$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T079$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 79, $q$mcq$q$, 
+iii. $y = \ln(x - 2)$ হলে $x = 2 + e^y$, যা $y$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত। তাই রেঞ্জ $\mathbb{R}$; ভুল$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T079$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$$f(x) = x + \lvert x \rvert$ হলে—
 
 i. $f(-200) = 0$
@@ -519,13 +519,13 @@ iii. রেঞ্জ $= \left[0, ∞\right)$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. $f(-200) = -200 + 200 = 0$, সঠিক
 ii. $x$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত, সঠিক
 iii. $x < 0$ হলে $f(x) = 0$ এবং $x ≥ 0$ হলে $f(x) = 2x ≥ 0$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T080$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 80, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T080$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$$y = 1 - 6^{-x}$ ফাংশনের বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$\\log_6(1 - x)$", "$1 - 6^x$", "$\\log_6(x - 1)$", "$\\log_6\\left(\\frac{1}{1 - x}\\right)$"]$q$::jsonb, 3, $q$$6^{-x} = 1 - y$
 বা, $6^x = \frac{1}{1 - y}$
 বা, $x = \log_6\left(\frac{1}{1 - y}\right)$
-$x$ ও $y$ বদল করে, বিপরীত ফাংশন $\log_6\left(\frac{1}{1 - x}\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T081$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 81, $q$mcq$q$, 
+$x$ ও $y$ বদল করে, বিপরীত ফাংশন $\log_6\left(\frac{1}{1 - x}\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Rajshahi", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T081$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 81, $q$mcq$q$, 
   $q$নিচের তথ্যগুলো লক্ষ কর:
 
 i. $\log_2 7 = \frac{\log_{10} 7}{\log_{10} 2}$
@@ -537,8 +537,8 @@ iii. $\log_2\left(\frac{128}{32}\right) = 2$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. ভিত্তি পরিবর্তনের সূত্র, সঠিক
 ii. $64 = 4^3$, তাই $\log_4 64 = 3$; ভুল
-iii. $\frac{128}{32} = 4 = 2^2$, তাই মান $2$; সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T082$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 82, $q$mcq$q$, 
+iii. $\frac{128}{32} = 4 = 2^2$, তাই মান $2$; সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T082$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 82, $q$mcq$q$, 
   $q$$y = 3^{x - 1}$ ফাংশনের ক্ষেত্রে—
 
 i. ডোমেন $= (-∞, ∞)$
@@ -551,7 +551,7 @@ iii. বিপরীত ফাংশন $= \log_3(x + 3)$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$i. $x$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত, সঠিক
 ii. $3^{x - 1}$ সবসময় ধনাত্মক, সঠিক
 iii. $x - 1 = \log_3 y$, তাই বিপরীত ফাংশন $1 + \log_3 x$; ভুল$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T083$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 83, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T083$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 83, $q$mcq$q$, 
   $q$$f(x) = 5^{-x}$ হলে—
 
 i. ডোমেন $= (-∞, ∞)$
@@ -564,7 +564,7 @@ iii. $f^{-1}(x) = -\log_5 x$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$i. $x$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত, সঠিক
 ii. $5^{-x}$ সবসময় ধনাত্মক, সঠিক
 iii. $y = 5^{-x}$ হলে $-x = \log_5 y$, তাই $f^{-1}(x) = -\log_5 x$; সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T084$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 84, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T084$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$$a^4 = b^3 = c^2 = 64$ এবং $a, b, c$ বাস্তব হলে—
 
 i. $a = ±2\sqrt{2}$
@@ -577,37 +577,37 @@ iii. $c = ±8$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. $(±2\sqrt{2})^4 = 8^2 = 64$, সঠিক
 ii. $4^3 = 64$ কিন্তু $(-4)^3 = -64$, তাই শুধু $b = 4$; ভুল
 iii. $(±8)^2 = 64$, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T085$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 85, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T085$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$$p = \log_a bc$ এবং $q = \log_c ab$। $1 + p$ এর মান কোনটি?$q$, 
-  $q$["$\\log_b abc$", "$\\log_a abc$", "$\\log_a b^2c$", "$\\log_{abc} a$"]$q$::jsonb, 1, $q$$1 + p = \log_a a + \log_a bc = \log_a abc$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T086$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 86, $q$mcq$q$, 
+  $q$["$\\log_b abc$", "$\\log_a abc$", "$\\log_a b^2c$", "$\\log_{abc} a$"]$q$::jsonb, 1, $q$$1 + p = \log_a a + \log_a bc = \log_a abc$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}, {"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T086$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 86, $q$mcq$q$, 
   $q$$p = \log_a bc$ এবং $q = \log_c ab$। $p = q = 0$ হলে, $ab + bc$ এর মান কত?$q$, 
   $q$["$0$", "$1$", "$2$", "$3$"]$q$::jsonb, 2, $q$$\log_a bc = 0$ হলে, $bc = a^0 = 1$
 $\log_c ab = 0$ হলে, $ab = c^0 = 1$
 ∴ $ab + bc = 1 + 1 = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T087$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 87, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T087$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 87, $q$mcq$q$, 
   $q$$x^{\frac{1}{p}} = y^{\frac{1}{q}} = z^{\frac{1}{r}}$ এবং $xyz = 1$। নিচের কোনটি সঠিক?$q$, 
   $q$["$x = y^{\\frac{p}{q}}$", "$y = x^{\\frac{r}{p}}$", "$x = y^{\\frac{q}{p}}$", "$z = y^{\\frac{q}{r}}$"]$q$::jsonb, 0, $q$$x^{\frac{1}{p}} = y^{\frac{1}{q}}$
-উভয়পক্ষের $p$ ঘাত নিয়ে, $x = y^{\frac{p}{q}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$["ব্রাহ্মন্দী কামিনী কিশোর মৌলিক সরকারি উচ্চ বিদ্যালয়, নরসিংদী"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T088$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 88, $q$mcq$q$, 
+উভয়পক্ষের $p$ ঘাত নিয়ে, $x = y^{\frac{p}{q}}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}, {"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["ব্রাহ্মন্দী কামিনী কিশোর মৌলিক সরকারি উচ্চ বিদ্যালয়, নরসিংদী"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T088$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 88, $q$mcq$q$, 
   $q$$x^{\frac{1}{p}} = y^{\frac{1}{q}} = z^{\frac{1}{r}}$ এবং $xyz = 1$। $p + q + r$ এর মান কোনটি?$q$, 
   $q$["$0$", "$1$", "$xyz$", "$\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}$"]$q$::jsonb, 0, $q$ধরি, $x^{\frac{1}{p}} = y^{\frac{1}{q}} = z^{\frac{1}{r}} = k$
 তাহলে $xyz = k^p · k^q · k^r = k^{p + q + r}$
 $k^{p + q + r} = 1 = k^0$
-∴ $p + q + r = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$["ব্রাহ্মন্দী কামিনী কিশোর মৌলিক সরকারি উচ্চ বিদ্যালয়, নরসিংদী"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T089$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 89, $q$mcq$q$, 
+∴ $p + q + r = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}, {"b": "Rajshahi", "y": 2020}]$q$::jsonb, $q$["ব্রাহ্মন্দী কামিনী কিশোর মৌলিক সরকারি উচ্চ বিদ্যালয়, নরসিংদী", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T089$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 89, $q$mcq$q$, 
   $q$$\frac{\log_2 x}{y - z} = \frac{\log_2 y}{z - x} = \frac{\log_2 z}{x - y}$। $yz$ এর মান কোনটি?$q$, 
   $q$["$\\frac{1}{x}$", "$1$", "$2$", "$\\frac{1}{2}$"]$q$::jsonb, 0, $q$ধরি, প্রতিটি অনুপাত $= k$
 $\log_2 x + \log_2 y + \log_2 z = k(y - z + z - x + x - y) = 0$
 বা, $\log_2(xyz) = 0$
 বা, $xyz = 1$
-∴ $yz = \frac{1}{x}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T090$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 90, $q$mcq$q$, 
+∴ $yz = \frac{1}{x}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T090$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 90, $q$mcq$q$, 
   $q$$\frac{\log_2 x}{y - z} = \frac{\log_2 y}{z - x} = \frac{\log_2 z}{x - y}$। $x^x · y^y · z^z$ এর মান কোনটি?$q$, 
   $q$["$0$", "$1$", "$\\frac{xyz}{2}$", "$\\frac{1}{2xyz}$"]$q$::jsonb, 1, $q$ধরি, প্রতিটি অনুপাত $= k$
 $\log_2(x^x · y^y · z^z) = x \log_2 x + y \log_2 y + z \log_2 z$
 $= k\{x(y - z) + y(z - x) + z(x - y)\} = 0$
-∴ $x^x · y^y · z^z = 2^0 = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $x^x · y^y · z^z = 2^0 = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Mymensingh", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T091$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 91, $q$mcq$q$, 
   $q$$a^{3 - x}b^{5x} = a^{5 + x}b^{3x}$ একটি সমীকরণ। $\frac{b^{2x}}{a^{2x}}$ এর মান কোনটি?$q$, 
   $q$["$a$", "$a^2$", "$\\sqrt{a}$", "$\\frac{1}{a^2}$"]$q$::jsonb, 1, $q$$\frac{b^{5x}}{b^{3x}} = \frac{a^{5 + x}}{a^{3 - x}}$
@@ -618,19 +618,19 @@ $= k\{x(y - z) + y(z - x) + z(x - y)\} = 0$
   $q$["$\\log_k\\left(\\frac{a}{b}\\right)$", "$\\log_k\\left(\\frac{b}{a}\\right)$", "$x \\log_k\\left(\\frac{a}{b}\\right)$", "$x \\log_k\\left(\\frac{b}{a}\\right)$"]$q$::jsonb, 3, $q$$\frac{b^{2x}}{a^{2x}} = a^2$
 বা, $\left(\frac{b}{a}\right)^x = a$
 উভয়পক্ষে $\log$ নিয়ে, $\log_k a = x \log_k\left(\frac{b}{a}\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আর্মড পুলিশ ব্যাটালিয়ন পাবলিক স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T093$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 93, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T093$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 93, $q$mcq$q$, 
   $q$$y = 3^x$ একটি ফাংশন। $y = 3\sqrt{3}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{5}{2}$"]$q$::jsonb, 2, $q$$3^x = 3\sqrt{3} = 3^{\frac{3}{2}}$
 ∴ $x = \frac{3}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$["গবর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T094$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 94, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T094$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 94, $q$mcq$q$, 
   $q$$y = 3^x$ একটি ফাংশন। $\log_{\sqrt{3}} y = z$ হলে, $\frac{z}{x}$ এর মান কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{1}{2}$", "$2$", "$3$"]$q$::jsonb, 2, $q$$z = \log_{\sqrt{3}} 3^x = x \log_{\sqrt{3}} 3 = x × 2 = 2x$
 ∴ $\frac{z}{x} = 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2021}]$q$::jsonb, $q$["গবর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T095$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 95, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T095$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 95, $q$mcq$q$, 
   $q$$f(x) = \log_{10} 3x$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$(-∞, ∞)$", "$(-∞, 0)$", "$(0, ∞)$", "$(3, ∞)$"]$q$::jsonb, 2, $q$$3x > 0$ হতে হবে, অর্থাৎ $x > 0$
 ∴ ডোমেন $= (0, ∞)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T096$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 96, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T096$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 96, $q$mcq$q$, 
   $q$$f(x) = \log_{10} 3x$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$(-∞, ∞)$", "$(-∞, 0)$", "$(0, ∞)$", "$(3, ∞)$"]$q$::jsonb, 0, $q$$y = \log_{10} 3x$ হলে, $x = \frac{10^y}{3}$
 $y$ এর সব বাস্তব মানের জন্য $x$ ধনাত্মক।
@@ -653,7 +653,7 @@ $x$ বাড়লে $y$ কমে, তাই ফাংশনটি $y = e^{-x
   $q$$\sqrt[3]{5}$ কত ক্রমের অমূলদ সংখ্যা?$q$, 
   $q$["$\\frac{1}{3}$", "$1$", "$2$", "$3$"]$q$::jsonb, 3, $q$$\sqrt[n]{a}$ আকারের অমূলদ সংখ্যার ক্রম $n$
 $\sqrt[3]{5}$ এ $n = 3$, তাই এটি তৃতীয় ক্রমের।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T100$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 100, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T100$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 100, $q$mcq$q$, 
   $q$$25^{3x} = 5^{x + 1}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$\\frac{1}{8}$", "$\\frac{1}{5}$", "$\\frac{1}{4}$", "$\\frac{1}{2}$"]$q$::jsonb, 1, $q$$5^{6x} = 5^{x + 1}$
 বা, $6x = x + 1$
@@ -684,17 +684,17 @@ $\frac{y + x}{y - x} = \dfrac{1 + \frac{x}{y}}{1 - \frac{x}{y}} = \dfrac{\frac{5
   $q$["$\\sqrt{p^2 + 3}$", "$p^2$", "$p + 1$", "$\\sqrt{p + 1}$"]$q$::jsonb, 3, $q$$\sqrt{p^6 · \frac{1}{p^4}} = p$ এবং $\sqrt{p^8 · \frac{1}{p^4}} = p^2$
 $\sqrt[6]{p^3 + 3p^2 + 3p + 1} = \sqrt[6]{(p + 1)^3}$
 $= \sqrt{p + 1}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T106$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 106, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T106$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 106, $q$mcq$q$, 
   $q$$\left(\frac{5b}{a}\right)^{2x - 6} = 1$ হলে, $x$ এর মান কত? ($a, b > 0$, $a ≠ 5b$)$q$, 
   $q$["$1$", "$2$", "$3$", "$6$"]$q$::jsonb, 2, $q$$\left(\frac{5b}{a}\right)^{2x - 6} = 1 = \left(\frac{5b}{a}\right)^0$
 বা, $2x - 6 = 0$
-∴ $x = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T107$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 107, $q$mcq$q$, 
+∴ $x = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T107$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 107, $q$mcq$q$, 
   $q$$p^{p\sqrt{p}} = (p\sqrt{p})^p$ হলে, $p$ এর মান কত? ($p ≠ 1$)$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{3}{2}$", "$\\frac{9}{4}$", "$\\frac{4}{9}$"]$q$::jsonb, 2, $q$$(p\sqrt{p})^p = p^{\frac{3p}{2}}$
 বা, $p\sqrt{p} = \frac{3p}{2}$
 বা, $\sqrt{p} = \frac{3}{2}$
-∴ $p = \frac{9}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
+∴ $p = \frac{9}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T108$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 108, $q$mcq$q$, 
   $q$$4^{x + 1} = 4 · 6^y = 4 · 9^z$ এবং $xyz ≠ 0$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$4 = 9^{\\frac{z}{x + 1}}$", "$4 = 9^{\\frac{z}{x}}$", "$4 = 6^{\\frac{y}{x + 1}}$", "$4 = 6^{\\frac{x + 1}{y}}$"]$q$::jsonb, 1, $q$$4$ দ্বারা ভাগ করে, $4^x = 6^y = 9^z$
@@ -705,12 +705,12 @@ $4^x = 9^z$
   $q$["$\\left(\\frac{x}{y}\\right)^{a - b}$", "$\\left(\\frac{y}{x}\\right)^{a - b}$", "$\\left(\\frac{x}{y}\\right)^{a + b}$", "$\\left(\\frac{y}{x}\\right)^{a + b}$"]$q$::jsonb, 2, $q$$x + \frac{1}{y} = \frac{xy + 1}{y}$ এবং $y + \frac{1}{x} = \frac{xy + 1}{x}$, তাই এদের অনুপাত $\frac{x}{y}$
 একইভাবে, $x - \frac{1}{y}$ ও $y - \frac{1}{x}$ এর অনুপাতও $\frac{x}{y}$
 ∴ মান $= \left(\frac{x}{y}\right)^a \left(\frac{x}{y}\right)^b = \left(\frac{x}{y}\right)^{a + b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T110$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 110, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T110$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 110, $q$mcq$q$, 
   $q$$a^x = b^y = c^z$ এবং $b^2 = ac$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$\\frac{1}{x} + \\frac{1}{z} = \\frac{2}{y}$", "$\\frac{1}{z} + \\frac{1}{y} = \\frac{2}{x}$", "$\\frac{1}{x} + \\frac{1}{y} = \\frac{2}{z}$", "$\\frac{1}{x} + \\frac{1}{z} = \\frac{1}{y}$"]$q$::jsonb, 0, $q$ধরি, $a^x = b^y = c^z = k$
 তাহলে $a = k^{\frac{1}{x}}$, $b = k^{\frac{1}{y}}$, $c = k^{\frac{1}{z}}$
 $b^2 = ac$ থেকে, $k^{\frac{2}{y}} = k^{\frac{1}{x} + \frac{1}{z}}$
-∴ $\frac{1}{x} + \frac{1}{z} = \frac{2}{y}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ"]$q$::jsonb),
+∴ $\frac{1}{x} + \frac{1}{z} = \frac{2}{y}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T111$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 111, $q$mcq$q$, 
   $q$$\sqrt{2\sqrt{2\sqrt{2\sqrt{2\sqrt{2}}}}}$ এর মান কোনটি?$q$, 
   $q$["$2^{\\frac{29}{31}}$", "$2^{\\frac{31}{32}}$", "$2^{\\frac{9}{2}}$", "$2^{\\frac{11}{2}}$"]$q$::jsonb, 1, $q$ভেতর থেকে ধরলে $2$ এর ঘাত হয়
@@ -750,19 +750,19 @@ $3^x > 0$, তাই $p = 27$
 ($q$SSC-HM-09-MCQ-T118$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 118, $q$mcq$q$, 
   $q$$\log_{64} 256$ এর মান কত?$q$, 
   $q$["$\\frac{3}{2}$", "$\\frac{4}{3}$", "$\\frac{3}{4}$", "$\\frac{2}{3}$"]$q$::jsonb, 1, $q$$\log_{64} 256 = \frac{\log_2 256}{\log_2 64} = \frac{8}{6} = \frac{4}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T119$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 119, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T119$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 119, $q$mcq$q$, 
   $q$$\log_{\sqrt{3}} 81$ এর মান কত?$q$, 
   $q$["$81\\sqrt{3}$", "$27\\sqrt{3}$", "$8$", "$4$"]$q$::jsonb, 2, $q$$81 = 3^4 = (\sqrt{3})^8$
 ∴ $\log_{\sqrt{3}} 81 = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T120$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 120, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T120$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 120, $q$mcq$q$, 
   $q$$\log_x \sqrt{\frac{1}{64}} = -\frac{3}{2}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$\\frac{1}{16}$", "$\\frac{1}{4}$", "$4$", "$16$"]$q$::jsonb, 2, $q$$x^{-\frac{3}{2}} = \frac{1}{8} = 2^{-3} = 4^{-\frac{3}{2}}$
 ∴ $x = 4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T121$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 121, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T121$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 121, $q$mcq$q$, 
   $q$$\log_2(p + q) = 3$ এবং $\log_2(p - q) = 4$ হলে, $p$ এর মান কত?$q$, 
   $q$["$\\frac{7}{2}$", "$7$", "$12$", "$\\frac{25}{2}$"]$q$::jsonb, 2, $q$$p + q = 2^3 = 8$ এবং $p - q = 2^4 = 16$
 যোগ করে, $2p = 24$
-∴ $p = 12$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $p = 12$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T122$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 122, $q$mcq$q$, 
   $q$$f(x) = \ln(9 - x)$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$\\{x ∈ \\mathbb{R}: x ≤ 9\\}$", "$\\{x ∈ \\mathbb{R}: x < 9\\}$", "$\\{x ∈ \\mathbb{R}: x > 9\\}$", "$\\{x ∈ \\mathbb{R}: x ≥ 9\\}$"]$q$::jsonb, 1, $q$$9 - x > 0$ হতে হবে।
@@ -778,10 +778,10 @@ $3^x > 0$, তাই $p = 27$
   $q$["$x = 1$", "$x = -1$", "$x = \\ln 2$", "$x = \\frac{1}{2}$"]$q$::jsonb, 0, $q$ভিত্তি একই, তাই সূচক সমান।
 $2x = x + 1$
 ∴ $x = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T125$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 125, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T125$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 125, $q$mcq$q$, 
   $q$$f(x) = \lvert x \rvert$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$\\mathbb{R}$", "$(0, ∞)$", "$(-∞, 0)$", "$\\{0\\}$"]$q$::jsonb, 0, $q$$x$ এর সব বাস্তব মানের জন্য $\lvert x \rvert$ সংজ্ঞায়িত।
-∴ ডোমেন $= \mathbb{R}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}, {"b": "Jashore", "y": 2021}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+∴ ডোমেন $= \mathbb{R}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}, {"b": "Jashore", "y": 2021}, {"b": "Sylhet", "y": 2021}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T126$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 126, $q$mcq$q$, 
   $q$$f(x) = \frac{x}{\lvert x \rvert} - 3$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$\\mathbb{R} - \\{0\\}$", "$(-4, -2)$", "$\\{-4, -2\\}$", "$(-∞, ∞)$"]$q$::jsonb, 2, $q$$x > 0$ হলে, $f(x) = 1 - 3 = -2$
@@ -803,42 +803,42 @@ $x < 0$ হলে, $f(x) = -1 - 3 = -4$
   $q$$f(x) = -e^{-2x + 3}$ ফাংশনের রেঞ্জ কোনটি?$q$, 
   $q$["$\\mathbb{R}$", "$(-∞, 0)$", "$(0, ∞)$", "$\\mathbb{R} - \\{\\frac{3}{2}\\}$"]$q$::jsonb, 1, $q$$e^{-2x + 3}$ এর সব মান $(0, ∞)$ এর মধ্যে।
 সামনে ঋণাত্মক চিহ্ন থাকায় রেঞ্জ $= (-∞, 0)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T131$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 131, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T131$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 131, $q$mcq$q$, 
   $q$$f(x) = 1 - 3^{-x}$ ফাংশনের বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$\\log_3(1 - x)$", "$\\log_3(x - 1)$", "$\\log_3\\left(\\frac{1}{1 - x}\\right)$", "$\\log_3\\left(\\frac{1}{x - 1}\\right)$"]$q$::jsonb, 2, $q$$y = 1 - 3^{-x}$ হলে, $3^{-x} = 1 - y$
 বা, $3^x = \frac{1}{1 - y}$
 বা, $x = \log_3\left(\frac{1}{1 - y}\right)$
-∴ $f^{-1}(x) = \log_3\left(\frac{1}{1 - x}\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
+∴ $f^{-1}(x) = \log_3\left(\frac{1}{1 - x}\right)$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T132$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 132, $q$mcq$q$, 
   $q$$p^x = q^{2y} = r^{3z}$ এবং $\log q = \log p - \log r$ হলে, $\frac{1}{2y} + \frac{1}{3z}$ এর মান কোনটি?$q$, 
   $q$["$\\frac{2}{y}$", "$\\frac{3}{2z}$", "$\\frac{1}{x}$", "$\\frac{3}{xy}$"]$q$::jsonb, 2, $q$$\log q = \log \frac{p}{r}$, তাই $p = qr$
 ধরি, $p^x = q^{2y} = r^{3z} = k$
 তাহলে $p = k^{\frac{1}{x}}$, $q = k^{\frac{1}{2y}}$, $r = k^{\frac{1}{3z}}$
 $p = qr$ থেকে, $\frac{1}{x} = \frac{1}{2y} + \frac{1}{3z}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T133$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 133, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T133$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 133, $q$mcq$q$, 
   $q$$\log_{\sqrt{c}} b × \log_{\sqrt{a}} c × \log_{\sqrt{b}} a$ এর মান কোনটি?$q$, 
   $q$["$4$", "$8$", "$\\log_{\\sqrt{a}} \\sqrt{b}$", "$\\log_{\\sqrt{a}} \\sqrt{c}$"]$q$::jsonb, 1, $q$$\log_{\sqrt{m}} n = 2\log_m n$
 তাই রাশিটি $= 2^3 × \log_c b × \log_a c × \log_b a$
-$= 8 × 1 = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
+$= 8 × 1 = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ", "চট্টগ্রাম কলেজিয়েট স্কুল, চট্টগ্রাম"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T134$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 134, $q$mcq$q$, 
   $q$$\log_2 \log_2 \log_3 \log_3 27^3$ এর মান কত?$q$, 
   $q$["$0$", "$1$", "$2$", "$3$"]$q$::jsonb, 0, $q$$\log_3 27^3 = \log_3 3^9 = 9$
 $\log_3 9 = 2$
 $\log_2 2 = 1$
 $\log_2 1 = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T135$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 135, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T135$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 135, $q$mcq$q$, 
   $q$$7^{\log_7 3^2}$ এর মান কত?$q$, 
   $q$["$2$", "$3$", "$5$", "$9$"]$q$::jsonb, 3, $q$$a^{\log_a x} = x$ সূত্র অনুসারে,
-$7^{\log_7 3^2} = 3^2 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T136$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 136, $q$mcq$q$, 
+$7^{\log_7 3^2} = 3^2 = 9$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T136$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 136, $q$mcq$q$, 
   $q$$\log_x \sqrt{\frac{1}{27}} = -\frac{3}{2}$ হলে, $x$ এর মান কত?$q$, 
   $q$["$-3$", "$-\\frac{3}{2}$", "$\\frac{3}{2}$", "$3$"]$q$::jsonb, 3, $q$$x^{-\frac{3}{2}} = \sqrt{\frac{1}{27}} = (3^{-3})^{\frac{1}{2}} = 3^{-\frac{3}{2}}$
-∴ $x = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+∴ $x = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "পটুয়াখালী সরকারি জুবিলী উচ্চ বিদ্যালয়, পটুয়াখালী"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T137$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 137, $q$mcq$q$, 
   $q$$\log_2 5 + \log_2 7 + \log_2 3$ এর মান কোনটি?$q$, 
   $q$["$\\log_2 105$", "$\\log_2 15$", "$\\log_2 35$", "$105$"]$q$::jsonb, 0, $q$গুণফলের লগারিদম = লগারিদমগুলোর যোগফল।
 $\log_2(5 × 7 × 3) = \log_2 105$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T138$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 138, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T138$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 138, $q$mcq$q$, 
   $q$$x^2 + y^2 = 7xy$ এবং $x > y > 0$ হলে—
 
 i. $\log(x^2 + y^2) = \log x + \log y + \log 7$
@@ -890,11 +890,11 @@ iii. $f^{-1}(x) = \frac{1}{2}\log_3\left(\frac{1}{1 - x}\right)$
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. $x$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত, সঠিক
 ii. $3^{-2x} > 0$, তাই $f(x) < 1$ এবং রেঞ্জ $(-∞, 1)$; ভুল
 iii. $3^{2x} = \frac{1}{1 - y}$, তাই $x = \frac{1}{2}\log_3\left(\frac{1}{1 - y}\right)$; সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T143$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 143, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T143$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 143, $q$mcq$q$, 
   $q$$f(x) = 3\lvert x \rvert - 5x$, যেখানে $-2 ≤ x ≤ 11$। ফাংশনটির ডোমেন কোনটি?$q$, 
   $q$["$(-2, 11)$", "$\\left[-2, 11\\right]$", "$(-22, 16)$", "$\\left[-22, 16\\right]$"]$q$::jsonb, 1, $q$$x$ এর যে মানগুলোর জন্য ফাংশনটি দেওয়া আছে সেটিই ডোমেন।
 $-2 ≤ x ≤ 11$, তাই ডোমেন $= \left[-2, 11\right]$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T144$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 144, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T144$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 144, $q$mcq$q$, 
   $q$$f(x) = 3\lvert x \rvert - 5x$, যেখানে $-2 ≤ x ≤ 11$। ফাংশনটির রেঞ্জ কোনটি?$q$, 
   $q$["$\\left[-2, 11\\right]$", "$\\left[-22, 4\\right]$", "$\\left[-22, 16\\right]$", "$(-22, 16)$"]$q$::jsonb, 2, $q$$x < 0$ হলে $f(x) = -8x$ এবং $x ≥ 0$ হলে $f(x) = -2x$; দুই অংশেই $x$ বাড়লে মান কমে।
 $f(-2) = 6 + 10 = 16$ সর্বোচ্চ, $f(11) = 33 - 55 = -22$ সর্বনিম্ন
@@ -908,11 +908,11 @@ $f(-2) = 6 + 10 = 16$ সর্বোচ্চ, $f(11) = 33 - 55 = -22$ সর�
   $q$["$\\frac{2y}{1 + y}$", "$\\frac{2}{1 + y}$", "$2(1 + y)$", "$\\frac{1 + y}{2y}$"]$q$::jsonb, 0, $q$$\frac{1}{1 + x} + \frac{1}{1 + y} + \frac{1}{1 + z} = \log_{abc} abc = 1$
 বা, $\frac{1}{1 + x} + \frac{1}{1 + z} = 1 - \frac{1}{1 + y} = \frac{y}{1 + y}$
 $2$ দ্বারা গুণ করে, মান $= \frac{2y}{1 + y}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T147$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 147, $q$mcq$q$, 
+($q$SSC-HM-09-MCQ-T147$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 147, $q$mcq$q$, 
   $q$$f(x) = 4^x$ ফাংশনের বিপরীত ফাংশন কোনটি?$q$, 
   $q$["$\\log_x 4$", "$\\log_4 x$", "$4^{-x}$", "$x^4$"]$q$::jsonb, 1, $q$$y = 4^x$ হলে, $x = \log_4 y$
-∴ $f^{-1}(x) = \log_4 x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-MCQ-T148$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 148, $q$mcq$q$, 
+∴ $f^{-1}(x) = \log_4 x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-09-MCQ-T148$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 148, $q$mcq$q$, 
   $q$$f(x) = 4^x$ হলে—
 
 i. এটি একটি সূচকীয় ফাংশন
@@ -924,7 +924,7 @@ iii. রেঞ্জ $= (0, ∞)$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$i. চলকটি সূচকে আছে, সঠিক
 ii. $x$ এর সব বাস্তব মানের জন্য সংজ্ঞায়িত, তাই ডোমেন $\mathbb{R}$; ভুল
-iii. $4^x$ সবসময় ধনাত্মক, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+iii. $4^x$ সবসময় ধনাত্মক, সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-09-MCQ-T149$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 149, $q$mcq$q$, 
   $q$$f(x) = \lvert x + 1 \rvert$ ফাংশনের ডোমেন কোনটি?$q$, 
   $q$["$\\left(-∞, 1\\right)$", "$(1, ∞)$", "$\\left(-∞, 1\\right]$", "$(-∞, ∞)$"]$q$::jsonb, 3, $q$$x$ এর সব বাস্তব মানের জন্য $\lvert x + 1 \rvert$ সংজ্ঞায়িত।
@@ -963,14 +963,14 @@ $a^2 = (p^y q^x)^z$
 
 যোজন-বিয়োজন করে,
 $\frac{x^2 + y^2}{x^2 - y^2} = \frac{9 + 4}{9 - 4} = \frac{13}{5}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট গ্রেগরী হাই স্কুল অ্যান্ড কলেজ, ঢাকা", "ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T005$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1005, $q$short$q$, 
+($q$SSC-HM-09-SQ-T005$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1005, $q$short$q$, 
   $q$$9^{x} = 27^{y}$ হলে, $\frac{x}{y}$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $9^{x} = 27^{y}$
 বা, $(3^2)^{x} = (3^3)^{y}$
 বা, $3^{2x} = 3^{3y}$
 বা, $2x = 3y$
 ∴ $\frac{x}{y} = \frac{3}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T006$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1006, $q$short$q$, 
+($q$SSC-HM-09-SQ-T006$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1006, $q$short$q$, 
   $q$$27^{x} = 81^{y}$ হলে, $\frac{x}{y}$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $27^{x} = 81^{y}$
 বা, $(3^3)^{x} = (3^4)^{y}$
@@ -1014,7 +1014,7 @@ $2^{3x - 2y} = 3^{3x - 2y}$
 $\sqrt{b} = ac$
 বা, $k^{\frac{1}{2y}} = k^{\frac{1}{x}} · k^{\frac{1}{z}} = k^{\frac{1}{x} + \frac{1}{z}}$
 ∴ $\frac{1}{x} + \frac{1}{z} = \frac{1}{2y}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T011$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1011, $q$short$q$, 
+($q$SSC-HM-09-SQ-T011$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1011, $q$short$q$, 
   $q$$x^a = y^b = z^c$ এবং $y^2 = xz$ হলে, $\frac{1}{c} + \frac{1}{a}$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $x^a = y^b = z^c = k$
 তাহলে $x = k^{\frac{1}{a}}$, $y = k^{\frac{1}{b}}$, $z = k^{\frac{1}{c}}$
@@ -1040,7 +1040,7 @@ $xyz = 1$
 বা, $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = 0$
 বা, $\frac{bc + ca + ab}{abc} = 0$
 ∴ $ab + bc + ca = 0$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা", "মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T014$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1014, $q$short$q$, 
+($q$SSC-HM-09-SQ-T014$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1014, $q$short$q$, 
   $q$$a^{\frac{1}{m}} = b^{\frac{1}{n}}$ এবং $ab = 1$ হলে, $m + n$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $a^{\frac{1}{m}} = b^{\frac{1}{n}} = k$
 তাহলে $a = k^m$ এবং $b = k^n$
@@ -1081,7 +1081,7 @@ $= x^{\frac{1}{3}} + y^{-\frac{1}{4}}$ **(দেখানো হলো)**$q$, $q
 বা, $4^x · \frac{3}{2} = 3^x · \frac{4}{\sqrt{3}}$
 বা, $\left(\frac{4}{3}\right)^x = \frac{8}{3\sqrt{3}} = \left(\frac{4}{3}\right)^{\frac{3}{2}}$
 ∴ $x = \frac{3}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T019$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1019, $q$short$q$, 
+($q$SSC-HM-09-SQ-T019$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1019, $q$short$q$, 
   $q$$x^{x\sqrt{x}} = (x\sqrt{x})^{x}$ হলে, $x$ এর মান নির্ণয় কর। ($x ≠ 1$)$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $x^{x\sqrt{x}} = (x\sqrt{x})^{x}$
 বা, $x^{x\sqrt{x}} = \left(x · x^{\frac{1}{2}}\right)^{x} = \left(x^{\frac{3}{2}}\right)^{x}$
@@ -1125,7 +1125,7 @@ $y\sqrt{y} = \frac{3y}{2}$
 ∴ $y = \frac{9}{4}$
 
 ∴ $y^2 = \left(\frac{9}{4}\right)^2 = \frac{81}{16}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিয়াম মডেল স্কুল ও কলেজ, বগুড়া"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T023$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1023, $q$short$q$, 
+($q$SSC-HM-09-SQ-T023$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Indices$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1023, $q$short$q$, 
   $q$$a^2 - b^3 = 0$ হলে, দেখাও যে, $\left(\frac{a}{b}\right)^{\frac{3}{2}} + \left(\frac{b}{a}\right)^{\frac{2}{3}} = \sqrt{a} + \frac{1}{\sqrt[3]{b}}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $a^2 - b^3 = 0$, অর্থাৎ $a^2 = b^3$
 তাই $b^{\frac{3}{2}} = a$ এবং $a^{\frac{2}{3}} = b$
@@ -1182,13 +1182,13 @@ $2\log\left(\frac{a + b}{2\sqrt{2}}\right) = \log(ab)$
 $2\log(x - y) = \log 16 + \log x + \log y$
 বা, $\log(x - y) = \frac{1}{2}\log 2^4 + \frac{1}{2}\log x + \frac{1}{2}\log y$
 ∴ $\log(x - y) = 2\log 2 + \frac{1}{2}\log x + \frac{1}{2}\log y$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T029$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1029, $q$short$q$, 
+($q$SSC-HM-09-SQ-T029$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1029, $q$short$q$, 
   $q$$\log_{\sqrt{8}} x = 3\frac{1}{3}$ হলে, $x$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $\log_{\sqrt{8}} x = 3\frac{1}{3} = \frac{10}{3}$
 বা, $x = (\sqrt{8})^{\frac{10}{3}}$
 বা, $x = \left(2^{\frac{3}{2}}\right)^{\frac{10}{3}} = 2^5$
 ∴ $x = 32$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা", "জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট", "পাবনা ক্যাডেট কলেজ", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, পার্বতীপুর, দিনাজপুর"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T030$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1030, $q$short$q$, 
+($q$SSC-HM-09-SQ-T030$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1030, $q$short$q$, 
   $q$$M = \frac{x - \sqrt{x^2 - 1}}{x + \sqrt{x^2 - 1}}$ এবং $x > 1$ হলে, দেখাও যে, $\log M = 2\log(x - \sqrt{x^2 - 1})$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$লব ও হরকে $(x - \sqrt{x^2 - 1})$ দ্বারা গুণ করে,
 $M = \frac{(x - \sqrt{x^2 - 1})^2}{(x + \sqrt{x^2 - 1})(x - \sqrt{x^2 - 1})}$
@@ -1202,7 +1202,7 @@ $= (x - \sqrt{x^2 - 1})^2$
   $q$[]$q$::jsonb, null, $q$$q$, $q$প্রদত্ত রাশি $= \log_2 2^2 + \log_2 2^3 - \log_2 2^4$
 $= 2 + 3 - 4$
 $= 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T032$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1032, $q$short$q$, 
+($q$SSC-HM-09-SQ-T032$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1032, $q$short$q$, 
   $q$$x^2 + y^2 = 11xy$ হলে, প্রমাণ কর যে, $\log\left(\frac{x - y}{3}\right) = \frac{1}{2}\log xy$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $x^2 + y^2 = 11xy$
 উভয়পক্ষ থেকে $2xy$ বিয়োগ করে,
@@ -1230,14 +1230,14 @@ $2\log\left(\frac{x - y}{3}\right) = \log(xy)$
 $\log_{81} 3 = \log_{81} 81^{\frac{1}{4}} = \frac{1}{4}$
 
 ∴ প্রদত্ত রাশি $= 4 - \frac{1}{4} = \frac{15}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T035$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1035, $q$short$q$, 
+($q$SSC-HM-09-SQ-T035$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1035, $q$short$q$, 
   $q$$\log_{\sqrt{x}} \sqrt{x^3 - 2x + 4} = 3$ হলে, $x$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\log_{\sqrt{x}} \sqrt{x^3 - 2x + 4} = 3$
 বা, $\sqrt{x^3 - 2x + 4} = (\sqrt{x})^3 = \sqrt{x^3}$
 বা, $x^3 - 2x + 4 = x^3$
 বা, $2x = 4$
 ∴ $x = 2$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2026}]$q$::jsonb, $q$["বিসিআইসি কলেজ, ঢাকা", "রংপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T036$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1036, $q$short$q$, 
+($q$SSC-HM-09-SQ-T036$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1036, $q$short$q$, 
   $q$$\log_{\sqrt{27}} m = 2\frac{2}{3}$ হলে, $m$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $\log_{\sqrt{27}} m = 2\frac{2}{3} = \frac{8}{3}$
 বা, $m = (\sqrt{27})^{\frac{8}{3}}$
@@ -1253,7 +1253,7 @@ $\log_{81} 3 = \log_{81} 81^{\frac{1}{4}} = \frac{1}{4}$
 
 উভয়পক্ষে $\log$ নিয়ে,
 ∴ $\log\left(\frac{a + b}{2}\right) = \log \sqrt{ab}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T038$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1038, $q$short$q$, 
+($q$SSC-HM-09-SQ-T038$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1038, $q$short$q$, 
   $q$প্রমাণ কর যে, $x^{\log_a y} = y^{\log_a x}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $p = x^{\log_a y}$ এবং $q = y^{\log_a x}$
 
@@ -1288,7 +1288,7 @@ $= \log_{abc} abc = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ�
 বা, $x^{-\frac{3}{2}} = \sqrt{\frac{1}{27}} = (3^{-3})^{\frac{1}{2}}$
 বা, $x^{-\frac{3}{2}} = 3^{-\frac{3}{2}}$
 ∴ $x = 3$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T042$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1042, $q$short$q$, 
+($q$SSC-HM-09-SQ-T042$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1042, $q$short$q$, 
   $q$মান নির্ণয় কর: $\log_{\sqrt{2}} 3 × \log_{\sqrt{3}} 5 × \log_{\sqrt{5}} 2$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\log_{\sqrt{m}} n = 2\log_m n$, তাই
 
@@ -1316,7 +1316,7 @@ $1 + ac = 1 + (b - 1)(b + 1) = 1 + b^2 - 1 = b^2$
 উভয়পক্ষে $\log$ নিয়ে,
 $\log(1 + ac) = \log b^2$
 ∴ $\log(1 + ac) = 2\log b$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2026}]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল, নোয়াখালী"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T045$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1045, $q$short$q$, 
+($q$SSC-HM-09-SQ-T045$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Logarithms$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1045, $q$short$q$, 
   $q$$\log_{\sqrt{27}} m = 3\frac{1}{3}$ হলে, $m$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $\log_{\sqrt{27}} m = 3\frac{1}{3} = \frac{10}{3}$
 বা, $m = (\sqrt{27})^{\frac{10}{3}}$
@@ -1334,7 +1334,7 @@ $= 48 × 1 = 48$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
   $q$[]$q$::jsonb, null, $q$$q$, $q$$x$ এর সব বাস্তব মানের জন্য $6^x$ সংজ্ঞায়িত, তাই $-6^x$ ও সংজ্ঞায়িত।
 
 ∴ ডোমেন $= \mathbb{R}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T048$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1048, $q$short$q$, 
+($q$SSC-HM-09-SQ-T048$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1048, $q$short$q$, 
   $q$$f(x) = \ln(x - 2)$ ফাংশনের ডোমেন ও রেঞ্জ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**ডোমেন:** লগারিদম শুধু ধনাত্মক সংখ্যার জন্য সংজ্ঞায়িত, তাই $x - 2 > 0$, অর্থাৎ $x > 2$
 ∴ ডোমেন $= (2, ∞)$
@@ -1410,7 +1410,7 @@ $x$ বাস্তব হতে $3 - y > 0$, অর্থাৎ $y < 3$ হত�
 $e^{y} + 1$ কখনো শূন্য নয়, তাই $y$ এর সব বাস্তব মানের জন্য $x$ বাস্তব এবং ডোমেনের মধ্যে থাকে।
 
 ∴ রেঞ্জ $= \mathbb{R}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T056$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1056, $q$short$q$, 
+($q$SSC-HM-09-SQ-T056$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1056, $q$short$q$, 
   $q$$f(x) = \frac{x}{\lvert x \rvert}$ ফাংশনের ডোমেন ও রেঞ্জ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**ডোমেন:** $x = 0$ হলে হর শূন্য হয়, তাই সেখানে ফাংশনটি সংজ্ঞায়িত নয়।
 ∴ ডোমেন $= \mathbb{R} - \{0\}$
@@ -1435,7 +1435,7 @@ $e^{y} + 1$ কখনো শূন্য নয়, তাই $y$ এর সব 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$x$ এর সব বাস্তব মানের জন্য $2^x$ সংজ্ঞায়িত, তাই $1 - 2^x$ ও সংজ্ঞায়িত।
 
 ∴ ডোমেন $= \mathbb{R}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খাগড়াছড়ি ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, খাগড়াছড়ি"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T059$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1059, $q$short$q$, 
+($q$SSC-HM-09-SQ-T059$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1059, $q$short$q$, 
   $q$$y = 1 - 6^{-x}$ ফাংশনের বিপরীত ফাংশন নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$y = 1 - 6^{-x}$
 বা, $6^{-x} = 1 - y$
@@ -1443,7 +1443,7 @@ $e^{y} + 1$ কখনো শূন্য নয়, তাই $y$ এর সব 
 বা, $x = \log_6\left(\frac{1}{1 - y}\right)$
 
 $x$ ও $y$ বদল করে, নির্ণেয় বিপরীত ফাংশন $\log_6\left(\frac{1}{1 - x}\right)$, যেখানে $x < 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি সতীশ চন্দ্র বালিকা উচ্চ বিদ্যালয়, সুনামগঞ্জ", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-HM-09-SQ-T060$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1060, $q$short$q$, 
+($q$SSC-HM-09-SQ-T060$q$, 'SSC', 'Higher Math', 9, $q$সূচকীয় ও লগারিদমীয় ফাংশন$q$, $q$Exponential and logarithmic functions$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1060, $q$short$q$, 
   $q$$f(x) = 2^x$ এর বিপরীত ফাংশন নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $y = f(x) = 2^x$
 বা, $x = \log_2 y$
