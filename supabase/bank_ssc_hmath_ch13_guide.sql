@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 0 new short questions.
+--  77 new MCQs and 18 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -397,7 +397,113 @@ iii. শীর্ষ হতে ভূমির উপর অঙ্কিত ল�
 
 $π × 2^2 × h = \frac{4}{3}π × 5^3$
 বা, $h = \frac{4 × 125}{3 × 4} = \frac{125}{3}$
-∴ $h \approx  41.67$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb)
+∴ $h \approx  41.67$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G001$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2401, $q$short$q$, 
+  $q$বিন্দু বলতে কী বোঝায়? একে শূন্য মাত্রিক বলা হয় কেন?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বিন্দু হলো অবস্থানের প্রতিরূপ। এটি একটি ধারণা; বোঝানোর জন্য আমরা ডট (.) ব্যবহার করি।
+
+বিন্দুর দৈর্ঘ্য, প্রস্থ বা উচ্চতা কোনোটিই নেই। তাই এর কোনো মাত্রা নেই, অর্থাৎ বিন্দু শূন্য মাত্রিক।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G002$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2402, $q$short$q$, 
+  $q$রেখার বৈশিষ্ট্য লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$রেখার বৈশিষ্ট্য:
+
+(i) রেখার শুধু দৈর্ঘ্য আছে, তবে তা নির্দিষ্ট নয়।
+(ii) রেখার প্রস্থ ও উচ্চতা নেই।
+(iii) রেখা একমাত্রিক।
+(iv) রেখার কোনো প্রান্তবিন্দু নেই।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G003$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2403, $q$short$q$, 
+  $q$উদাহরণসহ মাত্রার সংজ্ঞা দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতার প্রত্যেকটিকে ঐ বস্তুর মাত্রা বলে।
+
+যেমন: রেখার শুধু দৈর্ঘ্য আছে, তাই একমাত্রিক। তলের দৈর্ঘ্য ও প্রস্থ আছে, তাই দ্বিমাত্রিক। ঘনবস্তুর তিনটিই আছে, তাই ত্রিমাত্রিক।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G004$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2404, $q$short$q$, 
+  $q$সমতল কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো তলের ওপর যেকোনো দুইটি বিন্দুর সংযোজক সরলরেখা সম্পূর্ণভাবে ঐ তলের ওপর থাকলে, তলটিকে সমতল বলে।
+
+যেমন: পুকুরের পানি স্থির থাকলে পানির উপরিভাগ একটি সমতল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2405, $q$short$q$, 
+  $q$উদাহরণসহ বক্রতলের সংজ্ঞা দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো তলের ওপর যেকোনো দুইটি বিন্দুর সংযোজক সরলরেখা সম্পূর্ণভাবে ঐ তলের ওপর না থাকলে, তলটিকে বক্রতল বলে।
+
+যেমন: গোলকের পৃষ্ঠতল একটি বক্রতল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G006$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2406, $q$short$q$, 
+  $q$ঘন জ্যামিতি বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$গণিতের যে শাখার সাহায্যে ঘনবস্তু এবং তল, রেখা ও বিন্দুর ধর্ম জানা যায়, তাকে ঘন জ্যামিতি বলে।
+
+একে জাগতিক জ্যামিতি বা ত্রিমাত্রিক জ্যামিতিও বলা হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G007$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2407, $q$short$q$, 
+  $q$একতলীয় রেখা কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$একাধিক সরলরেখা একই সমতলে থাকলে, বা তাদের সবগুলোর মধ্য দিয়ে একটি সমতল আঁকা গেলে, রেখাগুলোকে একতলীয় রেখা বলে।
+![AB ও CD একতলীয়, EF ভিন্ন তলে](samples/hm/g13-coplanar.png)
+
+চিত্রে $AB$ ও $CD$ একই তলে আছে, তাই একতলীয়। $EF$ অন্য তলে থাকলেও $CD$ ও $EF$ একই তল $CDFE$ তে আছে, তাই তারাও একতলীয়। কিন্তু $AB$, $CD$ ও $EF$ তিনটি একসাথে একতলীয় নয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G008$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2408, $q$short$q$, 
+  $q$নৈকতলীয় রেখা বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$একাধিক সরলরেখা একই সমতলে না থাকলে, বা তাদের মধ্য দিয়ে একটি সমতল আঁকা সম্ভব না হলে, রেখাগুলোকে নৈকতলীয় রেখা বলে। এরা সমান্তরালও নয়, পরস্পরছেদীও নয়।
+![ঘনকের দুই নৈকতলীয় ধার AB ও EF](samples/hm/g13-skew.png)
+
+চিত্রের ঘনকে $AB$ ও $EF$ দুইটি নৈকতলীয় রেখা। দুইটি পেনসিল যোগ বা গুণ চিহ্নের মতো একটির ওপর আরেকটি রাখলেও নৈকতলীয় রেখা পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G009$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2409, $q$short$q$, 
+  $q$সমান্তরাল তল বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুইটি সমতল পরস্পর ছেদ না করলে, অর্থাৎ তাদের কোনো সাধারণ রেখা না থাকলে, তাদের সমান্তরাল তল বলে।
+
+যেমন: ঘরের মেঝে ও ছাদ, বা ঘনকের দুই বিপরীত পৃষ্ঠ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G010$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2410, $q$short$q$, 
+  $q$চিত্রসহ তলের লম্ব রেখার সংজ্ঞা দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো সরলরেখা একটি সমতলের কোনো বিন্দু থেকে ঐ সমতলের ওপর আঁকা **যেকোনো** রেখার ওপর লম্ব হলে, সরলরেখাটিকে ঐ সমতলের ওপর লম্ব বলে।
+![QR সমতলের ওপর লম্ব OP](samples/hm/g13-normal.png)
+
+চিত্রে $OP$ রেখা $QR$ সমতলের $AB$, $CD$ ও $EF$ প্রতিটি রেখার ওপর লম্ব। তাই $OP$ সমতলটির ওপর লম্ব।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G011$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2411, $q$short$q$, 
+  $q$তির্যক রেখা কী? চিত্র এঁকে দেখাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো সরলরেখা একটি সমতলের সমান্তরাল বা লম্ব না হলে, তাকে ঐ সমতলের তির্যক রেখা বলে।
+![ST সমতলের তির্যক রেখা MN](samples/hm/g13-oblique.png)
+
+চিত্রে $MN$ রেখা $ST$ সমতলের তির্যক রেখা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G012$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2412, $q$short$q$, 
+  $q$উল্লম্ব রেখা ও উল্লম্ব তল বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$স্থির অবস্থায় ঝুলন্ত ওলনের সুতার সমান্তরাল কোনো রেখাকে উল্লম্ব বা খাড়া রেখা বলে। কোনো উল্লম্ব রেখা যে তলে থাকে, তাকে উল্লম্ব বা খাড়া তল বলে।
+
+যেমন: ঘরের দেয়াল একটি উল্লম্ব তল এবং দুই দেয়ালের কোনার রেখা একটি উল্লম্ব রেখা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G013$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2413, $q$short$q$, 
+  $q$অনুভূমিক তল ও অনুভূমিক রেখা কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো সমতল একটি খাড়া রেখার সাথে লম্ব হলে, তাকে শয়ান বা অনুভূমিক তল বলে। অনুভূমিক তলে থাকা যেকোনো সরলরেখাকে অনুভূমিক রেখা বলে।
+![উল্লম্ব ও অনুভূমিক তল](samples/hm/g13-vert.png)
+
+চিত্রে $ABCD$ উল্লম্ব তল ও $PR$ উল্লম্ব রেখা; $ABEF$ অনুভূমিক তল ও $PQ$ অনুভূমিক রেখা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G014$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2414, $q$short$q$, 
+  $q$সমতলীয় ও নৈকতলীয় চতুর্ভুজ বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$চতুর্ভুজের চারটি বাহু একই তলে থাকলে তাকে সমতলীয় চতুর্ভুজ বলে।
+
+বাহুগুলো একই তলে না থাকলে তাকে নৈকতলীয় চতুর্ভুজ বলে। এর দুই সন্নিহিত বাহু এক তলে এবং অপর দুইটি অন্য তলে থাকে। তাই নৈকতলীয় চতুর্ভুজের বিপরীত বাহুদ্বয় নৈকতলীয়।
+![সমতলীয় ও নৈকতলীয় চতুর্ভুজ](samples/hm/g13-quad.png)
+
+চিত্রে $ABEF$ সমতলীয় চতুর্ভুজ এবং $PQRS$ নৈকতলীয় চতুর্ভুজ।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G015$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2415, $q$short$q$, 
+  $q$দ্বিতল কোণ কী? ব্যাখ্যা কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুইটি সমতল একটি সরলরেখায় ছেদ করলে, ছেদরেখার কোনো বিন্দু থেকে প্রত্যেক তলে ছেদরেখার ওপর একটি করে লম্ব আঁকলে যে কোণ হয়, তাকে দ্বিতল কোণ বলে।
+![AC রেখায় ছেদ করা দুই সমতল](samples/hm/g13-dihed.png)
+
+চিত্রে তল দুইটি $AC$ রেখায় ছেদ করেছে। এক তলে $OM ⊥ AC$ এবং অন্য তলে $ON ⊥ AC$
+
+∴ $\angle MON$ দ্বিতল কোণ। এটি এক সমকোণ হলে তল দুইটি পরস্পর লম্ব।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G016$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2416, $q$short$q$, 
+  $q$সরলরেখা ও সমতল সম্পর্কিত দুইটি স্বতঃসিদ্ধ লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$(ক) কোনো সমতলের ওপর দুইটি বিন্দুর সংযোজক সরলরেখাকে অনির্দিষ্টভাবে বাড়ালেও তা সম্পূর্ণভাবে ঐ সমতলেই থাকে।
+
+(খ) দুইটি নির্দিষ্ট বিন্দু বা একটি সরলরেখার মধ্য দিয়ে অসংখ্য সমতল আঁকা যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G017$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2417, $q$short$q$, 
+  $q$সরলরেখা ও সমতলের মধ্যে তিনটি সম্পর্ক লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$(ক) সরলরেখা সমতলের সমান্তরাল হলে তাদের কোনো সাধারণ বিন্দু থাকে না।
+
+(খ) সরলরেখা সমতলকে ছেদ করলে তাদের একটিমাত্র সাধারণ বিন্দু থাকে।
+
+(গ) সরলরেখা ও সমতলের দুইটি সাধারণ বিন্দু থাকলে সম্পূর্ণ রেখাটিই ঐ সমতলে থাকে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G018$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Lines and planes$q$, $q$["Guide book"]$q$::jsonb, 2418, $q$short$q$, 
+  $q$ঘনবস্তু কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সমতল বা বক্রতল দ্বারা ঘেরা শূন্যের কিছুটা স্থান যে বস্তু দখল করে থাকে, তাকে ঘনবস্তু বলে।
+
+যেমন: ইট, বই ও বাক্স সমতল দ্বারা ঘেরা; বল ও মার্বেল বক্রতল দ্বারা ঘেরা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
