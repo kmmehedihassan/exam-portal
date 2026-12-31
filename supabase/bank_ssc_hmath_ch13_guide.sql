@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 49 new short questions.
+--  77 new MCQs and 52 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -675,7 +675,28 @@ $\approx  1017.88$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$
   $q$[]$q$::jsonb, null, $q$$q$, $q$ব্যাসার্ধ $r = \frac{6}{2} = 3$ সে.মি.
 
 আয়তন $= \frac{4}{3}πr^3 = \frac{4}{3}π × 3^3 = 36π$
-$\approx  113.1$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+$\approx  113.1$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G050$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Guide book"]$q$::jsonb, 2450, $q$short$q$, 
+  $q$যৌগিক ঘনবস্তু কাকে বলে? উদাহরণ দাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুই বা ততোধিক ঘনবস্তুর সমন্বয়ে গঠিত ঘনবস্তুকে যৌগিক ঘনবস্তু বলে।
+
+যেমন: দুইটি অর্ধগোলক ও একটি সমবৃত্তভূমিক সিলিন্ডার মিলে ক্যাপসুল গঠিত হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G051$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Guide book"]$q$::jsonb, 2451, $q$short$q$, 
+  $q$চারটি যৌগিক ঘনবস্তুর নাম লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$চারটি যৌগিক ঘনবস্তু:
+
+(i) ক্যাপসুল: সিলিন্ডার ও দুই অর্ধগোলক
+(ii) দোচালা ঘর: আয়তাকার ঘনবস্তু ও ত্রিভুজাকার প্রিজম
+(iii) কাটা পেনসিল: সিলিন্ডার ও কোণক
+(iv) আইসক্রিমসহ কোন: কোণক ও অর্ধগোলক$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G052$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Capsule and combined solids$q$, $q$["Guide book"]$q$::jsonb, 2452, $q$short$q$, 
+  $q$একটি ক্যাপসুলের দৈর্ঘ্য $15$ সে.মি.। এর সিলিন্ডার আকৃতির অংশের ব্যাসার্ধ $3$ সে.মি. হলে, এর আয়তন কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সিলিন্ডার অংশের দৈর্ঘ্য $h = 15 - 2 × 3 = 9$ সে.মি.
+
+আয়তন $= \frac{4}{3}πr^3 + πr^2h$
+$= \frac{4}{3}π × 27 + π × 9 × 9$
+$= 36π + 81π = 117π$
+$\approx  367.57$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
