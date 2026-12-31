@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 18 new short questions.
+--  77 new MCQs and 26 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -503,7 +503,50 @@ $π × 2^2 × h = \frac{4}{3}π × 5^3$
   $q$ঘনবস্তু কাকে বলে? উদাহরণ দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$সমতল বা বক্রতল দ্বারা ঘেরা শূন্যের কিছুটা স্থান যে বস্তু দখল করে থাকে, তাকে ঘনবস্তু বলে।
 
-যেমন: ইট, বই ও বাক্স সমতল দ্বারা ঘেরা; বল ও মার্বেল বক্রতল দ্বারা ঘেরা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+যেমন: ইট, বই ও বাক্স সমতল দ্বারা ঘেরা; বল ও মার্বেল বক্রতল দ্বারা ঘেরা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G019$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2419, $q$short$q$, 
+  $q$সামান্তরিক ঘনবস্তু বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$তিন জোড়া সমান্তরাল সমতল দ্বারা আবদ্ধ ঘনবস্তুকে সামান্তরিক ঘনবস্তু বলে।
+
+এর $6$টি তলের প্রতিটি সামান্তরিক এবং বিপরীত তলগুলো সর্বসম। এর ধার $12$টি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G020$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2420, $q$short$q$, 
+  $q$আয়তাকার ঘনবস্তু ও ঘনক কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে সামান্তরিক ঘনবস্তুর সব পৃষ্ঠতল আয়তক্ষেত্র, তাকে আয়তাকার ঘনবস্তু বলে।
+
+যে আয়তাকার ঘনবস্তুর সব পৃষ্ঠতল বর্গক্ষেত্র, তাকে ঘনক বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G021$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2421, $q$short$q$, 
+  $q$আয়তাকার ঘনবস্তু সম্পর্কিত সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে $a$, $b$ ও $c$ একক হলে,
+
+সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca)$ বর্গ একক
+আয়তন $= abc$ ঘন একক
+কর্ণের দৈর্ঘ্য $= \sqrt{a^2 + b^2 + c^2}$ একক$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G022$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2422, $q$short$q$, 
+  $q$ঘনক সম্পর্কিত সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$প্রতিটি ধার $a$ একক হলে,
+
+সমগ্রতলের ক্ষেত্রফল $= 6a^2$ বর্গ একক
+আয়তন $= a^3$ ঘন একক
+পৃষ্ঠতলের কর্ণ $= \sqrt{2}a$ একক
+ঘনকের কর্ণ $= \sqrt{3}a$ একক$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G023$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2423, $q$short$q$, 
+  $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $8$ মি., প্রস্থ $6$ মি. ও উচ্চতা $2$ মি. হলে, সমগ্রতলের ক্ষেত্রফল বের কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দেওয়া আছে, $a = 8$ মি., $b = 6$ মি., $c = 2$ মি.
+
+সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca)$
+$= 2(48 + 12 + 16)$
+$= 2 × 76 = 152$ বর্গ মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G024$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2424, $q$short$q$, 
+  $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $3$ মি., প্রস্থ $2$ মি. এবং উচ্চতা $1$ মি. হলে, এর আয়তন কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$আয়তন $= abc = 3 × 2 × 1 = 6$ ঘন মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G025$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2425, $q$short$q$, 
+  $q$একটি ঘনকের ধার $2$ সে.মি. হলে এর সমগ্রতলের ক্ষেত্রফল কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সমগ্রতলের ক্ষেত্রফল $= 6a^2 = 6 × 2^2 = 24$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G026$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book"]$q$::jsonb, 2426, $q$short$q$, 
+  $q$একটি ইটের দৈর্ঘ্য $10$ সে.মি., প্রস্থ $5$ সে.মি. ও পুরুত্ব $2$ সে.মি. হলে এর কর্ণের দৈর্ঘ্য নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কর্ণের দৈর্ঘ্য $= \sqrt{a^2 + b^2 + c^2}$
+$= \sqrt{10^2 + 5^2 + 2^2}$
+$= \sqrt{129} \approx  11.36$ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
