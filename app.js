@@ -1954,14 +1954,14 @@ Marks: 1, 2, 3, 4
   const boardLabel = x => (tx(1, 0) ? window.Student.board(x) : (x.b === 'All boards' ? 'All boards' : `${x.b} Board`) + (x.y ? ' ' + x.y : ''));
   // ---------- chapter notes: map, quick facts, formulas ----------
   // Written in learn/src/, turned into JSON by tools/build_learn.py. Raise NOTES_VER when those files change.
-  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '29';
+  const NOTES = { Physics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'Higher Math': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }, NOTES_VER = '30';
   const noteKey = subject => subject.toLowerCase().replace(/ /g, '-');   // the start of its file names: physics, higher-math
   const noteSubjects = want => pickSubject(Object.keys(NOTES).map(subject => ({ subject })), want);
   const hasNotes = (subject, ch) => (NOTES[subject] || []).includes(+ch);
   const learnHref = (subject, ch) => `#/learn/${encodeURIComponent(subject)}/${ch}`;
   const noteFile = name => fetch(`learn/${name}.json?v=${NOTES_VER}`).then(r => { if (!r.ok) throw new Error('Could not load the notes. Check your internet and try again.'); return r.json(); });
   const mapNode = ([text, kids]) => {   // "label: detail" shows the detail under the label
-    const m = /^([^$]*?): (.+)$/.exec(text);
+    const m = /^((?:[^$:]|\$[^$]*\$)+): (.+)$/.exec(text);
     return `<li><span class="ln-node"><b>${renderRich(m ? m[1] : text, true)}</b>${m ? `<small>${renderRich(m[2], true)}</small>` : ''}</span>${kids.length ? `<ul>${kids.map(mapNode).join('')}</ul>` : ''}</li>`;
   };
   // the body of one formula: the formula itself, what its letters mean, and when to use it. Also the back of a formula card.
@@ -2040,7 +2040,7 @@ Marks: 1, 2, 3, 4
     if (!hasNotes(subject, ch)) { app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p><div class="card empty"><div class="empty-pip">${Cute.pip('sleep', 80)}</div><p class="muted">${tx('এই অধ্যায়ের নোট এখনো নেই।', 'There are no notes for this chapter yet.')}</p></div>`; return; }
     const low = noteKey(subject), [d, W, index] = await Promise.all([noteFile(`${low}-ch${ch}`), noteFile(low + '-words'), noteFile(low + '-index')]);
     const words = W[ch] || [], at = index.findIndex(c => c.no === ch), info = index[at], prev = index[at - 1], next = index[at + 1];
-    const TABS = [...(info.read ? [['read', '📖', tx('নোট', 'Notes')], ['ex', '✏️', tx('উদাহরণ', 'Examples')]] : []), ...(info.work ? [['work', '📝', tx('অনুশীলনী', 'Exercises')]] : []), ['map', '🗺️', tx('অধ্যায়ের ম্যাপ', 'Chapter map')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
+    const TABS = [...(info.read ? [['read', '📖', tx('নোট', 'Notes')], ['ex', '✏️', tx('উদাহরণ', 'Examples')]] : []), ...(info.work ? [['work', '📝', tx('অনুশীলনী', 'Exercises')]] : []), ['map', '🗺️', tx('প্রবাহ চিত্র', 'Flow chart')], ['facts', '⚡', tx('ছোট তথ্য', 'Quick facts')], ['words', '📚', 'শব্দকোষ']];
     let tab = TABS.some(t => t[0] === want) ? want : TABS[0][0], reading = null, work = null, hide = false, part = qs.get('part');
     testStore.set('lastLearn', { sub: subject, no: ch }); testStore.set('subject', subject);   // the way back leads to this subject's chapters
     app.innerHTML = `<p class="back-row"><a class="back" href="#/learn">← ${tx('সব অধ্যায়', 'All chapters')}</a></p>
