@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 26 new short questions.
+--  77 new MCQs and 39 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -546,7 +546,77 @@ $= 2 × 76 = 152$ বর্গ মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::json
   $q$একটি ইটের দৈর্ঘ্য $10$ সে.মি., প্রস্থ $5$ সে.মি. ও পুরুত্ব $2$ সে.মি. হলে এর কর্ণের দৈর্ঘ্য নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কর্ণের দৈর্ঘ্য $= \sqrt{a^2 + b^2 + c^2}$
 $= \sqrt{10^2 + 5^2 + 2^2}$
-$= \sqrt{129} \approx  11.36$ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+$= \sqrt{129} \approx  11.36$ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G027$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2427, $q$short$q$, 
+  $q$প্রিজম বলতে কী বোঝায়?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে ঘনবস্তুর দুই প্রান্ত সর্বসম ও সমান্তরাল বহুভুজ দ্বারা আবদ্ধ এবং অন্য তলগুলো সামান্তরিক, তাকে প্রিজম বলে।
+
+দুই প্রান্তকে ভূমি এবং অন্য তলগুলোকে পার্শ্বতল বলে। পার্শ্বতলগুলো আয়তাকার হলে প্রিজমটি খাড়া বা সমপ্রিজম, নইলে তির্যক প্রিজম। ভূমির আকৃতি অনুসারে নাম হয়, যেমন ত্রিভুজাকার প্রিজম।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G028$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2428, $q$short$q$, 
+  $q$সুষম প্রিজম ও বিষম প্রিজম কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে প্রিজমের ভূমি সুষম বহুভুজ, তাকে সুষম প্রিজম বলে।
+
+যে প্রিজমের ভূমি সুষম বহুভুজ নয়, তাকে বিষম প্রিজম বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G029$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2429, $q$short$q$, 
+  $q$প্রিজম সম্পর্কিত সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$(ক) সমগ্রতলের ক্ষেত্রফল = 2(ভূমির ক্ষেত্রফল) + পার্শ্বতলগুলোর ক্ষেত্রফল
+= 2(ভূমির ক্ষেত্রফল) + ভূমির পরিসীমা × উচ্চতা
+
+(খ) আয়তন = ভূমির ক্ষেত্রফল × উচ্চতা$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G030$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2430, $q$short$q$, 
+  $q$একটি প্রিজমের ভূমির বাহুগুলোর দৈর্ঘ্য $3$, $4$ ও $5$ মি. এবং উচ্চতা $8$ মি.। এর সমগ্রতলের ক্ষেত্রফল কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$3^2 + 4^2 = 5^2$, তাই ভূমি একটি সমকোণী ত্রিভুজ।
+ভূমির ক্ষেত্রফল $= \frac{1}{2} × 3 × 4 = 6$ বর্গ মি.
+
+সমগ্রতল $= 2 × 6 + (3 + 4 + 5) × 8$
+$= 12 + 96 = 108$ বর্গ মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G031$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2431, $q$short$q$, 
+  $q$পিরামিড কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$বহুভুজের ওপর অবস্থিত যে ঘনবস্তুর একটি শীর্ষবিন্দু থাকে এবং যার পার্শ্বতলগুলোর প্রতিটি ত্রিভুজাকার, তাকে পিরামিড বলে।
+
+পিরামিডের ভূমি যেকোনো আকারের বহুভুজ হতে পারে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G032$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2432, $q$short$q$, 
+  $q$সুষম পিরামিড কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যে পিরামিডের ভূমি সুষম বহুভুজ এবং পার্শ্বতলগুলো সর্বসম ত্রিভুজ, তাকে সুষম পিরামিড বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G033$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2433, $q$short$q$, 
+  $q$পিরামিডের ধার ও উচ্চতা কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$পিরামিডের শীর্ষবিন্দু ও ভূমির যেকোনো কৌণিক বিন্দুর সংযোজক রেখাকে পিরামিডের ধার বলে।
+
+শীর্ষ থেকে ভূমির ওপর আঁকা লম্বের দৈর্ঘ্যকে পিরামিডের উচ্চতা বলে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G034$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2434, $q$short$q$, 
+  $q$সুষম চতুস্তলক কাকে বলে?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$চারটি সমবাহু ত্রিভুজ দ্বারা ঘেরা ঘনবস্তুকে সুষম চতুস্তলক বলে। এটিও একটি পিরামিড।
+
+এর ধার $6$টি ও কৌণিক বিন্দু $4$টি। শীর্ষ থেকে ভূমির ওপর আঁকা লম্ব ভূমির ভরকেন্দ্রে পড়ে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G035$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2435, $q$short$q$, 
+  $q$একটি পিরামিডের চিত্র অঙ্কন করে এর বিভিন্ন অংশ চিহ্নিত কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$![পিরামিডের শীর্ষ, ধার, উচ্চতা, পার্শ্বতল ও ভূমি](samples/hm/g13-pyr.png)
+
+শীর্ষ থেকে ভূমির কেন্দ্র পর্যন্ত লম্বটি উচ্চতা। শীর্ষ থেকে ভূমির কোণ পর্যন্ত রেখাটি ধার। পাশের ত্রিভুজগুলো পার্শ্বতল, আর নিচের বহুভুজটি ভূমি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G036$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2436, $q$short$q$, 
+  $q$পিরামিড সম্পর্কিত সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$(ক) সমগ্রতলের ক্ষেত্রফল = ভূমির ক্ষেত্রফল + পার্শ্বতলগুলোর ক্ষেত্রফল
+
+পার্শ্বতলগুলো সর্বসম ত্রিভুজ হলে,
+সমগ্রতলের ক্ষেত্রফল = ভূমির ক্ষেত্রফল + $\frac{1}{2}$(ভূমির পরিধি × হেলানো উচ্চতা)
+
+উচ্চতা $h$ ও ভূমির অন্তর্বৃত্তের ব্যাসার্ধ $r$ হলে, হেলানো উচ্চতা $l = \sqrt{h^2 + r^2}$
+
+(খ) আয়তন = $\frac{1}{3}$ × ভূমির ক্ষেত্রফল × উচ্চতা$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G037$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2437, $q$short$q$, 
+  $q$একটি পিরামিডের ভূমির ক্ষেত্রফল $24$ বর্গমিটার এবং পার্শ্বতলগুলোর ক্ষেত্রফল $16$ বর্গমিটার হলে, এর সমগ্রতলের ক্ষেত্রফল বের কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সমগ্রতলের ক্ষেত্রফল = ভূমির ক্ষেত্রফল + পার্শ্বতলগুলোর ক্ষেত্রফল
+$= 24 + 16 = 40$ বর্গমিটার$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G038$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2438, $q$short$q$, 
+  $q$একটি পিরামিডের বর্গাকার ভূমির প্রতি বাহুর দৈর্ঘ্য $3$ সে.মি. এবং উচ্চতা $10$ সে.মি. হলে, এর আয়তন নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$আয়তন $= \frac{1}{3}$ × ভূমির ক্ষেত্রফল × উচ্চতা
+$= \frac{1}{3} × 3^2 × 10 = 30$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G039$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Prism and pyramid$q$, $q$["Guide book"]$q$::jsonb, 2439, $q$short$q$, 
+  $q$একটি সুষম চতুস্তলকের প্রতি ধারের দৈর্ঘ্য $3$ সে.মি. হলে, এর সমগ্রতলের ক্ষেত্রফল কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সুষম চতুস্তলক চারটি সমবাহু ত্রিভুজ দ্বারা গঠিত।
+
+সমগ্রতল $= 4 × \frac{\sqrt{3}}{4} × 3^2$
+$= 9\sqrt{3} \approx  15.588$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
