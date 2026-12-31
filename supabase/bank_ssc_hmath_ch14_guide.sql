@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 54 new short questions.
+--  103 new MCQs and 61 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -821,11 +821,53 @@ $7^2 = 49$ এবং $8^2 = 64$, তাই $50$ থেকে $60$ এর মধ�
 দুইটির সংযোগ $\{HH, HT, TH, TT\}$, অর্থাৎ $4$টিই অনুকূল।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{4} = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G047$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2447, $q$short$q$, 
+  $q$তথ্যভিত্তিক সম্ভাবনা কী?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$আগে সংগ্রহ করা তথ্যের ভিত্তিতে কোনো ঘটনার যে সম্ভাবনা বের করা হয়, তাকে তথ্যভিত্তিক সম্ভাবনা বলে।
+
+ঘটনাটি মোট যতবার ঘটেছে, তাকে মোট পর্যবেক্ষণ সংখ্যা দিয়ে ভাগ করে এর মান পাওয়া যায়।
+
+যেমন: জুন মাসের $30$ দিনের মধ্যে $12$ দিন বৃষ্টি হলে, যেকোনো একদিন বৃষ্টি হওয়ার সম্ভাবনা $= \frac{12}{30} = \frac{2}{5}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G048$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2448, $q$short$q$, 
+  $q$আবহাওয়া দপ্তরের রিপোর্ট অনুযায়ী জুলাই মাসে ঢাকা শহরে $21$ দিন বৃষ্টি হয়েছে। $8$ জুলাই বৃষ্টি হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$জুলাই মাস $31$ দিনের, বৃষ্টি হয়েছে $21$ দিন।
+
+∴ $8$ জুলাই বৃষ্টি হওয়ার সম্ভাবনা $= \frac{21}{31}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G049$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2449, $q$short$q$, 
+  $q$সেপ্টেম্বর মাসে কোনো শহরে $12$ দিন বৃষ্টি হয়েছে। $5$ সেপ্টেম্বর বৃষ্টি না হওয়ার সম্ভাবনা নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$সেপ্টেম্বর মাস $30$ দিনের।
+বৃষ্টি হওয়ার সম্ভাবনা $= \frac{12}{30} = \frac{2}{5}$
+
+∴ বৃষ্টি না হওয়ার সম্ভাবনা $= 1 - \frac{2}{5} = \frac{3}{5}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G050$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2450, $q$short$q$, 
+  $q$আগস্ট মাসে কোনো শহরে $12$ দিন বৃষ্টি হয়েছে। $5$ আগস্ট বৃষ্টি না হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$আগস্ট মাস $31$ দিনের।
+বৃষ্টি হওয়ার সম্ভাবনা $= \frac{12}{31}$
+
+∴ বৃষ্টি না হওয়ার সম্ভাবনা $= 1 - \frac{12}{31} = \frac{19}{31}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G051$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2451, $q$short$q$, 
+  $q$একটি শহরে $7500000$ জন লোক বাস করে। তার মধ্যে $1500000$ জন শিশু ও $3500000$ জন নারী, বাকি সবাই পুরুষ। দৈবভাবে একজনকে নির্বাচন করা হলে, তার পুরুষ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$পুরুষ $= 7500000 - 1500000 - 3500000 = 2500000$ জন
+
+∴ পুরুষ হওয়ার সম্ভাবনা $= \frac{2500000}{7500000} = \frac{1}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G052$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2452, $q$short$q$, 
+  $q$একটি শহরে $80$ লক্ষ লোক বাস করে। তার মধ্যে $35$ লক্ষ নারী ও $15$ লক্ষ শিশু। দৈবভাবে একজনকে নির্বাচন করা হলে, তার পুরুষ হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নারী ও শিশু $= 35 + 15 = 50$ লক্ষ
+পুরুষ $= 80 - 50 = 30$ লক্ষ
+
+∴ পুরুষ হওয়ার সম্ভাবনা $= \frac{30}{80} = \frac{3}{8}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G053$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 2453, $q$short$q$, 
   $q$$\text{MATHEMATICS}$ শব্দটির প্রতিটি বর্ণ আলাদা করে একটি বাক্সে রাখা হলো। নির্বিচারে একটি বর্ণ তুললে, সেটি $T$ হওয়ার সম্ভাবনা কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$শব্দটিতে মোট বর্ণ $11$টি, $T$ আছে $2$টি।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{2}{11}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G054$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Guide book"]$q$::jsonb, 2454, $q$short$q$, 
+  $q$$2024$ সালের ফেব্রুয়ারি মাসে $5$ দিন বৃষ্টি হয়েছিল। $14$ ফেব্রুয়ারি বৃষ্টি হওয়ার সম্ভাবনা কত ছিল?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$2024$ সংখ্যাটি $4$ দ্বারা বিভাজ্য, তাই এটি অধিবর্ষ এবং ফেব্রুয়ারি মাস $29$ দিনের।
+
+বৃষ্টি হয়েছে $5$ দিন।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{5}{29}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2455, $q$short$q$, 
   $q$$\text{Probability tree}$ কী? এর চারটি বৈশিষ্ট্য লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষার সব সম্ভাব্য ফলাফল ধাপে ধাপে শাখা এঁকে দেখানোর চিত্রকে $\text{Probability tree}$ বলে। একাধিক ধাপের পরীক্ষায় এটি দিয়ে সহজে নমুনাক্ষেত্র ও সম্ভাবনা পাওয়া যায়।
