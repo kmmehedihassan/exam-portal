@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  77 new MCQs and 39 new short questions.
+--  77 new MCQs and 44 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -616,7 +616,40 @@ $= \frac{1}{3} × 3^2 × 10 = 30$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, nul
   $q$[]$q$::jsonb, null, $q$$q$, $q$সুষম চতুস্তলক চারটি সমবাহু ত্রিভুজ দ্বারা গঠিত।
 
 সমগ্রতল $= 4 × \frac{\sqrt{3}}{4} × 3^2$
-$= 9\sqrt{3} \approx  15.588$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+$= 9\sqrt{3} \approx  15.588$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G040$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book"]$q$::jsonb, 2440, $q$short$q$, 
+  $q$সচিত্র সমবৃত্তভূমিক কোণকের সংজ্ঞা লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো সমকোণী ত্রিভুজের সমকোণ সংলগ্ন একটি বাহুকে অক্ষ ধরে ত্রিভুজটিকে তার চতুর্দিকে একবার ঘোরালে যে ঘনবস্তু উৎপন্ন হয়, তাকে সমবৃত্তভূমিক কোণক বলে।
+![OAC ত্রিভুজ OA এর চারদিকে ঘুরে তৈরি কোণক](samples/hm/g13-cone-def.png)
+
+চিত্রে $OAC$ সমকোণী ত্রিভুজকে $OA$ এর চতুর্দিকে ঘোরানোর ফলে $ABC$ কোণকটি উৎপন্ন হয়েছে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G041$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book"]$q$::jsonb, 2441, $q$short$q$, 
+  $q$সমবৃত্তভূমিক কোণক সম্পর্কিত সূত্রগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ভূমির ব্যাসার্ধ $r$, উচ্চতা $h$ ও হেলানো উচ্চতা $l$ হলে,
+
+$l = \sqrt{h^2 + r^2}$
+বক্রতলের ক্ষেত্রফল $= \frac{1}{2} × 2πr × l = πrl$ বর্গ একক
+সমগ্রতলের ক্ষেত্রফল $= πrl + πr^2 = πr(r + l)$ বর্গ একক
+আয়তন $= \frac{1}{3}πr^2h$ ঘন একক$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G042$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book"]$q$::jsonb, 2442, $q$short$q$, 
+  $q$একটি সমবৃত্তভূমিক কোণকের ব্যাসার্ধ, উচ্চতা, শীর্ষকোণ ও অর্ধশীর্ষকোণ চিত্র এঁকে দেখাও।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$![কোণকের অংশসমূহ](samples/hm/g-w89eeae5.png)
+
+চিত্রে, ভূমির ব্যাসার্ধ $OC = r$ এবং উচ্চতা $OA = h$
+
+শীর্ষকোণ $\angle BAC = 2α$
+অর্ধশীর্ষকোণ $\angle BAO = \angle CAO = α$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G043$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book"]$q$::jsonb, 2443, $q$short$q$, 
+  $q$$6$ সে.মি. ভূমির ব্যাসার্ধ ও $8$ সে.মি. উচ্চতাবিশিষ্ট সমবৃত্তভূমিক কোণকের আয়তন নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$আয়তন $= \frac{1}{3}πr^2h$
+$= \frac{1}{3}π × 6^2 × 8 = 96π$
+$\approx  301.59$ ঘন সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-SQ-G044$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book"]$q$::jsonb, 2444, $q$short$q$, 
+  $q$একটি সমবৃত্তভূমিক কোণকের উচ্চতা $8$ সে.মি. এবং ভূমির ব্যাসার্ধ $6$ সে.মি. হলে, বক্রতলের ক্ষেত্রফল কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$হেলানো উচ্চতা $l = \sqrt{8^2 + 6^2} = 10$ সে.মি.
+
+বক্রতলের ক্ষেত্রফল $= πrl = π × 6 × 10 = 60π$
+$\approx  188.5$ বর্গ সে.মি.$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
