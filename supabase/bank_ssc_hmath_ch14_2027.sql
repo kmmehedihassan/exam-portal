@@ -355,7 +355,7 @@ H আছে 3টি এবং A আছে 2টি
 
 মৌলিক সংখ্যা: 2, 3, 5, 7, 11, 13, 17, 19; মোট 8টি
 ∴ মৌলিক হওয়ার সম্ভাবনা $= \frac{8}{21}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজ, সৈয়দপুর, নীলফামারী"]$q$::jsonb),
-($q$SSC-HM-14-SQ-N011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1911, $q$short$q$, 
+($q$SSC-HM-14-SQ-N011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1911, $q$short$q$, 
   $q$দুইটি মুদ্রা একত্রে নিক্ষেপ করা হলে কমপক্ষে একটি $H$ আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র: {HH, HT, TH, TT}
 মোট 4টি নমুনা বিন্দু
@@ -387,7 +387,7 @@ THH, THT, TTH, TTT}
 8টি ফলাফলের প্রতিটিই অনুকূল
 
 ∴ সর্বোচ্চ তিনবার $H$ আসার সম্ভাবনা $= \frac{8}{8} = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-N015$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1915, $q$short$q$, 
+($q$SSC-HM-14-SQ-N015$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1915, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে বিজোড় সংখ্যা অথবা 5 দ্বারা বিভাজ্য সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 1, 3, 5; মোট 3টি
@@ -414,7 +414,7 @@ THH, THT, TTH, TTT}
 অনুকূল ফলাফল: 1H, 3H, 5H; মোট 3টি
 
 ∴ মুদ্রায় $H$ ও ছক্কায় বিজোড় সংখ্যা আসার সম্ভাবনা $= \frac{3}{12} = \frac{1}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-N018$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1918, $q$short$q$, 
+($q$SSC-HM-14-SQ-N018$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1918, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে মৌলিক সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 2, 3, 5; মোট 3টি
@@ -472,12 +472,12 @@ THT, TTH, TTT; মোট 7টি
 সৌরবিদ্যুৎ ব্যবহার করে না $= 430 + 120 = 550$ জন
 
 ∴ সৌরবিদ্যুৎ ব্যবহারকারী না হওয়ার সম্ভাবনা $= \frac{550}{830} = \frac{55}{83}$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-N001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$একটি মুদ্রা ও একটি ছক্কা একত্রে নিক্ষেপ করা হলে মোট নমুনা বিন্দু কয়টি?$q$, 
   $q$["$8$", "$12$", "$16$", "$20$"]$q$::jsonb, 1, $q$মুদ্রায় ফলাফল 2টি এবং ছক্কায় ফলাফল 6টি।
 
-∴ মোট নমুনা বিন্দু $= 2 × 6 = 12$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+∴ মোট নমুনা বিন্দু $= 2 × 6 = 12$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2022}, {"b": "Cumilla", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$তিনটি নিরপেক্ষ মুদ্রা একত্রে নিক্ষেপ করা হলে—
 
 i. $3H$ পাওয়ার সম্ভাবনা $\frac{1}{8}$
@@ -491,37 +491,37 @@ iii. বড়জোর $2T$ পাওয়ার সম্ভাবনা $\fr
 
 i. $HHH$ একটি ফলাফল, তাই সম্ভাবনা $\frac{1}{8}$। সঠিক।
 ii. $TTT$ নমুনাক্ষেত্রের একটি উপাদান। সঠিক।
-iii. $TTT$ ছাড়া বাকি 7টি ফলাফলে বড়জোর $2T$ থাকে, তাই সম্ভাবনা $\frac{7}{8}$। সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+iii. $TTT$ ছাড়া বাকি 7টি ফলাফলে বড়জোর $2T$ থাকে, তাই সম্ভাবনা $\frac{7}{8}$। সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-N003$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$40 থেকে 50 পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে দৈবভাবে একটি সংখ্যা নেওয়া হলে, সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{11}$", "$\\frac{3}{11}$", "$\\frac{4}{11}$", "$\\frac{5}{11}$"]$q$::jsonb, 1, $q$40 থেকে 50 পর্যন্ত মোট সংখ্যা $= 50 - 40 + 1 = 11$টি
 
 মৌলিক সংখ্যা: 41, 43, 47; মোট 3টি
 ∴ মৌলিক হওয়ার সম্ভাবনা $= \frac{3}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N004$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-N004$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করলে মৌলিক এবং বিজোড় সংখ্যা উঠার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{5}{6}$", "$\\frac{2}{3}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 3, 5; মোট 2টি
 
-∴ মৌলিক এবং বিজোড় সংখ্যা উঠার সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N005$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+∴ মৌলিক এবং বিজোড় সংখ্যা উঠার সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N005$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$একটি ছক্কা একবার নিক্ষেপ করা হলে 7 আসার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{1}{7}$", "$\\frac{1}{6}$", "$1$"]$q$::jsonb, 0, $q$ছক্কায় 1 থেকে 6 পর্যন্ত সংখ্যা থাকে, 7 থাকে না। তাই 7 আসা অসম্ভব ঘটনা।
 
-∴ সম্ভাবনা $= \frac{0}{6} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N006$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+∴ সম্ভাবনা $= \frac{0}{6} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N006$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$একটি বাক্সে 15টি সাদা, 10টি কালো ও 20টি লাল বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি কালো হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{9}$", "$\\frac{1}{3}$", "$\\frac{4}{9}$", "$\\frac{7}{9}$"]$q$::jsonb, 0, $q$মোট বল $= 15 + 10 + 20 = 45$টি
 
 কালো বল আছে 10টি
-∴ বলটি কালো হওয়ার সম্ভাবনা $= \frac{10}{45} = \frac{2}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N007$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+∴ বলটি কালো হওয়ার সম্ভাবনা $= \frac{10}{45} = \frac{2}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N007$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$একটি বাক্সে 15টি সাদা, 10টি কালো ও 20টি লাল বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা অথবা লাল হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{9}$", "$\\frac{1}{3}$", "$\\frac{4}{9}$", "$\\frac{7}{9}$"]$q$::jsonb, 3, $q$মোট বল $= 15 + 10 + 20 = 45$টি
 
 সাদা অথবা লাল বল আছে $= 15 + 20 = 35$টি
-∴ বলটি সাদা অথবা লাল হওয়ার সম্ভাবনা $= \frac{35}{45} = \frac{7}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N008$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+∴ বলটি সাদা অথবা লাল হওয়ার সম্ভাবনা $= \frac{35}{45} = \frac{7}{9}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N008$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$একটি থলেতে 15টি লাল ও 4টি কালো বল আছে। দৈবভাবে একটি বল তোলা হলে—
 
 i. বলটি লাল হওয়ার সম্ভাবনা $\frac{15}{19}$
@@ -535,13 +535,13 @@ iii. বলটি কালো না হওয়ার সম্ভাবন�
 
 i. লাল বল 15টি, তাই সম্ভাবনা $\frac{15}{19}$। সঠিক।
 ii. কালো বল 4টি, তাই সম্ভাবনা $\frac{4}{19}$। সঠিক নয়।
-iii. কালো না হওয়ার সম্ভাবনা $= 1 - \frac{4}{19} = \frac{15}{19}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+iii. কালো না হওয়ার সম্ভাবনা $= 1 - \frac{4}{19} = \frac{15}{19}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-N009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$একটি ঝুড়িতে 5টি লাল, 6টি সাদা ও 7টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলে, বলটি লাল হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{18}$", "$\\frac{5}{18}$", "$\\frac{1}{3}$", "$\\frac{7}{18}$"]$q$::jsonb, 1, $q$মোট বল $= 5 + 6 + 7 = 18$টি
 
 লাল বল আছে 5টি
-∴ বলটি লাল হওয়ার সম্ভাবনা $= \frac{5}{18}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ বলটি লাল হওয়ার সম্ভাবনা $= \frac{5}{18}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-N010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$আবহাওয়া দপ্তরের রিপোর্ট অনুযায়ী জুলাই মাসে সিলেট শহরে 16 দিন বৃষ্টি হয়েছে। 12 জুলাই বৃষ্টি না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{8}{15}$", "$\\frac{15}{31}$", "$\\frac{2}{5}$", "$\\frac{12}{31}$"]$q$::jsonb, 1, $q$জুলাই মাস 31 দিনের।
@@ -556,12 +556,12 @@ iii. কালো না হওয়ার সম্ভাবনা $= 1 - \fra
 40 এর গুণনীয়ক হওয়ার সম্ভাবনা $= \frac{8}{40} = \frac{1}{5}$
 
 ∴ গুণনীয়ক না হওয়ার সম্ভাবনা $= 1 - \frac{1}{5} = \frac{4}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-N012$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-N012$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপে 5 অথবা 5 এর বড় সংখ্যা আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{6}$", "$\\frac{1}{30}$"]$q$::jsonb, 1, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 5, 6; মোট 2টি
 
-∴ 5 অথবা 5 এর বড় সংখ্যা আসার সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+∴ 5 অথবা 5 এর বড় সংখ্যা আসার সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,

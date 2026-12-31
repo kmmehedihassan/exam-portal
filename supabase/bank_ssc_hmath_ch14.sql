@@ -10,12 +10,12 @@
 -- =====================================================================
 insert into public.bank_items (id, level, subject, chapter_no, chapter_name, topic, sets, position, qtype, body, options,
                                correct_index, explanation, answer, parts, image_url, boards, schools) values
-($q$SSC-HM-14-MCQ-T001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 1, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1, $q$mcq$q$, 
   $q$একটি ছক্কা নিক্ষেপে 4 উঠার সম্ভাবনা কোনটি?$q$, 
   $q$["$\\frac{1}{6}$", "$\\frac{1}{4}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 0, $q$ছক্কায় মোট ফলাফল 6টি। 4 আছে মাত্র একটি পিঠে।
 
-সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2, $q$mcq$q$, 
+সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$["ফরিদপুর জিলা স্কুল, ফরিদপুর"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$একটি ছক্কা ও একটি মুদ্রা একত্রে একবার নিক্ষেপ করলে ছক্কায় বিজোড় সংখ্যা ও মুদ্রায় T আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{1}{4}$", "$\\frac{1}{6}$", "$\\frac{1}{12}$"]$q$::jsonb, 1, $q$মোট নমুনা বিন্দু $6 × 2 = 12$টি।
 অনুকূল: $1T, 3T, 5T$, মোট 3টি।
@@ -41,32 +41,32 @@ insert into public.bank_items (id, level, subject, chapter_no, chapter_name, top
   $q$["$\\frac{1}{11}$", "$\\frac{2}{11}$", "$\\frac{3}{11}$", "$\\frac{4}{11}$"]$q$::jsonb, 0, $q$90 থেকে 100 পর্যন্ত মোট 11টি সংখ্যা। মৌলিক শুধু 97 ($91 = 7 × 13$, মৌলিক নয়)।
 
 সম্ভাবনা $= \frac{1}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T007$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 7, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T007$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে 2 দ্বারা বিভাজ্য সংখ্যা উঠার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{1}{2}$", "$0$", "$1$"]$q$::jsonb, 1, $q$2 দ্বারা বিভাজ্য: $2, 4, 6$, মোট 3টি।
 
-সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ"]$q$::jsonb),
+সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$["সিলেট ক্যাডেট কলেজ", "মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, যশোর"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T008$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 8, $q$mcq$q$, 
   $q$PROBABILITY TREE এর বর্ণগুলোকে পৃথকভাবে একটি বাক্সে রাখা হলো। দৈবভাবে একটি বর্ণ তোলা হলে এটি স্বরবর্ণ না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{5}$", "$\\frac{7}{15}$", "$\\frac{8}{15}$", "$\\frac{3}{5}$"]$q$::jsonb, 3, $q$মোট বর্ণ $11 + 4 = 15$টি।
 স্বরবর্ণ: O, A, I, I, E, E, মোট 6টি। বাকি $15 - 6 = 9$টি।
 
 সম্ভাবনা $= \frac{9}{15} = \frac{3}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 9, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 9, $q$mcq$q$, 
   $q$একটি থলেতে 16টি আম, 20টি কলা এবং 28টি কমলা আছে। দৈবভাবে একটি ফল নেওয়া হলে ফলটি কলা হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{5}{16}$", "$\\frac{7}{16}$", "$\\frac{11}{16}$"]$q$::jsonb, 1, $q$মোট ফল $= 16 + 20 + 28 = 64$টি
 
-সম্ভাবনা $= \frac{20}{64} = \frac{5}{16}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
+সম্ভাবনা $= \frac{20}{64} = \frac{5}{16}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2025}, {"b": "Dhaka", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 10, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপে অনধিক 2H আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{8}$", "$\\frac{1}{2}$", "$\\frac{3}{8}$", "$\\frac{1}{8}$"]$q$::jsonb, 0, $q$মোট নমুনা বিন্দু 8টি। "অনধিক 2H" মানে 3H ছাড়া বাকি সব।
 
 $1 - P(HHH) = 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2025}, {"b": "Mymensingh", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 11, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T011$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 11, $q$mcq$q$, 
   $q$যেকোনো ঘটনা ঘটার সম্ভাবনা $P(A)$ হলে নিচের কোনটি সঠিক?$q$, 
   $q$["$0 ≤ P(A) < 1$", "$0 ≤ P(A) ≤ 1$", "$0 < P(A) ≤ 1$", "$0 < P(A) < 1$"]$q$::jsonb, 1, $q$অসম্ভব ঘটনার সম্ভাবনা 0, নিশ্চিত ঘটনার 1। বাকি সব এর মাঝে।
 
-তাই $0 ≤ P(A) ≤ 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2025}, {"b": "Barishal", "y": 2023}, {"b": "Rajshahi", "y": 2020}, {"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+তাই $0 ≤ P(A) ≤ 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2025}, {"b": "Barishal", "y": 2023}, {"b": "Rajshahi", "y": 2020}, {"b": "Dhaka", "y": 2019}, {"b": "Chattogram", "y": 2016}]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল, কুমিল্লা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T012$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 12, $q$mcq$q$, 
   $q$দুইটি মুদ্রা নিক্ষেপের ক্ষেত্রে
 
@@ -137,46 +137,46 @@ iii. TT নমুনাক্ষেত্রে আছে।
   $q$["$(0, 1)$", "$\\{0, 1\\}$", "$[0, 1]$", "$(-∞, ∞)$"]$q$::jsonb, 2, $q$অসম্ভব ঘটনার সম্ভাবনা 0 এবং নিশ্চিত ঘটনার সম্ভাবনা 1। অন্য সব ঘটনার সম্ভাবনা এ দুইটির মাঝে।
 
 তাই $0 ≤ P(A) ≤ 1$, অর্থাৎ মান $[0, 1]$ ব্যবধিতে থাকে।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T017$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 17, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T017$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে, মোট নমুনা বিন্দু কয়টি?$q$, 
   $q$["$6$", "$36$", "$18$", "$8$"]$q$::jsonb, 3, $q$মুদ্রা $n$ বার নিক্ষেপ করলে নমুনা বিন্দুর সংখ্যা $2^n$
 
-∴ তিনবার নিক্ষেপে নমুনা বিন্দু $= 2^3 = 8$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T018$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
+∴ তিনবার নিক্ষেপে নমুনা বিন্দু $= 2^3 = 8$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা", "ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T018$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$পাঁচ টাকার পাঁচটি মুদ্রা একসাথে নিক্ষেপ করা হলে, নমুনা বিন্দু কয়টি হবে?$q$, 
   $q$["$5$", "$25$", "$32$", "$64$"]$q$::jsonb, 2, $q$$n$টি মুদ্রা একত্রে নিক্ষেপ করলে নমুনা বিন্দুর সংখ্যা $2^n$; মুদ্রার মূল্যের সাথে এর সম্পর্ক নেই।
 
 ∴ নমুনা বিন্দু $= 2^5 = 32$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T019$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T019$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$একটি ছক্কা ও দুইটি মুদ্রা একত্রে একবার নিক্ষেপ করলে নমুনা বিন্দুর সংখ্যা কত হবে?$q$, 
   $q$["$12$", "$24$", "$48$", "$72$"]$q$::jsonb, 1, $q$ছক্কার ফলাফল 6টি এবং দুইটি মুদ্রার ফলাফল $2^2 = 4$টি।
 
-∴ নমুনা বিন্দু $= 6 × 4 = 24$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T020$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
+∴ নমুনা বিন্দু $= 6 × 4 = 24$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}, {"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T020$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপে মৌলিক সংখ্যা আসার সম্ভাবনা কত?$q$, 
   $q$["$1$", "$\\frac{2}{3}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$"]$q$::jsonb, 2, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (মৌলিক সংখ্যা): 2, 3, 5; মোট 3টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2022}, {"b": "Cumilla", "y": 2022}, {"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$একটি ছক্কা একবার নিক্ষেপ করা হলে মৌলিক সংখ্যা অথবা 3 দ্বারা বিভাজ্য সংখ্যা উঠার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 2, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (মৌলিক অথবা 3 দ্বারা বিভাজ্য): 2, 3, 5, 6; মোট 4টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{6} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T022$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T022$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপ করলে 2 উঠার সম্ভাবনা কোনটি?$q$, 
   $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"]$q$::jsonb, 0, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (2 উঠা): 2; মোট 1টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Cumilla", "y": 2017}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T023$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 23, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2022}, {"b": "Cumilla", "y": 2019}, {"b": "Cumilla", "y": 2017}, {"b": "Barishal", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T023$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 23, $q$mcq$q$, 
   $q$একটি ছক্কা নিক্ষেপ করলে মৌলিক সংখ্যা না উঠার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$", "$\\frac{1}{6}$"]$q$::jsonb, 0, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (মৌলিক নয়): 1, 4, 6; মোট 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T024$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 24, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$["নোয়াখালী জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T024$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$একটি ছক্কা একবার নিক্ষেপ করা হলে বিজোড় সংখ্যা অথবা 3 দ্বারা বিভাজ্য সংখ্যা উঠার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"]$q$::jsonb, 3, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (বিজোড় অথবা 3 দ্বারা বিভাজ্য): 1, 3, 5, 6; মোট 4টি
@@ -194,13 +194,13 @@ iii. TT নমুনাক্ষেত্রে আছে।
 যোগফল 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1); 6টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{6}{36} = \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T027$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 27, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T027$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$একটি ছক্কা একবার নিক্ষেপ করা হলে প্রাপ্ত সংখ্যাটি জোড় এবং 3 দ্বারা বিভাজ্য হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 0, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (জোড় এবং 3 দ্বারা বিভাজ্য): 6; মোট 1টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{1}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$একটি ছক্কা নিক্ষেপে যৌগিক সংখ্যা আসার সম্ভাবনা কত?$q$, 
   $q$["$1$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{6}$"]$q$::jsonb, 2, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (যৌগিক সংখ্যা): 4, 6; মোট 2টি
@@ -211,12 +211,12 @@ iii. TT নমুনাক্ষেত্রে আছে।
   $q$["নিশ্চিত ঘটনা", "অসম্ভব ঘটনা", "সমসম্ভাব্য ঘটনা", "বিচ্ছিন্ন ঘটনা"]$q$::jsonb, 2, $q$যেসব ঘটনার একটি অপরটির চেয়ে বেশি বা কম ঘটার সম্ভাবনা নেই, তারা **সমসম্ভাব্য ঘটনা**।
 
 যেমন, নিরপেক্ষ মুদ্রা নিক্ষেপে $H$ ও $T$ আসার সম্ভাবনা সমান, প্রতিটি $\frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T030$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T030$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$একটি বাক্সে 6টি নীল, 5টি সবুজ ও 7টি হলুদ বল আছে। বাক্সটি থেকে নিরপেক্ষভাবে একটি বল তোলা হলে তা সাদা হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{18}$", "$\\frac{6}{18}$", "$\\frac{5}{18}$", "$0$"]$q$::jsonb, 3, $q$মোট বল $= 6 + 5 + 7 = 18$টি, কিন্তু এর মধ্যে কোনো সাদা বল নেই। তাই ঘটনাটি অসম্ভব।
 
 ∴ সম্ভাবনা $= \frac{0}{18} = 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T031$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T031$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$একটি থলিতে 10টি নীল, 14টি সাদা এবং 18টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলে বলটি নীল না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{5}{21}$", "$\\frac{7}{21}$", "$\\frac{9}{21}$", "$\\frac{16}{21}$"]$q$::jsonb, 3, $q$মোট বল $= 10 + 14 + 18 = 42$টি
 নীল বল 10টি
@@ -261,7 +261,7 @@ iii. TT নমুনাক্ষেত্রে আছে।
 প্রশ্নমতে, $\frac{3}{8 + x} = \frac{1}{6}$
 বা, $8 + x = 18$
 ∴ $x = 10$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আলবার্ট ভিক্টোরিয়া যতীন্দ্র মোহন গভ. গার্লস হাই স্কুল, মুন্সীগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T038$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T038$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$একটি থলেতে 5টি লাল, 10টি সাদা এবং 15টি কালো মার্বেল আছে। দৈবভাবে একটি মার্বেল নেওয়া হলে, মার্বেলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{2}$", "$\\frac{5}{6}$"]$q$::jsonb, 0, $q$মোট মার্বেল $= 5 + 10 + 15 = 30$টি
 সাদা মার্বেল 10টি
@@ -273,42 +273,42 @@ iii. TT নমুনাক্ষেত্রে আছে।
 মৌলিক সংখ্যা: 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97; মোট 21টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{21}{87} = \frac{7}{29}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T040$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T040$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$1 থেকে 20 পর্যন্ত স্বাভাবিক সংখ্যাগুলোর মধ্যে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলো। সংখ্যাটি 3 এর গুণিতক এবং মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{10}$", "$\\frac{2}{5}$", "$\\frac{3}{10}$", "$\\frac{1}{20}$"]$q$::jsonb, 3, $q$1 থেকে 20 পর্যন্ত মোট সংখ্যা 20টি।
 3 এর গুণিতকগুলোর মধ্যে শুধু 3 মৌলিক; অনুকূল ফলাফল 1টি
 
 ∴ সম্ভাবনা $= \frac{1}{20}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T041$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 41, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T041$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 41, $q$mcq$q$, 
   $q$1 থেকে 10 পর্যন্ত সংখ্যাগুলোর মধ্যে যেকোনো একটি সংখ্যা তুললে মৌলিক সংখ্যা পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{10}$", "$\\frac{1}{2}$", "$\\frac{2}{5}$", "$\\frac{5}{2}$"]$q$::jsonb, 2, $q$1 থেকে 10 পর্যন্ত মোট সংখ্যা 10টি
 মৌলিক সংখ্যা: 2, 3, 5, 7; মোট 4টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{4}{10} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T042$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{10} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T042$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$11 থেকে 20 পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলো। সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{5}$", "$\\frac{1}{3}$", "$\\frac{3}{10}$", "$\\frac{1}{5}$"]$q$::jsonb, 0, $q$11 থেকে 20 পর্যন্ত মোট সংখ্যা $= 20 - 11 + 1 = 10$টি
 মৌলিক সংখ্যা: 11, 13, 17, 19; মোট 4টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{4}{10} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T043$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 43, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{10} = \frac{2}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}, {"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T043$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 43, $q$mcq$q$, 
   $q$11 থেকে 20 পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলো। সংখ্যাটি 2 অথবা 3 দ্বারা বিভাজ্য হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{3}{10}$", "$\\frac{4}{5}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$"]$q$::jsonb, 3, $q$11 থেকে 20 পর্যন্ত মোট সংখ্যা $= 20 - 11 + 1 = 10$টি
 2 অথবা 3 দ্বারা বিভাজ্য: 12, 14, 15, 16, 18, 20; মোট 6টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{6}{10} = \frac{3}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T044$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 44, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{6}{10} = \frac{3}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$["ঝিনাইদহ ক্যাডেট কলেজ", "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T044$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 44, $q$mcq$q$, 
   $q$প্রথম পঁচিশটি স্বাভাবিক সংখ্যা থেকে দৈবভাবে একটি সংখ্যা নিলে, সেটি পূর্ণবর্গ হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{3}{25}$", "$\\frac{2}{5}$", "$\\frac{1}{5}$", "$\\frac{4}{25}$"]$q$::jsonb, 2, $q$1 থেকে 25 পর্যন্ত মোট সংখ্যা 25টি
 পূর্ণবর্গ সংখ্যা: 1, 4, 9, 16, 25; মোট 5টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{5}{25} = \frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2022}]$q$::jsonb, $q$["নওগাঁ জিলা স্কুল", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T045$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T045$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$MATHEMATICS শব্দটির প্রতিটি বর্ণ আলাদা করে একটি বাক্সে রাখা হলো। বাক্সটি থেকে নির্বিচারে একটি বর্ণ তুললে সেটি T হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{9}{11}$", "$\\frac{2}{9}$", "$\\frac{1}{5}$", "$\\frac{2}{11}$"]$q$::jsonb, 3, $q$শব্দটিতে মোট বর্ণ 11টি এবং T আছে 2টি।
 
-∴ সম্ভাবনা $= \frac{2}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T046$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 46, $q$mcq$q$, 
+∴ সম্ভাবনা $= \frac{2}{11}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$["বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T046$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 46, $q$mcq$q$, 
   $q$HIGHER MATHEMATICS এর বর্ণগুলো পৃথকভাবে একটি বাক্সে রাখা আছে। দৈবভাবে একটি বর্ণ তোলা হলে, বর্ণটি A অথবা H না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{17}$", "$\\frac{3}{17}$", "$\\frac{5}{17}$", "$\\frac{12}{17}$"]$q$::jsonb, 3, $q$মোট বর্ণ $= 6 + 11 = 17$টি
 A আছে 2টি এবং H আছে 3টি; মোট 5টি
@@ -319,18 +319,18 @@ A আছে 2টি এবং H আছে 3টি; মোট 5টি
   $q$["$\\frac{1}{12}$", "$\\frac{11}{12}$", "$1$", "$0$"]$q$::jsonb, 2, $q$নভেম্বর মাস 30 দিনের এবং 30 দিনই বৃষ্টি হয়নি। তাই ঘটনাটি নিশ্চিত।
 
 ∴ সম্ভাবনা $= \frac{30}{30} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাণী বিলাসমণি সরকারি বালক উচ্চ বিদ্যালয়, গাজীপুর"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T048$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 48, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T048$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 48, $q$mcq$q$, 
   $q$খুলনা শহরে জুন মাসে 15 দিন বৃষ্টি হয়েছে। 5 জুন বৃষ্টি হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{5}$", "$\\frac{1}{3}$", "$\\frac{15}{31}$", "$\\frac{1}{2}$"]$q$::jsonb, 3, $q$জুন মাস 30 দিনের।
 বৃষ্টি হয়েছে 15 দিন।
 
 ∴ সম্ভাবনা $= \frac{15}{30} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T049$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T049$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$2000 সালের ফেব্রুয়ারি মাসে মোট 5 দিন বৃষ্টিপাত হয়েছিল। ঐ বছরের 12 ফেব্রুয়ারি বৃষ্টিপাত হওয়ার সম্ভাবনা কত ছিল?$q$, 
   $q$["$\\frac{5}{28}$", "$\\frac{5}{29}$", "$\\frac{1}{28}$", "$\\frac{1}{29}$"]$q$::jsonb, 1, $q$2000 সংখ্যাটি 400 দ্বারা বিভাজ্য, তাই সালটি অধিবর্ষ এবং ফেব্রুয়ারি মাস 29 দিনের।
 বৃষ্টি হয়েছে 5 দিন।
 
-∴ সম্ভাবনা $= \frac{5}{29}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
+∴ সম্ভাবনা $= \frac{5}{29}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T050$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$1900 সালে টাঙ্গাইল শহরে ফেব্রুয়ারি মাসে 5 দিন বৃষ্টি হয়েছিল। 21 ফেব্রুয়ারি বৃষ্টি হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{5}{29}$", "$\\frac{5}{28}$", "$\\frac{21}{29}$", "$\\frac{21}{28}$"]$q$::jsonb, 1, $q$1900 শতাব্দীর সাল এবং 400 দ্বারা বিভাজ্য নয়, তাই অধিবর্ষ নয়; ফেব্রুয়ারি মাস 28 দিনের।
@@ -342,48 +342,48 @@ A আছে 2টি এবং H আছে 3টি; মোট 5টি
   $q$["$\\frac{1}{7}$", "$\\frac{52}{366}$", "$\\frac{53}{366}$", "$\\frac{104}{366}$"]$q$::jsonb, 0, $q$দৈবভাবে নেওয়া একটি দিন সপ্তাহের 7টি বারের যেকোনো একটি হতে পারে এবং বারগুলো সমসম্ভাব্য। এর মধ্যে শুক্রবার 1টি।
 
 ∴ সম্ভাবনা $= \frac{1}{7}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T052$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T052$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$রফিকের খুলনা থেকে রাজশাহী বাসে যাওয়ার সম্ভাবনা $\frac{4}{5}$ এবং রাজশাহী থেকে রংপুর ট্রেনে যাওয়ার সম্ভাবনা $\frac{6}{7}$। রফিকের রাজশাহী বাসে কিন্তু রংপুর ট্রেনে না যাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{24}{35}$", "$\\frac{6}{35}$", "$\\frac{4}{35}$", "$\\frac{1}{35}$"]$q$::jsonb, 2, $q$রাজশাহী বাসে যাওয়ার সম্ভাবনা $= \frac{4}{5}$
 রংপুর ট্রেনে না যাওয়ার সম্ভাবনা $= 1 - \frac{6}{7} = \frac{1}{7}$
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{4}{5} × \frac{1}{7} = \frac{4}{35}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ", "ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T053$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 53, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{5} × \frac{1}{7} = \frac{4}{35}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ", "ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T053$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 53, $q$mcq$q$, 
   $q$রফিকের খুলনা থেকে রাজশাহী বাসে যাওয়ার সম্ভাবনা $\frac{4}{5}$ এবং রাজশাহী থেকে রংপুর ট্রেনে যাওয়ার সম্ভাবনা $\frac{6}{7}$। রফিকের রাজশাহী বাসে না যাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{7}$", "$\\frac{1}{5}$", "$\\frac{4}{5}$", "$\\frac{6}{7}$"]$q$::jsonb, 1, $q$কোনো ঘটনা ঘটা ও না ঘটার সম্ভাবনার যোগফল 1
 
-∴ বাসে না যাওয়ার সম্ভাবনা $= 1 - \frac{4}{5} = \frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$["ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T054$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 54, $q$mcq$q$, 
+∴ বাসে না যাওয়ার সম্ভাবনা $= 1 - \frac{4}{5} = \frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Sylhet", "y": 2022}]$q$::jsonb, $q$["ন্যাশনাল আইডিয়াল স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T054$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 54, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা দুইবার নিক্ষেপ করা হলে সবচেয়ে বেশিবার $T$ পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$", "$1$"]$q$::jsonb, 0, $q$মুদ্রা 2 বার নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 সবচেয়ে বেশিবার T, অর্থাৎ দুইবারই T: TT; 1টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{1}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 55, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{1}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 55, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে হেডের চেয়ে টেল বেশিবার আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{3}$", "$\\frac{1}{2}$", "$\\frac{1}{8}$", "$\\frac{1}{6}$"]$q$::jsonb, 1, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 টেল বেশি: HTT, THT, TTH, TTT; 4টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{8} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T056$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T056$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে প্রাপ্ত সংখ্যাটি জোড় কিন্তু 6 দ্বারা বিভাজ্য না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$"]$q$::jsonb, 1, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (জোড় কিন্তু 6 দ্বারা বিভাজ্য নয়): 2, 4; মোট 2টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{2}{6} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T057$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 57, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T057$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 57, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে কমপক্ষে একটি $T$ আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{7}{8}$", "$\\frac{1}{2}$", "$\\frac{3}{8}$", "$\\frac{1}{8}$"]$q$::jsonb, 0, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 একটিও T নেই: HHH; 1টি
 
 ∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T058$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 58, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T058$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 58, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে কমপক্ষে একটি হেড পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{8}$", "$\\frac{3}{8}$", "$\\frac{3}{4}$", "$\\frac{7}{8}$"]$q$::jsonb, 3, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 একটিও H নেই: TTT; 1টি
 
-∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T059$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 59, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2022}, {"b": "Cumilla", "y": 2020}, {"b": "Dhaka", "y": 2017}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T059$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 59, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে, বড়জোর একটি $T$ আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{3}{8}$", "$\\frac{7}{8}$", "$\\frac{1}{8}$"]$q$::jsonb, 0, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 একটি T অথবা কোনো T নেই: HHH, HHT, HTH, THH; 4টি
@@ -394,37 +394,37 @@ A আছে 2টি এবং H আছে 3টি; মোট 5টি
   $q$["$6$", "$12$", "$36$", "$64$"]$q$::jsonb, 3, $q$$n$টি মুদ্রা একত্রে নিক্ষেপ করলে নমুনা বিন্দুর সংখ্যা $2^n$
 
 ∴ নমুনা বিন্দু $= 2^6 = 64$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T061$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 61, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T061$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$দুইটি নিরপেক্ষ মুদ্রা একত্রে নিক্ষেপ করা হলে, দুইটিই টেল না আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{3}{4}$", "$\\frac{1}{4}$", "$\\frac{1}{2}$", "$1$"]$q$::jsonb, 0, $q$দুইটি মুদ্রা নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 দুইটিই টেল: TT; 1টি
 
 ∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{1}{4} = \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T062$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 62, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T062$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 62, $q$mcq$q$, 
   $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে দুইটি $H$ এবং একটি $T$ পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{8}$", "$\\frac{3}{8}$", "$\\frac{1}{2}$", "$\\frac{5}{8}$"]$q$::jsonb, 1, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 দুইটি H ও একটি T: HHT, HTH, THH; 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিমান বাহিনী শাহীন কলেজ, শমশেরনগর, মৌলভীবাজার", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T063$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 63, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2020}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["বিমান বাহিনী শাহীন কলেজ, শমশেরনগর, মৌলভীবাজার", "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T063$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$দুইটি নিরপেক্ষ মুদ্রা একত্রে নিক্ষেপে সর্বাধিক দুইটি $H$ পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{1}{4}$", "$\\frac{3}{4}$", "$1$"]$q$::jsonb, 3, $q$দুইটি মুদ্রা নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 সর্বাধিক দুইটি H: HH, HT, TH, TT; 4টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{4} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}]$q$::jsonb, $q$["পাবনা ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T064$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T064$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$দুইটি ছক্কা নিরপেক্ষভাবে নিক্ষেপ করা হলে, উপরের পিঠে একই সংখ্যা না আসার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{6}$", "$\\frac{35}{36}$", "$\\frac{5}{6}$", "$\\frac{1}{36}$"]$q$::jsonb, 2, $q$দুইটি ছক্কা একত্রে নিক্ষেপে মোট নমুনা বিন্দু $= 6 × 6 = 36$টি
 একই সংখ্যা: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6); 6টি
 
 ∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{6}{36} = \frac{30}{36} = \frac{5}{6}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2023}, {"b": "Barishal", "y": 2022}, {"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T065$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T065$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of journeys$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$একজন লোকের ভ্রমণের সম্ভাবনা চিত্রে Probability tree এর সাহায্যে দেখানো হলো। লোকটির কুমিল্লা বাসে নয় এবং সিলেট ট্রেনে যাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{12}{63}$", "$\\frac{15}{63}$", "$\\frac{16}{63}$", "$\\frac{20}{63}$"]$q$::jsonb, 3, $q$চিত্র থেকে, কুমিল্লা বাসে না যাওয়ার সম্ভাবনা $= \frac{4}{7}$
 সিলেট ট্রেনে যাওয়ার সম্ভাবনা $= \frac{5}{9}$
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{7} × \frac{5}{9} = \frac{20}{63}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-t7906105.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T066$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 66, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T066$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 66, $q$mcq$q$, 
   $q$একটি ছক্কা নিক্ষেপের ক্ষেত্রে—
 
 i. বিজোড় সংখ্যা পাওয়ার সম্ভাবনা $\frac{1}{2}$
@@ -471,7 +471,7 @@ i. সাদা হওয়ার সম্ভাবনা $= \frac{20}{30} = \
 ii. হলুদ হওয়ার সম্ভাবনা $= \frac{10}{30} = \frac{1}{3}$। সঠিক।
 
 iii. একটি বল একসাথে দুই রঙের হতে পারে না; সম্ভাবনা 0। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T069$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T069$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা নিক্ষেপ করা হলে—
 
 i. 3 আসার সম্ভাবনা $\frac{1}{6}$
@@ -485,8 +485,8 @@ iii. 5 এর কম সংখ্যা আসার সম্ভাবনা $\
 
 ii. জোড়: 2, 4, 6; সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$। সঠিক।
 
-iii. 5 এর কম: 1, 2, 3, 4; সম্ভাবনা $= \frac{4}{6} = \frac{2}{3}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T070$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
+iii. 5 এর কম: 1, 2, 3, 4; সম্ভাবনা $= \frac{4}{6} = \frac{2}{3}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T070$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$$H$ ও $T$ পিঠবিশিষ্ট একটি মুদ্রা পরপর তিনবার নিক্ষেপে—
 
 i. একই ফলাফল আসার সম্ভাবনা $\frac{1}{4}$
@@ -518,42 +518,42 @@ iii. বিজোড় সংখ্যা পাওয়া ও 2 এর গ�
 ii. জোড় অথবা মৌলিক: 2, 3, 4, 5, 6; সম্ভাবনা $= \frac{5}{6}$। সঠিক।
 
 iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণিতক 3টি; উভয়ের সম্ভাবনা $\frac{1}{2}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T072$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 72, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T072$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 72, $q$mcq$q$, 
   $q$একটি ঝুড়িতে একই ধরনের 12টি নীল, 15টি সবুজ ও 20টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{37}{47}$", "$\\frac{20}{47}$", "$\\frac{15}{47}$", "$\\frac{12}{47}$"]$q$::jsonb, 3, $q$মোট বল $= 12 + 15 + 20 = 47$টি
 নীল বল 12টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{12}{47}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T073$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 73, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T073$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 73, $q$mcq$q$, 
   $q$একটি ঝুড়িতে একই ধরনের 12টি নীল, 15টি সবুজ ও 20টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সবুজ অথবা কালো হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{15}{47}$", "$\\frac{20}{47}$", "$\\frac{32}{47}$", "$\\frac{35}{47}$"]$q$::jsonb, 3, $q$মোট বল $= 12 + 15 + 20 = 47$টি
 সবুজ অথবা কালো বল $= 15 + 20 = 35$টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{35}{47}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T074$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T074$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$একটি বাক্সে 12টি লাল, 16টি সাদা এবং 24টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{52}$", "$\\frac{3}{13}$", "$\\frac{4}{13}$", "$\\frac{5}{13}$"]$q$::jsonb, 2, $q$মোট বল $= 12 + 16 + 24 = 52$টি
 সাদা বল 16টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{16}{52} = \frac{4}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T075$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{16}{52} = \frac{4}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Barishal", "y": 2019}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T075$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$একটি বাক্সে 12টি লাল, 16টি সাদা এবং 24টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি লাল না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{3}{13}$", "$\\frac{4}{13}$", "$\\frac{7}{13}$", "$\\frac{10}{13}$"]$q$::jsonb, 3, $q$মোট বল $= 12 + 16 + 24 = 52$টি
 লাল বল 12টি
 
-লাল না হওয়ার সম্ভাবনা $= 1 - \frac{12}{52} = \frac{40}{52} = \frac{10}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T076$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
+লাল না হওয়ার সম্ভাবনা $= 1 - \frac{12}{52} = \frac{40}{52} = \frac{10}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T076$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$একটি বাক্সে 12টি লাল, 16টি সাদা এবং 24টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি লাল বা সাদা হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{12}{13}$", "$\\frac{7}{13}$", "$\\frac{5}{13}$", "$\\frac{3}{13}$"]$q$::jsonb, 1, $q$মোট বল $= 12 + 16 + 24 = 52$টি
 লাল বা সাদা বল $= 12 + 16 = 28$টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{28}{52} = \frac{7}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T077$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 77, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{28}{52} = \frac{7}{13}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2023}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T077$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 77, $q$mcq$q$, 
   $q$একটি থলেতে 4টি লাল, 5টি কালো ও 3টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি কালো হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{1}{3}$", "$-\\frac{1}{4}$", "$\\frac{5}{12}$"]$q$::jsonb, 3, $q$মোট বল $= 4 + 5 + 3 = 12$টি
 কালো বল 5টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{5}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ নির্ণেয় সম্ভাবনা $= \frac{5}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T078$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 78, $q$mcq$q$, 
   $q$একটি থলেতে 4টি লাল, 5টি কালো ও 3টি হলুদ বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি হলুদ হওয়ার শতকরা সম্ভাবনা কত?$q$, 
   $q$["$1.7$%", "$33.33$%", "$25$%", "$20$%"]$q$::jsonb, 2, $q$মোট বল $= 4 + 5 + 3 = 12$টি
@@ -562,46 +562,46 @@ iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণ�
 সম্ভাবনা $= \frac{3}{12} = \frac{1}{4}$
 
 ∴ শতকরা সম্ভাবনা $= \frac{1}{4} × 100$% = $25$%$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T079$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 79, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T079$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 79, $q$mcq$q$, 
   $q$10 থেকে 21 পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলো। সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{20}$", "$\\frac{4}{31}$", "$\\frac{3}{10}$", "$\\frac{1}{3}$"]$q$::jsonb, 3, $q$10 থেকে 21 পর্যন্ত মোট সংখ্যা $= 21 - 10 + 1 = 12$টি
 মৌলিক সংখ্যা: 11, 13, 17, 19; মোট 4টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{4}{12} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T080$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 80, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{12} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T080$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 80, $q$mcq$q$, 
   $q$10 থেকে 21 পর্যন্ত স্বাভাবিক সংখ্যাগুলো থেকে একটি সংখ্যা দৈবভাবে নির্বাচন করা হলো। সংখ্যাটি 2 অথবা 3 দ্বারা বিভাজ্য হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{5}$", "$\\frac{4}{5}$"]$q$::jsonb, 1, $q$10 থেকে 21 পর্যন্ত মোট সংখ্যা $= 21 - 10 + 1 = 12$টি
 2 অথবা 3 দ্বারা বিভাজ্য: 10, 12, 14, 15, 16, 18, 20, 21; মোট 8টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{8}{12} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T081$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 81, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{8}{12} = \frac{2}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2022}]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T081$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 81, $q$mcq$q$, 
   $q$একটি মুদ্রা 96 বার নিক্ষেপ করায় 36 বার হেড পাওয়া গেল। হেডের আপেক্ষিক ঘটন সংখ্যা কত?$q$, 
   $q$["$0.753$", "$0.735$", "$0.573$", "$0.375$"]$q$::jsonb, 3, $q$আপেক্ষিক ঘটন সংখ্যা = ঘটনাটি যতবার ঘটেছে ÷ মোট নিক্ষেপের সংখ্যা
 
 ∴ হেডের আপেক্ষিক ঘটন সংখ্যা $= \frac{36}{96} = 0.375$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T082$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 82, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T082$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 82, $q$mcq$q$, 
   $q$একটি মুদ্রা 96 বার নিক্ষেপ করায় 36 বার হেড পাওয়া গেল। টেলের আপেক্ষিক ঘটন সংখ্যা কত?$q$, 
   $q$["$0.375$", "$0.50$", "$0.75$", "$0.625$"]$q$::jsonb, 3, $q$টেল পাওয়া গেছে $= 96 - 36 = 60$ বার
 
 ∴ টেলের আপেক্ষিক ঘটন সংখ্যা $= \frac{60}{96} = 0.625$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T083$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 83, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T083$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 83, $q$mcq$q$, 
   $q$40টি টিকেটে 1 থেকে 40 পর্যন্ত ক্রমিক নম্বর দেওয়া আছে। টিকেটগুলো ভালোভাবে মিশিয়ে দৈবভাবে একটি টিকেট নেওয়া হলো। নম্বরটি 40 এর গুণনীয়ক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{5}$", "$\\frac{3}{20}$", "$\\frac{1}{10}$", "$\\frac{1}{20}$"]$q$::jsonb, 0, $q$মোট টিকেট 40টি
 40 এর গুণনীয়ক: 1, 2, 4, 5, 8, 10, 20, 40; মোট 8টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{8}{40} = \frac{1}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T084$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 84, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T084$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 84, $q$mcq$q$, 
   $q$40টি টিকেটে 1 থেকে 40 পর্যন্ত ক্রমিক নম্বর দেওয়া আছে। টিকেটগুলো ভালোভাবে মিশিয়ে দৈবভাবে একটি টিকেট নেওয়া হলো। নম্বরটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{13}{40}$", "$\\frac{3}{10}$", "$\\frac{1}{4}$", "$\\frac{1}{5}$"]$q$::jsonb, 1, $q$মোট টিকেট 40টি
 মৌলিক সংখ্যা: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37; মোট 12টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{12}{40} = \frac{3}{10}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T085$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 85, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T085$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 85, $q$mcq$q$, 
   $q$একটি গ্রামে 350 জন থ্রি-ফেজ বিদ্যুৎ ও 150 জন সৌরবিদ্যুৎ ব্যবহার করে এবং 115 জন কোনো বিদ্যুৎ ব্যবহার করে না। দৈবভাবে একজনকে নির্বাচন করলে তার থ্রি-ফেজ বিদ্যুৎ ব্যবহারকারী হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{35}{123}$", "$\\frac{70}{123}$", "$\\frac{25}{123}$", "$\\frac{15}{123}$"]$q$::jsonb, 1, $q$মোট লোক $= 350 + 150 + 115 = 615$ জন
 
 ∴ সম্ভাবনা $= \frac{350}{615} = \frac{70}{123}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T086$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 86, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T086$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 86, $q$mcq$q$, 
   $q$একটি গ্রামে 350 জন থ্রি-ফেজ বিদ্যুৎ ও 150 জন সৌরবিদ্যুৎ ব্যবহার করে এবং 115 জন কোনো বিদ্যুৎ ব্যবহার করে না। দৈবভাবে একজনকে নির্বাচন করলে তার সৌরবিদ্যুৎ ব্যবহারকারী না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{70}{123}$", "$\\frac{23}{123}$", "$\\frac{93}{123}$", "$\\frac{53}{123}$"]$q$::jsonb, 2, $q$মোট লোক $= 350 + 150 + 115 = 615$ জন
 সৌরবিদ্যুৎ ব্যবহার করে না $= 615 - 150 = 465$ জন
@@ -619,29 +619,29 @@ iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণ�
 মৌলিক সংখ্যা: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47; মোট 15টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{15}{50} = \frac{3}{10}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T089$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 89, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T089$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 89, $q$mcq$q$, 
   $q$দুইটি নিরপেক্ষ মুদ্রা একসাথে নিক্ষেপ করা হলো। বড়জোর একটি হেড পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$", "$\\frac{7}{8}$"]$q$::jsonb, 2, $q$দুইটি মুদ্রা নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 একটি হেড অথবা কোনো হেড নেই: HT, TH, TT; 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T090$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 90, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T090$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 90, $q$mcq$q$, 
   $q$দুইটি নিরপেক্ষ মুদ্রা একত্রে একবার নিক্ষেপ করলে কমপক্ষে একটি টেল পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{4}$", "$\\frac{3}{8}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$"]$q$::jsonb, 3, $q$দুইটি মুদ্রা নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 কমপক্ষে একটি টেল: HT, TH, TT; 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল", "মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}, {"b": "Sylhet", "y": 2019}, {"b": "Dinajpur", "y": 2019}, {"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$["চট্টগ্রাম কলেজিয়েট স্কুল", "মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T091$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 91, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপ করা হলো। বড়জোর 2টি টেল পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{8}$", "$\\frac{1}{3}$", "$\\frac{3}{8}$", "$\\frac{7}{8}$"]$q$::jsonb, 3, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 তিনটিই টেল: TTT; 1টি
 
 ∴ নির্ণেয় সম্ভাবনা $= 1 - \frac{1}{8} = \frac{7}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T092$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 92, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T092$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 92, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপ করা হলো। কোনো হেড এবং কোনো টেল না পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{1}{8}$", "$\\frac{1}{4}$", "$\\frac{1}{2}$"]$q$::jsonb, 0, $q$প্রতিবার নিক্ষেপে $H$ অথবা $T$ আসবেই। তাই হেড ও টেল কোনোটিই না পাওয়া অসম্ভব ঘটনা।
 
-∴ সম্ভাবনা $= 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
+∴ সম্ভাবনা $= 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T093$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 93, $q$mcq$q$, 
   $q$প্রথম 20টি বিজোড় স্বাভাবিক সংখ্যা থেকে একটি সংখ্যা দৈবভাবে নেওয়া হলো। সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{13}{20}$", "$\\frac{11}{20}$", "$\\frac{9}{20}$", "$\\frac{25}{30}$"]$q$::jsonb, 1, $q$প্রথম 20টি বিজোড় সংখ্যা: 1, 3, 5, …, 39
@@ -663,9 +663,9 @@ iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণ�
 ($q$SSC-HM-14-MCQ-T096$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 96, $q$mcq$q$, 
   $q$সম্ভাবনার সর্বনিম্ন মান কত?$q$, 
   $q$["$-∞$", "$0$", "$1$", "$∞$"]$q$::jsonb, 1, $q$অসম্ভব ঘটনার অনুকূল ফলাফল 0টি, তাই এর সম্ভাবনা 0। কোনো ঘটনার সম্ভাবনা এর চেয়ে কম হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জয়পুরহাট গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T097$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 97, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T097$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 97, $q$mcq$q$, 
   $q$সম্ভাবনার সর্বোচ্চ মান কত?$q$, 
-  $q$["$-∞$", "$+∞$", "$1$", "$0$"]$q$::jsonb, 2, $q$নিশ্চিত ঘটনার অনুকূল ফলাফল ও মোট ফলাফল সমান, তাই এর সম্ভাবনা 1। কোনো ঘটনার সম্ভাবনা এর চেয়ে বেশি হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
+  $q$["$-∞$", "$+∞$", "$1$", "$0$"]$q$::jsonb, 2, $q$নিশ্চিত ঘটনার অনুকূল ফলাফল ও মোট ফলাফল সমান, তাই এর সম্ভাবনা 1। কোনো ঘটনার সম্ভাবনা এর চেয়ে বেশি হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}, {"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T098$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 98, $q$mcq$q$, 
   $q$আগামীকাল ভোরে সূর্য পূর্বদিকে উদিত হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{1}{2}$", "$\\frac{1}{6}$", "$1$"]$q$::jsonb, 3, $q$সূর্য প্রতিদিন পূর্বদিকেই উদিত হয়, তাই এটি একটি নিশ্চিত ঘটনা।
@@ -681,23 +681,23 @@ iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণ�
   $q$["$1$", "$\\frac{1}{2}$", "$3$", "$0$"]$q$::jsonb, 0, $q$রাতে সূর্য দেখা যায় না, তাই এটি একটি নিশ্চিত ঘটনা।
 
 ∴ সম্ভাবনা $= 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঘাটাইল ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T101$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 101, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T101$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 101, $q$mcq$q$, 
   $q$দুইটি ছক্কা ও একটি মুদ্রা একত্রে নিক্ষেপ করলে কতগুলো নমুনা বিন্দু পাওয়া যাবে?$q$, 
   $q$["$144$", "$72$", "$36$", "$24$"]$q$::jsonb, 1, $q$দুইটি ছক্কার ফলাফল $6^2 = 36$টি এবং একটি মুদ্রার ফলাফল 2টি।
 
-∴ নমুনা বিন্দু $= 36 × 2 = 72$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T102$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 102, $q$mcq$q$, 
+∴ নমুনা বিন্দু $= 36 × 2 = 72$টি$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2023}]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, চট্টগ্রাম"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T102$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 102, $q$mcq$q$, 
   $q$একটি মুদ্রা দুইবার নিক্ষেপ করা হলো। কমপক্ষে একটি হেড পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{1}{4}$", "$\\frac{3}{4}$", "$1$"]$q$::jsonb, 2, $q$মুদ্রা 2 বার নিক্ষেপে নমুনাক্ষেত্র: {HH, HT, TH, TT}; মোট 4টি নমুনা বিন্দু
 কমপক্ষে একটি হেড: HH, HT, TH; 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T103$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 103, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ", "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T103$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 103, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপে জোড় অথবা বিজোড় সংখ্যা পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{2}{3}$", "$1$", "$0$"]$q$::jsonb, 2, $q$একটি ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল (জোড় অথবা বিজোড়): 1, 2, 3, 4, 5, 6; মোট 6টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{6}{6} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ নির্ণেয় সম্ভাবনা $= \frac{6}{6} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T104$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 104, $q$mcq$q$, 
   $q$1 থেকে 30 পর্যন্ত সংখ্যাগুলোর মধ্যে একটি সংখ্যা দৈবভাবে নিলে তা 2 ও 3 উভয় দ্বারা বিভাজ্য হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{5}$", "$\\frac{3}{10}$", "$\\frac{2}{15}$", "$\\frac{1}{6}$"]$q$::jsonb, 3, $q$1 থেকে 30 পর্যন্ত মোট সংখ্যা 30টি
@@ -742,7 +742,7 @@ iii. বিজোড় সংখ্যা 3টি এবং 2 এর গুণ�
 বৃষ্টি হয়নি $= 7 - 5 = 2$ দিন।
 
 ∴ সম্ভাবনা $= \frac{2}{7}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T111$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 111, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T111$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 111, $q$mcq$q$, 
   $q$10টি কালো ও 5টি লাল বল থেকে দৈবভাবে একটি বল নির্বাচন করা হলে, বলটি—
 
 i. লাল হওয়ার সম্ভাবনা $\frac{1}{3}$
@@ -759,7 +759,7 @@ i. লাল হওয়ার সম্ভাবনা $= \frac{5}{15} = \frac
 ii. লাল না হওয়ার সম্ভাবনা $= 1 - \frac{1}{3} = \frac{2}{3}$। সঠিক।
 
 iii. সব বলই লাল অথবা কালো; সম্ভাবনা $= \frac{15}{15} = 1$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T112$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 112, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T112$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 112, $q$mcq$q$, 
   $q$একটি ছক্কা ও একটি মুদ্রা একত্রে নিক্ষেপ করলে—
 
 i. মোট নমুনা বিন্দু 12টি
@@ -773,8 +773,8 @@ iii. ছক্কায় মৌলিক সংখ্যা ও মুদ্�
 
 ii. $T$ আছে 1T, 2T, 3T, 4T, 5T, 6T এ; সম্ভাবনা $= \frac{6}{12} = \frac{1}{2}$। সঠিক নয়।
 
-iii. অনুকূল: 2H, 3H, 5H; সম্ভাবনা $= \frac{3}{12} = \frac{1}{4}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T113$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 113, $q$mcq$q$, 
+iii. অনুকূল: 2H, 3H, 5H; সম্ভাবনা $= \frac{3}{12} = \frac{1}{4}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2019}]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T113$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 113, $q$mcq$q$, 
   $q$Probability tree ব্যবহার করা হয়—
 
 i. নমুনাক্ষেত্র তৈরি করতে
@@ -786,7 +786,7 @@ iii. বিভিন্ন ঘটনার সম্ভাবনা বের �
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$কোনো পরীক্ষা কয়েক ধাপে ঘটলে Probability tree তে প্রতিটি ধাপের ফলাফল শাখা দিয়ে দেখানো হয়।
 
-শাখাগুলো ধরে নমুনাক্ষেত্র লেখা, নমুনা বিন্দু গোনা এবং সম্ভাবনা বের করা, তিনটিই করা যায়। তাই i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
+শাখাগুলো ধরে নমুনাক্ষেত্র লেখা, নমুনা বিন্দু গোনা এবং সম্ভাবনা বের করা, তিনটিই করা যায়। তাই i, ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T114$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 114, $q$mcq$q$, 
   $q$একটি লটারিতে 570টি টিকেট বিক্রি হয়েছে। সোহেল 15টি টিকেট কিনেছে। টিকেটগুলো ভালোভাবে মিশিয়ে একটি টিকেট দৈবভাবে তোলা হলো। সোহেলের ১ম পুরস্কার না পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{37}{38}$", "$\\frac{35}{38}$", "$\\frac{33}{38}$", "$\\frac{1}{38}$"]$q$::jsonb, 0, $q$১ম পুরস্কার পাওয়ার সম্ভাবনা $= \frac{15}{570} = \frac{1}{38}$
@@ -798,58 +798,58 @@ iii. বিভিন্ন ঘটনার সম্ভাবনা বের �
 তোলা টিকেটটি সোহেলের নয়, তাই তার 15টি টিকেটই রয়ে গেছে।
 
 ∴ সম্ভাবনা $= \frac{15}{569}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T116$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 116, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T116$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 116, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপ করা হলো। ঠিক দুইটি টেল পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{3}{8}$", "$1$", "$\\frac{1}{8}$"]$q$::jsonb, 1, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 ঠিক দুইটি টেল: HTT, THT, TTH; 3টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{8}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-14-MCQ-T117$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 117, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা তিনবার নিক্ষেপ করা হলো। কমপক্ষে দুইটি হেড পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{3}{8}$", "$\\frac{5}{8}$", "$\\frac{7}{8}$"]$q$::jsonb, 0, $q$মুদ্রা 3 বার নিক্ষেপে নমুনাক্ষেত্র: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}; মোট 8টি নমুনা বিন্দু
 কমপক্ষে দুইটি হেড: HHH, HHT, HTH, THH; 4টি
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{8} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T118$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 118, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T118$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 118, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা ও একটি মুদ্রা একত্রে নিক্ষেপ করা হলো। ছক্কায় জোড় সংখ্যা পড়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{2}$", "$\\frac{5}{12}$", "$\\frac{1}{3}$", "$\\frac{1}{4}$"]$q$::jsonb, 0, $q$মোট নমুনা বিন্দু $= 6 × 2 = 12$টি
 ছক্কায় জোড় সংখ্যা: 2H, 2T, 4H, 4T, 6H, 6T; 6টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{6}{12} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T119$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 119, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{6}{12} = \frac{1}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T119$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 119, $q$mcq$q$, 
   $q$একটি নিরপেক্ষ ছক্কা ও একটি মুদ্রা একত্রে নিক্ষেপ করা হলো। ছক্কায় 3 দ্বারা বিভাজ্য সংখ্যা এবং মুদ্রায় যেকোনো পিঠ পাওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{5}{12}$", "$\\frac{1}{3}$", "$\\frac{1}{4}$", "$\\frac{1}{6}$"]$q$::jsonb, 1, $q$মোট নমুনা বিন্দু $= 6 × 2 = 12$টি
 ছক্কায় 3 দ্বারা বিভাজ্য সংখ্যা: 3H, 3T, 6H, 6T; 4টি
 
-∴ নির্ণেয় সম্ভাবনা $= \frac{4}{12} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী"]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T120$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 120, $q$mcq$q$, 
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{12} = \frac{1}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী", "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T120$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 120, $q$mcq$q$, 
   $q$একটি ঝুড়িতে 4টি লাল, 5টি সাদা ও 9টি কালো মার্বেল আছে। দৈবভাবে একটি মার্বেল নেওয়া হলো। মার্বেলটি হলুদ হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{2}{9}$", "$\\frac{5}{18}$", "$\\frac{1}{2}$"]$q$::jsonb, 0, $q$ঝুড়িতে কোনো হলুদ মার্বেল নেই, তাই ঘটনাটি অসম্ভব।
 
-∴ সম্ভাবনা $= 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T121$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 121, $q$mcq$q$, 
+∴ সম্ভাবনা $= 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}, {"b": "All Boards", "y": 2018}]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T121$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 121, $q$mcq$q$, 
   $q$একটি ঝুড়িতে 4টি লাল, 5টি সাদা ও 9টি কালো মার্বেল আছে। দৈবভাবে একটি মার্বেল নেওয়া হলো। মার্বেলটি কালো হওয়ার সম্ভাবনা ও লাল হওয়ার সম্ভাবনার যোগফল কত?$q$, 
   $q$["$\\frac{1}{9}$", "$\\frac{1}{3}$", "$\\frac{7}{9}$", "$\\frac{13}{18}$"]$q$::jsonb, 3, $q$মোট মার্বেল $= 4 + 5 + 9 = 18$টি
 
 কালো হওয়ার সম্ভাবনা $= \frac{9}{18}$ এবং লাল হওয়ার সম্ভাবনা $= \frac{4}{18}$
 
-∴ যোগফল $= \frac{9}{18} + \frac{4}{18} = \frac{13}{18}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T122$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 122, $q$mcq$q$, 
+∴ যোগফল $= \frac{9}{18} + \frac{4}{18} = \frac{13}{18}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All boards", "y": 2018}, {"b": "All Boards", "y": 2018}]$q$::jsonb, $q$["ইস্পাহানী পাবলিক স্কুল ও কলেজ, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-14-MCQ-T122$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 122, $q$mcq$q$, 
   $q$50 জন লোকের মধ্যে 10 জনের রক্তের গ্রুপ A, 12 জনের B, 13 জনের O এবং 15 জনের AB। দৈবভাবে একজনকে নিলে তার রক্তের গ্রুপ B হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{1}{5}$", "$\\frac{6}{25}$", "$\\frac{13}{50}$", "$\\frac{3}{20}$"]$q$::jsonb, 1, $q$মোট লোক 50 জন, B গ্রুপের 12 জন।
 
 ∴ সম্ভাবনা $= \frac{12}{50} = \frac{6}{25}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T123$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 123, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T123$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability from data$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 123, $q$mcq$q$, 
   $q$50 জন লোকের মধ্যে 10 জনের রক্তের গ্রুপ A, 12 জনের B, 13 জনের O এবং 15 জনের AB। দৈবভাবে একজনকে নিলে তার রক্তের গ্রুপ AB না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{2}{3}$", "$\\frac{4}{5}$", "$\\frac{3}{10}$", "$\\frac{7}{10}$"]$q$::jsonb, 3, $q$AB গ্রুপ হওয়ার সম্ভাবনা $= \frac{15}{50}$
 
 ∴ AB গ্রুপ না হওয়ার সম্ভাবনা $= 1 - \frac{15}{50} = \frac{35}{50} = \frac{7}{10}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T124$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 124, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T124$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 124, $q$mcq$q$, 
   $q$একটি ঝুড়িতে 12টি নীল, 4টি সাদা ও 8টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি লাল হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$0$", "$\\frac{1}{24}$", "$\\frac{1}{6}$", "$\\frac{1}{3}$"]$q$::jsonb, 0, $q$ঝুড়িতে কোনো লাল বল নেই, তাই ঘটনাটি অসম্ভব।
 
 ∴ সম্ভাবনা $= 0$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-14-MCQ-T125$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 125, $q$mcq$q$, 
+($q$SSC-HM-14-MCQ-T125$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 125, $q$mcq$q$, 
   $q$একটি ঝুড়িতে 12টি নীল, 4টি সাদা ও 8টি কালো বল আছে। দৈবভাবে একটি বল নেওয়া হলো। বলটি নীল না হওয়ার সম্ভাবনা কত?$q$, 
   $q$["$\\frac{5}{6}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{1}{24}$"]$q$::jsonb, 1, $q$মোট বল $= 12 + 4 + 8 = 24$টি
 সাদা অথবা কালো বল $= 4 + 8 = 12$টি
@@ -863,7 +863,7 @@ iii. বিভিন্ন ঘটনার সম্ভাবনা বের �
   $q$["$\\frac{1}{2}$", "$\\frac{1}{10}$", "$\\frac{1}{3}$", "$0$"]$q$::jsonb, 1, $q$হবিগঞ্জ ট্রেনে যাওয়ার সম্ভাবনা $= 1 - \frac{5}{6} = \frac{1}{6}$
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{3}{5} × \frac{1}{6} = \frac{1}{10}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়, চাঁপাইনবাবগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1001, $q$short$q$, 
+($q$SSC-HM-14-SQ-T001$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1001, $q$short$q$, 
   $q$দেখাও যে, কোনো ঘটনার সম্ভাবনার মান 0 থেকে 1 এর মধ্যে সীমাবদ্ধ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মনে করি, একটি দৈব পরীক্ষার নমুনাক্ষেত্র $S$ এবং এর একটি ঘটনা $A$।
 মোট নমুনা বিন্দু $n(S)$টি এবং $A$ এর অনুকূল নমুনা বিন্দু $n(A)$টি।
@@ -875,7 +875,7 @@ iii. বিভিন্ন ঘটনার সম্ভাবনা বের �
 ∴ $0 ≤ n(A) ≤ n(S)$
 বা, $\frac{0}{n(S)} ≤ \frac{n(A)}{n(S)} ≤ \frac{n(S)}{n(S)}$ [$n(S)$ দ্বারা ভাগ করে]
 ∴ $0 ≤ P(A) ≤ 1$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ", "মাইলস্টোন কলেজ, ঢাকা", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "সেন্ট ফ্রান্সিস জেভিয়ার্স গার্লস স্কুল এন্ড কলেজ, ঢাকা", "বগুড়া জিলা স্কুল", "সাবেরা সোবহান সরকারি বালিকা উচ্চ বিদ্যালয়, ব্রাহ্মণবাড়িয়া", "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম", "সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা", "সামসুল হক খান স্কুল অ্যান্ড কলেজ, ডেমরা, ঢাকা", "দিনাজপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1002, $q$short$q$, 
+($q$SSC-HM-14-SQ-T002$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1002, $q$short$q$, 
   $q$দৈব পরীক্ষা কী? কোনো ঘটনার সম্ভাবনা নির্ণয়ের গাণিতিক নিয়মটি লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**দৈব পরীক্ষা (Random experiment):** যে পরীক্ষার সম্ভাব্য সকল ফলাফল আগে থেকে জানা থাকে, কিন্তু কোনো একটি নির্দিষ্ট চেষ্টায় কোন ফলাফলটি আসবে তা নিশ্চিত করে বলা যায় না, তাকে দৈব পরীক্ষা বলে।
 
@@ -883,14 +883,14 @@ iii. বিভিন্ন ঘটনার সম্ভাবনা বের �
 $P(A) = \frac{n(A)}{n(S)}$
 
 অর্থাৎ, কোনো ঘটনার সম্ভাবনা = ঘটনার অনুকূল ফলাফলের সংখ্যা ÷ মোট সম্ভাব্য ফলাফলের সংখ্যা$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T003$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1003, $q$short$q$, 
+($q$SSC-HM-14-SQ-T003$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1003, $q$short$q$, 
   $q$নমুনাক্ষেত্র ও নমুনা বিন্দু বলতে কী বুঝায়?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**নমুনাক্ষেত্র:** কোনো দৈব পরীক্ষার সম্ভাব্য সকল ফলাফল নিয়ে গঠিত সেটকে নমুনাক্ষেত্র বলে। একে সাধারণত $S$ দ্বারা প্রকাশ করা হয়।
 
 **নমুনা বিন্দু:** নমুনাক্ষেত্রের প্রতিটি উপাদানকে নমুনা বিন্দু বলে।
 
 যেমন, একটি মুদ্রা একবার নিক্ষেপ করলে নমুনাক্ষেত্র $S = ${H, T}; এখানে H ও T প্রত্যেকে একটি নমুনা বিন্দু।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আজিমপুর গভর্নমেন্ট গার্লস স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T004$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1004, $q$short$q$, 
+($q$SSC-HM-14-SQ-T004$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1004, $q$short$q$, 
   $q$উদাহরণসহ নমুনা বিন্দুর সংজ্ঞা দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**নমুনা বিন্দু:** নমুনাক্ষেত্রের প্রতিটি উপাদানকে নমুনা বিন্দু বলে।
 
@@ -901,7 +901,7 @@ $P(A) = \frac{n(A)}{n(S)}$
 
 মৌলিক সংখ্যা: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29; মোট 10টি
 ∴ মৌলিক হওয়ার সম্ভাবনা $= \frac{10}{30} = \frac{1}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T006$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1006, $q$short$q$, 
+($q$SSC-HM-14-SQ-T006$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1006, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে জোড় সংখ্যা অথবা 3 দ্বারা বিভাজ্য সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 2, 3, 4, 6; মোট 4টি
@@ -932,13 +932,13 @@ $P(A) = \frac{n(A)}{n(S)}$
 অনুকূল ফলাফল: 4HH, 4TT, 6HH, 6TT; মোট 4টি
 
 ∴ ছক্কায় যৌগিক সংখ্যা ও মুদ্রায় একই পিঠ আসার সম্ভাবনা $= \frac{4}{24} = \frac{1}{6}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফেনী গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1009, $q$short$q$, 
+($q$SSC-HM-14-SQ-T009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1009, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে জোড় সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 2, 4, 6; মোট 3টি
 
 ∴ জোড় সংখ্যা আসার সম্ভাবনা $= \frac{3}{6} = \frac{1}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1010, $q$short$q$, 
+($q$SSC-HM-14-SQ-T010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1010, $q$short$q$, 
   $q$তিনটি মুদ্রা একত্রে নিক্ষেপ করা হলে, তিনটিতেই একই ফলাফল আসার সম্ভাবনা কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র:
 {HHH, HHT, HTH, HTT,
@@ -966,7 +966,7 @@ TTHH, TTHT, TTTH, TTTT}
 
 24 এর গুণনীয়ক: 1, 2, 3, 4, 6, 8, 12, 24; মোট 8টি
 ∴ 24 এর গুণনীয়ক হওয়ার সম্ভাবনা $= \frac{8}{25}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T013$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1013, $q$short$q$, 
+($q$SSC-HM-14-SQ-T013$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1013, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে জোড় এবং 3 এর গুণিতক সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 6; মোট 1টি
@@ -992,7 +992,7 @@ TTHH, TTHT, TTTH, TTTT}
 
 মৌলিক নয় এমন সংখ্যা: 20, 21, 22, 24, 25, 26, 27, 28, 30; মোট 9টি
 ∴ মৌলিক না হওয়ার সম্ভাবনা $= \frac{9}{11}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T017$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1017, $q$short$q$, 
+($q$SSC-HM-14-SQ-T017$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1017, $q$short$q$, 
   $q$দুইটি মুদ্রা একত্রে নিক্ষেপ করলে উভয় মুদ্রায় হেড আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র: {HH, HT, TH, TT}
 মোট 4টি নমুনা বিন্দু
@@ -1012,13 +1012,13 @@ TTHH, TTHT, TTTH, TTTT}
 
 সাদা বল আছে 7টি
 ∴ বলটি সাদা না হওয়ার সম্ভাবনা $= 1 - \frac{7}{18} = \frac{11}{18}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T020$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1020, $q$short$q$, 
+($q$SSC-HM-14-SQ-T020$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1020, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে মৌলিক ও জোড় সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 2; মোট 1টি
 
 ∴ মৌলিক ও জোড় সংখ্যা আসার সম্ভাবনা $= \frac{1}{6}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ব্রাহ্মন্দী কামিনী কিশোর মৌলিক সরকারি উচ্চ বিদ্যালয়, নরসিংদী", "কাদিরাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল, নাটোর"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1021, $q$short$q$, 
+($q$SSC-HM-14-SQ-T021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1021, $q$short$q$, 
   $q$একটি মুদ্রা দুইবার নিক্ষেপ করলে উভয় ক্ষেত্রে একই ফলাফল আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র: {HH, HT, TH, TT}
 মোট 4টি নমুনা বিন্দু
@@ -1034,7 +1034,7 @@ TTHH, TTHT, TTTH, TTTT}
 অনুকূল ফলাফল: HT, TH; মোট 2টি
 
 ∴ বিপরীত পিঠ আসার সম্ভাবনা $= \frac{2}{4} = \frac{1}{2}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ মোমেনশাহী, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T023$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1023, $q$short$q$, 
+($q$SSC-HM-14-SQ-T023$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1023, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে জোড় অথবা বিজোড় সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 6টি ফলাফলের প্রতিটিই অনুকূল
@@ -1067,7 +1067,7 @@ TTHH, TTHT, TTTH, TTTT}
 
 সাদা অথবা লাল বল আছে $= 15 + 20 = 35$টি
 ∴ বলটি সাদা অথবা লাল হওয়ার সম্ভাবনা $= \frac{35}{45} = \frac{7}{9}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1028, $q$short$q$, 
+($q$SSC-HM-14-SQ-T028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1028, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে জোড় অথবা মৌলিক সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 2, 3, 4, 5, 6; মোট 5টি
@@ -1101,7 +1101,7 @@ $= \frac{7}{16} × \frac{6}{15} = \frac{7}{40}$$q$, $q$[]$q$::jsonb, null, $q$[]
 3 এর গুণিতক: 3, 6; মোট 2টি
 
 ∴ 3 এর গুণিতক না আসার সম্ভাবনা $= 1 - \frac{2}{6} = \frac{4}{6} = \frac{2}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি সতীশ চন্দ্র বালিকা উচ্চ বিদ্যালয়, সুনামগঞ্জ"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T033$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1033, $q$short$q$, 
+($q$SSC-HM-14-SQ-T033$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1033, $q$short$q$, 
   $q$একটি ছক্কা ও দুইটি মুদ্রা একত্রে নিক্ষেপ করলে মোট নমুনা বিন্দু কয়টি?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$একটি ছক্কা নিক্ষেপে ফলাফল 6টি
 দুইটি মুদ্রা নিক্ষেপে ফলাফল $2 × 2 = 4$টি
@@ -1117,7 +1117,7 @@ $= \frac{7}{16} × \frac{6}{15} = \frac{7}{40}$$q$, $q$[]$q$::jsonb, null, $q$[]
 অনুকূল ফলাফল: HT, TH, TT; মোট 3টি
 
 ∴ বড়জোর একটি $H$ আসার সম্ভাবনা $= \frac{3}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দাউদ পাবলিক স্কুল এন্ড কলেজ, যশোর"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T035$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1035, $q$short$q$, 
+($q$SSC-HM-14-SQ-T035$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1035, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে বিজোড় সংখ্যা অথবা 3 দ্বারা বিভাজ্য সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কা নিক্ষেপে সম্ভাব্য ফলাফল: 1, 2, 3, 4, 5, 6; মোট 6টি
 অনুকূল ফলাফল: 1, 3, 5, 6; মোট 4টি
@@ -1189,7 +1189,7 @@ GPA বড়জোর 3 পেয়েছে $= 15 + 40 + 50 + 60 = 165$ জ�
 
 ∴ লোকটির খুলনা বাসে এবং রাজশাহী ট্রেনে না যাওয়ার সম্ভাবনা
 $= \frac{3}{5} × \frac{3}{8} = \frac{9}{40}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T045$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1045, $q$short$q$, 
+($q$SSC-HM-14-SQ-T045$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1045, $q$short$q$, 
   $q$একটি মুদ্রা ও একটি ছক্কা একবার নিক্ষেপের Probability tree অঙ্কন করে নমুনাক্ষেত্রটি লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![Probability tree](samples/hm/g-t2c0f8ae.png)
 
@@ -1198,7 +1198,7 @@ $= \frac{3}{5} × \frac{3}{8} = \frac{9}{40}$$q$, $q$[]$q$::jsonb, null, $q$[]$q
 3H, 3T, 4H, 4T,
 5H, 5T, 6H, 6T}
 মোট 12টি নমুনা বিন্দু$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "ধানমন্ডি গভঃ বয়েজ হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-14-SQ-T046$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1046, $q$short$q$, 
+($q$SSC-HM-14-SQ-T046$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1046, $q$short$q$, 
   $q$দুইটি ছক্কা একত্রে নিক্ষেপের Probability tree অঙ্কন কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![Probability tree](samples/hm/g-tf0dfee8.png)
 
