@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 52 new short questions.
+--  103 new MCQs and 54 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -681,6 +681,14 @@ $3$ অথবা $3$ এর চেয়ে বড় সংখ্যা $3, 4, 
 অনুকূল ফলাফল $2, 3, 5, 6$, অর্থাৎ $4$টি।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{4}{6} = \frac{2}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G026$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book"]$q$::jsonb, 2426, $q$short$q$, 
+  $q$দুইটি ছক্কা নিরপেক্ষভাবে নিক্ষেপ করা হলে, ছক্কার উপরের পিঠে একই সংখ্যা না আসার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মোট ফলাফল $= 6 × 6 = 36$টি
+একই সংখ্যা আসে $(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)$ তে, অর্থাৎ $6$টি।
+
+একই সংখ্যা আসার সম্ভাবনা $= \frac{6}{36} = \frac{1}{6}$
+
+∴ একই সংখ্যা না আসার সম্ভাবনা $= 1 - \frac{1}{6} = \frac{5}{6}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G027$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2427, $q$short$q$, 
   $q$দুইটি মুদ্রা একত্রে নিক্ষেপে বড়জোর দুইটি টেল আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HH, HT, TH, TT\}$, মোট $4$টি।
@@ -849,6 +857,14 @@ $7^2 = 49$ এবং $8^2 = 64$, তাই $50$ থেকে $60$ এর মধ�
 অনুকূল ফলাফল $6T$, অর্থাৎ $1$টি।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{1}{12}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G061$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Throwing two dice$q$, $q$["Guide book"]$q$::jsonb, 2461, $q$short$q$, 
+  $q$দুইটি নিরপেক্ষ ছক্কা নিক্ষেপে প্রাপ্ত সংখ্যা দুইটির যোগফল $10$ অপেক্ষা বড় হওয়ার ফলাফলগুলো লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$যোগফল $10$ অপেক্ষা বড় হলে তা $11$ অথবা $12$
+
+যোগফল $11$: $(5, 6), (6, 5)$
+যোগফল $12$: $(6, 6)$
+
+∴ ফলাফলগুলো $(5, 6), (6, 5), (6, 6)$, অর্থাৎ $3$টি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G062$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2462, $q$short$q$, 
   $q$একটি নিরপেক্ষ মুদ্রা ও দুইটি ছক্কা নিক্ষেপের $\text{Probability tree}$ তৈরি কর এবং মোট নমুনা বিন্দু কয়টি লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$তিনটি ধাপ ধরি: মুদ্রা, প্রথম ছক্কা ও দ্বিতীয় ছক্কা। প্রথম ছক্কার প্রতিটি ফলাফলের পরে দ্বিতীয় ছক্কায় $1$ থেকে $6$ পর্যন্ত যেকোনোটি আসতে পারে।
