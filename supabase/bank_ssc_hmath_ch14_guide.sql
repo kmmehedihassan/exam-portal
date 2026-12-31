@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 15 new short questions.
+--  103 new MCQs and 24 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -560,6 +560,12 @@ $= P(A) + P(B)$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$
 নমুনাক্ষেত্র $S = \{1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T\}$
 
 ∴ মোট নমুনা বিন্দু $= 6 × 2 = 12$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G008$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2408, $q$short$q$, 
+  $q$তিনটি এক টাকার মুদ্রা একত্রে নিক্ষেপে এবং চারটি পাঁচ টাকার মুদ্রা একত্রে নিক্ষেপে নমুনা বিন্দুর সংখ্যা নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$$n$টি মুদ্রা একত্রে নিক্ষেপে নমুনা বিন্দু $2^n$টি।
+
+তিনটি মুদ্রায় নমুনা বিন্দু $= 2^3 = 8$টি
+চারটি মুদ্রায় নমুনা বিন্দু $= 2^4 = 16$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2409, $q$short$q$, 
   $q$একটি মুদ্রা দুইবার ও একটি ছক্কা একবার নিক্ষেপ করলে দুইটি হেড ও একটি ছয় পাওয়ার সম্ভাবনা কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মুদ্রা দুইবার নিক্ষেপে ফলাফল $4$টি, ছক্কায় $6$টি।
@@ -575,6 +581,26 @@ $= P(A) + P(B)$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$
 $24$টি মার্বেলের যেকোনো একটি আসতে পারে।
 
 ∴ সমগ্র সম্ভাব্য ফলাফল $24$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G027$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2427, $q$short$q$, 
+  $q$দুইটি মুদ্রা একত্রে নিক্ষেপে বড়জোর দুইটি টেল আসার সম্ভাবনা নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HH, HT, TH, TT\}$, মোট $4$টি।
+
+প্রতিটি ফলাফলেই টেল দুইটি বা তার কম, তাই $4$টিই অনুকূল।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{4} = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G028$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2428, $q$short$q$, 
+  $q$একটি মুদ্রাকে দুইবার নিক্ষেপ করলে কমপক্ষে একটি টেল আসার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HH, HT, TH, TT\}$, মোট $4$টি।
+কমপক্ষে একটি টেল আছে $HT, TH, TT$ তে, অর্থাৎ $3$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G029$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2429, $q$short$q$, 
+  $q$একটি মুদ্রা তিনবার নিক্ষেপ করা হলে কমপক্ষে একটি হেড পাওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$, মোট $8$টি।
+
+$TTT$ ছাড়া বাকি $7$টিতেই কমপক্ষে একটি হেড আছে।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{7}{8}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G038$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2438, $q$short$q$, 
   $q$নিশ্চিত ঘটনা কী? উদাহরণ দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ঘটনা অবশ্যই ঘটবে, তাকে নিশ্চিত ঘটনা বলে। এর সম্ভাবনার মান $1$
@@ -585,6 +611,29 @@ $24$টি মার্বেলের যেকোনো একটি আসত
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ঘটনা কখনো ঘটতে পারে না, তাকে অসম্ভব ঘটনা বলে। এর অনুকূল ফলাফল $0$টি, তাই সম্ভাবনার মানও $0$
 
 যেমন: একটি ছক্কা নিক্ষেপে $7$ আসা অসম্ভব, কারণ ছক্কায় $7$ নেই। রাতে সূর্য দেখাও অসম্ভব ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G040$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2440, $q$short$q$, 
+  $q$একটি মুদ্রা দুইবার নিক্ষেপে কমপক্ষে তিনটি $H$ পাওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HH, HT, TH, TT\}$, মোট $4$টি।
+দুইবার নিক্ষেপে সর্বোচ্চ দুইটি $H$ আসতে পারে, তাই অনুকূল ফলাফল $0$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{0}{4} = 0$
+এটি একটি অসম্ভব ঘটনা।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G044$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2444, $q$short$q$, 
+  $q$একটি মুদ্রা নিক্ষেপে $H$ বা $T$ আসার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{H, T\}$, মোট $2$টি।
+$H$ বা $T$ আসার অনুকূল ফলাফলও $2$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{2}{2} = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G046$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2446, $q$short$q$, 
+  $q$দুইটি মুদ্রা নিক্ষেপে কমপক্ষে একটি $H$ বা কমপক্ষে একটি $T$ থাকার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $\{HH, HT, TH, TT\}$, মোট $4$টি।
+
+কমপক্ষে একটি $H$: $\{HH, HT, TH\}$
+কমপক্ষে একটি $T$: $\{HT, TH, TT\}$
+
+দুইটির সংযোগ $\{HH, HT, TH, TT\}$, অর্থাৎ $4$টিই অনুকূল।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{4}{4} = 1$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G055$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2455, $q$short$q$, 
   $q$$\text{Probability tree}$ কী? এর চারটি বৈশিষ্ট্য লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষার সব সম্ভাব্য ফলাফল ধাপে ধাপে শাখা এঁকে দেখানোর চিত্রকে $\text{Probability tree}$ বলে। একাধিক ধাপের পরীক্ষায় এটি দিয়ে সহজে নমুনাক্ষেত্র ও সম্ভাবনা পাওয়া যায়।
@@ -594,6 +643,20 @@ $24$টি মার্বেলের যেকোনো একটি আসত
 (ii) প্রতিটি শাখায় একটি ফলাফল এবং প্রয়োজনে তার সম্ভাবনা লেখা থাকে।
 (iii) একই বিন্দু থেকে বের হওয়া শাখাগুলোর সম্ভাবনার যোগফল $1$
 (iv) একটি পথের শাখাগুলোর সম্ভাবনা গুণ করলে ঐ পথের সম্ভাবনা পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G056$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2456, $q$short$q$, 
+  $q$একটি মুদ্রা দুইবার নিক্ষেপের $\text{Probability tree}$ অঙ্কন কর এবং নমুনাক্ষেত্রটি লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$দুইবার নিক্ষেপকে দুইটি ধাপ ধরি। প্রতি ধাপে $H$ অথবা $T$ আসতে পারে।
+
+![একটি মুদ্রা দুইবার নিক্ষেপের Probability tree](samples/hm/g14-coin2.png)
+
+∴ নমুনাক্ষেত্র $S = \{HH, HT, TH, TT\}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G057$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin tosses$q$, $q$["Guide book"]$q$::jsonb, 2457, $q$short$q$, 
+  $q$$\text{Probability tree}$ এর সাহায্যে একটি মুদ্রা তিনবার নিক্ষেপের নমুনাক্ষেত্রটি লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$তিনবার নিক্ষেপকে তিনটি ধাপ ধরি। প্রতি ধাপে $H$ অথবা $T$ আসতে পারে।
+
+![একটি মুদ্রা তিনবার নিক্ষেপের Probability tree](samples/hm/tree-3coins.png)
+
+∴ নমুনাক্ষেত্র $S = \{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G058$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2458, $q$short$q$, 
   $q$একটি নিরপেক্ষ ছক্কা ও একটি মুদ্রা একবার নিক্ষেপ করা হলো। নমুনাক্ষেত্রটি লেখ এবং ছক্কায় $6$ ও মুদ্রায় $T$ আসার সম্ভাবনা বের কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $S = \{1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T\}$
