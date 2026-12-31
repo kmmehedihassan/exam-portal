@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 13 — ঘন জ্যামিতি: questions from a Higher Math guide book
---  30 new MCQs and 0 new short questions.
+--  37 new MCQs and 0 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch13.sql and bank_ssc_hmath_ch13_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -28,6 +28,18 @@ iii. উৎপন্ন ঘনবস্তুটির ভূমির ক্ষ
 গোলকের আয়তন $= \frac{4}{3}π × 1^3 = \frac{4π}{3}$
 
 অনধিকৃত অংশ $= 2π - \frac{4π}{3} = \frac{2π}{3}$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G004$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1404, $q$mcq$q$, 
+  $q$$6$ সে.মি. ব্যাসবিশিষ্ট একটি ধাতব কঠিন গোলককে গলিয়ে $3$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। উৎপন্ন সিলিন্ডারটির উচ্চতা কত?$q$, 
+  $q$["$4$ সে.মি.", "$6$ সে.মি.", "$8$ সে.মি.", "$12$ সে.মি."]$q$::jsonb, 0, $q$গোলকের ব্যাসার্ধ $= \frac{6}{2} = 3$ সে.মি.
+
+গলালে আয়তন একই থাকে: $π × 3^2 × h = \frac{4}{3}π × 3^3$
+বা, $9h = 36$
+∴ $h = 4$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G005$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1405, $q$mcq$q$, 
+  $q$$6$ সে.মি. ব্যাসবিশিষ্ট একটি ধাতব কঠিন গোলককে গলিয়ে $3$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। সিলিন্ডারটির বক্রতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
+  $q$["$24π$", "$42π$", "$72π$", "$96π$"]$q$::jsonb, 0, $q$আয়তন সমান বলে $π × 3^2 × h = \frac{4}{3}π × 3^3$ ∴ $h = 4$ সে.মি.
+
+বক্রতলের ক্ষেত্রফল $= 2πrh = 2π × 3 × 4 = 24π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-G018$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1418, $q$mcq$q$, 
   $q$একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $8$ সে.মি., প্রস্থ $4$ সে.মি. ও উচ্চতা $3$ সে.মি. হলে এর কর্ণ কত সে.মি.?$q$, 
   $q$["$5\\sqrt{2}$", "$25$", "$25\\sqrt{2}$", "$\\sqrt{89}$"]$q$::jsonb, 3, $q$কর্ণ $= \sqrt{8^2 + 4^2 + 3^2} = \sqrt{64 + 16 + 9} = \sqrt{89}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়"]$q$::jsonb),
@@ -73,6 +85,11 @@ $\approx  78.54$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"
 উচ্চতা $OM = \sqrt{5^2 - 3^2} = 4$
 
 আয়তন $= \frac{1}{3}π × 3^2 × 4 = 12π$ ঘন একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G032$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1432, $q$mcq$q$, 
+  $q$$6$, $8$ ও $r$ সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি কঠিন কাঁচের বল গলিয়ে $9$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি কঠিন গোলকে পরিণত করা হলো। $r$ এর মান কত?$q$, 
+  $q$["$6$ সে.মি.", "$5$ সে.মি.", "$3$ সে.মি.", "$1$ সে.মি."]$q$::jsonb, 3, $q$আয়তন একই থাকে: $\frac{4}{3}π(6^3 + 8^3 + r^3) = \frac{4}{3}π × 9^3$
+বা, $r^3 = 729 - 216 - 512 = 1$
+∴ $r = 1$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}]$q$::jsonb, $q$["আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-G038$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1438, $q$mcq$q$, 
   $q$![BC ব্যাস ও A শীর্ষের কোণাকার তাঁবু](samples/hm/g13-tent.png)
 
@@ -135,6 +152,17 @@ $= \frac{2}{3}π × 25 × 12 = 200π \approx  628.32$ ঘন সে.মি.$q$, 
 চিত্রে $OA = 4$ সে.মি., $OC = 3$ সে.মি. এবং কোণকটি সিলিন্ডারের ভেতরে ঠিকভাবে এঁটে যায়। সিলিন্ডার ও কোণকের আয়তনের পার্থক্য কত (প্রায়)?$q$, 
   $q$["$75.40$ ঘন সে.মি.", "$100.53$ ঘন সে.মি.", "$134.04$ ঘন সে.মি.", "$301.59$ ঘন সে.মি."]$q$::jsonb, 0, $q$পার্থক্য $= πr^2h - \frac{1}{3}πr^2h = \frac{2}{3}πr^2h$
 $= \frac{2}{3}π × 3^2 × 4 = 24π \approx  75.40$ ঘন সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "All Boards", "y": 2018}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G055$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1455, $q$mcq$q$, 
+  $q$$6$ সে.মি. ব্যাসবিশিষ্ট একটি ধাতব গোলক গলিয়ে $2$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক নিরেট সিলিন্ডার তৈরি করা হলো। সিলিন্ডারটির উচ্চতা কত?$q$, 
+  $q$["$72$ সে.মি.", "$36$ সে.মি.", "$27$ সে.মি.", "$9$ সে.মি."]$q$::jsonb, 3, $q$গোলকের ব্যাসার্ধ $3$ সে.মি.
+$π × 2^2 × h = \frac{4}{3}π × 3^3$
+বা, $4h = 36$
+∴ $h = 9$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G056$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1456, $q$mcq$q$, 
+  $q$$6$ সে.মি. ব্যাসবিশিষ্ট একটি ধাতব গোলক গলিয়ে $2$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি সমবৃত্তভূমিক নিরেট সিলিন্ডার তৈরি করা হলো। সিলিন্ডারটির সম্পূর্ণ পৃষ্ঠতলের ক্ষেত্রফল কত বর্গ সে.মি.?$q$, 
+  $q$["$44π$", "$40π$", "$17π$", "$12π$"]$q$::jsonb, 0, $q$আয়তন সমান বলে $π × 2^2 × h = \frac{4}{3}π × 3^3$ ∴ $h = 9$ সে.মি.
+
+সম্পূর্ণ পৃষ্ঠতল $= 2πr(r + h) = 2π × 2 × (2 + 9) = 44π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-13-MCQ-G058$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cylinder and cone$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1458, $q$mcq$q$, 
   $q$$4$ সে.মি. ব্যাসার্ধবিশিষ্ট গোলক আকৃতির একটি বল একটি সিলিন্ডার আকৃতির বাক্সে ঠিকভাবে এঁটে যায়। সিলিন্ডারটির আয়তন কত ঘন সে.মি.?$q$, 
   $q$["$16π$", "$32π$", "$64π$", "$128π$"]$q$::jsonb, 3, $q$সিলিন্ডারের ব্যাসার্ধ $4$ সে.মি., উচ্চতা $2 × 4 = 8$ সে.মি.
@@ -179,7 +207,17 @@ $πr^2 = π × 3^2 = 9π$ বর্গমিটার$q$, $q$$q$, $q$[]$q$::json
 ($q$SSC-HM-13-MCQ-G075$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Cube and cuboid$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1475, $q$mcq$q$, 
   $q$$3$ সে.মি. ধারবিশিষ্ট তিনটি ঘনককে পাশাপাশি রেখে একটি আয়তাকার ঘনবস্তু পাওয়া গেল। আয়তাকার ঘনবস্তুটির কর্ণের দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["$2\\sqrt{11}$", "$3\\sqrt{2}$", "$3\\sqrt{10}$", "$3\\sqrt{11}$"]$q$::jsonb, 3, $q$ঘনবস্তুটির মাপ $9$, $3$ ও $3$ সে.মি.
-কর্ণ $= \sqrt{9^2 + 3^2 + 3^2} = \sqrt{99} = 3\sqrt{11}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb)
+কর্ণ $= \sqrt{9^2 + 3^2 + 3^2} = \sqrt{99} = 3\sqrt{11}$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G076$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1476, $q$mcq$q$, 
+  $q$$5$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি নিরেট ধাতব কঠিন গোলককে গলিয়ে $4$ সে.মি. ভূমির ব্যাসবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। গোলকটির পৃষ্ঠতলের ক্ষেত্রফল কত?$q$, 
+  $q$["$10π$ বর্গ সে.মি.", "$25π$ বর্গ সে.মি.", "$100π$ বর্গ সে.মি.", "$400π$ বর্গ সে.মি."]$q$::jsonb, 2, $q$পৃষ্ঠতল $= 4πr^2 = 4π × 5^2 = 100π$ বর্গ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-13-MCQ-G077$q$, 'SSC', 'Higher Math', 13, $q$ঘন জ্যামিতি$q$, $q$Melting one solid into another$q$, $q$["Guide book", "Board & school"]$q$::jsonb, 1477, $q$mcq$q$, 
+  $q$$5$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি নিরেট ধাতব কঠিন গোলককে গলিয়ে $4$ সে.মি. ভূমির ব্যাসবিশিষ্ট একটি সমবৃত্তভূমিক সিলিন্ডার তৈরি করা হলো। সিলিন্ডারটির উচ্চতা কত (প্রায়)?$q$, 
+  $q$["$41.67$ সে.মি.", "$23.44$ সে.মি.", "$10.42$ সে.মি.", "$5.86$ সে.মি."]$q$::jsonb, 0, $q$সিলিন্ডারের ব্যাসার্ধ $= \frac{4}{2} = 2$ সে.মি.
+
+$π × 2^2 × h = \frac{4}{3}π × 5^3$
+বা, $h = \frac{4 × 125}{3 × 4} = \frac{125}{3}$
+∴ $h \approx  41.67$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
