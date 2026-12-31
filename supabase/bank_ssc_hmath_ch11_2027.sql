@@ -251,7 +251,7 @@ $MN$ রেখার ঢাল $= \frac{a + 1}{2 - 1} = a + 1$
 সমরেখ বলে ঢাল দুইটি সমান:
 $a + 1 = 3$
 ∴ $a = 2$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-SQ-N010$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1910, $q$short$q$, 
+($q$SSC-HM-11-SQ-N010$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1910, $q$short$q$, 
   $q$$(-3, -6)$ ও $(a, 3a)$ বিন্দুগামী সরলরেখার ঢাল $1$ হলে, $a$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\frac{3a + 6}{a + 3} = 1$
 বা, $3a + 6 = a + 3$
@@ -330,7 +330,7 @@ $\tan θ = -1 = -\tan 45° = \tan(180° - 45°) = \tan 135°$
 ∴ $θ = 135°$
 
 ∴ $x$ অক্ষের ঋণাত্মক দিকের সাথে উৎপন্ন কোণ $= 180° - 135° = 45°$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["খুলনা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-11-SQ-N018$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1918, $q$short$q$, 
+($q$SSC-HM-11-SQ-N018$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1918, $q$short$q$, 
   $q$$A(1, -1)$, $B(2, 2)$ ও $C(4, t)$ বিন্দু তিনটি সমরেখ হলে, $t$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$AB$ রেখার ঢাল $= \frac{2 + 1}{2 - 1} = 3$
 $BC$ রেখার ঢাল $= \frac{t - 2}{4 - 2} = \frac{t - 2}{2}$
@@ -338,7 +338,7 @@ $BC$ রেখার ঢাল $= \frac{t - 2}{4 - 2} = \frac{t - 2}{2}$
 সমরেখ বলে, $\frac{t - 2}{2} = 3$
 বা, $t - 2 = 6$
 ∴ $t = 8$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-11-SQ-N019$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1919, $q$short$q$, 
+($q$SSC-HM-11-SQ-N019$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1919, $q$short$q$, 
   $q$$A(t, 2t)$, $B(3, 8)$ ও $C(2t, 6t)$ বিন্দু তিনটি একই সরলরেখার উপর অবস্থিত হলে, $t$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$AC$ রেখার ঢাল $= \frac{6t - 2t}{2t - t} = \frac{4t}{t} = 4$ (এখানে $t ≠ 0$)
 $AB$ রেখার ঢাল $= \frac{8 - 2t}{3 - t}$
@@ -477,7 +477,7 @@ $-4y + K = 0$
 বা, $K = 4K + 4$
 বা, $3K = -4$
 ∴ $K = -\frac{4}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নওগাঁ কৃষ্ণধন সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-11-SQ-N032$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1932, $q$short$q$, 
+($q$SSC-HM-11-SQ-N032$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1932, $q$short$q$, 
   $q$$(-2, 3)$ বিন্দুগামী এবং $\frac{1}{2}$ ঢালবিশিষ্ট সরলরেখার সমীকরণ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বিন্দু $(-2, 3)$ এবং ঢাল $m = \frac{1}{2}$
 
@@ -581,7 +581,7 @@ $PQ$ রেখার সমীকরণ:
 $y - 4 = -\frac{2}{3}x$
 বা, $3y - 12 = -2x$
 ∴ $2x + 3y - 12 = 0$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N001$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Intercepts of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-11-MCQ-N001$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Intercepts of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$$2x - 3y = 6$ সরলরেখাটি—
 
 i. $x$ অক্ষকে $(-3, 0)$ বিন্দুতে ছেদ করে
@@ -595,13 +595,13 @@ iii. মূলবিন্দুগামী
 
 $x = 0$ বসিয়ে $-3y = 6$, তাই $y = -2$; রেখাটি $y$ অক্ষকে $(0, -2)$ বিন্দুতে ছেদ করে। ii সঠিক।
 
-$(0, 0)$ বসালে বামপক্ষ $0 ≠ 6$, তাই রেখাটি মূলবিন্দুগামী নয়। iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N002$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+$(0, 0)$ বসালে বামপক্ষ $0 ≠ 6$, তাই রেখাটি মূলবিন্দুগামী নয়। iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N002$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$$P(2, 5)$, $Q(-1, 1)$ ও $R(2, 1)$ একই সমতলে অবস্থিত তিনটি বিন্দু।
 
 $PQ$ রেখাংশের দৈর্ঘ্য কত একক?$q$, 
-  $q$["$5\\sqrt{2}$", "$5$", "$3\\sqrt{2}$", "$3$"]$q$::jsonb, 1, $q$$PQ = \sqrt{(2 + 1)^2 + (5 - 1)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N003$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+  $q$["$5\\sqrt{2}$", "$5$", "$3\\sqrt{2}$", "$3$"]$q$::jsonb, 1, $q$$PQ = \sqrt{(2 + 1)^2 + (5 - 1)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2015}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা", "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N003$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$P(2, 5)$, $Q(-1, 1)$ ও $R(2, 1)$ একই সমতলে অবস্থিত তিনটি বিন্দু।
 
 $\triangle PQR$ এর অর্ধপরিসীমা কত একক?$q$, 
@@ -609,13 +609,13 @@ $\triangle PQR$ এর অর্ধপরিসীমা কত একক?$q$,
 $QR = \sqrt{(-1 - 2)^2 + (1 - 1)^2} = \sqrt{9 + 0} = \sqrt{9} = 3$ একক
 $PR = \sqrt{(2 - 2)^2 + (5 - 1)^2} = \sqrt{0 + 16} = \sqrt{16} = 4$ একক
 
-∴ অর্ধপরিসীমা $= \frac{5 + 3 + 4}{2} = 6$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N004$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+∴ অর্ধপরিসীমা $= \frac{5 + 3 + 4}{2} = 6$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর", "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N004$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$$P(6, 8)$, $Q(4, 0)$ ও $R(0, 0)$ শীর্ষবিশিষ্ট ত্রিভুজের ক্ষেত্রফল কত বর্গ একক?$q$, 
   $q$["$32$", "$16$", "$12$", "$24$"]$q$::jsonb, 1, $q$$Q$ ও $R$ বিন্দু $x$ অক্ষের উপর অবস্থিত, তাই ভূমি $QR = 4$ একক
 উচ্চতা $= P$ বিন্দুর কোটি $= 8$ একক
 
-∴ ক্ষেত্রফল $= \frac{1}{2} × 4 × 8 = 16$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ ক্ষেত্রফল $= \frac{1}{2} × 4 × 8 = 16$ বর্গ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-11-MCQ-N005$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Area and collinear points$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$P(2, -2)$, $Q(-4, 2)$ ও $R(5, t)$ বিন্দু তিনটি সমরেখ হলে, $t$ এর মান কত?$q$, 
   $q$["$-4$", "$-2$", "$2$", "$4$"]$q$::jsonb, 0, $q$$PQ$ রেখার ঢাল $= \frac{2 + 2}{-4 - 2} = -\frac{2}{3}$
@@ -624,18 +624,18 @@ $PR$ রেখার ঢাল $= \frac{t + 2}{5 - 2} = \frac{t + 2}{3}$
 সমরেখ বলে, $\frac{t + 2}{3} = -\frac{2}{3}$
 বা, $t + 2 = -2$
 ∴ $t = -4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N006$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+($q$SSC-HM-11-MCQ-N006$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-c6a0421b.png)
 
 চিত্রে $ABC$ একটি সমবাহু ত্রিভুজ হলে, $AB$ রেখার ঢাল কত?$q$, 
   $q$["$3\\sqrt{3}$", "$-\\sqrt{3}$", "$\\sqrt{3}$", "$\\frac{1}{\\sqrt{3}}$"]$q$::jsonb, 2, $q$সমবাহু ত্রিভুজে $AO$, $BC$ এর লম্ব সমদ্বিখণ্ডক, তাই $OB = OC = 3$ এবং $B(-3, 0)$
 
-∴ $AB$ রেখার ঢাল $= \frac{3\sqrt{3} - 0}{0 + 3} = \sqrt{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N007$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
+∴ $AB$ রেখার ঢাল $= \frac{3\sqrt{3} - 0}{0 + 3} = \sqrt{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N007$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$(2, 2)$ ও $(4, t)$ বিন্দুগামী সরলরেখার ঢাল $3$ হলে, $t$ এর মান কত?$q$, 
   $q$["$8$", "$\\frac{8}{3}$", "$-\\frac{8}{3}$", "$-8$"]$q$::jsonb, 0, $q$$\frac{t - 2}{4 - 2} = 3$
 বা, $t - 2 = 6$
-∴ $t = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ $t = 8$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-11-MCQ-N008$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$$x + y + 3 = 0$ সরলরেখাটির—
 
@@ -652,37 +652,37 @@ $x + y + 3 = 0$
 বা, $y = -x - 3$
 
 $y = mx + c$ এর সাথে তুলনা করে, ঢাল $m = -1$ এবং $y$ অক্ষের ছেদক $c = -3$। ii ও iii সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N009$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+($q$SSC-HM-11-MCQ-N009$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$$A(-1, 2)$ ও $B(3, -2)$ দুইটি বিন্দু।
 
 $A$ বিন্দু থেকে মূলবিন্দুর দূরত্ব কত একক?$q$, 
-  $q$["$\\sqrt{5}$", "$2$", "$\\sqrt{3}$", "$1$"]$q$::jsonb, 0, $q$$OA = \sqrt{(-1)^2 + 2^2} = \sqrt{5}$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N010$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+  $q$["$\\sqrt{5}$", "$2$", "$\\sqrt{3}$", "$1$"]$q$::jsonb, 0, $q$$OA = \sqrt{(-1)^2 + 2^2} = \sqrt{5}$ একক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N010$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$$A(-1, 2)$ ও $B(3, -2)$ দুইটি বিন্দু।
 
 $AB$ রেখার ঢাল কত?$q$, 
-  $q$["$1$", "$0$", "$-1$", "$-2$"]$q$::jsonb, 2, $q$$AB$ রেখার ঢাল $= \frac{-2 - 2}{3 + 1} = \frac{-4}{4} = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N011$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
+  $q$["$1$", "$0$", "$-1$", "$-2$"]$q$::jsonb, 2, $q$$AB$ রেখার ঢাল $= \frac{-2 - 2}{3 + 1} = \frac{-4}{4} = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N011$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$$5x - 3y = 9$ সরলরেখার ঢাল কত?$q$, 
   $q$["$-\\frac{5}{3}$", "$-\\frac{3}{5}$", "$\\frac{5}{3}$", "$\\frac{27}{5}$"]$q$::jsonb, 2, $q$$5x - 3y = 9$
 বা, $3y = 5x - 9$
 বা, $y = \frac{5}{3}x - 3$
 
-∴ ঢাল $m = \frac{5}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N012$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
+∴ ঢাল $m = \frac{5}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N012$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$$5x + 4y = 9$ সরলরেখার ঢাল কত?$q$, 
   $q$["$\\frac{9}{4}$", "$\\frac{5}{4}$", "$-\\frac{5}{4}$", "$-\\frac{9}{4}$"]$q$::jsonb, 2, $q$$5x + 4y = 9$
 বা, $4y = -5x + 9$
 বা, $y = -\frac{5}{4}x + \frac{9}{4}$
 
-∴ ঢাল $m = -\frac{5}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N013$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 913, $q$mcq$q$, 
+∴ ঢাল $m = -\frac{5}{4}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N013$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 913, $q$mcq$q$, 
   $q$$(3, 3)$ ও $(4, 4)$ বিন্দুগামী সরলরেখা $x$ অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে?$q$, 
   $q$["$45°$", "$48°$", "$60°$", "$135°$"]$q$::jsonb, 0, $q$রেখাটির ঢাল $= \frac{4 - 3}{4 - 3} = 1$
 
 $\tan θ = 1 = \tan 45°$
-∴ $θ = 45°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N014$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 914, $q$mcq$q$, 
+∴ $θ = 45°$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N014$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 914, $q$mcq$q$, 
   $q$$3x + y - 5 = 0$ ও $3y - x - 3 = 0$ রেখাদ্বয়ের ঢালের গুণফল কত?$q$, 
   $q$["$-3$", "$-1$", "$1$", "$3$"]$q$::jsonb, 1, $q$$3x + y - 5 = 0$
 বা, $y = -3x + 5$
@@ -694,14 +694,14 @@ $3y - x - 3 = 0$
 
 ∴ ঢাল $m_2 = \frac{1}{3}$
 
-∴ গুণফল $= -3 × \frac{1}{3} = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-11-MCQ-N015$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027"]$q$::jsonb, 915, $q$mcq$q$, 
+∴ গুণফল $= -3 × \frac{1}{3} = -1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-11-MCQ-N015$q$, 'SSC', 'Higher Math', 11, $q$স্থানাঙ্ক জ্যামিতি$q$, $q$Distance, slope and equation of a line$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 915, $q$mcq$q$, 
   $q$$(6, 7)$ ও $(3, 4)$ বিন্দুগামী সরলরেখার সমীকরণ কোনটি?$q$, 
   $q$["$y = x + 1$", "$y = x - 1$", "$2x = y + 1$", "$x + y + 1 = 0$"]$q$::jsonb, 0, $q$ঢাল $= \frac{7 - 4}{6 - 3} = 1$
 
 রেখাটির সমীকরণ:
 $y - 4 = 1(x - 3)$
-∴ $y = x + 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+∴ $y = x + 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
