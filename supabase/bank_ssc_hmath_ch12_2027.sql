@@ -182,7 +182,7 @@ $\triangle PQR$ এর $PL$, $QM$ ও $RN$ মধ্যমাত্রয় $G$
 
 চিত্রে $P$, $Q$ ও $R$ যথাক্রমে $NO$, $MO$ ও $MN$ এর মধ্যবিন্দু।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "$M$, $N$ ও $O$ এর অবস্থান ভেক্টর যথাক্রমে $\\underline{a}$, $\\underline{b}$ ও $\\underline{c}$ হলে, দেখাও যে, $\\overrightarrow{RQ} = \\frac{1}{2}(\\underline{c} - \\underline{b})$", "a": "![চিত্র](samples/hm/g-v892a6a7.png)\n\n$M, N, O$ এর অবস্থান ভেক্টর যথাক্রমে $\\underline{a}, \\underline{b}, \\underline{c}$ এবং $R, Q$ যথাক্রমে $MN$ ও $MO$ এর মধ্যবিন্দু।\n\n∴ $R$ এর অবস্থান ভেক্টর $\\frac{1}{2}(\\underline{a} + \\underline{b})$ এবং $Q$ এর অবস্থান ভেক্টর $\\frac{1}{2}(\\underline{a} + \\underline{c})$\n\n∴ $\\overrightarrow{RQ} = \\frac{1}{2}(\\underline{a} + \\underline{c}) - \\frac{1}{2}(\\underline{a} + \\underline{b})$\n$= \\frac{1}{2}(\\underline{c} - \\underline{b})$ **(দেখানো হলো)**", "marks": 2}, {"q": "ভেক্টরের সাহায্যে প্রমাণ কর যে, $\\overrightarrow{MP} + \\overrightarrow{NQ} + \\overrightarrow{OR} = \\underline{0}$", "a": "![চিত্র](samples/hm/g-vf162331.png)\n\n$\\triangle MNO$ এর $NO, OM$ ও $MN$ বাহুর মধ্যবিন্দু যথাক্রমে $P, Q$ ও $R$।\n\n**প্রমাণ:** ভেক্টর যোগের ত্রিভুজ বিধি অনুসারে,\n$\\triangle MNP$ এ, $\\overrightarrow{MP} = \\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MN} + \\frac{1}{2}\\overrightarrow{NO}$ … (১)\n$\\triangle NOQ$ এ, $\\overrightarrow{NQ} = \\overrightarrow{NO} + \\overrightarrow{OQ} = \\overrightarrow{NO} + \\frac{1}{2}\\overrightarrow{OM}$ … (২)\n$\\triangle OMR$ এ, $\\overrightarrow{OR} = \\overrightarrow{OM} + \\overrightarrow{MR} = \\overrightarrow{OM} + \\frac{1}{2}\\overrightarrow{MN}$ … (৩)\n\n(১), (২) ও (৩) যোগ করে,\n$\\overrightarrow{MP} + \\overrightarrow{NQ} + \\overrightarrow{OR}$\n$= (\\overrightarrow{MN} + \\overrightarrow{NO} + \\overrightarrow{OM}) + \\frac{1}{2}(\\overrightarrow{MN} + \\overrightarrow{NO} + \\overrightarrow{OM})$\n$= \\frac{3}{2}(\\overrightarrow{MN} + \\overrightarrow{NO} + \\overrightarrow{OM})$\n\nকিন্তু $\\overrightarrow{MN} + \\overrightarrow{NO} + \\overrightarrow{OM} = \\overrightarrow{MO} + \\overrightarrow{OM} = \\underline{0}$\n\n∴ $\\overrightarrow{MP} + \\overrightarrow{NQ} + \\overrightarrow{OR} = \\underline{0}$ **(প্রমাণিত)**", "marks": 4}, {"q": "$MN$, $MO$ ও $NO$ এর সমীকরণ যথাক্রমে $y = x + 7$, $y = -x + 5$ ও $y = 3$ হলে, সমীকরণ তিনটি দ্বারা গঠিত ত্রিভুজের ক্ষেত্রফল নির্ণয় কর।", "a": "![চিত্র](samples/hm/g-c7566373.png)\n\n$y = x + 7$ … (১)\n$y = 3$ … (২)\n$y = -x + 5$ … (৩)\n\n(১) ও (২) এর ছেদবিন্দু:\n(২) থেকে $y = 3$\n\n(১) এ বসিয়ে,\n$x - 3 + 7 = 0$\n∴ $x = -4$\n\n∴ $N(-4, 3)$\n\n(২) ও (৩) এর ছেদবিন্দু:\n(২) থেকে $y = 3$\n\n(৩) এ বসিয়ে,\n$x + 3 - 5 = 0$\n∴ $x = 2$\n\n∴ $O(2, 3)$\n\n(১) ও (৩) এর ছেদবিন্দু:\n(১) থেকে $y = x + 7$\n\n(৩) এ বসিয়ে,\n$x + (x + 7) - 5 = 0$\nবা, $2x = -2$\n∴ $x = -1$\n\n$y = -1 + 7 = 6$\n\n∴ $M(-1, 6)$\n\nবিন্দুগুলো ঘড়ির কাঁটার বিপরীত দিকে $N$, $O$ ও $M$ ক্রমে নিয়ে,\n$\\triangle NOM$ এর ক্ষেত্রফল\n$= \\frac{1}{2} \\begin{vmatrix} -4 & 2 & -1 & -4 \\\\ 3 & 3 & 6 & 3 \\end{vmatrix}$\n$= \\frac{1}{2}\\{(-12 + 12 - 3) - (6 - 3 - 24)\\}$\n$= \\frac{1}{2}(-3 + 21) = 9$ বর্গ একক", "marks": 4}]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
-($q$SSC-HM-12-SQ-N001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1901, $q$short$q$, 
+($q$SSC-HM-12-SQ-N001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1901, $q$short$q$, 
   $q$$\underline{u}$ ও $\underline{v}$ ভেক্টর দুইটি পরস্পর বিপরীত হওয়ার শর্তগুলো লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\underline{v} = -\underline{u}$ হলে ভেক্টর দুইটি পরস্পর বিপরীত। এর শর্ত তিনটি:
 
@@ -191,7 +191,7 @@ $\triangle PQR$ এর $PL$, $QM$ ও $RN$ মধ্যমাত্রয় $G$
 (ii) ধারক রেখা একই অথবা সমান্তরাল।
 
 (iii) দিক পরস্পর বিপরীত।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গবর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-N002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1902, $q$short$q$, 
+($q$SSC-HM-12-SQ-N002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1902, $q$short$q$, 
   $q$$PQRS$ সামান্তরিকের কর্ণ $PR$ ও $QS$। $\overrightarrow{PQ}$ কে $\overrightarrow{PR}$ ও $\overrightarrow{QS}$ এর মাধ্যমে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-va32a82a.png)
 
@@ -239,7 +239,7 @@ $\triangle ABD$ এ, $\overrightarrow{AB} + \overrightarrow{BD} = \overrightarro
 
 (১) থেকে (২) বিয়োগ করে, $2\overrightarrow{AB} = \overrightarrow{AC} - \overrightarrow{BD}$
 ∴ $\overrightarrow{AB} = \frac{1}{2}(\overrightarrow{AC} - \overrightarrow{BD})$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর"]$q$::jsonb),
-($q$SSC-HM-12-SQ-N005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1905, $q$short$q$, 
+($q$SSC-HM-12-SQ-N005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1905, $q$short$q$, 
   $q$চিত্রসহ ভেক্টর যোগের ত্রিভুজ বিধি বর্ণনা কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v3f17f92.png)
 
@@ -275,11 +275,11 @@ $= 4\underline{p} - 14\underline{q}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb,
 (i) $m > 0$ হলে ভেক্টর দুইটির দিক একই, অর্থাৎ এরা সদৃশ সমান্তরাল।
 
 (ii) $m < 0$ হলে ভেক্টর দুইটির দিক বিপরীত, অর্থাৎ এরা বিসদৃশ সমান্তরাল।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-N001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$‘একটি বস্তু উত্তর দিকে $5$ মিটার যায়’—এ তথ্যে কোন ধরনের রাশি প্রকাশ পায়?$q$, 
   $q$["স্কেলার", "ভৌত", "মৌলিক", "ভেক্টর"]$q$::jsonb, 3, $q$এখানে মান ($5$ মিটার) ও দিক (উত্তর) দুইটিই উল্লেখ আছে। যে রাশি প্রকাশ করতে মান ও দিক উভয়ই লাগে, তা ভেক্টর রাশি।
 
-∴ রাশিটি একটি ভেক্টর (সরণ)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ রাশিটি একটি ভেক্টর (সরণ)।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-N002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$$\underline{r}$ একটি অশূন্য ভেক্টর হলে, $\underline{r}$ এর দিক বরাবর একক ভেক্টর কোনটি?$q$, 
   $q$["$\\lvert \\underline{r} \\rvert $", "$\\lvert \\underline{r} \\rvert \\underline{r}$", "$\\frac{\\lvert \\underline{r} \\rvert }{\\underline{r}}$", "$\\frac{\\underline{r}}{\\lvert \\underline{r} \\rvert }$"]$q$::jsonb, 3, $q$কোনো ভেক্টরকে তার মান দ্বারা ভাগ করলে মান $1$ হয়, কিন্তু দিক একই থাকে।
@@ -312,14 +312,14 @@ i. $MN = \frac{1}{2}QR$; সঠিক।
 ii. $MN \parallel QR$ এবং $MN ≠ QR$, তাই $MQRN$ একটি ট্রাপিজিয়াম; সঠিক।
 
 iii. $2MN = QR$; $QR - PQ$ নয়, তাই সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-N005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$কোন ভেক্টরের নির্দিষ্ট কোনো দিক ও ধারক রেখা নেই?$q$, 
-  $q$["একক ভেক্টর", "শূন্য ভেক্টর", "সমান ভেক্টর", "অবস্থান ভেক্টর"]$q$::jsonb, 1, $q$শূন্য ভেক্টরের আদিবিন্দু ও প্রান্তবিন্দু একই, তাই এর মান $0$। একটিমাত্র বিন্দু দিয়ে নির্দিষ্ট কোনো দিক বা ধারক রেখা ঠিক করা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N006$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+  $q$["একক ভেক্টর", "শূন্য ভেক্টর", "সমান ভেক্টর", "অবস্থান ভেক্টর"]$q$::jsonb, 1, $q$শূন্য ভেক্টরের আদিবিন্দু ও প্রান্তবিন্দু একই, তাই এর মান $0$। একটিমাত্র বিন্দু দিয়ে নির্দিষ্ট কোনো দিক বা ধারক রেখা ঠিক করা যায় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-12-MCQ-N006$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$$\underline{u}$ একটি অশূন্য ভেক্টর ও $m$ একটি স্কেলার। কোন শর্তে $m\underline{u}$ এবং $\underline{u}$ এর দিক একই হয়?$q$, 
   $q$["$m < 0$", "$m > 0$", "$m = 0$", "$m ≠ 0$"]$q$::jsonb, 1, $q$$m > 0$ হলে $m\underline{u}$ এর দিক $\underline{u}$ এর দিকেই থাকে।
 
-$m < 0$ হলে দিক বিপরীত হয় এবং $m = 0$ হলে $m\underline{u}$ শূন্য ভেক্টর হয়, যার নির্দিষ্ট দিক নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+$m < 0$ হলে দিক বিপরীত হয় এবং $m = 0$ হলে $m\underline{u}$ শূন্য ভেক্টর হয়, যার নির্দিষ্ট দিক নেই।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-N007$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$\underline{m}$ ও $\underline{n}$ অসমান্তরাল হলে, $-5\underline{m} + 6\underline{n}$ এর সমান্তরাল ভেক্টর কোনটি?$q$, 
   $q$["$5\\underline{m} - 6\\underline{n}$", "$-5\\underline{m} - 6\\underline{n}$", "$5\\underline{m} + 6\\underline{n}$", "$5\\underline{n} - 6\\underline{m}$"]$q$::jsonb, 0, $q$একটি ভেক্টর অপরটির স্কেলার গুণিতক হলে ভেক্টর দুইটি সমান্তরাল।
@@ -327,19 +327,19 @@ $m < 0$ হলে দিক বিপরীত হয় এবং $m = 0$ হ�
 $-5\underline{m} + 6\underline{n} = -1 × (5\underline{m} - 6\underline{n})$
 
 ∴ $-5\underline{m} + 6\underline{n}$ এর সমান্তরাল ভেক্টর $5\underline{m} - 6\underline{n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N008$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 908, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-N008$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 908, $q$mcq$q$, 
   $q$$p$ একটি স্কেলার এবং $\underline{m}$ ও $\underline{n}$ দুইটি ভেক্টর হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$p(\\underline{m} + \\underline{n}) = \\underline{m} + p\\underline{n}$", "$p(\\underline{m} + \\underline{n}) = p\\underline{m} + p\\underline{n}$", "$p(\\underline{m} + \\underline{n}) = p\\underline{m} + \\underline{n}$", "$p(\\underline{m} + \\underline{n}) = p\\underline{m}\\underline{n}$"]$q$::jsonb, 1, $q$ভেক্টরের স্কেলার গুণিতকের বণ্টন সূত্র অনুসারে, দুই ভেক্টরের যোগফলকে স্কেলার দ্বারা গুণ করলে প্রতিটি ভেক্টরই ঐ স্কেলার দ্বারা গুণ হয়।
 
-∴ $p(\underline{m} + \underline{n}) = p\underline{m} + p\underline{n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N009$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+∴ $p(\underline{m} + \underline{n}) = p\underline{m} + p\underline{n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-12-MCQ-N009$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-v2a139bf.png)
 
 চিত্রে $P$ ও $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{p}$ ও $\underline{q}$ হলে, $\overrightarrow{QP} =$ কত?$q$, 
   $q$["$\\underline{p} - \\underline{q}$", "$\\underline{q} - \\underline{p}$", "$\\underline{p} + \\underline{q}$", "$-\\underline{q} - \\underline{p}$"]$q$::jsonb, 0, $q$$\triangle OQP$ এ, $\overrightarrow{OQ} + \overrightarrow{QP} = \overrightarrow{OP}$
 বা, $\overrightarrow{QP} = \overrightarrow{OP} - \overrightarrow{OQ}$
-∴ $\overrightarrow{QP} = \underline{p} - \underline{q}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-N010$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
+∴ $\overrightarrow{QP} = \underline{p} - \underline{q}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-12-MCQ-N010$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$$\overrightarrow{BB}$ ভেক্টরটি একটি—
 
 i. বিন্দু ভেক্টর

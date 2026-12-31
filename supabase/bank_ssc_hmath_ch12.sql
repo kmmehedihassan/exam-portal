@@ -23,11 +23,11 @@ iii. $\overrightarrow{QR} = 2\overrightarrow{ED}$
 ii. ত্রিভুজের তিন বাহু একই ক্রমে ঘুরে আসলে যোগফল শূন্য ভেক্টর। সঠিক।
 
 iii. মধ্যবিন্দুর সংযোজক রেখাংশ তৃতীয় বাহুর অর্ধেক ও সমান্তরাল, তাই $\overrightarrow{QR} = 2\overrightarrow{DE}$। $\overrightarrow{ED}$ এর দিক উল্টো। ভুল।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/dha9.png$q$, $q$[{"b": "Dhaka", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 2, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 2, $q$mcq$q$, 
   $q$$P$ এবং $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $(\underline{a} - \underline{b})$ এবং $(\underline{a} + \underline{b})$ হলে $\overrightarrow{PQ} =$ কত?$q$, 
   $q$["$2\\underline{a}$", "$\\underline{a} - \\underline{b}$", "$\\underline{a} + \\underline{b}$", "$2\\underline{b}$"]$q$::jsonb, 3, $q$$\overrightarrow{PQ} = Q$ এর অবস্থান ভেক্টর $-\ P$ এর অবস্থান ভেক্টর
 $= (\underline{a} + \underline{b}) - (\underline{a} - \underline{b})$
-$= 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+$= 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2025}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T003$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Board papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 3, $q$mcq$q$, 
   $q$$\overrightarrow{AB} + \overrightarrow{BA} =$ কত?$q$, 
   $q$["$2\\overrightarrow{AB}$", "$2\\overrightarrow{BA}$", "$\\underline{0}$", "$2$"]$q$::jsonb, 2, $q$$\overrightarrow{BA} = -\overrightarrow{AB}$
@@ -35,11 +35,11 @@ $= 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y":
 $\overrightarrow{AB} + \overrightarrow{BA} = \overrightarrow{AB} - \overrightarrow{AB} = \underline{0}$
 
 $A$ থেকে $B$ গিয়ে আবার $A$ তে ফিরলে মোট সরণ শূন্য।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T004$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Board papers 2025", "Board & school"]$q$::jsonb, 4, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T004$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Board papers 2025", "Board & school", "Guide book"]$q$::jsonb, 4, $q$mcq$q$, 
   $q$$P$ বিন্দুর অবস্থান ভেক্টর $2\underline{a} + 3\underline{b}$ এবং $Q$ বিন্দুর অবস্থান ভেক্টর $3\underline{a} - 5\underline{b}$ হলে $\overrightarrow{PQ} =$ কত?$q$, 
   $q$["$\\underline{a} - 8\\underline{b}$", "$8\\underline{b} - \\underline{a}$", "$\\underline{a} + 8\\underline{b}$", "$\\underline{a} + \\underline{b}$"]$q$::jsonb, 0, $q$$\overrightarrow{PQ} = (3\underline{a} - 5\underline{b}) - (2\underline{a} + 3\underline{b})$
-$= \underline{a} - 8\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 5, $q$mcq$q$, 
+$= \underline{a} - 8\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2025}]$q$::jsonb, $q$["রাজশাহী কলেজিয়েট স্কুল, রাজশাহী"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T005$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 5, $q$mcq$q$, 
   $q$$AB$ সরলরেখাকে $C$ বিন্দুটি $2 : 3$ অনুপাতে অন্তর্বিভক্ত করে। মূল বিন্দুর সাপেক্ষে $A$, $B$ ও $C$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$, $\underline{b}$ ও $\underline{c}$ হলে $\underline{c} =$ কত?$q$, 
   $q$["$\\frac{2\\underline{a} + 3\\underline{b}}{6}$", "$\\frac{2\\underline{a} + 3\\underline{b}}{5}$", "$\\frac{3\\underline{a} + 2\\underline{b}}{6}$", "$\\frac{3\\underline{a} + 2\\underline{b}}{5}$"]$q$::jsonb, 3, $q$$m : n$ অনুপাতে অন্তর্বিভক্ত হলে $\underline{c} = \frac{m\underline{b} + n\underline{a}}{m + n}$
 
@@ -51,7 +51,7 @@ $C$ বিন্দু $A$ এর কাছে, তাই $\underline{a}$ এর
   $q$["$\\frac{6\\underline{b} + 11\\underline{a}}{17}$", "$\\frac{11\\underline{b} + 6\\underline{a}}{17}$", "$\\frac{6\\underline{b} - 11\\underline{a}}{17}$", "$\\frac{11\\underline{b} - 6\\underline{a}}{17}$"]$q$::jsonb, 0, $q$$\underline{c} = \frac{m\underline{b} + n\underline{a}}{m + n}$, এখানে $m = 6$, $n = 11$
 
 $\underline{c} = \frac{6\underline{b} + 11\underline{a}}{17}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T007$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 7, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T007$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Board papers 2025", "Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 7, $q$mcq$q$, 
   $q$যদি $\underline{m}$ এর বিপরীত ভেক্টর $\underline{n}$ হয় তবে
 
 i. $|\underline{m}| = |\underline{n}|$
@@ -104,49 +104,49 @@ $= -3\underline{a} + \underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b":
 ($q$SSC-HM-12-CQ-T002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs and position vectors$q$, $q$["Board papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 2002, $q$cq$q$, 
   $q$চিত্রে $D, E, P, Q, R, S$ যথাক্রমে $AB, AC, DE, BD, BC$ এবং $CE$ বাহুর মধ্যবিন্দু।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$q$, $q$[{"q": "6 সে.মি. ব্যাসবিশিষ্ট একটি গোলকের পৃষ্ঠতলের ক্ষেত্রফল নির্ণয় কর।", "a": "$r = 3$ সে.মি.\n\nপৃষ্ঠতল $= 4πr^2 = 36π = 113.10$ বর্গ সে.মি. (প্রায়)", "marks": 2}, {"q": "ভেক্টর পদ্ধতিতে প্রমাণ কর যে, $PQRS$ একটি সামান্তরিক।", "a": "$B$ ও $E$ যোগ করি। $DBCE$ চতুর্ভুজের $DE, DB, BC, CE$ বাহুর মধ্যবিন্দু যথাক্রমে $P, Q, R, S$।\n\n$\\overrightarrow{QP} = \\overrightarrow{QD} + \\overrightarrow{DP} = \\frac{1}{2}\\overrightarrow{BD} + \\frac{1}{2}\\overrightarrow{DE} = \\frac{1}{2}\\overrightarrow{BE}$\n\n$\\overrightarrow{RS} = \\overrightarrow{RC} + \\overrightarrow{CS} = \\frac{1}{2}\\overrightarrow{BC} + \\frac{1}{2}\\overrightarrow{CE} = \\frac{1}{2}\\overrightarrow{BE}$\n\n∴ $\\overrightarrow{QP} = \\overrightarrow{RS}$\n\nঅর্থাৎ $QP$ ও $RS$ সমান এবং সমান্তরাল।\n\n∴ $PQRS$ একটি সামান্তরিক **(প্রমাণিত)**", "marks": 4}, {"q": "প্রমাণ কর যে, $\\overrightarrow{AR} + \\overrightarrow{BE} + \\overrightarrow{CD} = \\underline{0}$।", "a": "$R$, $E$, $D$ যথাক্রমে $BC$, $CA$, $AB$ এর মধ্যবিন্দু।\n\n$\\overrightarrow{AR} = \\overrightarrow{AB} + \\frac{1}{2}\\overrightarrow{BC}$\n$\\overrightarrow{BE} = \\overrightarrow{BC} + \\frac{1}{2}\\overrightarrow{CA}$\n$\\overrightarrow{CD} = \\overrightarrow{CA} + \\frac{1}{2}\\overrightarrow{AB}$\n\nযোগ করে,\n$\\overrightarrow{AR} + \\overrightarrow{BE} + \\overrightarrow{CD} = \\frac{3}{2}(\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CA})$\n$= \\frac{3}{2} × \\underline{0}$\n$= \\underline{0}$ **(প্রমাণিত)**", "marks": 4}]$q$::jsonb, $q$samples/hm/cq-bar5.png$q$, $q$[{"b": "Barishal", "y": 2025}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T014$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 14, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T014$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 14, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{AB} = 2\underline{a}$ ও $\overrightarrow{BC} = \underline{b}$ হলে, $\overrightarrow{AC} =$ কত?$q$, 
   $q$["$2\\underline{a} + \\underline{b}$", "$2\\underline{a} - \\underline{b}$", "$\\underline{b} - 2\\underline{a}$", "$-\\underline{b} - 2\\underline{a}$"]$q$::jsonb, 0, $q$ভেক্টর যোগের বিধি অনুসারে, $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC}$
 $= 2\underline{a} + \underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v6db3e1e.png$q$, $q$[{"b": "Dhaka", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T015$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 15, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T015$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 15, $q$mcq$q$, 
   $q$$4\underline{a} + 7\underline{b} + 5\underline{c} = 4\underline{a} + 5\underline{c} + 7\underline{b}$ সমীকরণটি ভেক্টর যোগের কোন বিধি মেনে চলে?$q$, 
   $q$["সংযোগ বিধি", "বর্জন বিধি", "বিনিময় বিধি", "বিপরীতকরণ বিধি"]$q$::jsonb, 2, $q$দুই পক্ষে কেবল $7\underline{b}$ ও $5\underline{c}$ এর স্থান বদল হয়েছে: $7\underline{b} + 5\underline{c} = 5\underline{c} + 7\underline{b}$
 
-ক্রম বদলালেও যোগফল একই থাকা ভেক্টর যোগের **বিনিময় বিধি**।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T016$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 16, $q$mcq$q$, 
+ক্রম বদলালেও যোগফল একই থাকা ভেক্টর যোগের **বিনিময় বিধি**।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "রংপুর জিলা স্কুল, রংপুর"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T016$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 16, $q$mcq$q$, 
   $q$নিচের কোন ভেক্টরটি $3\underline{a} - 2\underline{b}$ এর সমান্তরাল?$q$, 
   $q$["$2\\underline{a} + 3\\underline{b}$", "$-3\\underline{a} + 2\\underline{b}$", "$2\\underline{a} - 3\\underline{b}$", "$\\underline{a} + 3\\underline{b}$"]$q$::jsonb, 1, $q$একটি ভেক্টর অপরটির স্কেলার গুণিতক হলে ভেক্টর দুইটি সমান্তরাল।
 
 $-3\underline{a} + 2\underline{b} = -(3\underline{a} - 2\underline{b})$, অর্থাৎ এটি $3\underline{a} - 2\underline{b}$ এর $-1$ গুণ। অন্য কোনোটিই এর স্কেলার গুণিতক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T017$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 17, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T017$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 17, $q$mcq$q$, 
   $q$$5\underline{p} - 3\underline{q}$ এর বিপরীত ভেক্টর কোনটি?$q$, 
   $q$["$\\frac{1}{5\\underline{p} - 3\\underline{q}}$", "$\\frac{1}{3\\underline{q} - 5\\underline{p}}$", "$3\\underline{q} - 5\\underline{p}$", "$5\\underline{q} - 3\\underline{p}$"]$q$::jsonb, 2, $q$কোনো ভেক্টরের বিপরীত ভেক্টর তার $-1$ গুণ।
 
 $-(5\underline{p} - 3\underline{q}) = -5\underline{p} + 3\underline{q}$
 $= 3\underline{q} - 5\underline{p}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2020}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T018$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 18, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T018$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 18, $q$mcq$q$, 
   $q$$\triangle ABC$ এর ক্ষেত্রে নিচের কোনটি সঠিক?$q$, 
   $q$["$\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{BC} = \\underline{0}$", "$\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CA} = \\underline{0}$", "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$"]$q$::jsonb, 1, $q$ত্রিভুজের তিন বাহু একই ক্রমে নিলে ভেক্টর তিনটির যোগফল শূন্য।
 
 $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \overrightarrow{AC} + \overrightarrow{CA} = \underline{0}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2024}, {"b": "Chattogram", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T019$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 19, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T019$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 19, $q$mcq$q$, 
   $q$$\underline{u}$ একটি শূন্য ভেক্টর হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$\\underline{u} · 0 = 1$", "$\\underline{u} = 1$", "$\\lvert \\underline{u} \\rvert  = 0$", "ভেক্টরটির দিক নির্দিষ্ট করা যায়"]$q$::jsonb, 2, $q$শূন্য ভেক্টরের মান শূন্য, তাই $\lvert \underline{u} \rvert  = 0$
 
 এর আদিবিন্দু ও প্রান্তবিন্দু একই বলে কোনো নির্দিষ্ট দিক নেই। $\underline{u}$ একটি ভেক্টর, তাই এটি $1$ সংখ্যাটির সমান হতে পারে না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T020$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 20, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T020$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 20, $q$mcq$q$, 
   $q$চিত্রে $EFGH$ একটি সামান্তরিক হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$\\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{GE}$", "$\\overrightarrow{HG} - \\overrightarrow{HE} = \\overrightarrow{GE}$", "$\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GH} + \\overrightarrow{EH} = \\underline{0}$", "$\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GH} + \\overrightarrow{HE} = \\underline{0}$"]$q$::jsonb, 3, $q$চতুর্ভুজের বাহুগুলো একই ক্রমে ঘুরে $E$ থেকে আবার $E$ তে ফিরে আসলে যোগফল শূন্য ভেক্টর হয়।
 
 $\overrightarrow{EF} + \overrightarrow{FG} + \overrightarrow{GH} + \overrightarrow{HE} = \overrightarrow{EG} + \overrightarrow{GH} + \overrightarrow{HE}$
 $= \overrightarrow{EH} + \overrightarrow{HE} = \underline{0}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v497300f.png$q$, $q$[{"b": "Sylhet", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T021$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 21, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T021$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 21, $q$mcq$q$, 
   $q$$\triangle PQR$ এ ভেক্টর বিয়োগের ত্রিভুজ বিধি অনুসারে নিচের কোনটি সঠিক?$q$, 
   $q$["$\\overrightarrow{RQ} = \\overrightarrow{RP} - \\overrightarrow{PQ}$", "$\\overrightarrow{PQ} = \\overrightarrow{RQ} - \\overrightarrow{RP}$", "$\\overrightarrow{PQ} = \\overrightarrow{QR} - \\overrightarrow{PR}$", "$\\overrightarrow{RQ} = \\overrightarrow{QP} - \\overrightarrow{RP}$"]$q$::jsonb, 1, $q$$R$ বিন্দু থেকে অঙ্কিত দুইটি ভেক্টর $\overrightarrow{RP}$ ও $\overrightarrow{RQ}$
 
 $\triangle PQR$ এ, $\overrightarrow{RP} + \overrightarrow{PQ} = \overrightarrow{RQ}$
 ∴ $\overrightarrow{PQ} = \overrightarrow{RQ} - \overrightarrow{RP}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T022$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 22, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T022$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 22, $q$mcq$q$, 
   $q$$\triangle ABC$ এর $AB$ ও $AC$ বাহুর মধ্যবিন্দু যথাক্রমে $D$ ও $E$ হলে, $\overrightarrow{AD} + \overrightarrow{DE} =$ কত?$q$, 
   $q$["$\\frac{1}{2}\\overrightarrow{BC}$", "$\\frac{1}{2}\\overrightarrow{AC}$", "$\\frac{1}{2}\\overrightarrow{AB}$", "$\\frac{1}{2}\\overrightarrow{BE}$"]$q$::jsonb, 1, $q$$\triangle ADE$ এ, $\overrightarrow{AD} + \overrightarrow{DE} = \overrightarrow{AE}$
 
@@ -156,51 +156,51 @@ $E$, $AC$ এর মধ্যবিন্দু, তাই $\overrightarrow{AE} 
   $q$["পরস্পর লম্ব", "পরস্পর সমান", "সমান্তরাল ও একই দিকবর্তী", "সমান্তরাল ও বিপরীতমুখী"]$q$::jsonb, 3, $q$$\underline{a} + 2\underline{b} = \underline{0}$ থেকে $\underline{a} = -2\underline{b}$
 
 $\underline{a}$, $\underline{b}$ এর স্কেলার গুণিতক, তাই ভেক্টর দুইটি সমান্তরাল; গুণকটি ঋণাত্মক বলে দিক বিপরীত।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T024$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 24, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T024$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 24, $q$mcq$q$, 
   $q$$\lvert \overrightarrow{AB} \rvert  = x$ হলে, $\lvert 3\overrightarrow{AB} + 2\overrightarrow{BA} \rvert  + 2$ এর মান কত?$q$, 
   $q$["$x$", "$5x$", "$x + 2$", "$5x + 2$"]$q$::jsonb, 2, $q$$3\overrightarrow{AB} + 2\overrightarrow{BA} = 3\overrightarrow{AB} - 2\overrightarrow{AB} = \overrightarrow{AB}$
 
 ∴ $\lvert 3\overrightarrow{AB} + 2\overrightarrow{BA} \rvert  + 2 = \lvert \overrightarrow{AB} \rvert  + 2 = x + 2$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2020}]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T025$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 25, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T025$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 25, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{AB} = \underline{u}$ ও $\overrightarrow{AC} = \underline{v}$ হলে, $\overrightarrow{CB} =$ কত?$q$, 
   $q$["$\\underline{u} + \\underline{v}$", "$-\\underline{u} - \\underline{v}$", "$\\underline{v} - \\underline{u}$", "$\\underline{u} - \\underline{v}$"]$q$::jsonb, 3, $q$$\triangle ABC$ এ, $\overrightarrow{AC} + \overrightarrow{CB} = \overrightarrow{AB}$
 ∴ $\overrightarrow{CB} = \overrightarrow{AB} - \overrightarrow{AC}$
 
 $= \underline{u} - \underline{v}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-vf909070.png$q$, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T026$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 26, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T026$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 26, $q$mcq$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $P$ ও $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$ হলে, $\overrightarrow{PQ} =$ কত?$q$, 
   $q$["$\\underline{b} - \\underline{a}$", "$\\underline{a} + \\underline{b}$", "$\\underline{a} - \\underline{b}$", "$-\\underline{a} - \\underline{b}$"]$q$::jsonb, 0, $q$$\overrightarrow{PQ} =$ ($Q$ এর অবস্থান ভেক্টর) $-$ ($P$ এর অবস্থান ভেক্টর)
-$= \underline{b} - \underline{a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Cumilla", "y": 2016}, {"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
+$= \underline{b} - \underline{a}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2017}, {"b": "Sylhet", "y": 2017}, {"b": "Cumilla", "y": 2016}, {"b": "Dinajpur", "y": 2016}, {"b": "Sylhet", "y": 2016}]$q$::jsonb, $q$["সফিউদ্দিন সরকার একাডেমী এন্ড কলেজ, গাজীপুর", "বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T027$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 27, $q$mcq$q$, 
   $q$$\lvert \overrightarrow{AB} \rvert  = \frac{x}{2} - 1$ হলে, $\lvert 3\overrightarrow{AB} + \overrightarrow{BA} \rvert  + 2$ এর মান কত?$q$, 
   $q$["$x$", "$5x$", "$x + 2$", "$5x + 2$"]$q$::jsonb, 0, $q$$3\overrightarrow{AB} + \overrightarrow{BA} = 3\overrightarrow{AB} - \overrightarrow{AB} = 2\overrightarrow{AB}$
 
 ∴ $\lvert 3\overrightarrow{AB} + \overrightarrow{BA} \rvert  + 2 = 2\lvert \overrightarrow{AB} \rvert  + 2$
 $= 2\left(\frac{x}{2} - 1\right) + 2 = x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T028$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 28, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T028$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 28, $q$mcq$q$, 
   $q$$P$ ও $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $5\underline{a} - 3\underline{b}$ ও $2\underline{a} - \underline{b}$ হলে, $\overrightarrow{PQ} =$ কত?$q$, 
   $q$["$-3\\underline{a} + 2\\underline{b}$", "$3\\underline{a} - 2\\underline{b}$", "$7\\underline{a} - 4\\underline{b}$", "$7\\underline{a} + 4\\underline{b}$"]$q$::jsonb, 0, $q$$\overrightarrow{PQ} =$ ($Q$ এর অবস্থান ভেক্টর) $-$ ($P$ এর অবস্থান ভেক্টর)
 $= (2\underline{a} - \underline{b}) - (5\underline{a} - 3\underline{b})$
-$= -3\underline{a} + 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T029$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 29, $q$mcq$q$, 
+$= -3\underline{a} + 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2024}]$q$::jsonb, $q$["ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T029$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 29, $q$mcq$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $9\underline{a} - 4\underline{b}$ ও $4\underline{a} - 2\underline{b}$ হলে, $\overrightarrow{AB} =$ কত?$q$, 
   $q$["$2\\underline{b} - 5\\underline{a}$", "$5\\underline{a} - 2\\underline{b}$", "$10\\underline{a} - 5\\underline{b}$", "$10\\underline{b} - 5\\underline{a}$"]$q$::jsonb, 0, $q$$\overrightarrow{AB} =$ ($B$ এর অবস্থান ভেক্টর) $-$ ($A$ এর অবস্থান ভেক্টর)
 $= (4\underline{a} - 2\underline{b}) - (9\underline{a} - 4\underline{b})$
 $= -5\underline{a} + 2\underline{b}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T030$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 30, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T030$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 30, $q$mcq$q$, 
   $q$$A$ ও $B$ এর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$ এবং $C$ বিন্দুটি $AB$ কে $1 : 2$ অনুপাতে অন্তর্বিভক্ত করলে, $C$ এর অবস্থান ভেক্টর কোনটি?$q$, 
   $q$["$\\frac{1}{3}(\\underline{a} + \\underline{b})$", "$\\frac{1}{3}(2\\underline{a} + \\underline{b})$", "$\\frac{1}{3}(\\underline{a} + 2\\underline{b})$", "$\\frac{2}{3}(\\underline{a} + \\underline{b})$"]$q$::jsonb, 1, $q$অন্তর্বিভক্তির ক্ষেত্রে অবস্থান ভেক্টর $\frac{m\underline{b} + n\underline{a}}{m + n}$
 
 এখানে $m = 1$, $n = 2$
 
 ∴ $C$ এর অবস্থান ভেক্টর $= \frac{\underline{b} + 2\underline{a}}{1 + 2} = \frac{1}{3}(2\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2017}, {"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T031$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 31, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T031$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 31, $q$mcq$q$, 
   $q$$A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$ এবং $C$, $AB$ এর মধ্যবিন্দু হলে, $C$ এর অবস্থান ভেক্টর কত?$q$, 
   $q$["$\\frac{1}{2}(\\underline{b} - \\underline{a})$", "$\\frac{1}{2}(\\underline{a} + \\underline{b})$", "$\\underline{a} + \\underline{b}$", "$\\frac{1}{2}(\\underline{a} - \\underline{b})$"]$q$::jsonb, 1, $q$অন্তর্বিভক্তির ক্ষেত্রে অবস্থান ভেক্টর $\frac{m\underline{b} + n\underline{a}}{m + n}$
 
 মধ্যবিন্দুতে $m = n = 1$
 
-∴ $C$ এর অবস্থান ভেক্টর $= \frac{1}{2}(\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী"]$q$::jsonb),
+∴ $C$ এর অবস্থান ভেক্টর $= \frac{1}{2}(\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী", "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T032$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 32, $q$mcq$q$, 
   $q$চিত্রে $P, Q, R$ একই সরলরেখায় অবস্থিত এবং $O$ মূলবিন্দু। $\overrightarrow{PQ} =$ কত?$q$, 
   $q$["$\\overrightarrow{OQ} + \\overrightarrow{OP}$", "$\\overrightarrow{OQ} - \\overrightarrow{OP}$", "$\\overrightarrow{OR} - \\overrightarrow{OQ}$", "$\\overrightarrow{OR} + \\overrightarrow{OQ}$"]$q$::jsonb, 1, $q$$\triangle OPQ$ এ, $\overrightarrow{OP} + \overrightarrow{PQ} = \overrightarrow{OQ}$
@@ -216,35 +216,35 @@ $= 10\underline{a} - 3\underline{a} - 4\underline{b} = 7\underline{a} - 4\underl
 
 $\overrightarrow{AB} + \overrightarrow{AC} = (\overrightarrow{AD} + \overrightarrow{DB}) + (\overrightarrow{AD} + \overrightarrow{DC})$
 $= 2\overrightarrow{AD}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ডাঃ খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T035$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 35, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T035$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 35, $q$mcq$q$, 
   $q$$C$ বিন্দুটি $AB$ রেখাংশের উপর অবস্থিত এবং $AC = BC$। $\overrightarrow{OA} = \underline{a}$ ও $\overrightarrow{OB} = \underline{b}$ হলে, $\overrightarrow{OC} =$ কত?$q$, 
   $q$["$\\frac{1}{2}(\\underline{a} - \\underline{b})$", "$\\frac{1}{2}\\underline{b} - \\underline{a}$", "$\\frac{1}{2}\\underline{a} - \\underline{b}$", "$\\frac{1}{2}(\\underline{a} + \\underline{b})$"]$q$::jsonb, 3, $q$অন্তর্বিভক্তির ক্ষেত্রে অবস্থান ভেক্টর $\frac{m\underline{b} + n\underline{a}}{m + n}$
 
 $C$, $AB$ এর মধ্যবিন্দু বলে $m = n = 1$
 
 ∴ $\overrightarrow{OC} = \frac{1}{2}(\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T036$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 36, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T036$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 36, $q$mcq$q$, 
   $q$চিত্রে $\triangle ABC$ এর মধ্যমা তিনটি $AD$, $BE$ ও $CF$ হলে, নিচের কোনটি সঠিক?$q$, 
   $q$["$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AD}$", "$\\overrightarrow{AD} + \\overrightarrow{BE} - \\overrightarrow{CF} = \\underline{0}$"]$q$::jsonb, 2, $q$$D$, $BC$ এর মধ্যবিন্দু, তাই $\overrightarrow{BD} = \overrightarrow{DC}$
 
 $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{BD}$ এবং $\overrightarrow{AD} = \overrightarrow{AC} - \overrightarrow{DC}$
 
-যোগ করে, $2\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v6cffcec.png$q$, $q$[{"b": "Mymensingh", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T037$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 37, $q$mcq$q$, 
+যোগ করে, $2\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v6cffcec.png$q$, $q$[{"b": "Mymensingh", "y": 2024}, {"b": "Sylhet", "y": 2020}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T037$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 37, $q$mcq$q$, 
   $q$চিত্রে $PQ$ ও $PR$ এর মধ্যবিন্দু যথাক্রমে $D$ ও $E$ হলে, $\overrightarrow{QR} =$ কত?$q$, 
   $q$["$2(\\overrightarrow{PQ} + \\overrightarrow{PR})$", "$2(\\overrightarrow{PE} + \\overrightarrow{PD})$", "$2(\\overrightarrow{PD} - \\overrightarrow{PE})$", "$2(\\overrightarrow{PE} - \\overrightarrow{PD})$"]$q$::jsonb, 3, $q$$\triangle PQR$ এ, $\overrightarrow{QR} = \overrightarrow{PR} - \overrightarrow{PQ}$
 $= 2\overrightarrow{PE} - 2\overrightarrow{PD}$
-$= 2(\overrightarrow{PE} - \overrightarrow{PD})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v353966c.png$q$, $q$[{"b": "Cumilla", "y": 2019}, {"b": "Barishal", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
+$= 2(\overrightarrow{PE} - \overrightarrow{PD})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v353966c.png$q$, $q$[{"b": "Cumilla", "y": 2019}, {"b": "Barishal", "y": 2019}, {"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T038$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 38, $q$mcq$q$, 
   $q$$PQRS$ সামান্তরিকের কর্ণ $PR$ ও $QS$ হলে, $\overrightarrow{PQ}$ কে $\overrightarrow{PS}$ ও $\overrightarrow{QS}$ এর মাধ্যমে প্রকাশ করলে কোনটি পাওয়া যায়?$q$, 
   $q$["$\\overrightarrow{PS} + \\overrightarrow{QS}$", "$\\overrightarrow{PS} - \\overrightarrow{QS}$", "$\\frac{1}{2}(\\overrightarrow{PS} - \\overrightarrow{QS})$", "$\\frac{1}{2}(\\overrightarrow{PS} + \\overrightarrow{QS})$"]$q$::jsonb, 1, $q$$\triangle PQS$ এ, $\overrightarrow{PQ} + \overrightarrow{QS} = \overrightarrow{PS}$
 ∴ $\overrightarrow{PQ} = \overrightarrow{PS} - \overrightarrow{QS}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["দিনাজপুর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T039$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 39, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T039$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 39, $q$mcq$q$, 
   $q$চিত্রে $PSRQ$ ট্রাপিজিয়ামের $PQ$ ও $SR$ এর মধ্যবিন্দু যথাক্রমে $X$ ও $Y$। $PS = 6$ সে.মি. ও $QR = 10$ সে.মি. হলে, $XY$ এর দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["$16$", "$8$", "$4$", "$2$"]$q$::jsonb, 1, $q$ট্রাপিজিয়ামের অসমান্তরাল বাহুদ্বয়ের মধ্যবিন্দুর সংযোজক রেখাংশ সমান্তরাল বাহুদ্বয়ের যোগফলের অর্ধেক।
 
 ∴ দৈর্ঘ্য $= \frac{1}{2}(6 + 10) = 8$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v34b66e0.png$q$, $q$[{"b": "Rajshahi", "y": 2024}]$q$::jsonb, $q$["জামালপুর সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T040$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 40, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T040$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 40, $q$mcq$q$, 
   $q$চিত্রে $ABCD$ ট্রাপিজিয়ামের $AB \parallel DC$ এবং $BD$ ও $AC$ কর্ণের মধ্যবিন্দু যথাক্রমে $P$ ও $Q$। $AB = 5$ সে.মি. ও $CD = 7$ সে.মি. হলে, $PQ$ এর দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["$6$", "$4$", "$2$", "$1$"]$q$::jsonb, 3, $q$ট্রাপিজিয়ামের কর্ণদ্বয়ের মধ্যবিন্দুর সংযোজক রেখাংশ সমান্তরাল বাহুদ্বয়ের অন্তরের অর্ধেক।
 
@@ -262,7 +262,7 @@ iii. $\underline{u}$ ও $\underline{v}$ এর দিক বিপরীত
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$সমান ভেক্টরের মান সমান, ধারক রেখা একই বা সমান্তরাল এবং দিক একই।
 
 তাই i ও ii সঠিক। iii সঠিক নয়, কারণ দিক একই হবে, বিপরীত নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T042$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 42, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T042$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 42, $q$mcq$q$, 
   $q$নিচের তথ্যগুলো লক্ষ কর:
 
 i. শূন্য ভেক্টরের মান শূন্য
@@ -301,7 +301,7 @@ iii. $(\underline{a} + \underline{b}) + \underline{c} = \underline{a} + (\underl
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$ভেক্টর যোগ বিনিময় ও সংযোগ বিধি মেনে চলে এবং স্কেলার গুণিতক ভেক্টর যোগের উপর বণ্টিত হয়। তিনটি উক্তিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Rajshahi", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T045$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 45, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T045$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 45, $q$mcq$q$, 
   $q$$PQ \parallel RS$ হলে —
 
 i. $\overrightarrow{PQ} = n\overrightarrow{RS}$, যেখানে $n$ একটি স্কেলার
@@ -327,7 +327,7 @@ iii. $\underline{u} + (-\underline{u}) = \underline{0}$
 ii. ভেক্টর যোগ বিনিময় বিধি মেনে চলে। সঠিক।
 
 iii. কোনো ভেক্টর ও তার বিপরীত ভেক্টরের যোগফল শূন্য ভেক্টর। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T047$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 47, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T047$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 47, $q$mcq$q$, 
   $q$চিত্রে $PQ$ এর মধ্যবিন্দু $D$ এবং $DE \parallel QR$ হলে —
 
 i. $\overrightarrow{QR} = 2(\overrightarrow{PE} - \overrightarrow{PD})$
@@ -359,7 +359,7 @@ iii. $\overrightarrow{DD}$
 এটি $A$ এর অবস্থান ভেক্টরের সমান, অর্থাৎ $A$ ও $D$ একই বিন্দু।
 
 ∴ $\overrightarrow{AD} = \underline{0} = \overrightarrow{AA} = \overrightarrow{DD}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T049$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 49, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T049$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 49, $q$mcq$q$, 
   $q$চিত্রে $\triangle ABC$ এর মধ্যমা $AD$, $BE$ ও $CF$ পরস্পর $G$ বিন্দুতে ছেদ করলে —
 
 i. $AG : GD = 1 : 2$
@@ -373,8 +373,8 @@ iii. $\overrightarrow{AD} + \overrightarrow{BE} + \overrightarrow{CF} = \underli
 
 ii. $D$, $BC$ এর মধ্যবিন্দু, তাই $\overrightarrow{AB} + \overrightarrow{AC} = 2\overrightarrow{AD}$। সঠিক।
 
-iii. ত্রিভুজের তিন মধ্যমার ভেক্টর যোগফল শূন্য। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-va5712f6.png$q$, $q$[{"b": "Cumilla", "y": 2020}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T050$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 50, $q$mcq$q$, 
+iii. ত্রিভুজের তিন মধ্যমার ভেক্টর যোগফল শূন্য। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-va5712f6.png$q$, $q$[{"b": "Cumilla", "y": 2020}, {"b": "Jashore", "y": 2016}]$q$::jsonb, $q$["বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T050$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 50, $q$mcq$q$, 
   $q$চিত্রে $DEFG$ সামান্তরিকের কর্ণদ্বয় $O$ বিন্দুতে ছেদ করলে —
 
 i. $\overrightarrow{EO} = \overrightarrow{OG} = \frac{1}{2}\overrightarrow{EG}$
@@ -391,7 +391,7 @@ i. $O$, $EG$ এর মধ্যবিন্দু, তাই $\overrightarrow{E
 ii. $\overrightarrow{DG} = \overrightarrow{DO} + \overrightarrow{OG} = \frac{1}{2}\overrightarrow{DF} + \frac{1}{2}\overrightarrow{EG}$। সঠিক।
 
 iii. $\triangle OEF$ এ, $\overrightarrow{OE} + \overrightarrow{EF} = \overrightarrow{OF}$; তাই $\overrightarrow{OF} - \overrightarrow{OE} = \overrightarrow{EF}$। সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v496b632.png$q$, $q$[{"b": "Jashore", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T051$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 51, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T051$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 51, $q$mcq$q$, 
   $q$চিত্রে $AB \parallel CD$ এবং $AC$ ও $BD$ এর মধ্যবিন্দু যথাক্রমে $M$ ও $N$।
 
 $\overrightarrow{MN} =$ কত?$q$, 
@@ -400,7 +400,7 @@ $\overrightarrow{MN} =$ কত?$q$,
 $M$ ও $N$ মধ্যবিন্দু বলে $\overrightarrow{MA} + \overrightarrow{MC} = \underline{0}$ এবং $\overrightarrow{BN} + \overrightarrow{DN} = \underline{0}$
 
 যোগ করে, $2\overrightarrow{MN} = \overrightarrow{AB} + \overrightarrow{CD}$
-∴ $\overrightarrow{MN} = \frac{1}{2}(\overrightarrow{AB} + \overrightarrow{CD})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v7a698e8.png$q$, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
+∴ $\overrightarrow{MN} = \frac{1}{2}(\overrightarrow{AB} + \overrightarrow{CD})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v7a698e8.png$q$, $q$[{"b": "Barishal", "y": 2020}]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T052$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 52, $q$mcq$q$, 
   $q$চিত্রে $AB \parallel CD$ এবং $AC$ ও $BD$ এর মধ্যবিন্দু যথাক্রমে $M$ ও $N$।
 
@@ -408,15 +408,15 @@ $AB$ ও $CD$ এর মধ্যবিন্দু যথাক্রমে $O$
   $q$["সামান্তরিক", "বর্গ", "ঘুড়ি", "আয়ত"]$q$::jsonb, 0, $q$কোনো চতুর্ভুজের সন্নিহিত বাহুগুলোর মধ্যবিন্দু ক্রমান্বয়ে যোগ করলে সর্বদা একটি সামান্তরিক উৎপন্ন হয়।
 
 $O, M, P, N$ যথাক্রমে $AB, AC, CD, BD$ বাহুর মধ্যবিন্দু, তাই $OMPN$ একটি সামান্তরিক।$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v636e60f.png$q$, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T053$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 53, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T053$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 53, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{OA} = \underline{a}$, $\overrightarrow{OB} = \underline{b}$ ও $\overrightarrow{OC} = \underline{c}$।
 
 $\overrightarrow{AB} =$ কত?$q$, 
   $q$["$\\underline{b} - \\underline{a}$", "$\\underline{a} + \\underline{b}$", "$\\frac{1}{2}(\\underline{a} + \\underline{b})$", "$\\frac{1}{2}(\\underline{a} - \\underline{b})$"]$q$::jsonb, 0, $q$$\triangle OAB$ এ, $\overrightarrow{OA} + \overrightarrow{AB} = \overrightarrow{OB}$
 ∴ $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$
 
-$= \underline{b} - \underline{a}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v7551aa4.png$q$, $q$[{"b": "Sylhet", "y": 2017}]$q$::jsonb, $q$["বরগুনা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T054$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 54, $q$mcq$q$, 
+$= \underline{b} - \underline{a}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v7551aa4.png$q$, $q$[{"b": "Sylhet", "y": 2017}, {"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["বরগুনা জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T054$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 54, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{OA} = \underline{a}$, $\overrightarrow{OB} = \underline{b}$ ও $\overrightarrow{OC} = \underline{c}$।
 
 $AB$ এর মধ্যবিন্দুর অবস্থান ভেক্টর কত?$q$, 
@@ -424,13 +424,13 @@ $AB$ এর মধ্যবিন্দুর অবস্থান ভেক্
 
 মধ্যবিন্দুর অবস্থান ভেক্টর দুই প্রান্তের অবস্থান ভেক্টরের গড়:
 $\frac{1}{2}(\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v7551aa4.png$q$, $q$[{"b": "Barishal", "y": 2015}]$q$::jsonb, $q$["বরগুনা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T055$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 55, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T055$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 55, $q$mcq$q$, 
   $q$চিত্রে $ABCD$ ট্রাপিজিয়ামের $AD \parallel BC$ এবং $AB$ ও $DC$ এর মধ্যবিন্দু যথাক্রমে $P$ ও $Q$। $A, B, C$ ও $D$ এর অবস্থান ভেক্টর যথাক্রমে $\underline{a}, \underline{b}, \underline{c}$ ও $\underline{d}$।
 
 $P$ বিন্দুর অবস্থান ভেক্টর কোনটি?$q$, 
   $q$["$\\frac{1}{2}(\\underline{a} + \\underline{b} - \\underline{c})$", "$\\frac{1}{2}(\\underline{b} - \\underline{a})$", "$\\frac{1}{2}(\\underline{a} - \\underline{b})$", "$\\frac{1}{2}(\\underline{a} + \\underline{b})$"]$q$::jsonb, 3, $q$$P$, $AB$ এর মধ্যবিন্দু; তাই এর অবস্থান ভেক্টর $A$ ও $B$ এর অবস্থান ভেক্টরের যোগফলের অর্ধেক:
 $\frac{1}{2}(\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-v2597c0a.png$q$, $q$[{"b": "Rajshahi", "y": 2019}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T056$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school"]$q$::jsonb, 56, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T056$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2025", "Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 56, $q$mcq$q$, 
   $q$চিত্রে $ABCD$ ট্রাপিজিয়ামের $AD \parallel BC$ এবং $AB$ ও $DC$ এর মধ্যবিন্দু যথাক্রমে $P$ ও $Q$। $A, B, C$ ও $D$ এর অবস্থান ভেক্টর যথাক্রমে $\underline{a}, \underline{b}, \underline{c}$ ও $\underline{d}$।
 
 উদ্দীপক অনুসারে —
@@ -481,7 +481,7 @@ $m < 0$ বলে $m\overrightarrow{CD}$ এর দিক $\overrightarrow{CD}$ 
   $q$["$\\lvert \\overrightarrow{AB} \\rvert  = \\lvert \\overrightarrow{CD} \\rvert $", "$\\overrightarrow{AB} = m\\overrightarrow{CD}$", "$m = \\frac{AD}{BC}$", "$m = \\frac{AC}{DB}$"]$q$::jsonb, 1, $q$দুইটি সমান্তরাল ভেক্টরের একটি অপরটির স্কেলার গুণিতক, তাই $\overrightarrow{AB} = m\overrightarrow{CD}$ লেখা যায়।
 
 সমান্তরাল হলেই দৈর্ঘ্য সমান হয় না।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T061$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 61, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T061$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 61, $q$mcq$q$, 
   $q$$O$ মূলবিন্দুর সাপেক্ষে $A, B$ ও $C$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}, \underline{b}$ ও $\underline{c}$।
 
 $C$ বিন্দুটি $AB$ কে $5 : 3$ অনুপাতে বহির্বিভক্ত করলে, $C$ এর অবস্থান ভেক্টর কোনটি?$q$, 
@@ -489,27 +489,27 @@ $C$ বিন্দুটি $AB$ কে $5 : 3$ অনুপাতে বহি
 
 এখানে $m = 5$, $n = 3$
 
-∴ $C$ এর অবস্থান ভেক্টর $= \frac{5\underline{b} - 3\underline{a}}{5 - 3} = \frac{1}{2}(5\underline{b} - 3\underline{a})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T062$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 62, $q$mcq$q$, 
+∴ $C$ এর অবস্থান ভেক্টর $= \frac{5\underline{b} - 3\underline{a}}{5 - 3} = \frac{1}{2}(5\underline{b} - 3\underline{a})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T062$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 62, $q$mcq$q$, 
   $q$$O$ মূলবিন্দুর সাপেক্ষে $A, B$ ও $C$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}, \underline{b}$ ও $\underline{c}$।
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["$\\overrightarrow{OA} = \\underline{a} - \\underline{b}$", "$\\overrightarrow{OA} + \\overrightarrow{OC} = \\overrightarrow{AC}$", "$\\overrightarrow{AB} = \\underline{b} - \\underline{a}$", "$\\overrightarrow{OC} = \\underline{c} - \\underline{b}$"]$q$::jsonb, 2, $q$$\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA} = \underline{b} - \underline{a}$
 
-আবার, $\overrightarrow{OA} = \underline{a}$, $\overrightarrow{OC} = \underline{c}$ এবং $\overrightarrow{OC} - \overrightarrow{OA} = \overrightarrow{AC}$; তাই অন্য তিনটি সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T063$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 63, $q$mcq$q$, 
+আবার, $\overrightarrow{OA} = \underline{a}$, $\overrightarrow{OC} = \underline{c}$ এবং $\overrightarrow{OC} - \overrightarrow{OA} = \overrightarrow{AC}$; তাই অন্য তিনটি সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$["যশোর জিলা স্কুল"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T063$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 63, $q$mcq$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $A, B$ ও $C$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{l}, \underline{m}$ ও $\underline{n}$।
 
 $\overrightarrow{AB} =$ কত?$q$, 
   $q$["$\\frac{1}{2}(\\underline{l} - \\underline{m})$", "$\\frac{1}{2}(\\underline{l} + \\underline{m})$", "$\\underline{l} - \\underline{m}$", "$\\underline{m} - \\underline{l}$"]$q$::jsonb, 3, $q$$\overrightarrow{AB} =$ ($B$ এর অবস্থান ভেক্টর) $-$ ($A$ এর অবস্থান ভেক্টর)
-$= \underline{m} - \underline{l}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T064$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 64, $q$mcq$q$, 
+$= \underline{m} - \underline{l}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T064$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 64, $q$mcq$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $A, B$ ও $C$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{l}, \underline{m}$ ও $\underline{n}$।
 
 $C$, $AB$ এর মধ্যবিন্দু হলে, $\underline{n} =$ কত?$q$, 
   $q$["$\\frac{1}{2}(\\underline{m} - \\underline{l})$", "$\\underline{l} + \\underline{m}$", "$\\frac{1}{2}(\\underline{l} - \\underline{m})$", "$\\frac{1}{2}(\\underline{l} + \\underline{m})$"]$q$::jsonb, 3, $q$মধ্যবিন্দুর অবস্থান ভেক্টর দুই প্রান্তবিন্দুর অবস্থান ভেক্টরের যোগফলের অর্ধেক।
 
-∴ $\underline{n} = \frac{1}{2}(\underline{l} + \underline{m})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম"]$q$::jsonb),
+∴ $\underline{n} = \frac{1}{2}(\underline{l} + \underline{m})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T065$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 65, $q$mcq$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $A, B, C$ ও $D$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}, \underline{b}, \underline{c}$ ও $\underline{d}$।
 
@@ -532,17 +532,17 @@ $= \frac{1}{2}(-\underline{a} + \underline{b} - \underline{c} + \underline{d})$$
   $q$$\triangle OAB$ এ $\overrightarrow{BO} =$ কত?$q$, 
   $q$["$\\overrightarrow{OA} + \\overrightarrow{BA}$", "$\\overrightarrow{AO} + \\overrightarrow{AB}$", "$\\overrightarrow{AO} + \\overrightarrow{BA}$", "$\\overrightarrow{OA} + \\overrightarrow{AB}$"]$q$::jsonb, 2, $q$$B$ থেকে $A$ হয়ে $O$ তে গেলে, $\overrightarrow{BO} = \overrightarrow{BA} + \overrightarrow{AO}$
 $= \overrightarrow{AO} + \overrightarrow{BA}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T069$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 69, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T069$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 69, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{DF} =$ কত?$q$, 
   $q$["$\\overrightarrow{DF} - \\overrightarrow{FE}$", "$\\overrightarrow{DE} - \\overrightarrow{EF}$", "$\\overrightarrow{DE} + \\overrightarrow{EF}$", "$\\overrightarrow{EF} + \\overrightarrow{ED}$"]$q$::jsonb, 2, $q$$\triangle DEF$ এ ভেক্টর যোগের ত্রিভুজ বিধি অনুসারে,
-$\overrightarrow{DE} + \overrightarrow{EF} = \overrightarrow{DF}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-vb3a622b.png$q$, $q$[{"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T070$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 70, $q$mcq$q$, 
+$\overrightarrow{DE} + \overrightarrow{EF} = \overrightarrow{DF}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-vb3a622b.png$q$, $q$[{"b": "Cumilla", "y": 2019}, {"b": "Cumilla", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T070$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 70, $q$mcq$q$, 
   $q$চিত্রে $\overrightarrow{OB} + \overrightarrow{BA} + \overrightarrow{AO} =$ কত?$q$, 
   $q$["$-\\overrightarrow{OA}$", "$\\overrightarrow{OA}$", "$2\\overrightarrow{AO}$", "$\\overrightarrow{AO} + \\overrightarrow{OA}$"]$q$::jsonb, 3, $q$ত্রিভুজের তিন বাহু একই ক্রমে নিলে ভেক্টর তিনটির যোগফল শূন্য ভেক্টর।
 
 $\overrightarrow{OB} + \overrightarrow{BA} + \overrightarrow{AO} = \overrightarrow{OA} + \overrightarrow{AO} = \underline{0}$
 
-প্রদত্ত উত্তরগুলোর মধ্যে $\overrightarrow{AO} + \overrightarrow{OA} = \underline{0}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-vd2a6781.png$q$, $q$[]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরী হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
+প্রদত্ত উত্তরগুলোর মধ্যে $\overrightarrow{AO} + \overrightarrow{OA} = \underline{0}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-vd2a6781.png$q$, $q$[{"b": "Dinajpur", "y": 2016}]$q$::jsonb, $q$["গভর্নমেন্ট ল্যাবরেটরী হাই স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-HM-12-MCQ-T071$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 71, $q$mcq$q$, 
   $q$চিত্রের $\triangle ABC$ থেকে $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA}$ এর মান কোনটি?$q$, 
   $q$["$\\overrightarrow{DA}$", "$-\\overrightarrow{DA}$", "$\\underline{0}$", "$\\overrightarrow{AC}$"]$q$::jsonb, 2, $q$$\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \overrightarrow{AC} + \overrightarrow{CA} = \overrightarrow{AA} = \underline{0}$$q$, $q$$q$, $q$[]$q$::jsonb, $q$samples/hm/g-va164dd0.png$q$, $q$[]$q$::jsonb, $q$["ডনোভান সরকারি বালিকা উচ্চ বিদ্যালয়, মাদারীপুর"]$q$::jsonb),
@@ -560,13 +560,13 @@ $\overrightarrow{OB} + \overrightarrow{BA} + \overrightarrow{AO} = \overrightarr
 এখানে $m = 1$, $n = 3$
 
 ∴ নির্ণেয় অবস্থান ভেক্টর $= \frac{\underline{b} + 3\underline{a}}{1 + 3} = \frac{1}{4}(3\underline{a} + \underline{b})$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মিরপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T074$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027"]$q$::jsonb, 74, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T074$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2025", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 74, $q$mcq$q$, 
   $q$$A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$। $C$ বিন্দুটি $AB$ কে $m : n$ অনুপাতে অন্তর্বিভক্ত করলে, $C$ এর অবস্থান ভেক্টর কোনটি?$q$, 
   $q$["$\\frac{n\\underline{a} + m\\underline{b}}{m + n}$", "$\\frac{m\\underline{a} + m\\underline{b}}{m + n}$", "$\\frac{n\\underline{a} + m\\underline{b}}{m - n}$", "$\\frac{m\\underline{a} + n\\underline{b}}{m + n}$"]$q$::jsonb, 0, $q$$AC : CB = m : n$ এবং ভেক্টর দুইটির দিক একই, তাই $n\overrightarrow{AC} = m\overrightarrow{CB}$
 বা, $n(\underline{c} - \underline{a}) = m(\underline{b} - \underline{c})$
 বা, $(m + n)\underline{c} = m\underline{b} + n\underline{a}$
-∴ $\underline{c} = \frac{n\underline{a} + m\underline{b}}{m + n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T075$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 75, $q$mcq$q$, 
+∴ $\underline{c} = \frac{n\underline{a} + m\underline{b}}{m + n}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2016}]$q$::jsonb, $q$["কুমিল্লা মডার্ন হাই স্কুল, কুমিল্লা"]$q$::jsonb),
+($q$SSC-HM-12-MCQ-T075$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 75, $q$mcq$q$, 
   $q$$\overrightarrow{PQ} = m\overrightarrow{RS}$, যেখানে $m$ একটি অশূন্য স্কেলার। তাহলে —
 
 i. $\overrightarrow{PQ}$ ও $\overrightarrow{RS}$ সমান্তরাল
@@ -579,7 +579,7 @@ iii. $m < 0$ হলে, ভেক্টর দুইটির দিক বি�
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$কোনো ভেক্টরের স্কেলার গুণিতকের ধারক রেখা মূল ভেক্টরের ধারক রেখার সাথে অভিন্ন বা সমান্তরাল।
 
 স্কেলার ধনাত্মক হলে দিক একই থাকে, ঋণাত্মক হলে দিক উল্টে যায়। তিনটি উক্তিই সঠিক।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2024}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-MCQ-T076$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Board & school"]$q$::jsonb, 76, $q$mcq$q$, 
+($q$SSC-HM-12-MCQ-T076$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2025", "Board & school", "Guide book"]$q$::jsonb, 76, $q$mcq$q$, 
   $q$$\overrightarrow{AA}$ —
 
 i. একটি বিন্দু ভেক্টর
@@ -605,21 +605,21 @@ iii. $\underline{a}$ ও $\underline{b}$ এর ধারক রেখা এক
 
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 3, $q$দুইটি ভেক্টর সমান হওয়ার শর্ত তিনটি: মান সমান, ধারক রেখা একই বা সমান্তরাল এবং দিক একই। তাই তিনটি শর্তই প্রয়োজন।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজশাহী ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1001, $q$short$q$, 
+($q$SSC-HM-12-SQ-T001$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1001, $q$short$q$, 
   $q$$\underline{u} = \underline{v}$ হওয়ার শর্তগুলো লেখ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\underline{u}$ ও $\underline{v}$ ভেক্টর দুইটি সমান হবে, যদি
 
 (i) $\lvert \underline{u} \rvert  = \lvert \underline{v} \rvert $, অর্থাৎ ভেক্টর দুইটির মান সমান হয়,
 (ii) $\underline{u}$ ও $\underline{v}$ এর ধারক রেখা একই অথবা সমান্তরাল হয় এবং
 (iii) $\underline{u}$ ও $\underline{v}$ এর দিক একই হয়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট গ্রেগরী হাই স্কুল অ্যান্ড কলেজ, ঢাকা", "বিয়াম মডেল স্কুল ও কলেজ, বগুড়া", "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1002, $q$short$q$, 
+($q$SSC-HM-12-SQ-T002$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1002, $q$short$q$, 
   $q$শূন্য ভেক্টর ব্যাখ্যা কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$যে ভেক্টরের মান শূন্য এবং যার দিক নির্ণয় করা যায় না, তাকে **শূন্য ভেক্টর** বলে। শূন্য ভেক্টরকে $\underline{0}$ দ্বারা প্রকাশ করা হয়।
 
 শূন্য ভেক্টরের আদিবিন্দু ও প্রান্তবিন্দু একই; এর কোনো নির্দিষ্ট ধারক রেখা নেই।
 
 যেমন, $\overrightarrow{AB} + \overrightarrow{BA} = \overrightarrow{AA} = \underline{0}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সেন্ট ফ্রান্সিস জেভিয়ার্স গার্লস স্কুল এন্ড কলেজ, ঢাকা", "মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T003$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1003, $q$short$q$, 
+($q$SSC-HM-12-SQ-T003$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1003, $q$short$q$, 
   $q$ধারক রেখা ও একক ভেক্টরের সংজ্ঞা দাও।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**ধারক রেখা:** কোনো ভেক্টর (দিকনির্দেশক রেখাংশ) যে অসীম সরলরেখার অংশবিশেষ, তাকে ঐ ভেক্টরের ধারক রেখা বা ধারক বলে।
 
@@ -657,7 +657,7 @@ $\overrightarrow{OR} = 4\overrightarrow{OQ} = 4(2\underline{a} + 3\underline{b})
 ∴ $\overrightarrow{PR} = \overrightarrow{OR} - \overrightarrow{OP}$
 $= (8\underline{a} + 12\underline{b}) - (\underline{a} - 2\underline{b})$
 $= 7\underline{a} + 14\underline{b}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T007$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1007, $q$short$q$, 
+($q$SSC-HM-12-SQ-T007$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1007, $q$short$q$, 
   $q$$\triangle ABC$ এর একটি মধ্যমা $AD$ হলে, দেখাও যে, $\overrightarrow{AB} + \overrightarrow{AC} = 2\overrightarrow{AD}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v33bf08d.png)
 
@@ -672,7 +672,7 @@ $\overrightarrow{AB} + \overrightarrow{AC} = 2\overrightarrow{AD} - \overrightar
 $AD$ মধ্যমা, তাই $D$, $BC$ এর মধ্যবিন্দু এবং $\overrightarrow{BD} = \overrightarrow{DC}$
 
 ∴ $\overrightarrow{AB} + \overrightarrow{AC} = 2\overrightarrow{AD}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা", "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস, নরসিংদী", "মাইলস্টোন কলেজ, ঢাকা", "শহীদ পুলিশ স্মৃতি কলেজ, ঢাকা", "গভঃ ল্যাবরেটরী হাই স্কুল, রাজশাহী", "বাংলাদেশ মহিলা সমিতি বালিকা উচ্চ বিদ্যালয় ও কলেজ, চট্টগ্রাম", "বরিশাল সরকারি বালিকা মাধ্যমিক বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T008$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1008, $q$short$q$, 
+($q$SSC-HM-12-SQ-T008$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1008, $q$short$q$, 
   $q$$\triangle ABC$ এ দেখাও যে, $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \underline{0}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-vc35ebc5.png)
 
@@ -693,7 +693,7 @@ $= 3\overrightarrow{AB} + 2\overrightarrow{BA}$ [ত্রিভুজ বিধ
 $= 3\overrightarrow{AB} - 2\overrightarrow{AB} = \overrightarrow{AB}$
 
 ∴ $\lvert 3\overrightarrow{AB} + 2\overrightarrow{BC} - 2\overrightarrow{AC} \rvert  + 2 = \lvert \overrightarrow{AB} \rvert  + 2 = m + 2$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উইলস লিটল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T010$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1010, $q$short$q$, 
+($q$SSC-HM-12-SQ-T010$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1010, $q$short$q$, 
   $q$$ADEF$ একটি চতুর্ভুজ। $DE$ ও $DF$ এর মধ্যবিন্দু যথাক্রমে $P$ ও $Q$ হলে, $\overrightarrow{PQ}$ কে $\overrightarrow{DE}$ ও $\overrightarrow{DF}$ এর মাধ্যমে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v6595549.png)
 
@@ -704,7 +704,7 @@ $\triangle DPQ$ এ, $\overrightarrow{DP} + \overrightarrow{PQ} = \overrightarro
 বা, $\overrightarrow{PQ} = \overrightarrow{DQ} - \overrightarrow{DP}$
 
 ∴ $\overrightarrow{PQ} = \frac{1}{2}\overrightarrow{DF} - \frac{1}{2}\overrightarrow{DE} = \frac{1}{2}(\overrightarrow{DF} - \overrightarrow{DE})$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মোহাম্মদপুর প্রিপারেটরি স্কুল এন্ড কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T011$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1011, $q$short$q$, 
+($q$SSC-HM-12-SQ-T011$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1011, $q$short$q$, 
   $q$$\triangle ABC$ এর $AB$ ও $AC$ বাহুর মধ্যবিন্দু যথাক্রমে $D$ ও $E$ হলে, দেখাও যে, $\overrightarrow{AD} + \overrightarrow{DE} = \frac{1}{2}\overrightarrow{AC}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v78c23f6.png)
 
@@ -714,7 +714,7 @@ $\overrightarrow{AD} + \overrightarrow{DE} = \overrightarrow{AE}$
 $E$, $AC$ এর মধ্যবিন্দু, তাই $\overrightarrow{AE} = \frac{1}{2}\overrightarrow{AC}$
 
 ∴ $\overrightarrow{AD} + \overrightarrow{DE} = \frac{1}{2}\overrightarrow{AC}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "রংপুর জিলা স্কুল", "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T012$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1012, $q$short$q$, 
+($q$SSC-HM-12-SQ-T012$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1012, $q$short$q$, 
   $q$$\underline{u}, \underline{v}, \underline{w}$ তিনটি ভেক্টর হলে, প্রমাণ কর যে, $(\underline{u} + \underline{v}) + \underline{w} = \underline{u} + (\underline{v} + \underline{w})$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-va36df16.png)
 
@@ -736,7 +736,7 @@ $\triangle OQR$ এ, $\overrightarrow{QR} = \overrightarrow{OR} - \overrightarro
 
 যোগ করে, $\overrightarrow{PQ} + \overrightarrow{QR} = (\underline{b} - \underline{a}) + (\underline{c} - \underline{b})$
 $= \underline{c} - \underline{a}$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-SQ-T014$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1014, $q$short$q$, 
+($q$SSC-HM-12-SQ-T014$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1014, $q$short$q$, 
   $q$$\underline{a}$ ও $\underline{b}$ অশূন্য, অসমান্তরাল দুইটি ভেক্টর এবং $m\underline{a} + n\underline{b} = \underline{0}$ হলে, দেখাও যে, $m = n = 0$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, $m ≠ 0$
 
@@ -761,7 +761,7 @@ $m = 0$ হলে, $n\underline{b} = \underline{0}$; কিন্তু $\underl
 ∴ $m(-\underline{a}) = -(m\underline{a})$ … (২)
 
 (১) ও (২) থেকে, $(-m)\underline{a} = m(-\underline{a}) = -(m\underline{a})$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T016$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1016, $q$short$q$, 
+($q$SSC-HM-12-SQ-T016$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Addition and subtraction of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1016, $q$short$q$, 
   $q$চিত্রসহ ভেক্টর যোগের সামান্তরিক বিধি বর্ণনা কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-vf0da898.png)
 
@@ -783,14 +783,14 @@ $BC \parallel DE$, তাই $\triangle ABC$ ও $\triangle ADE$ সদৃশ।
 $\overrightarrow{AE}$ ও $\overrightarrow{AC}$ এর দিক একই, তাই $\overrightarrow{AE} = m\overrightarrow{AC}$
 
 ∴ $\overrightarrow{AD} + \overrightarrow{DE} = m\overrightarrow{AC}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-SQ-T018$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1018, $q$short$q$, 
+($q$SSC-HM-12-SQ-T018$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1018, $q$short$q$, 
   $q$অবস্থান ভেক্টর কাকে বলে?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v66c0d75.png)
 
 কোনো সমতলে একটি নির্দিষ্ট বিন্দু $O$ নিলে, ঐ সমতলের যেকোনো বিন্দু $P$ এর অবস্থান $\overrightarrow{OP}$ ভেক্টর দ্বারা নির্দিষ্ট করা যায়। $\overrightarrow{OP}$ কে $O$ বিন্দুর সাপেক্ষে $P$ বিন্দুর **অবস্থান ভেক্টর** বলে। $O$ বিন্দুকে ভেক্টর মূলবিন্দু বলা হয়।
 
 চিত্রে $O$ এর সাপেক্ষে $P$ বিন্দুর অবস্থান ভেক্টর $\overrightarrow{OP}$ দেখানো হয়েছে।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "চট্টগ্রাম সরকারি উচ্চ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T019$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1019, $q$short$q$, 
+($q$SSC-HM-12-SQ-T019$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1019, $q$short$q$, 
   $q$মূলবিন্দুর সাপেক্ষে $A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$ হলে, $AB$ এর মধ্যবিন্দু $C$ এর অবস্থান ভেক্টর নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v719ccbb.png)
 
@@ -809,21 +809,21 @@ $= \frac{1}{2}(\underline{a} + \underline{b})$
 
 ∴ $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD} = (\underline{b} - \underline{a}) + (\underline{c} - \underline{b}) + (\underline{d} - \underline{c})$
 $= \underline{d} - \underline{a}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বরিশাল ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T021$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1021, $q$short$q$, 
+($q$SSC-HM-12-SQ-T021$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1021, $q$short$q$, 
   $q$মূলবিন্দু $O$ এর সাপেক্ষে $M$ ও $N$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $7\underline{a} + 5\underline{b}$ ও $3\underline{a} - 2\underline{b}$ হলে, $\overrightarrow{MN}$ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\overrightarrow{OM} = 7\underline{a} + 5\underline{b}$ এবং $\overrightarrow{ON} = 3\underline{a} - 2\underline{b}$
 
 ∴ $\overrightarrow{MN} = \overrightarrow{ON} - \overrightarrow{OM}$
 $= (3\underline{a} - 2\underline{b}) - (7\underline{a} + 5\underline{b})$
 $= -4\underline{a} - 7\underline{b}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "ময়মনসিংহ গার্লস ক্যাডেট কলেজ"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T022$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1022, $q$short$q$, 
+($q$SSC-HM-12-SQ-T022$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1022, $q$short$q$, 
   $q$মূলবিন্দু $O$ এর সাপেক্ষে $P$ ও $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $9\underline{a} - 4\underline{b}$ ও $-3\underline{a} - \underline{b}$ হলে, $\overrightarrow{PQ}$ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\overrightarrow{OP} = 9\underline{a} - 4\underline{b}$ এবং $\overrightarrow{OQ} = -3\underline{a} - \underline{b}$
 
 ∴ $\overrightarrow{PQ} = \overrightarrow{OQ} - \overrightarrow{OP}$
 $= (-3\underline{a} - \underline{b}) - (9\underline{a} - 4\underline{b})$
 $= -12\underline{a} + 3\underline{b}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বিএএফ শাহীন কলেজ, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T023$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1023, $q$short$q$, 
+($q$SSC-HM-12-SQ-T023$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Dividing a line segment$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1023, $q$short$q$, 
   $q$$A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$। $C$ বিন্দুটি $AB$ কে $2 : 3$ অনুপাতে অন্তর্বিভক্ত করলে, $C$ এর অবস্থান ভেক্টর নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$ধরি, মূলবিন্দুর সাপেক্ষে $C$ এর অবস্থান ভেক্টর $\underline{c}$
 
@@ -834,7 +834,7 @@ $AC : CB = 2 : 3$ এবং $\overrightarrow{AC}$ ও $\overrightarrow{CB}$ এ�
 ∴ $\underline{c} = \frac{3\underline{a} + 2\underline{b}}{5}$
 
 ∴ $C$ বিন্দুর অবস্থান ভেক্টর $\frac{1}{5}(3\underline{a} + 2\underline{b})$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ধানমন্ডি গভঃ বয়েজ হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T024$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1024, $q$short$q$, 
+($q$SSC-HM-12-SQ-T024$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1024, $q$short$q$, 
   $q$একক ভেক্টর ও অবস্থান ভেক্টর ব্যাখ্যা কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$**একক ভেক্টর:** যে ভেক্টরের মান $1$ একক, তাকে একক ভেক্টর বলে। কোনো অশূন্য ভেক্টর $\underline{a}$ কে তার মান $\lvert \underline{a} \rvert $ দ্বারা ভাগ করলে $\underline{a}$ এর দিকে একক ভেক্টর পাওয়া যায়।
 
@@ -861,7 +861,7 @@ $= -10\underline{a} + 7\underline{b}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb
 বা, $3\underline{r} - 3\underline{p} = 5\underline{r} - 5\underline{q}$
 বা, $2\underline{r} = 5\underline{q} - 3\underline{p}$
 ∴ $\underline{r} = \frac{1}{2}(5\underline{q} - 3\underline{p})$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরউড ইন্টারন্যাশনাল (প্রা.) স্কুল এন্ড কলেজ, বগুড়া"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T028$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1028, $q$short$q$, 
+($q$SSC-HM-12-SQ-T028$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1028, $q$short$q$, 
   $q$মূলবিন্দু $O$ এর সাপেক্ষে $A$ ও $B$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $\underline{a}$ ও $\underline{b}$ হলে, চিত্রসহ $\overrightarrow{AB}$ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v940cd05.png)
 
@@ -898,7 +898,7 @@ $BQ = 3OB$, তাই $OQ = OB + BQ = 4OB$
 ∴ $\overrightarrow{OQ} = 4\overrightarrow{OB} = 4\underline{b}$
 
 ∴ $\overrightarrow{PQ} = \overrightarrow{OQ} - \overrightarrow{OP} = 4\underline{b} - 3\underline{a}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-SQ-T031$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1031, $q$short$q$, 
+($q$SSC-HM-12-SQ-T031$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Position vectors$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1031, $q$short$q$, 
   $q$$\triangle MNO$ এর $MN$ ও $MO$ বাহুর মধ্যবিন্দু যথাক্রমে $X$ ও $Y$। $M, N$ ও $O$ এর অবস্থান ভেক্টর যথাক্রমে $\underline{m}, \underline{n}$ ও $\underline{o}$ হলে, দেখাও যে, $\overrightarrow{XY} = \frac{1}{2}(\underline{o} - \underline{n})$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v2bd7d00.png)
 
@@ -934,7 +934,7 @@ $P$ বিন্দুটি $AB$ কে $1 : 2$ অনুপাতে অন্
 
 $Q$ বিন্দুটি $AB$ কে $2 : 1$ অনুপাতে অন্তর্বিভক্ত করে।
 ∴ $Q$ এর অবস্থান ভেক্টর $= \frac{2 × \underline{b} + 1 × \underline{a}}{2 + 1} = \frac{1}{3}(\underline{a} + 2\underline{b})$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-SQ-T035$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1035, $q$short$q$, 
+($q$SSC-HM-12-SQ-T035$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Types of vectors$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1035, $q$short$q$, 
   $q$দেখাও যে, $-(-\underline{a}) = \underline{a}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$বিপরীত ভেক্টরের ধর্ম অনুসারে, কোনো ভেক্টর ও তার বিপরীত ভেক্টরের যোগফল শূন্য ভেক্টর।
 
@@ -955,7 +955,7 @@ $\triangle GDE$ এ, $\overrightarrow{GD} + \overrightarrow{DE} = \overrightarro
 বা, $\overrightarrow{GD} = \overrightarrow{GE} - \overrightarrow{DE}$
 
 (১) এ মান বসিয়ে, $\overrightarrow{AG} = 2(\overrightarrow{GE} - \overrightarrow{DE})$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রংপুর জিলা স্কুল", "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "সৈয়দপুর সরকারি বিজ্ঞান কলেজ, নীলফামারী"]$q$::jsonb),
-($q$SSC-HM-12-SQ-T037$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027"]$q$::jsonb, 1037, $q$short$q$, 
+($q$SSC-HM-12-SQ-T037$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Test papers 2027", "Guide book"]$q$::jsonb, 1037, $q$short$q$, 
   $q$$\triangle PQR$ এর $QR$, $RP$ ও $PQ$ বাহুর মধ্যবিন্দু যথাক্রমে $D$, $S$ ও $T$ হলে, $\overrightarrow{PQ}$ কে $\overrightarrow{QS}$ ও $\overrightarrow{RT}$ এর মাধ্যমে প্রকাশ কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-v19a3d36.png)
 
@@ -1026,7 +1026,7 @@ $\triangle ACD$ এ, $\overrightarrow{AD} = \overrightarrow{AC} + \overrightarro
 $\triangle ADE$ এ, $\overrightarrow{AE} = \overrightarrow{AD} + \overrightarrow{DE} = \underline{a} + \underline{b} + \underline{c} + \underline{d}$
 
 ∴ $\overrightarrow{AE} = \underline{a} + \underline{b} + \underline{c} + \underline{d}$ **(দেখানো হলো)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-12-SQ-T042$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school"]$q$::jsonb, 1042, $q$short$q$, 
+($q$SSC-HM-12-SQ-T042$q$, 'SSC', 'Higher Math', 12, $q$সমতলীয় ভেক্টর$q$, $q$Vector proofs in geometry$q$, $q$["Test papers 2026", "Board & school", "Guide book"]$q$::jsonb, 1042, $q$short$q$, 
   $q$$QRTS$ ট্রাপিজিয়ামে $QR \parallel ST$ এবং $Q, R, T, S$ এর অবস্থান ভেক্টর যথাক্রমে $\underline{q}, \underline{r}, \underline{t}, \underline{s}$। $SQ$ ও $TR$ এর মধ্যবিন্দু যথাক্রমে $A$ ও $B$ হলে, দেখাও যে, $\overrightarrow{AB} = \frac{1}{2}(\overrightarrow{ST} + \overrightarrow{QR})$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-vc263301.png)
 
