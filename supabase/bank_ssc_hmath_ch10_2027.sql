@@ -285,7 +285,7 @@ $= 1 + 5 · \frac{3}{x} + 10 · \left(\frac{3}{x}\right)^2$
 $+ 10 · \left(\frac{3}{x}\right)^3 + 5 · \left(\frac{3}{x}\right)^4 + \left(\frac{3}{x}\right)^5$
 $= 1 + \frac{15}{x} + \frac{90}{x^2} + \frac{270}{x^3}$
 $+ \frac{405}{x^4} + \frac{243}{x^5}$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-SQ-N006$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1906, $q$short$q$, 
+($q$SSC-HM-10-SQ-N006$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1906, $q$short$q$, 
   $q$প্যাসকেলের ত্রিভুজের সাহায্যে $(1 - 3x)^5$ এর বিস্তৃতি নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$প্যাসকেলের ত্রিভুজ থেকে $n = 5$ এর জন্য সহগগুলো: $1, 5, 10, 10, 5, 1$
 
@@ -294,7 +294,7 @@ $= 1 + 5 · (-3x) + 10 · (-3x)^2$
 $+ 10 · (-3x)^3 + 5 · (-3x)^4 + (-3x)^5$
 $= 1 - 15x + 90x^2 - 270x^3$
 $+ 405x^4 - 243x^5$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Sylhet", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-SQ-N007$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1907, $q$short$q$, 
+($q$SSC-HM-10-SQ-N007$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1907, $q$short$q$, 
   $q$'প্যাসকেলের ত্রিভুজ সূত্র' কী?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$n = 0, 1, 2, 3, ⋯$ এর জন্য $(x + y)^n$ এর বিস্তৃতির সহগগুলোকে সারি সারি করে সাজালে যে ত্রিভুজ তৈরি হয়, তাকে প্যাসকেলের ত্রিভুজ বলে।
 
@@ -394,7 +394,7 @@ $= {}^6C_r · (-2)^r · x^{6 - 2r}$
 ∴ $r = 3$
 
 ∴ $x$ বর্জিত পদের মান $= {}^6C_3 · (-2)^3 = -160$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সামসুল হক খান স্কুল অ্যান্ড কলেজ, ডেমরা, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-10-SQ-N017$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1917, $q$short$q$, 
+($q$SSC-HM-10-SQ-N017$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1917, $q$short$q$, 
   $q$$\left(x + \frac{1}{x^2}\right)^6$ কে $x$ এর ঘাতের অধঃক্রম অনুসারে চতুর্থ পদ পর্যন্ত বিস্তৃত কর এবং $x$ মুক্ত পদটি শনাক্ত কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\left(x + \frac{1}{x^2}\right)^6$
 $= x^6 + 6 · x^5 · \frac{1}{x^2} + 15 · x^4 · \left(\frac{1}{x^2}\right)^2$
@@ -454,14 +454,14 @@ $q = \frac{21k^5}{16} = \frac{21}{16} × (-2)^5 = -42$
 $r = \frac{35k^4}{64} = \frac{35}{64} × (-2)^4 = \frac{35}{4}$
 
 ∴ $k = 2$, $p = 128$, $q = 42$, $r = \frac{35}{4}$ অথবা $k = -2$, $p = -128$, $q = -42$, $r = \frac{35}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুষ্টিয়া জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-10-SQ-N022$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1922, $q$short$q$, 
+($q$SSC-HM-10-SQ-N022$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1922, $q$short$q$, 
   $q$$\left(x - \frac{k}{3}\right)^4$ এর বিস্তৃতিতে $x^3$ এর সহগ $-12$ হলে, $k$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$x^3$ যুক্ত পদটি বিস্তৃতির দ্বিতীয় পদ।
 $T_{1 + 1} = {}^4C_1 x^3\left(-\frac{k}{3}\right) = -\frac{4k}{3}x^3$
 
 প্রশ্নমতে, $-\frac{4k}{3} = -12$
 ∴ $k = 9$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["কুমিল্লা জিলা স্কুল"]$q$::jsonb),
-($q$SSC-HM-10-SQ-N023$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1923, $q$short$q$, 
+($q$SSC-HM-10-SQ-N023$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1923, $q$short$q$, 
   $q$$\left(2y^2 - \frac{1}{y}\right)^{12}$ এর বিস্তৃতিতে $y$ মুক্ত পদ নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$(r + 1)$ তম পদ, $T_{r + 1} = {}^{12}C_{r} · (2y^2)^{12 - r} · \left(-\frac{1}{y}\right)^r$
 $= {}^{12}C_{r} · 2^{12 - r} · (-1)^r · y^{24 - 3r}$
@@ -483,7 +483,7 @@ $= -1959552x^5$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ
 $T_{2 + 1} = {}^7C_2 p^5\left(-\frac{y}{3}\right)^2 = 21p^5 · \frac{y^2}{9} = \frac{7y^2}{3}p^5$
 
 ∴ $p^5$ এর সহগ $= \frac{7y^2}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-10-SQ-N026$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1926, $q$short$q$, 
+($q$SSC-HM-10-SQ-N026$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1926, $q$short$q$, 
   $q$দ্বিপদী উপপাদ্য ব্যবহার করে $(2.90)^4$ এর মান তিন দশমিক স্থান পর্যন্ত নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$(2.90)^4 = (3 - 0.1)^4$
 $= 3^4 - 4 · 3^3(0.1) + 6 · 3^2(0.1)^2 - 4 · 3(0.1)^3 + (0.1)^4$
@@ -507,10 +507,10 @@ ${}^nC_5 = {}^nC_7$ এবং $5 ≠ 7$, তাই $n - 5 = 7$
 $\binom{n}{5} = \binom{n}{3}$ এবং $5 ≠ 3$, তাই $n - 5 = 3$
 
 ∴ $n = 8$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর"]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N002$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+($q$SSC-HM-10-MCQ-N002$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$$(1 + 3x)^5$ এর বিস্তৃতিতে $x$ এর সহগ কত?$q$, 
-  $q$["$1$", "$5$", "$10$", "$15$"]$q$::jsonb, 3, $q$$x$ এর সহগ $= {}^5C_1 × 3 = 15$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N003$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+  $q$["$1$", "$5$", "$10$", "$15$"]$q$::jsonb, 3, $q$$x$ এর সহগ $= {}^5C_1 × 3 = 15$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2017}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-10-MCQ-N003$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$$\left(1 - \frac{x^2}{2}\right)^8$ এর বিস্তৃতিতে—
 
 i. দ্বিতীয় পদ $-4x^2$
@@ -522,24 +522,24 @@ iii. তৃতীয় পদ $7x^4$
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 1, $q$- i সঠিক: ${}^8C_1\left(-\frac{x^2}{2}\right) = -4x^2$
 - ii ভুল: শেষ পদ $\left(-\frac{x^2}{2}\right)^8 = \frac{x^{16}}{256}$
-- iii সঠিক: ${}^8C_2\left(-\frac{x^2}{2}\right)^2 = 28 · \frac{x^4}{4} = 7x^4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N004$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+- iii সঠিক: ${}^8C_2\left(-\frac{x^2}{2}\right)^2 = 28 · \frac{x^4}{4} = 7x^4$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শহিদ বীর-উত্তম লে. আনোয়ার গার্লস কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-10-MCQ-N004$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$$(1 + x)^4$ এর বিস্তৃতিতে শেষ পদের মান $81$ হলে, $x$ এর একটি মান কত?$q$, 
   $q$["$81$", "$27$", "$9$", "$3$"]$q$::jsonb, 3, $q$শেষ পদ $= x^4$
 
 $x^4 = 81 = 3^4$
-∴ $x$ এর একটি মান $3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N005$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+∴ $x$ এর একটি মান $3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["বগুড়া জিলা স্কুল, বগুড়া"]$q$::jsonb),
+($q$SSC-HM-10-MCQ-N005$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$(1 - 4x + 4x^2)^n$ এর বিস্তৃতিতে পদসংখ্যা $7$ হলে, $n$ এর মান কত?$q$, 
   $q$["$3$", "$4$", "$6$", "$8$"]$q$::jsonb, 0, $q$$(1 - 4x + 4x^2)^n = \{(1 - 2x)^2\}^n = (1 - 2x)^{2n}$
 
 পদসংখ্যা $2n + 1 = 7$
-∴ $n = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N006$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+∴ $n = 3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-10-MCQ-N006$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Finding a coefficient or term$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$$(1 - 4x + 4x^2)^n$ এর বিস্তৃতিতে পদসংখ্যা $7$ হলে, বিস্তৃতির চতুর্থ পদ কোনটি?$q$, 
   $q$["$160x^2$", "$60x^3$", "$-60x^3$", "$-160x^3$"]$q$::jsonb, 3, $q$$(1 - 4x + 4x^2)^n = (1 - 2x)^{2n}$ এবং $2n + 1 = 7$, তাই রাশিটি $(1 - 2x)^6$।
 
-চতুর্থ পদ $= {}^6C_3(-2x)^3 = 20 × (-8x^3) = -160x^3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+চতুর্থ পদ $= {}^6C_3(-2x)^3 = 20 × (-8x^3) = -160x^3$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Barishal", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-10-MCQ-N007$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$\left(x^6 + \frac{1}{x^6} - 2\right)^6$ এর বিস্তৃতিতে পদসংখ্যা কত?$q$, 
   $q$["$13$", "$12$", "$11$", "$10$"]$q$::jsonb, 0, $q$$\left(x^6 + \frac{1}{x^6} - 2\right)^6 = \left\{\left(x^3 - \frac{1}{x^3}\right)^2\right\}^6 = \left(x^3 - \frac{1}{x^3}\right)^{12}$
@@ -564,9 +564,9 @@ $18 - 6r = 0$ হলে, $r = 3$
   $q$["$\\frac{n}{4}$", "$\\frac{n}{2}$", "$n$", "$2n$"]$q$::jsonb, 1, $q$$T_{r + 1} = {}^nC_r (x^2)^{n - r}\left(\frac{1}{x^2}\right)^r = {}^nC_r x^{2n - 4r}$
 
 $2n - 4r = 0$ থেকে, $r = \frac{n}{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-10-MCQ-N012$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
+($q$SSC-HM-10-MCQ-N012$q$, 'SSC', 'Higher Math', 10, $q$দ্বিপদী বিস্তৃতি$q$, $q$Number of terms and coefficients$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$${}^nC_0$ এর মান কত?$q$, 
-  $q$["$-1$", "$1$", "$2$", "$3$"]$q$::jsonb, 1, $q$${}^nC_0 = \frac{n!}{0!(n - 0)!} = \frac{n!}{n!} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+  $q$["$-1$", "$1$", "$2$", "$3$"]$q$::jsonb, 1, $q$${}^nC_0 = \frac{n!}{0!(n - 0)!} = \frac{n!}{n!} = 1$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dhaka", "y": 2017}, {"b": "Rajshahi", "y": 2016}]$q$::jsonb, $q$["মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা", "মাইলস্টোন কলেজ, ঢাকা"]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
