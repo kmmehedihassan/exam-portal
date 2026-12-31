@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 10 new short questions.
+--  103 new MCQs and 15 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -553,6 +553,21 @@ $= P(A) + P(B)$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$
   $q$[]$q$::jsonb, null, $q$$q$, $q$কোনো পরীক্ষায় যে ফলাফলগুলো এলে একটি ঘটনা ঘটে, সেগুলোকে ঐ ঘটনার অনুকূল ফলাফল বলে।
 
 যেমন: একটি ছক্কা নিক্ষেপে জোড় সংখ্যা পাওয়ার অনুকূল ফলাফল $2, 4$ ও $6$, অর্থাৎ $3$টি।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G007$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2407, $q$short$q$, 
+  $q$একটি ছক্কা ও একটি মুদ্রা একত্রে নিক্ষেপ করলে মোট নমুনা বিন্দুর সংখ্যা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ছক্কায় ফলাফল $6$টি, মুদ্রায় $2$টি।
+
+নমুনাক্ষেত্র $S = \{1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T\}$
+
+∴ মোট নমুনা বিন্দু $= 6 × 2 = 12$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G009$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2409, $q$short$q$, 
+  $q$একটি মুদ্রা দুইবার ও একটি ছক্কা একবার নিক্ষেপ করলে দুইটি হেড ও একটি ছয় পাওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মুদ্রা দুইবার নিক্ষেপে ফলাফল $4$টি, ছক্কায় $6$টি।
+
+মোট নমুনা বিন্দু $= 4 × 6 = 24$টি
+অনুকূল ফলাফল $HH6$, অর্থাৎ $1$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{1}{24}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G010$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Ideas of probability$q$, $q$["Guide book"]$q$::jsonb, 2410, $q$short$q$, 
   $q$একটি থলেতে $8$টি কালো, $6$টি লাল ও $10$টি সাদা মার্বেল আছে। থলে হতে একটি মার্বেল দৈবভাবে নির্বাচন করা হলে, সমগ্র সম্ভাব্য ফলাফল কয়টি?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$থলেতে মোট মার্বেল $= 8 + 6 + 10 = 24$টি
@@ -578,7 +593,28 @@ $24$টি মার্বেলের যেকোনো একটি আসত
 (i) চিত্রটি গাছের শাখা-প্রশাখার মতো ধাপে ধাপে বাড়ে।
 (ii) প্রতিটি শাখায় একটি ফলাফল এবং প্রয়োজনে তার সম্ভাবনা লেখা থাকে।
 (iii) একই বিন্দু থেকে বের হওয়া শাখাগুলোর সম্ভাবনার যোগফল $1$
-(iv) একটি পথের শাখাগুলোর সম্ভাবনা গুণ করলে ঐ পথের সম্ভাবনা পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
+(iv) একটি পথের শাখাগুলোর সম্ভাবনা গুণ করলে ঐ পথের সম্ভাবনা পাওয়া যায়।$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G058$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2458, $q$short$q$, 
+  $q$একটি নিরপেক্ষ ছক্কা ও একটি মুদ্রা একবার নিক্ষেপ করা হলো। নমুনাক্ষেত্রটি লেখ এবং ছক্কায় $6$ ও মুদ্রায় $T$ আসার সম্ভাবনা বের কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$নমুনাক্ষেত্র $S = \{1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T\}$
+
+মোট নমুনা বিন্দু $12$টি।
+অনুকূল ফলাফল $6T$, অর্থাৎ $1$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{1}{12}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G062$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2462, $q$short$q$, 
+  $q$একটি নিরপেক্ষ মুদ্রা ও দুইটি ছক্কা নিক্ষেপের $\text{Probability tree}$ তৈরি কর এবং মোট নমুনা বিন্দু কয়টি লেখ।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$তিনটি ধাপ ধরি: মুদ্রা, প্রথম ছক্কা ও দ্বিতীয় ছক্কা। প্রথম ছক্কার প্রতিটি ফলাফলের পরে দ্বিতীয় ছক্কায় $1$ থেকে $6$ পর্যন্ত যেকোনোটি আসতে পারে।
+
+![একটি মুদ্রা ও দুইটি ছক্কা নিক্ষেপের Probability tree](samples/hm/g14-coindice.png)
+
+∴ মোট নমুনা বিন্দু $= 2 × 6 × 6 = 72$টি$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G063$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Coin and dice together$q$, $q$["Guide book"]$q$::jsonb, 2463, $q$short$q$, 
+  $q$একটি মুদ্রা ও একটি ছক্কা নিক্ষেপে মুদ্রায় $H$ ও ছক্কায় জোড় সংখ্যা পাওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মোট নমুনা বিন্দু $= 2 × 6 = 12$টি
+অনুকূল ফলাফল $H2, H4, H6$, অর্থাৎ $3$টি।
+
+∴ নির্ণেয় সম্ভাবনা $= \frac{3}{12} = \frac{1}{4}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb)
 on conflict (id) do update set level = excluded.level, subject = excluded.subject, chapter_no = excluded.chapter_no,
   chapter_name = excluded.chapter_name, topic = excluded.topic, sets = excluded.sets, position = excluded.position,
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
