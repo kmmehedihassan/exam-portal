@@ -391,7 +391,7 @@ $= 0.9759$ রেডিয়ান (প্রায়)$q$, $q$[]$q$::jsonb, nu
 $= \left(\frac{3631}{80}\right)°$
 $= \frac{3631}{80} × \frac{π}{180}$ রেডিয়ান
 $= 0.7922$ রেডিয়ান (প্রায়)$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["শেরপুর সরকারি ভিক্টোরিয়া একাডেমী"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N015$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1915, $q$short$q$, 
+($q$SSC-HM-08-SQ-N015$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1915, $q$short$q$, 
   $q$প্রমাণ কর যে, রেডিয়ান কোণ একটি ধ্রুব কোণ।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$![চিত্র](samples/hm/g-radc.png)
 
@@ -407,7 +407,7 @@ $\frac{∠AOP}{∠AOB} = \dfrac{r}{\frac{πr}{2}} = \frac{2}{π}$
 সমকোণ ও $π$ দুইটিই ধ্রুবক, বৃত্তের ব্যাসার্ধ $r$ এর উপর এই মান নির্ভর করে না।
 
 ∴ রেডিয়ান কোণ একটি ধ্রুব কোণ। **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "যশোর জিলা স্কুল", "নোয়াখালী জিলা স্কুল", "ব্লু বার্ড হাই স্কুল এন্ড কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N016$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1916, $q$short$q$, 
+($q$SSC-HM-08-SQ-N016$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1916, $q$short$q$, 
   $q$একটি ত্রিভুজের কোণগুলোর অনুপাত $3 : 5 : 7$ হলে, বৃহত্তম কোণটির বৃত্তীয় মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$অনুপাতের যোগফল $= 3 + 5 + 7 = 15$
 ত্রিভুজের তিন কোণের সমষ্টি $= π$ রেডিয়ান
@@ -532,14 +532,14 @@ $\sin θ.\cosec θ = \sin θ × \frac{1}{\sin θ} = 1$$q$, $q$[]$q$::jsonb, null
 $\frac{\sin θ + \cos θ}{\sin θ - \cos θ}$ এর লব ও হরকে $\cos θ$ দিয়ে ভাগ করে,
 $= \frac{\tan θ + 1}{\tan θ - 1} = \dfrac{\frac{b}{a} + 1}{\frac{b}{a} - 1}$
 $= \frac{b + a}{b - a}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["আল-আমিন একাডেমি স্কুল এন্ড কলেজ, চাঁদপুর"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N030$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1930, $q$short$q$, 
+($q$SSC-HM-08-SQ-N030$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1930, $q$short$q$, 
   $q$$F(θ) = 7\sin^2 θ + 3\cos^2 θ - 4$ হলে, $F\left(\frac{π}{4}\right) - 1$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$F\left(\frac{π}{4}\right) = 7\sin^2\frac{π}{4} + 3\cos^2\frac{π}{4} - 4$
 $= 7 × \left(\frac{1}{\sqrt{2}}\right)^2 + 3 × \left(\frac{1}{\sqrt{2}}\right)^2 - 4$
 $= \frac{7}{2} + \frac{3}{2} - 4 = 5 - 4 = 1$
 
 ∴ $F\left(\frac{π}{4}\right) - 1 = 1 - 1 = 0$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["চট্টগ্রাম সিটি কর্পোরেশন আন্তঃ বিদ্যালয়"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N031$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1931, $q$short$q$, 
+($q$SSC-HM-08-SQ-N031$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1931, $q$short$q$, 
   $q$$\tan θ = \frac{5}{12}$ এবং $\cos θ$ ঋণাত্মক হলে, $\cos θ$ ও $\sec θ$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\sec^2 θ = 1 + \tan^2 θ = 1 + \frac{25}{144} = \frac{169}{144}$
 
@@ -579,7 +579,7 @@ $\cosec^2 A = 1 + \cot^2 A = 1 + \frac{1}{9} = \frac{10}{9}$
 $π < x < \frac{3π}{2}$, অর্থাৎ $x$ তৃতীয় চতুর্ভাগের কোণ। সেখানে $\tan x$ ধনাত্মক।
 
 ∴ $\tan x = \frac{\sqrt{7}}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["মির্জাপুর ক্যাডেট কলেজ, টাঙ্গাইল"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N036$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1936, $q$short$q$, 
+($q$SSC-HM-08-SQ-N036$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1936, $q$short$q$, 
   $q$$\tan θ = \frac{5}{12}$ এবং $π < θ < \frac{3π}{2}$ হলে, $\cos θ$ এর মান কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\sec^2 θ = 1 + \tan^2 θ = 1 + \frac{25}{144} = \frac{169}{144}$
 বা, $\cos^2 θ = \frac{144}{169}$
@@ -603,7 +603,7 @@ $\cos\frac{21π}{4} = \cos\left(5π + \frac{π}{4}\right) = -\cos\frac{π}{4}$
 $\sin\frac{41π}{5} = \sin\left(8π + \frac{π}{5}\right) = \sin\frac{π}{5}$
 
 বামপক্ষ $= \cos\frac{π}{4} - \cos\frac{π}{4} + \sin\frac{π}{5} - \sin\frac{π}{5} = 0$ **(প্রমাণিত)**$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Jashore", "y": 2026}]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-SQ-N039$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Finding an angle from a ratio$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1939, $q$short$q$, 
+($q$SSC-HM-08-SQ-N039$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Finding an angle from a ratio$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1939, $q$short$q$, 
   $q$$B$ সূক্ষ্মকোণ এবং $\sin B = \sqrt{2} - \cos B$ হলে, প্রমাণ কর যে, $B = \frac{π}{4}$$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\sin B = \sqrt{2} - \cos B$
 বা, $\sin^2 B = (\sqrt{2} - \cos B)^2$
@@ -640,7 +640,7 @@ $0 < β < \frac{π}{2}$, তাই $β = \frac{π}{4}$$q$, $q$[]$q$::jsonb, null
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\sin θ = -\frac{1}{2}$ হলে,
 $\sin θ = \sin\left(π + \frac{π}{6}\right)$
 ∴ $θ = \frac{7π}{6}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["গবর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N043$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Ratios of negative and large angles$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1943, $q$short$q$, 
+($q$SSC-HM-08-SQ-N043$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Ratios of negative and large angles$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1943, $q$short$q$, 
   $q$$\tan\frac{π}{12}.\tan\frac{5π}{12}.\tan\frac{7π}{12}.\tan\frac{11π}{12}$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$\tan\frac{5π}{12} = \tan\left(\frac{π}{2} - \frac{π}{12}\right) = \cot\frac{π}{12}$
 $\tan\frac{7π}{12} = \tan\left(\frac{π}{2} + \frac{π}{12}\right) = -\cot\frac{π}{12}$
@@ -746,7 +746,7 @@ $\cos θ = \cos\left(π - \frac{π}{3}\right) = \cos\left(π + \frac{π}{3}\righ
 ∴ $θ = \frac{2π}{3}, \frac{4π}{3}$
 
 ∴ নির্ণেয় মান: $θ = \frac{2π}{3}, \frac{4π}{3}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["উদয়ন মাধ্যমিক বিদ্যালয়, বরিশাল"]$q$::jsonb),
-($q$SSC-HM-08-SQ-N054$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Ratios of negative and large angles$q$, $q$["Test papers 2027", "Board & school"]$q$::jsonb, 1954, $q$short$q$, 
+($q$SSC-HM-08-SQ-N054$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Ratios of negative and large angles$q$, $q$["Test papers 2027", "Board & school", "Guide book"]$q$::jsonb, 1954, $q$short$q$, 
   $q$$f(x) = \cos x$, $f(θ) = \frac{4}{5}$ এবং $θ$ সূক্ষ্মকোণ হলে, $f\left(\frac{π}{2} - θ\right)$ এর মান নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$$f(θ) = \cos θ = \frac{4}{5}$
 
@@ -779,7 +779,7 @@ $0 < θ < \frac{π}{2}$, তাই $θ = \frac{π}{3}$$q$, $q$[]$q$::jsonb, null
 বা, $\cot θ = \sqrt{3} = \cot\frac{π}{6}$
 
 ∴ $θ = \frac{π}{6}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ, সিলেট"]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N001$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 901, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-N001$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 901, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-t53c.png)
 
 চিত্রে $∠B = 90°$, $AB = 3$, $AC = 5$ এবং $∠C = θ$। $\sin A + \cos C$ এর মান কত?$q$, 
@@ -787,15 +787,15 @@ $0 < θ < \frac{π}{2}$, তাই $θ = \frac{π}{3}$$q$, $q$[]$q$::jsonb, null
 
 $\sin A = \frac{BC}{AC} = \frac{4}{5}$ এবং $\cos C = \frac{BC}{AC} = \frac{4}{5}$
 
-∴ $\sin A + \cos C = \frac{4}{5} + \frac{4}{5} = \frac{8}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N002$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 902, $q$mcq$q$, 
+∴ $\sin A + \cos C = \frac{4}{5} + \frac{4}{5} = \frac{8}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-08-MCQ-N002$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 902, $q$mcq$q$, 
   $q$![চিত্র](samples/hm/g-t53c.png)
 
 চিত্রে $∠B = 90°$, $AB = 3$, $AC = 5$ এবং $∠C = θ$। $\cot θ$ এর মান কত?$q$, 
   $q$["$\\frac{4}{3}$", "$\\frac{5}{4}$", "$\\frac{3}{4}$", "$\\frac{3}{5}$"]$q$::jsonb, 0, $q$$BC = \sqrt{AC^2 - AB^2} = \sqrt{25 - 9} = 4$
 
-∴ $\cot θ = \frac{BC}{AB} = \frac{4}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N003$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027"]$q$::jsonb, 903, $q$mcq$q$, 
+∴ $\cot θ = \frac{BC}{AB} = \frac{4}{3}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2015}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-08-MCQ-N003$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 903, $q$mcq$q$, 
   $q$একজন দৌড়বিদ বৃত্তাকার ট্র্যাকে ঘণ্টায় $6$ কি.মি. বেগে দৌড়ে $36$ সেকেন্ডে যে চাপ অতিক্রম করে তা কেন্দ্রে $36°$ কোণ উৎপন্ন করে।
 
 i. চাপটির দৈর্ঘ্য $60$ মিটার
@@ -812,12 +812,12 @@ ii. $θ = 36° = \frac{π}{5}$ রেডিয়ান, তাই $r = \frac{s}
 iii. পরিধি $= 60 × \frac{360}{36} = 600$ মিটার, তাই সঠিক নয়।
 
 ∴ i ও ii সঠিক$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N004$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027"]$q$::jsonb, 904, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-N004$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 904, $q$mcq$q$, 
   $q$$2$ সে.মি. ব্যাসার্ধের বৃত্তে কোনো চাপ কেন্দ্রে $90°$ কোণ উৎপন্ন করলে, চাপটির দৈর্ঘ্য কত সে.মি.?$q$, 
   $q$["$π$", "$\\frac{3π}{2}$", "$2π$", "$4π$"]$q$::jsonb, 0, $q$$θ = 90° = \frac{π}{2}$ রেডিয়ান
 
-$s = rθ = 2 × \frac{π}{2} = π$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N005$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027"]$q$::jsonb, 905, $q$mcq$q$, 
+$s = rθ = 2 × \frac{π}{2} = π$ সে.মি.$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Cumilla", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-08-MCQ-N005$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 905, $q$mcq$q$, 
   $q$$1°$ সমান—
 
 i. $60^{\prime}$
@@ -829,14 +829,14 @@ iii. $\frac{2}{π}$ রেডিয়ান
 নিচের কোনটি সঠিক?$q$, 
   $q$["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"]$q$::jsonb, 0, $q$$1° = 60^{\prime} = 60 × 60^{\prime\prime} = 3600^{\prime\prime}$, তাই i ও ii সঠিক।
 
-$1° = \frac{π}{180}$ রেডিয়ান, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N006$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027"]$q$::jsonb, 906, $q$mcq$q$, 
+$1° = \frac{π}{180}$ রেডিয়ান, তাই iii সঠিক নয়।$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["রাজউক উত্তরা মডেল কলেজ, ঢাকা"]$q$::jsonb),
+($q$SSC-HM-08-MCQ-N006$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Angle measure$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 906, $q$mcq$q$, 
   $q$সকাল $9 : 00$ টায় ঘড়ির ঘণ্টার কাঁটা ও মিনিটের কাঁটার অন্তর্গত কোণ কত রেডিয়ান?$q$, 
   $q$["$\\frac{π}{4}$", "$\\frac{π}{2}$", "$π$", "$2π$"]$q$::jsonb, 1, $q$$9$টায় ঘণ্টার কাঁটা $9$ এর দাগে এবং মিনিটের কাঁটা $12$ এর দাগে থাকে।
 
 দুই দাগের মধ্যে $3$ ঘর, প্রতি ঘর $30°$
 
-∴ অন্তর্গত কোণ $= 3 × 30° = 90° = \frac{π}{2}$ রেডিয়ান$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+∴ অন্তর্গত কোণ $= 3 × 30° = 90° = \frac{π}{2}$ রেডিয়ান$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Dinajpur", "y": 2022}, {"b": "Dinajpur", "y": 2021}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-08-MCQ-N007$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 907, $q$mcq$q$, 
   $q$$\tan θ = \frac{3}{4}$ এবং $\cos θ$ ঋণাত্মক হলে, $\sin θ$ এর মান কত?$q$, 
   $q$["$-\\frac{5}{4}$", "$-\\frac{3}{5}$", "$\\frac{3}{5}$", "$\\frac{4}{5}$"]$q$::jsonb, 1, $q$$\tan θ$ ধনাত্মক ও $\cos θ$ ঋণাত্মক, তাই $θ$ তৃতীয় চতুর্ভাগের কোণ। সেখানে $\sin θ$ ঋণাত্মক।
@@ -849,11 +849,11 @@ $1° = \frac{π}{180}$ রেডিয়ান, তাই iii সঠিক ন�
   $q$["$\\frac{π}{4}$", "$\\frac{3π}{4}$", "$\\frac{5π}{4}$", "$\\frac{7π}{4}$"]$q$::jsonb, 1, $q$$θ = \frac{3π}{4}$ হলে, $\sin θ = \frac{1}{\sqrt{2}}$ এবং $\cos θ = -\frac{1}{\sqrt{2}}$
 
 $\sin θ - \cos θ = \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}} = \frac{2}{\sqrt{2}} = \sqrt{2}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N009$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 909, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-N009$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 909, $q$mcq$q$, 
   $q$$\sec x - \cos x$ এর মান কত?$q$, 
   $q$["$\\sin^2 x\\cos x$", "$\\cosec^2 x\\cos x$", "$\\sin^2 x\\sec x$", "$\\sec^2 x\\cosec x$"]$q$::jsonb, 2, $q$$\sec x - \cos x = \frac{1}{\cos x} - \cos x = \frac{1 - \cos^2 x}{\cos x}$
 
-$= \frac{\sin^2 x}{\cos x} = \sin^2 x\sec x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+$= \frac{\sin^2 x}{\cos x} = \sin^2 x\sec x$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$["ময়মনসিংহ জিলা স্কুল, ময়মনসিংহ"]$q$::jsonb),
 ($q$SSC-HM-08-MCQ-N010$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 910, $q$mcq$q$, 
   $q$$\tan θ = \frac{4}{3}$ এবং $π < θ < \frac{3π}{2}$ হলে, $\sin θ$ এর মান কত?$q$, 
   $q$["$-\\frac{4}{5}$", "$\\frac{4}{5}$", "$\\frac{5}{4}$", "$-\\frac{5}{4}$"]$q$::jsonb, 0, $q$$θ$ তৃতীয় চতুর্ভাগের কোণ, সেখানে $\sin θ$ ঋণাত্মক।
@@ -861,11 +861,11 @@ $= \frac{\sin^2 x}{\cos x} = \sin^2 x\sec x$$q$, $q$$q$, $q$[]$q$::jsonb, null, 
 লম্ব $4$ ও ভূমি $3$ হলে, অতিভুজ $5$
 
 ∴ $\sin θ = -\frac{4}{5}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
-($q$SSC-HM-08-MCQ-N011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027"]$q$::jsonb, 911, $q$mcq$q$, 
+($q$SSC-HM-08-MCQ-N011$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Trigonometric ratios and identities$q$, $q$["Test papers 2027", "Guide book"]$q$::jsonb, 911, $q$mcq$q$, 
   $q$$\tan θ = -\frac{5}{12}$ এবং $\tan θ$ ও $\sin θ$ একই চিহ্নযুক্ত হলে, $\sec θ$ এর মান কত?$q$, 
   $q$["$\\frac{13}{5}$", "$\\frac{13}{12}$", "$-\\frac{13}{12}$", "$-\\frac{13}{5}$"]$q$::jsonb, 1, $q$$\tan θ$ ও $\sin θ$ দুইটিই ঋণাত্মক, তাই $θ$ চতুর্থ চতুর্ভাগের কোণ। সেখানে $\sec θ$ ধনাত্মক।
 
-$\sec θ = \sqrt{1 + \tan^2 θ} = \sqrt{1 + \frac{25}{144}} = \frac{13}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+$\sec θ = \sqrt{1 + \tan^2 θ} = \sqrt{1 + \frac{25}{144}} = \frac{13}{12}$$q$, $q$$q$, $q$[]$q$::jsonb, null, $q$[{"b": "Chattogram", "y": 2023}]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-08-MCQ-N012$q$, 'SSC', 'Higher Math', 8, $q$ত্রিকোণমিতি$q$, $q$Finding an angle from a ratio$q$, $q$["Test papers 2027"]$q$::jsonb, 912, $q$mcq$q$, 
   $q$$\cosec θ = -\frac{2}{\sqrt{3}}$ এবং $π < θ < \frac{3π}{2}$ হলে, $θ$ এর মান কত?$q$, 
   $q$["$\\frac{π}{3}$", "$\\frac{2π}{3}$", "$\\frac{4π}{3}$", "$\\frac{3π}{2}$"]$q$::jsonb, 2, $q$$\sin θ = -\frac{\sqrt{3}}{2} = -\sin\frac{π}{3}$
