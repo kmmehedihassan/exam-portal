@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Question bank: SSC Higher Math, Chapter 14 — সম্ভাবনা: questions from a Higher Math guide book
---  103 new MCQs and 49 new short questions.
+--  103 new MCQs and 52 new short questions.
 --  Run it in the Supabase SQL Editor AFTER bank_ssc_hmath_ch14.sql and bank_ssc_hmath_ch14_2027.sql.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -637,6 +637,24 @@ $24$টি মার্বেলের যেকোনো একটি আসত
 বল ফেরত রাখা হয়, তাই প্রতিবার সম্ভাবনা একই থাকে।
 
 ∴ তিনবারই লাল হওয়ার সম্ভাবনা $= \frac{1}{3} × \frac{1}{3} × \frac{1}{3} = \frac{1}{27}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G020$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Drawing balls without replacement$q$, $q$["Guide book"]$q$::jsonb, 2420, $q$short$q$, 
+  $q$একটি বাক্সে $10$টি লাল, $12$টি সাদা ও $8$টি কালো মার্বেল আছে। প্রতিস্থাপন না করে পরপর চারটি মার্বেল তুললে, প্রতিবারই কালো হওয়ার সম্ভাবনা নির্ণয় কর।$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মোট মার্বেল $= 10 + 12 + 8 = 30$টি, কালো $8$টি।
+
+প্রতিবার একটি কালো মার্বেল এবং মোট থেকে একটি মার্বেল কমে।
+
+নির্ণেয় সম্ভাবনা $= \frac{8}{30} × \frac{7}{29} × \frac{6}{28} × \frac{5}{27}$
+$= \frac{1680}{657720}$
+$= \frac{2}{783}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G021$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Drawing balls without replacement$q$, $q$["Guide book"]$q$::jsonb, 2421, $q$short$q$, 
+  $q$একটি লটারিতে $300$টি টিকেট বিক্রি হয়েছে। ফারিয়া $30$টি টিকেট কিনেছে। প্রতিস্থাপন না করে পরপর তিনটি টিকেট তোলা হলে, সবগুলো টিকেট ফারিয়ার হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$মোট টিকেট $300$টি, ফারিয়ার $30$টি।
+
+প্রতিবার ফারিয়ার একটি টিকেট এবং মোট থেকে একটি টিকেট কমে।
+
+নির্ণেয় সম্ভাবনা $= \frac{30}{300} × \frac{29}{299} × \frac{28}{298}$
+$= \frac{24360}{26730600}$
+$= \frac{203}{222755}$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G022$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 2422, $q$short$q$, 
   $q$একটি ছক্কা নিক্ষেপে $2$ এর গুণিতক সংখ্যা আসার সম্ভাবনা নির্ণয় কর।$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মোট ফলাফল $6$টি।
@@ -759,6 +777,13 @@ $3$ দ্বারা বিভাজ্য: $12, 15, 18$
 $6$ অপেক্ষা বড় কোনো সংখ্যা নেই, তাই অনুকূল ফলাফল $0$টি।
 
 ∴ নির্ণেয় সম্ভাবনা $= \frac{0}{6} = 0$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
+($q$SSC-HM-14-SQ-G042$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Drawing balls without replacement$q$, $q$["Guide book"]$q$::jsonb, 2442, $q$short$q$, 
+  $q$একটি ঝুড়িতে $10$টি সাদা ও $20$টি লাল বল আছে। পরপর তিনটি বল উঠালে, তিনটি বলই ভিন্ন ভিন্ন রঙের হওয়ার সম্ভাবনা কত?$q$, 
+  $q$[]$q$::jsonb, null, $q$$q$, $q$ঝুড়িতে বলের রঙ মাত্র দুইটি: সাদা ও লাল।
+
+তিনটি বল তুললে অন্তত দুইটির রঙ একই হবেই। তাই তিনটি ভিন্ন রঙের বল পাওয়া অসম্ভব ঘটনা।
+
+∴ নির্ণেয় সম্ভাবনা $= 0$$q$, $q$[]$q$::jsonb, null, $q$[]$q$::jsonb, $q$[]$q$::jsonb),
 ($q$SSC-HM-14-SQ-G043$q$, 'SSC', 'Higher Math', 14, $q$সম্ভাবনা$q$, $q$Probability of a single event$q$, $q$["Guide book"]$q$::jsonb, 2443, $q$short$q$, 
   $q$একটি ঝুড়িতে $10$টি লাল, $12$টি কালো ও $8$টি নীল বল আছে। দৈবভাবে একটি বল তুলে নিলে, বলটি সাদা হওয়ার সম্ভাবনা কত?$q$, 
   $q$[]$q$::jsonb, null, $q$$q$, $q$মোট বল $= 10 + 12 + 8 = 30$টি
