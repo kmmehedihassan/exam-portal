@@ -111,7 +111,7 @@
     // one chapter with everything its steps need
     async function chapterData(subject, no) {
       const [it, pr, cards, tests] = await Promise.all([
-        fetchAll(() => sb.from('bank_items').select('id, subject, level, chapter_no, chapter_name, topic, qtype').eq('subject', subject).eq('chapter_no', no).order('position').order('id')),
+        fetchAll(() => sb.from('bank_items').select('id, subject, level, chapter_no, chapter_name, topic, qtype, sets').eq('subject', subject).eq('chapter_no', no).order('position').order('id')),
         progress(), loadCards(), loadTests()]);
       if (it.error) throw it.error;
       const P = byItem(pr);
@@ -265,14 +265,14 @@
       }
       const subject = decodeURIComponent(kind || ''), no = Number(parts[2]), { items, P } = await chapterData(subject, no);
       if (items.length) testStore.set('lastCh', { subject, no });
-      const show = qp.get('show'), topic = qp.get('topic'); let type = qp.get('type');
+      const show = qp.get('show'), topic = qp.get('topic'), book = qp.get('set'); let type = qp.get('type');
       const tried = q => P[q.id]?.picked != null, wrong = q => tried(q) && !P[q.id].is_correct;
-      let pool = items.filter(q => (!topic || q.topic === topic) && (show !== 'wrong' || wrong(q)));
+      let pool = items.filter(q => (!topic || q.topic === topic) && (!book || (q.sets || []).includes(book)) && (show !== 'wrong' || wrong(q)));
       if (!type && show !== 'wrong' && !topic) type = ['mcq', 'short', 'cq'].find(t => pool.some(q => bankType(q) === t && !tried(q))) || ['mcq', 'short', 'cq'].find(t => pool.some(q => bankType(q) === t));
       if (type) pool = pool.filter(q => bankType(q) === type);
       const spread = l => dealOut(groupBy(l, q => q.topic || ''));   // new questions first, a few from each topic, then earlier mistakes, then the rest
       const list = [...spread(pool.filter(q => !tried(q))), ...mix(pool.filter(wrong)), ...mix(pool.filter(q => tried(q) && !wrong(q)))].slice(0, SET);
-      const what = show === 'wrong' ? L('ভুল ঠিক করো', 'Fix mistakes') : topic ? L(topicName(topic), topic) : type ? TYPE[type] : L('অনুশীলন', 'Practice');
+      const what = show === 'wrong' ? L('ভুল ঠিক করো', 'Fix mistakes') : book === 'Textbook CQ' ? L('পাঠ্যবইয়ের সৃজনশীল', 'Textbook CQs') : topic ? L(topicName(topic), topic) : type ? TYPE[type] : L('অনুশীলন', 'Practice');
       return { key, kind: show === 'wrong' ? 'fix' : 'chapter', subject, no, title: `${L('অধ্যায় ', 'Chapter ')}${no} · ${what}`, back: chapterHref(subject, no), ids: list.map(q => q.id), res: {} };
     }
     async function viewSet(parts) {
