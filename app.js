@@ -141,7 +141,7 @@
   // Call the "checker" edge function. Returns data or throws with a readable message.
   const isPhotoQ = q => q.qtype === 'short' || q.qtype === 'written' || q.qtype === 'cq';
   const maxPhotos = q => (q.qtype === 'cq' ? 10 : 6);
-  const SET_BN = { 'Board & school': 'বোর্ড ও স্কুল', 'Test papers 2025': 'টেস্ট পেপার 2025', 'Test papers 2026': 'টেস্ট পেপার 2026', 'Test papers 2027': 'টেস্ট পেপার 2027', 'Guide book': 'গাইড বই', Practice: 'অনুশীলন', 'Model test': 'মডেল টেস্ট', 'Textbook exercise': 'পাঠ্যবইয়ের অনুশীলনী' };
+  const SET_BN = { 'Board & school': 'বোর্ড ও স্কুল', 'Test papers 2025': 'টেস্ট পেপার 2025', 'Test papers 2026': 'টেস্ট পেপার 2026', 'Test papers 2027': 'টেস্ট পেপার 2027', 'Guide book': 'গাইড বই', Practice: 'অনুশীলন', 'Model test': 'মডেল টেস্ট', 'Textbook CQ': 'পাঠ্যবইয়ের সৃজনশীল', 'Textbook exercise': 'পাঠ্যবইয়ের অনুশীলনী' };
   const TYPE_NAME = { mcq: 'MCQ', get short() { return tx('সংক্ষিপ্ত', 'Short'); }, get cq() { return tx('সৃজনশীল', 'CQ'); }, get written() { return tx('লিখিত', 'Written'); } };
   const TYPE_SHORT = TYPE_NAME;
   // parts (ক, খ, গ, ঘ) of a creative question; optional reference answers and the marks given to each part
@@ -2245,7 +2245,7 @@ Marks: 1, 2, 3, 4
     const years = uniq(items.flatMap(q => [...(q.boards || []).map(b => b.y), ...Object.values(q.school_years || {}).flat()]).filter(Boolean)).reverse();
     const schoolBy = {}; items.forEach(q => (q.schools || []).forEach(s => { const c = schoolBy[Bank.schoolKey(s)] ||= {}; c[s] = (c[s] || 0) + 1; }));   // one entry per school, under its most used spelling
     const schools = Object.entries(schoolBy).map(([k, c]) => [k, Object.entries(c).sort((a, b) => b[1] - a[1])[0][0]]).sort((a, b) => a[1].localeCompare(b[1], 'bn'));
-    const sets = uniq(items.flatMap(q => q.sets || []));
+    const sets = uniq(items.flatMap(q => q.sets || [])), BOOK = 'Textbook CQ', nBook = sets.length > 1 ? items.filter(q => (q.sets || []).includes(BOOK)).length : 0;
     if (!teacher) await loadToday();
     const goalCheer = id => { if (countToday([id])) { Cute.rain(); toast(tx('🎉 আজকের লক্ষ্য পূরণ!', '🎉 Daily goal reached!'), 'ok'); } };
     const TYPES = BANK_TYPES.filter(([t]) => items.some(q => bankType(q) === t));
@@ -2299,6 +2299,7 @@ Marks: 1, 2, 3, 4
       <div class="qb-topics seg" id="qb-topic" role="group" aria-label="${scope ? 'Chapter' : 'Topic'}">
         <button type="button" class="active" data-t="">${scope ? tx('সব অধ্যায়', 'All chapters') : tx('সব টপিক', 'All topics')}</button>${topics.map(t => `<button type="button" data-t="${esc(t)}">${esc(partName(t))}</button>`).join('')}
       </div>
+      ${nBook ? `<button type="button" class="st-chip qb-book" id="qb-book" aria-pressed="false">📗 ${tx('পাঠ্যবইয়ের সৃজনশীল', 'Textbook CQs')} <b>${nBook}</b></button>` : ''}
       <button type="button" class="btn sm ghost qb-ftoggle" id="qb-ftoggle" aria-expanded="false" aria-controls="qb-filters">⚙ ${tx('বাছাই করো', 'Filters')} <span id="qb-fn"></span></button>
       <div class="card bank-filters qb-filters" id="qb-filters">
         <label>${tx('বোর্ড', 'Board')}<select id="qf-board"><option value="">${tx('সব বোর্ড', 'All boards')}</option>${boards.map(b => `<option value="${esc(b)}">${b === 'All boards' ? tx('সকল বোর্ড (একই প্রশ্ন)', 'Common paper (all boards)') : esc(tx(window.Student.boardName(b), b))}</option>`).join('')}</select></label>
@@ -2330,6 +2331,9 @@ Marks: 1, 2, 3, 4
     if (qp.get('show') in STATUS) $('#qf-status').value = qp.get('show');
     if (qp.get('board') && boards.includes(qp.get('board'))) $('#qf-board').value = qp.get('board');
     if (qp.get('year') && years.map(String).includes(qp.get('year'))) $('#qf-year').value = qp.get('year');
+    const setType = t => { qtype = t; $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x.dataset.qt === t)); };
+    const bookOn = () => !!nBook && $('#qf-set').value === BOOK;
+    if (nBook && qp.get('set') === BOOK) { $('#qf-set').value = BOOK; setType('cq'); }
     const stats = () => { if (teacher) return;
       const tried = items.filter(q => P[q.id]?.picked != null), right = tried.filter(q => P[q.id].is_correct).length;
       const saved = items.filter(q => P[q.id]?.bookmarked).length;
@@ -2340,7 +2344,7 @@ Marks: 1, 2, 3, 4
         old.title = x.title; old.querySelector('small').innerHTML = x.querySelector('small').innerHTML; old.querySelector('.meter > span').style.width = x.querySelector('.meter > span').style.width; });
       $('#qb-stats').innerHTML = tried.length || saved ? pill('ok', right, tx('ঠিক', 'right')) + pill('bad', tried.length - right, tx('ভুল', 'wrong')) + (saved ? pill('sv', saved, tx('সেভ', 'saved')) : '') : `<span class="muted">${tx('এখনো শুরু করোনি', 'Not started yet')}</span>`;
       // the button practises what is chosen above: this type and topic
-      const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic);
+      const p = new URLSearchParams(scope ? scope.qp : {}); if (qtype) p.set('type', qtype); else p.delete('type'); if (topic) p.set(scope ? 'ch' : 'topic', topic); if (!scope && bookOn()) p.set('set', BOOK);
       $('#qb-go').href = `#/practise/${scope ? 'find' : `${encodeURIComponent(subject)}/${chNo}`}${[...p].length ? '?' + p : ''}`;
     };
     const matches = () => {
@@ -2372,6 +2376,7 @@ Marks: 1, 2, 3, 4
       const nw = teacher && classWrong[q.id] ? classWrong[q.id].size : 0;
       const tags = [scope && `<span class="pill">${mixed ? esc(subjectName(q.subject)) + ' · ' : ''}${tx('অধ্যায়', 'Ch')} ${q.chapter_no}</span>`, nw && `<span class="pill miss" title="Students whose current answer is wrong">✕ ${nw} student${nw > 1 ? 's' : ''} wrong</span>`,
         q.topic && `<span class="pill topic">${esc(topicOf(q.topic))}</span>`,
+        (q.sets || []).includes(BOOK) && `<span class="pill book">📗 ${tx('পাঠ্যবই', 'Textbook')}</span>`,
         ...(q.boards || []).map(b => `<span class="pill board">${esc(boardLabel(b))}</span>`),
         ...schoolLabels(q).map(s => `<span class="pill source">${esc(s)}</span>`)].filter(Boolean).join(' ');
       const opt = (o, k) => {
@@ -2422,6 +2427,7 @@ Marks: 1, 2, 3, 4
     };
     const draw = () => {
       const list = matches();
+      if (nBook) { $('#qb-book').classList.toggle('active', bookOn()); $('#qb-book').setAttribute('aria-pressed', bookOn()); }
       const on = ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].filter(id => $(id) && $(id).value).length + ($('#qf-q').value.trim() ? 1 : 0);
       $('#qb-fn').textContent = on ? tx(`· ${on}টি`, `· ${on} on`) : '';
       const inType = items.filter(q => !qtype || bankType(q) === qtype);
@@ -2478,14 +2484,17 @@ Marks: 1, 2, 3, 4
     const count = () => { if (!teacher) return; $('#pick-bar').hidden = !picked.size; $('#bk-n').textContent = picked.size; $('#bk-copy').disabled = !picked.size || !$('#bk-target').value; };
     let redrawPicks = () => {};
 
-    $$('#qb-type [data-qt]').forEach(b => b.onclick = () => { qtype = b.dataset.qt;
-      $$('#qb-type [data-qt]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
+    const allTopics = () => { topic = ''; $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', !x.dataset.t)); };
+    $$('#qb-type [data-qt]').forEach(b => b.onclick = () => { setType(b.dataset.qt);
+      if (bookOn() && qtype && qtype !== 'cq') $('#qf-set').value = '';   // the textbook set holds only CQs
+      shown = PAGE; draw(); });
+    if (nBook) $('#qb-book').onclick = () => { const on = !bookOn(); $('#qf-set').value = on ? BOOK : ''; if (on) { setType('cq'); allTopics(); } shown = PAGE; draw(); };
     $$('#qb-topic [data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t;
       $$('#qb-topic [data-t]').forEach(x => x.classList.toggle('active', x === b)); shown = PAGE; draw(); });
     ['#qf-board', '#qf-year', '#qf-school', '#qf-set', '#qf-status'].forEach(id => { const el = $(id); if (el) el.onchange = () => { shown = PAGE; draw(); }; });
     $('#qf-q').oninput = () => { shown = PAGE; draw(); };
     $('#qb-ftoggle').onclick = () => { const f = $('#qb-filters'), open = !f.classList.contains('open'); f.classList.toggle('open', open); $('#qb-ftoggle').setAttribute('aria-expanded', open); };
-    if (!scope && [...qp.keys()].some(k => k !== 'topic' && k !== 'type')) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
+    if (!scope && [...qp.keys()].some(k => !['topic', 'type', 'set'].includes(k))) { $('#qb-filters').classList.add('open'); $('#qb-ftoggle').setAttribute('aria-expanded', 'true'); }
     $('#qb-more').onclick = () => { shown += PAGE; draw(); };
     $('#qb-shuffle').onclick = () => { order = Object.fromEntries(items.map(q => [q.id, Math.random()])); shown = PAGE; draw(); toast(tx('এলোমেলো করা হলো', 'Questions shuffled'), 'ok'); };
     $('#qb-reveal').onclick = () => { showAll = !showAll; $('#qb-reveal').textContent = showAll ? tx('🙈 উত্তর লুকাও', '🙈 Hide answers') : tx('👁 উত্তর দেখাও', '👁 Show answers'); draw(); };

@@ -2436,3 +2436,9 @@ body:has(.pick-bar:not([hidden])) #app { padding-bottom: 130px; }
 .dw-bar { display: flex; gap: 8px; margin-top: 8px; } .dw-bar .btn { flex: 1; min-height: 44px; padding-inline: 6px; justify-content: center; white-space: nowrap; } .dw-bar .dw-play { flex: 1.3; } .dw { container-type: inline-size; scroll-margin-top: 80px; } @container (max-width: 19em) { .dw-bar { flex-wrap: wrap; } .dw-bar .dw-play { order: -1; flex: 1 1 100%; } .dw-dots button { width: 26px; } }
 @media screen { img.dw-off { display: none !important; } }
 @media print { .dw, .dw-open { display: none !important; } }
+
+/* question bank: the textbook's own CQs, one tap */
+.qb-book { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; margin: 0 8px 8px 0; }
+.qb-book.active { border-color: #15803d; background: color-mix(in srgb, #15803d 14%, var(--card)); color: color-mix(in srgb, #15803d 75%, var(--text)); }
+.qb-book.active b { color: inherit; }
+.pill.book { background: color-mix(in srgb, #15803d 12%, var(--card)); color: color-mix(in srgb, #15803d 75%, var(--text)); border-color: transparent; }
