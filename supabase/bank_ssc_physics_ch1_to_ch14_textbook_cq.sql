@@ -1,6 +1,6 @@
 -- =====================================================================
---  Question bank: SSC Physics: the textbook's creative questions (CQ), chapters 1 to 13
---  31 new CQs. 0 more were already in the bank; they only get the set "Textbook CQ".
+--  Question bank: SSC Physics: the textbook's creative questions (CQ), chapters 1 to 14
+--  31 new CQs. 2 more were already in the bank; they only get the set "Textbook CQ".
 --  Run it in the Supabase SQL Editor AFTER the other Physics bank files.
 --  Safe to run again: nothing is duplicated and students' progress is not touched.
 -- =====================================================================
@@ -128,3 +128,7 @@ on conflict (id) do update set level = excluded.level, subject = excluded.subjec
   qtype = excluded.qtype, body = excluded.body, options = excluded.options, correct_index = excluded.correct_index,
   explanation = excluded.explanation, answer = excluded.answer, parts = excluded.parts, image_url = excluded.image_url,
   boards = excluded.boards, schools = excluded.schools;
+
+-- Textbook CQs that were already in the bank: only their set is updated.
+update public.bank_items set sets = sets || '["Textbook CQ"]'::jsonb
+where not sets ? 'Textbook CQ' and id in ('SSC-PHY-14-CQ-B001', 'SSC-PHY-14-CQ-B002');
