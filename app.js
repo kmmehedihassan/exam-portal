@@ -1931,14 +1931,14 @@ Marks: 1, 2, 3, 4
   const bankStatus = () => ({ '': tx('সব প্রশ্ন', 'All questions'), new: tx('করা হয়নি', 'Not tried'), wrong: tx('ভুল হয়েছে', 'Got wrong / to revise'), right: tx('ঠিক হয়েছে', 'Got right / knew it'), saved: tx('সেভ করা', 'Bookmarked') });
   const BANK_TYPES = ['mcq', 'short', 'cq'].map(t => [t, { toString: () => TYPE_NAME[t] }]);   // the label follows the language
   // One cover picture per chapter, shown on the chapter card and at the top of the chapter page.
-  const COVERS = { Physics: 'physics', 'Higher Math': 'hmath' };
+  const COVERS = { Physics: 'physics', 'Higher Math': 'hmath', Chemistry: 'chemistry' };
   const coverOf = (subject, ch) => COVERS[subject] && ch >= 1 && ch <= 14 ? imgV(`samples/covers/${COVERS[subject]}-ch${ch}.svg`) : '';
   const stillOf = (subject, ch) => subject === 'Physics' ? imgV(`samples/covers/physics-ch${ch}-still.svg`) : coverOf(subject, ch);   // only the Physics covers move
   // The covers are animated; devices set to reduce motion get the still version.
   const coverPic = (subject, ch, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${stillOf(subject, ch)}"><img ${Motion.pic(coverOf(subject, ch), stillOf(subject, ch))} width="720" height="300" ${attrs}></picture>`;
   const bankType = q => q.qtype || 'mcq';
   // ---------- subjects: pages with chapters show one subject at a time; the choice is remembered ----------
-  const SUBJECTS = { Physics: 'পদার্থবিজ্ঞান', 'Higher Math': 'উচ্চতর গণিত' }, SUB_ORDER = Object.keys(SUBJECTS);
+  const SUBJECTS = { Physics: 'পদার্থবিজ্ঞান', 'Higher Math': 'উচ্চতর গণিত', Chemistry: 'রসায়ন' }, SUB_ORDER = Object.keys(SUBJECTS);
   const subjectName = s => tx(SUBJECTS[s] || s, s);
   const bySubject = (a, b) => (SUB_ORDER.indexOf(a) + 1 || 99) - (SUB_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b);
   const pickSubject = (rows, want) => {
