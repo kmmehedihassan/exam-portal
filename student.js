@@ -75,6 +75,8 @@
     "Electron configuration": "ইলেকট্রন বিন্যাস", "Angular momentum and speed of electrons": "ইলেকট্রনের কৌণিক ভরবেগ ও বেগ", "Radioactive isotopes": "তেজস্ক্রিয় আইসোটোপ",
     "History and basis of the periodic table": "পর্যায় সারণির পটভূমি ও ভিত্তি", "Position in the periodic table": "পর্যায় সারণিতে মৌলের অবস্থান", "Ionization energy": "আয়নিকরণ শক্তি", "Atomic size": "পারমাণবিক আকার",
     "Electron affinity": "ইলেকট্রন আসক্তি", "Electronegativity": "তড়িৎ ঋণাত্মকতা", "Metallic character and reactivity": "ধাতব ধর্ম ও সক্রিয়তা", "Group names and similar properties": "গ্রুপের বিশেষ নাম ও একই ধর্ম", "Transition metals": "অবস্থান্তর মৌল",
+    "Valency and valence electrons": "যোজনী ও যোজ্যতা ইলেকট্রন", "Variable and latent valency": "পরিবর্তনশীল ও সুপ্ত যোজনী", "Radicals and formulas": "যৌগমূলক ও সংকেত", "Octet and duet rules": "অষ্টক ও দুই এর নিয়ম", "Ionic bond": "আয়নিক বন্ধন",
+    "Covalent bond": "সমযোজী বন্ধন", "Polarity and intermolecular forces": "পোলারিটি ও আন্তঃআণবিক বল", "Solubility in water": "পানিতে দ্রবণীয়তা", "Electrical conductivity": "বিদ্যুৎ পরিবাহিতা", "Metallic bond": "ধাতব বন্ধন",
   };
   const topicName = t => TOPIC[t] || t;
 
