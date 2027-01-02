@@ -66,6 +66,11 @@
     "Sum of special series": "বিশেষ ধারার সমষ্টি", "Sum to infinity": "অসীমতক সমষ্টি", "Tangents and constructing circles": "স্পর্শক ও বৃত্ত অঙ্কন", "Terms of a geometric series": "গুণোত্তর ধারার পদ",
     "Trigonometric ratios and identities": "ত্রিকোণমিতিক অনুপাত ও অভেদ", "Types of vectors": "ভেক্টরের প্রকারভেদ", "Vectors with coordinate geometry": "ভেক্টর ও স্থানাঙ্ক জ্যামিতি", "Vector proofs and position vectors": "ভেক্টর প্রমাণ ও অবস্থান ভেক্টর",
     "Vector proofs in geometry": "জ্যামিতিতে ভেক্টর প্রমাণ",
+    // Chemistry
+    "Chemistry around us": "রসায়নের পরিচিতি ও পরিধি", "Chemistry and other sciences": "রসায়ন ও বিজ্ঞানের অন্যান্য শাখা", "Research process": "অনুসন্ধান ও গবেষণা প্রক্রিয়া",
+    "Laboratory safety and hazard signs": "পরীক্ষাগারে সতর্কতা ও সাংকেতিক চিহ্ন",
+    "Diffusion and effusion": "ব্যাপন ও নিঃসরণ", "Forces between particles": "আন্তঃকণা আকর্ষণ শক্তি", "Burning of wax": "মোমের দহন ও তিন অবস্থা", "Heating and cooling curves": "তাপ প্রদান ও শীতলীকরণ বক্ররেখা",
+    "Melting and boiling points": "গলনাঙ্ক ও স্ফুটনাঙ্ক", "Sublimation": "ঊর্ধ্বপাতন", "Distillation and separating mixtures": "পাতন ও মিশ্রণ পৃথকীকরণ", "Atomic mass and isotopes": "পারমাণবিক ভর ও আইসোটোপ",
   };
   const topicName = t => TOPIC[t] || t;
 
