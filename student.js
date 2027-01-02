@@ -73,6 +73,8 @@
     "Melting and boiling points": "গলনাঙ্ক ও স্ফুটনাঙ্ক", "Sublimation": "ঊর্ধ্বপাতন", "Distillation and separating mixtures": "পাতন ও মিশ্রণ পৃথকীকরণ", "Atomic mass and isotopes": "পারমাণবিক ভর ও আইসোটোপ",
     "Atoms, molecules and symbols": "পরমাণু, অণু ও প্রতীক", "Particles in an atom": "পরমাণুর মূল কণিকা", "Atomic models": "পরমাণুর মডেল", "Energy levels and orbitals": "শক্তিস্তর ও অরবিটাল",
     "Electron configuration": "ইলেকট্রন বিন্যাস", "Angular momentum and speed of electrons": "ইলেকট্রনের কৌণিক ভরবেগ ও বেগ", "Radioactive isotopes": "তেজস্ক্রিয় আইসোটোপ",
+    "History and basis of the periodic table": "পর্যায় সারণির পটভূমি ও ভিত্তি", "Position in the periodic table": "পর্যায় সারণিতে মৌলের অবস্থান", "Ionization energy": "আয়নিকরণ শক্তি", "Atomic size": "পারমাণবিক আকার",
+    "Electron affinity": "ইলেকট্রন আসক্তি", "Electronegativity": "তড়িৎ ঋণাত্মকতা", "Metallic character and reactivity": "ধাতব ধর্ম ও সক্রিয়তা", "Group names and similar properties": "গ্রুপের বিশেষ নাম ও একই ধর্ম", "Transition metals": "অবস্থান্তর মৌল",
   };
   const topicName = t => TOPIC[t] || t;
 
