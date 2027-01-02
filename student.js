@@ -71,6 +71,8 @@
     "Laboratory safety and hazard signs": "পরীক্ষাগারে সতর্কতা ও সাংকেতিক চিহ্ন",
     "Diffusion and effusion": "ব্যাপন ও নিঃসরণ", "Forces between particles": "আন্তঃকণা আকর্ষণ শক্তি", "Burning of wax": "মোমের দহন ও তিন অবস্থা", "Heating and cooling curves": "তাপ প্রদান ও শীতলীকরণ বক্ররেখা",
     "Melting and boiling points": "গলনাঙ্ক ও স্ফুটনাঙ্ক", "Sublimation": "ঊর্ধ্বপাতন", "Distillation and separating mixtures": "পাতন ও মিশ্রণ পৃথকীকরণ", "Atomic mass and isotopes": "পারমাণবিক ভর ও আইসোটোপ",
+    "Atoms, molecules and symbols": "পরমাণু, অণু ও প্রতীক", "Particles in an atom": "পরমাণুর মূল কণিকা", "Atomic models": "পরমাণুর মডেল", "Energy levels and orbitals": "শক্তিস্তর ও অরবিটাল",
+    "Electron configuration": "ইলেকট্রন বিন্যাস", "Angular momentum and speed of electrons": "ইলেকট্রনের কৌণিক ভরবেগ ও বেগ", "Radioactive isotopes": "তেজস্ক্রিয় আইসোটোপ",
   };
   const topicName = t => TOPIC[t] || t;
 
