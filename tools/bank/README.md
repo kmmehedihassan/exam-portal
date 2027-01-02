@@ -30,3 +30,7 @@ After `build.py`, run `python3 answers.py 7`: it compares the numbers in the ans
 ## Higher Math (`hm.py`, `hm_years.py`)
 
 `python3 hm.py 1` builds `supabase/bank_ssc_hmath_ch1_2027.sql` from `work/hm1/`: `new.txt` (new questions), `tags.txt` (repeats) and `count.txt` (how many questions the book has). It stops if a question of the book is undecided or decided twice, and shows any old question that changed. Then `python3 hm_years.py` writes `add_hmath_school_years.sql` again. `python3 hm.py 1 guide` does the same from `work/g1/` for the MCQs and short questions of a guide book and writes `bank_ssc_hmath_ch1_guide.sql` (ids `-G001`, no school years). The working files of the other chapters are not needed: their 2026 schools are read back from the published file.
+
+## Chemistry (`chem.py`)
+
+`python3 chem.py 1` builds `supabase/bank_ssc_chemistry_ch1.sql` from `work/c1/new.txt` (questions) and `work/c1/count.txt` (how many questions the book has). It stops if a question is missing or written twice, a picture does not exist, a formula has no subscript or a `$` is not closed, and it lists school names that the bank has not seen before.
